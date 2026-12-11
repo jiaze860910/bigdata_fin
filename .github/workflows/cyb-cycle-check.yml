@@ -30,6 +30,7 @@ jobs:
           python-version: '3.12'
       - name: Update ChiNext index daily data
         run: |
+          set -euo pipefail
           python tools/update_cyb_data.py | tee cyb_data_update.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
