@@ -67,3 +67,10 @@ jobs:
         with:
           name: cyb-cycle-replay
           path: cyb_cycle_result.json
+      - name: Upload data update audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: cyb-data-update-audit
+          path: cyb_data_update.json
+          if-no-files-found: error
+          retention-days: 90
