@@ -1,0 +1,28 @@
+name: ChiNext cycle monitor validation
+on:
+  push:
+    paths:
+      - 'tools/cyb_cycle_monitor.py'
+      - 'tests/test_cyb_cycle_monitor.py'
+      - '.github/workflows/cyb-cycle-check.yml'
+      - 'real_data/01_指数数据/cyb_index_daily.csv'
+  workflow_dispatch:
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Real historical replay
+        run: |
+          python tools/cyb_cycle_monitor.py > cyb_cycle_result.json
+          cat cyb_cycle_result.json
+      - name: Upload replay result
+        uses: actions/upload-artifact@v4
+        with:
+          name: cyb-cycle-replay
+          path: cyb_cycle_result.json
