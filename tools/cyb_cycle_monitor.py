@@ -1,13 +1,12 @@
 #!/usr/bin/env python3
 """创业板指数周期监测器 V1.0
 
-只使用收盘价和交易日期；规则按项目冻结版执行。
-默认数据：real_data/01_指数数据/cyb_index_daily.csv
-运行：python tools/cyb_cycle_monitor.py [CSV路径]
-仅依赖 Python 标准库。
+只使用创业板指数日线收盘价。规则冻结：
+252交易日滚动高点回撤20%进入深跌；候选谷底反弹20%进入超跌反弹；
+从反弹高点回撤10%进入回撤修复；回撤低点创新低则清除75%恢复信号；
+突破原反弹高点正式确认；确认后最高收盘回撤20%启动新周期。
 """
 from __future__ import annotations
-
 import csv
 import json
 import sys
@@ -20,6 +19,7 @@ REBOUND_TRIGGER = 0.20
 PULLBACK_TRIGGER = 0.10
 RECOVERY_RATIO = 0.75
 NEW_CYCLE_DRAWDOWN = 0.20
+DEFAULT_CSV = Path("real_data/01_指数数据/cyb_index_daily.csv")
 
 
 def load_rows(path: Path):
@@ -34,160 +34,185 @@ def load_rows(path: Path):
             if not raw_date or not raw_close:
                 continue
             try:
-                d = date.fromisoformat(raw_date[:10])
+                day = date.fromisoformat(raw_date[:10])
                 close = float(raw_close.replace(",", ""))
             except Exception as exc:
                 raise ValueError(f"第{line_no}行日期或收盘价无效：{exc}") from exc
             if close <= 0:
                 raise ValueError(f"第{line_no}行收盘价必须大于0")
-            if d in by_date and by_date[d] != close:
-                raise ValueError(f"日期重复且收盘价冲突：{d.isoformat()}")
-            by_date[d] = close
-    return sorted(by_date.items())
+            if day in by_date and by_date[day] != close:
+                raise ValueError(f"日期重复且收盘价冲突：{day.isoformat()}")
+            by_date[day] = close
+    rows = sorted(by_date.items())
+    if len(rows) < WINDOW:
+        raise ValueError(f"至少需要{WINDOW}条交易日数据，当前只有{len(rows)}条")
+    return rows
 
 
 def run(rows):
     if not rows:
         raise ValueError("没有可用行情记录")
 
-    state = "观察中"
+    state = "正常观察"
     cycle_no = 0
     rebound_no = 0
-    bottom = None
-    bottom_date = None
-    rebound_start = None
-    rebound_high = None
-    rebound_high_date = None
-    pullback_low = None
-    pullback_low_date = None
-    recovery_date = None
-    confirmation_date = None
-    confirmed_high = None
-    confirmed_high_date = None
+    trough = trough_date = None
+    rebound_start = rebound_start_price = None
+    rebound_peak = rebound_peak_date = None
+    pullback_low = pullback_low_date = None
+    recovery75_date = None
+    confirmed_date = None
+    post_high = post_high_date = None
     events = []
-
     closes = []
-    dates = []
 
-    for d, close in rows:
-        ds = d.isoformat()
+    def failed(day, reason):
+        events.append({
+            "cycle": cycle_no,
+            "rebound": rebound_no,
+            "trough_date": trough_date,
+            "trough_close": round(trough, 3),
+            "rebound_start": rebound_start,
+            "rebound_start_close": round(rebound_start_price, 3),
+            "pullback_low_date": pullback_low_date,
+            "pullback_low": round(pullback_low, 3) if pullback_low is not None else None,
+            "recovery75_date": recovery75_date,
+            "result": reason,
+            "end_date": day,
+        })
+
+    for index, (day_obj, close) in enumerate(rows):
+        day = day_obj.isoformat()
         closes.append(close)
-        dates.append(ds)
-        rolling_high = max(closes[-WINDOW:]) if len(closes) >= WINDOW else None
 
-        if state == "观察中":
-            if rolling_high is not None and close <= rolling_high * (1 - DRAWDOWN_TRIGGER):
-                cycle_no += 1
-                state = "深跌阶段"
-                bottom, bottom_date = close, ds
+        if state == "正常观察":
+            if len(closes) >= WINDOW:
+                rolling_high = max(closes[-WINDOW:])
+                if close <= rolling_high * (1 - DRAWDOWN_TRIGGER):
+                    cycle_no += 1
+                    state = "深跌跟踪"
+                    trough, trough_date = close, day
 
-        elif state == "深跌阶段":
-            if close < bottom:
-                bottom, bottom_date = close, ds
-            if close >= bottom * (1 + REBOUND_TRIGGER):
+        elif state == "深跌跟踪":
+            if close < trough:
+                trough, trough_date = close, day
+            if close >= trough * (1 + REBOUND_TRIGGER):
                 rebound_no += 1
                 state = "超跌反弹"
-                rebound_start = ds
-                rebound_high, rebound_high_date = close, ds
-                pullback_low = pullback_low_date = None
-                recovery_date = confirmation_date = None
+                rebound_start, rebound_start_price = day, close
+                rebound_peak, rebound_peak_date = close, day
+                pullback_low = pullback_low_date = recovery75_date = None
 
         elif state == "超跌反弹":
-            if close > rebound_high:
-                rebound_high, rebound_high_date = close, ds
-            if close <= rebound_high * (1 - PULLBACK_TRIGGER):
+            if close < trough:
+                failed(day, "候选谷底被跌破")
+                state = "深跌跟踪"
+                trough, trough_date = close, day
+                rebound_start = rebound_start_price = None
+                rebound_peak = rebound_peak_date = None
+                pullback_low = pullback_low_date = recovery75_date = None
+                continue
+            if close > rebound_peak:
+                rebound_peak, rebound_peak_date = close, day
+            if close <= rebound_peak * (1 - PULLBACK_TRIGGER):
                 state = "回撤修复"
-                pullback_low, pullback_low_date = close, ds
-                recovery_date = None
+                pullback_low, pullback_low_date = close, day
+                recovery75_date = None
 
         elif state == "回撤修复":
+            if close < trough:
+                failed(day, "候选谷底被跌破")
+                state = "深跌跟踪"
+                trough, trough_date = close, day
+                rebound_start = rebound_start_price = None
+                rebound_peak = rebound_peak_date = None
+                pullback_low = pullback_low_date = recovery75_date = None
+                continue
+
             if close < pullback_low:
-                pullback_low, pullback_low_date = close, ds
-                recovery_date = None
-            recovery_level = pullback_low + (rebound_high - pullback_low) * RECOVERY_RATIO
-            if recovery_date is None and close >= recovery_level:
-                recovery_date = ds
-            if close > rebound_high:
-                state = "中期反转确认"
-                confirmation_date = ds
-                confirmed_high, confirmed_high_date = close, ds
+                pullback_low, pullback_low_date = close, day
+                recovery75_date = None
+
+            recovery_line = pullback_low + RECOVERY_RATIO * (rebound_peak - pullback_low)
+            if recovery75_date is None and close >= recovery_line:
+                recovery75_date = day
+
+            if close > rebound_peak:
                 events.append({
-                    "cycle": cycle_no, "rebound": rebound_no,
-                    "bottom_date": bottom_date, "bottom_close": bottom,
+                    "cycle": cycle_no,
+                    "rebound": rebound_no,
+                    "trough_date": trough_date,
+                    "trough_close": round(trough, 3),
                     "rebound_start": rebound_start,
-                    "rebound_high_date": rebound_high_date,
-                    "rebound_high": round(rebound_high, 3),
+                    "rebound_start_close": round(rebound_start_price, 3),
+                    "rebound_peak_date": rebound_peak_date,
+                    "rebound_peak": round(rebound_peak, 3),
                     "pullback_low_date": pullback_low_date,
                     "pullback_low": round(pullback_low, 3),
-                    "recovery_75_date": recovery_date,
-                    "confirmation_date": confirmation_date,
+                    "recovery75_date": recovery75_date,
+                    "confirmation_date": day,
                     "result": "正式确认",
                 })
+                state = "确认后跟踪"
+                confirmed_date = day
+                post_high, post_high_date = close, day
+                trough = trough_date = None
+                rebound_start = rebound_start_price = None
+                rebound_peak = rebound_peak_date = None
+                pullback_low = pullback_low_date = recovery75_date = None
 
-        elif state == "中期反转确认":
-            if close > confirmed_high:
-                confirmed_high, confirmed_high_date = close, ds
-            if close <= confirmed_high * (1 - NEW_CYCLE_DRAWDOWN):
-                events.append({
-                    "cycle": cycle_no, "rebound": rebound_no,
-                    "confirmation_date": confirmation_date,
-                    "confirmed_high_date": confirmed_high_date,
-                    "confirmed_high": round(confirmed_high, 3),
-                    "result": "确认后回撤达到20%，启动新周期",
-                })
+        elif state == "确认后跟踪":
+            if close > post_high:
+                post_high, post_high_date = close, day
+            if close <= post_high * (1 - NEW_CYCLE_DRAWDOWN):
+                state = "深跌跟踪"
+                trough, trough_date = close, day
+                rebound_start = rebound_start_price = None
+                rebound_peak = rebound_peak_date = None
+                pullback_low = pullback_low_date = recovery75_date = None
+                confirmed_date = None
+                post_high = post_high_date = None
                 cycle_no += 1
-                state = "深跌阶段"
-                bottom, bottom_date = close, ds
-                rebound_start = rebound_high = rebound_high_date = None
-                pullback_low = pullback_low_date = None
-                recovery_date = confirmation_date = None
-                confirmed_high = confirmed_high_date = None
 
-    last_date, last_close = rows[-1]
+    last_day, last_close = rows[-1]
     result = {
         "version": "V1.0",
-        "rule_status": "冻结规则；未加入额外指标或参数",
-        "data": {
-            "start_date": rows[0][0].isoformat(),
-            "end_date": last_date.isoformat(),
-            "trading_days": len(rows),
-            "source_file": str(sys.argv[1]) if len(sys.argv) > 1 else "real_data/01_指数数据/cyb_index_daily.csv",
-        },
+        "data_start": rows[0][0].isoformat(),
+        "data_end": last_day.isoformat(),
+        "trading_days": len(rows),
+        "latest_close": round(last_close, 3),
+        "state": state,
+        "cycle_no": cycle_no,
+        "rebound_no": rebound_no,
         "current": {
-            "state": state,
-            "cycle_no": cycle_no,
-            "rebound_no": rebound_no,
-            "close": round(last_close, 3),
-            "candidate_bottom": round(bottom, 3) if bottom is not None else None,
-            "candidate_bottom_date": bottom_date,
-            "rebound_start": rebound_start,
-            "rebound_high": round(rebound_high, 3) if rebound_high is not None else None,
-            "rebound_high_date": rebound_high_date,
-            "pullback_low": round(pullback_low, 3) if pullback_low is not None else None,
-            "pullback_low_date": pullback_low_date,
-            "recovery_75_date": recovery_date,
-            "confirmation_date": confirmation_date,
-            "confirmed_high": round(confirmed_high, 3) if confirmed_high is not None else None,
-            "confirmed_high_date": confirmed_high_date,
+            "candidate_trough": {"date": trough_date, "close": round(trough, 3)} if trough is not None else None,
+            "rebound_start": {"date": rebound_start, "close": round(rebound_start_price, 3)} if rebound_start else None,
+            "rebound_peak": {"date": rebound_peak_date, "close": round(rebound_peak, 3)} if rebound_peak is not None else None,
+            "pullback_low": {"date": pullback_low_date, "close": round(pullback_low, 3)} if pullback_low is not None else None,
+            "recovery75_date": recovery75_date,
+            "confirmation_date": confirmed_date,
+            "post_confirmation_high": {"date": post_high_date, "close": round(post_high, 3)} if post_high is not None else None,
         },
-        "event_log": events,
+        "event_count": len(events),
+        "confirmed_count": sum(e["result"] == "正式确认" for e in events),
+        "failed_count": sum(e["result"] == "候选谷底被跌破" for e in events),
+        "recovery75_count": sum(bool(e.get("recovery75_date")) for e in events),
+        "events": events,
         "next_trigger": {
-            "深跌阶段": "收盘价较候选谷底上涨20%，触发超跌反弹",
-            "超跌反弹": "收盘价较反弹高点回撤10%，进入回撤修复",
-            "回撤修复": "收盘价突破此前反弹高点，正式中期反转确认",
-            "中期反转确认": "收盘价较确认后最高收盘价回撤20%，启动新一轮深跌",
-            "观察中": "收盘价较此前252个交易日最高收盘价回撤20%，启动深跌",
-        }.get(state, ""),
-        "data_caveat": "本程序只处理输入CSV；不会自动联网补数。结果日期不晚于输入文件最后日期。",
+            "正常观察": "收盘价较最近252个交易日最高收盘价回撤20%",
+            "深跌跟踪": "收盘价较候选谷底上涨20%",
+            "超跌反弹": "收盘价较反弹最高收盘价回撤10%",
+            "回撤修复": "突破原反弹高点正式确认；75%恢复仅作观察",
+            "确认后跟踪": "收盘价较确认后最高收盘价回撤20%",
+        }[state],
+        "data_note": "仅使用输入CSV中的创业板指数日线收盘价；不使用成分股数据，不预测指数点位，不自动补齐缺失交易日。",
     }
     return result
 
 
 def main():
-    default = Path("real_data/01_指数数据/cyb_index_daily.csv")
-    path = Path(sys.argv[1]) if len(sys.argv) > 1 else default
-    output = run(load_rows(path))
-    print(json.dumps(output, ensure_ascii=False, indent=2))
+    path = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_CSV
+    print(json.dumps(run(load_rows(path)), ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
