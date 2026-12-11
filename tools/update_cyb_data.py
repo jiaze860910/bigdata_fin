@@ -99,6 +99,14 @@ def main():
 
     remote = fetch_bars()
     old_latest = max(existing)
+    remote_latest = max(remote)
+    if remote_latest < old_latest:
+        raise RuntimeError(
+            f"Remote data is stale: latest source session {remote_latest.isoformat()} "
+            f"is older than local latest session {old_latest.isoformat()}; "
+            "refusing to report already_current or publish stale data"
+        )
+
     overlap_start = old_latest - timedelta(days=OVERLAP_DAYS)
     common_recent = sorted(
         day for day in set(existing).intersection(remote)
