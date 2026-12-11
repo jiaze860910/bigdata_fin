@@ -1,48 +1,81 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>创业板指数周期监测</title>
+<title>创业板指数周期监测｜新手说明版</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1020;--panel:#131b2e;--line:#26334d;--muted:#9aabc5;--text:#edf3ff;--blue:#75a7ff;--green:#4bd6a0;--amber:#ffc66d;--red:#ff7b85}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172642 0,#0b1020 55%);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Microsoft YaHei",sans-serif}
-main{max-width:1080px;margin:36px auto;padding:0 20px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-h1{font-size:26px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px solid #765b2c;color:var(--amber);padding:6px 11px;border-radius:99px;font-size:12px}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}.card{background:linear-gradient(145deg,#17233a,#111a2b);border:1px solid var(--line);border-radius:14px;padding:18px}.label{color:var(--muted);font-size:13px}.value{font-size:27px;font-weight:700;margin-top:8px;letter-spacing:.2px}.state{font-size:25px;color:var(--green)}.section{margin-top:18px}.section h2{font-size:17px;margin:0 0 12px}.twocol{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}.kv{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}.kv:last-child{border:0}.kv span:first-child{color:var(--muted)}.notice{border-left:3px solid var(--amber);padding:12px 14px;background:#2a2419;border-radius:8px;color:#f6d9a7;margin-top:18px}.bar{height:8px;background:#26334d;border-radius:20px;overflow:hidden;margin:12px 0}.bar>i{display:block;height:100%;background:var(--green);width:0}.footer{margin:25px 0;color:var(--muted);font-size:12px}.error{color:var(--red)}a{color:var(--blue)}
-@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.twocol{grid-template-columns:1fr}.value{font-size:23px}}
-</style></head>
-<body><main>
-<div class="top"><div><h1>创业板指数周期监测</h1><div class="sub">创业板指（399006）｜仅使用指数日线收盘价｜冻结规则 V1.0</div></div><div class="tag" id="freshness">正在读取回放数据…</div></div>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172642 0,#0b1020 55%);color:var(--text);font:15px/1.65 system-ui,-apple-system,"Microsoft YaHei",sans-serif}
+main{max-width:1120px;margin:30px auto;padding:0 20px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px solid #765b2c;color:var(--amber);padding:6px 11px;border-radius:99px;font-size:12px}
+.card{background:linear-gradient(145deg,#17233a,#111a2b);border:1px solid var(--line);border-radius:14px;padding:18px}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}.label{color:var(--muted);font-size:13px}.value{font-size:27px;font-weight:700;margin-top:7px;letter-spacing:.2px}.state{font-size:24px;color:var(--green)}
+.section{margin-top:16px}.section h2{font-size:18px;margin:0 0 10px}.section-intro{color:var(--muted);font-size:13px;margin:-3px 0 14px}
+.twocol{display:grid;grid-template-columns:1.1fr .9fr;gap:12px}.kv{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line)}.kv:last-child{border:0}.kv span:first-child{color:var(--muted)}
+.flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;align-items:stretch}.stage{position:relative;border:1px solid var(--line);border-radius:12px;padding:13px 11px;background:#101a2d;min-height:142px}.stage:not(:last-child):after{content:"›";position:absolute;right:-10px;top:42%;z-index:2;color:var(--blue);font-size:23px;font-weight:700}.stage b{display:block;margin-bottom:5px;font-size:14px}.stage small{color:var(--muted);font-size:12px;display:block;line-height:1.5}.stage.active{border:2px solid var(--green);background:#17332f;box-shadow:0 0 0 1px #4bd6a033}.stage.active b{color:var(--green)}.stage.done{border-color:#476b83}
+.pill{display:inline-block;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:2px 8px;margin-bottom:7px}.stage.active .pill{color:var(--green);border-color:#4bd6a0}
+.explain-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.explain{padding:12px;border:1px solid var(--line);border-radius:10px;background:#101a2d}.explain b{display:block;margin-bottom:4px}.explain p{margin:0;color:var(--muted);font-size:13px}
+.notice{border-left:3px solid var(--amber);padding:12px 14px;background:#2a2419;border-radius:8px;color:#f6d9a7;margin-top:16px}.bar{height:9px;background:#26334d;border-radius:20px;overflow:hidden;margin:12px 0}.bar>i{display:block;height:100%;background:var(--green);width:0}.footer{margin:24px 0;color:var(--muted);font-size:12px}.error{color:var(--red)}a{color:var(--blue)}
+@media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.twocol{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.stage{min-height:0;padding:12px}.stage:not(:last-child):after{content:"↓";right:15px;top:auto;bottom:-18px}.explain-grid{grid-template-columns:1fr}.value{font-size:23px}}
+</style></head><body><main>
+<div class="top"><div><h1>创业板指数周期监测</h1><div class="sub">创业板指（399006）｜用历史日线收盘价识别大幅下跌后的修复与新周期｜规则版本 V1.0</div></div><div class="tag" id="freshness">正在读取回放数据…</div></div>
+
+<section class="card section"><h2>先看懂：这张面板在做什么？</h2>
+<p style="margin:0">它不是预测明天涨跌，也不是自动买卖信号。系统把创业板指数的长期走势拆成几个阶段：先识别明显下跌，再观察反弹能否站稳，最后等到突破关键高点才确认周期修复。所有判断只使用指数日线<strong>收盘价</strong>，不使用成分股数据。</p>
+</section>
+
 <div class="grid">
 <div class="card"><div class="label">最新收盘</div><div class="value" id="close">—</div><div class="muted" id="asof">数据日期：—</div></div>
-<div class="card"><div class="label">当前周期状态</div><div class="value state" id="state">—</div><div class="muted" id="cycle">周期编号：—</div></div>
-<div class="card"><div class="label">最近确认日期</div><div class="value" id="confirm">—</div><div class="muted">正式确认需突破原反弹高点</div></div>
+<div class="card"><div class="label">当前周期阶段</div><div class="value state" id="state">—</div><div class="muted" id="cycle">周期编号：—</div></div>
+<div class="card"><div class="label">最近正式确认</div><div class="value" id="confirm">—</div><div class="muted">突破原反弹高点才算正式确认</div></div>
 <div class="card"><div class="label">确认后最高收盘</div><div class="value" id="high">—</div><div class="muted" id="highdate">日期：—</div></div>
 </div>
+
+<section class="card section"><h2>创业板周期路线图</h2><p class="section-intro">按规则从左到右推进；绿色边框代表当前所处阶段。阶段变化由收盘价触发，不是人工主观判断。</p>
+<div class="flow" id="cycleFlow">
+<div class="stage" data-stage="正常观察"><span class="pill">阶段 1</span><b>正常观察</b><small>观察滚动一年高点。较252个交易日最高收盘回撤20%，进入深跌跟踪。</small></div>
+<div class="stage" data-stage="深跌跟踪"><span class="pill">阶段 2</span><b>深跌跟踪</b><small>持续更新候选谷底。收盘价从谷底反弹20%，进入超跌反弹。</small></div>
+<div class="stage" data-stage="超跌反弹"><span class="pill">阶段 3</span><b>超跌反弹</b><small>记录反弹高点。若从高点回撤10%，进入回撤修复；若跌破谷底，本轮失败。</small></div>
+<div class="stage" data-stage="回撤修复"><span class="pill">阶段 4</span><b>回撤修复</b><small>观察回撤后能否恢复。达到区间恢复75%只是观察信号，突破原反弹高点才正式确认。</small></div>
+<div class="stage" data-stage="确认后跟踪"><span class="pill">阶段 5</span><b>确认后跟踪</b><small>周期已正式确认。跟踪确认后的最高收盘；从高点回撤20%，启动下一轮深跌跟踪。</small></div>
+</div></section>
+
 <div class="twocol">
-<section class="card section"><h2>历史事件统计</h2>
-<div class="kv"><span>反弹事件</span><b id="rebounds">—</b></div><div class="kv"><span>正式确认</span><b id="confirmed">—</b></div><div class="kv"><span>谷底跌破失败</span><b id="failed">—</b></div><div class="kv"><span>达到75%恢复</span><b id="recovery">—</b></div><div class="kv"><span>历史交易日</span><b id="days">—</b></div>
-</section>
-<section class="card section"><h2>当前阶段关键位置</h2><div class="kv"><span id="label1">正式确认日期</span><b id="confirmdate">—</b></div><div class="kv"><span id="label2">确认后最高收盘</span><b id="trackhigh">—</b></div><div class="kv"><span id="label3">新周期触发线（回撤20%）</span><b id="triggerline">—</b></div><div class="kv"><span id="label4">距触发线点数</span><b id="distance">—</b></div><div class="kv"><span id="label5">当前较高点回撤</span><b id="drawdown">—</b></div></section>
+<section class="card section"><h2>当前阶段：关键位置</h2><p class="section-intro">下面的数字会根据当前阶段自动切换。触发价是规则计算值，不是价格预测。</p>
+<div class="kv"><span id="label1">正式确认日期</span><b id="confirmdate">—</b></div><div class="kv"><span id="label2">确认后最高收盘</span><b id="trackhigh">—</b></div><div class="kv"><span id="label3">下一触发价 / 距离</span><b id="triggerline">—</b></div><div class="kv"><span id="label4">距离触发条件</span><b id="distance">—</b></div><div class="kv"><span id="label5">当前阶段进度</span><b id="drawdown">—</b></div>
+<div class="bar"><i id="progress"></i></div><div class="muted" id="progressNote">进度条表示当前阶段规则阈值的接近程度，不代表上涨概率或收益概率。</div></section>
+<section class="card section"><h2>历史回放概览</h2><p class="section-intro">统计来自当前规则对历史数据的逐日回放；历史结果不保证未来重复。</p>
+<div class="kv"><span>反弹事件</span><b id="rebounds">—</b></div><div class="kv"><span>正式确认</span><b id="confirmed">—</b></div><div class="kv"><span>候选谷底被跌破</span><b id="failed">—</b></div><div class="kv"><span>曾达到75%恢复</span><b id="recovery">—</b></div><div class="kv"><span>纳入回放的交易日</span><b id="days">—</b></div></section>
 </div>
-<section class="card section"><h2>下一触发条件</h2><div id="trigger">—</div><div class="bar"><i id="progress"></i></div><div class="muted">本看板只展示状态机结果，不自行预测指数点位或生成买卖指令。</div></section>
-<div class="notice" id="warning">数据口径提示：看板显示的是CSV最新日期，不代表实时行情。</div>
-<div class="footer">数据文件：real_data/01_指数数据/cyb_index_daily.csv ｜ 规则：252日回撤20%、谷底反弹20%、反弹高点回撤10%、75%恢复观察、突破反弹高点确认、确认后回撤20%开启新周期。<br><span id="updated"></span> · <a href="https://github.com/jiaze860910/bigdata_fin">查看仓库</a></div>
+
+<section class="card section"><h2>这些术语是什么意思？</h2><div class="explain-grid">
+<div class="explain"><b>候选谷底</b><p>深跌阶段截至目前观察到的最低收盘价。它只是当前候选低点，之后出现更低收盘价时会下移。</p></div>
+<div class="explain"><b>超跌反弹 +20%</b><p>指数收盘价达到候选谷底的1.2倍，系统才认为反弹阶段开始。它不等于牛市开始。</p></div>
+<div class="explain"><b>回撤修复 -10%</b><p>反弹过程中，从已记录的反弹最高收盘价回落10%，进入修复观察阶段。</p></div>
+<div class="explain"><b>75%恢复</b><p>从回撤低点到反弹高点的区间，收复其中75%。这是观察标记，不单独构成正式确认。</p></div>
+<div class="explain"><b>正式确认</b><p>回撤修复后，收盘价重新高于原反弹最高收盘价，才记录为正式确认。</p></div>
+<div class="explain"><b>新周期启动</b><p>正式确认后，若收盘价较确认后的最高收盘回撤20%，系统启动下一轮深跌跟踪。</p></div>
+</div></section>
+
+<section class="card section"><h2>下一步看什么？</h2><div id="trigger">—</div><p class="section-intro" style="margin:9px 0 0">建议先看“当前阶段”，再看“关键位置”，最后看下一触发条件。没有触发条件时，不把阶段变化提前当成已经发生。</p></section>
+<div class="notice" id="warning">口径提示：显示的是最近一次成功回放的数据，不是实时行情；如数据日期滞后，请先检查自动更新任务。</div>
+<div class="footer">数据范围：<span id="range">—</span>｜数据文件：real_data/01_指数数据/cyb_index_daily.csv<br>规则摘要：252交易日回撤20% → 谷底反弹20% → 反弹高点回撤10% → 观察75%恢复 → 突破反弹高点确认 → 确认后回撤20%开启新周期。<br><span id="updated"></span> · <a href="https://github.com/jiaze860910/bigdata_fin">查看项目仓库</a></div>
 </main>
 <script>
 const DATA_URL='./data/latest.json';
 const fmt=x=>x==null?'—':Number(x).toLocaleString('zh-CN',{minimumFractionDigits:3,maximumFractionDigits:3});
 const put=(id,v)=>document.getElementById(id).textContent=v==null?'—':v;
-function point(p){return p?fmt(p.close)+'（'+p.date+'）':'—'}
+const pct=x=>Number(x).toFixed(2)+'%';
+function markStage(state){document.querySelectorAll('.stage').forEach(el=>{el.classList.toggle('active',el.dataset.stage===state);});}
 fetch(DATA_URL+'?v='+Date.now()).then(r=>{if(!r.ok)throw Error('尚无自动生成的回放数据');return r.json()}).then(d=>{
 put('close',fmt(d.latest_close));put('asof','数据日期：'+d.data_end);put('state',d.state);put('cycle','周期编号：'+d.cycle_no);
-put('confirm',d.current.confirmation_date||'—');
-put('high',d.current.post_confirmation_high?fmt(d.current.post_confirmation_high.close):'—');
-put('highdate','日期：'+(d.current.post_confirmation_high?.date||'—'));
-put('rebounds',d.rebound_no);put('confirmed',d.confirmed_count);put('failed',d.failed_count);put('recovery',d.recovery75_count);put('days',d.trading_days);
-const h=d.current.post_confirmation_high;const trough=d.current.candidate_trough;const active=d.state==='深跌跟踪'&&trough;if(active){const threshold=Number((trough.close*1.2).toFixed(3));const distance=Number((threshold-d.latest_close).toFixed(3));const rise=Number(((threshold/d.latest_close-1)*100).toFixed(2));const rebound=Number(((d.latest_close/trough.close-1)*100).toFixed(2));const progress=Math.max(0,Math.min(100,rebound/20*100));put('label1','当前候选谷底');put('label2','超跌反弹触发价（谷底上涨20%）');put('label3','距离反弹触发价');put('label4','还需上涨');put('label5','当前谷底反弹幅度 / 触发进度');put('confirmdate',fmt(trough.close)+'（'+trough.date+'）');put('trackhigh',fmt(threshold));put('triggerline',fmt(distance)+' 点');put('distance',rise.toFixed(2)+'%');put('drawdown',rebound.toFixed(2)+'% / '+progress.toFixed(1)+'%');document.getElementById('progress').style.width=progress+'%';}else{put('label1','最近正式确认日期');put('label2','确认后最高收盘');put('label3','新周期触发线（回撤20%）');put('label4','距触发线点数');put('label5','当前较高点回撤');const line=h?Number((h.close*0.8).toFixed(3)):null;const distance=line==null?null:Number((d.latest_close-line).toFixed(3));const dd=h?Number(((1-d.latest_close/h.close)*100).toFixed(2)):null;put('confirmdate',d.current.confirmation_date);put('trackhigh',h?fmt(h.close)+'（'+h.date+'）':'—');put('triggerline',line==null?'—':fmt(line));put('distance',distance==null?'—':fmt(distance));put('drawdown',dd==null?'—':dd.toFixed(2)+'%');}
-put('trigger',d.next_trigger);put('updated','最近生成：'+(d.generated_at||'随最近一次自动回放更新'));
-put('freshness','数据截至 '+d.data_end);
-if(d.state==='确认后跟踪')document.getElementById('progress').style.width='100%';
+put('confirm',d.current.confirmation_date||'—');put('high',d.current.post_confirmation_high?fmt(d.current.post_confirmation_high.close):'—');put('highdate','日期：'+(d.current.post_confirmation_high?.date||'—'));
+put('rebounds',d.rebound_no);put('confirmed',d.confirmed_count);put('failed',d.failed_count);put('recovery',d.recovery75_count);put('days',d.trading_days);put('range',d.data_start+' 至 '+d.data_end);markStage(d.state);
+const h=d.current.post_confirmation_high,t=d.current.candidate_trough;
+if(d.state==='深跌跟踪'&&t){const line=Number((t.close*1.2).toFixed(3));const distance=Number((line-d.latest_close).toFixed(3));const rise=Number(((line/d.latest_close-1)*100).toFixed(2));const rebound=Number(((d.latest_close/t.close-1)*100).toFixed(2));const progress=Math.max(0,Math.min(100,rebound/20*100));put('label1','当前候选谷底');put('label2','谷底上涨20%的触发价');put('label3','距触发价点数');put('label4','还需上涨');put('label5','谷底反弹幅度 / 阈值进度');put('confirmdate',fmt(t.close)+'（'+t.date+'）');put('trackhigh',fmt(line));put('triggerline',fmt(distance)+' 点');put('distance',pct(rise));put('drawdown',pct(rebound)+' / '+progress.toFixed(1)+'%');document.getElementById('progress').style.width=progress+'%';put('progressNote','当前反弹幅度占20%触发阈值的比例；达到100%时转入“超跌反弹”。');}
+else if(d.state==='正常观察'){put('label1','观察窗口');put('label2','最近252日最高收盘');put('label3','进入深跌的参考线');put('label4','距离参考线');put('label5','当前回撤幅度');put('confirmdate','252个交易日');put('trackhigh','由历史数据计算');put('triggerline','最高收盘 × 80%');put('distance','—');put('drawdown','—');document.getElementById('progress').style.width='0%';}
+else if(d.state==='超跌反弹'){const peak=d.current.rebound_peak;const line=peak?Number((peak.close*.9).toFixed(3)):null;put('label1','候选谷底');put('label2','当前反弹最高收盘');put('label3','回撤10%观察线');put('label4','触发后进入');put('label5','阶段状态');put('confirmdate',t?fmt(t.close)+'（'+t.date+'）':'—');put('trackhigh',peak?fmt(peak.close)+'（'+peak.date+'）':'—');put('triggerline',line==null?'—':fmt(line));put('distance','回撤修复');put('drawdown','等待回撤信号');document.getElementById('progress').style.width='0%';}
+else if(d.state==='回撤修复'){const peak=d.current.rebound_peak,low=d.current.pullback_low;put('label1','反弹最高收盘');put('label2','回撤阶段最低收盘');put('label3','正式确认条件');put('label4','75%恢复日期');put('label5','阶段状态');put('confirmdate',peak?fmt(peak.close)+'（'+peak.date+'）':'—');put('trackhigh',low?fmt(low.close)+'（'+low.date+'）':'—');put('triggerline',peak?fmt(peak.close)+'（收盘突破）':'—');put('distance',d.current.recovery75_date||'尚未达到');put('drawdown','等待突破原反弹高点');document.getElementById('progress').style.width=d.current.recovery75_date?'75%':'0%';put('progressNote','75%是区间修复观察标记；正式确认仍需收盘价突破原反弹高点。');}
+else{const line=h?Number((h.close*.8).toFixed(3)):null;const distance=line==null?null:Number((d.latest_close-line).toFixed(3));const dd=h?Number(((1-d.latest_close/h.close)*100).toFixed(2)):null;put('label1','最近正式确认日期');put('label2','确认后最高收盘');put('label3','新周期触发线（回撤20%）');put('label4','距触发线点数');put('label5','当前较高点回撤');put('confirmdate',d.current.confirmation_date);put('trackhigh',h?fmt(h.close)+'（'+h.date+'）':'—');put('triggerline',line==null?'—':fmt(line));put('distance',distance==null?'—':fmt(distance));put('drawdown',dd==null?'—':pct(dd));document.getElementById('progress').style.width=dd==null?'0%':Math.max(0,Math.min(100,dd/20*100))+'%';}
+put('trigger',d.next_trigger);put('updated','最近生成：'+(d.generated_at||'随最近一次自动回放更新'));put('freshness','数据截至 '+d.data_end);
 const age=(Date.now()-new Date(d.data_end+'T00:00:00Z').getTime())/86400000;
-if(age>7)put('warning','数据滞后提示：CSV最新日期为 '+d.data_end+'，距离当前已超过7天。此页面不是实时行情，需先更新原始CSV再进行最新状态判断。');
+if(age>7)put('warning','数据滞后提示：CSV最新日期为 '+d.data_end+'，距离当前已超过7天。此页面不是实时行情，请先更新原始CSV再判断最新状态。');
 }).catch(e=>{put('freshness','等待首次自动回放');put('warning',e.message+'。请查看GitHub Actions是否已成功执行。');document.getElementById('warning').classList.add('error')});
 </script></body></html>
