@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>创业板指数周期监测</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#131b2e;--line:#26334d;--muted:#9aabc5;--text:#edf3ff;--blue:#75a7ff;--green:#4bd6a0;--amber:#ffc66d;--red:#ff7b85}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172642 0,#0b1020 55%);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Microsoft YaHei",sans-serif}
+main{max-width:1080px;margin:36px auto;padding:0 20px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+h1{font-size:26px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px solid #765b2c;color:var(--amber);padding:6px 11px;border-radius:99px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:22px 0}.card{background:linear-gradient(145deg,#17233a,#111a2b);border:1px solid var(--line);border-radius:14px;padding:18px}.label{color:var(--muted);font-size:13px}.value{font-size:27px;font-weight:700;margin-top:8px;letter-spacing:.2px}.state{font-size:25px;color:var(--green)}.section{margin-top:18px}.section h2{font-size:17px;margin:0 0 12px}.twocol{display:grid;grid-template-columns:1.2fr .8fr;gap:12px}.kv{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}.kv:last-child{border:0}.kv span:first-child{color:var(--muted)}.notice{border-left:3px solid var(--amber);padding:12px 14px;background:#2a2419;border-radius:8px;color:#f6d9a7;margin-top:18px}.bar{height:8px;background:#26334d;border-radius:20px;overflow:hidden;margin:12px 0}.bar>i{display:block;height:100%;background:var(--green);width:0}.footer{margin:25px 0;color:var(--muted);font-size:12px}.error{color:var(--red)}a{color:var(--blue)}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.twocol{grid-template-columns:1fr}.value{font-size:23px}}
+</style></head>
+<body><main>
+<div class="top"><div><h1>创业板指数周期监测</h1><div class="sub">创业板指（399006）｜仅使用指数日线收盘价｜冻结规则 V1.0</div></div><div class="tag" id="freshness">正在读取回放数据…</div></div>
+<div class="grid">
+<div class="card"><div class="label">最新收盘</div><div class="value" id="close">—</div><div class="muted" id="asof">数据日期：—</div></div>
+<div class="card"><div class="label">当前周期状态</div><div class="value state" id="state">—</div><div class="muted" id="cycle">周期编号：—</div></div>
+<div class="card"><div class="label">最近确认日期</div><div class="value" id="confirm">—</div><div class="muted">正式确认需突破原反弹高点</div></div>
+<div class="card"><div class="label">确认后最高收盘</div><div class="value" id="high">—</div><div class="muted" id="highdate">日期：—</div></div>
+</div>
+<div class="twocol">
+<section class="card section"><h2>历史事件统计</h2>
+<div class="kv"><span>反弹事件</span><b id="rebounds">—</b></div><div class="kv"><span>正式确认</span><b id="confirmed">—</b></div><div class="kv"><span>谷底跌破失败</span><b id="failed">—</b></div><div class="kv"><span>达到75%恢复</span><b id="recovery">—</b></div><div class="kv"><span>历史交易日</span><b id="days">—</b></div>
+</section>
+<section class="card section"><h2>当前周期关键位置</h2><div class="kv"><span>候选谷底</span><b id="trough">—</b></div><div class="kv"><span>反弹启动</span><b id="start">—</b></div><div class="kv"><span>反弹高点</span><b id="peak">—</b></div><div class="kv"><span>回撤低点</span><b id="pullback">—</b></div><div class="kv"><span>75%恢复信号</span><b id="recoverydate">—</b></div></section>
+</div>
+<section class="card section"><h2>下一触发条件</h2><div id="trigger">—</div><div class="bar"><i id="progress"></i></div><div class="muted">本看板只展示状态机结果，不自行预测指数点位或生成买卖指令。</div></section>
+<div class="notice" id="warning">数据口径提示：看板显示的是CSV最新日期，不代表实时行情。</div>
+<div class="footer">数据文件：real_data/01_指数数据/cyb_index_daily.csv ｜ 规则：252日回撤20%、谷底反弹20%、反弹高点回撤10%、75%恢复观察、突破反弹高点确认、确认后回撤20%开启新周期。<br><span id="updated"></span> · <a href="https://github.com/jiaze860910/bigdata_fin">查看仓库</a></div>
+</main>
+<script>
+const DATA_URL='./data/latest.json';
+const fmt=x=>x==null?'—':Number(x).toLocaleString('zh-CN',{minimumFractionDigits:3,maximumFractionDigits:3});
+const put=(id,v)=>document.getElementById(id).textContent=v==null?'—':v;
+function point(p){return p?fmt(p.close)+'（'+p.date+'）':'—'}
+fetch(DATA_URL+'?v='+Date.now()).then(r=>{if(!r.ok)throw Error('尚无自动生成的回放数据');return r.json()}).then(d=>{
+put('close',fmt(d.latest_close));put('asof','数据日期：'+d.data_end);put('state',d.state);put('cycle','周期编号：'+d.cycle_no);
+put('confirm',d.current.confirmation_date||'—');
+put('high',d.current.post_confirmation_high?fmt(d.current.post_confirmation_high.close):'—');
+put('highdate','日期：'+(d.current.post_confirmation_high?.date||'—'));
+put('rebounds',d.rebound_no);put('confirmed',d.confirmed_count);put('failed',d.failed_count);put('recovery',d.recovery75_count);put('days',d.trading_days);
+put('trough',point(d.current.candidate_trough));put('start',point(d.current.rebound_start));put('peak',point(d.current.rebound_peak));put('pullback',point(d.current.pullback_low));put('recoverydate',d.current.recovery75_date||'—');
+put('trigger',d.next_trigger);put('updated','最近生成：'+(d.generated_at||'随最近一次自动回放更新'));
+put('freshness','数据截至 '+d.data_end);
+if(d.state==='确认后跟踪')document.getElementById('progress').style.width='100%';
+const age=(Date.now()-new Date(d.data_end+'T00:00:00Z').getTime())/86400000;
+if(age>7)put('warning','数据滞后提示：CSV最新日期为 '+d.data_end+'，距离当前已超过7天。此页面不是实时行情，需先更新原始CSV再进行最新状态判断。');
+}).catch(e=>{put('freshness','等待首次自动回放');put('warning',e.message+'。请查看GitHub Actions是否已成功执行。');document.getElementById('warning').classList.add('error')});
+</script></body></html>
