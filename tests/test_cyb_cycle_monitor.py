@@ -31,5 +31,21 @@ class CycleMonitorTests(unittest.TestCase):
         self.assertEqual(result["state"], "回撤修复")
         self.assertIsNone(result["current"]["recovery75_date"])
 
+
+    def test_frozen_baseline_on_real_chinext_history(self):
+        data_path = Path("real_data/01_指数数据/cyb_index_daily.csv")
+        result = cyb.run(cyb.load_rows(data_path))
+        self.assertEqual(result["data_start"], "2010-06-01")
+        self.assertEqual(result["data_end"], "2026-03-31")
+        self.assertEqual(result["trading_days"], 3843)
+        self.assertEqual(result["rebound_no"], 13)
+        self.assertEqual(result["confirmed_count"], 5)
+        self.assertEqual(result["failed_count"], 8)
+        self.assertEqual(result["recovery75_count"], 5)
+        self.assertEqual(result["state"], "确认后跟踪")
+        self.assertEqual(result["current"]["confirmation_date"], "2025-08-18")
+        self.assertEqual(result["current"]["post_confirmation_high"]["date"], "2026-01-12")
+        self.assertAlmostEqual(result["current"]["post_confirmation_high"]["close"], 3388.341, places=3)
+
 if __name__ == "__main__":
     unittest.main()
