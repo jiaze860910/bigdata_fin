@@ -17,34 +17,51 @@ API_URL = "https://push2his.eastmoney.com/api/qt/stock/kline/get"
 FIELDS = "f51,f52,f53,f54,f55,f56,f57"
 
 def fetch_bars():
+    # Tencent daily index K-line; same 399006 index, no constituent-stock data.
+    # Request the recent calendar year and retain strict overlap validation below.
+    import time
+    import random
+    symbol = "sz399006"
+    url = "https://proxy.finance.qq.com/ifzqgtimg/appstock/app/newfqkline/get"
     params = {
-        "secid": "0.399006", "fields1": "f1,f2,f3,f4,f5,f6",
-        "fields2": FIELDS, "klt": "101", "fqt": "0",
-        "beg": "20100601", "end": "20500101", "lmt": "100000",
+        "_var": "kline_dayqfq",
+        "param": f"{symbol},day,2010-01-01,{date.today().year + 1}-12-31,640,qfq",
+        "r": str(random.random()),
     }
-    url = API_URL + "?" + urllib.parse.urlencode(params)
-    req = urllib.request.Request(url, headers={
-        "User-Agent": "Mozilla/5.0 (compatible; ChiNextCycleMonitor/1.0)",
-        "Referer": "https://quote.eastmoney.com/",
-    })
-    with urllib.request.urlopen(req, timeout=40) as response:
-        payload = json.loads(response.read().decode("utf-8"))
-    if payload.get("rc") != 0 or not payload.get("data") or not payload["data"].get("klines"):
-        raise RuntimeError("Eastmoney returned no valid 399006 daily K-line data")
-    bars = {}
-    for line in payload["data"]["klines"]:
-        parts = line.split(",")
-        if len(parts) < 7:
-            continue
-        day = date.fromisoformat(parts[0])
-        bars[day] = {
-            "date": day.isoformat(), "open": float(parts[1]),
-            "high": float(parts[3]), "low": float(parts[4]),
-            "close": float(parts[2]), "volume": float(parts[5]),
-        }
-    if len(bars) < 250:
-        raise RuntimeError(f"Unexpectedly short history from Eastmoney: {len(bars)} rows")
-    return bars
+    request_url = url + "?" + urllib.parse.urlencode(params)
+    last_error = None
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(request_url, headers={
+                "User-Agent": "Mozilla/5.0 (compatible; ChiNextCycleMonitor/1.0)",
+                "Referer": "https://gu.qq.com/",
+            })
+            with urllib.request.urlopen(req, timeout=40) as response:
+                body = response.read().decode("utf-8")
+            payload_text = body[body.find("={") + 1:] if "={" in body else body
+            payload = json.loads(payload_text)
+            data = payload.get("data", {}).get(symbol, {})
+            rows = data.get("day") or data.get("qfqday") or []
+            if not rows:
+                raise RuntimeError("Tencent returned no 399006 daily K-line rows")
+            bars = {}
+            for row in rows:
+                if len(row) < 6:
+                    continue
+                day = date.fromisoformat(row[0])
+                bars[day] = {
+                    "date": day.isoformat(), "open": float(row[1]),
+                    "close": float(row[2]), "high": float(row[3]),
+                    "low": float(row[4]), "volume": float(row[5]),
+                }
+            if len(bars) < 250:
+                raise RuntimeError(f"Unexpectedly short Tencent history: {len(bars)} rows")
+            return bars
+        except Exception as exc:
+            last_error = exc
+            if attempt < 2:
+                time.sleep(2 ** attempt)
+    raise RuntimeError(f"Tencent 399006 daily data failed after 3 attempts: {last_error}")
 
 def main():
     if not CSV_PATH.exists():
@@ -74,7 +91,7 @@ def main():
             for row in additions:
                 writer.writerow({k: (row[k] if k == "date" else (f"{row[k]:.3f}" if k != "volume" else f"{row[k]:.0f}")) for k in row})
     print(json.dumps({
-        "symbol": "399006", "source": "Eastmoney daily index K-line",
+        "symbol": "399006", "source": "Tencent daily index K-line",
         "old_latest_date": old_latest.isoformat(),
         "consistency_check_date": check_day.isoformat(),
         "consistency_check_close_csv": old_close,
