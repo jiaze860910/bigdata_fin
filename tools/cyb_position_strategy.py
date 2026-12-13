@@ -72,6 +72,80 @@ def portfolio_metrics(closes, positions, one_way_cost_bps=0.0):
         "one_way_cost_bps": one_way_cost_bps,
     }
 
+def _episode_stats(daily_returns, positions, cost_bps):
+    equity = 1.0
+    peak = 1.0
+    max_dd = 0.0
+    for ret, traded in daily_returns:
+        equity *= 1.0 + ret
+        equity *= max(0.0, 1.0 - traded * cost_bps / 10000.0)
+        peak = max(peak, equity)
+        max_dd = max(max_dd, 1.0 - equity / peak)
+    return {
+        "days": len(daily_returns),
+        "return_pct": round((equity - 1.0) * 100, 2),
+        "max_drawdown_pct": round(max_dd * 100, 2),
+        "average_exposure_pct": round(sum(positions) / len(positions) * 100, 2) if positions else 0.0,
+    }
+
+def regime_analysis(history, positions, cost_bps=10):
+    """用上一交易日已知的过去252日收益率给下一日行情分类，避免前视偏差。"""
+    buckets = {"牛市": [], "震荡市": [], "熊市": []}
+    bucket_positions = {"牛市": [], "震荡市": [], "熊市": []}
+    episodes = []
+    annual = {}
+    current_regime = None
+    current_returns = []
+    current_positions = []
+    for i in range(1, len(history)):
+        prev_close = history[i-1]["close"]
+        today_close = history[i]["close"]
+        lookback = history[max(0, i-1-252)]["close"]
+        trailing_return = prev_close / lookback - 1.0 if i-1 >= 252 else 0.0
+        regime = "牛市" if trailing_return >= 0.20 else ("熊市" if trailing_return <= -0.20 else "震荡市")
+        daily_return = (today_close / prev_close - 1.0) * positions[i-1]
+        traded = abs(positions[i] - positions[i-1])
+        buckets[regime].append((daily_return, traded))
+        bucket_positions[regime].append(positions[i-1])
+        if current_regime != regime:
+            if current_returns:
+                episodes.append({"regime": current_regime, **_episode_stats(current_returns, current_positions, cost_bps)})
+            current_regime = regime
+            current_returns = []
+            current_positions = []
+        current_returns.append((daily_return, traded))
+        current_positions.append(positions[i-1])
+        year = history[i]["date"][:4]
+        annual.setdefault(year, []).append((daily_return, traded))
+    if current_returns:
+        episodes.append({"regime": current_regime, **_episode_stats(current_returns, current_positions, cost_bps)})
+    summary = {}
+    for regime in ("牛市", "震荡市", "熊市"):
+        vals = buckets[regime]
+        if not vals:
+            summary[regime] = {"days": 0, "return_pct": None, "max_drawdown_pct": None, "average_exposure_pct": None}
+        else:
+            summary[regime] = _episode_stats(vals, bucket_positions[regime], cost_bps)
+    annual_rows = []
+    for year, vals in sorted(annual.items()):
+        annual_rows.append({"year": year, **_episode_stats(vals, [positions[max(0, history.index(next(x for x in history if x["date"][:4] == year)))] ] if False else [0.0]*len(vals), cost_bps)})
+    # Annual attribution uses actual daily P&L, not a synthetic position estimate.
+    annual_rows = []
+    for year, vals in sorted(annual.items()):
+        equity = 1.0
+        for ret, traded in vals:
+            equity *= 1.0 + ret
+            equity *= max(0.0, 1.0 - traded * cost_bps / 10000.0)
+        annual_rows.append({"year": year, "return_pct": round((equity-1.0)*100, 2), "days": len(vals)})
+    return {
+        "method": "按上一交易日已知的过去252个交易日指数收益率分类：>=+20%牛市，<=-20%熊市，其余震荡市；今日策略收益按前一日收盘后仓位计算。成本为单边10bp。",
+        "cost_bps": cost_bps,
+        "regime_summary": summary,
+        "contiguous_regime_episodes": episodes,
+        "annual_returns": annual_rows,
+        "note": "牛/熊/震荡分类是可复现的机械定义，不代表官方牛熊市划分。分组收益将不连续的同类交易日合并，最大回撤仅在连续市场阶段片段内计算；请同时查看连续阶段样本。"
+    }
+
 def run_strategy(rows):
     cycle = run(rows, include_history=True)
     history = cycle["daily_history"]
@@ -98,7 +172,7 @@ def run_strategy(rows):
         "latest_post_confirmation_drawdown_pct": latest.get("post_confirmation_drawdown_pct"),
         "strategy": strategy_stats,
         "buy_and_hold_100pct": buy_hold,
-        "cost_sensitivity": cost_sensitivity,
+        "cost_sensitivity": cost_sensitivity,\n        "regime_analysis": regimes,
         "comparison_note": "仓位在收盘后确定，下一交易日生效。成本敏感性按每100%单边成交额分别扣除2/5/10/20个基点；这是综合成本假设，不等同于真实券商费率。现金收益未计入，税费及ETF跟踪误差未单独建模。回放为规则检验，不是未来收益预测。",
     }
 
