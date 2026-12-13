@@ -143,6 +143,36 @@ def regime_analysis(history, positions, cost_bps=10):
         "note": "牛/熊/震荡分类是可复现的机械定义，不代表官方牛熊市划分。分组收益将不连续的同类交易日合并，最大回撤仅在连续市场阶段片段内计算；请同时查看连续阶段样本。"
     }
 
+
+def split_period_validation(history, positions, split_year=2020):
+    """固定时间切分：开发段与后续验证段独立重置权益；验证段首日使用切分日前已知仓位。"""
+    split_index = next((i for i, row in enumerate(history) if int(row["date"][:4]) >= split_year), None)
+    if split_index is None or split_index < 1 or split_index >= len(history):
+        raise ValueError(f"历史数据不足，无法按{split_year}年切分")
+    closes = [x["close"] for x in history]
+    def period_result(start, end, label):
+        # start是该区间首个收益日，保留前一日价格与收盘后仓位作为已知初始条件。
+        px = closes[start-1:end]
+        pos = positions[start-1:end]
+        costs = [portfolio_metrics(px, pos, bps) for bps in (0, 2, 5, 10, 20)]
+        benchmark = portfolio_metrics(px, [1.0] * len(px), 0)
+        return {
+            "label": label,
+            "start": history[start]["date"],
+            "end": history[end-1]["date"],
+            "trading_days": end-start,
+            "initial_position_pct": round(pos[0]*100, 1),
+            "strategy_cost_sensitivity": costs,
+            "buy_and_hold_100pct": benchmark,
+        }
+    return {
+        "split_year": split_year,
+        "method": "按日历时间固定切分；开发段和验证段各自期初权益重置为1。验证段首日收益使用切分日前一交易日已形成的仓位，避免切分边界产生前视偏差。成本按每次单边仓位变化×费率计算。",
+        "development": period_result(1, split_index, f"开发段（至{split_year-1}年）"),
+        "validation": period_result(split_index, len(history), f"后续验证段（{split_year}年起）"),
+        "caveat": "这是固定时间切片的历史验证，不是严格独立的前瞻样本外测试：策略规则及历史结果已在完整历史区间被反复讨论和检视。验证段结果不能视为完全未触碰样本，也不代表未来收益。"
+    }
+
 def run_strategy(rows):
     cycle = run(rows, include_history=True)
     history = cycle["daily_history"]
@@ -153,6 +183,7 @@ def run_strategy(rows):
     cost_sensitivity = [portfolio_metrics(closes, positions, bps) for bps in (2, 5, 10, 20)]
     latest = history[-1]
     regimes = regime_analysis(history, positions, cost_bps=10)
+    split_validation = split_period_validation(history, positions, split_year=2020)
     return {
         "version": "Position Strategy V1.0",
         "data_start": cycle["data_start"],
@@ -172,6 +203,7 @@ def run_strategy(rows):
         "buy_and_hold_100pct": buy_hold,
         "cost_sensitivity": cost_sensitivity,
         "regime_analysis": regimes,
+        "split_validation": split_validation,
         "comparison_note": "仓位在收盘后确定，下一交易日生效。成本敏感性按每100%单边成交额分别扣除2/5/10/20个基点；这是综合成本假设，不等同于真实券商费率。现金收益未计入，税费及ETF跟踪误差未单独建模。回放为规则检验，不是未来收益预测。",
     }
 
