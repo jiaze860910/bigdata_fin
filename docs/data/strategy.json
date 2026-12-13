@@ -1,0 +1,29 @@
+{
+  "version": "Position Strategy V1.0",
+  "data_start": "2010-06-01",
+  "data_end": "2026-12-11",
+  "trading_days": 4015,
+  "cycle_state": "深跌跟踪",
+  "current_target_position_pct": 9.2,
+  "current_stage_rule": "0–30%，按谷底反弹进度线性增加；反弹达到20%时转入60%",
+  "latest_post_confirmation_drawdown_pct": null,
+  "strategy": {
+    "total_return_pct": 173.5,
+    "cagr_pct": 6.52,
+    "max_drawdown_pct": 45.57,
+    "average_exposure_pct": 53.41,
+    "position_change_count": 1221,
+    "one_way_turnover_pct": 5906.41,
+    "ending_equity": 2.735
+  },
+  "buy_and_hold_100pct": {
+    "total_return_pct": 138.07,
+    "cagr_pct": 5.6,
+    "max_drawdown_pct": 69.74,
+    "average_exposure_pct": 100.0,
+    "position_change_count": 0,
+    "one_way_turnover_pct": 0.0,
+    "ending_equity": 2.3807
+  },
+  "comparison_note": "仓位在收盘后确定，下一交易日生效；现金收益、交易费用、滑点、税费均按0处理。回放为规则检验，不是未来收益预测。"
+}
