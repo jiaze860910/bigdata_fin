@@ -39,20 +39,24 @@ def target_position(snapshot):
         return 1.0
     raise ValueError(f"未知周期阶段：{state}")
 
-def portfolio_metrics(closes, positions):
+def portfolio_metrics(closes, positions, one_way_cost_bps=0.0):
     if len(closes) != len(positions):
         raise ValueError("收盘价与仓位序列长度必须一致")
+    if one_way_cost_bps < 0:
+        raise ValueError("交易成本不能为负数")
     equity = 1.0
     peak = 1.0
     max_drawdown = 0.0
-    returns = []
     for i in range(1, len(closes)):
-        # 前一日收盘后确定的仓位，承受今日涨跌，避免使用未来信息。
+        # 前一日收盘后确定的仓位承受今日涨跌，避免使用未来信息。
         daily_return = (closes[i] / closes[i-1] - 1.0) * positions[i-1]
         equity *= 1.0 + daily_return
+        # 今日收盘按新目标仓位再平衡；成本按单边成交额×费率扣除。
+        traded_fraction = abs(positions[i] - positions[i-1])
+        transaction_cost = traded_fraction * one_way_cost_bps / 10000.0
+        equity *= max(0.0, 1.0 - transaction_cost)
         peak = max(peak, equity)
         max_drawdown = max(max_drawdown, 1.0 - equity / peak)
-        returns.append(daily_return)
     years = max((len(closes)-1) / 252.0, 1/252.0)
     cagr = equity ** (1.0 / years) - 1.0
     changes = sum(1 for i in range(1, len(positions)) if positions[i] != positions[i-1])
@@ -65,6 +69,7 @@ def portfolio_metrics(closes, positions):
         "position_change_count": changes,
         "one_way_turnover_pct": round(turnover * 100, 2),
         "ending_equity": round(equity, 4),
+        "one_way_cost_bps": one_way_cost_bps,
     }
 
 def run_strategy(rows):
@@ -74,6 +79,7 @@ def run_strategy(rows):
     positions = [target_position(x) for x in history]
     strategy_stats = portfolio_metrics(closes, positions)
     buy_hold = portfolio_metrics(closes, [1.0] * len(closes))
+    cost_sensitivity = [portfolio_metrics(closes, positions, bps) for bps in (2, 5, 10, 20)]
     latest = history[-1]
     return {
         "version": "Position Strategy V1.0",
@@ -92,7 +98,8 @@ def run_strategy(rows):
         "latest_post_confirmation_drawdown_pct": latest.get("post_confirmation_drawdown_pct"),
         "strategy": strategy_stats,
         "buy_and_hold_100pct": buy_hold,
-        "comparison_note": "仓位在收盘后确定，下一交易日生效；现金收益、交易费用、滑点、税费均按0处理。回放为规则检验，不是未来收益预测。",
+        "cost_sensitivity": cost_sensitivity,
+        "comparison_note": "仓位在收盘后确定，下一交易日生效。成本敏感性按每100%单边成交额分别扣除2/5/10/20个基点；这是综合成本假设，不等同于真实券商费率。现金收益未计入，税费及ETF跟踪误差未单独建模。回放为规则检验，不是未来收益预测。",
     }
 
 def main():
