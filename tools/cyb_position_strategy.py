@@ -14,7 +14,14 @@ def target_position(snapshot):
     if state == "深跌跟踪":
         progress = snapshot.get("rebound_progress_pct")
         progress = 0.0 if progress is None else max(0.0, min(100.0, progress))
-        return 0.30 * progress / 100.0
+        # 三档分批建仓，避免每日随价格微调导致过度换手。
+        if progress <= 0:
+            return 0.0
+        if progress < 100.0 / 3.0:
+            return 0.10
+        if progress < 200.0 / 3.0:
+            return 0.20
+        return 0.30
     if state == "超跌反弹":
         return 0.60
     if state == "回撤修复":
@@ -77,7 +84,7 @@ def run_strategy(rows):
         "current_target_position_pct": round(positions[-1] * 100, 1),
         "current_stage_rule": {
             "正常观察": "0%",
-            "深跌跟踪": "0–30%，按谷底反弹进度线性增加；反弹达到20%时转入60%",
+            "深跌跟踪": "0–30%，分三档10/20/30%建仓；反弹达到20%时转入60%",
             "超跌反弹": "60%",
             "回撤修复": "80%",
             "确认后跟踪": "回撤不足5%为100%；5/10/15%回撤阶梯降至80/60/30%；20%回撤降至0%并进入新周期",
