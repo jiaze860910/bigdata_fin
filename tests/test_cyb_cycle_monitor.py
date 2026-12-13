@@ -53,7 +53,10 @@ class CycleMonitorTests(unittest.TestCase):
     def test_position_strategy_stage_targets_and_reduction_steps(self):
         from cyb_position_strategy import target_position
         self.assertEqual(target_position({"state": "正常观察"}), 0.0)
-        self.assertEqual(target_position({"state": "深跌跟踪", "rebound_progress_pct": 50}), 0.15)
+        self.assertEqual(target_position({"state": "深跌跟踪", "rebound_progress_pct": 0}), 0.0)
+        self.assertEqual(target_position({"state": "深跌跟踪", "rebound_progress_pct": 10}), 0.10)
+        self.assertEqual(target_position({"state": "深跌跟踪", "rebound_progress_pct": 50}), 0.20)
+        self.assertEqual(target_position({"state": "深跌跟踪", "rebound_progress_pct": 90}), 0.30)
         self.assertEqual(target_position({"state": "超跌反弹"}), 0.60)
         self.assertEqual(target_position({"state": "回撤修复"}), 0.80)
         self.assertEqual(target_position({"state": "确认后跟踪", "post_confirmation_drawdown_pct": 0}), 1.0)
