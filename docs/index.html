@@ -81,6 +81,15 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <div class="advice-note" id="regimeMethod">分组收益将同类但不连续的交易日合并，不能把分组最大回撤解释为真实连续持有回撤；连续阶段样本另行列出。牛熊定义为本项目机械分类，不是官方市场划分。</div>
 </section>
 
+<section class="card section"><h2>策略冻结后的滚动稳健性检验</h2>
+<p class="section-intro">周期规则和仓位参数保持冻结，不再根据这些结果调参。逐年及每个自然年末回看近3年，统一按单边10bp成本计算。</p>
+<h3 style="font-size:15px;margin:12px 0 8px">逐自然年表现</h3>
+<div id="rollingAnnual" class="muted">读取中…</div>
+<h3 style="font-size:15px;margin:18px 0 8px">近3年滚动表现</h3>
+<div id="rollingThreeYear" class="muted">读取中…</div>
+<div class="advice-note" id="rollingMethod">窗口首个收益日使用窗口前一交易日已经形成的仓位；重叠窗口不是独立样本外验证。</div>
+</section>
+
 <section class="card section"><h2>仓位策略历史回放</h2><p class="section-intro">与100%持有创业板指数对照；收盘后形成的目标仓位从下一交易日开始生效。</p>
 <div class="grid" style="margin:10px 0"><div class="card"><div class="label">策略累计收益</div><div class="value" id="strategyReturn">—</div></div><div class="card"><div class="label">策略最大回撤</div><div class="value" id="strategyMdd">—</div></div><div class="card"><div class="label">100%持有累计收益</div><div class="value" id="holdReturn">—</div></div><div class="card"><div class="label">100%持有最大回撤</div><div class="value" id="holdMdd">—</div></div></div>
 <div class="kv"><span>策略年化收益（CAGR）</span><b id="strategyCagr">—</b></div><div class="kv"><span>平均仓位</span><b id="strategyExposure">—</b></div><div class="kv"><span>仓位调整次数</span><b id="strategyChanges">—</b></div><div class="kv"><span>单边换手累计</span><b id="strategyTurnover">—</b></div>
@@ -147,6 +156,16 @@ const bh=va.buy_and_hold_100pct||{};put('splitBenchmark','验证段100%持有：
 put('splitCaveat',(sv.method||'切分方法说明暂不可用。')+' '+(sv.caveat||''));const ra=s.regime_analysis||{};const rs=ra.regime_summary||{};
 [['牛市','regBull','regBullMeta'],['震荡市','regSide','regSideMeta'],['熊市','regBear','regBearMeta']].forEach(([k,v,m])=>{const x=rs[k]||{};put(v,x.return_pct===null||x.return_pct===undefined?'样本不足':x.return_pct+'%');put(m,(x.days??0)+'个交易日 · 平均仓位 '+(x.average_exposure_pct??'—')+'% · 最大回撤 '+(x.max_drawdown_pct??'—')+'%');});
 const ar=ra.annual_returns||[];put('annualReturns',ar.map(x=>x.year+'年：'+x.return_pct+'%（'+x.days+'日）').join('　｜　')||'暂无逐年数据');
+const roll=s.rolling_stability||{};
+const renderStability=(rows,container)=>{
+  if(!rows||!rows.length){document.getElementById(container).textContent='样本不足';return;}
+  const head='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th style="text-align:left;padding:8px;border-bottom:1px solid var(--line)">区间</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">累计收益</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">年化</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">最大回撤</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">平均仓位</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">单边换手</th></tr></thead><tbody>';
+  const body=rows.map(x=>'<tr><td style="padding:8px;border-bottom:1px solid var(--line)">'+(x.window||x.year+'年')+'<br><span class="muted">'+x.start+' 至 '+x.end+' · '+x.trading_days+'日</span></td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+x.total_return_pct+'%</td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+x.cagr_pct+'%</td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+x.max_drawdown_pct+'%</td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+x.average_exposure_pct+'%</td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+x.one_way_turnover_pct+'%</td></tr>').join('');
+  document.getElementById(container).innerHTML=head+body+'</tbody></table></div>';
+};
+renderStability(roll.annual,'rollingAnnual');
+renderStability(roll.rolling,'rollingThreeYear');
+put('rollingMethod',(roll.method||'滚动窗口计算说明暂不可用。')+' '+(roll.caveat||''));
 const ep=ra.contiguous_regime_episodes||[];put('regimeEpisodes',ep.map((x,i)=>(i+1)+'. '+x.regime+'：'+x.return_pct+'%，最大回撤 '+x.max_drawdown_pct+'%，'+x.days+'个交易日').join('； ')||'暂无连续阶段数据');
 put('regimeMethod',ra.method||'市场环境分类说明暂不可用。'+(ra.note||''));
 put('strategyAudit','回放区间：'+s.data_start+' 至 '+s.data_end+'，共 '+s.trading_days+' 个交易日。'+s.comparison_note);
