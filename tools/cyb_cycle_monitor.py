@@ -49,7 +49,7 @@ def load_rows(path: Path):
     return rows
 
 
-def run(rows):
+def run(rows, include_history=False):
     if not rows:
         raise ValueError("没有可用行情记录")
 
@@ -65,6 +65,25 @@ def run(rows):
     post_high = post_high_date = None
     events = []
     closes = []
+    daily_history = []
+
+    def record_history(day, close):
+        if not include_history:
+            return
+        rebound_progress = None
+        if state == "深跌跟踪" and trough is not None:
+            rebound_progress = max(0.0, min(100.0, ((close / trough - 1) / REBOUND_TRIGGER) * 100))
+        drawdown = None
+        if state == "确认后跟踪" and post_high is not None:
+            drawdown = max(0.0, (1 - close / post_high) * 100)
+        daily_history.append({
+            "date": day,
+            "close": round(close, 3),
+            "state": state,
+            "candidate_trough_close": round(trough, 3) if trough is not None else None,
+            "rebound_progress_pct": round(rebound_progress, 4) if rebound_progress is not None else None,
+            "post_confirmation_drawdown_pct": round(drawdown, 4) if drawdown is not None else None,
+        })
 
     def failed(day, reason):
         events.append({
@@ -111,6 +130,7 @@ def run(rows):
                 rebound_start = rebound_start_price = None
                 rebound_peak = rebound_peak_date = None
                 pullback_low = pullback_low_date = recovery75_date = None
+                record_history(day, close)
                 continue
             if close > rebound_peak:
                 rebound_peak, rebound_peak_date = close, day
@@ -127,6 +147,7 @@ def run(rows):
                 rebound_start = rebound_start_price = None
                 rebound_peak = rebound_peak_date = None
                 pullback_low = pullback_low_date = recovery75_date = None
+                record_history(day, close)
                 continue
 
             if close < pullback_low:
@@ -174,6 +195,8 @@ def run(rows):
                 post_high = post_high_date = None
                 cycle_no += 1
 
+        record_history(day, close)
+
     last_day, last_close = rows[-1]
     result = {
         "version": "V1.0",
@@ -207,6 +230,8 @@ def run(rows):
         }[state],
         "data_note": "仅使用输入CSV中的创业板指数日线收盘价；不使用成分股数据，不预测指数点位，不自动补齐缺失交易日。",
     }
+    if include_history:
+        result["daily_history"] = daily_history
     return result
 
 
