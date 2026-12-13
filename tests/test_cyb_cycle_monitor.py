@@ -74,5 +74,20 @@ class CycleMonitorTests(unittest.TestCase):
         self.assertLess(costly["ending_equity"], metrics["ending_equity"])
         self.assertEqual(costly["one_way_cost_bps"], 10)
 
+
+    def test_regime_analysis_uses_prior_data_and_has_three_buckets(self):
+        from cyb_position_strategy import regime_analysis
+        history = []
+        closes = [100.0] * 260
+        closes += [100.0 * (1.002 ** i) for i in range(1, 260)]
+        closes += [closes[-1] * (0.998 ** i) for i in range(1, 260)]
+        for i, close in enumerate(closes):
+            history.append({"date": (date(2010,1,1)+timedelta(days=i)).isoformat(), "close": close})
+        positions = [0.5] * len(history)
+        result = regime_analysis(history, positions, cost_bps=10)
+        self.assertEqual(set(result["regime_summary"]), {"牛市", "震荡市", "熊市"})
+        self.assertTrue(result["annual_returns"])
+        self.assertEqual(result["cost_bps"], 10)
+
 if __name__ == "__main__":
     unittest.main()
