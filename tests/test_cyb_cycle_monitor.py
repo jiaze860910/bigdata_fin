@@ -1,6 +1,6 @@
 import importlib.util
 import sys
-import unittest  # CI stability and regime regression suite
+import unittest  # CI stability and regime regression suite.
 from datetime import date, timedelta
 from pathlib import Path
 
