@@ -152,6 +152,7 @@ def run_strategy(rows):
     buy_hold = portfolio_metrics(closes, [1.0] * len(closes))
     cost_sensitivity = [portfolio_metrics(closes, positions, bps) for bps in (2, 5, 10, 20)]
     latest = history[-1]
+    regimes = regime_analysis(history, positions, cost_bps=10)
     return {
         "version": "Position Strategy V1.0",
         "data_start": cycle["data_start"],
