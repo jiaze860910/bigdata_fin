@@ -1,7 +1,10 @@
 import importlib.util
+import sys
 import unittest
 from datetime import date, timedelta
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 
 SPEC = importlib.util.spec_from_file_location("cyb", Path("tools/cyb_cycle_monitor.py"))
 cyb = importlib.util.module_from_spec(SPEC)
