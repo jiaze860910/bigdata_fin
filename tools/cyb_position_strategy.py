@@ -236,6 +236,7 @@ def run_strategy(rows):
     latest = history[-1]
     regimes = regime_analysis(history, positions, cost_bps=10)
     split_validation = split_period_validation(history, positions, split_year=2020)
+    rolling_stability = rolling_stability_analysis(history, positions, cost_bps=10, rolling_years=3)
     return {
         "version": "Position Strategy V1.0",
         "data_start": cycle["data_start"],
@@ -256,6 +257,7 @@ def run_strategy(rows):
         "cost_sensitivity": cost_sensitivity,
         "regime_analysis": regimes,
         "split_validation": split_validation,
+        "rolling_stability": rolling_stability,
         "comparison_note": "仓位在收盘后确定，下一交易日生效。成本敏感性按每100%单边成交额分别扣除2/5/10/20个基点；这是综合成本假设，不等同于真实券商费率。现金收益未计入，税费及ETF跟踪误差未单独建模。回放为规则检验，不是未来收益预测。",
     }
 
