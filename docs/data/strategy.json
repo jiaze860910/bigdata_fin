@@ -1625,5 +1625,148 @@
     ],
     "note": "牛/熊/震荡分类是可复现的机械定义，不代表官方牛熊市划分。分组收益将不连续的同类交易日合并，最大回撤仅在连续市场阶段片段内计算；请同时查看连续阶段样本。"
   },
+  "split_validation": {
+    "split_year": 2020,
+    "method": "按日历时间固定切分；开发段和验证段各自期初权益重置为1。验证段首日收益使用切分日前一交易日已形成的仓位，避免切分边界产生前视偏差。成本按每次单边仓位变化×费率计算。",
+    "development": {
+      "label": "开发段（至2019年）",
+      "start": "2010-06-02",
+      "end": "2019-12-31",
+      "trading_days": 2331,
+      "initial_position_pct": 0.0,
+      "strategy_cost_sensitivity": [
+        {
+          "total_return_pct": 105.85,
+          "cagr_pct": 8.12,
+          "max_drawdown_pct": 42.76,
+          "average_exposure_pct": 50.69,
+          "position_change_count": 232,
+          "one_way_turnover_pct": 3560.0,
+          "ending_equity": 2.0585,
+          "one_way_cost_bps": 0
+        },
+        {
+          "total_return_pct": 104.39,
+          "cagr_pct": 8.03,
+          "max_drawdown_pct": 42.94,
+          "average_exposure_pct": 50.69,
+          "position_change_count": 232,
+          "one_way_turnover_pct": 3560.0,
+          "ending_equity": 2.0439,
+          "one_way_cost_bps": 2
+        },
+        {
+          "total_return_pct": 102.22,
+          "cagr_pct": 7.91,
+          "max_drawdown_pct": 43.19,
+          "average_exposure_pct": 50.69,
+          "position_change_count": 232,
+          "one_way_turnover_pct": 3560.0,
+          "ending_equity": 2.0222,
+          "one_way_cost_bps": 5
+        },
+        {
+          "total_return_pct": 98.65,
+          "cagr_pct": 7.7,
+          "max_drawdown_pct": 43.62,
+          "average_exposure_pct": 50.69,
+          "position_change_count": 232,
+          "one_way_turnover_pct": 3560.0,
+          "ending_equity": 1.9865,
+          "one_way_cost_bps": 10
+        },
+        {
+          "total_return_pct": 91.7,
+          "cagr_pct": 7.29,
+          "max_drawdown_pct": 44.47,
+          "average_exposure_pct": 50.69,
+          "position_change_count": 232,
+          "one_way_turnover_pct": 3560.0,
+          "ending_equity": 1.917,
+          "one_way_cost_bps": 20
+        }
+      ],
+      "buy_and_hold_100pct": {
+        "total_return_pct": 84.76,
+        "cagr_pct": 6.86,
+        "max_drawdown_pct": 69.74,
+        "average_exposure_pct": 100.0,
+        "position_change_count": 0,
+        "one_way_turnover_pct": 0.0,
+        "ending_equity": 1.8476,
+        "one_way_cost_bps": 0
+      }
+    },
+    "validation": {
+      "label": "后续验证段（2020年起）",
+      "start": "2020-01-02",
+      "end": "2026-12-11",
+      "trading_days": 1683,
+      "initial_position_pct": 100.0,
+      "strategy_cost_sensitivity": [
+        {
+          "total_return_pct": 36.02,
+          "cagr_pct": 4.71,
+          "max_drawdown_pct": 45.06,
+          "average_exposure_pct": 60.39,
+          "position_change_count": 202,
+          "one_way_turnover_pct": 3010.0,
+          "ending_equity": 1.3602,
+          "one_way_cost_bps": 0
+        },
+        {
+          "total_return_pct": 35.2,
+          "cagr_pct": 4.62,
+          "max_drawdown_pct": 45.2,
+          "average_exposure_pct": 60.39,
+          "position_change_count": 202,
+          "one_way_turnover_pct": 3010.0,
+          "ending_equity": 1.352,
+          "one_way_cost_bps": 2
+        },
+        {
+          "total_return_pct": 33.99,
+          "cagr_pct": 4.48,
+          "max_drawdown_pct": 45.42,
+          "average_exposure_pct": 60.39,
+          "position_change_count": 202,
+          "one_way_turnover_pct": 3010.0,
+          "ending_equity": 1.3399,
+          "one_way_cost_bps": 5
+        },
+        {
+          "total_return_pct": 31.99,
+          "cagr_pct": 4.24,
+          "max_drawdown_pct": 45.79,
+          "average_exposure_pct": 60.39,
+          "position_change_count": 202,
+          "one_way_turnover_pct": 3010.0,
+          "ending_equity": 1.3199,
+          "one_way_cost_bps": 10
+        },
+        {
+          "total_return_pct": 28.07,
+          "cagr_pct": 3.77,
+          "max_drawdown_pct": 46.51,
+          "average_exposure_pct": 60.39,
+          "position_change_count": 202,
+          "one_way_turnover_pct": 3010.0,
+          "ending_equity": 1.2807,
+          "one_way_cost_bps": 20
+        }
+      ],
+      "buy_and_hold_100pct": {
+        "total_return_pct": 28.85,
+        "cagr_pct": 3.87,
+        "max_drawdown_pct": 57.05,
+        "average_exposure_pct": 100.0,
+        "position_change_count": 0,
+        "one_way_turnover_pct": 0.0,
+        "ending_equity": 1.2885,
+        "one_way_cost_bps": 0
+      }
+    },
+    "caveat": "这是固定时间切片的历史验证，不是严格独立的前瞻样本外测试：策略规则及历史结果已在完整历史区间被反复讨论和检视。验证段结果不能视为完全未触碰样本，也不代表未来收益。"
+  },
   "comparison_note": "仓位在收盘后确定，下一交易日生效。成本敏感性按每100%单边成交额分别扣除2/5/10/20个基点；这是综合成本假设，不等同于真实券商费率。现金收益未计入，税费及ETF跟踪误差未单独建模。回放为规则检验，不是未来收益预测。"
 }
