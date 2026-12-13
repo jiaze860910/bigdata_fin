@@ -12,6 +12,7 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 .flow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px;align-items:stretch}.stage{position:relative;border:1px solid var(--line);border-radius:12px;padding:13px 11px;background:#101a2d;min-height:142px}.stage:not(:last-child):after{content:"›";position:absolute;right:-10px;top:42%;z-index:2;color:var(--blue);font-size:23px;font-weight:700}.stage b{display:block;margin-bottom:5px;font-size:14px}.stage small{color:var(--muted);font-size:12px;display:block;line-height:1.5}.stage.active{border:2px solid var(--green);background:#17332f;box-shadow:0 0 0 1px #4bd6a033}.stage.active b{color:var(--green)}.stage.done{border-color:#476b83}
 .pill{display:inline-block;font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:20px;padding:2px 8px;margin-bottom:7px}.stage.active .pill{color:var(--green);border-color:#4bd6a0}
 .explain-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.explain{padding:12px;border:1px solid var(--line);border-radius:10px;background:#101a2d}.explain b{display:block;margin-bottom:4px}.explain p{margin:0;color:var(--muted);font-size:13px}
+.advice-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.advice-stage{border:1px solid var(--line);border-radius:11px;padding:13px;background:#101a2d}.advice-stage.active{border:2px solid var(--amber);background:#30291c;box-shadow:0 0 0 1px #ffc66d22}.advice-stage h3{font-size:14px;margin:0 0 8px}.advice-stage p{font-size:12px;color:var(--muted);margin:6px 0}.advice-stage .allocation{font-size:20px;font-weight:750;color:var(--amber);margin:5px 0}.advice-current{padding:12px 14px;border-left:3px solid var(--blue);background:#17243a;border-radius:8px;margin:10px 0 14px}.advice-note{font-size:12px;color:var(--muted);margin-top:12px}@media(max-width:900px){.advice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.advice-grid{grid-template-columns:1fr}}
 .notice{border-left:3px solid var(--amber);padding:12px 14px;background:#2a2419;border-radius:8px;color:#f6d9a7;margin-top:16px}.bar{height:9px;background:#26334d;border-radius:20px;overflow:hidden;margin:12px 0}.bar>i{display:block;height:100%;background:var(--green);width:0}.footer{margin:24px 0;color:var(--muted);font-size:12px}.error{color:var(--red)}a{color:var(--blue)}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.twocol{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.stage{min-height:0;padding:12px}.stage:not(:last-child):after{content:"↓";right:15px;top:auto;bottom:-18px}.explain-grid{grid-template-columns:1fr}.value{font-size:23px}}
 </style></head><body><main>
@@ -36,6 +37,19 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <div class="stage" data-stage="回撤修复"><span class="pill">阶段 4</span><b>回撤修复</b><small>观察回撤后能否恢复。达到区间恢复75%只是观察信号，突破原反弹高点才正式确认。</small></div>
 <div class="stage" data-stage="确认后跟踪"><span class="pill">阶段 5</span><b>确认后跟踪</b><small>周期已正式确认。跟踪确认后的最高收盘；从高点回撤20%，启动下一轮深跌跟踪。</small></div>
 </div></section>
+
+<section class="card section"><h2>阶段操作建议与参考仓位</h2>
+<p class="section-intro">这是辅助决策框架，不是买卖指令。系统按当前阶段自动突出对应建议。</p>
+<div class="advice-current" id="adviceCurrent">正在匹配当前阶段建议…</div>
+<div class="advice-grid" id="adviceGrid">
+<div class="advice-stage" data-advice-stage="正常观察"><h3>阶段 1｜正常观察</h3><div class="allocation">0–20%</div><p><b>操作思路：</b>以观察和底仓管理为主；等待指数出现明确深跌条件。</p><p><b>避免：</b>因短期上涨追高，或仅凭感觉提前押注周期底部。</p><p><b>调整条件：</b>回撤达到滚动252日最高收盘的20%，转入深跌跟踪后再评估。</p></div>
+<div class="advice-stage" data-advice-stage="深跌跟踪"><h3>阶段 2｜深跌跟踪</h3><div class="allocation">0–15%</div><p><b>操作思路：</b>以现金和观察为主；若主动参与，只考虑小额、分批试探，不把候选谷底当成已确认底部。</p><p><b>避免：</b>一次性重仓抄底、杠杆加仓、因创新低而不断摊平。</p><p><b>调整条件：</b>收盘价较候选谷底反弹20%，进入超跌反弹后再考虑提高参与度。</p></div>
+<div class="advice-stage" data-advice-stage="超跌反弹"><h3>阶段 3｜超跌反弹</h3><div class="allocation">10–30%</div><p><b>操作思路：</b>可考虑分批建立观察仓，优先控制单次投入；把它视为反弹交易，而非趋势反转已确认。</p><p><b>避免：</b>把快速反弹等同于新一轮主升浪，忽视反弹失败风险。</p><p><b>调整条件：</b>反弹高点回撤10%进入回撤修复；若跌破候选谷底，本轮反弹失败。</p></div>
+<div class="advice-stage" data-advice-stage="回撤修复"><h3>阶段 4｜回撤修复</h3><div class="allocation">20–40%</div><p><b>操作思路：</b>观察修复质量，可在关键位置逐步调整；75%恢复只作观察，不作为单独加仓理由。</p><p><b>避免：</b>在尚未突破原反弹高点前，把修复阶段当作正式反转。</p><p><b>调整条件：</b>收盘价重新突破原反弹最高收盘，周期正式确认后再评估仓位上限。</p></div>
+<div class="advice-stage" data-advice-stage="确认后跟踪"><h3>阶段 5｜确认后跟踪</h3><div class="allocation">30–60%</div><p><b>操作思路：</b>趋势确认后可考虑持有或分批增加；同时跟踪确认后最高收盘及回撤幅度。</p><p><b>避免：</b>因趋势确认而忽视估值、市场环境和组合集中度。</p><p><b>调整条件：</b>较确认后最高收盘回撤20%启动新一轮深跌跟踪，重新评估风险敞口。</p></div>
+</div>
+<div class="advice-note">仓位口径：占个人可投资资产组合的创业板相关资产比例，不是账户保证金比例；区间上沿不是目标仓位。默认不使用杠杆，建议分批调整并为其他资产保留配置空间。以上为通用、偏审慎的示例区间，未经过独立的仓位优化回测；个人风险承受能力、投资期限和其他持仓可能要求更低仓位。</div>
+</section>
 
 <div class="twocol">
 <section class="card section"><h2>当前阶段：关键位置</h2><p class="section-intro">下面的数字会根据当前阶段自动切换。触发价是规则计算值，不是价格预测。</p>
@@ -64,10 +78,11 @@ const fmt=x=>x==null?'—':Number(x).toLocaleString('zh-CN',{minimumFractionDigi
 const put=(id,v)=>document.getElementById(id).textContent=v==null?'—':v;
 const pct=x=>Number(x).toFixed(2)+'%';
 function markStage(state){document.querySelectorAll('.stage').forEach(el=>{el.classList.toggle('active',el.dataset.stage===state);});}
+function markAdviceStage(state){document.querySelectorAll('.advice-stage').forEach(el=>el.classList.toggle('active',el.dataset.adviceStage===state));const notes={'正常观察':'当前为正常观察：建议以观察和底仓管理为主，参考仓位0–20%。','深跌跟踪':'当前为深跌跟踪：风险仍高，建议以现金和小额试探为主，参考仓位0–15%，不要把候选谷底当成已确认底部。','超跌反弹':'当前为超跌反弹：可考虑分批参与，但反弹尚未确认趋势反转，参考仓位10–30%。','回撤修复':'当前为回撤修复：观察修复质量，75%恢复不是正式确认，参考仓位20–40%。','确认后跟踪':'当前为确认后跟踪：趋势已按规则确认，可考虑持有或分批增加，同时管理回撤，参考仓位30–60%。'};put('adviceCurrent',notes[state]||'当前阶段暂无对应建议。');}
 fetch(DATA_URL+'?v='+Date.now()).then(r=>{if(!r.ok)throw Error('尚无自动生成的回放数据');return r.json()}).then(d=>{
 put('close',fmt(d.latest_close));put('asof','数据日期：'+d.data_end);put('state',d.state);put('cycle','周期编号：'+d.cycle_no);
 put('confirm',d.current.confirmation_date||'—');put('high',d.current.post_confirmation_high?fmt(d.current.post_confirmation_high.close):'—');put('highdate','日期：'+(d.current.post_confirmation_high?.date||'—'));
-put('rebounds',d.rebound_no);put('confirmed',d.confirmed_count);put('failed',d.failed_count);put('recovery',d.recovery75_count);put('days',d.trading_days);put('range',d.data_start+' 至 '+d.data_end);markStage(d.state);
+put('rebounds',d.rebound_no);put('confirmed',d.confirmed_count);put('failed',d.failed_count);put('recovery',d.recovery75_count);put('days',d.trading_days);put('range',d.data_start+' 至 '+d.data_end);markStage(d.state);markAdviceStage(d.state);
 const h=d.current.post_confirmation_high,t=d.current.candidate_trough;
 if(d.state==='深跌跟踪'&&t){const line=Number((t.close*1.2).toFixed(3));const distance=Number((line-d.latest_close).toFixed(3));const rise=Number(((line/d.latest_close-1)*100).toFixed(2));const rebound=Number(((d.latest_close/t.close-1)*100).toFixed(2));const progress=Math.max(0,Math.min(100,rebound/20*100));put('label1','当前候选谷底');put('label2','谷底上涨20%的触发价');put('label3','距触发价点数');put('label4','还需上涨');put('label5','谷底反弹幅度 / 阈值进度');put('confirmdate',fmt(t.close)+'（'+t.date+'）');put('trackhigh',fmt(line));put('triggerline',fmt(distance)+' 点');put('distance',pct(rise));put('drawdown',pct(rebound)+' / '+progress.toFixed(1)+'%');document.getElementById('progress').style.width=progress+'%';put('progressNote','当前反弹幅度占20%触发阈值的比例；达到100%时转入“超跌反弹”。');}
 else if(d.state==='正常观察'){put('label1','观察窗口');put('label2','最近252日最高收盘');put('label3','进入深跌的参考线');put('label4','距离参考线');put('label5','当前回撤幅度');put('confirmdate','252个交易日');put('trackhigh','由历史数据计算');put('triggerline','最高收盘 × 80%');put('distance','—');put('drawdown','—');document.getElementById('progress').style.width='0%';}
