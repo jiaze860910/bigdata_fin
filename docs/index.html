@@ -54,6 +54,20 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <div class="advice-note">这是规则化示例，不是确定买卖指令。仓位按个人可投资资产组合中创业板相关资产占比计算。下方另列2/5/10/20个基点的单边交易成本压力测试；现金收益未计入，税费及ETF跟踪误差未单独建模。历史结果不能保证未来表现。</div>
 </section>
 
+<section class="card section"><h2>不同市场环境的稳定性检验</h2>
+<p class="section-intro">用上一交易日已经知道的过去252个交易日指数收益率，给下一交易日分类；牛市≥+20%，熊市≤−20%，其余为震荡市。按单边10bp成本计算。</p>
+<div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0">
+<div class="card"><div class="label">牛市阶段策略收益</div><div class="value" id="regBull">—</div><div class="muted" id="regBullMeta"></div></div>
+<div class="card"><div class="label">震荡阶段策略收益</div><div class="value" id="regSide">—</div><div class="muted" id="regSideMeta"></div></div>
+<div class="card"><div class="label">熊市阶段策略收益</div><div class="value" id="regBear">—</div><div class="muted" id="regBearMeta"></div></div>
+</div>
+<h3 style="font-size:15px;margin:16px 0 8px">逐年收益贡献（单边10bp）</h3>
+<div id="annualReturns" class="kv"><span>读取中…</span><b>—</b></div>
+<h3 style="font-size:15px;margin:16px 0 8px">连续市场阶段样本</h3>
+<div id="regimeEpisodes" class="muted">读取中…</div>
+<div class="advice-note" id="regimeMethod">分组收益将同类但不连续的交易日合并，不能把分组最大回撤解释为真实连续持有回撤；连续阶段样本另行列出。牛熊定义为本项目机械分类，不是官方市场划分。</div>
+</section>
+
 <section class="card section"><h2>仓位策略历史回放</h2><p class="section-intro">与100%持有创业板指数对照；收盘后形成的目标仓位从下一交易日开始生效。</p>
 <div class="grid" style="margin:10px 0"><div class="card"><div class="label">策略累计收益</div><div class="value" id="strategyReturn">—</div></div><div class="card"><div class="label">策略最大回撤</div><div class="value" id="strategyMdd">—</div></div><div class="card"><div class="label">100%持有累计收益</div><div class="value" id="holdReturn">—</div></div><div class="card"><div class="label">100%持有最大回撤</div><div class="value" id="holdMdd">—</div></div></div>
 <div class="kv"><span>策略年化收益（CAGR）</span><b id="strategyCagr">—</b></div><div class="kv"><span>平均仓位</span><b id="strategyExposure">—</b></div><div class="kv"><span>仓位调整次数</span><b id="strategyChanges">—</b></div><div class="kv"><span>单边换手累计</span><b id="strategyTurnover">—</b></div>
@@ -111,6 +125,11 @@ fetch('./data/strategy.json?v='+Date.now()).then(r=>{if(!r.ok)throw Error('仓�
 put('strategyPosition',s.current_target_position_pct+'%');put('strategyRule',s.current_stage_rule);
 put('strategyReturn',s.strategy.total_return_pct+'%');put('strategyMdd',s.strategy.max_drawdown_pct+'%');put('holdReturn',s.buy_and_hold_100pct.total_return_pct+'%');put('holdMdd',s.buy_and_hold_100pct.max_drawdown_pct+'%');put('strategyCagr',s.strategy.cagr_pct+'%');put('strategyExposure',s.strategy.average_exposure_pct+'%');put('strategyChanges',s.strategy.position_change_count+' 次');put('strategyTurnover',s.strategy.one_way_turnover_pct+'%');
 (s.cost_sensitivity||[]).forEach(x=>put('cost'+x.one_way_cost_bps,x.total_return_pct+'% 累计 / '+x.cagr_pct+'% 年化 / '+x.max_drawdown_pct+'% 最大回撤'));
+const ra=s.regime_analysis||{};const rs=ra.regime_summary||{};
+[['牛市','regBull','regBullMeta'],['震荡市','regSide','regSideMeta'],['熊市','regBear','regBearMeta']].forEach(([k,v,m])=>{const x=rs[k]||{};put(v,x.return_pct===null||x.return_pct===undefined?'样本不足':x.return_pct+'%');put(m,(x.days??0)+'个交易日 · 平均仓位 '+(x.average_exposure_pct??'—')+'% · 最大回撤 '+(x.max_drawdown_pct??'—')+'%');});
+const ar=ra.annual_returns||[];put('annualReturns',ar.map(x=>x.year+'年：'+x.return_pct+'%（'+x.days+'日）').join('　｜　')||'暂无逐年数据');
+const ep=ra.contiguous_regime_episodes||[];put('regimeEpisodes',ep.map((x,i)=>(i+1)+'. '+x.regime+'：'+x.return_pct+'%，最大回撤 '+x.max_drawdown_pct+'%，'+x.days+'个交易日').join('； ')||'暂无连续阶段数据');
+put('regimeMethod',ra.method||'市场环境分类说明暂不可用。'+(ra.note||''));
 put('strategyAudit','回放区间：'+s.data_start+' 至 '+s.data_end+'，共 '+s.trading_days+' 个交易日。'+s.comparison_note);
 }).catch(e=>{put('strategyPosition','暂不可用');put('strategyRule',e.message);put('strategyAudit',e.message+'；请检查GitHub Actions是否成功。');});
 
