@@ -59,17 +59,17 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <div class="kv"><span>策略年化收益（CAGR）</span><b id="strategyCagr">—</b></div><div class="kv"><span>平均仓位</span><b id="strategyExposure">—</b></div><div class="kv"><span>仓位调整次数</span><b id="strategyChanges">—</b></div><div class="kv"><span>单边换手累计</span><b id="strategyTurnover">—</b></div><div class="advice-note" id="strategyAudit">历史回放数据读取中…</div>
 </section>
 
-<section class="card section"><h2>阶段操作建议与参考仓位</h2>
-<p class="section-intro">这是辅助决策框架，不是买卖指令。系统按当前阶段自动突出对应建议。</p>
+<section class="card section"><h2>各阶段执行要点（与上方仓位路径一致）</h2>
+<p class="section-intro">本区只解释各阶段如何执行；具体目标仓位以“建仓与减仓路径”为准。系统按当前阶段自动突出对应建议。</p>
 <div class="advice-current" id="adviceCurrent">正在匹配当前阶段建议…</div>
 <div class="advice-grid" id="adviceGrid">
-<div class="advice-stage" data-advice-stage="正常观察"><h3>阶段 1｜正常观察</h3><div class="allocation">0–20%</div><p><b>操作思路：</b>以观察和底仓管理为主；等待指数出现明确深跌条件。</p><p><b>避免：</b>因短期上涨追高，或仅凭感觉提前押注周期底部。</p><p><b>调整条件：</b>回撤达到滚动252日最高收盘的20%，转入深跌跟踪后再评估。</p></div>
-<div class="advice-stage" data-advice-stage="深跌跟踪"><h3>阶段 2｜深跌跟踪</h3><div class="allocation">0–15%</div><p><b>操作思路：</b>以现金和观察为主；若主动参与，只考虑小额、分批试探，不把候选谷底当成已确认底部。</p><p><b>避免：</b>一次性重仓抄底、杠杆加仓、因创新低而不断摊平。</p><p><b>调整条件：</b>收盘价较候选谷底反弹20%，进入超跌反弹后再考虑提高参与度。</p></div>
-<div class="advice-stage" data-advice-stage="超跌反弹"><h3>阶段 3｜超跌反弹</h3><div class="allocation">10–30%</div><p><b>操作思路：</b>可考虑分批建立观察仓，优先控制单次投入；把它视为反弹交易，而非趋势反转已确认。</p><p><b>避免：</b>把快速反弹等同于新一轮主升浪，忽视反弹失败风险。</p><p><b>调整条件：</b>反弹高点回撤10%进入回撤修复；若跌破候选谷底，本轮反弹失败。</p></div>
-<div class="advice-stage" data-advice-stage="回撤修复"><h3>阶段 4｜回撤修复</h3><div class="allocation">20–40%</div><p><b>操作思路：</b>观察修复质量，可在关键位置逐步调整；75%恢复只作观察，不作为单独加仓理由。</p><p><b>避免：</b>在尚未突破原反弹高点前，把修复阶段当作正式反转。</p><p><b>调整条件：</b>收盘价重新突破原反弹最高收盘，周期正式确认后再评估仓位上限。</p></div>
-<div class="advice-stage" data-advice-stage="确认后跟踪"><h3>阶段 5｜确认后跟踪</h3><div class="allocation">30–60%</div><p><b>操作思路：</b>趋势确认后可考虑持有或分批增加；同时跟踪确认后最高收盘及回撤幅度。</p><p><b>避免：</b>因趋势确认而忽视估值、市场环境和组合集中度。</p><p><b>调整条件：</b>较确认后最高收盘回撤20%启动新一轮深跌跟踪，重新评估风险敞口。</p></div>
+<div class="advice-stage" data-advice-stage="正常观察"><h3>阶段 1｜正常观察</h3><div class="allocation">0%</div><p><b>操作思路：</b>以观察和底仓管理为主；等待指数出现明确深跌条件。</p><p><b>避免：</b>因短期上涨追高，或仅凭感觉提前押注周期底部。</p><p><b>调整条件：</b>回撤达到滚动252日最高收盘的20%，转入深跌跟踪后再评估。</p></div>
+<div class="advice-stage" data-advice-stage="深跌跟踪"><h3>阶段 2｜深跌跟踪</h3><div class="allocation">0–30%</div><p><b>操作思路：</b>以现金和观察为主；若主动参与，只考虑小额、分批试探，不把候选谷底当成已确认底部。</p><p><b>避免：</b>一次性重仓抄底、杠杆加仓、因创新低而不断摊平。</p><p><b>调整条件：</b>收盘价较候选谷底反弹20%，进入超跌反弹后再考虑提高参与度。</p></div>
+<div class="advice-stage" data-advice-stage="超跌反弹"><h3>阶段 3｜超跌反弹</h3><div class="allocation">60%</div><p><b>操作思路：</b>可考虑分批建立观察仓，优先控制单次投入；把它视为反弹交易，而非趋势反转已确认。</p><p><b>避免：</b>把快速反弹等同于新一轮主升浪，忽视反弹失败风险。</p><p><b>调整条件：</b>反弹高点回撤10%进入回撤修复；若跌破候选谷底，本轮反弹失败。</p></div>
+<div class="advice-stage" data-advice-stage="回撤修复"><h3>阶段 4｜回撤修复</h3><div class="allocation">80%</div><p><b>操作思路：</b>观察修复质量，可在关键位置逐步调整；75%恢复只作观察，不作为单独加仓理由。</p><p><b>避免：</b>在尚未突破原反弹高点前，把修复阶段当作正式反转。</p><p><b>调整条件：</b>收盘价重新突破原反弹最高收盘，周期正式确认后再评估仓位上限。</p></div>
+<div class="advice-stage" data-advice-stage="确认后跟踪"><h3>阶段 5｜确认后跟踪</h3><div class="allocation">100%</div><p><b>操作思路：</b>趋势确认后可考虑持有或分批增加；同时跟踪确认后最高收盘及回撤幅度。</p><p><b>避免：</b>因趋势确认而忽视估值、市场环境和组合集中度。</p><p><b>调整条件：</b>较确认后最高收盘回撤20%启动新一轮深跌跟踪，重新评估风险敞口。</p></div>
 </div>
-<div class="advice-note">仓位口径：占个人可投资资产组合的创业板相关资产比例，不是账户保证金比例；区间上沿不是目标仓位。默认不使用杠杆，建议分批调整并为其他资产保留配置空间。以上为通用、偏审慎的示例区间，未经过独立的仓位优化回测；个人风险承受能力、投资期限和其他持仓可能要求更低仓位。</div>
+<div class="advice-note">仓位口径：占个人可投资资产组合的创业板相关资产比例，不是账户保证金比例。默认不使用杠杆，建议分批调整并为其他资产保留配置空间。历史回放未计现金收益、交易费用、滑点和税费；个人风险承受能力、投资期限和其他持仓可能要求更低仓位。</div>
 </section>
 
 <div class="twocol">
@@ -99,7 +99,7 @@ const fmt=x=>x==null?'—':Number(x).toLocaleString('zh-CN',{minimumFractionDigi
 const put=(id,v)=>document.getElementById(id).textContent=v==null?'—':v;
 const pct=x=>Number(x).toFixed(2)+'%';
 function markStage(state){document.querySelectorAll('.stage').forEach(el=>{el.classList.toggle('active',el.dataset.stage===state);});}
-function markAdviceStage(state){document.querySelectorAll('.advice-stage').forEach(el=>el.classList.toggle('active',el.dataset.adviceStage===state));const notes={'正常观察':'当前为正常观察：建议以观察和底仓管理为主，参考仓位0–20%。','深跌跟踪':'当前为深跌跟踪：风险仍高，建议以现金和小额试探为主，参考仓位0–15%，不要把候选谷底当成已确认底部。','超跌反弹':'当前为超跌反弹：可考虑分批参与，但反弹尚未确认趋势反转，参考仓位10–30%。','回撤修复':'当前为回撤修复：观察修复质量，75%恢复不是正式确认，参考仓位20–40%。','确认后跟踪':'当前为确认后跟踪：趋势已按规则确认，可考虑持有或分批增加，同时管理回撤，参考仓位30–60%。'};put('adviceCurrent',notes[state]||'当前阶段暂无对应建议。');}
+function markAdviceStage(state){document.querySelectorAll('.advice-stage').forEach(el=>el.classList.toggle('active',el.dataset.adviceStage===state));const notes={'正常观察':'当前为正常观察：暂不配置创业板仓位，等待深跌信号。参考目标仓位0%。','深跌跟踪':'当前为深跌跟踪：按反弹进度分三档建立10%/20%/30%仓位，不把候选谷底当成已确认底部。','超跌反弹':'当前为超跌反弹：目标仓位60%；反弹仍未正式确认，保留风险控制。','回撤修复':'当前为回撤修复：目标仓位80%；75%恢复不是正式确认，仍需突破原反弹高点。','确认后跟踪':'当前为确认后跟踪：正式确认后目标仓位100%；从确认后高点回撤5%/10%/15%/20%时，依次降至80%/60%/30%/0%。'};put('adviceCurrent',notes[state]||'当前阶段暂无对应建议。');}
 
 fetch('./data/strategy.json?v='+Date.now()).then(r=>{if(!r.ok)throw Error('仓位策略回放数据尚未发布');return r.json()}).then(s=>{
 put('strategyPosition',s.current_target_position_pct+'%');put('strategyRule',s.current_stage_rule);
