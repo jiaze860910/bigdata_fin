@@ -38,6 +38,27 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <div class="stage" data-stage="确认后跟踪"><span class="pill">阶段 5</span><b>确认后跟踪</b><small>周期已正式确认。跟踪确认后的最高收盘；从高点回撤20%，启动下一轮深跌跟踪。</small></div>
 </div></section>
 
+<section class="card section"><h2>建仓与减仓路径（独立仓位策略）</h2>
+<p class="section-intro">按收盘信号计算目标仓位，信号在当日收盘后产生、下一交易日生效。五阶段周期识别规则保持不变。</p>
+<div class="flow" style="grid-template-columns:repeat(5,minmax(0,1fr))">
+<div class="stage"><span class="pill">阶段 1</span><b>正常观察</b><small>0%：保留现金，等待深跌信号。</small></div>
+<div class="stage"><span class="pill">阶段 2</span><b>深跌跟踪</b><small>0–30%：按候选谷底反弹进度线性加仓；达到+20%转入下一阶段。</small></div>
+<div class="stage"><span class="pill">阶段 3</span><b>超跌反弹</b><small>60%：反弹信号成立，建立主要仓位，但仍未正式确认。</small></div>
+<div class="stage"><span class="pill">阶段 4</span><b>回撤修复</b><small>80%：进入修复观察，75%恢复不是正式确认。</small></div>
+<div class="stage"><span class="pill">阶段 5</span><b>确认后跟踪</b><small>100%：正式突破原反弹高点后达到满仓；随后按高点回撤阶梯减仓。</small></div>
+</div>
+<div class="twocol" style="margin-top:12px">
+<div class="explain"><b>满仓后的减仓阶梯</b><p>从确认后最高收盘价回撤不足5%：100%；达到5%：80%；达到10%：60%；达到15%：30%；达到20%：0%，同时原周期规则启动新一轮深跌跟踪。</p></div>
+<div class="explain"><b>当前策略目标仓位</b><div class="value" id="strategyPosition">读取中…</div><p id="strategyRule">策略规则加载中…</p></div>
+</div>
+<div class="advice-note">这是规则化示例，不是确定买卖指令。仓位按个人可投资资产组合中创业板相关资产占比计算。回放不计现金收益、费用、滑点和税费；未考虑ETF跟踪误差。历史结果不能保证未来表现。</div>
+</section>
+
+<section class="card section"><h2>仓位策略历史回放</h2><p class="section-intro">与100%持有创业板指数对照；收盘后形成的目标仓位从下一交易日开始生效。</p>
+<div class="grid" style="margin:10px 0"><div class="card"><div class="label">策略累计收益</div><div class="value" id="strategyReturn">—</div></div><div class="card"><div class="label">策略最大回撤</div><div class="value" id="strategyMdd">—</div></div><div class="card"><div class="label">100%持有累计收益</div><div class="value" id="holdReturn">—</div></div><div class="card"><div class="label">100%持有最大回撤</div><div class="value" id="holdMdd">—</div></div></div>
+<div class="kv"><span>策略年化收益（CAGR）</span><b id="strategyCagr">—</b></div><div class="kv"><span>平均仓位</span><b id="strategyExposure">—</b></div><div class="kv"><span>仓位调整次数</span><b id="strategyChanges">—</b></div><div class="kv"><span>单边换手累计</span><b id="strategyTurnover">—</b></div><div class="advice-note" id="strategyAudit">历史回放数据读取中…</div>
+</section>
+
 <section class="card section"><h2>阶段操作建议与参考仓位</h2>
 <p class="section-intro">这是辅助决策框架，不是买卖指令。系统按当前阶段自动突出对应建议。</p>
 <div class="advice-current" id="adviceCurrent">正在匹配当前阶段建议…</div>
@@ -79,6 +100,12 @@ const put=(id,v)=>document.getElementById(id).textContent=v==null?'—':v;
 const pct=x=>Number(x).toFixed(2)+'%';
 function markStage(state){document.querySelectorAll('.stage').forEach(el=>{el.classList.toggle('active',el.dataset.stage===state);});}
 function markAdviceStage(state){document.querySelectorAll('.advice-stage').forEach(el=>el.classList.toggle('active',el.dataset.adviceStage===state));const notes={'正常观察':'当前为正常观察：建议以观察和底仓管理为主，参考仓位0–20%。','深跌跟踪':'当前为深跌跟踪：风险仍高，建议以现金和小额试探为主，参考仓位0–15%，不要把候选谷底当成已确认底部。','超跌反弹':'当前为超跌反弹：可考虑分批参与，但反弹尚未确认趋势反转，参考仓位10–30%。','回撤修复':'当前为回撤修复：观察修复质量，75%恢复不是正式确认，参考仓位20–40%。','确认后跟踪':'当前为确认后跟踪：趋势已按规则确认，可考虑持有或分批增加，同时管理回撤，参考仓位30–60%。'};put('adviceCurrent',notes[state]||'当前阶段暂无对应建议。');}
+
+fetch('./data/strategy.json?v='+Date.now()).then(r=>{if(!r.ok)throw Error('仓位策略回放数据尚未发布');return r.json()}).then(s=>{
+put('strategyPosition',s.current_target_position_pct+'%');put('strategyRule',s.current_stage_rule);
+put('strategyReturn',s.strategy.total_return_pct+'%');put('strategyMdd',s.strategy.max_drawdown_pct+'%');put('holdReturn',s.buy_and_hold_100pct.total_return_pct+'%');put('holdMdd',s.buy_and_hold_100pct.max_drawdown_pct+'%');put('strategyCagr',s.strategy.cagr_pct+'%');put('strategyExposure',s.strategy.average_exposure_pct+'%');put('strategyChanges',s.strategy.position_change_count+' 次');put('strategyTurnover',s.strategy.one_way_turnover_pct+'%');put('strategyAudit','回放区间：'+s.data_start+' 至 '+s.data_end+'，共 '+s.trading_days+' 个交易日。'+s.comparison_note);
+}).catch(e=>{put('strategyPosition','暂不可用');put('strategyRule',e.message);put('strategyAudit',e.message+'；请检查GitHub Actions是否成功。');});
+
 fetch(DATA_URL+'?v='+Date.now()).then(r=>{if(!r.ok)throw Error('尚无自动生成的回放数据');return r.json()}).then(d=>{
 put('close',fmt(d.latest_close));put('asof','数据日期：'+d.data_end);put('state',d.state);put('cycle','周期编号：'+d.cycle_no);
 put('confirm',d.current.confirmation_date||'—');put('high',d.current.post_confirmation_high?fmt(d.current.post_confirmation_high.close):'—');put('highdate','日期：'+(d.current.post_confirmation_high?.date||'—'));
