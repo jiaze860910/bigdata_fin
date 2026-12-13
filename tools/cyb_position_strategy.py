@@ -169,7 +169,8 @@ def run_strategy(rows):
         "latest_post_confirmation_drawdown_pct": latest.get("post_confirmation_drawdown_pct"),
         "strategy": strategy_stats,
         "buy_and_hold_100pct": buy_hold,
-        "cost_sensitivity": cost_sensitivity,\n        "regime_analysis": regimes,
+        "cost_sensitivity": cost_sensitivity,
+        "regime_analysis": regimes,
         "comparison_note": "仓位在收盘后确定，下一交易日生效。成本敏感性按每100%单边成交额分别扣除2/5/10/20个基点；这是综合成本假设，不等同于真实券商费率。现金收益未计入，税费及ETF跟踪误差未单独建模。回放为规则检验，不是未来收益预测。",
     }
 
