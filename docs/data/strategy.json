@@ -14,7 +14,8 @@
     "average_exposure_pct": 54.74,
     "position_change_count": 434,
     "one_way_turnover_pct": 6570.0,
-    "ending_equity": 2.8
+    "ending_equity": 2.8,
+    "one_way_cost_bps": 0.0
   },
   "buy_and_hold_100pct": {
     "total_return_pct": 138.07,
@@ -23,7 +24,50 @@
     "average_exposure_pct": 100.0,
     "position_change_count": 0,
     "one_way_turnover_pct": 0.0,
-    "ending_equity": 2.3807
+    "ending_equity": 2.3807,
+    "one_way_cost_bps": 0.0
   },
-  "comparison_note": "仓位在收盘后确定，下一交易日生效；现金收益、交易费用、滑点、税费均按0处理。回放为规则检验，不是未来收益预测。"
+  "cost_sensitivity": [
+    {
+      "total_return_pct": 176.35,
+      "cagr_pct": 6.59,
+      "max_drawdown_pct": 45.2,
+      "average_exposure_pct": 54.74,
+      "position_change_count": 434,
+      "one_way_turnover_pct": 6570.0,
+      "ending_equity": 2.7635,
+      "one_way_cost_bps": 2
+    },
+    {
+      "total_return_pct": 170.95,
+      "cagr_pct": 6.46,
+      "max_drawdown_pct": 45.42,
+      "average_exposure_pct": 54.74,
+      "position_change_count": 434,
+      "one_way_turnover_pct": 6570.0,
+      "ending_equity": 2.7095,
+      "one_way_cost_bps": 5
+    },
+    {
+      "total_return_pct": 162.2,
+      "cagr_pct": 6.24,
+      "max_drawdown_pct": 45.79,
+      "average_exposure_pct": 54.74,
+      "position_change_count": 434,
+      "one_way_turnover_pct": 6570.0,
+      "ending_equity": 2.622,
+      "one_way_cost_bps": 10
+    },
+    {
+      "total_return_pct": 145.52,
+      "cagr_pct": 5.8,
+      "max_drawdown_pct": 46.51,
+      "average_exposure_pct": 54.74,
+      "position_change_count": 434,
+      "one_way_turnover_pct": 6570.0,
+      "ending_equity": 2.4552,
+      "one_way_cost_bps": 20
+    }
+  ],
+  "comparison_note": "仓位在收盘后确定，下一交易日生效。成本敏感性按每100%单边成交额分别扣除2/5/10/20个基点；这是综合成本假设，不等同于真实券商费率。现金收益未计入，税费及ETF跟踪误差未单独建模。回放为规则检验，不是未来收益预测。"
 }
