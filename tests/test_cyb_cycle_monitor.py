@@ -1,6 +1,6 @@
 import importlib.util
 import sys
-import unittest
+import unittest  # CI stability regression suite
 from datetime import date, timedelta
 from pathlib import Path
 
