@@ -107,5 +107,25 @@ class CycleMonitorTests(unittest.TestCase):
         self.assertEqual(validation["strategy_cost_sensitivity"][3]["one_way_cost_bps"], 10)
         self.assertIn("不是严格独立", result["caveat"])
 
+
+    def test_rolling_stability_annual_and_three_year_windows(self):
+        from cyb_position_strategy import rolling_stability_analysis
+        history = [
+            {"date":"2019-12-30","close":100.0},
+            {"date":"2019-12-31","close":100.0},
+            {"date":"2020-01-02","close":110.0},
+            {"date":"2020-12-31","close":121.0},
+            {"date":"2021-12-31","close":110.0},
+            {"date":"2022-12-30","close":121.0},
+        ]
+        positions = [0.0, 1.0, 1.0, 0.5, 0.5, 1.0]
+        result = rolling_stability_analysis(history, positions, cost_bps=10, rolling_years=3)
+        self.assertEqual([x["year"] for x in result["annual"]], [2019, 2020, 2021, 2022])
+        self.assertEqual(result["rolling"][-1]["window"], "2020-2022")
+        self.assertEqual(result["rolling"][-1]["start"], "2020-01-02")
+        self.assertEqual(result["rolling"][-1]["cost_bps"], 10)
+        self.assertGreaterEqual(result["rolling"][-1]["max_drawdown_pct"], 0)
+        self.assertIn("不是独立样本外", result["caveat"])
+
 if __name__ == "__main__":
     unittest.main()
