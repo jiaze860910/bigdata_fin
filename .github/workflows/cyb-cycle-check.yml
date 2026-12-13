@@ -12,6 +12,9 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '30 8 * * 1-5'
+concurrency:
+  group: cyb-pages-deploy
+  cancel-in-progress: true
 permissions:
   contents: write
   pages: write
@@ -36,8 +39,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add real_data/01_指数数据/cyb_index_daily.csv
-          git diff --cached --quiet || git commit -m "Update ChiNext index daily data"
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "Update ChiNext index daily data"
+            git push
+          fi
       - name: Unit tests
         run: python -m unittest discover -s tests -v
       - name: Real historical replay
@@ -55,8 +60,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/data/latest.json docs/data/strategy.json
-          git diff --cached --quiet || git commit -m "Update ChiNext cycle dashboard data"
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "Update ChiNext cycle dashboard data"
+            git push
+          fi
       - name: Configure GitHub Pages
         uses: actions/configure-pages@v5
       - name: Upload dashboard site
