@@ -70,6 +70,9 @@ class CycleMonitorTests(unittest.TestCase):
         metrics = portfolio_metrics([100, 110, 100], [0.0, 1.0, 0.5])
         # Day 2 uses day-1 0% exposure; day 3 uses day-2 100% exposure.
         self.assertAlmostEqual(metrics["ending_equity"], 0.9091, places=4)
+        costly = portfolio_metrics([100, 110, 100], [0.0, 1.0, 0.5], one_way_cost_bps=10)
+        self.assertLess(costly["ending_equity"], metrics["ending_equity"])
+        self.assertEqual(costly["one_way_cost_bps"], 10)
 
 if __name__ == "__main__":
     unittest.main()
