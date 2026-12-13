@@ -69,5 +69,1561 @@
       "one_way_cost_bps": 20
     }
   ],
+  "regime_analysis": {
+    "method": "按上一交易日已知的过去252个交易日指数收益率分类：>=+20%牛市，<=-20%熊市，其余震荡市；今日策略收益按前一日收盘后仓位计算。成本为单边10bp。",
+    "cost_bps": 10,
+    "regime_summary": {
+      "牛市": {
+        "days": 1453,
+        "return_pct": 268.97,
+        "max_drawdown_pct": 36.86,
+        "average_exposure_pct": 70.91
+      },
+      "震荡市": {
+        "days": 1741,
+        "return_pct": -18.85,
+        "max_drawdown_pct": 45.44,
+        "average_exposure_pct": 45.27
+      },
+      "熊市": {
+        "days": 820,
+        "return_pct": -12.43,
+        "max_drawdown_pct": 19.62,
+        "average_exposure_pct": 46.27
+      }
+    },
+    "contiguous_regime_episodes": [
+      {
+        "regime": "震荡市",
+        "days": 253,
+        "return_pct": 0.0,
+        "max_drawdown_pct": 0.0,
+        "average_exposure_pct": 0.0
+      },
+      {
+        "regime": "熊市",
+        "days": 9,
+        "return_pct": 0.51,
+        "max_drawdown_pct": 0.09,
+        "average_exposure_pct": 8.89
+      },
+      {
+        "regime": "震荡市",
+        "days": 61,
+        "return_pct": -6.04,
+        "max_drawdown_pct": 8.57,
+        "average_exposure_pct": 56.07
+      },
+      {
+        "regime": "熊市",
+        "days": 3,
+        "return_pct": -3.91,
+        "max_drawdown_pct": 3.91,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 30,
+        "return_pct": -0.92,
+        "max_drawdown_pct": 3.39,
+        "average_exposure_pct": 21.0
+      },
+      {
+        "regime": "熊市",
+        "days": 126,
+        "return_pct": -8.82,
+        "max_drawdown_pct": 14.46,
+        "average_exposure_pct": 51.35
+      },
+      {
+        "regime": "震荡市",
+        "days": 33,
+        "return_pct": -3.27,
+        "max_drawdown_pct": 6.55,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "熊市",
+        "days": 15,
+        "return_pct": 4.48,
+        "max_drawdown_pct": 3.64,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 4,
+        "return_pct": -0.9,
+        "max_drawdown_pct": 1.68,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "熊市",
+        "days": 6,
+        "return_pct": 2.34,
+        "max_drawdown_pct": 1.66,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 4,
+        "return_pct": -2.82,
+        "max_drawdown_pct": 2.99,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "熊市",
+        "days": 9,
+        "return_pct": 4.09,
+        "max_drawdown_pct": 2.59,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 2,
+        "return_pct": 0.24,
+        "max_drawdown_pct": 0.06,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "熊市",
+        "days": 1,
+        "return_pct": 0.08,
+        "max_drawdown_pct": 0.0,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 3,
+        "return_pct": -4.04,
+        "max_drawdown_pct": 4.04,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "熊市",
+        "days": 1,
+        "return_pct": -0.06,
+        "max_drawdown_pct": 0.06,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 2,
+        "return_pct": -1.87,
+        "max_drawdown_pct": 2.37,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "熊市",
+        "days": 7,
+        "return_pct": -1.79,
+        "max_drawdown_pct": 5.14,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 25,
+        "return_pct": -1.62,
+        "max_drawdown_pct": 5.73,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "熊市",
+        "days": 25,
+        "return_pct": -6.94,
+        "max_drawdown_pct": 7.48,
+        "average_exposure_pct": 41.2
+      },
+      {
+        "regime": "震荡市",
+        "days": 28,
+        "return_pct": 9.02,
+        "max_drawdown_pct": 2.64,
+        "average_exposure_pct": 47.5
+      },
+      {
+        "regime": "牛市",
+        "days": 1,
+        "return_pct": -0.61,
+        "max_drawdown_pct": 0.61,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 1,
+        "return_pct": -0.59,
+        "max_drawdown_pct": 0.59,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "牛市",
+        "days": 2,
+        "return_pct": -0.31,
+        "max_drawdown_pct": 0.8,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 2,
+        "return_pct": 1.5,
+        "max_drawdown_pct": 0.0,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "牛市",
+        "days": 4,
+        "return_pct": 2.16,
+        "max_drawdown_pct": 1.12,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 1,
+        "return_pct": 2.28,
+        "max_drawdown_pct": 0.0,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "牛市",
+        "days": 4,
+        "return_pct": 0.03,
+        "max_drawdown_pct": 0.85,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 3,
+        "return_pct": 2.37,
+        "max_drawdown_pct": 0.36,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "牛市",
+        "days": 4,
+        "return_pct": -0.48,
+        "max_drawdown_pct": 1.7,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 26,
+        "return_pct": -2.08,
+        "max_drawdown_pct": 3.25,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "牛市",
+        "days": 308,
+        "return_pct": 32.33,
+        "max_drawdown_pct": 16.12,
+        "average_exposure_pct": 68.54
+      },
+      {
+        "regime": "震荡市",
+        "days": 6,
+        "return_pct": 0.61,
+        "max_drawdown_pct": 0.16,
+        "average_exposure_pct": 15.0
+      },
+      {
+        "regime": "牛市",
+        "days": 1,
+        "return_pct": -0.28,
+        "max_drawdown_pct": 0.28,
+        "average_exposure_pct": 20.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 5,
+        "return_pct": 0.77,
+        "max_drawdown_pct": 0.05,
+        "average_exposure_pct": 20.0
+      },
+      {
+        "regime": "牛市",
+        "days": 3,
+        "return_pct": -0.01,
+        "max_drawdown_pct": 0.3,
+        "average_exposure_pct": 26.67
+      },
+      {
+        "regime": "震荡市",
+        "days": 4,
+        "return_pct": 1.05,
+        "max_drawdown_pct": 0.06,
+        "average_exposure_pct": 25.0
+      },
+      {
+        "regime": "牛市",
+        "days": 5,
+        "return_pct": -0.52,
+        "max_drawdown_pct": 1.04,
+        "average_exposure_pct": 30.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 1,
+        "return_pct": 0.2,
+        "max_drawdown_pct": 0.0,
+        "average_exposure_pct": 30.0
+      },
+      {
+        "regime": "牛市",
+        "days": 8,
+        "return_pct": 1.84,
+        "max_drawdown_pct": 0.35,
+        "average_exposure_pct": 41.25
+      },
+      {
+        "regime": "震荡市",
+        "days": 1,
+        "return_pct": 0.44,
+        "max_drawdown_pct": 0.0,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "牛市",
+        "days": 4,
+        "return_pct": -1.26,
+        "max_drawdown_pct": 2.08,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 6,
+        "return_pct": 1.8,
+        "max_drawdown_pct": 0.63,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "牛市",
+        "days": 3,
+        "return_pct": 0.35,
+        "max_drawdown_pct": 0.36,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 1,
+        "return_pct": 0.58,
+        "max_drawdown_pct": 0.0,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "牛市",
+        "days": 2,
+        "return_pct": 0.79,
+        "max_drawdown_pct": 0.0,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 21,
+        "return_pct": -1.46,
+        "max_drawdown_pct": 3.24,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "牛市",
+        "days": 1,
+        "return_pct": -0.31,
+        "max_drawdown_pct": 0.31,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 2,
+        "return_pct": -1.54,
+        "max_drawdown_pct": 2.11,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "牛市",
+        "days": 1,
+        "return_pct": -1.34,
+        "max_drawdown_pct": 1.34,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 3,
+        "return_pct": 1.62,
+        "max_drawdown_pct": 0.07,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "牛市",
+        "days": 9,
+        "return_pct": 2.84,
+        "max_drawdown_pct": 0.71,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 1,
+        "return_pct": 0.51,
+        "max_drawdown_pct": 0.0,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "牛市",
+        "days": 4,
+        "return_pct": 0.08,
+        "max_drawdown_pct": 2.03,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 3,
+        "return_pct": 0.83,
+        "max_drawdown_pct": 2.39,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "牛市",
+        "days": 8,
+        "return_pct": -3.43,
+        "max_drawdown_pct": 5.91,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 3,
+        "return_pct": 1.58,
+        "max_drawdown_pct": 0.0,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "牛市",
+        "days": 1,
+        "return_pct": -1.43,
+        "max_drawdown_pct": 1.43,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 4,
+        "return_pct": 2.7,
+        "max_drawdown_pct": 1.59,
+        "average_exposure_pct": 75.0
+      },
+      {
+        "regime": "牛市",
+        "days": 1,
+        "return_pct": -0.85,
+        "max_drawdown_pct": 0.85,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 1,
+        "return_pct": 0.97,
+        "max_drawdown_pct": 0.0,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "牛市",
+        "days": 4,
+        "return_pct": 2.39,
+        "max_drawdown_pct": 0.66,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 2,
+        "return_pct": 2.6,
+        "max_drawdown_pct": 0.08,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "牛市",
+        "days": 14,
+        "return_pct": 7.42,
+        "max_drawdown_pct": 3.64,
+        "average_exposure_pct": 97.14
+      },
+      {
+        "regime": "震荡市",
+        "days": 7,
+        "return_pct": 6.89,
+        "max_drawdown_pct": 3.69,
+        "average_exposure_pct": 100.0
+      },
+      {
+        "regime": "牛市",
+        "days": 232,
+        "return_pct": 33.7,
+        "max_drawdown_pct": 34.91,
+        "average_exposure_pct": 67.54
+      },
+      {
+        "regime": "震荡市",
+        "days": 4,
+        "return_pct": 7.68,
+        "max_drawdown_pct": 0.05,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "牛市",
+        "days": 11,
+        "return_pct": -1.98,
+        "max_drawdown_pct": 7.45,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 49,
+        "return_pct": 3.87,
+        "max_drawdown_pct": 7.41,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "熊市",
+        "days": 43,
+        "return_pct": 4.22,
+        "max_drawdown_pct": 5.46,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 1,
+        "return_pct": -0.73,
+        "max_drawdown_pct": 0.73,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "熊市",
+        "days": 1,
+        "return_pct": 1.04,
+        "max_drawdown_pct": 0.0,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 12,
+        "return_pct": -3.82,
+        "max_drawdown_pct": 5.36,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "熊市",
+        "days": 7,
+        "return_pct": -0.34,
+        "max_drawdown_pct": 1.52,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 1,
+        "return_pct": 0.9,
+        "max_drawdown_pct": 0.0,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "熊市",
+        "days": 1,
+        "return_pct": -0.65,
+        "max_drawdown_pct": 0.65,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 65,
+        "return_pct": 0.83,
+        "max_drawdown_pct": 3.63,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "熊市",
+        "days": 7,
+        "return_pct": 0.09,
+        "max_drawdown_pct": 1.14,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 1,
+        "return_pct": 0.84,
+        "max_drawdown_pct": 0.0,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "熊市",
+        "days": 34,
+        "return_pct": -12.51,
+        "max_drawdown_pct": 13.08,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 61,
+        "return_pct": -1.52,
+        "max_drawdown_pct": 6.83,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "熊市",
+        "days": 1,
+        "return_pct": 0.4,
+        "max_drawdown_pct": 0.0,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 1,
+        "return_pct": 0.07,
+        "max_drawdown_pct": 0.0,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "熊市",
+        "days": 2,
+        "return_pct": 1.33,
+        "max_drawdown_pct": 0.0,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 51,
+        "return_pct": -3.15,
+        "max_drawdown_pct": 3.34,
+        "average_exposure_pct": 16.08
+      },
+      {
+        "regime": "熊市",
+        "days": 19,
+        "return_pct": -0.15,
+        "max_drawdown_pct": 0.72,
+        "average_exposure_pct": 9.47
+      },
+      {
+        "regime": "震荡市",
+        "days": 260,
+        "return_pct": -6.12,
+        "max_drawdown_pct": 7.76,
+        "average_exposure_pct": 19.35
+      },
+      {
+        "regime": "熊市",
+        "days": 3,
+        "return_pct": -0.02,
+        "max_drawdown_pct": 0.16,
+        "average_exposure_pct": 10.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 1,
+        "return_pct": -0.18,
+        "max_drawdown_pct": 0.18,
+        "average_exposure_pct": 10.0
+      },
+      {
+        "regime": "熊市",
+        "days": 107,
+        "return_pct": -0.63,
+        "max_drawdown_pct": 2.98,
+        "average_exposure_pct": 14.02
+      },
+      {
+        "regime": "震荡市",
+        "days": 59,
+        "return_pct": 1.54,
+        "max_drawdown_pct": 10.99,
+        "average_exposure_pct": 62.37
+      },
+      {
+        "regime": "熊市",
+        "days": 1,
+        "return_pct": 1.33,
+        "max_drawdown_pct": 0.0,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 2,
+        "return_pct": -2.28,
+        "max_drawdown_pct": 2.28,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "熊市",
+        "days": 2,
+        "return_pct": 2.25,
+        "max_drawdown_pct": 0.41,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 5,
+        "return_pct": -1.23,
+        "max_drawdown_pct": 1.93,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "熊市",
+        "days": 5,
+        "return_pct": 1.02,
+        "max_drawdown_pct": 2.89,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 74,
+        "return_pct": 11.11,
+        "max_drawdown_pct": 4.06,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "牛市",
+        "days": 1,
+        "return_pct": -1.04,
+        "max_drawdown_pct": 1.04,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 7,
+        "return_pct": -0.26,
+        "max_drawdown_pct": 2.68,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "牛市",
+        "days": 1,
+        "return_pct": 0.6,
+        "max_drawdown_pct": 0.0,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 5,
+        "return_pct": -1.66,
+        "max_drawdown_pct": 1.66,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "牛市",
+        "days": 28,
+        "return_pct": 1.45,
+        "max_drawdown_pct": 3.12,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 3,
+        "return_pct": 0.08,
+        "max_drawdown_pct": 0.43,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "牛市",
+        "days": 67,
+        "return_pct": 12.92,
+        "max_drawdown_pct": 14.96,
+        "average_exposure_pct": 93.73
+      },
+      {
+        "regime": "震荡市",
+        "days": 16,
+        "return_pct": -0.91,
+        "max_drawdown_pct": 1.53,
+        "average_exposure_pct": 16.25
+      },
+      {
+        "regime": "牛市",
+        "days": 2,
+        "return_pct": -0.15,
+        "max_drawdown_pct": 0.47,
+        "average_exposure_pct": 20.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 9,
+        "return_pct": 0.47,
+        "max_drawdown_pct": 0.28,
+        "average_exposure_pct": 18.89
+      },
+      {
+        "regime": "牛市",
+        "days": 1,
+        "return_pct": -0.25,
+        "max_drawdown_pct": 0.25,
+        "average_exposure_pct": 20.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 1,
+        "return_pct": 0.15,
+        "max_drawdown_pct": 0.0,
+        "average_exposure_pct": 20.0
+      },
+      {
+        "regime": "牛市",
+        "days": 1,
+        "return_pct": 0.12,
+        "max_drawdown_pct": 0.0,
+        "average_exposure_pct": 20.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 2,
+        "return_pct": 0.38,
+        "max_drawdown_pct": 0.0,
+        "average_exposure_pct": 20.0
+      },
+      {
+        "regime": "牛市",
+        "days": 206,
+        "return_pct": 22.01,
+        "max_drawdown_pct": 15.08,
+        "average_exposure_pct": 70.1
+      },
+      {
+        "regime": "震荡市",
+        "days": 1,
+        "return_pct": -0.01,
+        "max_drawdown_pct": 0.01,
+        "average_exposure_pct": 0.0
+      },
+      {
+        "regime": "牛市",
+        "days": 93,
+        "return_pct": 5.96,
+        "max_drawdown_pct": 3.33,
+        "average_exposure_pct": 37.42
+      },
+      {
+        "regime": "震荡市",
+        "days": 2,
+        "return_pct": -1.52,
+        "max_drawdown_pct": 2.46,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "牛市",
+        "days": 12,
+        "return_pct": 1.15,
+        "max_drawdown_pct": 3.71,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 6,
+        "return_pct": -0.3,
+        "max_drawdown_pct": 2.76,
+        "average_exposure_pct": 63.33
+      },
+      {
+        "regime": "牛市",
+        "days": 8,
+        "return_pct": -3.77,
+        "max_drawdown_pct": 5.04,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 3,
+        "return_pct": 2.88,
+        "max_drawdown_pct": 0.93,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "牛市",
+        "days": 1,
+        "return_pct": -0.78,
+        "max_drawdown_pct": 0.78,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 7,
+        "return_pct": -0.65,
+        "max_drawdown_pct": 2.67,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "牛市",
+        "days": 1,
+        "return_pct": -0.72,
+        "max_drawdown_pct": 0.72,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 1,
+        "return_pct": 0.46,
+        "max_drawdown_pct": 0.0,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "牛市",
+        "days": 18,
+        "return_pct": 3.65,
+        "max_drawdown_pct": 2.63,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 3,
+        "return_pct": 0.56,
+        "max_drawdown_pct": 1.18,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "牛市",
+        "days": 43,
+        "return_pct": -1.61,
+        "max_drawdown_pct": 5.12,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 75,
+        "return_pct": -17.91,
+        "max_drawdown_pct": 18.72,
+        "average_exposure_pct": 48.8
+      },
+      {
+        "regime": "熊市",
+        "days": 2,
+        "return_pct": -0.01,
+        "max_drawdown_pct": 0.01,
+        "average_exposure_pct": 0.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 1,
+        "return_pct": -0.18,
+        "max_drawdown_pct": 0.18,
+        "average_exposure_pct": 10.0
+      },
+      {
+        "regime": "熊市",
+        "days": 1,
+        "return_pct": 0.4,
+        "max_drawdown_pct": 0.0,
+        "average_exposure_pct": 10.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 2,
+        "return_pct": -0.46,
+        "max_drawdown_pct": 0.46,
+        "average_exposure_pct": 15.0
+      },
+      {
+        "regime": "熊市",
+        "days": 10,
+        "return_pct": 1.05,
+        "max_drawdown_pct": 0.23,
+        "average_exposure_pct": 17.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 2,
+        "return_pct": -0.82,
+        "max_drawdown_pct": 0.82,
+        "average_exposure_pct": 20.0
+      },
+      {
+        "regime": "熊市",
+        "days": 8,
+        "return_pct": 2.37,
+        "max_drawdown_pct": 0.04,
+        "average_exposure_pct": 21.25
+      },
+      {
+        "regime": "震荡市",
+        "days": 3,
+        "return_pct": -0.63,
+        "max_drawdown_pct": 0.89,
+        "average_exposure_pct": 30.0
+      },
+      {
+        "regime": "熊市",
+        "days": 6,
+        "return_pct": 2.67,
+        "max_drawdown_pct": 0.12,
+        "average_exposure_pct": 35.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 17,
+        "return_pct": 1.08,
+        "max_drawdown_pct": 3.12,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "熊市",
+        "days": 1,
+        "return_pct": 0.98,
+        "max_drawdown_pct": 0.0,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 2,
+        "return_pct": 0.31,
+        "max_drawdown_pct": 1.25,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "熊市",
+        "days": 1,
+        "return_pct": 0.87,
+        "max_drawdown_pct": 0.0,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 4,
+        "return_pct": -1.35,
+        "max_drawdown_pct": 1.35,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "熊市",
+        "days": 13,
+        "return_pct": -1.71,
+        "max_drawdown_pct": 2.38,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 2,
+        "return_pct": 0.73,
+        "max_drawdown_pct": 0.68,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "熊市",
+        "days": 7,
+        "return_pct": 1.99,
+        "max_drawdown_pct": 0.94,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 1,
+        "return_pct": -2.19,
+        "max_drawdown_pct": 2.19,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "熊市",
+        "days": 98,
+        "return_pct": -2.84,
+        "max_drawdown_pct": 12.46,
+        "average_exposure_pct": 78.78
+      },
+      {
+        "regime": "震荡市",
+        "days": 110,
+        "return_pct": -13.33,
+        "max_drawdown_pct": 15.25,
+        "average_exposure_pct": 67.91
+      },
+      {
+        "regime": "熊市",
+        "days": 13,
+        "return_pct": 0.01,
+        "max_drawdown_pct": 0.41,
+        "average_exposure_pct": 10.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 1,
+        "return_pct": -0.01,
+        "max_drawdown_pct": 0.01,
+        "average_exposure_pct": 10.0
+      },
+      {
+        "regime": "熊市",
+        "days": 2,
+        "return_pct": 0.13,
+        "max_drawdown_pct": 0.03,
+        "average_exposure_pct": 10.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 1,
+        "return_pct": 0.08,
+        "max_drawdown_pct": 0.0,
+        "average_exposure_pct": 10.0
+      },
+      {
+        "regime": "熊市",
+        "days": 1,
+        "return_pct": -0.06,
+        "max_drawdown_pct": 0.06,
+        "average_exposure_pct": 10.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 9,
+        "return_pct": -0.26,
+        "max_drawdown_pct": 0.44,
+        "average_exposure_pct": 10.0
+      },
+      {
+        "regime": "熊市",
+        "days": 1,
+        "return_pct": -0.07,
+        "max_drawdown_pct": 0.07,
+        "average_exposure_pct": 10.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 3,
+        "return_pct": -0.15,
+        "max_drawdown_pct": 0.15,
+        "average_exposure_pct": 10.0
+      },
+      {
+        "regime": "熊市",
+        "days": 28,
+        "return_pct": -0.59,
+        "max_drawdown_pct": 0.68,
+        "average_exposure_pct": 6.79
+      },
+      {
+        "regime": "震荡市",
+        "days": 14,
+        "return_pct": -0.51,
+        "max_drawdown_pct": 0.57,
+        "average_exposure_pct": 6.43
+      },
+      {
+        "regime": "熊市",
+        "days": 3,
+        "return_pct": 0.53,
+        "max_drawdown_pct": 0.01,
+        "average_exposure_pct": 6.67
+      },
+      {
+        "regime": "震荡市",
+        "days": 21,
+        "return_pct": -0.54,
+        "max_drawdown_pct": 0.87,
+        "average_exposure_pct": 14.29
+      },
+      {
+        "regime": "熊市",
+        "days": 2,
+        "return_pct": -0.08,
+        "max_drawdown_pct": 0.11,
+        "average_exposure_pct": 10.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 2,
+        "return_pct": -0.07,
+        "max_drawdown_pct": 0.09,
+        "average_exposure_pct": 10.0
+      },
+      {
+        "regime": "熊市",
+        "days": 2,
+        "return_pct": -0.14,
+        "max_drawdown_pct": 0.2,
+        "average_exposure_pct": 10.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 5,
+        "return_pct": -0.05,
+        "max_drawdown_pct": 0.23,
+        "average_exposure_pct": 10.0
+      },
+      {
+        "regime": "熊市",
+        "days": 63,
+        "return_pct": 1.92,
+        "max_drawdown_pct": 2.07,
+        "average_exposure_pct": 17.78
+      },
+      {
+        "regime": "震荡市",
+        "days": 1,
+        "return_pct": -0.38,
+        "max_drawdown_pct": 0.38,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "熊市",
+        "days": 7,
+        "return_pct": -0.76,
+        "max_drawdown_pct": 3.42,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 2,
+        "return_pct": -1.02,
+        "max_drawdown_pct": 1.02,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "熊市",
+        "days": 22,
+        "return_pct": 1.3,
+        "max_drawdown_pct": 2.93,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 4,
+        "return_pct": -1.09,
+        "max_drawdown_pct": 1.26,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "熊市",
+        "days": 1,
+        "return_pct": 0.67,
+        "max_drawdown_pct": 0.0,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 8,
+        "return_pct": -1.73,
+        "max_drawdown_pct": 2.3,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "熊市",
+        "days": 4,
+        "return_pct": 1.08,
+        "max_drawdown_pct": 0.27,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 3,
+        "return_pct": -2.04,
+        "max_drawdown_pct": 2.04,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "熊市",
+        "days": 3,
+        "return_pct": -0.11,
+        "max_drawdown_pct": 0.32,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 10,
+        "return_pct": -2.86,
+        "max_drawdown_pct": 4.1,
+        "average_exposure_pct": 66.0
+      },
+      {
+        "regime": "熊市",
+        "days": 62,
+        "return_pct": -7.37,
+        "max_drawdown_pct": 8.47,
+        "average_exposure_pct": 54.52
+      },
+      {
+        "regime": "震荡市",
+        "days": 4,
+        "return_pct": 23.97,
+        "max_drawdown_pct": 0.0,
+        "average_exposure_pct": 40.0
+      },
+      {
+        "regime": "牛市",
+        "days": 1,
+        "return_pct": -6.38,
+        "max_drawdown_pct": 6.38,
+        "average_exposure_pct": 60.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 19,
+        "return_pct": 0.48,
+        "max_drawdown_pct": 8.71,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "牛市",
+        "days": 7,
+        "return_pct": 1.6,
+        "max_drawdown_pct": 2.72,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 48,
+        "return_pct": -7.99,
+        "max_drawdown_pct": 12.44,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "牛市",
+        "days": 1,
+        "return_pct": -0.29,
+        "max_drawdown_pct": 0.29,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 1,
+        "return_pct": 1.09,
+        "max_drawdown_pct": 0.0,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "牛市",
+        "days": 1,
+        "return_pct": -2.19,
+        "max_drawdown_pct": 2.19,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 2,
+        "return_pct": 2.21,
+        "max_drawdown_pct": 0.03,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "牛市",
+        "days": 30,
+        "return_pct": 3.04,
+        "max_drawdown_pct": 4.05,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 2,
+        "return_pct": -1.73,
+        "max_drawdown_pct": 1.74,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "牛市",
+        "days": 1,
+        "return_pct": -0.26,
+        "max_drawdown_pct": 0.26,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 64,
+        "return_pct": 0.49,
+        "max_drawdown_pct": 12.69,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "牛市",
+        "days": 1,
+        "return_pct": -0.19,
+        "max_drawdown_pct": 0.19,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 2,
+        "return_pct": 0.61,
+        "max_drawdown_pct": 0.9,
+        "average_exposure_pct": 80.0
+      },
+      {
+        "regime": "牛市",
+        "days": 292,
+        "return_pct": 45.46,
+        "max_drawdown_pct": 17.66,
+        "average_exposure_pct": 81.23
+      },
+      {
+        "regime": "震荡市",
+        "days": 5,
+        "return_pct": 0.16,
+        "max_drawdown_pct": 0.22,
+        "average_exposure_pct": 10.0
+      },
+      {
+        "regime": "牛市",
+        "days": 1,
+        "return_pct": 0.08,
+        "max_drawdown_pct": 0.0,
+        "average_exposure_pct": 10.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 17,
+        "return_pct": -1.11,
+        "max_drawdown_pct": 1.11,
+        "average_exposure_pct": 3.53
+      },
+      {
+        "regime": "熊市",
+        "days": 1,
+        "return_pct": -0.01,
+        "max_drawdown_pct": 0.01,
+        "average_exposure_pct": 0.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 5,
+        "return_pct": -0.98,
+        "max_drawdown_pct": 0.98,
+        "average_exposure_pct": 6.0
+      },
+      {
+        "regime": "熊市",
+        "days": 1,
+        "return_pct": -0.01,
+        "max_drawdown_pct": 0.01,
+        "average_exposure_pct": 0.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 1,
+        "return_pct": -0.28,
+        "max_drawdown_pct": 0.28,
+        "average_exposure_pct": 10.0
+      },
+      {
+        "regime": "熊市",
+        "days": 1,
+        "return_pct": -0.01,
+        "max_drawdown_pct": 0.01,
+        "average_exposure_pct": 0.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 3,
+        "return_pct": -0.75,
+        "max_drawdown_pct": 0.83,
+        "average_exposure_pct": 13.33
+      },
+      {
+        "regime": "熊市",
+        "days": 15,
+        "return_pct": 0.19,
+        "max_drawdown_pct": 2.16,
+        "average_exposure_pct": 8.67
+      },
+      {
+        "regime": "震荡市",
+        "days": 1,
+        "return_pct": -0.87,
+        "max_drawdown_pct": 0.87,
+        "average_exposure_pct": 30.0
+      },
+      {
+        "regime": "熊市",
+        "days": 1,
+        "return_pct": 0.11,
+        "max_drawdown_pct": 0.0,
+        "average_exposure_pct": 20.0
+      },
+      {
+        "regime": "震荡市",
+        "days": 2,
+        "return_pct": -1.14,
+        "max_drawdown_pct": 1.14,
+        "average_exposure_pct": 25.0
+      },
+      {
+        "regime": "熊市",
+        "days": 5,
+        "return_pct": -0.66,
+        "max_drawdown_pct": 0.66,
+        "average_exposure_pct": 16.0
+      }
+    ],
+    "annual_returns": [
+      {
+        "year": "2010",
+        "return_pct": 0.0,
+        "days": 142
+      },
+      {
+        "year": "2011",
+        "return_pct": -18.69,
+        "days": 244
+      },
+      {
+        "year": "2012",
+        "return_pct": -9.14,
+        "days": 243
+      },
+      {
+        "year": "2013",
+        "return_pct": 48.34,
+        "days": 238
+      },
+      {
+        "year": "2014",
+        "return_pct": 2.14,
+        "days": 245
+      },
+      {
+        "year": "2015",
+        "return_pct": 117.61,
+        "days": 244
+      },
+      {
+        "year": "2016",
+        "return_pct": -20.79,
+        "days": 244
+      },
+      {
+        "year": "2017",
+        "return_pct": -8.92,
+        "days": 244
+      },
+      {
+        "year": "2018",
+        "return_pct": -7.34,
+        "days": 243
+      },
+      {
+        "year": "2019",
+        "return_pct": 22.02,
+        "days": 244
+      },
+      {
+        "year": "2020",
+        "return_pct": 33.3,
+        "days": 243
+      },
+      {
+        "year": "2021",
+        "return_pct": 3.2,
+        "days": 243
+      },
+      {
+        "year": "2022",
+        "return_pct": -22.24,
+        "days": 242
+      },
+      {
+        "year": "2023",
+        "return_pct": -9.11,
+        "days": 242
+      },
+      {
+        "year": "2024",
+        "return_pct": -2.72,
+        "days": 242
+      },
+      {
+        "year": "2025",
+        "return_pct": 36.98,
+        "days": 243
+      },
+      {
+        "year": "2026",
+        "return_pct": 1.87,
+        "days": 228
+      }
+    ],
+    "note": "牛/熊/震荡分类是可复现的机械定义，不代表官方牛熊市划分。分组收益将不连续的同类交易日合并，最大回撤仅在连续市场阶段片段内计算；请同时查看连续阶段样本。"
+  },
   "comparison_note": "仓位在收盘后确定，下一交易日生效。成本敏感性按每100%单边成交额分别扣除2/5/10/20个基点；这是综合成本假设，不等同于真实券商费率。现金收益未计入，税费及ETF跟踪误差未单独建模。回放为规则检验，不是未来收益预测。"
 }
