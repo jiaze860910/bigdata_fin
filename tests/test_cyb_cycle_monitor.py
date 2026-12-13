@@ -89,5 +89,23 @@ class CycleMonitorTests(unittest.TestCase):
         self.assertTrue(result["annual_returns"])
         self.assertEqual(result["cost_bps"], 10)
 
+
+    def test_time_split_validation_resets_equity_and_uses_prior_position(self):
+        from cyb_position_strategy import split_period_validation
+        history = [
+            {"date":"2019-12-30","close":100.0},
+            {"date":"2019-12-31","close":100.0},
+            {"date":"2020-01-02","close":110.0},
+            {"date":"2020-01-03","close":121.0},
+        ]
+        positions = [0.0, 1.0, 1.0, 1.0]
+        result = split_period_validation(history, positions, split_year=2020)
+        validation = result["validation"]
+        self.assertEqual(validation["trading_days"], 2)
+        self.assertEqual(validation["initial_position_pct"], 100.0)
+        self.assertAlmostEqual(validation["strategy_cost_sensitivity"][0]["total_return_pct"], 21.0)
+        self.assertEqual(validation["strategy_cost_sensitivity"][3]["one_way_cost_bps"], 10)
+        self.assertIn("不是严格独立", result["caveat"])
+
 if __name__ == "__main__":
     unittest.main()
