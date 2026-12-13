@@ -126,9 +126,6 @@ def regime_analysis(history, positions, cost_bps=10):
             summary[regime] = {"days": 0, "return_pct": None, "max_drawdown_pct": None, "average_exposure_pct": None}
         else:
             summary[regime] = _episode_stats(vals, bucket_positions[regime], cost_bps)
-    annual_rows = []
-    for year, vals in sorted(annual.items()):
-        annual_rows.append({"year": year, **_episode_stats(vals, [positions[max(0, history.index(next(x for x in history if x["date"][:4] == year)))] ] if False else [0.0]*len(vals), cost_bps)})
     # Annual attribution uses actual daily P&L, not a synthetic position estimate.
     annual_rows = []
     for year, vals in sorted(annual.items()):
