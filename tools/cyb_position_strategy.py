@@ -173,6 +173,58 @@ def split_period_validation(history, positions, split_year=2020):
         "caveat": "这是固定时间切片的历史验证，不是严格独立的前瞻样本外测试：策略规则及历史结果已在完整历史区间被反复讨论和检视。验证段结果不能视为完全未触碰样本，也不代表未来收益。"
     }
 
+
+def _window_metrics(history, positions, start, end, cost_bps=10):
+    """计算[start,end)区间收益；保留start前一日价格及已知仓位，避免窗口边界前视。"""
+    if start < 1 or end <= start:
+        raise ValueError("滚动窗口必须包含至少一个收益日及其前一交易日")
+    closes = [row["close"] for row in history[start-1:end]]
+    window_positions = positions[start-1:end]
+    result = portfolio_metrics(closes, window_positions, cost_bps)
+    return {
+        "start": history[start]["date"],
+        "end": history[end-1]["date"],
+        "trading_days": end-start,
+        "total_return_pct": result["total_return_pct"],
+        "cagr_pct": result["cagr_pct"],
+        "max_drawdown_pct": result["max_drawdown_pct"],
+        "average_exposure_pct": result["average_exposure_pct"],
+        "position_change_count": result["position_change_count"],
+        "one_way_turnover_pct": result["one_way_turnover_pct"],
+        "cost_bps": cost_bps,
+    }
+
+
+def rolling_stability_analysis(history, positions, cost_bps=10, rolling_years=3):
+    """策略冻结后的逐年及逐自然年滚动窗口检验；不调整任何信号或仓位参数。"""
+    if len(history) != len(positions):
+        raise ValueError("历史行情与仓位序列长度不一致")
+    years = sorted({int(row["date"][:4]) for row in history})
+    annual_rows = []
+    rolling_rows = []
+    for year in years:
+        indices = [i for i, row in enumerate(history) if int(row["date"][:4]) == year]
+        first, last = indices[0], indices[-1] + 1
+        # 第一个数据年份没有前置交易日，首日不产生收益；后续年份首日沿用上一交易日仓位。
+        start = max(1, first)
+        annual_rows.append({"year": year, **_window_metrics(history, positions, start, last, cost_bps)})
+        if year - years[0] + 1 >= rolling_years:
+            window_start_year = year - rolling_years + 1
+            start_idx = next(i for i, row in enumerate(history) if int(row["date"][:4]) >= window_start_year)
+            end_idx = last
+            rolling_rows.append({
+                "window": f"{window_start_year}-{year}",
+                **_window_metrics(history, positions, max(1, start_idx), end_idx, cost_bps),
+            })
+    return {
+        "method": f"逐自然年及每个自然年末回看{rolling_years}年的滚动窗口；所有区间均按收盘后仓位次日生效，窗口首个收益日使用窗口前一交易日已知仓位。统一采用单边{cost_bps}bp成本。首个数据年份从第二条行情开始计算。",
+        "cost_bps": cost_bps,
+        "rolling_years": rolling_years,
+        "annual": annual_rows,
+        "rolling": rolling_rows,
+        "caveat": "这是同一段历史上的滚动稳健性检查，不是独立样本外验证。窗口之间高度重叠，不能把每个窗口视为独立样本；结果用于观察策略是否依赖少数年份，不用于保证未来收益。",
+    }
+
 def run_strategy(rows):
     cycle = run(rows, include_history=True)
     history = cycle["daily_history"]
