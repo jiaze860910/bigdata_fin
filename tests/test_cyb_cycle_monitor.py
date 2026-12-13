@@ -46,5 +46,24 @@ class CycleMonitorTests(unittest.TestCase):
         self.assertTrue(result["latest_close"] > 0)
         self.assertTrue(result["current"] is not None)
 
+
+    def test_position_strategy_stage_targets_and_reduction_steps(self):
+        from cyb_position_strategy import target_position
+        self.assertEqual(target_position({"state": "正常观察"}), 0.0)
+        self.assertEqual(target_position({"state": "深跌跟踪", "rebound_progress_pct": 50}), 0.15)
+        self.assertEqual(target_position({"state": "超跌反弹"}), 0.60)
+        self.assertEqual(target_position({"state": "回撤修复"}), 0.80)
+        self.assertEqual(target_position({"state": "确认后跟踪", "post_confirmation_drawdown_pct": 0}), 1.0)
+        self.assertEqual(target_position({"state": "确认后跟踪", "post_confirmation_drawdown_pct": 5}), 0.80)
+        self.assertEqual(target_position({"state": "确认后跟踪", "post_confirmation_drawdown_pct": 10}), 0.60)
+        self.assertEqual(target_position({"state": "确认后跟踪", "post_confirmation_drawdown_pct": 15}), 0.30)
+        self.assertEqual(target_position({"state": "确认后跟踪", "post_confirmation_drawdown_pct": 20}), 0.0)
+
+    def test_strategy_backtest_uses_previous_close_position(self):
+        from cyb_position_strategy import portfolio_metrics
+        metrics = portfolio_metrics([100, 110, 100], [0.0, 1.0, 0.5])
+        # Day 2 uses day-1 0% exposure; day 3 uses day-2 100% exposure.
+        self.assertAlmostEqual(metrics["ending_equity"], 0.9091, places=4)
+
 if __name__ == "__main__":
     unittest.main()
