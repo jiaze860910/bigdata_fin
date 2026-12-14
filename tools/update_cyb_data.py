@@ -16,7 +16,6 @@ import urllib.request
 from datetime import date, timedelta
 from pathlib import Path
 
-from chinese_calendar import is_holiday
 
 CSV_PATH = Path("real_data/01_指数数据/cyb_index_daily.csv")
 SYMBOL = "sz399006"
@@ -83,12 +82,22 @@ def fetch_bars():
 
 
 def expected_cn_trading_weekdays(start_exclusive: date, end_inclusive: date):
-    """Weekdays excluding mainland statutory holidays; weekends never trade."""
+    """Weekdays excluding holidays using the supported statutory calendar.
+
+    chinese-calendar currently publishes complete holiday/workday adjustments
+    only through 2025. Never extrapolate an unverified future calendar.
+    """
+    from chinese_calendar import is_workday
+
     days = []
     current = start_exclusive + timedelta(days=1)
     while current <= end_inclusive:
-        if current.weekday() < 5 and not is_holiday(current):
-            days.append(current)
+        if current.weekday() < 5:
+            try:
+                if is_workday(current):
+                    days.append(current)
+            except NotImplementedError:
+                raise
         current += timedelta(days=1)
     return days
 
