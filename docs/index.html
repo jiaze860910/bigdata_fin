@@ -145,6 +145,7 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <div class="kv"><span>最近记录日期</span><b id="forwardDate">—</b></div>
 <div class="kv"><span>规则状态</span><b id="forwardFrozen">—</b></div>
 <div class="notice" id="forwardAlerts" style="margin:12px 0">读取最新提醒…</div>
+<div id="forwardTrend" style="margin:14px 0;padding:12px;border:1px solid var(--line);border-radius:10px;background:#101a2d" class="muted">记录积累中：至少2个不同交易日后展示趋势图。</div>
 <div id="forwardRows" style="overflow-x:auto;margin-top:10px" class="muted">读取前瞻记录中…</div>
 <p class="advice-note" id="forwardMethod">记录从此版本上线后开始积累，不会把既有历史回测伪装成实时前瞻记录。</p>
 </section>
@@ -225,12 +226,44 @@ fetch('https://api.github.com/repos/jiaze860910/bigdata_fin/actions/workflows/cy
   if(run.status==='completed'&&run.conclusion!=='success')el.classList.add('error');
 }).catch(e=>{const el=document.getElementById('updateStatus');el.append(document.createElement('br'));el.append('自动任务状态暂不可读取：'+e.message);});
 fetch('./data/forward_tracking.json?v='+Date.now()).then(r=>{if(!r.ok)throw Error('首次自动运行后生成前瞻记录');return r.json()}).then(f=>{
-put('forwardCount',(f.snapshot_count??0)+' 个交易日');put('forwardDate',f.latest_date||'—');put('forwardFrozen',f.strategy_frozen?'已冻结｜不自动调参':'状态未知');
-const latest=(f.snapshots||[]).slice(-1)[0];const alerts=latest?.alerts||[];put('forwardAlerts',alerts.length?alerts.map(a=>'【'+a.level+'】'+a.type+'：'+a.message).join('；'):'当前没有新的阶段、仓位或回撤异常提醒。');
-const rows=(f.snapshots||[]).slice(-10).reverse();
-const head='<table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th style="text-align:left;padding:8px;border-bottom:1px solid var(--line)">日期 / 阶段</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">目标仓位</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">累计收益</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">最大回撤</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">10bp收益</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">累计换手</th></tr></thead><tbody>';
-const body=rows.map(x=>'<tr><td style="padding:8px;border-bottom:1px solid var(--line)">'+x.date+'<br><span class="muted">'+x.cycle_state+'</span></td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+x.target_position_pct+'%</td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+x.strategy_total_return_pct+'%</td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+x.strategy_max_drawdown_pct+'%</td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+(x.return_10bp_pct??'—')+'%</td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+x.one_way_turnover_pct+'%</td></tr>').join('');
+const snapshots=(f.snapshots||[]).slice().sort((a,b)=>a.date.localeCompare(b.date));
+put('forwardCount',(f.snapshot_count??snapshots.length)+' 个交易日');
+put('forwardDate',f.latest_date||'—');
+put('forwardFrozen',f.strategy_frozen?'已冻结｜不自动调参':'状态未知');
+const latest=snapshots[snapshots.length-1];const alerts=latest?.alerts||[];
+put('forwardAlerts',alerts.length?alerts.map(a=>'【'+a.level+'】'+a.type+'：'+a.message).join('；'):'最近一个记录日没有阶段、仓位或回撤异常提醒。');
+const trend=document.getElementById('forwardTrend');
+if(snapshots.length<2){
+  trend.textContent='真实前瞻记录目前 '+snapshots.length+' 条。至少积累2个不同交易日后才绘制趋势；不会用历史回测或测试样本补造趋势。';
+}else{
+  const makeChart=(title,key,color,suffix)=>{
+    const vals=snapshots.map(x=>Number(x[key])).filter(Number.isFinite);
+    if(!vals.length)return '';
+    const min=Math.min(0,...vals),max=Math.max(1,...vals),span=max-min||1;
+    const W=720,H=170,L=42,R=12,T=25,B=30;
+    const pts=snapshots.map((x,i)=>{
+      const v=Number(x[key]);if(!Number.isFinite(v))return null;
+      const px=L+(snapshots.length===1?0:i*(W-L-R)/(snapshots.length-1));
+      const py=T+(max-v)*(H-T-B)/span;
+      return px.toFixed(1)+','+py.toFixed(1);
+    }).filter(Boolean).join(' ');
+    const first=snapshots[0].date,last=snapshots[snapshots.length-1].date;
+    return '<div style="margin:10px 0"><b style="font-size:13px">'+title+'</b><div style="overflow-x:auto"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+title+'" style="width:100%;min-width:320px;height:auto"><line x1="'+L+'" y1="'+(H-B)+'" x2="'+(W-R)+'" y2="'+(H-B)+'" stroke="#40506b"/><polyline fill="none" stroke="'+color+'" stroke-width="2.5" points="'+pts+'"/><text x="'+L+'" y="'+(H-8)+'" fill="#9aabc5" font-size="11">'+first+'</text><text x="'+(W-R)+'" y="'+(H-8)+'" text-anchor="end" fill="#9aabc5" font-size="11">'+last+'</text><text x="'+L+'" y="15" fill="#9aabc5" font-size="11">'+max.toFixed(2)+suffix+'</text><text x="'+L+'" y="'+(H-B-5)+'" fill="#9aabc5" font-size="11">'+min.toFixed(2)+suffix+'</text></svg></div></div>';
+  };
+  trend.innerHTML=makeChart('目标仓位变化','target_position_pct','#75a7ff','%')+makeChart('策略累计收益变化','strategy_total_return_pct','#4bd6a0','%')+'<div class="advice-note">仅连接真实前瞻快照；横轴为记录日期，非连续交易日缺失会自然表现为采样间隔。</div>';
+}
+const rows=snapshots.slice(-20).reverse();
+const head='<table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th style="text-align:left;padding:8px;border-bottom:1px solid var(--line)">日期 / 阶段</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">目标仓位</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">变化</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">累计收益</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">最大回撤</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">10bp收益</th></tr></thead><tbody>';
+const body=rows.map(x=>{
+ const idx=snapshots.findIndex(y=>y.date===x.date),prev=idx>0?snapshots[idx-1]:null;
+ const changes=[];
+ if(prev&&prev.cycle_state!==x.cycle_state)changes.push('阶段：'+prev.cycle_state+'→'+x.cycle_state);
+ if(prev&&Number(prev.target_position_pct)!==Number(x.target_position_pct))changes.push('仓位：'+prev.target_position_pct+'%→'+x.target_position_pct+'%');
+ if(prev&&Number(x.strategy_max_drawdown_pct)-Number(prev.strategy_max_drawdown_pct)>=3)changes.push('回撤扩大');
+ const change=changes.length?changes.join('；'):(prev?'无明显变化':'首条记录');
+ return '<tr><td style="padding:8px;border-bottom:1px solid var(--line)">'+x.date+'<br><span class="muted">'+x.cycle_state+'</span></td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+x.target_position_pct+'%</td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+change+'</td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+x.strategy_total_return_pct+'%</td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+x.strategy_max_drawdown_pct+'%</td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+(x.return_10bp_pct??'—')+'%</td></tr>';
+}).join('');
 put('forwardRows',rows.length?head+body+'</tbody></table>':'尚无记录，等待首次自动回放。');
-put('forwardMethod',f.method||'每日记录冻结策略快照；仅作前瞻监测。');
-}).catch(e=>{put('forwardCount','尚未生成');put('forwardRows',e.message);});
+put('forwardMethod',(f.method||'每日记录冻结策略快照；仅作前瞻监测。')+' 当前展示最近20条真实记录；本账本不是实盘成交记录，不用于自动调参。');
+}).catch(e=>{put('forwardCount','尚未生成');put('forwardRows',e.message);put('forwardTrend',e.message);});
 </script></body></html>
