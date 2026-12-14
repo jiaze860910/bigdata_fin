@@ -25,7 +25,8 @@
         "position_change_count": 113,
         "one_way_turnover_pct": 1680.0,
         "cost_bps": 10
-      }
+      },
+      "alerts": []
     }
   ],
   "latest_date": "2026-12-11",
