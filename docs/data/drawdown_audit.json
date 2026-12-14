@@ -1,0 +1,158 @@
+{
+  "version": "Drawdown Exit Audit V1.0",
+  "index": "创业板指（399006）",
+  "data_start": "2010-06-01",
+  "data_end": "2026-12-14",
+  "trading_days": 4016,
+  "method": "按仓库周期识别逻辑逐日回放，使用收盘价计算确认后最高收盘回撤；目标仓位采用冻结的target_position规则，收盘信号次日生效。",
+  "confirmed_episodes": 5,
+  "confirmed_stage_days": 641,
+  "position_reductions": 57,
+  "position_increases": 48,
+  "reduction_breakdown": {
+    "100→80": 35,
+    "80→60": 14,
+    "100→60": 1,
+    "60→30": 7
+  },
+  "cross_tier_event": {
+    "date": "2013-12-02",
+    "from": 100,
+    "to": 60,
+    "reference_high": 1415.833,
+    "close": 1253.929,
+    "drawdown_pct": 11.4352,
+    "assessment": "单日收盘回撤同时越过5%和10%两档，按规则直接从100%降至60%，属于预期跨档。"
+  },
+  "reset_at_20pct": [
+    {
+      "date": "2014-05-16",
+      "close": 1226.473,
+      "reference_high": 1558.616,
+      "drawdown_pct": 21.3101
+    },
+    {
+      "date": "2015-06-26",
+      "close": 2920.703,
+      "reference_high": 3982.251,
+      "drawdown_pct": 26.657
+    },
+    {
+      "date": "2020-03-23",
+      "close": 1827.052,
+      "reference_high": 2287.312,
+      "drawdown_pct": 20.1223
+    },
+    {
+      "date": "2021-03-08",
+      "close": 2728.844,
+      "reference_high": 3413.81,
+      "drawdown_pct": 20.0646
+    },
+    {
+      "date": "2026-07-17",
+      "close": 3428.63,
+      "reference_high": 4371.99,
+      "drawdown_pct": 21.5774
+    }
+  ],
+  "episodes": [
+    {
+      "confirmation_date": "2013-07-03",
+      "days": 211,
+      "max_drawdown_before_reset_pct": 19.5518,
+      "first_5": {
+        "date": "2013-07-08",
+        "drawdown_pct": 6.697
+      },
+      "first_10": {
+        "date": "2013-10-25",
+        "drawdown_pct": 10.3587
+      },
+      "first_15": {
+        "date": "2013-12-05",
+        "drawdown_pct": 15.0983
+      },
+      "reset_date": "2014-05-16"
+    },
+    {
+      "confirmation_date": "2015-01-20",
+      "days": 105,
+      "max_drawdown_before_reset_pct": 19.4832,
+      "first_5": {
+        "date": "2015-04-15",
+        "drawdown_pct": 5.2773
+      },
+      "first_10": {
+        "date": "2015-06-18",
+        "drawdown_pct": 11.9957
+      },
+      "first_15": {
+        "date": "2015-06-19",
+        "drawdown_pct": 16.7562
+      },
+      "reset_date": "2015-06-26"
+    },
+    {
+      "confirmation_date": "2019-12-16",
+      "days": 63,
+      "max_drawdown_before_reset_pct": 17.4996,
+      "first_5": {
+        "date": "2020-02-03",
+        "drawdown_pct": 9.9366
+      },
+      "first_10": {
+        "date": "2020-03-12",
+        "drawdown_pct": 10.5533
+      },
+      "first_15": {
+        "date": "2020-03-16",
+        "drawdown_pct": 16.4623
+      },
+      "reset_date": "2020-03-23"
+    },
+    {
+      "confirmation_date": "2020-12-30",
+      "days": 42,
+      "max_drawdown_before_reset_pct": 16.4607,
+      "first_5": {
+        "date": "2021-01-28",
+        "drawdown_pct": 5.8476
+      },
+      "first_10": {
+        "date": "2021-02-24",
+        "drawdown_pct": 11.9032
+      },
+      "first_15": {
+        "date": "2021-03-04",
+        "drawdown_pct": 16.4607
+      },
+      "reset_date": "2021-03-08"
+    },
+    {
+      "confirmation_date": "2025-08-18",
+      "days": 220,
+      "max_drawdown_before_reset_pct": 15.5428,
+      "first_5": {
+        "date": "2025-09-04",
+        "drawdown_pct": 6.0928
+      },
+      "first_10": {
+        "date": "2025-10-17",
+        "drawdown_pct": 10.0083
+      },
+      "first_15": {
+        "date": "2026-07-16",
+        "drawdown_pct": 15.5428
+      },
+      "reset_date": "2026-07-17"
+    }
+  ],
+  "findings": [
+    "确认后阶段57次仓位下调均与5/10/15%阶梯一致；未发现漏减档。",
+    "出现1次100%直接降至60%，系单日收盘回撤达到11.4352%。",
+    "48次仓位上调是回撤恢复后按动态阶梯恢复仓位，符合当前规则。",
+    "20%回撤当日周期引擎直接切换到深跌跟踪；5次样本均发生，0%清仓通过新阶段目标仓位体现。"
+  ],
+  "caveat": "仅检验规则执行一致性，不代表未来有效性；不含盘中价格、分红、ETF跟踪误差、滑点及税费。"
+}
