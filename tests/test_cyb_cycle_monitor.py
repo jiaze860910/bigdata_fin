@@ -128,6 +128,45 @@ class CycleMonitorTests(unittest.TestCase):
         self.assertIn("不是独立样本外", result["caveat"])
 
 
+    def test_primary_source_is_preferred_when_current(self):
+        from update_cyb_data import select_latest_source, SOURCE
+        today = date(2026, 12, 14)
+        primary = {date(2026, 12, 14): {"close": 2322.64}}
+        def backup_must_not_run():
+            raise AssertionError("backup should not be called when primary is current")
+        bars, source = select_latest_source(primary, backup_must_not_run, today)
+        self.assertIs(bars, primary)
+        self.assertEqual(source, SOURCE)
+
+    def test_newer_backup_is_selected_when_primary_lags(self):
+        from update_cyb_data import select_latest_source, BACKUP_SOURCE
+        today = date(2026, 12, 14)
+        primary = {date(2026, 12, 11): {"close": 2316.96}}
+        backup = {date(2026, 12, 14): {"close": 2322.64}}
+        bars, source = select_latest_source(primary, lambda: backup, today)
+        self.assertIs(bars, backup)
+        self.assertEqual(source, BACKUP_SOURCE)
+
+    def test_backup_failure_keeps_primary_and_does_not_fake_freshness(self):
+        from update_cyb_data import select_latest_source, SOURCE
+        today = date(2026, 12, 14)
+        primary = {date(2026, 12, 11): {"close": 2316.96}}
+        def failed_backup():
+            raise RuntimeError("network unavailable")
+        bars, source = select_latest_source(primary, failed_backup, today)
+        self.assertIs(bars, primary)
+        self.assertEqual(source, SOURCE)
+        self.assertLess(max(bars), today)
+
+    def test_backup_not_selected_when_not_newer_than_primary(self):
+        from update_cyb_data import select_latest_source, SOURCE
+        today = date(2026, 12, 14)
+        primary = {date(2026, 12, 11): {"close": 2316.96}}
+        backup = {date(2026, 12, 10): {"close": 2300.0}}
+        bars, source = select_latest_source(primary, lambda: backup, today)
+        self.assertIs(bars, primary)
+        self.assertEqual(source, SOURCE)
+
     def test_eastmoney_parser_reads_unadjusted_daily_close_field(self):
         from update_cyb_data import parse_eastmoney_bars
         rows = []
