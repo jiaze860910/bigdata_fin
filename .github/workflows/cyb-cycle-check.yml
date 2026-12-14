@@ -15,7 +15,7 @@ on:
     - cron: '30 8 * * 1-5'
 concurrency:
   group: cyb-pages-deploy
-  cancel-in-progress: true
+  cancel-in-progress: false
 permissions:
   contents: write
   pages: write
