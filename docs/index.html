@@ -304,9 +304,9 @@ Promise.all([
  if(state==='深跌跟踪'&&trough&&Number(trough.close)>0){
    const rebound=(Number(d.latest_close)/Number(trough.close)-1)*100;
    const progress=Math.max(0,Math.min(100,rebound/20*100));
-   const tiers=[{edge:0,position:0,label:'开始参与'},{edge:100/3,position:10,label:'第一档'},{edge:200/3,position:20,label:'第二档'},{edge:100,position:30,label:'第三档'}];
+   const tiers=[{edge:100/3,position:20,label:'第二档'},{edge:200/3,position:30,label:'第三档'},{edge:100,position:60,label:'超跌反弹阶段'}];
    const next=tiers.find(x=>progress<x.edge);
-   const nextLabel=next?next.label+'｜'+next.position+'%':'已达到深跌阶段上限30%';
+   const nextLabel=next?next.label+'｜'+next.position+'%':'已达到深跌阶段上限30%，等待超跌反弹确认';
    const need=next?Math.max(0,next.edge-progress):0;
    putLife('lifeFullStatus','尚未满足');
    putLife('lifeFullRule','还需完成深跌跟踪、超跌反弹、回撤修复及正式确认');
