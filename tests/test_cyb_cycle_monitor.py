@@ -128,6 +128,23 @@ class CycleMonitorTests(unittest.TestCase):
         self.assertIn("不是独立样本外", result["caveat"])
 
 
+    def test_eastmoney_parser_reads_unadjusted_daily_close_field(self):
+        from update_cyb_data import parse_eastmoney_bars
+        rows = []
+        start = date(2025, 1, 1)
+        for i in range(250):
+            day = start + timedelta(days=i)
+            rows.append(f"{day.isoformat()},1.0,2.5,3.0,0.5,100,200")
+        bars = parse_eastmoney_bars({"data": {"klines": rows}})
+        self.assertEqual(len(bars), 250)
+        self.assertEqual(bars[start]["close"], 2.5)
+        self.assertEqual(bars[start]["date"], start.isoformat())
+
+    def test_eastmoney_parser_rejects_empty_payload(self):
+        from update_cyb_data import parse_eastmoney_bars
+        with self.assertRaises(RuntimeError):
+            parse_eastmoney_bars({"data": {"klines": []}})
+
     def test_china_trading_calendar_excludes_weekends_and_public_holidays(self):
         from update_cyb_data import expected_cn_trading_weekdays
         # Official 2026 exchange closures; adjusted statutory work weekends
