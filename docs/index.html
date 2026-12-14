@@ -135,6 +135,15 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <div class="notice" id="warning">口径提示：显示的是最近一次成功回放的数据，不是实时行情；如数据日期滞后，请先检查自动更新任务。</div>
 <div class="footer">数据范围：<span id="range">—</span>｜数据文件：real_data/01_指数数据/cyb_index_daily.csv<br>规则摘要：252交易日回撤20% → 谷底反弹20% → 反弹高点回撤10% → 观察75%恢复 → 突破反弹高点确认 → 确认后回撤20%开启新周期。<br><span id="updated"></span> · <a href="https://github.com/jiaze860910/bigdata_fin">查看项目仓库</a></div>
 </main>
+<section class="card section"><h2>冻结策略前瞻跟踪记录</h2>
+<p class="section-intro">从本次上线起逐交易日保存快照；同一交易日重复运行只更新当日记录。历史快照不用于调参，仅观察策略在新行情中的实际表现。</p>
+<div class="kv"><span>已记录交易日</span><b id="forwardCount">读取中…</b></div>
+<div class="kv"><span>最近记录日期</span><b id="forwardDate">—</b></div>
+<div class="kv"><span>规则状态</span><b id="forwardFrozen">—</b></div>
+<div id="forwardRows" style="overflow-x:auto;margin-top:10px" class="muted">读取前瞻记录中…</div>
+<p class="advice-note" id="forwardMethod">记录从此版本上线后开始积累，不会把既有历史回测伪装成实时前瞻记录。</p>
+</section>
+
 <script>
 const DATA_URL='./data/latest.json';
 const fmt=x=>x==null?'—':Number(x).toLocaleString('zh-CN',{minimumFractionDigits:3,maximumFractionDigits:3});
@@ -185,4 +194,13 @@ put('trigger',d.next_trigger);put('updated','最近生成：'+(d.generated_at||'
 const age=(Date.now()-new Date(d.data_end+'T00:00:00Z').getTime())/86400000;
 if(age>7)put('warning','数据滞后提示：CSV最新日期为 '+d.data_end+'，距离当前已超过7天。此页面不是实时行情，请先更新原始CSV再判断最新状态。');
 }).catch(e=>{put('freshness','等待首次自动回放');put('warning',e.message+'。请查看GitHub Actions是否已成功执行。');document.getElementById('warning').classList.add('error')});
+
+fetch('./data/forward_tracking.json?v='+Date.now()).then(r=>{if(!r.ok)throw Error('首次自动运行后生成前瞻记录');return r.json()}).then(f=>{
+put('forwardCount',(f.snapshot_count??0)+' 个交易日');put('forwardDate',f.latest_date||'—');put('forwardFrozen',f.strategy_frozen?'已冻结｜不自动调参':'状态未知');
+const rows=(f.snapshots||[]).slice(-10).reverse();
+const head='<table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th style="text-align:left;padding:8px;border-bottom:1px solid var(--line)">日期 / 阶段</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">目标仓位</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">累计收益</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">最大回撤</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">10bp收益</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">累计换手</th></tr></thead><tbody>';
+const body=rows.map(x=>'<tr><td style="padding:8px;border-bottom:1px solid var(--line)">'+x.date+'<br><span class="muted">'+x.cycle_state+'</span></td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+x.target_position_pct+'%</td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+x.strategy_total_return_pct+'%</td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+x.strategy_max_drawdown_pct+'%</td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+(x.return_10bp_pct??'—')+'%</td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+x.one_way_turnover_pct+'%</td></tr>').join('');
+put('forwardRows',rows.length?head+body+'</tbody></table>':'尚无记录，等待首次自动回放。');
+put('forwardMethod',f.method||'每日记录冻结策略快照；仅作前瞻监测。');
+}).catch(e=>{put('forwardCount','尚未生成');put('forwardRows',e.message);});
 </script></body></html>
