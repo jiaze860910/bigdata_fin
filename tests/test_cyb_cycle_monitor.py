@@ -130,9 +130,24 @@ class CycleMonitorTests(unittest.TestCase):
 
     def test_china_trading_calendar_excludes_weekends_and_public_holidays(self):
         from update_cyb_data import expected_cn_trading_weekdays
-        # Official 2026 exchange calendar: National Day closure plus weekend.
-        sessions = expected_cn_trading_weekdays(date(2026, 10, 1), date(2026, 10, 4))
-        self.assertEqual(sessions, [])
+        # Official 2026 exchange closures; adjusted statutory work weekends
+        # remain closed because the stock exchanges do not open on weekends.
+        cases = [
+            (date(2026, 1, 1), date(2026, 1, 5), [date(2026, 1, 5)]),
+            (date(2026, 2, 14), date(2026, 2, 24), [date(2026, 2, 24)]),
+            (date(2026, 4, 3), date(2026, 4, 7), [date(2026, 4, 7)]),
+            (date(2026, 5, 1), date(2026, 5, 6), [date(2026, 5, 6)]),
+            (date(2026, 6, 18), date(2026, 6, 22), [date(2026, 6, 22)]),
+            (date(2026, 9, 30), date(2026, 10, 10), [date(2026, 10, 8), date(2026, 10, 9)]),
+        ]
+        for start, end, expected in cases:
+            with self.subTest(start=start, end=end):
+                self.assertEqual(expected_cn_trading_weekdays(start, end), expected)
+
+    def test_china_trading_calendar_fails_closed_for_unpublished_future_year(self):
+        from update_cyb_data import expected_cn_trading_weekdays
+        with self.assertRaises(NotImplementedError):
+            expected_cn_trading_weekdays(date(2026, 12, 31), date(2027, 1, 4))
 
     def test_forward_tracking_is_idempotent_and_rejects_older_dates(self):
         import json
