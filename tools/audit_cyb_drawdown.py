@@ -102,7 +102,7 @@ def build_audit(rows):
 def main():
     audit = build_audit(load_rows(DEFAULT_CSV))
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps(audit, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
+    OUT.write_text(json.dumps(audit, ensure_ascii=False, indent=2), encoding="utf-8")
     print(json.dumps({k: audit[k] for k in ("data_start","data_end","trading_days","confirmed_episodes","confirmed_stage_days","position_reductions","position_increases","reduction_breakdown","cross_tier_event","reset_at_20pct")}, ensure_ascii=False, indent=2))
 
 if __name__ == "__main__":
