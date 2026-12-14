@@ -239,7 +239,9 @@ if(snapshots.length<2){
   const makeChart=(title,key,color,suffix)=>{
     const vals=snapshots.map(x=>Number(x[key])).filter(Number.isFinite);
     if(!vals.length)return '';
-    const min=Math.min(0,...vals),max=Math.max(1,...vals),span=max-min||1;
+    const rawMin=Math.min(...vals),rawMax=Math.max(...vals);
+    const padding=Math.max((rawMax-rawMin)*0.2,Math.abs(rawMax)*0.002,0.5);
+    const min=Math.min(0,rawMin-padding),max=rawMax+padding,span=max-min||1;
     const W=720,H=170,L=42,R=12,T=25,B=30;
     const pts=snapshots.map((x,i)=>{
       const v=Number(x[key]);if(!Number.isFinite(v))return null;
@@ -247,8 +249,9 @@ if(snapshots.length<2){
       const py=T+(max-v)*(H-T-B)/span;
       return px.toFixed(1)+','+py.toFixed(1);
     }).filter(Boolean).join(' ');
+    const dots=pts.split(' ').filter(Boolean).map(p=>{const xy=p.split(',');return '<circle cx="'+xy[0]+'" cy="'+xy[1]+'" r="4" fill="'+color+'" stroke="#0b1020" stroke-width="1.5"/>';}).join('');
     const first=snapshots[0].date,last=snapshots[snapshots.length-1].date;
-    return '<div style="margin:10px 0"><b style="font-size:13px">'+title+'</b><div style="overflow-x:auto"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+title+'" style="width:100%;min-width:320px;height:auto"><line x1="'+L+'" y1="'+(H-B)+'" x2="'+(W-R)+'" y2="'+(H-B)+'" stroke="#40506b"/><polyline fill="none" stroke="'+color+'" stroke-width="2.5" points="'+pts+'"/><text x="'+L+'" y="'+(H-8)+'" fill="#9aabc5" font-size="11">'+first+'</text><text x="'+(W-R)+'" y="'+(H-8)+'" text-anchor="end" fill="#9aabc5" font-size="11">'+last+'</text><text x="'+L+'" y="15" fill="#9aabc5" font-size="11">'+max.toFixed(2)+suffix+'</text><text x="'+L+'" y="'+(H-B-5)+'" fill="#9aabc5" font-size="11">'+min.toFixed(2)+suffix+'</text></svg></div></div>';
+    return '<div style="margin:10px 0"><b style="font-size:13px">'+title+'</b><div style="overflow-x:auto"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+title+'" style="display:block;width:100%;min-width:320px;height:auto"><line x1="'+L+'" y1="'+(H-B)+'" x2="'+(W-R)+'" y2="'+(H-B)+'" stroke="#40506b"/><polyline fill="none" stroke="'+color+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="'+pts+'"/>'+dots+'<text x="'+L+'" y="'+(H-8)+'" fill="#9aabc5" font-size="11">'+first+'</text><text x="'+(W-R)+'" y="'+(H-8)+'" text-anchor="end" fill="#9aabc5" font-size="11">'+last+'</text><text x="'+L+'" y="15" fill="#9aabc5" font-size="11">'+max.toFixed(2)+suffix+'</text><text x="'+L+'" y="'+(H-B-5)+'" fill="#9aabc5" font-size="11">'+min.toFixed(2)+suffix+'</text></svg></div></div>';
   };
   trend.innerHTML=makeChart('目标仓位变化','target_position_pct','#75a7ff','%')+makeChart('策略累计收益变化','strategy_total_return_pct','#4bd6a0','%')+'<div class="advice-note">仅连接真实前瞻快照；横轴为记录日期，非连续交易日缺失会自然表现为采样间隔。</div>';
 }
