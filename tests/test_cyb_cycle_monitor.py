@@ -243,5 +243,18 @@ class CycleMonitorTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 update_ledger(sp, lp)
 
+
+    def test_position_strategy_exact_tier_boundaries(self):
+        from cyb_position_strategy import target_position
+        # Rebound progress is measured as a percentage of the full +20% rebound.
+        self.assertEqual(target_position({"state": "深跌跟踪", "rebound_progress_pct": 0}), 0.0)
+        self.assertEqual(target_position({"state": "深跌跟踪", "rebound_progress_pct": 33.333333}), 0.10)
+        self.assertEqual(target_position({"state": "深跌跟踪", "rebound_progress_pct": 33.333334}), 0.20)
+        self.assertEqual(target_position({"state": "深跌跟踪", "rebound_progress_pct": 66.666666}), 0.20)
+        self.assertEqual(target_position({"state": "深跌跟踪", "rebound_progress_pct": 66.666667}), 0.30)
+        self.assertEqual(target_position({"state": "深跌跟踪", "rebound_progress_pct": 99.999}), 0.30)
+        # At +20% the cycle engine changes state to 超跌反弹; this branch is tested separately.
+        self.assertEqual(target_position({"state": "超跌反弹"}), 0.60)
+
 if __name__ == "__main__":
     unittest.main()
