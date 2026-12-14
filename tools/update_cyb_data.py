@@ -20,12 +20,13 @@ from pathlib import Path
 CSV_PATH = Path("real_data/01_指数数据/cyb_index_daily.csv")
 SYMBOL = "sz399006"
 SOURCE = "Tencent 399006 unadjusted daily index K-line"
+BACKUP_SOURCE = "Eastmoney 399006 unadjusted daily index K-line"
 OVERLAP_DAYS = 30
 CLOSE_TOLERANCE = 0.05
 FIELDS = ["date", "open", "high", "low", "close", "volume"]
 
 
-def fetch_bars():
+def fetch_tencent_bars():
     url = "https://proxy.finance.qq.com/ifzqgtimg/appstock/app/newfqkline/get"
     params = {
         "_var": "kline_day",
@@ -79,6 +80,65 @@ def fetch_bars():
                 time.sleep(2 ** attempt)
 
     raise RuntimeError(f"Tencent 399006 unadjusted daily data failed after 3 attempts: {last_error}")
+
+
+def parse_eastmoney_bars(payload):
+    """Parse Eastmoney historical daily K-lines with fqt=0 (unadjusted)."""
+    data = payload.get("data") or {}
+    rows = data.get("klines") or []
+    if not rows:
+        raise RuntimeError("Eastmoney returned no 399006 daily K-lines")
+    bars = {}
+    for row in rows:
+        fields = row.split(",")
+        if len(fields) < 6:
+            continue
+        day = date.fromisoformat(fields[0])
+        bars[day] = {
+            "date": day.isoformat(),
+            "open": float(fields[1]),
+            "close": float(fields[2]),
+            "high": float(fields[3]),
+            "low": float(fields[4]),
+            "volume": float(fields[5]),
+        }
+    if len(bars) < 250:
+        raise RuntimeError(f"Unexpectedly short Eastmoney history: {len(bars)} rows")
+    return bars
+
+
+def fetch_eastmoney_bars():
+    """Fetch unadjusted daily index bars from Eastmoney as a guarded fallback."""
+    url = "https://push2his.eastmoney.com/api/qt/stock/kline/get"
+    params = {
+        "secid": "0.399006",
+        "fields1": "f1,f2,f3,f4,f5,f6",
+        "fields2": "f51,f52,f53,f54,f55,f56,f57",
+        "klt": "101",
+        "fqt": "0",
+        "beg": "20100101",
+        "end": f"{date.today().year + 1}1231",
+    }
+    request_url = url + "?" + urllib.parse.urlencode(params)
+    last_error = None
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(
+                request_url,
+                headers={
+                    "User-Agent": "Mozilla/5.0 (compatible; ChiNextCycleMonitor/1.0)",
+                    "Referer": "https://quote.eastmoney.com/",
+                    "Accept": "application/json,text/plain,*/*",
+                },
+            )
+            with urllib.request.urlopen(req, timeout=40) as response:
+                payload = json.loads(response.read().decode("utf-8"))
+            return parse_eastmoney_bars(payload)
+        except Exception as exc:
+            last_error = exc
+            if attempt < 2:
+                time.sleep(2 ** attempt)
+    raise RuntimeError(f"Eastmoney 399006 unadjusted daily data failed after 3 attempts: {last_error}")
 
 
 def expected_cn_trading_weekdays(start_exclusive: date, end_inclusive: date):
@@ -135,8 +195,21 @@ def main():
     if not existing:
         raise RuntimeError("Existing index CSV is empty")
 
-    remote = fetch_bars()
     old_latest = max(existing)
+    remote = fetch_tencent_bars()
+    source_used = SOURCE
+    # Tencent sometimes lags after the China market close. Only consult the
+    # backup when its latest bar is behind today's calendar date; the same
+    # overlap validation below remains mandatory before any write.
+    if max(remote) < date.today():
+        try:
+            backup = fetch_eastmoney_bars()
+            if max(backup) > max(remote):
+                remote = backup
+                source_used = BACKUP_SOURCE
+        except Exception:
+            # Keep the primary data and let the freshness audit report stale.
+            pass
     remote_latest = max(remote)
     if remote_latest < old_latest:
         raise RuntimeError(
@@ -205,7 +278,7 @@ def main():
         calendar_status = "unsupported_date_range"
     print(json.dumps({
         "symbol": "399006",
-        "source": SOURCE,
+        "source": source_used,
         "price_basis": "unadjusted_index_daily",
         "old_latest_date": old_latest.isoformat(),
         "overlap_start": overlap_start.isoformat(),
