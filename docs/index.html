@@ -304,8 +304,9 @@ Promise.all([
  if(state==='深跌跟踪'&&trough&&Number(trough.close)>0){
    const rebound=(Number(d.latest_close)/Number(trough.close)-1)*100;
    const progress=Math.max(0,Math.min(100,rebound/20*100));
+   const firstTierPending=progress===0;
    const tiers=[{edge:100/3,position:20,label:'第二档'},{edge:200/3,position:30,label:'第三档'}];
-   const next=tiers.find(x=>progress<x.edge);
+   const next=firstTierPending?null:tiers.find(x=>progress<x.edge);
    const nextLabel=next?next.label+'｜'+next.position+'%':'已达到深跌跟踪30%上限，等待反弹达到20%转入60%';
    const nextReboundPct=next?next.edge/100*20:null;
    const nextTriggerClose=next?Number(trough.close)*(1+nextReboundPct/100):null;
@@ -313,10 +314,11 @@ Promise.all([
    const reboundGap=next?Math.max(0,nextReboundPct-rebound):0;
    putLife('lifeFullStatus','尚未满足');
    putLife('lifeFullRule','还需完成深跌跟踪、超跌反弹、回撤修复及正式确认');
-   putLife('lifeNext',next?('距触发价 '+pointGap.toFixed(2)+' 点'):'等待20%反弹转段');
-   putLife('lifeNextNote',next?('下一档 '+nextLabel+'；目标反弹 '+nextReboundPct.toFixed(2)+'%，当前 '+rebound.toFixed(2)+'%，还差 '+reboundGap.toFixed(2)+' 个百分点；触发收盘参考 '+nextTriggerClose.toFixed(2)) : nextLabel);
+   putLife('lifeNext',firstTierPending?'等待收盘价高于候选谷底':(next?('距触发价 '+pointGap.toFixed(2)+' 点'):'等待20%反弹转段'));
+   putLife('lifeNextNote',firstTierPending?'第一档｜10%；触发条件：收盘价首次高于候选谷底。':(next?('下一档 '+nextLabel+'；目标反弹 '+nextReboundPct.toFixed(2)+'%，当前 '+rebound.toFixed(2)+'%，还差 '+reboundGap.toFixed(2)+' 个百分点；触发收盘参考 '+nextTriggerClose.toFixed(2)) : nextLabel));
    const line=[
     ['当前｜深跌跟踪',pos.toFixed(0)+'%','候选谷底反弹 '+rebound.toFixed(2)+'%'],
+    ['第一档｜深跌跟踪','10%','收盘价高于候选谷底后建立首档'],
     ['第二档｜深跌跟踪','20%','反弹进度达到三分之一，约谷底反弹6.67%'],
     ['第三档｜深跌跟踪','30%','反弹进度达到三分之二，约谷底反弹13.33%'],
     ['下一阶段｜超跌反弹','60%','候选谷底反弹达到20%后切换'],
