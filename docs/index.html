@@ -46,7 +46,7 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <p class="section-intro">按收盘信号计算目标仓位，信号在当日收盘后产生、下一交易日生效。五阶段周期识别规则保持不变。</p>
 <div class="flow" style="grid-template-columns:repeat(5,minmax(0,1fr))">
 <div class="stage"><span class="pill">阶段 1</span><b>正常观察</b><small>0%：保留现金，等待深跌信号。</small></div>
-<div class="stage"><span class="pill">阶段 2</span><b>深跌跟踪</b><small>0–30%：按候选谷底反弹进度线性加仓；达到+20%转入下一阶段。</small></div>
+<div class="stage"><span class="pill">阶段 2</span><b>深跌跟踪</b><small>0–30%：按候选谷底反弹进度分三档建仓（10%/20%/30%）；反弹达到+20%时转入超跌反弹阶段（60%）。</small></div>
 <div class="stage"><span class="pill">阶段 3</span><b>超跌反弹</b><small>60%：反弹信号成立，建立主要仓位，但仍未正式确认。</small></div>
 <div class="stage"><span class="pill">阶段 4</span><b>回撤修复</b><small>80%：进入修复观察，75%恢复不是正式确认。</small></div>
 <div class="stage"><span class="pill">阶段 5</span><b>确认后跟踪</b><small>100%：正式突破原反弹高点后达到满仓；随后按高点回撤阶梯减仓。</small></div>
