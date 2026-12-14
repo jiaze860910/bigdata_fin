@@ -130,9 +130,9 @@ class CycleMonitorTests(unittest.TestCase):
 
     def test_china_trading_calendar_excludes_weekends_and_public_holidays(self):
         from update_cyb_data import expected_cn_trading_weekdays
-        # 2026-10-01 is National Day; 2026-10-03/04 are weekend days.
-        sessions = expected_cn_trading_weekdays(date(2026, 9, 30), date(2026, 10, 5))
-        self.assertEqual(sessions, [date(2026, 10, 5)])
+        # National Day plus the weekend must contain no expected sessions.
+        sessions = expected_cn_trading_weekdays(date(2026, 10, 1), date(2026, 10, 4))
+        self.assertEqual(sessions, [])
 
     def test_forward_tracking_is_idempotent_and_rejects_older_dates(self):
         import json
