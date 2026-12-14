@@ -29,14 +29,13 @@ def main():
         raise RuntimeError("Selected backup is not newer than the simulated stale primary")
 
     overlap_start = max(selected) 
-    common = sorted(
-        day for day in set(simulated_primary).intersection(selected)
-        if day >= max(simulated_primary).replace(day=max(simulated_primary).day)
-    )
     # Restrict validation to the latest 30 calendar days relative to the selected bar.
     from datetime import timedelta
     cutoff = max(selected) - timedelta(days=30)
-    common = [day for day in common if day >= cutoff]
+    common = sorted(
+        day for day in set(simulated_primary).intersection(selected)
+        if day >= cutoff
+    )
     if not common:
         raise RuntimeError("No recent overlapping sessions available for cross-source validation")
     diffs = {
