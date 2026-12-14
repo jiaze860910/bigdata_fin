@@ -140,6 +140,7 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <div class="kv"><span>已记录交易日</span><b id="forwardCount">读取中…</b></div>
 <div class="kv"><span>最近记录日期</span><b id="forwardDate">—</b></div>
 <div class="kv"><span>规则状态</span><b id="forwardFrozen">—</b></div>
+<div class="notice" id="forwardAlerts" style="margin:12px 0">读取最新提醒…</div>
 <div id="forwardRows" style="overflow-x:auto;margin-top:10px" class="muted">读取前瞻记录中…</div>
 <p class="advice-note" id="forwardMethod">记录从此版本上线后开始积累，不会把既有历史回测伪装成实时前瞻记录。</p>
 </section>
@@ -197,6 +198,7 @@ if(age>7)put('warning','数据滞后提示：CSV最新日期为 '+d.data_end+'�
 
 fetch('./data/forward_tracking.json?v='+Date.now()).then(r=>{if(!r.ok)throw Error('首次自动运行后生成前瞻记录');return r.json()}).then(f=>{
 put('forwardCount',(f.snapshot_count??0)+' 个交易日');put('forwardDate',f.latest_date||'—');put('forwardFrozen',f.strategy_frozen?'已冻结｜不自动调参':'状态未知');
+const latest=(f.snapshots||[]).slice(-1)[0];const alerts=latest?.alerts||[];put('forwardAlerts',alerts.length?alerts.map(a=>'【'+a.level+'】'+a.type+'：'+a.message).join('；'):'当前没有新的阶段、仓位或回撤异常提醒。');
 const rows=(f.snapshots||[]).slice(-10).reverse();
 const head='<table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th style="text-align:left;padding:8px;border-bottom:1px solid var(--line)">日期 / 阶段</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">目标仓位</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">累计收益</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">最大回撤</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">10bp收益</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">累计换手</th></tr></thead><tbody>';
 const body=rows.map(x=>'<tr><td style="padding:8px;border-bottom:1px solid var(--line)">'+x.date+'<br><span class="muted">'+x.cycle_state+'</span></td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+x.target_position_pct+'%</td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+x.strategy_total_return_pct+'%</td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+x.strategy_max_drawdown_pct+'%</td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+(x.return_10bp_pct??'—')+'%</td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+x.one_way_turnover_pct+'%</td></tr>').join('');
