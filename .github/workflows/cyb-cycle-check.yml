@@ -7,6 +7,7 @@ on:
       - 'tools/update_cyb_data.py'
       - 'tools/check_cyb_backup_source.py'
       - 'tools/update_forward_tracking.py'
+      - 'tools/audit_cyb_drawdown.py'
       - 'tests/test_cyb_cycle_monitor.py'
       - '.github/workflows/cyb-cycle-check.yml'
       - 'real_data/01_指数数据/cyb_index_daily.csv'
@@ -82,6 +83,7 @@ jobs:
           python tools/cyb_cycle_monitor.py > cyb_cycle_result.json
           python -c "import json,datetime; p='cyb_cycle_result.json'; d=json.load(open(p,encoding='utf-8')); d['generated_at']=datetime.datetime.now(datetime.timezone.utc).isoformat(); json.dump(d,open('docs/data_latest.json','w',encoding='utf-8'),ensure_ascii=False,indent=2)"
           python tools/cyb_position_strategy.py > docs/strategy_latest.json
+          python tools/audit_cyb_drawdown.py
           python tools/update_forward_tracking.py docs/strategy_latest.json docs/data/forward_tracking.json
           cat cyb_cycle_result.json
           cat docs/strategy_latest.json
@@ -92,7 +94,7 @@ jobs:
           mv docs/strategy_latest.json docs/data/strategy.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data/latest.json docs/data/strategy.json docs/data/forward_tracking.json docs/data/update_status.json
+          git add docs/data/latest.json docs/data/strategy.json docs/data/forward_tracking.json docs/data/update_status.json docs/data/drawdown_audit.json
           if ! git diff --cached --quiet; then
             git commit -m "Update ChiNext cycle dashboard data"
             git fetch origin "${GITHUB_REF_NAME}"
