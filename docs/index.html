@@ -241,7 +241,7 @@ if(snapshots.length<2){
     if(!vals.length)return '';
     const rawMin=Math.min(...vals),rawMax=Math.max(...vals);
     const padding=Math.max((rawMax-rawMin)*0.2,Math.abs(rawMax)*0.002,0.5);
-    const min=Math.min(0,rawMin-padding),max=rawMax+padding,span=max-min||1;
+    const min=rawMin-padding,max=rawMax+padding,span=max-min||1;
     const W=720,H=170,L=42,R=12,T=25,B=30;
     const pts=snapshots.map((x,i)=>{
       const v=Number(x[key]);if(!Number.isFinite(v))return null;
