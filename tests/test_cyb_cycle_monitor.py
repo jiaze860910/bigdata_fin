@@ -127,5 +127,30 @@ class CycleMonitorTests(unittest.TestCase):
         self.assertGreaterEqual(result["rolling"][-1]["max_drawdown_pct"], 0)
         self.assertIn("不是独立样本外", result["caveat"])
 
+
+    def test_forward_tracking_is_idempotent_and_rejects_older_dates(self):
+        import json
+        import tempfile
+        from update_forward_tracking import update_ledger
+        strategy = {
+            "data_end": "2026-12-14", "cycle_state": "深跌跟踪",
+            "current_target_position_pct": 10,
+            "strategy": {"total_return_pct": 12, "max_drawdown_pct": 20, "cagr_pct": 5, "average_exposure_pct": 40, "one_way_turnover_pct": 100},
+            "cost_sensitivity": [{"one_way_cost_bps": 10, "total_return_pct": 11}],
+            "rolling_stability": {"rolling": [{"window": "2024-2026", "total_return_pct": 10}]},
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            sp = Path(tmp) / "strategy.json"
+            lp = Path(tmp) / "ledger.json"
+            sp.write_text(json.dumps(strategy), encoding="utf-8")
+            first = update_ledger(sp, lp)
+            again = update_ledger(sp, lp)
+            self.assertEqual(first["snapshot_count"], 1)
+            self.assertEqual(again["snapshot_count"], 1)
+            strategy["data_end"] = "2026-12-11"
+            sp.write_text(json.dumps(strategy), encoding="utf-8")
+            with self.assertRaises(ValueError):
+                update_ledger(sp, lp)
+
 if __name__ == "__main__":
     unittest.main()
