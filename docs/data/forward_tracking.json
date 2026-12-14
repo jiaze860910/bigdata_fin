@@ -1,0 +1,33 @@
+{
+  "version": "Forward Tracking V1.0",
+  "strategy_frozen": true,
+  "method": "每个交易日记录一次冻结策略快照；同一数据日期重复运行时覆盖当日记录，不重复计数。",
+  "snapshots": [
+    {
+      "date": "2026-12-11",
+      "cycle_state": "深跌跟踪",
+      "target_position_pct": 10.0,
+      "strategy_total_return_pct": 180.0,
+      "strategy_max_drawdown_pct": 45.06,
+      "strategy_cagr_pct": 6.68,
+      "average_exposure_pct": 54.74,
+      "one_way_turnover_pct": 6570.0,
+      "return_10bp_pct": 162.2,
+      "latest_3y_window": {
+        "window": "2024-2026",
+        "start": "2024-01-02",
+        "end": "2026-12-11",
+        "trading_days": 713,
+        "total_return_pct": 35.75,
+        "cagr_pct": 11.41,
+        "max_drawdown_pct": 21.87,
+        "average_exposure_pct": 66.05,
+        "position_change_count": 113,
+        "one_way_turnover_pct": 1680.0,
+        "cost_bps": 10
+      }
+    }
+  ],
+  "latest_date": "2026-12-11",
+  "snapshot_count": 1
+}
