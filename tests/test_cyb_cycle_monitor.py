@@ -147,6 +147,14 @@ class CycleMonitorTests(unittest.TestCase):
             again = update_ledger(sp, lp)
             self.assertEqual(first["snapshot_count"], 1)
             self.assertEqual(again["snapshot_count"], 1)
+            strategy["data_end"] = "2026-12-15"
+            strategy["cycle_state"] = "超跌反弹"
+            strategy["current_target_position_pct"] = 60
+            strategy["strategy"]["max_drawdown_pct"] = 24
+            sp.write_text(json.dumps(strategy), encoding="utf-8")
+            changed = update_ledger(sp, lp)
+            alert_types = {a["type"] for a in changed["snapshots"][-1]["alerts"]}
+            self.assertEqual(alert_types, {"周期阶段变化", "建议仓位变化", "历史最大回撤恶化"})
             strategy["data_end"] = "2026-12-11"
             sp.write_text(json.dumps(strategy), encoding="utf-8")
             with self.assertRaises(ValueError):
