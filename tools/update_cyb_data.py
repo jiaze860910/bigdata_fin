@@ -16,6 +16,8 @@ import urllib.request
 from datetime import date, timedelta
 from pathlib import Path
 
+from chinese_calendar import is_holiday
+
 CSV_PATH = Path("real_data/01_指数数据/cyb_index_daily.csv")
 SYMBOL = "sz399006"
 SOURCE = "Tencent 399006 unadjusted daily index K-line"
@@ -78,6 +80,17 @@ def fetch_bars():
                 time.sleep(2 ** attempt)
 
     raise RuntimeError(f"Tencent 399006 unadjusted daily data failed after 3 attempts: {last_error}")
+
+
+def expected_cn_trading_weekdays(start_exclusive: date, end_inclusive: date):
+    """Weekdays excluding mainland statutory holidays; weekends never trade."""
+    days = []
+    current = start_exclusive + timedelta(days=1)
+    while current <= end_inclusive:
+        if current.weekday() < 5 and not is_holiday(current):
+            days.append(current)
+        current += timedelta(days=1)
+    return days
 
 
 def main():
@@ -154,6 +167,17 @@ def main():
                 })
 
     latest_remote_day = max(remote)
+    today = date.today()
+    try:
+        expected_sessions = expected_cn_trading_weekdays(latest_remote_day, today)
+        missing_expected_sessions = len(expected_sessions)
+        freshness_status = "stale" if missing_expected_sessions else "current"
+        calendar_status = "available"
+    except NotImplementedError:
+        expected_sessions = []
+        missing_expected_sessions = None
+        freshness_status = "calendar_unavailable"
+        calendar_status = "unsupported_date_range"
     print(json.dumps({
         "symbol": "399006",
         "source": SOURCE,
@@ -166,6 +190,10 @@ def main():
         "new_rows": len(additions),
         "new_latest_date": latest_remote_day.isoformat(),
         "new_latest_close": remote[latest_remote_day]["close"],
+        "calendar_status": calendar_status,
+        "expected_sessions_since_latest": missing_expected_sessions,
+        "missing_expected_session_dates": [d.isoformat() for d in expected_sessions],
+        "freshness_status": freshness_status,
         "status": "updated" if additions else "already_current",
     }, ensure_ascii=False, indent=2))
 
