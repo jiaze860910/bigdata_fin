@@ -58,6 +58,26 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <div class="advice-note">这是规则化示例，不是确定买卖指令。仓位按个人可投资资产组合中创业板相关资产占比计算。下方另列2/5/10/20个基点的单边交易成本压力测试；现金收益未计入，税费及ETF跟踪误差未单独建模。历史结果不能保证未来表现。</div>
 </section>
 
+<section class="card section"><h2>仓位生命周期｜满仓与减仓监控</h2>
+<p class="section-intro">独立展示当前建仓进度、满仓门槛和满仓后的减仓阶梯。只读取现有周期数据与冻结策略，不改变任何计算规则。</p>
+<div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0">
+ <div class="card"><div class="label">当前目标仓位</div><div class="value" id="lifePosition">—</div><div class="muted" id="lifeStage">—</div></div>
+ <div class="card"><div class="label">满仓条件</div><div class="value" style="font-size:19px" id="lifeFullStatus">—</div><div class="muted" id="lifeFullRule">—</div></div>
+ <div class="card"><div class="label">当前距离下一档</div><div class="value" style="font-size:19px" id="lifeNext">—</div><div class="muted" id="lifeNextNote">—</div></div>
+</div>
+<h3 style="font-size:15px;margin:14px 0 8px">从当前阶段走向满仓</h3>
+<div id="lifeBuildPath" class="explain-grid"></div>
+<h3 style="font-size:15px;margin:16px 0 8px">满仓后的减仓阶梯</h3>
+<div id="lifeExitPath" class="advice-grid">
+ <div class="advice-stage"><h3>回撤不足 5%</h3><div class="allocation">100%</div><p>维持满仓</p></div>
+ <div class="advice-stage"><h3>回撤达到 5%</h3><div class="allocation">80%</div><p>减仓至八成</p></div>
+ <div class="advice-stage"><h3>回撤达到 10%</h3><div class="allocation">60%</div><p>减仓至六成</p></div>
+ <div class="advice-stage"><h3>回撤达到 15%</h3><div class="allocation">30%</div><p>降至三成</p></div>
+ <div class="advice-stage"><h3>回撤达到 20%</h3><div class="allocation">0%</div><p>清仓并启动新周期跟踪</p></div>
+</div>
+<div class="advice-note" id="lifeHistory">仓位变化历史：读取真实前瞻快照中…</div>
+<div class="advice-note">说明：收盘后产生信号，下一交易日生效。满仓条件为“确认后跟踪”且确认后最高收盘回撤不足5%；如果尚未进入该阶段，不显示虚构的减仓距离。</div>
+</section>
 <section class="card section"><h2>固定时间切片验证：2020年前后</h2>
 <p class="section-intro">保持周期规则和仓位参数不变。开发段为2010—2019年，后续验证段为2020年至最新数据。两个区间分别从1.0初始权益开始计算。</p>
 <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:10px 0">
@@ -269,4 +289,64 @@ const body=rows.map(x=>{
 put('forwardRows',rows.length?head+body+'</tbody></table>':'尚无记录，等待首次自动回放。');
 put('forwardMethod',(f.method||'每日记录冻结策略快照；仅作前瞻监测。')+' 当前展示最近20条真实记录；本账本不是实盘成交记录，不用于自动调参。');
 }).catch(e=>{put('forwardCount','尚未生成');put('forwardRows',e.message);put('forwardTrend',e.message);});
+
+// 仓位生命周期只读视图：直接使用周期快照与冻结策略数据。
+Promise.all([
+ fetch('./data/latest.json?v='+Date.now()).then(r=>{if(!r.ok)throw Error('周期数据不可用');return r.json()}),
+ fetch('./data/strategy.json?v='+Date.now()).then(r=>{if(!r.ok)throw Error('策略数据不可用');return r.json()}),
+ fetch('./data/forward_tracking.json?v='+Date.now()).then(r=>{if(!r.ok)throw Error('前瞻账本不可用');return r.json()})
+]).then(([d,s,f])=>{
+ const putLife=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+ const state=d.state, pos=Number(s.current_target_position_pct||0);
+ putLife('lifePosition',pos.toFixed(0)+'%');
+ putLife('lifeStage',state+'｜数据截至 '+d.data_end);
+ const trough=d.current?.candidate_trough;
+ if(state==='深跌跟踪'&&trough&&Number(trough.close)>0){
+   const rebound=(Number(d.latest_close)/Number(trough.close)-1)*100;
+   const progress=Math.max(0,Math.min(100,rebound/20*100));
+   const tiers=[{edge:0,position:0,label:'开始参与'},{edge:100/3,position:10,label:'第一档'},{edge:200/3,position:20,label:'第二档'},{edge:100,position:30,label:'第三档'}];
+   const next=tiers.find(x=>progress<x.edge);
+   const nextLabel=next?next.label+'｜'+next.position+'%':'已达到深跌阶段上限30%';
+   const need=next?Math.max(0,next.edge-progress):0;
+   putLife('lifeFullStatus','尚未满足');
+   putLife('lifeFullRule','还需完成深跌跟踪、超跌反弹、回撤修复及正式确认');
+   putLife('lifeNext',next?need.toFixed(2)+' 个百分点':'等待下一阶段');
+   putLife('lifeNextNote',next?('当前反弹阈值进度 '+progress.toFixed(2)+'%；下一档：'+nextLabel):nextLabel);
+   const line=[
+    ['当前｜深跌跟踪',pos.toFixed(0)+'%','候选谷底反弹 '+rebound.toFixed(2)+'%，20%为转段条件'],
+    ['下一步｜超跌反弹','60%','候选谷底反弹达到20%后转入'],
+    ['随后｜回撤修复','80%','反弹高点回撤10%后观察修复'],
+    ['最终｜确认后跟踪','100%','收盘突破原反弹高点正式确认，回撤不足5%时满仓']
+   ];
+   document.getElementById('lifeBuildPath').innerHTML=line.map((x,i)=>'<div class="explain"><b>'+x[0]+' · '+x[1]+'</b><p>'+x[2]+'</p></div>').join('');
+ }else if(state==='确认后跟踪'){
+   const high=d.current?.post_confirmation_high?.close;
+   const dd=high?Math.max(0,(1-Number(d.latest_close)/Number(high))*100):null;
+   putLife('lifeFullStatus',dd!==null&&dd<5?'已满足':'未满足');
+   putLife('lifeFullRule',dd===null?'缺少确认后最高收盘数据':'确认后回撤 '+dd.toFixed(2)+'%（满仓要求不足5%）');
+   const steps=[5,10,15,20], next=steps.find(x=>dd!==null&&dd<x);
+   putLife('lifeNext',next===undefined?'已触及最后一档':'距 '+next+'% 减仓线 '+(next-dd).toFixed(2)+' 个百分点');
+   putLife('lifeNextNote',dd===null?'数据缺失':('当前确认后回撤 '+dd.toFixed(2)+'%'));
+   document.getElementById('lifeBuildPath').innerHTML='<div class="explain"><b>当前｜确认后跟踪 · '+pos.toFixed(0)+'%</b><p>正式确认已发生；按确认后最高收盘回撤阶梯执行。</p></div>';
+ }else{
+   putLife('lifeFullStatus','尚未满足');
+   putLife('lifeFullRule','必须先进入“确认后跟踪”阶段');
+   putLife('lifeNext','未进入减仓监控');
+   putLife('lifeNextNote','当前没有满仓后的确认高点回撤数据');
+   const paths={'正常观察':[['正常观察','0%','等待滚动252日高点回撤20%'],['深跌跟踪','0–30%','出现深跌后分档试探'],['超跌反弹','60%','候选谷底反弹达到20%'],['回撤修复','80%','反弹高点回撤10%后修复'],['确认后跟踪','最高100%','突破原反弹高点正式确认']],
+   '超跌反弹':[['超跌反弹','60%','当前反弹阶段，尚未确认趋势'],['回撤修复','80%','反弹高点回撤10%'],['确认后跟踪','最高100%','突破原反弹高点且确认后回撤不足5%']],
+   '回撤修复':[['回撤修复','80%','观察修复，75%恢复不是确认'],['确认后跟踪','最高100%','收盘突破原反弹高点正式确认']]};
+   document.getElementById('lifeBuildPath').innerHTML=(paths[state]||[[state,pos.toFixed(0)+'%','等待下一阶段信号']]).map(x=>'<div class="explain"><b>'+x[0]+' · '+x[1]+'</b><p>'+x[2]+'</p></div>').join('');
+ }
+ const snaps=(f.snapshots||[]).slice().sort((a,b)=>a.date.localeCompare(b.date));
+ const changes=[];
+ for(let i=0;i<snaps.length;i++){
+   const p=snaps[i-1],x=snaps[i];
+   if(!p||p.cycle_state!==x.cycle_state||Number(p.target_position_pct)!==Number(x.target_position_pct))
+     changes.push(x.date+'：'+x.cycle_state+'，目标仓位 '+x.target_position_pct+'%');
+ }
+ putLife('lifeHistory',changes.length?'真实前瞻快照中的阶段/仓位变化：'+changes.join('； ')+'。目前仅 '+snaps.length+' 条快照，尚不足以代表完整变化历史。':'真实前瞻快照 '+snaps.length+' 条；尚未观察到阶段或仓位变动，不能据此推断完整历史。');
+}).catch(e=>{
+ ['lifePosition','lifeStage','lifeFullStatus','lifeFullRule','lifeNext','lifeNextNote','lifeHistory'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='暂不可用：'+e.message;});
+});
 </script></body></html>
