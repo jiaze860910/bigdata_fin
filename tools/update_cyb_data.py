@@ -89,15 +89,31 @@ def expected_cn_trading_weekdays(start_exclusive: date, end_inclusive: date):
     """
     from chinese_calendar import is_workday
 
+    # Official SSE/SZSE 2026 closure schedule (公告〔2025〕45号).
+    # Exchange weekends are always closed, including adjusted work weekends.
+    closures_2026 = [
+        (date(2026, 1, 1), date(2026, 1, 3)),
+        (date(2026, 2, 15), date(2026, 2, 23)),
+        (date(2026, 4, 4), date(2026, 4, 6)),
+        (date(2026, 5, 1), date(2026, 5, 5)),
+        (date(2026, 6, 19), date(2026, 6, 21)),
+        (date(2026, 9, 25), date(2026, 9, 27)),
+        (date(2026, 10, 1), date(2026, 10, 7)),
+    ]
+
     days = []
     current = start_exclusive + timedelta(days=1)
     while current <= end_inclusive:
         if current.weekday() < 5:
-            try:
+            if current.year == 2026:
+                closed = any(start <= current <= end for start, end in closures_2026)
+                if not closed:
+                    days.append(current)
+            else:
+                # Historical supported years come from chinese-calendar.
+                # Unsupported future years raise; caller marks calendar unknown.
                 if is_workday(current):
                     days.append(current)
-            except NotImplementedError:
-                raise
         current += timedelta(days=1)
     return days
 
