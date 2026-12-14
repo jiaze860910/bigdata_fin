@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Update ChiNext Composite Index (399006) daily OHLCV from Tencent.
+"""Update ChiNext Composite Index (399006) daily OHLCV from Tencent/Eastmoney.
 
-The index is fetched as unadjusted daily bars. Existing history is preserved.
-Before appending, every overlapping session in the latest 30 calendar days is
-checked against the existing CSV. Any mismatch aborts without changing files.
+Both sources provide unadjusted daily bars. Tencent is primary; Eastmoney is
+queried only when Tencent is behind the current date. Existing history is
+preserved, and recent overlapping closes must match before any append.
 """
 from __future__ import annotations
 
@@ -141,6 +141,23 @@ def fetch_eastmoney_bars():
     raise RuntimeError(f"Eastmoney 399006 unadjusted daily data failed after 3 attempts: {last_error}")
 
 
+def select_latest_source(primary_bars, backup_fetcher, today=None):
+    """Prefer Tencent; use Eastmoney only when it provides a newer bar."""
+    today = today or date.today()
+    source_bars = primary_bars
+    source_name = SOURCE
+    if max(primary_bars) < today:
+        try:
+            backup_bars = backup_fetcher()
+            if backup_bars and max(backup_bars) > max(primary_bars):
+                source_bars = backup_bars
+                source_name = BACKUP_SOURCE
+        except Exception:
+            # Preserve primary data; downstream freshness audit reports any gap.
+            pass
+    return source_bars, source_name
+
+
 def expected_cn_trading_weekdays(start_exclusive: date, end_inclusive: date):
     """Weekdays excluding holidays using the supported statutory calendar.
 
@@ -196,20 +213,9 @@ def main():
         raise RuntimeError("Existing index CSV is empty")
 
     old_latest = max(existing)
-    remote = fetch_tencent_bars()
-    source_used = SOURCE
-    # Tencent sometimes lags after the China market close. Only consult the
-    # backup when its latest bar is behind today's calendar date; the same
-    # overlap validation below remains mandatory before any write.
-    if max(remote) < date.today():
-        try:
-            backup = fetch_eastmoney_bars()
-            if max(backup) > max(remote):
-                remote = backup
-                source_used = BACKUP_SOURCE
-        except Exception:
-            # Keep the primary data and let the freshness audit report stale.
-            pass
+    primary = fetch_tencent_bars()
+    # The same overlap validation below remains mandatory regardless of source.
+    remote, source_used = select_latest_source(primary, fetch_eastmoney_bars)
     remote_latest = max(remote)
     if remote_latest < old_latest:
         raise RuntimeError(
