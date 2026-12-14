@@ -5,6 +5,7 @@ on:
       - 'tools/cyb_cycle_monitor.py'
       - 'tools/cyb_position_strategy.py'
       - 'tools/update_cyb_data.py'
+      - 'tools/check_cyb_backup_source.py'
       - 'tools/update_forward_tracking.py'
       - 'tests/test_cyb_cycle_monitor.py'
       - '.github/workflows/cyb-cycle-check.yml'
@@ -69,6 +70,8 @@ jobs:
           fi
       - name: Unit tests
         run: python -m unittest discover -s tests -v
+      - name: Live read-only backup failover verification
+        run: python tools/check_cyb_backup_source.py
       - name: Real historical replay
         run: |
           python tools/cyb_cycle_monitor.py > cyb_cycle_result.json
