@@ -35,19 +35,6 @@ def detect_alerts(previous, current):
         alerts.append({"level": "风险", "type": "历史最大回撤恶化", "message": f'扩大 {deterioration:.2f} 个百分点'})
     return alerts
 
-def detect_alerts(previous, current):
-    if not previous:
-        return []
-    alerts = []
-    if current["cycle_state"] != previous["cycle_state"]:
-        alerts.append({"level": "重要", "type": "周期阶段变化", "message": f'{previous["cycle_state"]} → {current["cycle_state"]}'})
-    if current["target_position_pct"] != previous["target_position_pct"]:
-        alerts.append({"level": "重要", "type": "建议仓位变化", "message": f'{previous["target_position_pct"]}% → {current["target_position_pct"]}%'})
-    deterioration = current["strategy_max_drawdown_pct"] - previous["strategy_max_drawdown_pct"]
-    if deterioration >= 3:
-        alerts.append({"level": "风险", "type": "历史最大回撤恶化", "message": f'扩大 {deterioration:.2f} 个百分点'})
-    return alerts
-
 def update_ledger(strategy_path, ledger_path):
     strategy = json.loads(Path(strategy_path).read_text(encoding="utf-8"))
     snapshot = build_snapshot(strategy)
@@ -61,6 +48,8 @@ def update_ledger(strategy_path, ledger_path):
     rows = ledger.setdefault("snapshots", [])
     if rows and snapshot["date"] < rows[-1]["date"]:
         raise ValueError("新快照日期早于现有记录，拒绝倒序写入")
+    previous = rows[-2] if rows and snapshot["date"] == rows[-1]["date"] and len(rows) > 1 else (rows[-1] if rows and snapshot["date"] != rows[-1]["date"] else None)
+    snapshot["alerts"] = detect_alerts(previous, snapshot)
     if rows and snapshot["date"] == rows[-1]["date"]:
         rows[-1] = snapshot
     else:
