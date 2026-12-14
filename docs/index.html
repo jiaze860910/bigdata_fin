@@ -78,6 +78,20 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <div class="advice-note" id="lifeHistory">仓位变化历史：读取真实前瞻快照中…</div>
 <div class="advice-note">说明：收盘后产生信号，下一交易日生效。满仓条件为“确认后跟踪”且确认后最高收盘回撤不足5%；如果尚未进入该阶段，不显示虚构的减仓距离。</div>
 </section>
+<section class="card section"><h2>确认后回撤阶梯｜历史执行审计</h2>
+<p class="section-intro">基于真实指数日线和冻结策略规则逐日核查；仅检查执行一致性，不调整任何阈值或仓位参数。</p>
+<div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0">
+ <div class="card"><div class="label">正式确认周期</div><div class="value" id="auditEpisodes">读取中…</div></div>
+ <div class="card"><div class="label">确认后下调次数</div><div class="value" id="auditReductions">读取中…</div></div>
+ <div class="card"><div class="label">回撤恢复上调</div><div class="value" id="auditIncreases">读取中…</div></div>
+</div>
+<div class="kv"><span>下调路径统计</span><b id="auditBreakdown">读取中…</b></div>
+<div class="kv"><span>跨档样本</span><b id="auditCross">读取中…</b></div>
+<div class="kv"><span>20%回撤触发新周期</span><b id="auditReset">读取中…</b></div>
+<h3 style="font-size:15px;margin:16px 0 8px">五轮正式确认周期：首次触及回撤阈值</h3>
+<div id="auditEpisodeRows" class="muted">读取中…</div>
+<div class="advice-note" id="auditConclusion">审计结论加载中…</div>
+</section>
 <section class="card section"><h2>固定时间切片验证：2020年前后</h2>
 <p class="section-intro">保持周期规则和仓位参数不变。开发段为2010—2019年，后续验证段为2020年至最新数据。两个区间分别从1.0初始权益开始计算。</p>
 <div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));margin:10px 0">
@@ -356,4 +370,19 @@ Promise.all([
 }).catch(e=>{
  ['lifePosition','lifeStage','lifeFullStatus','lifeFullRule','lifeNext','lifeNextNote','lifeHistory'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='暂不可用：'+e.message;});
 });
+</script><script>
+fetch('./data/drawdown_audit.json?v='+Date.now()).then(r=>{if(!r.ok)throw Error('回撤审计数据不可用');return r.json()}).then(a=>{
+ const put=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+ put('auditEpisodes',a.confirmed_episodes+'轮');
+ put('auditReductions',a.position_reductions+'次');
+ put('auditIncreases',a.position_increases+'次');
+ put('auditBreakdown',Object.entries(a.reduction_breakdown).map(([k,v])=>k+'：'+v+'次').join('；'));
+ const c=a.cross_tier_event;
+ put('auditCross',c.date+'：'+c.from+'%→'+c.to+'%，回撤'+c.drawdown_pct.toFixed(2)+'%');
+ put('auditReset',a.reset_at_20pct.length+'次；均由周期引擎切换至深跌跟踪');
+ const pct=x=>x?x.drawdown_pct.toFixed(2)+'%（'+x.date+'）':'—';
+ const rows=a.episodes.map((e,i)=>'<div class="explain" style="margin:7px 0"><b>第'+(i+1)+'轮｜确认 '+e.confirmation_date+' → 新周期 '+e.reset_date+'</b><p>首次5%：'+pct(e.first_5)+'；首次10%：'+pct(e.first_10)+'；首次15%：'+pct(e.first_15)+'；确认后阶段最大回撤：'+e.max_drawdown_before_reset_pct.toFixed(2)+'%。</p></div>').join('');
+ const el=document.getElementById('auditEpisodeRows');if(el)el.innerHTML=rows;
+ put('auditConclusion',a.findings.join('；')+'。数据覆盖 '+a.data_start+' 至 '+a.data_end+'，共 '+a.trading_days+' 个交易日。'+a.caveat);
+}).catch(e=>['auditEpisodes','auditReductions','auditIncreases','auditBreakdown','auditCross','auditReset','auditEpisodeRows','auditConclusion'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent='审计数据暂不可用：'+e.message;}));
 </script></body></html>
