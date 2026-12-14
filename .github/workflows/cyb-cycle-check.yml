@@ -68,7 +68,7 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "Update ChiNext index daily data"
             git fetch origin "${GITHUB_REF_NAME}"
-            git rebase "origin/${GITHUB_REF_NAME}"
+            git rebase -X theirs "origin/${GITHUB_REF_NAME}"
             git push
           fi
       - name: Unit tests
@@ -98,7 +98,7 @@ jobs:
           if ! git diff --cached --quiet; then
             git commit -m "Update ChiNext cycle dashboard data"
             git fetch origin "${GITHUB_REF_NAME}"
-            git rebase "origin/${GITHUB_REF_NAME}"
+            git rebase -X theirs "origin/${GITHUB_REF_NAME}"
             git push
           fi
       - name: Configure GitHub Pages
