@@ -203,9 +203,15 @@ if(age>7)put('warning','数据滞后提示：CSV最新日期为 '+d.data_end+'�
 fetch('./data/update_status.json?v='+Date.now()).then(r=>{if(!r.ok)throw Error('尚无来源审计记录');return r.json()}).then(a=>{
   const checked=a.checked_at?new Date(a.checked_at).toLocaleString('zh-CN'):'—';
   const latest=a.latest_source_date||'—';
+  const latestDate=new Date(latest+'T00:00:00Z');
+  const today=new Date();today.setUTCHours(0,0,0,0);
+  const ageDays=Number.isNaN(latestDate.getTime())?null:Math.floor((today-latestDate)/86400000);
+  const freshness=ageDays===null?'无法计算数据日期间隔':'距离当前 '+ageDays+' 个自然日';
   const state=a.status==='updated'?'本次已补充 '+(a.new_rows??0)+' 条新交易日数据':(a.status==='already_current'?'数据源已核验，暂无新交易日':'数据源状态：'+(a.status||'未知'));
   const overlap='近端重叠核对 '+(a.overlap_sessions_checked??'—')+' 个交易日，最大收盘差 '+(a.max_overlap_close_difference??'—')+' 点';
-  put('updateStatus',state+'；来源最新交易日：'+latest+'；检查时间：'+checked+'；'+overlap+'。');
+  const stale=ageDays!==null&&ageDays>7;
+  put('updateStatus',(stale?'【数据日期需关注】':'【数据日期正常】')+state+'；来源最新交易日：'+latest+'（'+freshness+'；超过7个自然日提示，节假日需结合交易日历核实）；检查时间：'+checked+'；'+overlap+'。');
+  if(stale)document.getElementById('updateStatus').classList.add('error');
 }).catch(e=>{put('updateStatus','来源审计文件暂不可用：'+e.message);document.getElementById('updateStatus').classList.add('error')});
 fetch('https://api.github.com/repos/jiaze860910/bigdata_fin/actions/workflows/cyb-cycle-check.yml/runs?per_page=1').then(r=>{if(!r.ok)throw Error('自动任务状态暂不可读取');return r.json()}).then(d=>{
   const run=(d.workflow_runs||[])[0];if(!run)return;
