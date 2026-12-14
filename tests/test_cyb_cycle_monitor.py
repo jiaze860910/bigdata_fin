@@ -161,6 +161,12 @@ class CycleMonitorTests(unittest.TestCase):
             changed = update_ledger(sp, lp)
             alert_types = {a["type"] for a in changed["snapshots"][-1]["alerts"]}
             self.assertEqual(alert_types, {"周期阶段变化", "建议仓位变化", "历史最大回撤恶化"})
+            # A new trading date must append without replacing the prior observation.
+            self.assertEqual(changed["snapshot_count"], 2)
+            self.assertEqual([row["date"] for row in changed["snapshots"]], ["2026-12-14", "2026-12-15"])
+            repeated_latest = update_ledger(sp, lp)
+            self.assertEqual(repeated_latest["snapshot_count"], 2)
+            self.assertEqual([row["date"] for row in repeated_latest["snapshots"]], ["2026-12-14", "2026-12-15"])
             strategy["data_end"] = "2026-12-11"
             sp.write_text(json.dumps(strategy), encoding="utf-8")
             with self.assertRaises(ValueError):
