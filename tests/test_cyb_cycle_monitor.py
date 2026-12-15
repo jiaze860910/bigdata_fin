@@ -377,5 +377,21 @@ class CycleMonitorTests(unittest.TestCase):
         self.assertEqual(result["worst_strategy_episodes"][0]["state"], "深跌跟踪")
         self.assertIn("benchmark_return_pct", result["worst_strategy_episodes"][0])
 
+
+    def test_recovery_exposure_sensitivity_only_caps_recovery_state(self):
+        from cyb_position_strategy import recovery_exposure_sensitivity
+        history = [
+            {"date":"2020-01-01","close":100.0,"state":"正常观察"},
+            {"date":"2020-01-02","close":90.0,"state":"回撤修复"},
+            {"date":"2020-01-03","close":80.0,"state":"回撤修复"},
+            {"date":"2020-01-04","close":100.0,"state":"确认后跟踪"},
+        ]
+        result = recovery_exposure_sensitivity(history, [0.0, 0.8, 0.8, 1.0], cost_bps=10)
+        scenarios = result["scenarios"]
+        self.assertEqual(len(scenarios), 4)
+        self.assertEqual(scenarios[0]["scenario"], "原策略：回撤修复80%")
+        self.assertLess(scenarios[1]["average_exposure_pct"], scenarios[0]["average_exposure_pct"])
+        self.assertEqual(scenarios[1]["position_change_count"], 2)
+
 if __name__ == "__main__":
     unittest.main()
