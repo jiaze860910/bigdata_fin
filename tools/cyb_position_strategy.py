@@ -780,6 +780,15 @@ def rebound_event_time_split_validation(events, history, horizon=10, train_fract
         close = closes[i]
         vs60 = (close/m60-1)*100
         slope = (m20/m20_old-1)*100 if m20_old else 0.0
+        path = closes[start:i+1]
+        peak_value = max(path)
+        peak_pos = max(j for j, value in enumerate(path) if value == peak_value)
+        post_peak = path[peak_pos:]
+        pullback_low = min(post_peak) if len(post_peak) > 1 else None
+        pullback_depth = (1-close/peak_value)*100 if peak_value else None
+        higher_low = (pullback_low/float(event["trough_close"])-1)*100 if pullback_low is not None and event.get("trough_close") else None
+        recovery_from_low = (close/pullback_low-1)*100 if pullback_low is not None and pullback_low else None
+        recovery_75 = bool(pullback_low is not None and close >= pullback_low + 0.75*(peak_value-pullback_low))
         records.append({
             "rebound_start": event.get("rebound_start"),
             "landmark_date": history[i]["date"],
@@ -789,6 +798,11 @@ def rebound_event_time_split_validation(events, history, horizon=10, train_fract
             "predicted_confirmed": vs60 >= 8.0 and slope > 2.0,
             "close_vs_sma60_pct": round(vs60, 2),
             "sma20_slope_5d_pct": round(slope, 2),
+            "pullback_observed": pullback_low is not None,
+            "pullback_depth_pct": round(pullback_depth, 2) if pullback_depth is not None else None,
+            "pullback_low_vs_trough_pct": round(higher_low, 2) if higher_low is not None else None,
+            "recovery_from_pullback_low_pct": round(recovery_from_low, 2) if recovery_from_low is not None else None,
+            "recovered_75pct_of_pullback": recovery_75,
         })
 
     records.sort(key=lambda x: x["rebound_start"])
@@ -820,12 +834,32 @@ def rebound_event_time_split_validation(events, history, horizon=10, train_fract
         }
 
     train, test = records[:split_at], records[split_at:]
+
+    def structure_groups(subset):
+        result = {}
+        for label, confirmed in (("失败反弹", False), ("正式确认", True)):
+            group = [x for x in subset if x["actual_confirmed"] == confirmed]
+            def avg(key):
+                values = [x[key] for x in group if x.get(key) is not None]
+                return round(mean(values), 2) if values else None
+            result[label] = {
+                "episodes": len(group),
+                "pullback_observed_count": sum(x["pullback_observed"] for x in group),
+                "recovered_75pct_count": sum(x["recovered_75pct_of_pullback"] for x in group),
+                "average_pullback_depth_pct": avg("pullback_depth_pct"),
+                "average_pullback_low_vs_trough_pct": avg("pullback_low_vs_trough_pct"),
+                "average_recovery_from_pullback_low_pct": avg("recovery_from_pullback_low_pct"),
+            }
+        return result
+
     return {
-        "method":"每个反弹事件只取启动后第10个交易日一个截面；按反弹启动日期排序，前70%作为早期段，后30%作为时间留出段。阈值沿用预先固定规则（收盘价相对MA60≥8%，MA20近5日斜率>2%），不在样本内重新寻优。",
+        "method":"每个反弹事件只取启动后第10个交易日一个截面；按反弹启动日期排序，前70%作为早期段，后30%作为时间留出段。新增结构特征仅用截面及之前收盘价：最高收盘后的回撤低点、回撤幅度、回撤低点相对候选谷底、从回撤低点反弹幅度，以及是否收复回撤区间75%。",
         "horizon_trading_days":int(horizon),
         "total_eligible_episodes":len(records),
         "train":summarize(train),
         "test":summarize(test),
+        "train_structure_by_outcome":structure_groups(train),
+        "test_structure_by_outcome":structure_groups(test),
         "records":records,
         "caveat":"事件级时间留出比重复窗口统计更严格，但样本仍很小；训练段也未用于拟合参数，测试段指标只作初步稳定性检查。平均信号至结果天数是事件结果出现的间隔，不代表实际可兑现收益或完全可交易的预警提前量。",
     }
