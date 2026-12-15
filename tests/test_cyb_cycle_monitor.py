@@ -331,5 +331,21 @@ class CycleMonitorTests(unittest.TestCase):
         self.assertEqual(result["total_cost_bps_per_side"], 5.5)
         self.assertAlmostEqual(result["ending_equity"], 0.99945, places=7)
 
+
+    def test_regime_analysis_compares_strategy_with_buy_and_hold(self):
+        from cyb_position_strategy import regime_analysis
+        history = []
+        closes = [100.0] * 260
+        closes += [100.0 * (1.002 ** i) for i in range(1, 260)]
+        closes += [closes[-1] * (0.998 ** i) for i in range(1, 260)]
+        for i, close in enumerate(closes):
+            history.append({"date": (date(2010,1,1)+timedelta(days=i)).isoformat(), "close": close})
+        result = regime_analysis(history, [0.5] * len(history), cost_bps=10)
+        for row in result["regime_summary"].values():
+            self.assertIn("benchmark_100pct", row)
+            self.assertIn("excess_return_pct", row)
+            if row["days"]:
+                self.assertIsNotNone(row["benchmark_100pct"]["return_pct"])
+
 if __name__ == "__main__":
     unittest.main()
