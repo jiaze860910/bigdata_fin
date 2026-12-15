@@ -225,6 +225,45 @@ def rolling_stability_analysis(history, positions, cost_bps=10, rolling_years=3)
         "caveat": "这是同一段历史上的滚动稳健性检查，不是独立样本外验证。窗口之间高度重叠，不能把每个窗口视为独立样本；结果用于观察策略是否依赖少数年份，不用于保证未来收益。",
     }
 
+
+def return_concentration_analysis(history, positions, cost_bps=10):
+    """分解各自然年对全样本复合增长的贡献，并做单年归零敏感性检查。"""
+    if len(history) != len(positions) or len(history) < 2:
+        raise ValueError("行情与仓位序列长度不匹配或样本不足")
+    yearly_factors = {}
+    for i in range(1, len(history)):
+        year = history[i]["date"][:4]
+        daily_return = (history[i]["close"] / history[i-1]["close"] - 1.0) * positions[i-1]
+        traded = abs(positions[i] - positions[i-1])
+        factor = (1.0 + daily_return) * max(0.0, 1.0 - traded * cost_bps / 10000.0)
+        yearly_factors[year] = yearly_factors.get(year, 1.0) * factor
+    total_factor = 1.0
+    for factor in yearly_factors.values():
+        total_factor *= factor
+    total_log_growth = sum(__import__("math").log(factor) for factor in yearly_factors.values() if factor > 0)
+    rows = []
+    for year, factor in sorted(yearly_factors.items()):
+        log_growth = __import__("math").log(factor) if factor > 0 else None
+        rows.append({
+            "year": int(year),
+            "return_pct": round((factor - 1.0) * 100.0, 2),
+            "log_growth_contribution_pct": round(log_growth / total_log_growth * 100.0, 2) if log_growth is not None and total_log_growth != 0 else None,
+            "full_period_return_if_year_flat_pct": round((total_factor / factor - 1.0) * 100.0, 2) if factor > 0 else None,
+        })
+    strongest = max(rows, key=lambda x: x["return_pct"])
+    return {
+        "method": "逐日按前一日收盘后仓位计算收益，并按单边成交额扣除成本；以自然年复合收益分解全样本对数增长贡献。单年归零情景仅将该年收益因子替换为1，其他年份保持不变，不代表真实可交易反事实。",
+        "cost_bps": cost_bps,
+        "full_period_return_pct": round((total_factor - 1.0) * 100.0, 2),
+        "strongest_year": strongest["year"],
+        "strongest_year_return_pct": strongest["return_pct"],
+        "strongest_year_log_growth_contribution_pct": strongest["log_growth_contribution_pct"],
+        "full_period_return_if_strongest_year_flat_pct": strongest["full_period_return_if_year_flat_pct"],
+        "annual_contributions": rows,
+        "caveat": "对数增长贡献占比可能因其他年份为负而超过100%；年度样本并非独立。单年归零仅用于识别收益集中度，不是重新运行策略或剔除该年市场路径。"
+    }
+
+
 def run_strategy(rows):
     cycle = run(rows, include_history=True)
     history = cycle["daily_history"]
@@ -237,6 +276,7 @@ def run_strategy(rows):
     regimes = regime_analysis(history, positions, cost_bps=10)
     split_validation = split_period_validation(history, positions, split_year=2020)
     rolling_stability = rolling_stability_analysis(history, positions, cost_bps=10, rolling_years=3)
+    return_concentration = return_concentration_analysis(history, positions, cost_bps=10)
     return {
         "version": "Position Strategy V1.0",
         "data_start": cycle["data_start"],
@@ -258,6 +298,7 @@ def run_strategy(rows):
         "regime_analysis": regimes,
         "split_validation": split_validation,
         "rolling_stability": rolling_stability,
+        "return_concentration": return_concentration,
         "comparison_note": "仓位在收盘后确定，下一交易日生效。成本敏感性按每100%单边成交额分别扣除2/5/10/20个基点；这是综合成本假设，不等同于真实券商费率。现金收益未计入，税费及ETF跟踪误差未单独建模。回放为规则检验，不是未来收益预测。",
     }
 
