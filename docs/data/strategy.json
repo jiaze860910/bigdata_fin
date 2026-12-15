@@ -77,19 +77,40 @@
         "days": 1453,
         "return_pct": 268.97,
         "max_drawdown_pct": 36.86,
-        "average_exposure_pct": 70.91
+        "average_exposure_pct": 70.91,
+        "benchmark_100pct": {
+          "days": 1453,
+          "return_pct": 301.6,
+          "max_drawdown_pct": 54.86,
+          "average_exposure_pct": 100.0
+        },
+        "excess_return_pct": -32.63
       },
       "震荡市": {
         "days": 1741,
         "return_pct": -18.85,
         "max_drawdown_pct": 45.44,
-        "average_exposure_pct": 45.27
+        "average_exposure_pct": 45.27,
+        "benchmark_100pct": {
+          "days": 1741,
+          "return_pct": -56.06,
+          "max_drawdown_pct": 72.82,
+          "average_exposure_pct": 100.0
+        },
+        "excess_return_pct": 37.21
       },
       "熊市": {
         "days": 822,
         "return_pct": -12.39,
         "max_drawdown_pct": 19.62,
-        "average_exposure_pct": 46.18
+        "average_exposure_pct": 46.18,
+        "benchmark_100pct": {
+          "days": 822,
+          "return_pct": 35.62,
+          "max_drawdown_pct": 35.21,
+          "average_exposure_pct": 100.0
+        },
+        "excess_return_pct": -48.01
       }
     },
     "contiguous_regime_episodes": [
