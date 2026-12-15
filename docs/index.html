@@ -197,6 +197,23 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <p class="advice-note" id="forwardMethod">记录从此版本上线后开始积累，不会把既有历史回测伪装成实时前瞻记录。</p>
 </section>
 
+
+<section class="card section"><h2>创业板ETF真实可交易性｜冻结策略映射</h2>
+<p class="section-intro">信号仍由创业板指数 399006 产生，收盘后信号下一交易日生效；这里只替换为ETF复权收盘价并计入单边交易成本敏感性，不调整周期规则和仓位参数。</p>
+<div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0">
+ <div class="card"><div class="label">159915 易方达创业板ETF｜主测试｜10bp</div><div class="value" id="etfMainReturn">读取中…</div><div class="muted" id="etfMainMeta">—</div></div>
+ <div class="card"><div class="label">同区间买入持有</div><div class="value" id="etfMainHold">—</div><div class="muted" id="etfMainHoldMeta">—</div></div>
+ <div class="card"><div class="label">策略最大回撤</div><div class="value" id="etfMainMdd">—</div><div class="muted" id="etfMainMddMeta">—</div></div>
+</div>
+<h3 style="font-size:15px;margin:14px 0 8px">主测试ETF｜单边成本敏感性</h3>
+<div id="etfCostRows" class="muted">读取中…</div>
+<h3 style="font-size:15px;margin:16px 0 8px">159949 华安创业板50ETF｜风格对照</h3>
+<div class="kv"><span>策略累计收益 / 年化</span><b id="etfCompareReturn">—</b></div>
+<div class="kv"><span>最大回撤 / 买入持有</span><b id="etfCompareRisk">—</b></div>
+<div class="kv"><span>样本区间 / 交易日</span><b id="etfComparePeriod">—</b></div>
+<div class="advice-note" id="etfAuditNote">ETF审计说明加载中…</div>
+</section>
+
 <script>
 const DATA_URL='./data/latest.json';
 const fmt=x=>x==null?'—':Number(x).toLocaleString('zh-CN',{minimumFractionDigits:3,maximumFractionDigits:3});
@@ -406,4 +423,36 @@ fetch('./data/drawdown_audit.json?v='+Date.now()).then(r=>{if(!r.ok)throw Error(
  const el=document.getElementById('auditEpisodeRows');if(el)el.innerHTML=rows;
  put('auditConclusion',a.findings.join('；')+'。数据覆盖 '+a.data_start+' 至 '+a.data_end+'，共 '+a.trading_days+' 个交易日。'+a.caveat);
 }).catch(e=>['auditEpisodes','auditReductions','auditIncreases','auditBreakdown','auditCross','auditReset','auditEpisodeRows','auditConclusion'].forEach(id=>{const e=document.getElementById(id);if(e)e.textContent='审计数据暂不可用：'+e.message;}));
-</script></body></html>
+</script>
+<script>
+fetch('./data/etf_execution.json?v='+Date.now()).then(r=>{if(!r.ok)throw Error('ETF执行审计数据尚未发布');return r.json()}).then(a=>{
+ const put=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v==null?'—':v;};
+ const main=(a.funds||[]).find(x=>x.code==='159915');
+ const comp=(a.funds||[]).find(x=>x.code==='159949');
+ if(!main)throw Error('缺少159915主测试数据');
+ const fmt=x=>Number(x).toFixed(2)+'%';
+ const base=(main.strategy_cost_sensitivity||[]).find(x=>Number(x.one_way_cost_bps)===10);
+ if(!base)throw Error('缺少10bp成本结果');
+ put('etfMainReturn',fmt(base.total_return_pct));
+ put('etfMainMeta','年化 '+fmt(base.cagr_pct)+'｜样本 '+main.data_start+' 至 '+main.data_end);
+ put('etfMainHold',fmt(main.buy_and_hold.total_return_pct));
+ put('etfMainHoldMeta','同区间100%持有｜年化 '+fmt(main.buy_and_hold.cagr_pct));
+ put('etfMainMdd',fmt(base.max_drawdown_pct));
+ put('etfMainMddMeta','平均仓位 '+fmt(base.average_exposure_pct)+'｜仓位变化 '+base.position_change_count+' 次');
+ const rows=(main.strategy_cost_sensitivity||[]).map(x=>'<div class="kv"><span>单边 '+x.one_way_cost_bps+'bp</span><b>'+fmt(x.total_return_pct)+' 累计｜'+fmt(x.cagr_pct)+' 年化｜回撤 '+fmt(x.max_drawdown_pct)+'</b></div>').join('');
+ document.getElementById('etfCostRows').innerHTML=rows||'成本敏感性数据缺失';
+ if(comp){
+  const x=(comp.strategy_cost_sensitivity||[]).find(y=>Number(y.one_way_cost_bps)===10);
+  if(x){
+   put('etfCompareReturn',fmt(x.total_return_pct)+' / '+fmt(x.cagr_pct));
+   put('etfCompareRisk',fmt(x.max_drawdown_pct)+' / '+fmt(comp.buy_and_hold.total_return_pct));
+  }
+  put('etfComparePeriod',comp.data_start+' 至 '+comp.data_end+'｜'+comp.trading_days+' 个交易日');
+ }
+ const caveats=(a.limitations||[]).join('；');
+ put('etfAuditNote','审计生成 '+a.generated_at+'｜价格源 '+a.price_source+'。'+caveats+(a.errors?.length?'；抓取异常：'+a.errors.map(x=>x.code+' '+x.error).join('；'):'；本次两只ETF均无抓取异常。'));
+}).catch(e=>{
+ ['etfMainReturn','etfMainMeta','etfMainHold','etfMainHoldMeta','etfMainMdd','etfMainMddMeta','etfCostRows','etfCompareReturn','etfCompareRisk','etfComparePeriod','etfAuditNote'].forEach(id=>{const e2=document.getElementById(id);if(e2)e2.textContent='ETF审计数据暂不可用：'+e.message;});
+});
+</script>
+</body></html>
