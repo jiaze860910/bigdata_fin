@@ -525,5 +525,25 @@ class CycleMonitorTests(unittest.TestCase):
         self.assertEqual(result["landmarks"][0]["eligible_episodes"], 0)
         self.assertEqual(result["landmarks"][0]["groups"]["失败反弹"]["episodes"], 0)
 
+
+    def test_rebound_rule_confusion_reports_fixed_rule_metrics(self):
+        from cyb_position_strategy import rebound_rule_confusion
+        history = [
+            {"date":(date(2020,1,1)+timedelta(days=i)).isoformat(),"close":100.0+i*0.5}
+            for i in range(120)
+        ]
+        events = [
+            {"result":"候选谷底被跌破","trough_close":100.0,"rebound_start":"2020-03-05","end_date":"2020-04-20"},
+            {"result":"正式确认","trough_close":100.0,"rebound_start":"2020-03-05","confirmation_date":"2020-04-25"},
+        ]
+        result = rebound_rule_confusion(events, history, horizons=(5,))
+        row = result["results"][0]
+        self.assertEqual(row["episodes"], 2)
+        self.assertEqual(row["confusion"]["true_positive"], 1)
+        self.assertEqual(row["confusion"]["false_positive"], 1)
+        self.assertEqual(row["precision_pct"], 50.0)
+        self.assertEqual(row["recall_pct"], 100.0)
+        self.assertIn("不在本样本内寻优", result["method"])
+
 if __name__ == "__main__":
     unittest.main()
