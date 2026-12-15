@@ -920,6 +920,115 @@ def rebound_event_time_split_validation(events, history, horizon=10, train_fract
         "caveat":"事件级时间留出比重复窗口统计更严格，但样本仍很小；训练段也未用于拟合参数，测试段指标只作初步稳定性检查。平均信号至结果天数是事件结果出现的间隔，不代表实际可兑现收益或完全可交易的预警提前量。",
     }
 
+
+def position_stability_analysis(history, baseline_positions, cost_bps=10, buffer_points=0.5, confirm_days=2):
+    """Compare deep-tracking tier transition rules; research only, never changes target_position()."""
+    if len(history) != len(baseline_positions) or len(history) < 2:
+        raise ValueError("历史行情与仓位序列长度不匹配或样本不足")
+    if buffer_points < 0 or confirm_days < 1:
+        raise ValueError("缓冲区间和确认天数参数无效")
+    edges = (100.0 / 3.0, 200.0 / 3.0)
+
+    def raw_tier(progress):
+        progress = 0.0 if progress is None else max(0.0, min(100.0, float(progress)))
+        if progress <= 0.0:
+            return 0.0
+        if progress < edges[0]:
+            return 0.10
+        if progress < edges[1]:
+            return 0.20
+        return 0.30
+
+    # A: frozen, stateless current rule; B: both upgrades and downgrades require
+    # two consecutive closes; C: 0.5 percentage-point hysteresis around tier edges.
+    a_positions = list(baseline_positions)
+    b_positions = []
+    c_positions = []
+    b_current = 0.0
+    b_candidate = None
+    b_streak = 0
+    c_current = 0.0
+    in_deep = False
+    for row, base in zip(history, baseline_positions):
+        if row.get("state") != "深跌跟踪":
+            b_positions.append(base)
+            c_positions.append(base)
+            b_current, b_candidate, b_streak = 0.0, None, 0
+            c_current, in_deep = 0.0, False
+            continue
+        progress = row.get("rebound_progress_pct")
+        desired = raw_tier(progress)
+        # B: initialize a new deep-tracking episode at zero; every tier change
+        # (including 0->10) needs confirm_days consecutive closes.
+        if not in_deep:
+            b_current, b_candidate, b_streak = 0.0, None, 0
+            c_current = 0.0
+            in_deep = True
+        if desired == b_current:
+            b_candidate, b_streak = None, 0
+        else:
+            if desired == b_candidate:
+                b_streak += 1
+            else:
+                b_candidate, b_streak = desired, 1
+            if b_streak >= confirm_days:
+                b_current = desired
+                b_candidate, b_streak = None, 0
+        b_positions.append(b_current)
+
+        # C: immediate 0->10 entry, but tier changes at edges have a symmetric
+        # buffer in rebound-progress percentage points (not index-price percent).
+        p = 0.0 if progress is None else max(0.0, min(100.0, float(progress)))
+        if p <= 0:
+            c_current = 0.0
+        elif c_current <= 0.0:
+            c_current = 0.10
+        elif c_current == 0.10:
+            if p >= edges[0] + buffer_points:
+                c_current = 0.20
+        elif c_current == 0.20:
+            if p < edges[0] - buffer_points:
+                c_current = 0.10
+            elif p >= edges[1] + buffer_points:
+                c_current = 0.30
+        elif c_current == 0.30 and p < edges[1] - buffer_points:
+            c_current = 0.20
+        c_positions.append(c_current)
+
+    scenarios = (
+        ("A 现行单日切换", a_positions),
+        (f"B 连续{confirm_days}日确认", b_positions),
+        (f"C ±{buffer_points:g}个百分点缓冲", c_positions),
+    )
+    rows = []
+    for name, positions in scenarios:
+        stats = portfolio_metrics([float(x["close"]) for x in history], positions, cost_bps)
+        deep_changes = 0
+        deep_turnover = 0.0
+        deep_days = 0
+        for i in range(1, len(history)):
+            if history[i].get("state") == "深跌跟踪" and history[i-1].get("state") == "深跌跟踪":
+                deep_days += 1
+                delta = abs(positions[i] - positions[i-1])
+                deep_turnover += delta
+                deep_changes += delta > 1e-12
+        rows.append({
+            "scenario": name,
+            **stats,
+            "deep_tracking_position_change_count": int(deep_changes),
+            "deep_tracking_one_way_turnover_pct": round(deep_turnover * 100, 2),
+            "deep_tracking_sessions": deep_days,
+            "latest_target_position_pct": round(positions[-1] * 100, 1),
+        })
+    return {
+        "method": "只对深跌跟踪的0/10/20/30%档位切换做稳定性对照；其他周期阶段沿用正式策略。A为现行单日档位；B为升档和降档均需连续2个交易日满足；C在1/3与2/3反弹完成度边界两侧设置±0.5个百分点滞回带，0→10%仍即时。收盘后信号次日生效，统一单边10bp成本。",
+        "buffer_points": buffer_points,
+        "confirm_days": confirm_days,
+        "scenarios": rows,
+        "formal_rule_changed": False,
+        "caveat": "B/C均为研究对照，不参与current_target_position_pct计算，不替代正式规则。全历史回放存在规则讨论与样本反复检视，不能视为独立样本外验证；成本为单边10bp假设，现金收益、税费及ETF跟踪误差未单独建模。",
+    }
+
 def run_strategy(rows):
     cycle = run(rows, include_history=True)
     history = cycle["daily_history"]
@@ -938,6 +1047,7 @@ def run_strategy(rows):
     recovery_sensitivity = recovery_exposure_sensitivity(history, positions, cost_bps=10)
     deep_tracking_progress = deep_tracking_progress_analysis(history)
     deep_tracking_sensitivity = deep_tracking_position_sensitivity(history, positions, cost_bps=10)
+    position_stability = position_stability_analysis(history, positions, cost_bps=10)
     rebound_diagnostics = rebound_failure_diagnostics(cycle["events"], history)
     rebound_landmarks = rebound_landmark_validation(cycle["events"], history)
     rebound_rule_metrics = rebound_rule_confusion(cycle["events"], history)
@@ -969,6 +1079,7 @@ def run_strategy(rows):
         "recovery_exposure_sensitivity": recovery_sensitivity,
         "deep_tracking_progress_analysis": deep_tracking_progress,
         "deep_tracking_position_sensitivity": deep_tracking_sensitivity,
+        "position_stability_analysis": position_stability,
         "rebound_failure_diagnostics": rebound_diagnostics,
         "rebound_landmark_validation": rebound_landmarks,
         "rebound_rule_confusion": rebound_rule_metrics,
