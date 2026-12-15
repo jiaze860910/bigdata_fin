@@ -272,8 +272,6 @@ class CycleMonitorTests(unittest.TestCase):
         # At +20% the cycle engine changes state to 超跌反弹; this branch is tested separately.
         self.assertEqual(target_position({"state": "超跌反弹"}), 0.60)
 
-if __name__ == "__main__":
-    unittest.main()
 
 
     def test_etf_execution_metrics_apply_previous_close_position_and_cost(self):
@@ -305,3 +303,14 @@ if __name__ == "__main__":
         self.assertGreater(cash["ending_equity"], 1.0)
         self.assertAlmostEqual(invested["ending_equity"], 1.0, places=8)
         self.assertEqual(cash["cash_yield_annual_pct_assumption"], 2.0)
+
+    def test_etf_cost_components_are_separate_and_additive(self):
+        from cyb_etf_execution import portfolio_metrics
+        parts = {"commission": 2.5, "spread": 2.0, "slippage": 1.0}
+        result = portfolio_metrics([100.0, 100.0], [0.0, 1.0], 0, 0.0, parts)
+        self.assertEqual(result["cost_components_bps_per_side"], parts)
+        self.assertEqual(result["total_cost_bps_per_side"], 5.5)
+        self.assertAlmostEqual(result["ending_equity"], 0.99945, places=7)
+
+if __name__ == "__main__":
+    unittest.main()
