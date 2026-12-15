@@ -123,6 +123,12 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <div class="advice-note" id="reboundLandmarkMethod">早期识别验证加载中…</div>
 </section>
 
+<section class="card section"><h2>固定反转候选规则误报检验</h2>
+<p class="section-intro">固定规则：收盘价高于MA60至少8%，且MA20近5日斜率大于2%，提示“反转候选”。阈值不在本样本内寻优，仅用于探索性检查。</p>
+<div id="reboundRuleRows" class="muted">读取中…</div>
+<div class="advice-note" id="reboundRuleMethod">混淆矩阵说明加载中…</div>
+</section>
+
 <section class="card section"><h2>不同市场环境的稳定性检验</h2>
 <p class="section-intro">用上一交易日已经知道的过去252个交易日指数收益率，给下一交易日分类；牛市≥+20%，熊市≤−20%，其余为震荡市。策略按单边10bp成本计算，并与同阶段100%持有创业板指数比较。</p>
 <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0">
@@ -278,6 +284,13 @@ put('reboundLandmarkRows',landmarkRows.map(x=>{
  return '<div class="card" style="margin:8px 0;padding:12px"><b>第'+x.horizon_trading_days+'个交易日 · 有效样本 '+x.eligible_episodes+'</b><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px"><div><b>失败反弹（'+f.episodes+'）</b><div class="muted">反弹 '+fmt(f.rebound_pct)+'% · 回撤 '+fmt(f.pullback_from_peak_pct)+'%</div><div class="muted">收盘/MA20 '+fmt(f.close_vs_sma20_pct)+'% · MA20斜率 '+fmt(f.sma20_slope_5d_pct)+'% · 收盘/MA60 '+fmt(f.close_vs_sma60_pct)+'%</div></div><div><b>正式确认（'+c.episodes+'）</b><div class="muted">反弹 '+fmt(c.rebound_pct)+'% · 回撤 '+fmt(c.pullback_from_peak_pct)+'%</div><div class="muted">收盘/MA20 '+fmt(c.close_vs_sma20_pct)+'% · MA20斜率 '+fmt(c.sma20_slope_5d_pct)+'% · 收盘/MA60 '+fmt(c.close_vs_sma60_pct)+'%</div></div></div></div>';
 }).join('')||'当前没有满足截面后结果条件的有效事件样本。');
 put('reboundLandmarkMethod',(landmark.method||'截面方法说明暂不可用。')+' '+(landmark.caveat||''));
+const rule=s.rebound_rule_confusion||{};
+const ruleRows=rule.results||[];
+put('reboundRuleRows',ruleRows.map(x=>{
+ const m=x.confusion||{};
+ return '<div class="card" style="margin:8px 0;padding:12px"><b>第'+x.horizon_trading_days+'日 · 样本 '+x.episodes+'</b><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px"><div>真正例 '+m.true_positive+' · 假正例 '+m.false_positive+'</div><div>假负例 '+m.false_negative+' · 真负例 '+m.true_negative+'</div><div>精确率 '+(x.precision_pct??'—')+'%</div><div>召回率 '+(x.recall_pct??'—')+'%</div><div>特异度 '+(x.specificity_pct??'—')+'%</div><div>准确率 '+(x.accuracy_pct??'—')+'%</div></div></div>';
+}).join('')||'暂无有效事件。');
+put('reboundRuleMethod',(rule.method||'固定规则说明暂不可用。')+' '+(rule.caveat||''));
 put('splitCaveat',(sv.method||'切分方法说明暂不可用。')+' '+(sv.caveat||''));const ra=s.regime_analysis||{};const rs=ra.regime_summary||{};
 [['牛市','regBull','regBullMeta'],['震荡市','regSide','regSideMeta'],['熊市','regBear','regBearMeta']].forEach(([k,v,m])=>{const x=rs[k]||{};put(v,x.return_pct===null||x.return_pct===undefined?'样本不足':x.return_pct+'%');put(m,(x.days??0)+'个交易日 · 平均仓位 '+(x.average_exposure_pct??'—')+'% · 最大回撤 '+(x.max_drawdown_pct??'—')+'% · 买入持有 '+(x.benchmark_100pct?.return_pct??'—')+'% · 超额 '+(x.excess_return_pct??'—')+'%');});
 const ar=ra.annual_returns||[];put('annualReturns',ar.map(x=>x.year+'年：'+x.return_pct+'%（'+x.days+'日）').join('　｜　')||'暂无逐年数据');
