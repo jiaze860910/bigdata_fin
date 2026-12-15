@@ -276,6 +276,50 @@ def return_concentration_analysis(history, positions, cost_bps=10):
     }
 
 
+
+def state_attribution_analysis(history, positions, cost_bps=10):
+    """按前一日收盘后已知周期状态归因当日策略收益，并统计状态切换与换手。"""
+    if len(history) != len(positions) or len(history) < 2:
+        raise ValueError("行情与仓位序列长度不匹配或样本不足")
+    states = [row.get("state", "未知") for row in history]
+    buckets = {}
+    transitions = {}
+    for i in range(1, len(history)):
+        state = states[i-1]
+        bucket = buckets.setdefault(state, {"returns": [], "positions": [], "trades": [], "benchmark": []})
+        index_return = history[i]["close"] / history[i-1]["close"] - 1.0
+        traded = abs(positions[i] - positions[i-1])
+        bucket["returns"].append((index_return * positions[i-1], traded))
+        bucket["positions"].append(positions[i-1])
+        bucket["trades"].append(traded)
+        bucket["benchmark"].append((index_return, 0.0))
+        if states[i] != states[i-1]:
+            key = f"{states[i-1]}→{states[i]}"
+            transitions[key] = transitions.get(key, 0) + 1
+    rows = []
+    for state, bucket in buckets.items():
+        strat = _episode_stats(bucket["returns"], bucket["positions"], cost_bps)
+        bench = _episode_stats(bucket["benchmark"], [1.0] * len(bucket["benchmark"]), 0)
+        rows.append({
+            "state": state,
+            **strat,
+            "benchmark_100pct_return_pct": bench["return_pct"],
+            "excess_return_pct": round(strat["return_pct"] - bench["return_pct"], 2),
+            "position_change_days": sum(1 for x in bucket["trades"] if x > 1e-12),
+            "one_way_turnover_pct": round(sum(bucket["trades"]) * 100, 2),
+            "estimated_cost_drag_pct": round(sum(bucket["trades"]) * cost_bps / 100.0, 2),
+        })
+    rows.sort(key=lambda x: x["days"], reverse=True)
+    return {
+        "method": "收益按前一交易日收盘后已知的周期状态归类；当日持有前一日仓位，收盘调仓成本归入前一日状态。基准为同状态日100%持有指数。状态标签为周期模型输出，不代表市场官方分类。",
+        "cost_bps": cost_bps,
+        "state_rows": rows,
+        "transition_count": sum(transitions.values()),
+        "transition_matrix": [{"transition": k, "count": v} for k, v in sorted(transitions.items(), key=lambda x: (-x[1], x[0]))],
+        "caveat": "分组状态可能不连续，分组最大回撤不是连续持有回撤；交易成本拖累为按仓位变化额乘费率的近似归因，不能替代逐笔成交记录。",
+    }
+
+
 def run_strategy(rows):
     cycle = run(rows, include_history=True)
     history = cycle["daily_history"]
@@ -289,6 +333,7 @@ def run_strategy(rows):
     split_validation = split_period_validation(history, positions, split_year=2020)
     rolling_stability = rolling_stability_analysis(history, positions, cost_bps=10, rolling_years=3)
     return_concentration = return_concentration_analysis(history, positions, cost_bps=10)
+    state_attribution = state_attribution_analysis(history, positions, cost_bps=10)
     return {
         "version": "Position Strategy V1.0",
         "data_start": cycle["data_start"],
@@ -311,6 +356,7 @@ def run_strategy(rows):
         "split_validation": split_validation,
         "rolling_stability": rolling_stability,
         "return_concentration": return_concentration,
+        "state_attribution": state_attribution,
         "comparison_note": "仓位在收盘后确定，下一交易日生效。成本敏感性按每100%单边成交额分别扣除2/5/10/20个基点；这是综合成本假设，不等同于真实券商费率。现金收益未计入，税费及ETF跟踪误差未单独建模。回放为规则检验，不是未来收益预测。",
     }
 
