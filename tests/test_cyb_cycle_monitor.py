@@ -463,5 +463,34 @@ class CycleMonitorTests(unittest.TestCase):
         self.assertEqual(early["average_exposure_pct"], 25.0)
         self.assertEqual(early["one_way_turnover_pct"], 80.0)
 
+
+    def test_rebound_failure_diagnostics_separates_failed_and_confirmed_events(self):
+        from cyb_position_strategy import rebound_failure_diagnostics
+        history = [
+            {"date":"2020-01-01","close":100.0},
+            {"date":"2020-01-02","close":110.0},
+            {"date":"2020-01-03","close":105.0},
+            {"date":"2020-01-06","close":100.0},
+            {"date":"2020-01-07","close":120.0},
+            {"date":"2020-01-08","close":115.0},
+            {"date":"2020-01-09","close":125.0},
+        ]
+        events = [
+            {"result":"候选谷底被跌破","trough_close":100.0,"rebound_start":"2020-01-02",
+             "rebound_peak":120.0,"pullback_low":105.0,"recovery75_date":None,"end_date":"2020-01-06"},
+            {"result":"正式确认","trough_close":100.0,"rebound_start":"2020-01-07",
+             "rebound_peak":125.0,"pullback_low":115.0,"recovery75_date":"2020-01-08",
+             "confirmation_date":"2020-01-09"},
+        ]
+        result = rebound_failure_diagnostics(events, history)
+        failed = result["groups"]["失败反弹"]
+        confirmed = result["groups"]["正式确认"]
+        self.assertEqual(failed["episodes"], 1)
+        self.assertEqual(confirmed["episodes"], 1)
+        self.assertEqual(failed["average_max_rebound_pct"], 20.0)
+        self.assertEqual(confirmed["average_max_rebound_pct"], 25.0)
+        self.assertEqual(failed["recovery75_rate_pct"], 0.0)
+        self.assertEqual(confirmed["recovery75_rate_pct"], 100.0)
+
 if __name__ == "__main__":
     unittest.main()
