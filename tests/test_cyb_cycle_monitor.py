@@ -394,5 +394,21 @@ class CycleMonitorTests(unittest.TestCase):
         self.assertEqual(scenarios[1]["position_change_count"], 2)
         self.assertIn("period_breakdown", scenarios[1])
 
+
+    def test_recovery_sensitivity_periods_include_prior_close_and_benchmark(self):
+        from cyb_position_strategy import recovery_exposure_sensitivity
+        history = [
+            {"date":"2019-12-31","close":100.0,"state":"正常观察"},
+            {"date":"2020-01-02","close":90.0,"state":"回撤修复"},
+            {"date":"2020-01-03","close":95.0,"state":"回撤修复"},
+            {"date":"2021-01-04","close":100.0,"state":"确认后跟踪"},
+        ]
+        result = recovery_exposure_sensitivity(history, [0.0, 0.8, 0.8, 1.0], cost_bps=10)
+        period = result["scenarios"][1]["period_breakdown"][-1]
+        self.assertEqual(period["start"], "2020-01-02")
+        self.assertEqual(period["trading_days"], 2)
+        self.assertIn("benchmark_100pct", period)
+        self.assertIn("excess_return_pct", period)
+
 if __name__ == "__main__":
     unittest.main()
