@@ -492,5 +492,38 @@ class CycleMonitorTests(unittest.TestCase):
         self.assertEqual(failed["recovery75_rate_pct"], 0.0)
         self.assertEqual(confirmed["recovery75_rate_pct"], 100.0)
 
+
+    def test_rebound_landmark_validation_uses_only_post_landmark_outcomes(self):
+        from cyb_position_strategy import rebound_landmark_validation
+        history = []
+        for i in range(90):
+            # Deterministic synthetic path with a rising first rebound and a weaker second rebound.
+            close = 100.0 + i * 0.3
+            history.append({"date": (date(2020,1,1)+timedelta(days=i)).isoformat(), "close": close})
+        events = [
+            {"result":"候选谷底被跌破","trough_close":100.0,"rebound_start":"2020-01-06","end_date":"2020-02-15"},
+            {"result":"正式确认","trough_close":100.0,"rebound_start":"2020-01-21","confirmation_date":"2020-03-10"},
+        ]
+        result = rebound_landmark_validation(events, history, horizons=(5,10))
+        self.assertEqual([x["horizon_trading_days"] for x in result["landmarks"]], [5,10])
+        self.assertEqual(result["landmarks"][0]["eligible_episodes"], 2)
+        self.assertEqual(result["landmarks"][0]["groups"]["失败反弹"]["episodes"], 1)
+        self.assertEqual(result["landmarks"][0]["groups"]["正式确认"]["episodes"], 1)
+        self.assertIn("close_vs_sma20_pct", result["landmarks"][1]["groups"]["失败反弹"])
+        self.assertIn("截面之后才失败", result["method"])
+
+    def test_rebound_landmark_validation_excludes_events_resolved_before_landmark(self):
+        from cyb_position_strategy import rebound_landmark_validation
+        history = [
+            {"date":(date(2020,1,1)+timedelta(days=i)).isoformat(),"close":100.0+i}
+            for i in range(30)
+        ]
+        events = [
+            {"result":"候选谷底被跌破","trough_close":100.0,"rebound_start":"2020-01-02","end_date":"2020-01-05"}
+        ]
+        result = rebound_landmark_validation(events, history, horizons=(5,))
+        self.assertEqual(result["landmarks"][0]["eligible_episodes"], 0)
+        self.assertEqual(result["landmarks"][0]["groups"]["失败反弹"]["episodes"], 0)
+
 if __name__ == "__main__":
     unittest.main()
