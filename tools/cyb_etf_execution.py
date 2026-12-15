@@ -27,6 +27,11 @@ FUNDS = [
 ]
 COST_BPS = (0, 5, 10, 20, 30)
 CASH_YIELD_ANNUAL_PCT = (0.0, 1.0, 2.0)  # scenario assumptions, not historical deposit rates
+COST_COMPONENT_SCENARIOS = (
+    {"name": "低成本", "commission_bps_per_side": 2.5, "spread_bps_per_side": 1.0, "slippage_bps_per_side": 0.5},
+    {"name": "中性成本", "commission_bps_per_side": 2.5, "spread_bps_per_side": 2.0, "slippage_bps_per_side": 1.0},
+    {"name": "偏高成本", "commission_bps_per_side": 2.5, "spread_bps_per_side": 4.0, "slippage_bps_per_side": 2.0},
+)
 
 
 def fetch_etf_bars(code: str, end_date: date | None = None) -> list[dict]:
@@ -74,7 +79,7 @@ def fetch_etf_bars(code: str, end_date: date | None = None) -> list[dict]:
     return rows
 
 
-def portfolio_metrics(prices: list[float], positions: list[float], cost_bps: float, cash_yield_annual_pct: float = 0.0) -> dict:
+def portfolio_metrics(prices: list[float], positions: list[float], cost_bps: float, cash_yield_annual_pct: float = 0.0, cost_components: dict | None = None) -> dict:
     if len(prices) != len(positions) or len(prices) < 2:
         raise ValueError("ETF prices and positions must have equal length >= 2")
     equity = peak = 1.0
@@ -89,7 +94,9 @@ def portfolio_metrics(prices: list[float], positions: list[float], cost_bps: flo
         traded = abs(positions[i] - positions[i - 1])
         turnover += traded
         changes += traded > 0
-        equity *= max(0.0, 1.0 - traded * cost_bps / 10000.0)
+        component_bps = sum(float(v) for v in (cost_components or {}).values())
+        effective_bps = cost_bps + component_bps
+        equity *= max(0.0, 1.0 - traded * effective_bps / 10000.0)
         peak = max(peak, equity)
         max_dd = max(max_dd, 1.0 - equity / peak)
     years = (len(prices) - 1) / 252.0
@@ -103,6 +110,8 @@ def portfolio_metrics(prices: list[float], positions: list[float], cost_bps: flo
         "ending_equity": round(equity, 5),
         "one_way_cost_bps": cost_bps,
         "cash_yield_annual_pct_assumption": cash_yield_annual_pct,
+        "cost_components_bps_per_side": cost_components or {},
+        "total_cost_bps_per_side": round(cost_bps + sum(float(v) for v in (cost_components or {}).values()), 3),
     }
 
 
@@ -117,6 +126,11 @@ def evaluate_fund(fund: dict, bars: list[dict], index_history: list[dict]) -> di
     positions = [target_position(x) for x in signals]
     costs = [portfolio_metrics(prices, positions, bps) for bps in COST_BPS]
     cash_sensitivity = [portfolio_metrics(prices, positions, 10, rate) for rate in CASH_YIELD_ANNUAL_PCT]
+    component_sensitivity = []
+    for scenario in COST_COMPONENT_SCENARIOS:
+        parts = {"commission": scenario["commission_bps_per_side"], "spread": scenario["spread_bps_per_side"], "slippage": scenario["slippage_bps_per_side"]}
+        metrics = portfolio_metrics(prices, positions, 0, 0.0, parts)
+        component_sensitivity.append({**scenario, **metrics})
     buy_hold = portfolio_metrics(prices, [1.0] * len(prices), 0)
     index_close = [x["close"] for x in signals]
     index_strategy = portfolio_metrics(index_close, positions, 10)
@@ -135,6 +149,7 @@ def evaluate_fund(fund: dict, bars: list[dict], index_history: list[dict]) -> di
         "average_amount_20_sessions_cny": round(sum(recent) / len(recent), 2) if recent else None,
         "strategy_cost_sensitivity": costs,
         "cash_yield_sensitivity_10bp": cash_sensitivity,
+        "transaction_cost_component_sensitivity": component_sensitivity,
         "buy_and_hold": buy_hold,
         "same_period_index_strategy_10bp": index_strategy,
         "same_period_index_buy_hold": index_buy_hold,
@@ -170,12 +185,13 @@ def build_report(index_csv: Path = DEFAULT_CSV, fetcher=fetch_etf_bars) -> dict:
         "signal_rule": "冻结现有创业板周期识别及仓位阶梯；收盘后信号次日生效",
         "cost_sensitivity_one_way_bps": list(COST_BPS),
         "cash_yield_scenarios_annual_pct": list(CASH_YIELD_ANNUAL_PCT),
+        "transaction_cost_components": "Per-side bps; commission, half-spread and slippage are separate assumptions, not measured quote-level observations.",
         "funds": results,
         "errors": errors,
         "limitations": [
             "159915 follows the ChiNext Composite Index and is the primary execution proxy.",
             "159949 follows the ChiNext 50 Index; it is a style/constituent-concentration comparison, not a like-for-like tracker of 399006.",
-            "The simulation uses forward-adjusted daily closing prices, not tick-level executable bid/ask prices. One-way cost sensitivity approximates commission plus spread/slippage.",
+            "Commission, half-spread and slippage are separate per-side assumptions; historical bid/ask and fill data are unavailable, so spread/slippage are not measured observations.",
             "Fund management and custody fees are embedded in fund NAV/market-price performance and must not be deducted again.",
             "The backtest assumes close-generated signals execute at the next session close-to-close return; opening-auction and intraday execution slippage are not separately modeled.",
             "Cash yield is shown as flat annualized 0%/1%/2% scenario sensitivity on uninvested capital, not as a reconstructed historical deposit or money-market-fund return series.",
