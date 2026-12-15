@@ -294,3 +294,14 @@ if __name__ == "__main__":
                 [{"date": "2020-01-01", "close": 1.0, "amount": 1.0}],
                 []
             )
+
+
+    def test_etf_cash_yield_applies_only_to_uninvested_weight(self):
+        from cyb_etf_execution import portfolio_metrics
+        zero = portfolio_metrics([100.0, 100.0, 100.0], [0.0, 0.0, 0.0], 0, 0.0)
+        cash = portfolio_metrics([100.0, 100.0, 100.0], [0.0, 0.0, 0.0], 0, 2.0)
+        invested = portfolio_metrics([100.0, 100.0, 100.0], [1.0, 1.0, 1.0], 0, 2.0)
+        self.assertAlmostEqual(zero["ending_equity"], 1.0, places=8)
+        self.assertGreater(cash["ending_equity"], 1.0)
+        self.assertAlmostEqual(invested["ending_equity"], 1.0, places=8)
+        self.assertEqual(cash["cash_yield_annual_pct_assumption"], 2.0)
