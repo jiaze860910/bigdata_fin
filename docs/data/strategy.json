@@ -3079,5 +3079,91 @@
     },
     "caveat": "事件样本可能较少且同一大周期可能有多次反弹；描述性统计不能证明某个阈值具有预测能力。正式确认组天然包含较长存活的事件，存在结果分组偏差。"
   },
+  "rebound_landmark_validation": {
+    "method": "每个反弹启动后第N个交易日收盘作为观察截面；只纳入截面之后才失败或正式确认的事件。所有特征仅使用截面当日及之前收盘价；事件最终标签仅用于评估。均线使用收盘价简单移动平均。",
+    "landmarks": [
+      {
+        "horizon_trading_days": 5,
+        "eligible_episodes": 13,
+        "groups": {
+          "失败反弹": {
+            "episodes": 8,
+            "rebound_pct": 21.66,
+            "max_rebound_to_date_pct": 25.13,
+            "pullback_from_peak_pct": 2.82,
+            "close_vs_sma20_pct": 5.03,
+            "sma20_slope_5d_pct": 2.61,
+            "close_vs_sma60_pct": 3.68
+          },
+          "正式确认": {
+            "episodes": 5,
+            "rebound_pct": 27.9,
+            "max_rebound_to_date_pct": 33.77,
+            "pullback_from_peak_pct": 3.52,
+            "close_vs_sma20_pct": 10.13,
+            "sma20_slope_5d_pct": 4.72,
+            "close_vs_sma60_pct": 14.9
+          }
+        }
+      },
+      {
+        "horizon_trading_days": 10,
+        "eligible_episodes": 13,
+        "groups": {
+          "失败反弹": {
+            "episodes": 8,
+            "rebound_pct": 19.8,
+            "max_rebound_to_date_pct": 26.34,
+            "pullback_from_peak_pct": 5.22,
+            "close_vs_sma20_pct": 0.93,
+            "sma20_slope_5d_pct": 2.35,
+            "close_vs_sma60_pct": 2.33
+          },
+          "正式确认": {
+            "episodes": 5,
+            "rebound_pct": 32.42,
+            "max_rebound_to_date_pct": 38.75,
+            "pullback_from_peak_pct": 4.05,
+            "close_vs_sma20_pct": 8.64,
+            "sma20_slope_5d_pct": 4.87,
+            "close_vs_sma60_pct": 17.23
+          }
+        }
+      },
+      {
+        "horizon_trading_days": 20,
+        "eligible_episodes": 13,
+        "groups": {
+          "失败反弹": {
+            "episodes": 8,
+            "rebound_pct": 21.19,
+            "max_rebound_to_date_pct": 27.55,
+            "pullback_from_peak_pct": 5.12,
+            "close_vs_sma20_pct": -0.18,
+            "sma20_slope_5d_pct": 0.53,
+            "close_vs_sma60_pct": 3.44
+          },
+          "正式确认": {
+            "episodes": 5,
+            "rebound_pct": 37.88,
+            "max_rebound_to_date_pct": 45.33,
+            "pullback_from_peak_pct": 4.66,
+            "close_vs_sma20_pct": 4.0,
+            "sma20_slope_5d_pct": 3.97,
+            "close_vs_sma60_pct": 17.64
+          }
+        }
+      }
+    ],
+    "feature_definitions": {
+      "rebound_pct": "截面收盘价相对本次候选谷底涨幅",
+      "max_rebound_to_date_pct": "截面前已出现的最高收盘价相对候选谷底涨幅",
+      "pullback_from_peak_pct": "截面收盘价相对截面前最高收盘价回撤",
+      "close_vs_sma20_pct": "截面收盘价相对20日均线偏离",
+      "sma20_slope_5d_pct": "20日均线相对5个交易日前的变化",
+      "close_vs_sma60_pct": "截面收盘价相对60日均线偏离"
+    },
+    "caveat": "这是小样本探索性、事后标签的时间截面比较，不是已校准预测模型；早期已结束的事件会被排除，因此不同截面的样本数不同。当前周期引擎只向历史记录提供收盘价，未纳入成交量特征。"
+  },
   "comparison_note": "仓位在收盘后确定，下一交易日生效。成本敏感性按每100%单边成交额分别扣除2/5/10/20个基点；这是综合成本假设，不等同于真实券商费率。现金收益未计入，税费及ETF跟踪误差未单独建模。回放为规则检验，不是未来收益预测。"
 }
