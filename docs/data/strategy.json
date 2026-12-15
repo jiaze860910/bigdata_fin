@@ -3224,7 +3224,7 @@
     "caveat": "样本仅十余个事件且存在同一周期相关性；准确率、精确率、召回率不稳定，不得直接作为实盘买卖或仓位规则。需积累更多事件并进行按时间切分验证。"
   },
   "rebound_event_time_split": {
-    "method": "每个反弹事件只取启动后第10个交易日一个截面；按反弹启动日期排序，前70%作为早期段，后30%作为时间留出段。新增结构特征仅用截面及之前收盘价；候选谷底在反弹启动前已固定，另以反弹启动收盘价作可观察基准。新增组合条件为回撤低点高于候选谷底、收复至少50%回撤区间且重新站上反弹启动收盘价。",
+    "method": "每个反弹事件只取启动后第10个交易日一个截面；按反弹启动日期排序，前70%作为早期段，后30%作为时间留出段。新增结构特征仅用截面及之前收盘价；候选谷底在反弹启动前已固定，另以反弹启动收盘价作可观察基准。新增组合条件为回撤低点高于候选谷底、收复至少50%回撤区间且重新站上反弹启动收盘价。前瞻表现从第10日截面收盘起算，20/40/60交易日窗口分别报告样本覆盖、期末收益、最大有利波动及最大不利回撤；不完整窗口不补值。",
     "horizon_trading_days": 10,
     "total_eligible_episodes": 13,
     "train": {
@@ -3315,6 +3315,102 @@
         "average_recovery_from_pullback_low_pct": 7.95
       }
     },
+    "forward_performance_by_outcome": {
+      "正式确认": {
+        "episodes": 5,
+        "horizons": {
+          "20d": {
+            "episodes": 5,
+            "average_return_pct": 5.21,
+            "average_max_favorable_excursion_pct": 10.86,
+            "average_max_adverse_drawdown_pct": -6.84
+          },
+          "40d": {
+            "episodes": 5,
+            "average_return_pct": 3.26,
+            "average_max_favorable_excursion_pct": 12.21,
+            "average_max_adverse_drawdown_pct": -10.82
+          },
+          "60d": {
+            "episodes": 5,
+            "average_return_pct": 2.74,
+            "average_max_favorable_excursion_pct": 13.85,
+            "average_max_adverse_drawdown_pct": -13.59
+          }
+        }
+      },
+      "失败反弹": {
+        "episodes": 8,
+        "horizons": {
+          "20d": {
+            "episodes": 8,
+            "average_return_pct": -2.75,
+            "average_max_favorable_excursion_pct": 6.3,
+            "average_max_adverse_drawdown_pct": -11.15
+          },
+          "40d": {
+            "episodes": 8,
+            "average_return_pct": -3.77,
+            "average_max_favorable_excursion_pct": 7.32,
+            "average_max_adverse_drawdown_pct": -15.41
+          },
+          "60d": {
+            "episodes": 8,
+            "average_return_pct": -7.33,
+            "average_max_favorable_excursion_pct": 7.32,
+            "average_max_adverse_drawdown_pct": -20.77
+          }
+        }
+      }
+    },
+    "forward_performance_by_structure_combo": {
+      "组合候选": {
+        "episodes": 2,
+        "horizons": {
+          "20d": {
+            "episodes": 2,
+            "average_return_pct": 4.5,
+            "average_max_favorable_excursion_pct": 7.75,
+            "average_max_adverse_drawdown_pct": -5.21
+          },
+          "40d": {
+            "episodes": 2,
+            "average_return_pct": 5.13,
+            "average_max_favorable_excursion_pct": 9.63,
+            "average_max_adverse_drawdown_pct": -8.78
+          },
+          "60d": {
+            "episodes": 2,
+            "average_return_pct": -16.04,
+            "average_max_favorable_excursion_pct": 9.63,
+            "average_max_adverse_drawdown_pct": -24.03
+          }
+        }
+      },
+      "非组合候选": {
+        "episodes": 11,
+        "horizons": {
+          "20d": {
+            "episodes": 11,
+            "average_return_pct": -0.45,
+            "average_max_favorable_excursion_pct": 8.11,
+            "average_max_adverse_drawdown_pct": -10.27
+          },
+          "40d": {
+            "episodes": 11,
+            "average_return_pct": -2.19,
+            "average_max_favorable_excursion_pct": 9.12,
+            "average_max_adverse_drawdown_pct": -14.53
+          },
+          "60d": {
+            "episodes": 11,
+            "average_return_pct": -1.17,
+            "average_max_favorable_excursion_pct": 9.86,
+            "average_max_adverse_drawdown_pct": -16.91
+          }
+        }
+      }
+    },
     "records": [
       {
         "rebound_start": "2011-07-15",
@@ -3333,7 +3429,24 @@
         "reclaimed_rebound_start_close": false,
         "recovered_50pct_of_pullback": false,
         "recovered_75pct_of_pullback": false,
-        "structure_combo_candidate": false
+        "structure_combo_candidate": false,
+        "forward_performance": {
+          "20d": {
+            "return_pct": 4.33,
+            "max_favorable_excursion_pct": 4.33,
+            "max_adverse_drawdown_pct": -7.2
+          },
+          "40d": {
+            "return_pct": -9.19,
+            "max_favorable_excursion_pct": 4.46,
+            "max_adverse_drawdown_pct": -13.07
+          },
+          "60d": {
+            "return_pct": -6.62,
+            "max_favorable_excursion_pct": 4.46,
+            "max_adverse_drawdown_pct": -19.99
+          }
+        }
       },
       {
         "rebound_start": "2011-11-14",
@@ -3352,7 +3465,24 @@
         "reclaimed_rebound_start_close": false,
         "recovered_50pct_of_pullback": false,
         "recovered_75pct_of_pullback": false,
-        "structure_combo_candidate": false
+        "structure_combo_candidate": false,
+        "forward_performance": {
+          "20d": {
+            "return_pct": -13.13,
+            "max_favorable_excursion_pct": 1.55,
+            "max_adverse_drawdown_pct": -15.19
+          },
+          "40d": {
+            "return_pct": -24.93,
+            "max_favorable_excursion_pct": 1.55,
+            "max_adverse_drawdown_pct": -29.01
+          },
+          "60d": {
+            "return_pct": -15.17,
+            "max_favorable_excursion_pct": 1.55,
+            "max_adverse_drawdown_pct": -29.01
+          }
+        }
       },
       {
         "rebound_start": "2012-02-22",
@@ -3371,7 +3501,24 @@
         "reclaimed_rebound_start_close": false,
         "recovered_50pct_of_pullback": true,
         "recovered_75pct_of_pullback": false,
-        "structure_combo_candidate": false
+        "structure_combo_candidate": false,
+        "forward_performance": {
+          "20d": {
+            "return_pct": -7.95,
+            "max_favorable_excursion_pct": 5.75,
+            "max_adverse_drawdown_pct": -14.37
+          },
+          "40d": {
+            "return_pct": -3.99,
+            "max_favorable_excursion_pct": 5.75,
+            "max_adverse_drawdown_pct": -14.38
+          },
+          "60d": {
+            "return_pct": -4.54,
+            "max_favorable_excursion_pct": 5.75,
+            "max_adverse_drawdown_pct": -14.38
+          }
+        }
       },
       {
         "rebound_start": "2012-12-31",
@@ -3390,7 +3537,24 @@
         "reclaimed_rebound_start_close": true,
         "recovered_50pct_of_pullback": false,
         "recovered_75pct_of_pullback": false,
-        "structure_combo_candidate": false
+        "structure_combo_candidate": false,
+        "forward_performance": {
+          "20d": {
+            "return_pct": 9.24,
+            "max_favorable_excursion_pct": 10.75,
+            "max_adverse_drawdown_pct": -4.38
+          },
+          "40d": {
+            "return_pct": 14.89,
+            "max_favorable_excursion_pct": 17.52,
+            "max_adverse_drawdown_pct": -7.63
+          },
+          "60d": {
+            "return_pct": 19.23,
+            "max_favorable_excursion_pct": 19.23,
+            "max_adverse_drawdown_pct": -7.63
+          }
+        }
       },
       {
         "rebound_start": "2014-09-03",
@@ -3409,7 +3573,24 @@
         "reclaimed_rebound_start_close": true,
         "recovered_50pct_of_pullback": false,
         "recovered_75pct_of_pullback": false,
-        "structure_combo_candidate": false
+        "structure_combo_candidate": false,
+        "forward_performance": {
+          "20d": {
+            "return_pct": -0.87,
+            "max_favorable_excursion_pct": 4.72,
+            "max_adverse_drawdown_pct": -5.34
+          },
+          "40d": {
+            "return_pct": 0.26,
+            "max_favorable_excursion_pct": 4.72,
+            "max_adverse_drawdown_pct": -7.68
+          },
+          "60d": {
+            "return_pct": 9.61,
+            "max_favorable_excursion_pct": 11.18,
+            "max_adverse_drawdown_pct": -7.68
+          }
+        }
       },
       {
         "rebound_start": "2015-07-20",
@@ -3428,7 +3609,24 @@
         "reclaimed_rebound_start_close": false,
         "recovered_50pct_of_pullback": false,
         "recovered_75pct_of_pullback": false,
-        "structure_combo_candidate": false
+        "structure_combo_candidate": false,
+        "forward_performance": {
+          "20d": {
+            "return_pct": -16.77,
+            "max_favorable_excursion_pct": 12.81,
+            "max_adverse_drawdown_pct": -30.17
+          },
+          "40d": {
+            "return_pct": -13.2,
+            "max_favorable_excursion_pct": 12.81,
+            "max_adverse_drawdown_pct": -33.59
+          },
+          "60d": {
+            "return_pct": 7.71,
+            "max_favorable_excursion_pct": 12.81,
+            "max_adverse_drawdown_pct": -33.59
+          }
+        }
       },
       {
         "rebound_start": "2015-10-08",
@@ -3447,7 +3645,24 @@
         "reclaimed_rebound_start_close": true,
         "recovered_50pct_of_pullback": true,
         "recovered_75pct_of_pullback": false,
-        "structure_combo_candidate": true
+        "structure_combo_candidate": true,
+        "forward_performance": {
+          "20d": {
+            "return_pct": 12.72,
+            "max_favorable_excursion_pct": 14.1,
+            "max_adverse_drawdown_pct": -5.25
+          },
+          "40d": {
+            "return_pct": 15.36,
+            "max_favorable_excursion_pct": 17.88,
+            "max_adverse_drawdown_pct": -9.81
+          },
+          "60d": {
+            "return_pct": -14.04,
+            "max_favorable_excursion_pct": 17.88,
+            "max_adverse_drawdown_pct": -28.91
+          }
+        }
       },
       {
         "rebound_start": "2019-02-22",
@@ -3466,7 +3681,24 @@
         "reclaimed_rebound_start_close": true,
         "recovered_50pct_of_pullback": false,
         "recovered_75pct_of_pullback": false,
-        "structure_combo_candidate": false
+        "structure_combo_candidate": false,
+        "forward_performance": {
+          "20d": {
+            "return_pct": 5.15,
+            "max_favorable_excursion_pct": 7.42,
+            "max_adverse_drawdown_pct": -8.27
+          },
+          "40d": {
+            "return_pct": -11.18,
+            "max_favorable_excursion_pct": 7.42,
+            "max_adverse_drawdown_pct": -17.32
+          },
+          "60d": {
+            "return_pct": -14.41,
+            "max_favorable_excursion_pct": 7.42,
+            "max_adverse_drawdown_pct": -20.32
+          }
+        }
       },
       {
         "rebound_start": "2020-06-10",
@@ -3485,7 +3717,24 @@
         "reclaimed_rebound_start_close": true,
         "recovered_50pct_of_pullback": false,
         "recovered_75pct_of_pullback": false,
-        "structure_combo_candidate": false
+        "structure_combo_candidate": false,
+        "forward_performance": {
+          "20d": {
+            "return_pct": 10.3,
+            "max_favorable_excursion_pct": 21.28,
+            "max_adverse_drawdown_pct": -9.05
+          },
+          "40d": {
+            "return_pct": 10.49,
+            "max_favorable_excursion_pct": 21.28,
+            "max_adverse_drawdown_pct": -10.44
+          },
+          "60d": {
+            "return_pct": 8.97,
+            "max_favorable_excursion_pct": 21.28,
+            "max_adverse_drawdown_pct": -14.06
+          }
+        }
       },
       {
         "rebound_start": "2021-05-25",
@@ -3504,7 +3753,24 @@
         "reclaimed_rebound_start_close": false,
         "recovered_50pct_of_pullback": false,
         "recovered_75pct_of_pullback": false,
-        "structure_combo_candidate": false
+        "structure_combo_candidate": false,
+        "forward_performance": {
+          "20d": {
+            "return_pct": 6.26,
+            "max_favorable_excursion_pct": 8.37,
+            "max_adverse_drawdown_pct": -5.33
+          },
+          "40d": {
+            "return_pct": 11.05,
+            "max_favorable_excursion_pct": 11.05,
+            "max_adverse_drawdown_pct": -9.19
+          },
+          "60d": {
+            "return_pct": -0.68,
+            "max_favorable_excursion_pct": 11.05,
+            "max_adverse_drawdown_pct": -10.56
+          }
+        }
       },
       {
         "rebound_start": "2022-06-16",
@@ -3523,7 +3789,24 @@
         "reclaimed_rebound_start_close": true,
         "recovered_50pct_of_pullback": true,
         "recovered_75pct_of_pullback": false,
-        "structure_combo_candidate": true
+        "structure_combo_candidate": true,
+        "forward_performance": {
+          "20d": {
+            "return_pct": -3.73,
+            "max_favorable_excursion_pct": 1.39,
+            "max_adverse_drawdown_pct": -5.16
+          },
+          "40d": {
+            "return_pct": -5.1,
+            "max_favorable_excursion_pct": 1.39,
+            "max_adverse_drawdown_pct": -7.75
+          },
+          "60d": {
+            "return_pct": -18.03,
+            "max_favorable_excursion_pct": 1.39,
+            "max_adverse_drawdown_pct": -19.15
+          }
+        }
       },
       {
         "rebound_start": "2024-03-11",
@@ -3542,7 +3825,24 @@
         "reclaimed_rebound_start_close": false,
         "recovered_50pct_of_pullback": false,
         "recovered_75pct_of_pullback": false,
-        "structure_combo_candidate": false
+        "structure_combo_candidate": false,
+        "forward_performance": {
+          "20d": {
+            "return_pct": -3.71,
+            "max_favorable_excursion_pct": 2.11,
+            "max_adverse_drawdown_pct": -6.5
+          },
+          "40d": {
+            "return_pct": -0.14,
+            "max_favorable_excursion_pct": 3.63,
+            "max_adverse_drawdown_pct": -6.5
+          },
+          "60d": {
+            "return_pct": -7.28,
+            "max_favorable_excursion_pct": 3.63,
+            "max_adverse_drawdown_pct": -10.53
+          }
+        }
       },
       {
         "rebound_start": "2024-09-27",
@@ -3561,7 +3861,24 @@
         "reclaimed_rebound_start_close": true,
         "recovered_50pct_of_pullback": false,
         "recovered_75pct_of_pullback": false,
-        "structure_combo_candidate": false
+        "structure_combo_candidate": false,
+        "forward_performance": {
+          "20d": {
+            "return_pct": 2.21,
+            "max_favorable_excursion_pct": 10.12,
+            "max_adverse_drawdown_pct": -7.18
+          },
+          "40d": {
+            "return_pct": 1.83,
+            "max_favorable_excursion_pct": 10.12,
+            "max_adverse_drawdown_pct": -11.05
+          },
+          "60d": {
+            "return_pct": -9.69,
+            "max_favorable_excursion_pct": 10.12,
+            "max_adverse_drawdown_pct": -18.28
+          }
+        }
       }
     ],
     "caveat": "事件级时间留出比重复窗口统计更严格，但样本仍很小；训练段也未用于拟合参数，测试段指标只作初步稳定性检查。平均信号至结果天数是事件结果出现的间隔，不代表实际可兑现收益或完全可交易的预警提前量。"
