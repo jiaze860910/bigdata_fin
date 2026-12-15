@@ -117,6 +117,12 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <div class="advice-note" id="ladderMethod">仓位梯度对照加载中…</div>
 </section>
 
+<section class="card section"><h2>底部反弹早期识别验证</h2>
+<p class="section-intro">分别观察反弹启动后的第5、10、20个交易日，只使用该截面当日及之前的收盘价特征；只统计截面之后才失败或正式确认的事件，避免把结果标签泄漏进预测特征。</p>
+<div id="reboundLandmarkRows" class="muted">读取中…</div>
+<div class="advice-note" id="reboundLandmarkMethod">早期识别验证加载中…</div>
+</section>
+
 <section class="card section"><h2>不同市场环境的稳定性检验</h2>
 <p class="section-intro">用上一交易日已经知道的过去252个交易日指数收益率，给下一交易日分类；牛市≥+20%，熊市≤−20%，其余为震荡市。策略按单边10bp成本计算，并与同阶段100%持有创业板指数比较。</p>
 <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0">
@@ -264,6 +270,14 @@ const ladderIds=[['ladderBaseFull','ladderBaseValidation','ladderBaseMeta'],['la
 ladderRows.forEach((x,i)=>{const ids=ladderIds[i];if(!ids)return;const v=(x.period_breakdown||[]).find(y=>String(y.period||'').includes('验证段'))||{};put(ids[0],(x.total_return_pct??'—')+'%累计 / '+(x.cagr_pct??'—')+'%年化');put(ids[1],'验证段 '+(v.total_return_pct??'—')+'%累计 / '+(v.cagr_pct??'—')+'%年化');put(ids[2],'全样本最大回撤 '+(x.max_drawdown_pct??'—')+'% · 平均仓位 '+(x.average_exposure_pct??'—')+'% · 换手 '+(x.one_way_turnover_pct??'—')+'%\\n验证段最大回撤 '+(v.max_drawdown_pct??'—')+'% · 基准年化 '+(v.benchmark_100pct?.cagr_pct??'—')+'%');});
 const lbh=ladder.buy_and_hold_100pct_full_sample||{};put('ladderBenchmark',(lbh.total_return_pct??'—')+'%累计 / '+(lbh.cagr_pct??'—')+'%年化 / '+(lbh.max_drawdown_pct??'—')+'%最大回撤');
 put('ladderMethod',(ladder.method||'对照方法说明暂不可用。')+' '+(ladder.caveat||''));
+const landmark=s.rebound_landmark_validation||{};
+const landmarkRows=landmark.landmarks||[];
+put('reboundLandmarkRows',landmarkRows.map(x=>{
+ const groups=x.groups||{}, f=groups['失败反弹']||{}, c=groups['正式确认']||{};
+ const fmt=(v)=>v===null||v===undefined?'—':v;
+ return '<div class="card" style="margin:8px 0;padding:12px"><b>第'+x.horizon_trading_days+'个交易日 · 有效样本 '+x.eligible_episodes+'</b><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:8px"><div><b>失败反弹（'+f.episodes+'）</b><div class="muted">反弹 '+fmt(f.rebound_pct)+'% · 回撤 '+fmt(f.pullback_from_peak_pct)+'%</div><div class="muted">收盘/MA20 '+fmt(f.close_vs_sma20_pct)+'% · MA20斜率 '+fmt(f.sma20_slope_5d_pct)+'%</div></div><div><b>正式确认（'+c.episodes+'）</b><div class="muted">反弹 '+fmt(c.rebound_pct)+'% · 回撤 '+fmt(c.pullback_from_peak_pct)+'%</div><div class="muted">收盘/MA20 '+fmt(c.close_vs_sma20_pct)+'% · MA20斜率 '+fmt(c.sma20_slope_5d_pct)+'%</div></div></div></div>';
+}).join('')||'当前没有满足截面后结果条件的有效事件样本。');
+put('reboundLandmarkMethod',(landmark.method||'截面方法说明暂不可用。')+' '+(landmark.caveat||''));
 put('splitCaveat',(sv.method||'切分方法说明暂不可用。')+' '+(sv.caveat||''));const ra=s.regime_analysis||{};const rs=ra.regime_summary||{};
 [['牛市','regBull','regBullMeta'],['震荡市','regSide','regSideMeta'],['熊市','regBear','regBearMeta']].forEach(([k,v,m])=>{const x=rs[k]||{};put(v,x.return_pct===null||x.return_pct===undefined?'样本不足':x.return_pct+'%');put(m,(x.days??0)+'个交易日 · 平均仓位 '+(x.average_exposure_pct??'—')+'% · 最大回撤 '+(x.max_drawdown_pct??'—')+'% · 买入持有 '+(x.benchmark_100pct?.return_pct??'—')+'% · 超额 '+(x.excess_return_pct??'—')+'%');});
 const ar=ra.annual_returns||[];put('annualReturns',ar.map(x=>x.year+'年：'+x.return_pct+'%（'+x.days+'日）').join('　｜　')||'暂无逐年数据');
