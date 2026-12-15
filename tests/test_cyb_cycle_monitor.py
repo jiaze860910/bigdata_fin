@@ -128,6 +128,22 @@ class CycleMonitorTests(unittest.TestCase):
         self.assertIn("不是独立样本外", result["caveat"])
 
 
+
+    def test_return_concentration_analysis_compounds_years_and_identifies_peak(self):
+        from cyb_position_strategy import return_concentration_analysis
+        history = [
+            {"date":"2020-01-01","close":100.0},
+            {"date":"2020-12-31","close":200.0},
+            {"date":"2021-12-31","close":100.0},
+        ]
+        positions = [1.0, 1.0, 1.0]
+        result = return_concentration_analysis(history, positions, cost_bps=0)
+        self.assertEqual(result["strongest_year"], 2020)
+        self.assertEqual(result["strongest_year_return_pct"], 100.0)
+        self.assertEqual(result["full_period_return_pct"], 0.0)
+        self.assertEqual(result["full_period_return_if_strongest_year_flat_pct"], -50.0)
+        self.assertAlmostEqual(sum(x["return_pct"] for x in result["annual_contributions"]), 0.0)
+
     def test_primary_source_is_preferred_when_current(self):
         from update_cyb_data import select_latest_source, SOURCE
         today = date(2026, 12, 14)
