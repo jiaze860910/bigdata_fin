@@ -620,5 +620,30 @@ class CycleMonitorTests(unittest.TestCase):
         self.assertTrue(row["recovered_50pct_of_pullback"])
         self.assertTrue(row["structure_combo_candidate"])
 
+    def test_position_stability_scenarios_do_not_mutate_formal_rule(self):
+        from cyb_position_strategy import position_stability_analysis, target_position
+        history = [
+            {"date": "2024-01-01", "close": 100, "state": "深跌跟踪", "rebound_progress_pct": 32.9},
+            {"date": "2024-01-02", "close": 101, "state": "深跌跟踪", "rebound_progress_pct": 33.4},
+            {"date": "2024-01-03", "close": 102, "state": "深跌跟踪", "rebound_progress_pct": 33.5},
+            {"date": "2024-01-04", "close": 101, "state": "深跌跟踪", "rebound_progress_pct": 33.2},
+            {"date": "2024-01-05", "close": 100, "state": "深跌跟踪", "rebound_progress_pct": 32.8},
+            {"date": "2024-01-08", "close": 103, "state": "正常观察", "rebound_progress_pct": None},
+        ]
+        baseline = [target_position(x) for x in history]
+        result = position_stability_analysis(history, baseline, cost_bps=10)
+        self.assertFalse(result["formal_rule_changed"])
+        self.assertEqual([x["scenario"] for x in result["scenarios"]],
+                         ["A 现行单日切换", "B 连续2日确认", "C ±0.5个百分点缓冲"])
+        self.assertEqual(result["scenarios"][0]["position_change_count"], 4)
+        self.assertEqual(result["scenarios"][1]["latest_target_position_pct"], 0.0)
+        self.assertEqual(target_position({"state": "深跌跟踪", "rebound_progress_pct": 33.4}), 0.20)
+
+    def test_position_stability_rejects_invalid_parameters(self):
+        from cyb_position_strategy import position_stability_analysis
+        with self.assertRaises(ValueError):
+            position_stability_analysis([{"close": 1}], [0.0], buffer_points=-0.1)
+
+
 if __name__ == "__main__":
     unittest.main()
