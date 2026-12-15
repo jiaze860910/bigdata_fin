@@ -401,7 +401,7 @@ class CycleMonitorTests(unittest.TestCase):
             {"date":"2019-12-31","close":100.0,"state":"正常观察"},
             {"date":"2020-01-02","close":90.0,"state":"回撤修复"},
             {"date":"2020-01-03","close":95.0,"state":"回撤修复"},
-            {"date":"2021-01-04","close":100.0,"state":"确认后跟踪"},
+            {"date":"2020-12-31","close":100.0,"state":"确认后跟踪"},
         ]
         result = recovery_exposure_sensitivity(history, [0.0, 0.8, 0.8, 1.0], cost_bps=10)
         period = result["scenarios"][1]["period_breakdown"][-1]
