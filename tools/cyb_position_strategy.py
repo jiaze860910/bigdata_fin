@@ -375,6 +375,30 @@ def _append_state_episode(episodes, history, state, items, cost_bps):
     })
 
 
+def recovery_exposure_sensitivity(history, positions, cost_bps=10):
+    """仅对回撤修复阶段设置仓位上限；基准策略保持不变，用于风险敏感性对照。"""
+    closes = [x["close"] for x in history]
+    scenarios = []
+    baseline = portfolio_metrics(closes, positions, cost_bps)
+    scenarios.append({"scenario": "原策略：回撤修复80%", **baseline,
+                      "cagr_change_pp": 0.0, "max_drawdown_change_pp": 0.0})
+    for cap in (0.60, 0.50, 0.40):
+        adjusted = [min(p, cap) if history[i]["state"] == "回撤修复" else p
+                    for i, p in enumerate(positions)]
+        stats = portfolio_metrics(closes, adjusted, cost_bps)
+        scenarios.append({
+            "scenario": f"回撤修复仓位上限{int(cap*100)}%",
+            **stats,
+            "cagr_change_pp": round(stats["cagr_pct"] - baseline["cagr_pct"], 2),
+            "max_drawdown_change_pp": round(stats["max_drawdown_pct"] - baseline["max_drawdown_pct"], 2),
+        })
+    return {
+        "method": "只在收盘后状态为回撤修复时，将该日目标仓位限制为指定上限；其他状态规则不变。仓位次日生效，成本统一按单边10bp。",
+        "scenarios": scenarios,
+        "caveat": "这是历史敏感性对照，不是优化后的独立样本外验证；不能仅凭历史结果认定某个上限未来更优。"
+    }
+
+
 def run_strategy(rows):
     cycle = run(rows, include_history=True)
     history = cycle["daily_history"]
@@ -390,6 +414,7 @@ def run_strategy(rows):
     return_concentration = return_concentration_analysis(history, positions, cost_bps=10)
     state_attribution = state_attribution_analysis(history, positions, cost_bps=10)
     state_episodes = state_episode_analysis(history, positions, cost_bps=10)
+    recovery_sensitivity = recovery_exposure_sensitivity(history, positions, cost_bps=10)
     return {
         "version": "Position Strategy V1.0",
         "data_start": cycle["data_start"],
@@ -414,6 +439,7 @@ def run_strategy(rows):
         "return_concentration": return_concentration,
         "state_attribution": state_attribution,
         "state_episodes": state_episodes,
+        "recovery_exposure_sensitivity": recovery_sensitivity,
         "comparison_note": "仓位在收盘后确定，下一交易日生效。成本敏感性按每100%单边成交额分别扣除2/5/10/20个基点；这是综合成本假设，不等同于真实券商费率。现金收益未计入，税费及ETF跟踪误差未单独建模。回放为规则检验，不是未来收益预测。",
     }
 
