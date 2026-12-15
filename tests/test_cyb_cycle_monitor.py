@@ -368,9 +368,9 @@ class CycleMonitorTests(unittest.TestCase):
         history = [
             {"date":"2020-01-01","close":100.0,"state":"正常观察"},
             {"date":"2020-01-02","close":110.0,"state":"深跌跟踪"},
-            {"date":"2020-01-03","close":100.0,"state":"深跌跟踪"},
-            {"date":"2020-01-04","close":105.0,"state":"超跌反弹"},
-            {"date":"2020-01-05","close":106.0,"state":"超跌反弹"},
+            {"date":"2020-01-03","close":90.0,"state":"深跌跟踪"},
+            {"date":"2020-01-04","close":90.0,"state":"超跌反弹"},
+            {"date":"2020-01-05","close":91.0,"state":"超跌反弹"},
         ]
         result = state_episode_analysis(history, [0.0, 0.1, 0.2, 0.6, 0.6], cost_bps=10)
         self.assertEqual(result["episode_count"], 3)
