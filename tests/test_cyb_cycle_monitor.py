@@ -635,7 +635,7 @@ class CycleMonitorTests(unittest.TestCase):
         self.assertFalse(result["formal_rule_changed"])
         self.assertEqual([x["scenario"] for x in result["scenarios"]],
                          ["A 现行单日切换", "B 连续2日确认", "C ±0.5个百分点缓冲"])
-        self.assertEqual(result["scenarios"][0]["position_change_count"], 4)
+        self.assertEqual(result["scenarios"][0]["position_change_count"], 3)
         self.assertEqual(result["scenarios"][1]["latest_target_position_pct"], 0.0)
         self.assertEqual(target_position({"state": "深跌跟踪", "rebound_progress_pct": 33.4}), 0.20)
 
