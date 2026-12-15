@@ -545,5 +545,31 @@ class CycleMonitorTests(unittest.TestCase):
         self.assertEqual(row["recall_pct"], 100.0)
         self.assertIn("不在本样本内寻优", result["method"])
 
+
+    def test_rebound_event_time_split_uses_one_landmark_per_event_and_later_holdout(self):
+        from cyb_position_strategy import rebound_event_time_split_validation
+        history = [
+            {"date":(date(2020,1,1)+timedelta(days=i)).isoformat(),"close":100.0+i*0.6}
+            for i in range(220)
+        ]
+        events = []
+        for n in range(10):
+            start_i = 60 + n*12
+            end_i = start_i + 14
+            events.append({
+                "result":"正式确认" if n % 2 == 0 else "候选谷底被跌破",
+                "rebound_start":history[start_i]["date"],
+                "confirmation_date":history[end_i]["date"] if n % 2 == 0 else None,
+                "end_date":history[end_i]["date"] if n % 2 else None,
+            })
+        result = rebound_event_time_split_validation(events, history)
+        self.assertEqual(result["total_eligible_episodes"], 10)
+        self.assertEqual(result["train"]["episodes"], 7)
+        self.assertEqual(result["test"]["episodes"], 3)
+        self.assertLess(result["train"]["date_range"]["last_rebound_start"],
+                        result["test"]["date_range"]["first_rebound_start"])
+        self.assertTrue(all(x["days_from_signal_to_outcome"] == 4 for x in result["records"]))
+        self.assertIn("每个反弹事件只取", result["method"])
+
 if __name__ == "__main__":
     unittest.main()
