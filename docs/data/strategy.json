@@ -2806,5 +2806,87 @@
     ],
     "caveat": "这是历史敏感性对照，不是优化后的独立样本外验证；不能仅凭历史结果认定某个上限未来更优。"
   },
+  "deep_tracking_progress_analysis": {
+    "method": "每段连续深跌跟踪状态中，每个反弹进度档只取首次触及日；在该日收盘后观察未来20/60/120个交易日指数收益及路径最大回撤。信号日收盘后可知，未来收益从信号日收盘起算；不使用未来数据生成信号。",
+    "episode_count": 14,
+    "bins": [
+      {
+        "stage": "初步反弹（0–1/3）",
+        "episode_samples": 14,
+        "forward_20d": {
+          "samples": 14,
+          "average_return_pct": 3.64,
+          "median_return_pct": 3.77,
+          "positive_rate_pct": 71.4,
+          "average_max_drawdown_pct": 8.18
+        },
+        "forward_60d": {
+          "samples": 14,
+          "average_return_pct": 7.94,
+          "median_return_pct": 10.02,
+          "positive_rate_pct": 57.1,
+          "average_max_drawdown_pct": 16.28
+        },
+        "forward_120d": {
+          "samples": 13,
+          "average_return_pct": 13.25,
+          "median_return_pct": -0.69,
+          "positive_rate_pct": 46.2,
+          "average_max_drawdown_pct": 20.09
+        }
+      },
+      {
+        "stage": "中段反弹（1/3–2/3）",
+        "episode_samples": 14,
+        "forward_20d": {
+          "samples": 14,
+          "average_return_pct": 5.48,
+          "median_return_pct": 3.69,
+          "positive_rate_pct": 78.6,
+          "average_max_drawdown_pct": 8.8
+        },
+        "forward_60d": {
+          "samples": 14,
+          "average_return_pct": 6.68,
+          "median_return_pct": 6.3,
+          "positive_rate_pct": 57.1,
+          "average_max_drawdown_pct": 16.02
+        },
+        "forward_120d": {
+          "samples": 13,
+          "average_return_pct": 6.88,
+          "median_return_pct": -2.66,
+          "positive_rate_pct": 46.2,
+          "average_max_drawdown_pct": 20.51
+        }
+      },
+      {
+        "stage": "接近确认（2/3–100%）",
+        "episode_samples": 13,
+        "forward_20d": {
+          "samples": 13,
+          "average_return_pct": 4.52,
+          "median_return_pct": 4.19,
+          "positive_rate_pct": 76.9,
+          "average_max_drawdown_pct": 6.63
+        },
+        "forward_60d": {
+          "samples": 13,
+          "average_return_pct": 3.29,
+          "median_return_pct": 5.36,
+          "positive_rate_pct": 61.5,
+          "average_max_drawdown_pct": 16.17
+        },
+        "forward_120d": {
+          "samples": 12,
+          "average_return_pct": 3.53,
+          "median_return_pct": 2.95,
+          "positive_rate_pct": 50.0,
+          "average_max_drawdown_pct": 20.93
+        }
+      }
+    ],
+    "caveat": "同一周期可能贡献多个进度档样本，且相邻周期的前瞻窗口可能重叠；样本数量是周期片段数而非独立统计样本。该分析是指数价格前瞻统计，不是策略净收益回测，也不构成仓位参数优化或未来收益保证。"
+  },
   "comparison_note": "仓位在收盘后确定，下一交易日生效。成本敏感性按每100%单边成交额分别扣除2/5/10/20个基点；这是综合成本假设，不等同于真实券商费率。现金收益未计入，税费及ETF跟踪误差未单独建模。回放为规则检验，不是未来收益预测。"
 }
