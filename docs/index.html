@@ -129,6 +129,12 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <div class="advice-note" id="reboundRuleMethod">混淆矩阵说明加载中…</div>
 </section>
 
+<section class="card section"><h2>反弹规则 · 事件级时间留出验证</h2>
+<p class="section-intro">每个反弹只取第10个交易日；按事件发生时间切分，早期70%与后期30%分开统计。规则阈值固定，不在样本内调参。</p>
+<div id="reboundTimeSplitRows" class="muted">读取中…</div>
+<div class="advice-note" id="reboundTimeSplitMethod">验证方法说明加载中…</div>
+</section>
+
 <section class="card section"><h2>不同市场环境的稳定性检验</h2>
 <p class="section-intro">用上一交易日已经知道的过去252个交易日指数收益率，给下一交易日分类；牛市≥+20%，熊市≤−20%，其余为震荡市。策略按单边10bp成本计算，并与同阶段100%持有创业板指数比较。</p>
 <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0">
@@ -291,6 +297,13 @@ put('reboundRuleRows',ruleRows.map(x=>{
  return '<div class="card" style="margin:8px 0;padding:12px"><b>第'+x.horizon_trading_days+'日 · 样本 '+x.episodes+'</b><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px"><div>真正例 '+m.true_positive+' · 假正例 '+m.false_positive+'</div><div>假负例 '+m.false_negative+' · 真负例 '+m.true_negative+'</div><div>精确率 '+(x.precision_pct??'—')+'%</div><div>召回率 '+(x.recall_pct??'—')+'%</div><div>特异度 '+(x.specificity_pct??'—')+'%</div><div>准确率 '+(x.accuracy_pct??'—')+'%</div></div></div>';
 }).join('')||'暂无有效事件。');
 put('reboundRuleMethod',(rule.method||'固定规则说明暂不可用。')+' '+(rule.caveat||''));
+const split=s.rebound_event_time_split||{};
+const parts=[['早期样本（前70%）',split.train||{}],['后期留出样本（后30%）',split.test||{}]];
+put('reboundTimeSplitRows',parts.map(([label,x])=>{
+ const m=x.confusion||{};
+ return '<div class="card" style="margin:8px 0;padding:12px"><b>'+label+' · '+(x.episodes??0)+'个事件</b><div class="muted">'+(x.date_range?.first_rebound_start||'—')+' 至 '+(x.date_range?.last_rebound_start||'—')+'</div><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px"><div>真正例 '+(m.true_positive??'—')+' · 假正例 '+(m.false_positive??'—')+'</div><div>假负例 '+(m.false_negative??'—')+' · 真负例 '+(m.true_negative??'—')+'</div><div>精确率 '+(x.precision_pct??'—')+'%</div><div>召回率 '+(x.recall_pct??'—')+'%</div><div>准确率 '+(x.accuracy_pct??'—')+'%</div><div>信号至结果平均 '+(x.average_days_signal_to_outcome??'—')+' 个交易日</div></div></div>';
+}).join('')||'暂无足够事件。');
+put('reboundTimeSplitMethod',(split.method||'事件级时间切分说明暂不可用。')+' '+(split.caveat||''));
 put('splitCaveat',(sv.method||'切分方法说明暂不可用。')+' '+(sv.caveat||''));const ra=s.regime_analysis||{};const rs=ra.regime_summary||{};
 [['牛市','regBull','regBullMeta'],['震荡市','regSide','regSideMeta'],['熊市','regBear','regBearMeta']].forEach(([k,v,m])=>{const x=rs[k]||{};put(v,x.return_pct===null||x.return_pct===undefined?'样本不足':x.return_pct+'%');put(m,(x.days??0)+'个交易日 · 平均仓位 '+(x.average_exposure_pct??'—')+'% · 最大回撤 '+(x.max_drawdown_pct??'—')+'% · 买入持有 '+(x.benchmark_100pct?.return_pct??'—')+'% · 超额 '+(x.excess_return_pct??'—')+'%');});
 const ar=ra.annual_returns||[];put('annualReturns',ar.map(x=>x.year+'年：'+x.return_pct+'%（'+x.days+'日）').join('　｜　')||'暂无逐年数据');
