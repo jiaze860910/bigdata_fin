@@ -117,7 +117,8 @@ def portfolio_metrics(prices: list[float], positions: list[float], cost_bps: flo
 
 
 def liquidity_metrics(bars: list[dict], positions: list[float], initial_aum_cny: float,
-                     thresholds_pct: tuple[float, ...] = (1.0, 5.0, 10.0),\n                     capacity_target_participation_pct: float = 1.0) -> dict:
+                     thresholds_pct: tuple[float, ...] = (1.0, 5.0, 10.0),
+                     capacity_target_participation_pct: float = 1.0) -> dict:
     """Screen daily rebalance notional against traded value; not a market-impact model."""
     if len(bars) != len(positions) or len(bars) < 2:
         raise ValueError("Liquidity bars and positions must have equal length >= 2")
