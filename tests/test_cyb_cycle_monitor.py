@@ -317,6 +317,11 @@ class CycleMonitorTests(unittest.TestCase):
         self.assertAlmostEqual(result["max_participation_pct"], 5.0, places=4)
         self.assertAlmostEqual(result["p95_participation_pct"], 5.0, places=4)
         self.assertAlmostEqual(result["aum_capacity_target_p95_cny"], 20000.0, places=2)
+        self.assertEqual([x["max_participation_pct"] for x in result["capacity_scenarios"]], [0.5, 1.0, 2.0])
+        self.assertAlmostEqual(result["capacity_scenarios"][0]["aum_capacity_p95_cny"], 10000.0, places=2)
+        self.assertAlmostEqual(result["capacity_scenarios"][2]["aum_capacity_p95_cny"], 40000.0, places=2)
+        self.assertIn("0.5", result["sessions_over_threshold_pct"])
+        self.assertIn("2.0", result["sessions_over_threshold_pct"])
 
     def test_etf_cost_components_are_separate_and_additive(self):
         from cyb_etf_execution import portfolio_metrics
