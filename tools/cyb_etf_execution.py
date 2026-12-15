@@ -142,7 +142,7 @@ def liquidity_metrics(bars: list[dict], positions: list[float], initial_aum_cny:
         amount = float(amount)
         participation_pct = notional / amount * 100.0
         participations.append(participation_pct)
-        capacities.append(amount / weight_change)
+        capacities.append(amount / (equity * weight_change))
     if not participations:
         return {
             "initial_aum_cny": initial_aum_cny, "traded_sessions": traded_sessions,
