@@ -209,6 +209,8 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <div id="etfCostRows" class="muted">读取中…</div>
 <h3 style="font-size:15px;margin:16px 0 8px">交易成本拆分｜每边成交</h3>
 <div id="etfComponentRows" class="muted">读取中…</div>
+<h3 style="font-size:15px;margin:16px 0 8px">流动性参与率筛查｜不同初始资金规模</h3>
+<div id="etfLiquidityRows" class="muted">读取中…</div>
 <h3 style="font-size:15px;margin:16px 0 8px">现金收益敏感性｜10bp交易成本</h3>
 <div id="etfCashRows" class="muted">读取中…</div>
 <h3 style="font-size:15px;margin:16px 0 8px">159949 华安创业板50ETF｜风格对照</h3>
@@ -447,6 +449,8 @@ fetch('./data/etf_execution.json?v='+Date.now()).then(r=>{if(!r.ok)throw Error('
  document.getElementById('etfCostRows').innerHTML=rows||'成本敏感性数据缺失';
  const components=(main.transaction_cost_component_sensitivity||[]).map(x=>'<div class="kv"><span>'+x.name+'｜佣金 '+x.commission_bps_per_side+'bp + 价差 '+x.spread_bps_per_side+'bp + 滑点 '+x.slippage_bps_per_side+'bp</span><b>合计 '+x.total_cost_bps_per_side+'bp/边｜'+fmt(x.total_return_pct)+' 累计｜'+fmt(x.cagr_pct)+' 年化｜回撤 '+fmt(x.max_drawdown_pct)+'</b></div>').join('');
  const componentEl=document.getElementById('etfComponentRows');if(componentEl)componentEl.innerHTML=components||'等待下一次ETF审计生成分项成本结果';
+ const liquidity=(main.liquidity_sensitivity||[]).map(x=>'<div class="kv"><span>初始资金 '+(x.initial_aum_cny/10000).toFixed(0)+'万元｜成交日 '+x.measured_trade_sessions+'/'+x.traded_sessions+'</span><b>最大参与率 '+(x.max_participation_pct==null?'—':x.max_participation_pct.toFixed(2)+'%')+'｜P95 '+(x.p95_participation_pct==null?'—':x.p95_participation_pct.toFixed(2)+'%')+'｜超过1%日占比 '+(x.sessions_over_threshold_pct?.['1']??'—')+'%｜95%日容量参考 '+(x.aum_capacity_p95_cny==null?'—':(x.aum_capacity_p95_cny/10000).toFixed(0)+'万元')+'</b></div>').join('');
+ const liquidityEl=document.getElementById('etfLiquidityRows');if(liquidityEl)liquidityEl.innerHTML=liquidity||'等待下一次ETF审计生成流动性筛查结果';
  const cash=(main.cash_yield_sensitivity_10bp||[]).map(x=>'<div class="kv"><span>空仓现金年化假设 '+x.cash_yield_annual_pct_assumption+'%</span><b>'+fmt(x.total_return_pct)+' 累计｜'+fmt(x.cagr_pct)+' 年化｜回撤 '+fmt(x.max_drawdown_pct)+'</b></div>').join('');
  const cashEl=document.getElementById('etfCashRows');if(cashEl)cashEl.innerHTML=cash||'当前数据文件尚无现金收益情景；等待下次自动回放更新。';
  if(comp){
@@ -460,7 +464,7 @@ fetch('./data/etf_execution.json?v='+Date.now()).then(r=>{if(!r.ok)throw Error('
  const caveats=(a.limitations||[]).join('；');
  put('etfAuditNote','审计生成 '+a.generated_at+'｜价格源 '+a.price_source+'。'+caveats+(a.errors?.length?'；抓取异常：'+a.errors.map(x=>x.code+' '+x.error).join('；'):'；本次两只ETF均无抓取异常。'));
 }).catch(e=>{
- ['etfMainReturn','etfMainMeta','etfMainHold','etfMainHoldMeta','etfMainMdd','etfMainMddMeta','etfCostRows','etfComponentRows','etfCashRows','etfCompareReturn','etfCompareRisk','etfComparePeriod','etfAuditNote'].forEach(id=>{const e2=document.getElementById(id);if(e2)e2.textContent='ETF审计数据暂不可用：'+e.message;});
+ ['etfMainReturn','etfMainMeta','etfMainHold','etfMainHoldMeta','etfMainMdd','etfMainMddMeta','etfCostRows','etfComponentRows','etfLiquidityRows','etfCashRows','etfCompareReturn','etfCompareRisk','etfComparePeriod','etfAuditNote'].forEach(id=>{const e2=document.getElementById(id);if(e2)e2.textContent='ETF审计数据暂不可用：'+e.message;});
 });
 </script>
 </body></html>
