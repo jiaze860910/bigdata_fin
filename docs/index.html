@@ -306,7 +306,7 @@ put('reboundTimeSplitRows',parts.map(([label,x])=>{
 
 const fmtGroup=g=>{
  if(!g||!g.episodes)return '样本不足';
- return '<b>'+g.episodes+'个事件</b><div>发生回撤：'+g.pullback_observed_count+'个 · 收复75%回撤区间：'+g.recovered_75pct_count+'个</div><div>平均回撤幅度：'+(g.average_pullback_depth_pct??'—')+'%</div><div>回撤低点高于谷底：'+(g.average_pullback_low_vs_trough_pct??'—')+'%</div><div>从回撤低点反弹：'+(g.average_recovery_from_pullback_low_pct??'—')+'%</div>';
+ return '<b>'+g.episodes+'个事件</b><div>发生回撤：'+g.pullback_observed_count+'个 · 收复50%：'+(g.recovered_50pct_count??'—')+'个 · 收复75%：'+g.recovered_75pct_count+'个</div><div>回撤低点高于谷底：'+(g.average_pullback_low_vs_trough_pct??'—')+'%</div><div>回撤低点相对反弹启动价：'+(g.average_pullback_low_vs_rebound_start_pct??'—')+'%</div><div>重新站回启动收盘价：'+(g.reclaimed_rebound_start_count??'—')+'个</div><div>组合条件同时满足：'+(g.structure_combo_candidate_count??'—')+'个</div><div>平均回撤幅度：'+(g.average_pullback_depth_pct??'—')+'% · 从回撤低点反弹：'+(g.average_recovery_from_pullback_low_pct??'—')+'%</div>';
 };
 put('reboundTimeSplitRows',parts.map(([label,x],idx)=>{
  const m=x.confusion||{};
