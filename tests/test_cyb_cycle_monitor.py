@@ -280,7 +280,7 @@ if __name__ == "__main__":
         from cyb_etf_execution import portfolio_metrics
         result = portfolio_metrics([100.0, 110.0, 100.0], [0.0, 1.0, 0.5], 10)
         # Day 2 is fully invested from the position established at day 1 close.
-        self.assertAlmostEqual(result["ending_equity"], 1.09945, places=5)
+        self.assertAlmostEqual(result["ending_equity"], 0.90773, places=5)
         self.assertEqual(result["position_change_count"], 2)
         self.assertEqual(result["one_way_cost_bps"], 10)
 
