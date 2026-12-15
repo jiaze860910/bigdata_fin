@@ -52,8 +52,39 @@
         "cost_bps": 10
       },
       "alerts": []
+    },
+    {
+      "date": "2026-12-15",
+      "cycle_state": "深跌跟踪",
+      "target_position_pct": 20.0,
+      "strategy_total_return_pct": 180.15,
+      "strategy_max_drawdown_pct": 45.06,
+      "strategy_cagr_pct": 6.68,
+      "average_exposure_pct": 54.72,
+      "one_way_turnover_pct": 6580.0,
+      "return_10bp_pct": 162.31,
+      "latest_3y_window": {
+        "window": "2024-2026",
+        "start": "2024-01-02",
+        "end": "2026-12-15",
+        "trading_days": 715,
+        "total_return_pct": 35.8,
+        "cagr_pct": 11.39,
+        "max_drawdown_pct": 21.87,
+        "average_exposure_pct": 65.91,
+        "position_change_count": 114,
+        "one_way_turnover_pct": 1690.0,
+        "cost_bps": 10
+      },
+      "alerts": [
+        {
+          "level": "重要",
+          "type": "建议仓位变化",
+          "message": "10.0% → 20.0%"
+        }
+      ]
     }
   ],
-  "latest_date": "2026-12-14",
-  "snapshot_count": 2
+  "latest_date": "2026-12-15",
+  "snapshot_count": 3
 }
