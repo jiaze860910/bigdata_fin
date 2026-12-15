@@ -9,6 +9,29 @@ def build_snapshot(strategy):
     rolling = strategy.get("rolling_stability", {})
     latest_rolling = (rolling.get("rolling") or [])[-1:]
     cost10 = next((x for x in strategy.get("cost_sensitivity", []) if x.get("one_way_cost_bps") == 10), {})
+    stability = strategy.get("position_stability_analysis", {})
+    scenarios = stability.get("scenarios", [])
+    by_name = {row.get("scenario", "").split()[0]: row.get("latest_target_position_pct") for row in scenarios}
+    formal = strategy.get("current_target_position_pct")
+    scenario_positions = {
+        "A_formal_pct": by_name.get("A", formal),
+        "B_confirm_2d_pct": by_name.get("B"),
+        "C_buffer_pct": by_name.get("C"),
+    }
+    comparable = [value for value in scenario_positions.values() if value is not None]
+    divergent = [
+        name for name, value in (
+            ("B", scenario_positions["B_confirm_2d_pct"]),
+            ("C", scenario_positions["C_buffer_pct"]),
+        )
+        if value is not None and formal is not None and value != formal
+    ]
+    position_stability_snapshot = {
+        **scenario_positions,
+        "divergent_scenarios_vs_formal": divergent,
+        "max_gap_pct_points": round(max(comparable) - min(comparable), 1) if comparable else None,
+        "formal_rule_changed": False,
+    } if scenarios else None
     return {
         "date": strategy["data_end"],
         "cycle_state": strategy["cycle_state"],
@@ -20,6 +43,7 @@ def build_snapshot(strategy):
         "one_way_turnover_pct": strategy["strategy"]["one_way_turnover_pct"],
         "return_10bp_pct": cost10.get("total_return_pct"),
         "latest_3y_window": latest_rolling[0] if latest_rolling else None,
+        "position_stability": position_stability_snapshot,
     }
 
 def detect_alerts(previous, current):
@@ -33,6 +57,18 @@ def detect_alerts(previous, current):
     deterioration = current["strategy_max_drawdown_pct"] - previous["strategy_max_drawdown_pct"]
     if deterioration >= 3:
         alerts.append({"level": "风险", "type": "历史最大回撤恶化", "message": f'扩大 {deterioration:.2f} 个百分点'})
+    current_stability = current.get("position_stability")
+    previous_stability = previous.get("position_stability")
+    if current_stability:
+        current_divergence = current_stability.get("divergent_scenarios_vs_formal", [])
+        previous_divergence = (previous_stability or {}).get("divergent_scenarios_vs_formal", [])
+        if current_divergence != previous_divergence:
+            label = "、".join(current_divergence) if current_divergence else "无"
+            alerts.append({
+                "level": "观察",
+                "type": "实验档位与正式规则分歧变化",
+                "message": f"当前分歧方案：{label}；实验值仅供前瞻比较，不改变正式目标仓位",
+            })
     return alerts
 
 def update_ledger(strategy_path, ledger_path):
