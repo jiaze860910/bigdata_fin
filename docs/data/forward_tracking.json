@@ -76,11 +76,27 @@
         "one_way_turnover_pct": 1690.0,
         "cost_bps": 10
       },
+      "position_stability": {
+        "A_formal_pct": 20.0,
+        "B_confirm_2d_pct": 10.0,
+        "C_buffer_pct": 10.0,
+        "divergent_scenarios_vs_formal": [
+          "B",
+          "C"
+        ],
+        "max_gap_pct_points": 10.0,
+        "formal_rule_changed": false
+      },
       "alerts": [
         {
           "level": "重要",
           "type": "建议仓位变化",
           "message": "10.0% → 20.0%"
+        },
+        {
+          "level": "观察",
+          "type": "实验档位与正式规则分歧变化",
+          "message": "当前分歧方案：B、C；实验值仅供前瞻比较，不改变正式目标仓位"
         }
       ]
     }
