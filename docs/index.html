@@ -128,6 +128,19 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <div class="advice-note" id="rollingMethod">窗口首个收益日使用窗口前一交易日已经形成的仓位；重叠窗口不是独立样本外验证。</div>
 </section>
 
+<section class="card section"><h2>收益集中度｜单年依赖性审计</h2>
+<p class="section-intro">按单边10bp成本，把每日策略收益复合到自然年，检查全样本增长是否过度依赖少数年份。单年归零仅为敏感性分析，不是重新优化策略。</p>
+<div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0">
+ <div class="card"><div class="label">贡献最大的年份</div><div class="value" id="concentrationYear">读取中…</div></div>
+ <div class="card"><div class="label">该年策略收益</div><div class="value" id="concentrationReturn">读取中…</div></div>
+ <div class="card"><div class="label">对净对数增长贡献</div><div class="value" id="concentrationShare">读取中…</div></div>
+</div>
+<div class="kv"><span>该年收益归零后，全样本累计收益</span><b id="concentrationFlat">读取中…</b></div>
+<h3 style="font-size:15px;margin:16px 0 8px">年度增长贡献明细</h3>
+<div id="concentrationRows" class="muted">读取中…</div>
+<div class="advice-note" id="concentrationMethod">收益贡献审计加载中…</div>
+</section>
+
 <section class="card section"><h2>仓位策略历史回放</h2><p class="section-intro">与100%持有创业板指数对照；收盘后形成的目标仓位从下一交易日开始生效。</p>
 <div class="grid" style="margin:10px 0"><div class="card"><div class="label">策略累计收益</div><div class="value" id="strategyReturn">—</div></div><div class="card"><div class="label">策略最大回撤</div><div class="value" id="strategyMdd">—</div></div><div class="card"><div class="label">100%持有累计收益</div><div class="value" id="holdReturn">—</div></div><div class="card"><div class="label">100%持有最大回撤</div><div class="value" id="holdMdd">—</div></div></div>
 <div class="kv"><span>策略年化收益（CAGR）</span><b id="strategyCagr">—</b></div><div class="kv"><span>平均仓位</span><b id="strategyExposure">—</b></div><div class="kv"><span>仓位调整次数</span><b id="strategyChanges">—</b></div><div class="kv"><span>单边换手累计</span><b id="strategyTurnover">—</b></div>
@@ -215,6 +228,14 @@ const renderStability=(rows,container)=>{
 renderStability(roll.annual,'rollingAnnual');
 renderStability(roll.rolling,'rollingThreeYear');
 put('rollingMethod',(roll.method||'滚动窗口计算说明暂不可用。')+' '+(roll.caveat||''));
+ const rc=s.return_concentration||{};
+ put('concentrationYear',rc.strongest_year??'—');
+ put('concentrationReturn',rc.strongest_year_return_pct===undefined?'—':rc.strongest_year_return_pct+'%');
+ put('concentrationShare',rc.strongest_year_log_growth_contribution_pct===undefined?'—':rc.strongest_year_log_growth_contribution_pct+'%');
+ put('concentrationFlat',rc.full_period_return_if_strongest_year_flat_pct===undefined?'—':rc.full_period_return_if_strongest_year_flat_pct+'%');
+ const cr=(rc.annual_contributions||[]).slice().sort((a,b)=>(b.log_growth_contribution_pct??-Infinity)-(a.log_growth_contribution_pct??-Infinity));
+ put('concentrationRows',cr.slice(0,6).map(x=>x.year+'年：'+x.return_pct+'%收益；净对数增长贡献 '+(x.log_growth_contribution_pct??'—')+'%；该年归零后全样本 '+x.full_period_return_if_year_flat_pct+'%').join('　｜　')||'暂无年度贡献数据');
+ put('concentrationMethod',(rc.method||'收益集中度计算说明暂不可用。')+' '+(rc.caveat||''));
 const ep=ra.contiguous_regime_episodes||[];put('regimeEpisodes',ep.map((x,i)=>(i+1)+'. '+x.regime+'：'+x.return_pct+'%，最大回撤 '+x.max_drawdown_pct+'%，'+x.days+'个交易日').join('； ')||'暂无连续阶段数据');
 put('regimeMethod',ra.method||'市场环境分类说明暂不可用。'+(ra.note||''));
 put('strategyAudit','回放区间：'+s.data_start+' 至 '+s.data_end+'，共 '+s.trading_days+' 个交易日。'+s.comparison_note);
