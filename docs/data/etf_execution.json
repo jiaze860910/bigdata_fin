@@ -1,0 +1,226 @@
+{
+  "version": "ChiNext ETF Execution Audit V1.0",
+  "generated_at": "2026-12-15",
+  "signal_source": "创业板指数 399006",
+  "price_source": "Eastmoney daily ETF K-line, fqt=1 forward-adjusted",
+  "signal_rule": "冻结现有创业板周期识别及仓位阶梯；收盘后信号次日生效",
+  "cost_sensitivity_one_way_bps": [
+    0,
+    5,
+    10,
+    20,
+    30
+  ],
+  "funds": [
+    {
+      "code": "159915",
+      "name": "易方达创业板ETF",
+      "benchmark": "创业板指数",
+      "management_fee_pct": 0.15,
+      "custody_fee_pct": 0.05,
+      "inception": "2011-09-20",
+      "role": "主测试",
+      "data_start": "2011-12-09",
+      "data_end": "2026-12-15",
+      "trading_days": 3645,
+      "matched_sessions": 3645,
+      "unmatched_etf_sessions": 0,
+      "latest_qfq_close": 2.346,
+      "average_amount_20_sessions_cny": 13548286379.31,
+      "strategy_cost_sensitivity": [
+        {
+          "total_return_pct": 230.83,
+          "cagr_pct": 8.63,
+          "max_drawdown_pct": 44.5,
+          "average_exposure_pct": 58.81,
+          "position_change_count": 414,
+          "one_way_turnover_pct": 6240.0,
+          "ending_equity": 3.30832,
+          "one_way_cost_bps": 0
+        },
+        {
+          "total_return_pct": 220.67,
+          "cagr_pct": 8.39,
+          "max_drawdown_pct": 44.87,
+          "average_exposure_pct": 58.81,
+          "position_change_count": 414,
+          "one_way_turnover_pct": 6240.0,
+          "ending_equity": 3.20669,
+          "one_way_cost_bps": 5
+        },
+        {
+          "total_return_pct": 210.82,
+          "cagr_pct": 8.16,
+          "max_drawdown_pct": 45.23,
+          "average_exposure_pct": 58.81,
+          "position_change_count": 414,
+          "one_way_turnover_pct": 6240.0,
+          "ending_equity": 3.10817,
+          "one_way_cost_bps": 10
+        },
+        {
+          "total_return_pct": 192.01,
+          "cagr_pct": 7.69,
+          "max_drawdown_pct": 45.96,
+          "average_exposure_pct": 58.81,
+          "position_change_count": 414,
+          "one_way_turnover_pct": 6240.0,
+          "ending_equity": 2.92008,
+          "one_way_cost_bps": 20
+        },
+        {
+          "total_return_pct": 174.33,
+          "cagr_pct": 7.23,
+          "max_drawdown_pct": 46.68,
+          "average_exposure_pct": 58.81,
+          "position_change_count": 414,
+          "one_way_turnover_pct": 6240.0,
+          "ending_equity": 2.74334,
+          "one_way_cost_bps": 30
+        }
+      ],
+      "buy_and_hold": {
+        "total_return_pct": 194.35,
+        "cagr_pct": 7.75,
+        "max_drawdown_pct": 69.58,
+        "average_exposure_pct": 100.0,
+        "position_change_count": 0,
+        "one_way_turnover_pct": 0.0,
+        "ending_equity": 2.94354,
+        "one_way_cost_bps": 0
+      },
+      "same_period_index_strategy_10bp": {
+        "total_return_pct": 206.23,
+        "cagr_pct": 8.05,
+        "max_drawdown_pct": 45.79,
+        "average_exposure_pct": 58.81,
+        "position_change_count": 414,
+        "one_way_turnover_pct": 6240.0,
+        "ending_equity": 3.06229,
+        "one_way_cost_bps": 10
+      },
+      "same_period_index_buy_hold": {
+        "total_return_pct": 191.57,
+        "cagr_pct": 7.68,
+        "max_drawdown_pct": 69.74,
+        "average_exposure_pct": 100.0,
+        "position_change_count": 0,
+        "one_way_turnover_pct": 0.0,
+        "ending_equity": 2.91569,
+        "one_way_cost_bps": 0
+      },
+      "tracking_gap_vs_index_strategy_pct": 4.59,
+      "data_note": "ETF qfq daily close; same-day index signal is known after close and takes effect on the next ETF session. ETF trading returns include market-price premium/discount and embedded fund operating expenses reflected in price/NAV; no separate fee subtraction. Brokerage commission and spread are represented by one-way cost sensitivity."
+    },
+    {
+      "code": "159949",
+      "name": "华安创业板50ETF",
+      "benchmark": "创业板50指数",
+      "management_fee_pct": 0.5,
+      "custody_fee_pct": 0.1,
+      "inception": "2016-06-30",
+      "role": "风格对照",
+      "data_start": "2016-07-22",
+      "data_end": "2026-12-15",
+      "trading_days": 2525,
+      "matched_sessions": 2525,
+      "unmatched_etf_sessions": 0,
+      "latest_qfq_close": 1.029,
+      "average_amount_20_sessions_cny": 2498212628.04,
+      "strategy_cost_sensitivity": [
+        {
+          "total_return_pct": 34.24,
+          "cagr_pct": 2.98,
+          "max_drawdown_pct": 47.73,
+          "average_exposure_pct": 55.57,
+          "position_change_count": 294,
+          "one_way_turnover_pct": 4040.0,
+          "ending_equity": 1.34242,
+          "one_way_cost_bps": 0
+        },
+        {
+          "total_return_pct": 31.56,
+          "cagr_pct": 2.78,
+          "max_drawdown_pct": 48.08,
+          "average_exposure_pct": 55.57,
+          "position_change_count": 294,
+          "one_way_turnover_pct": 4040.0,
+          "ending_equity": 1.31557,
+          "one_way_cost_bps": 5
+        },
+        {
+          "total_return_pct": 28.93,
+          "cagr_pct": 2.57,
+          "max_drawdown_pct": 48.43,
+          "average_exposure_pct": 55.57,
+          "position_change_count": 294,
+          "one_way_turnover_pct": 4040.0,
+          "ending_equity": 1.28926,
+          "one_way_cost_bps": 10
+        },
+        {
+          "total_return_pct": 23.82,
+          "cagr_pct": 2.16,
+          "max_drawdown_pct": 49.12,
+          "average_exposure_pct": 55.57,
+          "position_change_count": 294,
+          "one_way_turnover_pct": 4040.0,
+          "ending_equity": 1.23819,
+          "one_way_cost_bps": 20
+        },
+        {
+          "total_return_pct": 18.91,
+          "cagr_pct": 1.74,
+          "max_drawdown_pct": 49.79,
+          "average_exposure_pct": 55.57,
+          "position_change_count": 294,
+          "one_way_turnover_pct": 4040.0,
+          "ending_equity": 1.18914,
+          "one_way_cost_bps": 30
+        }
+      ],
+      "buy_and_hold": {
+        "total_return_pct": 4.26,
+        "cagr_pct": 0.42,
+        "max_drawdown_pct": 58.99,
+        "average_exposure_pct": 100.0,
+        "position_change_count": 0,
+        "one_way_turnover_pct": 0.0,
+        "ending_equity": 1.04255,
+        "one_way_cost_bps": 0
+      },
+      "same_period_index_strategy_10bp": {
+        "total_return_pct": 22.0,
+        "cagr_pct": 2.01,
+        "max_drawdown_pct": 45.79,
+        "average_exposure_pct": 55.57,
+        "position_change_count": 294,
+        "one_way_turnover_pct": 4040.0,
+        "ending_equity": 1.22001,
+        "one_way_cost_bps": 10
+      },
+      "same_period_index_buy_hold": {
+        "total_return_pct": 3.52,
+        "cagr_pct": 0.35,
+        "max_drawdown_pct": 57.05,
+        "average_exposure_pct": 100.0,
+        "position_change_count": 0,
+        "one_way_turnover_pct": 0.0,
+        "ending_equity": 1.03518,
+        "one_way_cost_bps": 0
+      },
+      "tracking_gap_vs_index_strategy_pct": 6.93,
+      "data_note": "ETF qfq daily close; same-day index signal is known after close and takes effect on the next ETF session. ETF trading returns include market-price premium/discount and embedded fund operating expenses reflected in price/NAV; no separate fee subtraction. Brokerage commission and spread are represented by one-way cost sensitivity."
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "159915 follows the ChiNext Composite Index and is the primary execution proxy.",
+    "159949 follows the ChiNext 50 Index; it is a style/constituent-concentration comparison, not a like-for-like tracker of 399006.",
+    "The simulation uses forward-adjusted daily closing prices, not tick-level executable bid/ask prices. One-way cost sensitivity approximates commission plus spread/slippage.",
+    "Fund management and custody fees are embedded in fund NAV/market-price performance and must not be deducted again.",
+    "The backtest assumes close-generated signals execute at the next session close-to-close return; opening-auction and intraday execution slippage are not separately modeled.",
+    "No cash yield, taxes, account-specific commission minimums, ETF premium/discount intraday path, or market impact are modeled.",
+    "The strategy's index signals are computed from the full index history, but each ETF result starts only when that ETF exists; no pre-inception ETF history is fabricated."
+  ]
+}
