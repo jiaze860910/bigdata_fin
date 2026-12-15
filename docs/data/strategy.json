@@ -2816,14 +2816,14 @@
         "forward_20d": {
           "samples": 14,
           "average_return_pct": 3.64,
-          "median_return_pct": 3.77,
+          "median_return_pct": 2.81,
           "positive_rate_pct": 71.4,
           "average_max_drawdown_pct": 8.18
         },
         "forward_60d": {
           "samples": 14,
           "average_return_pct": 7.94,
-          "median_return_pct": 10.02,
+          "median_return_pct": 5.66,
           "positive_rate_pct": 57.1,
           "average_max_drawdown_pct": 16.28
         },
@@ -2841,14 +2841,14 @@
         "forward_20d": {
           "samples": 14,
           "average_return_pct": 5.48,
-          "median_return_pct": 3.69,
+          "median_return_pct": 3.65,
           "positive_rate_pct": 78.6,
           "average_max_drawdown_pct": 8.8
         },
         "forward_60d": {
           "samples": 14,
           "average_return_pct": 6.68,
-          "median_return_pct": 6.3,
+          "median_return_pct": 3.32,
           "positive_rate_pct": 57.1,
           "average_max_drawdown_pct": 16.02
         },
@@ -2880,7 +2880,7 @@
         "forward_120d": {
           "samples": 12,
           "average_return_pct": 3.53,
-          "median_return_pct": 2.95,
+          "median_return_pct": -0.81,
           "positive_rate_pct": 50.0,
           "average_max_drawdown_pct": 20.93
         }
