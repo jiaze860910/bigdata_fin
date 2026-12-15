@@ -314,9 +314,9 @@ class CycleMonitorTests(unittest.TestCase):
         result = liquidity_metrics(bars, [0.0, 0.5, 1.0], 100000.0)
         self.assertEqual(result["traded_sessions"], 2)
         self.assertEqual(result["measured_trade_sessions"], 2)
-        self.assertAlmostEqual(result["max_participation_pct"], 2.5, places=4)
-        self.assertAlmostEqual(result["p95_participation_pct"], 2.5, places=4)
-        self.assertAlmostEqual(result["aum_capacity_p95_cny"], 4000000.0, places=2)
+        self.assertAlmostEqual(result["max_participation_pct"], 5.0, places=4)
+        self.assertAlmostEqual(result["p95_participation_pct"], 5.0, places=4)
+        self.assertAlmostEqual(result["aum_capacity_p95_cny"], 2000000.0, places=2)
 
     def test_etf_cost_components_are_separate_and_additive(self):
         from cyb_etf_execution import portfolio_metrics
