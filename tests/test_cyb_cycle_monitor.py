@@ -645,5 +645,41 @@ class CycleMonitorTests(unittest.TestCase):
             position_stability_analysis([{"close": 1}], [0.0], buffer_points=-0.1)
 
 
+    def test_forward_tracking_records_daily_abc_targets_and_divergence_alert(self):
+        import json
+        import tempfile
+        from update_forward_tracking import update_ledger
+        strategy = {
+            "data_end": "2026-12-15", "cycle_state": "深跌跟踪",
+            "current_target_position_pct": 20,
+            "strategy": {"total_return_pct": 12, "max_drawdown_pct": 20, "cagr_pct": 5, "average_exposure_pct": 40, "one_way_turnover_pct": 100},
+            "cost_sensitivity": [{"one_way_cost_bps": 10, "total_return_pct": 11}],
+            "position_stability_analysis": {"scenarios": [
+                {"scenario": "A 现行单日切换", "latest_target_position_pct": 20},
+                {"scenario": "B 连续2日确认", "latest_target_position_pct": 10},
+                {"scenario": "C ±0.5个百分点缓冲", "latest_target_position_pct": 10},
+            ]},
+        }
+        with tempfile.TemporaryDirectory() as tmp:
+            sp, lp = Path(tmp)/"strategy.json", Path(tmp)/"ledger.json"
+            sp.write_text(json.dumps(strategy, ensure_ascii=False), encoding="utf-8")
+            first = update_ledger(sp, lp)
+            snap = first["snapshots"][-1]
+            self.assertEqual(snap["position_stability"]["A_formal_pct"], 20)
+            self.assertEqual(snap["position_stability"]["B_confirm_2d_pct"], 10)
+            self.assertEqual(snap["position_stability"]["C_buffer_pct"], 10)
+            self.assertEqual(snap["position_stability"]["divergent_scenarios_vs_formal"], ["B", "C"])
+            self.assertEqual(snap["position_stability"]["max_gap_pct_points"], 10)
+            strategy["data_end"] = "2026-12-16"
+            strategy["current_target_position_pct"] = 10
+            strategy["position_stability_analysis"]["scenarios"][1]["latest_target_position_pct"] = 10
+            strategy["position_stability_analysis"]["scenarios"][2]["latest_target_position_pct"] = 10
+            sp.write_text(json.dumps(strategy, ensure_ascii=False), encoding="utf-8")
+            second = update_ledger(sp, lp)
+            alert_types = {x["type"] for x in second["snapshots"][-1]["alerts"]}
+            self.assertIn("实验档位与正式规则分歧变化", alert_types)
+            self.assertEqual(second["snapshot_count"], 2)
+
+
 if __name__ == "__main__":
     unittest.main()
