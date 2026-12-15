@@ -392,6 +392,7 @@ class CycleMonitorTests(unittest.TestCase):
         self.assertEqual(scenarios[0]["scenario"], "原策略：回撤修复80%")
         self.assertLess(scenarios[1]["average_exposure_pct"], scenarios[0]["average_exposure_pct"])
         self.assertEqual(scenarios[1]["position_change_count"], 2)
+        self.assertIn("period_breakdown", scenarios[1])
 
 if __name__ == "__main__":
     unittest.main()
