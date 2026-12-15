@@ -748,6 +748,88 @@ def rebound_rule_confusion(events, history, horizons=(5, 10, 20)):
         "caveat":"样本仅十余个事件且存在同一周期相关性；准确率、精确率、召回率不稳定，不得直接作为实盘买卖或仓位规则。需积累更多事件并进行按时间切分验证。",
     }
 
+
+def rebound_event_time_split_validation(events, history, horizon=10, train_fraction=0.70):
+    """每个反弹事件只取一个截面，并按事件时间顺序留出后段样本。"""
+    date_index = {row["date"]: i for i, row in enumerate(history)}
+    closes = [float(row["close"]) for row in history]
+
+    def mean(values):
+        return sum(values) / len(values) if values else None
+
+    def sma(index, window):
+        if index + 1 < window:
+            return None
+        return mean(closes[index-window+1:index+1])
+
+    records = []
+    for event in events:
+        result = event.get("result")
+        if result not in ("正式确认", "候选谷底被跌破"):
+            continue
+        start = date_index.get(event.get("rebound_start"))
+        end_date = event.get("confirmation_date") or event.get("end_date")
+        end = date_index.get(end_date)
+        if start is None or end is None or start + int(horizon) >= end:
+            continue
+        i = start + int(horizon)
+        m20, m60 = sma(i, 20), sma(i, 60)
+        m20_old = sma(i-5, 20) if i >= 5 else None
+        if m20 is None or m60 is None or m20_old is None:
+            continue
+        close = closes[i]
+        vs60 = (close/m60-1)*100
+        slope = (m20/m20_old-1)*100 if m20_old else 0.0
+        records.append({
+            "rebound_start": event.get("rebound_start"),
+            "landmark_date": history[i]["date"],
+            "outcome_date": end_date,
+            "days_from_signal_to_outcome": end-i,
+            "actual_confirmed": result == "正式确认",
+            "predicted_confirmed": vs60 >= 8.0 and slope > 2.0,
+            "close_vs_sma60_pct": round(vs60, 2),
+            "sma20_slope_5d_pct": round(slope, 2),
+        })
+
+    records.sort(key=lambda x: x["rebound_start"])
+    split_at = int(len(records) * train_fraction)
+    if len(records) >= 2:
+        split_at = min(max(1, split_at), len(records)-1)
+    else:
+        split_at = len(records)
+
+    def summarize(subset):
+        tp=sum(x["predicted_confirmed"] and x["actual_confirmed"] for x in subset)
+        fp=sum(x["predicted_confirmed"] and not x["actual_confirmed"] for x in subset)
+        fn=sum((not x["predicted_confirmed"]) and x["actual_confirmed"] for x in subset)
+        tn=sum((not x["predicted_confirmed"]) and not x["actual_confirmed"] for x in subset)
+        n=len(subset)
+        leads=[x["days_from_signal_to_outcome"] for x in subset]
+        return {
+            "episodes":n,
+            "date_range":{
+                "first_rebound_start":subset[0]["rebound_start"] if n else None,
+                "last_rebound_start":subset[-1]["rebound_start"] if n else None,
+            },
+            "confusion":{"true_positive":tp,"false_positive":fp,"false_negative":fn,"true_negative":tn},
+            "precision_pct":round(tp/(tp+fp)*100,1) if tp+fp else None,
+            "recall_pct":round(tp/(tp+fn)*100,1) if tp+fn else None,
+            "specificity_pct":round(tn/(tn+fp)*100,1) if tn+fp else None,
+            "accuracy_pct":round((tp+tn)/n*100,1) if n else None,
+            "average_days_signal_to_outcome":round(mean(leads),1) if leads else None,
+        }
+
+    train, test = records[:split_at], records[split_at:]
+    return {
+        "method":"每个反弹事件只取启动后第10个交易日一个截面；按反弹启动日期排序，前70%作为早期段，后30%作为时间留出段。阈值沿用预先固定规则（收盘价相对MA60≥8%，MA20近5日斜率>2%），不在样本内重新寻优。",
+        "horizon_trading_days":int(horizon),
+        "total_eligible_episodes":len(records),
+        "train":summarize(train),
+        "test":summarize(test),
+        "records":records,
+        "caveat":"事件级时间留出比重复窗口统计更严格，但样本仍很小；训练段也未用于拟合参数，测试段指标只作初步稳定性检查。平均信号至结果天数是事件结果出现的间隔，不代表实际可兑现收益或完全可交易的预警提前量。",
+    }
+
 def run_strategy(rows):
     cycle = run(rows, include_history=True)
     history = cycle["daily_history"]
@@ -769,6 +851,7 @@ def run_strategy(rows):
     rebound_diagnostics = rebound_failure_diagnostics(cycle["events"], history)
     rebound_landmarks = rebound_landmark_validation(cycle["events"], history)
     rebound_rule_metrics = rebound_rule_confusion(cycle["events"], history)
+    rebound_time_split = rebound_event_time_split_validation(cycle["events"], history)
     return {
         "version": "Position Strategy V1.0",
         "data_start": cycle["data_start"],
@@ -799,6 +882,7 @@ def run_strategy(rows):
         "rebound_failure_diagnostics": rebound_diagnostics,
         "rebound_landmark_validation": rebound_landmarks,
         "rebound_rule_confusion": rebound_rule_metrics,
+        "rebound_event_time_split": rebound_time_split,
         "comparison_note": "仓位在收盘后确定，下一交易日生效。成本敏感性按每100%单边成交额分别扣除2/5/10/20个基点；这是综合成本假设，不等同于真实券商费率。现金收益未计入，税费及ETF跟踪误差未单独建模。回放为规则检验，不是未来收益预测。",
     }
 
