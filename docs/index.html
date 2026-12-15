@@ -112,6 +112,10 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <div class="card"><div class="label">震荡阶段策略收益</div><div class="value" id="regSide">—</div><div class="muted" id="regSideMeta"></div></div>
 <div class="card"><div class="label">熊市阶段策略收益</div><div class="value" id="regBear">—</div><div class="muted" id="regBearMeta"></div></div>
 </div>
+<h3 style="font-size:15px;margin:16px 0 8px">周期状态收益与换手归因（单边10bp）</h3>
+<div id="stateAttribution" class="muted">读取中…</div>
+<h3 style="font-size:15px;margin:16px 0 8px">最频繁的状态切换</h3>
+<div id="stateTransitions" class="muted">读取中…</div>
 <h3 style="font-size:15px;margin:16px 0 8px">逐年收益贡献（单边10bp）</h3>
 <div id="annualReturns" class="kv"><span>读取中…</span><b>—</b></div>
 <h3 style="font-size:15px;margin:16px 0 8px">连续市场阶段样本</h3>
@@ -263,6 +267,14 @@ put('rollingMethod',(roll.method||'滚动窗口计算说明暂不可用。')+' '
  put('concentrationRows',cr.slice(0,6).map(x=>x.year+'年：'+x.return_pct+'%收益；净对数增长贡献 '+(x.log_growth_contribution_pct??'—')+'%；该年归零后全样本 '+x.full_period_return_if_year_flat_pct+'%').join('　｜　')||'暂无年度贡献数据');
  put('concentrationMethod',(rc.method||'收益集中度计算说明暂不可用。')+' '+(rc.caveat||''));
 const ep=ra.contiguous_regime_episodes||[];put('regimeEpisodes',ep.map((x,i)=>(i+1)+'. '+x.regime+'：'+x.return_pct+'%，最大回撤 '+x.max_drawdown_pct+'%，'+x.days+'个交易日').join('； ')||'暂无连续阶段数据');
+const sa=s.state_attribution||{};
+const sr=sa.state_rows||[];
+const stateHead='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12px"><thead><tr><th style="text-align:left;padding:8px;border-bottom:1px solid var(--line)">周期状态</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">策略收益</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">指数收益</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">超额</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">平均仓位</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">换手/切换日</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">成本拖累估算</th></tr></thead><tbody>';
+const stateBody=sr.map(x=>'<tr><td style="padding:8px;border-bottom:1px solid var(--line)">'+x.state+'<br><span class="muted">'+x.days+'个交易日</span></td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+x.return_pct+'%</td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+x.benchmark_100pct_return_pct+'%</td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+x.excess_return_pct+'%</td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+x.average_exposure_pct+'%</td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+x.one_way_turnover_pct+'% / '+x.position_change_days+'</td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+x.estimated_cost_drag_pct+'%</td></tr>').join('');
+put('stateAttribution',sr.length?stateHead+stateBody+'</tbody></table></div>':'暂无状态归因数据');
+const tm=(sa.transition_matrix||[]).slice(0,12);
+put('stateTransitions',tm.map(x=>x.transition+'：'+x.count+'次').join('　｜　')||'暂无状态切换数据');
+
 put('regimeMethod',ra.method||'市场环境分类说明暂不可用。'+(ra.note||''));
 put('strategyAudit','回放区间：'+s.data_start+' 至 '+s.data_end+'，共 '+s.trading_days+' 个交易日。'+s.comparison_note);
 }).catch(e=>{put('strategyPosition','暂不可用');put('strategyRule',e.message);put('strategyAudit',e.message+'；请检查GitHub Actions是否成功。');});
