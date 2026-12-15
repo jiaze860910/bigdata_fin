@@ -492,6 +492,71 @@ def recovery_exposure_sensitivity(history, positions, cost_bps=10):
     }
 
 
+
+def deep_tracking_position_sensitivity(history, baseline_positions, cost_bps=10):
+    """仅替换深跌跟踪三档仓位；其余状态沿用正式策略，收盘信号次日生效。"""
+    if len(history) != len(baseline_positions) or len(history) < 2:
+        raise ValueError("历史行情与仓位序列长度不匹配或样本不足")
+    closes = [float(row["close"]) for row in history]
+    scenarios = (
+        ("现行方案：10/20/30%", (0.10, 0.20, 0.30)),
+        ("提前建仓：20/20/30%", (0.20, 0.20, 0.30)),
+        ("均衡建仓：15/20/25%", (0.15, 0.20, 0.25)),
+    )
+    split_index = next((i for i, row in enumerate(history) if int(row["date"][:4]) >= 2020), None)
+    if split_index is None or split_index < 1 or split_index >= len(history):
+        raise ValueError("历史数据不足，无法按2020年切分开发段与验证段")
+
+    period_specs = (
+        ("开发段（至2019年）", 1, split_index),
+        ("验证段（2020年至最新）", split_index, len(history)),
+    )
+    rows = []
+    for label, tiers in scenarios:
+        adjusted = list(baseline_positions)
+        for i, row in enumerate(history):
+            if row.get("state") != "深跌跟踪":
+                continue
+            progress = row.get("rebound_progress_pct")
+            progress = 0.0 if progress is None else max(0.0, min(100.0, float(progress)))
+            if progress <= 0.0:
+                adjusted[i] = 0.0
+            elif progress < 100.0 / 3.0:
+                adjusted[i] = tiers[0]
+            elif progress < 200.0 / 3.0:
+                adjusted[i] = tiers[1]
+            else:
+                adjusted[i] = tiers[2]
+
+        full = portfolio_metrics(closes, adjusted, cost_bps)
+        period_rows = []
+        for period_label, start, end in period_specs:
+            result = _window_metrics(history, adjusted, start, end, cost_bps)
+            benchmark = _window_metrics(history, [1.0] * len(history), start, end, 0)
+            period_rows.append({
+                "period": period_label,
+                **result,
+                "benchmark_100pct": {
+                    "total_return_pct": benchmark["total_return_pct"],
+                    "cagr_pct": benchmark["cagr_pct"],
+                    "max_drawdown_pct": benchmark["max_drawdown_pct"],
+                },
+                "excess_return_pct": round(result["total_return_pct"] - benchmark["total_return_pct"], 2),
+            })
+        rows.append({
+            "scenario": label,
+            **full,
+            "period_breakdown": period_rows,
+        })
+    benchmark_full = portfolio_metrics(closes, [1.0] * len(history), 0)
+    return {
+        "method": "只替换深跌跟踪状态的三档仓位，progress<=0仍为0%；其他周期状态完全沿用现行target_position。收盘后形成的仓位从下一交易日开始承担收益；统一单边10bp成本。开发段为2010–2019，验证段为2020年至最新；区间首个收益日保留前一交易日价格及已知仓位。",
+        "scenarios": rows,
+        "buy_and_hold_100pct_full_sample": benchmark_full,
+        "caveat": "这是固定规则下的历史敏感性研究，不是独立前瞻样本外验证。开发段与验证段都曾被用于策略讨论；候选梯度不应仅凭历史结果直接替换正式规则。现金收益、税费、ETF跟踪误差未单独建模。",
+    }
+
+
 def run_strategy(rows):
     cycle = run(rows, include_history=True)
     history = cycle["daily_history"]
@@ -509,6 +574,7 @@ def run_strategy(rows):
     state_episodes = state_episode_analysis(history, positions, cost_bps=10)
     recovery_sensitivity = recovery_exposure_sensitivity(history, positions, cost_bps=10)
     deep_tracking_progress = deep_tracking_progress_analysis(history)
+    deep_tracking_sensitivity = deep_tracking_position_sensitivity(history, positions, cost_bps=10)
     return {
         "version": "Position Strategy V1.0",
         "data_start": cycle["data_start"],
@@ -535,6 +601,7 @@ def run_strategy(rows):
         "state_episodes": state_episodes,
         "recovery_exposure_sensitivity": recovery_sensitivity,
         "deep_tracking_progress_analysis": deep_tracking_progress,
+        "deep_tracking_position_sensitivity": deep_tracking_sensitivity,
         "comparison_note": "仓位在收盘后确定，下一交易日生效。成本敏感性按每100%单边成交额分别扣除2/5/10/20个基点；这是综合成本假设，不等同于真实券商费率。现金收益未计入，税费及ETF跟踪误差未单独建模。回放为规则检验，不是未来收益预测。",
     }
 
