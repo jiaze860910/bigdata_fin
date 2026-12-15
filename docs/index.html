@@ -303,7 +303,17 @@ put('reboundTimeSplitRows',parts.map(([label,x])=>{
  const m=x.confusion||{};
  return '<div class="card" style="margin:8px 0;padding:12px"><b>'+label+' · '+(x.episodes??0)+'个事件</b><div class="muted">'+(x.date_range?.first_rebound_start||'—')+' 至 '+(x.date_range?.last_rebound_start||'—')+'</div><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px"><div>真正例 '+(m.true_positive??'—')+' · 假正例 '+(m.false_positive??'—')+'</div><div>假负例 '+(m.false_negative??'—')+' · 真负例 '+(m.true_negative??'—')+'</div><div>精确率 '+(x.precision_pct??'—')+'%</div><div>召回率 '+(x.recall_pct??'—')+'%</div><div>准确率 '+(x.accuracy_pct??'—')+'%</div><div>信号至结果平均 '+(x.average_days_signal_to_outcome??'—')+' 个交易日</div></div></div>';
 }).join('')||'暂无足够事件。');
-put('reboundTimeSplitMethod',(split.method||'事件级时间切分说明暂不可用。')+' '+(split.caveat||''));
+
+const fmtGroup=g=>{
+ if(!g||!g.episodes)return '样本不足';
+ return '<b>'+g.episodes+'个事件</b><div>发生回撤：'+g.pullback_observed_count+'个 · 收复75%回撤区间：'+g.recovered_75pct_count+'个</div><div>平均回撤幅度：'+(g.average_pullback_depth_pct??'—')+'%</div><div>回撤低点高于谷底：'+(g.average_pullback_low_vs_trough_pct??'—')+'%</div><div>从回撤低点反弹：'+(g.average_recovery_from_pullback_low_pct??'—')+'%</div>';
+};
+put('reboundTimeSplitRows',parts.map(([label,x],idx)=>{
+ const m=x.confusion||{};
+ const groups=idx===0?split.train_structure_by_outcome:split.test_structure_by_outcome;
+ return '<div class="card" style="margin:8px 0;padding:12px"><b>'+label+' · '+(x.episodes??0)+'个事件</b><div class="muted">'+(x.date_range?.first_rebound_start||'—')+' 至 '+(x.date_range?.last_rebound_start||'—')+'</div><div class="grid" style="grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px"><div>真正例 '+(m.true_positive??'—')+' · 假正例 '+(m.false_positive??'—')+'</div><div>假负例 '+(m.false_negative??'—')+' · 真负例 '+(m.true_negative??'—')+'</div><div>精确率 '+(x.precision_pct??'—')+'%</div><div>召回率 '+(x.recall_pct??'—')+'%</div><div>准确率 '+(x.accuracy_pct??'—')+'%</div><div>信号至结果平均 '+(x.average_days_signal_to_outcome??'—')+' 个交易日</div></div><hr><b>失败反弹</b>'+fmtGroup(groups?.['失败反弹'])+'<hr><b>正式确认</b>'+fmtGroup(groups?.['正式确认'])+'</div>';
+}).join('')||'暂无足够事件。');
+put('reboundTimeSplitMethod',(split.method||'事件级时间切分说明暂不可用。')+' '+(split.caveat||'')+' 结构指标为描述性统计，不代表可直接使用的交易信号。');
 put('splitCaveat',(sv.method||'切分方法说明暂不可用。')+' '+(sv.caveat||''));const ra=s.regime_analysis||{};const rs=ra.regime_summary||{};
 [['牛市','regBull','regBullMeta'],['震荡市','regSide','regSideMeta'],['熊市','regBear','regBearMeta']].forEach(([k,v,m])=>{const x=rs[k]||{};put(v,x.return_pct===null||x.return_pct===undefined?'样本不足':x.return_pct+'%');put(m,(x.days??0)+'个交易日 · 平均仓位 '+(x.average_exposure_pct??'—')+'% · 最大回撤 '+(x.max_drawdown_pct??'—')+'% · 买入持有 '+(x.benchmark_100pct?.return_pct??'—')+'% · 超额 '+(x.excess_return_pct??'—')+'%');});
 const ar=ra.annual_returns||[];put('annualReturns',ar.map(x=>x.year+'年：'+x.return_pct+'%（'+x.days+'日）').join('　｜　')||'暂无逐年数据');
