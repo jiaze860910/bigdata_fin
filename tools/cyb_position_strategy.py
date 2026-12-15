@@ -797,6 +797,23 @@ def rebound_event_time_split_validation(events, history, horizon=10, train_fract
         recovery_75 = bool(pullback_low is not None and close >= pullback_low + 0.75*(peak_value-pullback_low))
         reclaimed_start = close > start_close
         structure_combo = bool(higher_low is not None and higher_low > 0 and recovery_50 and reclaimed_start)
+        forward = {}
+        for forward_horizon in (20, 40, 60):
+            forward_end = i + forward_horizon
+            if forward_end < len(closes):
+                forward_path = closes[i:forward_end + 1]
+                running_peak = forward_path[0]
+                worst_drawdown = 0.0
+                for forward_close in forward_path[1:]:
+                    running_peak = max(running_peak, forward_close)
+                    worst_drawdown = min(worst_drawdown, (forward_close / running_peak - 1) * 100)
+                forward[f"{forward_horizon}d"] = {
+                    "return_pct": round((forward_path[-1] / forward_path[0] - 1) * 100, 2),
+                    "max_favorable_excursion_pct": round((max(forward_path) / forward_path[0] - 1) * 100, 2),
+                    "max_adverse_drawdown_pct": round(worst_drawdown, 2),
+                }
+            else:
+                forward[f"{forward_horizon}d"] = None
         records.append({
             "rebound_start": event.get("rebound_start"),
             "landmark_date": history[i]["date"],
@@ -815,6 +832,7 @@ def rebound_event_time_split_validation(events, history, horizon=10, train_fract
             "recovered_50pct_of_pullback": recovery_50,
             "recovered_75pct_of_pullback": recovery_75,
             "structure_combo_candidate": structure_combo,
+            "forward_performance": forward,
         })
 
     records.sort(key=lambda x: x["rebound_start"])
@@ -868,14 +886,36 @@ def rebound_event_time_split_validation(events, history, horizon=10, train_fract
             }
         return result
 
+    def forward_groups(subset, key, positive_label, negative_label):
+        grouped = {}
+        for label, predicate in (
+            (positive_label, lambda x: bool(x.get(key))),
+            (negative_label, lambda x: not bool(x.get(key))),
+        ):
+            group = [x for x in subset if predicate(x)]
+            horizons = {}
+            for horizon_label in ("20d", "40d", "60d"):
+                rows = [x["forward_performance"].get(horizon_label) for x in group
+                        if x["forward_performance"].get(horizon_label) is not None]
+                horizons[horizon_label] = {
+                    "episodes": len(rows),
+                    "average_return_pct": round(mean([x["return_pct"] for x in rows]), 2) if rows else None,
+                    "average_max_favorable_excursion_pct": round(mean([x["max_favorable_excursion_pct"] for x in rows]), 2) if rows else None,
+                    "average_max_adverse_drawdown_pct": round(mean([x["max_adverse_drawdown_pct"] for x in rows]), 2) if rows else None,
+                }
+            grouped[label] = {"episodes": len(group), "horizons": horizons}
+        return grouped
+
     return {
-        "method":"每个反弹事件只取启动后第10个交易日一个截面；按反弹启动日期排序，前70%作为早期段，后30%作为时间留出段。新增结构特征仅用截面及之前收盘价；候选谷底在反弹启动前已固定，另以反弹启动收盘价作可观察基准。新增组合条件为回撤低点高于候选谷底、收复至少50%回撤区间且重新站上反弹启动收盘价。",
+        "method":"每个反弹事件只取启动后第10个交易日一个截面；按反弹启动日期排序，前70%作为早期段，后30%作为时间留出段。新增结构特征仅用截面及之前收盘价；候选谷底在反弹启动前已固定，另以反弹启动收盘价作可观察基准。新增组合条件为回撤低点高于候选谷底、收复至少50%回撤区间且重新站上反弹启动收盘价。前瞻表现从第10日截面收盘起算，20/40/60交易日窗口分别报告样本覆盖、期末收益、最大有利波动及最大不利回撤；不完整窗口不补值。",
         "horizon_trading_days":int(horizon),
         "total_eligible_episodes":len(records),
         "train":summarize(train),
         "test":summarize(test),
         "train_structure_by_outcome":structure_groups(train),
         "test_structure_by_outcome":structure_groups(test),
+        "forward_performance_by_outcome":forward_groups(records, "actual_confirmed", "正式确认", "失败反弹"),
+        "forward_performance_by_structure_combo":forward_groups(records, "structure_combo_candidate", "组合候选", "非组合候选"),
         "records":records,
         "caveat":"事件级时间留出比重复窗口统计更严格，但样本仍很小；训练段也未用于拟合参数，测试段指标只作初步稳定性检查。平均信号至结果天数是事件结果出现的间隔，不代表实际可兑现收益或完全可交易的预警提前量。",
     }
