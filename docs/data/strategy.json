@@ -2888,5 +2888,174 @@
     ],
     "caveat": "同一周期可能贡献多个进度档样本，且相邻周期的前瞻窗口可能重叠；样本数量是周期片段数而非独立统计样本。该分析是指数价格前瞻统计，不是策略净收益回测，也不构成仓位参数优化或未来收益保证。"
   },
+  "deep_tracking_position_sensitivity": {
+    "method": "只替换深跌跟踪状态的三档仓位，progress<=0仍为0%；其他周期状态完全沿用现行target_position。收盘后形成的仓位从下一交易日开始承担收益；统一单边10bp成本。开发段为2010–2019，验证段为2020年至最新；区间首个收益日保留前一交易日价格及已知仓位。",
+    "scenarios": [
+      {
+        "scenario": "现行方案：10/20/30%",
+        "total_return_pct": 162.31,
+        "cagr_pct": 6.24,
+        "max_drawdown_pct": 45.79,
+        "average_exposure_pct": 54.72,
+        "position_change_count": 435,
+        "one_way_turnover_pct": 6580.0,
+        "ending_equity": 2.6231,
+        "one_way_cost_bps": 10,
+        "period_breakdown": [
+          {
+            "period": "开发段（至2019年）",
+            "start": "2010-06-02",
+            "end": "2019-12-31",
+            "trading_days": 2331,
+            "total_return_pct": 98.65,
+            "cagr_pct": 7.7,
+            "max_drawdown_pct": 43.62,
+            "average_exposure_pct": 50.69,
+            "position_change_count": 232,
+            "one_way_turnover_pct": 3560.0,
+            "cost_bps": 10,
+            "benchmark_100pct": {
+              "total_return_pct": 84.76,
+              "cagr_pct": 6.86,
+              "max_drawdown_pct": 69.74
+            },
+            "excess_return_pct": 13.89
+          },
+          {
+            "period": "验证段（2020年至最新）",
+            "start": "2020-01-02",
+            "end": "2026-12-15",
+            "trading_days": 1685,
+            "total_return_pct": 32.04,
+            "cagr_pct": 4.24,
+            "max_drawdown_pct": 45.79,
+            "average_exposure_pct": 60.33,
+            "position_change_count": 203,
+            "one_way_turnover_pct": 3020.0,
+            "cost_bps": 10,
+            "benchmark_100pct": {
+              "total_return_pct": 29.53,
+              "cagr_pct": 3.95,
+              "max_drawdown_pct": 57.05
+            },
+            "excess_return_pct": 2.51
+          }
+        ]
+      },
+      {
+        "scenario": "提前建仓：20/20/30%",
+        "total_return_pct": 154.61,
+        "cagr_pct": 6.04,
+        "max_drawdown_pct": 46.54,
+        "average_exposure_pct": 55.96,
+        "position_change_count": 352,
+        "one_way_turnover_pct": 7080.0,
+        "ending_equity": 2.5461,
+        "one_way_cost_bps": 10,
+        "period_breakdown": [
+          {
+            "period": "开发段（至2019年）",
+            "start": "2010-06-02",
+            "end": "2019-12-31",
+            "trading_days": 2331,
+            "total_return_pct": 97.57,
+            "cagr_pct": 7.64,
+            "max_drawdown_pct": 45.45,
+            "average_exposure_pct": 51.76,
+            "position_change_count": 191,
+            "one_way_turnover_pct": 3780.0,
+            "cost_bps": 10,
+            "benchmark_100pct": {
+              "total_return_pct": 84.76,
+              "cagr_pct": 6.86,
+              "max_drawdown_pct": 69.74
+            },
+            "excess_return_pct": 12.81
+          },
+          {
+            "period": "验证段（2020年至最新）",
+            "start": "2020-01-02",
+            "end": "2026-12-15",
+            "trading_days": 1685,
+            "total_return_pct": 28.87,
+            "cagr_pct": 3.87,
+            "max_drawdown_pct": 46.54,
+            "average_exposure_pct": 61.8,
+            "position_change_count": 161,
+            "one_way_turnover_pct": 3300.0,
+            "cost_bps": 10,
+            "benchmark_100pct": {
+              "total_return_pct": 29.53,
+              "cagr_pct": 3.95,
+              "max_drawdown_pct": 57.05
+            },
+            "excess_return_pct": -0.66
+          }
+        ]
+      },
+      {
+        "scenario": "均衡建仓：15/20/25%",
+        "total_return_pct": 160.39,
+        "cagr_pct": 6.19,
+        "max_drawdown_pct": 46.4,
+        "average_exposure_pct": 55.09,
+        "position_change_count": 435,
+        "one_way_turnover_pct": 6520.0,
+        "ending_equity": 2.6039,
+        "one_way_cost_bps": 10,
+        "period_breakdown": [
+          {
+            "period": "开发段（至2019年）",
+            "start": "2010-06-02",
+            "end": "2019-12-31",
+            "trading_days": 2331,
+            "total_return_pct": 99.24,
+            "cagr_pct": 7.74,
+            "max_drawdown_pct": 43.73,
+            "average_exposure_pct": 50.92,
+            "position_change_count": 232,
+            "one_way_turnover_pct": 3450.0,
+            "cost_bps": 10,
+            "benchmark_100pct": {
+              "total_return_pct": 84.76,
+              "cagr_pct": 6.86,
+              "max_drawdown_pct": 69.74
+            },
+            "excess_return_pct": 14.48
+          },
+          {
+            "period": "验证段（2020年至最新）",
+            "start": "2020-01-02",
+            "end": "2026-12-15",
+            "trading_days": 1685,
+            "total_return_pct": 30.69,
+            "cagr_pct": 4.08,
+            "max_drawdown_pct": 46.4,
+            "average_exposure_pct": 60.9,
+            "position_change_count": 203,
+            "one_way_turnover_pct": 3070.0,
+            "cost_bps": 10,
+            "benchmark_100pct": {
+              "total_return_pct": 29.53,
+              "cagr_pct": 3.95,
+              "max_drawdown_pct": 57.05
+            },
+            "excess_return_pct": 1.16
+          }
+        ]
+      }
+    ],
+    "buy_and_hold_100pct_full_sample": {
+      "total_return_pct": 139.32,
+      "cagr_pct": 5.63,
+      "max_drawdown_pct": 69.74,
+      "average_exposure_pct": 100.0,
+      "position_change_count": 0,
+      "one_way_turnover_pct": 0.0,
+      "ending_equity": 2.3932,
+      "one_way_cost_bps": 0
+    },
+    "caveat": "这是固定规则下的历史敏感性研究，不是独立前瞻样本外验证。开发段与验证段都曾被用于策略讨论；候选梯度不应仅凭历史结果直接替换正式规则。现金收益、税费、ETF跟踪误差未单独建模。"
+  },
   "comparison_note": "仓位在收盘后确定，下一交易日生效。成本敏感性按每100%单边成交额分别扣除2/5/10/20个基点；这是综合成本假设，不等同于真实券商费率。现金收益未计入，税费及ETF跟踪误差未单独建模。回放为规则检验，不是未来收益预测。"
 }
