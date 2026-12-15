@@ -106,7 +106,7 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 </section>
 
 <section class="card section"><h2>不同市场环境的稳定性检验</h2>
-<p class="section-intro">用上一交易日已经知道的过去252个交易日指数收益率，给下一交易日分类；牛市≥+20%，熊市≤−20%，其余为震荡市。按单边10bp成本计算。</p>
+<p class="section-intro">用上一交易日已经知道的过去252个交易日指数收益率，给下一交易日分类；牛市≥+20%，熊市≤−20%，其余为震荡市。策略按单边10bp成本计算，并与同阶段100%持有创业板指数比较。</p>
 <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0">
 <div class="card"><div class="label">牛市阶段策略收益</div><div class="value" id="regBull">—</div><div class="muted" id="regBullMeta"></div></div>
 <div class="card"><div class="label">震荡阶段策略收益</div><div class="value" id="regSide">—</div><div class="muted" id="regSideMeta"></div></div>
@@ -242,7 +242,7 @@ put('splitTestReturn',va10?va10.total_return_pct+'%':'—');put('splitTestMeta',
 put('splitCostRows',(va.strategy_cost_sensitivity||[]).map(x=>x.one_way_cost_bps+'bp：'+x.total_return_pct+'%累计 / '+x.max_drawdown_pct+'%回撤 / '+x.cagr_pct+'%年化').join('　｜　')||'暂无验证段成本数据');
 const bh=va.buy_and_hold_100pct||{};put('splitBenchmark','验证段100%持有：'+(bh.total_return_pct??'—')+'%累计 / '+(bh.max_drawdown_pct??'—')+'%最大回撤 / '+(bh.cagr_pct??'—')+'%年化');
 put('splitCaveat',(sv.method||'切分方法说明暂不可用。')+' '+(sv.caveat||''));const ra=s.regime_analysis||{};const rs=ra.regime_summary||{};
-[['牛市','regBull','regBullMeta'],['震荡市','regSide','regSideMeta'],['熊市','regBear','regBearMeta']].forEach(([k,v,m])=>{const x=rs[k]||{};put(v,x.return_pct===null||x.return_pct===undefined?'样本不足':x.return_pct+'%');put(m,(x.days??0)+'个交易日 · 平均仓位 '+(x.average_exposure_pct??'—')+'% · 最大回撤 '+(x.max_drawdown_pct??'—')+'%');});
+[['牛市','regBull','regBullMeta'],['震荡市','regSide','regSideMeta'],['熊市','regBear','regBearMeta']].forEach(([k,v,m])=>{const x=rs[k]||{};put(v,x.return_pct===null||x.return_pct===undefined?'样本不足':x.return_pct+'%');put(m,(x.days??0)+'个交易日 · 平均仓位 '+(x.average_exposure_pct??'—')+'% · 最大回撤 '+(x.max_drawdown_pct??'—')+'% · 买入持有 '+(x.benchmark_100pct?.return_pct??'—')+'% · 超额 '+(x.excess_return_pct??'—')+'%');});
 const ar=ra.annual_returns||[];put('annualReturns',ar.map(x=>x.year+'年：'+x.return_pct+'%（'+x.days+'日）').join('　｜　')||'暂无逐年数据');
 const roll=s.rolling_stability||{};
 const renderStability=(rows,container)=>{
