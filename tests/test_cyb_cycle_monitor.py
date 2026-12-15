@@ -430,5 +430,38 @@ class CycleMonitorTests(unittest.TestCase):
         self.assertEqual(result["bins"][2]["forward_1d"]["average_return_pct"], 5.0)
 
 
+    def test_deep_tracking_position_sensitivity_changes_only_deep_tracking_tiers(self):
+        from cyb_position_strategy import deep_tracking_position_sensitivity
+        history = [
+            {"date":"2019-12-30","close":100.0,"state":"正常观察","rebound_progress_pct":None},
+            {"date":"2019-12-31","close":100.0,"state":"深跌跟踪","rebound_progress_pct":10.0},
+            {"date":"2020-01-02","close":100.0,"state":"深跌跟踪","rebound_progress_pct":33.333333},
+            {"date":"2020-01-03","close":100.0,"state":"深跌跟踪","rebound_progress_pct":66.666667},
+            {"date":"2020-01-06","close":100.0,"state":"超跌反弹","rebound_progress_pct":None},
+        ]
+        baseline = [0.0, 0.10, 0.20, 0.30, 0.60]
+        result = deep_tracking_position_sensitivity(history, baseline, cost_bps=10)
+        self.assertEqual(len(result["scenarios"]), 3)
+        self.assertEqual(result["scenarios"][0]["average_exposure_pct"], 24.0)
+        self.assertEqual(result["scenarios"][1]["average_exposure_pct"], 28.0)
+        self.assertEqual(result["scenarios"][2]["average_exposure_pct"], 25.0)
+        self.assertEqual(result["scenarios"][0]["one_way_cost_bps"], 10)
+        self.assertEqual(result["scenarios"][1]["period_breakdown"][1]["start"], "2020-01-02")
+        self.assertEqual(result["scenarios"][1]["period_breakdown"][1]["trading_days"], 3)
+        self.assertIn("benchmark_100pct", result["scenarios"][1]["period_breakdown"][0])
+
+    def test_deep_tracking_position_sensitivity_preserves_zero_progress_and_other_states(self):
+        from cyb_position_strategy import deep_tracking_position_sensitivity
+        history = [
+            {"date":"2019-12-30","close":100.0,"state":"正常观察","rebound_progress_pct":None},
+            {"date":"2019-12-31","close":100.0,"state":"深跌跟踪","rebound_progress_pct":0.0},
+            {"date":"2020-01-02","close":100.0,"state":"深跌跟踪","rebound_progress_pct":20.0},
+            {"date":"2020-01-03","close":100.0,"state":"回撤修复","rebound_progress_pct":None},
+        ]
+        result = deep_tracking_position_sensitivity(history, [0.0, 0.0, 0.10, 0.80], cost_bps=10)
+        early = result["scenarios"][1]
+        self.assertEqual(early["average_exposure_pct"], 25.0)
+        self.assertEqual(early["one_way_turnover_pct"], 100.0)
+
 if __name__ == "__main__":
     unittest.main()
