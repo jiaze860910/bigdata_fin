@@ -26,6 +26,7 @@ FUNDS = [
     {"code": "159949", "name": "华安创业板50ETF", "benchmark": "创业板50指数", "management_fee_pct": 0.50, "custody_fee_pct": 0.10, "inception": "2016-06-30", "role": "风格对照"},
 ]
 COST_BPS = (0, 5, 10, 20, 30)
+CASH_YIELD_ANNUAL_PCT = (0.0, 1.0, 2.0)  # scenario assumptions, not historical deposit rates
 
 
 def fetch_etf_bars(code: str, end_date: date | None = None) -> list[dict]:
@@ -73,7 +74,7 @@ def fetch_etf_bars(code: str, end_date: date | None = None) -> list[dict]:
     return rows
 
 
-def portfolio_metrics(prices: list[float], positions: list[float], cost_bps: float) -> dict:
+def portfolio_metrics(prices: list[float], positions: list[float], cost_bps: float, cash_yield_annual_pct: float = 0.0) -> dict:
     if len(prices) != len(positions) or len(prices) < 2:
         raise ValueError("ETF prices and positions must have equal length >= 2")
     equity = peak = 1.0
@@ -82,7 +83,9 @@ def portfolio_metrics(prices: list[float], positions: list[float], cost_bps: flo
     changes = 0
     for i in range(1, len(prices)):
         daily_return = prices[i] / prices[i - 1] - 1.0
-        equity *= 1.0 + daily_return * positions[i - 1]
+        cash_daily_return = (1.0 + cash_yield_annual_pct / 100.0) ** (1.0 / 252.0) - 1.0
+        portfolio_return = daily_return * positions[i - 1] + cash_daily_return * (1.0 - positions[i - 1])
+        equity *= 1.0 + portfolio_return
         traded = abs(positions[i] - positions[i - 1])
         turnover += traded
         changes += traded > 0
@@ -99,6 +102,7 @@ def portfolio_metrics(prices: list[float], positions: list[float], cost_bps: flo
         "one_way_turnover_pct": round(turnover * 100.0, 2),
         "ending_equity": round(equity, 5),
         "one_way_cost_bps": cost_bps,
+        "cash_yield_annual_pct_assumption": cash_yield_annual_pct,
     }
 
 
@@ -112,6 +116,7 @@ def evaluate_fund(fund: dict, bars: list[dict], index_history: list[dict]) -> di
     prices = [x["close"] for x in etf_rows]
     positions = [target_position(x) for x in signals]
     costs = [portfolio_metrics(prices, positions, bps) for bps in COST_BPS]
+    cash_sensitivity = [portfolio_metrics(prices, positions, 10, rate) for rate in CASH_YIELD_ANNUAL_PCT]
     buy_hold = portfolio_metrics(prices, [1.0] * len(prices), 0)
     index_close = [x["close"] for x in signals]
     index_strategy = portfolio_metrics(index_close, positions, 10)
@@ -129,6 +134,7 @@ def evaluate_fund(fund: dict, bars: list[dict], index_history: list[dict]) -> di
         "latest_qfq_close": latest["close"],
         "average_amount_20_sessions_cny": round(sum(recent) / len(recent), 2) if recent else None,
         "strategy_cost_sensitivity": costs,
+        "cash_yield_sensitivity_10bp": cash_sensitivity,
         "buy_and_hold": buy_hold,
         "same_period_index_strategy_10bp": index_strategy,
         "same_period_index_buy_hold": index_buy_hold,
@@ -163,6 +169,7 @@ def build_report(index_csv: Path = DEFAULT_CSV, fetcher=fetch_etf_bars) -> dict:
         "price_source": "Eastmoney daily ETF K-line, fqt=1 forward-adjusted",
         "signal_rule": "冻结现有创业板周期识别及仓位阶梯；收盘后信号次日生效",
         "cost_sensitivity_one_way_bps": list(COST_BPS),
+        "cash_yield_scenarios_annual_pct": list(CASH_YIELD_ANNUAL_PCT),
         "funds": results,
         "errors": errors,
         "limitations": [
@@ -171,7 +178,8 @@ def build_report(index_csv: Path = DEFAULT_CSV, fetcher=fetch_etf_bars) -> dict:
             "The simulation uses forward-adjusted daily closing prices, not tick-level executable bid/ask prices. One-way cost sensitivity approximates commission plus spread/slippage.",
             "Fund management and custody fees are embedded in fund NAV/market-price performance and must not be deducted again.",
             "The backtest assumes close-generated signals execute at the next session close-to-close return; opening-auction and intraday execution slippage are not separately modeled.",
-            "No cash yield, taxes, account-specific commission minimums, ETF premium/discount intraday path, or market impact are modeled.",
+            "Cash yield is shown as flat annualized 0%/1%/2% scenario sensitivity on uninvested capital, not as a reconstructed historical deposit or money-market-fund return series.",
+            "Taxes, account-specific commission minimums, ETF premium/discount intraday path, and market impact are not separately modeled.",
             "The strategy's index signals are computed from the full index history, but each ETF result starts only when that ETF exists; no pre-inception ETF history is fabricated.",
         ],
     }
