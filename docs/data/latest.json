@@ -34,6 +34,9 @@
       "pullback_low_date": "2011-09-29",
       "pullback_low": 791.894,
       "recovery75_date": null,
+      "rebound_peak_date": "2011-08-29",
+      "rebound_peak": 954.029,
+      "max_rebound_pct": 20.53,
       "result": "候选谷底被跌破",
       "end_date": "2011-09-30"
     },
@@ -47,6 +50,9 @@
       "pullback_low_date": "2011-12-13",
       "pullback_low": 768.924,
       "recovery75_date": null,
+      "rebound_peak_date": "2011-11-15",
+      "rebound_peak": 920.974,
+      "max_rebound_pct": 20.66,
       "result": "候选谷底被跌破",
       "end_date": "2011-12-14"
     },
@@ -60,6 +66,9 @@
       "pullback_low_date": "2012-11-26",
       "pullback_low": 638.878,
       "recovery75_date": null,
+      "rebound_peak_date": "2012-03-13",
+      "rebound_peak": 792.378,
+      "max_rebound_pct": 26.8,
       "result": "候选谷底被跌破",
       "end_date": "2012-11-27"
     },
@@ -72,6 +81,7 @@
       "rebound_start_close": 713.863,
       "rebound_peak_date": "2013-05-27",
       "rebound_peak": 1089.724,
+      "max_rebound_pct": 83.56,
       "pullback_low_date": "2013-06-24",
       "pullback_low": 971.454,
       "recovery75_date": "2013-07-02",
@@ -87,6 +97,7 @@
       "rebound_start_close": 1477.673,
       "rebound_peak_date": "2014-12-15",
       "rebound_peak": 1657.498,
+      "max_rebound_pct": 35.14,
       "pullback_low_date": "2014-12-30",
       "pullback_low": 1460.108,
       "recovery75_date": "2015-01-16",
@@ -103,6 +114,9 @@
       "pullback_low_date": "2015-08-03",
       "pullback_low": 2399.273,
       "recovery75_date": null,
+      "rebound_peak_date": "2015-07-23",
+      "rebound_peak": 2967.952,
+      "max_rebound_pct": 26.19,
       "result": "候选谷底被跌破",
       "end_date": "2015-08-21"
     },
@@ -116,6 +130,9 @@
       "pullback_low_date": "2017-04-24",
       "pullback_low": 1809.911,
       "recovery75_date": null,
+      "rebound_peak_date": "2015-11-25",
+      "rebound_peak": 2897.569,
+      "max_rebound_pct": 61.19,
       "result": "候选谷底被跌破",
       "end_date": "2017-05-08"
     },
@@ -128,6 +145,7 @@
       "rebound_start_close": 1456.299,
       "rebound_peak_date": "2019-04-04",
       "rebound_peak": 1777.263,
+      "max_rebound_pct": 47.49,
       "pullback_low_date": "2019-06-06",
       "pullback_low": 1416.055,
       "recovery75_date": "2019-09-05",
@@ -143,6 +161,7 @@
       "rebound_start_close": 2201.988,
       "rebound_peak_date": "2020-07-13",
       "rebound_peak": 2889.427,
+      "max_rebound_pct": 58.15,
       "pullback_low_date": "2020-09-10",
       "pullback_low": 2483.031,
       "recovery75_date": "2020-11-05",
@@ -159,6 +178,9 @@
       "pullback_low_date": "2022-02-14",
       "pullback_low": 2732.01,
       "recovery75_date": null,
+      "rebound_peak_date": "2021-08-04",
+      "rebound_peak": 3563.127,
+      "max_rebound_pct": 35.3,
       "result": "候选谷底被跌破",
       "end_date": "2022-03-07"
     },
@@ -172,6 +194,9 @@
       "pullback_low_date": "2023-06-06",
       "pullback_low": 2164.811,
       "recovery75_date": null,
+      "rebound_peak_date": "2022-07-07",
+      "rebound_peak": 2849.706,
+      "max_rebound_pct": 32.51,
       "result": "候选谷底被跌破",
       "end_date": "2023-06-07"
     },
@@ -185,6 +210,9 @@
       "pullback_low_date": "2024-08-21",
       "pullback_low": 1558.512,
       "recovery75_date": null,
+      "rebound_peak_date": "2024-03-18",
+      "rebound_peak": 1926.396,
+      "max_rebound_pct": 24.25,
       "result": "候选谷底被跌破",
       "end_date": "2024-08-22"
     },
@@ -197,6 +225,7 @@
       "rebound_start_close": 1885.489,
       "rebound_peak_date": "2024-10-08",
       "rebound_peak": 2550.276,
+      "max_rebound_pct": 66.63,
       "pullback_low_date": "2025-04-07",
       "pullback_low": 1807.206,
       "recovery75_date": "2025-07-29",
@@ -206,5 +235,5 @@
   ],
   "next_trigger": "收盘价较候选谷底上涨20%",
   "data_note": "仅使用输入CSV中的创业板指数日线收盘价；不使用成分股数据，不预测指数点位，不自动补齐缺失交易日。",
-  "generated_at": "2026-12-15T19:12:24.523366+00:00"
+  "generated_at": "2026-12-15T19:16:17.384419+00:00"
 }

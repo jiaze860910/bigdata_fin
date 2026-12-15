@@ -3057,5 +3057,27 @@
     },
     "caveat": "这是固定规则下的历史敏感性研究，不是独立前瞻样本外验证。开发段与验证段都曾被用于策略讨论；候选梯度不应仅凭历史结果直接替换正式规则。现金收益、税费、ETF跟踪误差未单独建模。"
   },
+  "rebound_failure_diagnostics": {
+    "method": "以事件最终结果分组：候选谷底被跌破=失败反弹，突破原反弹高点=正式确认；比较反弹最大幅度、从反弹启动到事件终点的交易日数、回撤幅度及75%恢复信号。分组标签仅用于事后诊断，不可作为实时预测信号。",
+    "groups": {
+      "失败反弹": {
+        "episodes": 8,
+        "average_max_rebound_pct": 30.93,
+        "median_max_rebound_pct": 26.19,
+        "average_duration_trading_days": 151.75,
+        "average_pullback_from_peak_pct": 22.0,
+        "recovery75_rate_pct": 0.0
+      },
+      "正式确认": {
+        "episodes": 5,
+        "average_max_rebound_pct": 58.19,
+        "median_max_rebound_pct": 58.15,
+        "average_duration_trading_days": 151.6,
+        "average_pullback_from_peak_pct": 17.26,
+        "recovery75_rate_pct": 100.0
+      }
+    },
+    "caveat": "事件样本可能较少且同一大周期可能有多次反弹；描述性统计不能证明某个阈值具有预测能力。正式确认组天然包含较长存活的事件，存在结果分组偏差。"
+  },
   "comparison_note": "仓位在收盘后确定，下一交易日生效。成本敏感性按每100%单边成交额分别扣除2/5/10/20个基点；这是综合成本假设，不等同于真实券商费率。现金收益未计入，税费及ETF跟踪误差未单独建模。回放为规则检验，不是未来收益预测。"
 }
