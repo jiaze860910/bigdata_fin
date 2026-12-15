@@ -410,5 +410,25 @@ class CycleMonitorTests(unittest.TestCase):
         self.assertIn("benchmark_100pct", period)
         self.assertIn("excess_return_pct", period)
 
+
+    def test_deep_tracking_progress_analysis_uses_first_touch_per_episode(self):
+        from cyb_position_strategy import deep_tracking_progress_analysis
+        history = [
+            {"date":"2020-01-01","close":100.0,"state":"正常观察","rebound_progress_pct":None},
+            {"date":"2020-01-02","close":100.0,"state":"深跌跟踪","rebound_progress_pct":10.0},
+            {"date":"2020-01-03","close":105.0,"state":"深跌跟踪","rebound_progress_pct":20.0},
+            {"date":"2020-01-04","close":110.0,"state":"深跌跟踪","rebound_progress_pct":40.0},
+            {"date":"2020-01-05","close":108.0,"state":"超跌反弹","rebound_progress_pct":None},
+            {"date":"2020-01-06","close":120.0,"state":"深跌跟踪","rebound_progress_pct":80.0},
+            {"date":"2020-01-07","close":126.0,"state":"正常观察","rebound_progress_pct":None},
+        ]
+        result = deep_tracking_progress_analysis(history, horizons=(1,))
+        self.assertEqual(result["episode_count"], 2)
+        self.assertEqual([x["episode_samples"] for x in result["bins"]], [1, 1, 1])
+        self.assertEqual(result["bins"][0]["forward_1d"]["average_return_pct"], 5.0)
+        self.assertEqual(result["bins"][1]["forward_1d"]["average_return_pct"], 0.0)
+        self.assertEqual(result["bins"][2]["forward_1d"]["average_return_pct"], 5.0)
+
+
 if __name__ == "__main__":
     unittest.main()
