@@ -152,9 +152,11 @@ def liquidity_metrics(bars: list[dict], positions: list[float], initial_aum_cny:
             "aum_capacity_p95_cny": None,
         }
     ordered = sorted(participations)
-    p95 = ordered[min(len(ordered) - 1, int(0.95 * (len(ordered) - 1)))]
+    p95_index = min(len(ordered) - 1, max(0, (95 * len(ordered) + 99) // 100 - 1))
+    p95 = ordered[p95_index]
     cap_ordered = sorted(capacities)
-    capacity_p05 = cap_ordered[min(len(cap_ordered) - 1, int(0.05 * (len(cap_ordered) - 1)))]
+    capacity_p05_index = min(len(cap_ordered) - 1, max(0, (5 * len(cap_ordered) + 99) // 100 - 1))
+    capacity_p05 = cap_ordered[capacity_p05_index]
     return {
         "initial_aum_cny": initial_aum_cny,
         "traded_sessions": traded_sessions,
