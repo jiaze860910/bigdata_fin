@@ -115,6 +115,63 @@ def portfolio_metrics(prices: list[float], positions: list[float], cost_bps: flo
     }
 
 
+
+def liquidity_metrics(bars: list[dict], positions: list[float], initial_aum_cny: float,
+                     thresholds_pct: tuple[float, ...] = (1.0, 5.0, 10.0)) -> dict:
+    """Screen daily rebalance notional against traded value; not a market-impact model."""
+    if len(bars) != len(positions) or len(bars) < 2:
+        raise ValueError("Liquidity bars and positions must have equal length >= 2")
+    equity = 1.0
+    participations = []
+    capacities = []
+    missing_amount_sessions = 0
+    traded_sessions = 0
+    for i in range(1, len(bars)):
+        previous_close = float(bars[i - 1]["close"])
+        current_close = float(bars[i]["close"])
+        equity *= 1.0 + (current_close / previous_close - 1.0) * positions[i - 1]
+        weight_change = abs(positions[i] - positions[i - 1])
+        if weight_change <= 0:
+            continue
+        traded_sessions += 1
+        amount = bars[i].get("amount")
+        if amount is None or float(amount) <= 0:
+            missing_amount_sessions += 1
+            continue
+        notional = initial_aum_cny * equity * weight_change
+        amount = float(amount)
+        participation_pct = notional / amount * 100.0
+        participations.append(participation_pct)
+        capacities.append(amount / weight_change)
+    if not participations:
+        return {
+            "initial_aum_cny": initial_aum_cny, "traded_sessions": traded_sessions,
+            "measured_trade_sessions": 0, "missing_amount_sessions": missing_amount_sessions,
+            "max_participation_pct": None, "p95_participation_pct": None,
+            "sessions_over_threshold_pct": {str(x): None for x in thresholds_pct},
+            "aum_capacity_p95_cny": None,
+        }
+    ordered = sorted(participations)
+    p95 = ordered[min(len(ordered) - 1, int(0.95 * (len(ordered) - 1)))]
+    cap_ordered = sorted(capacities)
+    capacity_p05 = cap_ordered[min(len(cap_ordered) - 1, int(0.05 * (len(cap_ordered) - 1)))]
+    return {
+        "initial_aum_cny": initial_aum_cny,
+        "traded_sessions": traded_sessions,
+        "measured_trade_sessions": len(participations),
+        "missing_amount_sessions": missing_amount_sessions,
+        "max_participation_pct": round(max(participations), 4),
+        "p95_participation_pct": round(p95, 4),
+        "sessions_over_threshold_pct": {
+            str(x): round(sum(v > x for v in participations) / len(participations) * 100.0, 2)
+            for x in thresholds_pct
+        },
+        "aum_capacity_p95_cny": round(capacity_p05, 2),
+        "method_note": "Daily rebalance notional divided by that session's ETF turnover amount; percentile is a historical screening statistic, not guaranteed capacity or an impact estimate.",
+    }
+
+
+
 def evaluate_fund(fund: dict, bars: list[dict], index_history: list[dict]) -> dict:
     signal_by_date = {row["date"]: row for row in index_history}
     matched = [(bar, signal_by_date[bar["date"]]) for bar in bars if bar["date"] in signal_by_date]
@@ -126,6 +183,7 @@ def evaluate_fund(fund: dict, bars: list[dict], index_history: list[dict]) -> di
     positions = [target_position(x) for x in signals]
     costs = [portfolio_metrics(prices, positions, bps) for bps in COST_BPS]
     cash_sensitivity = [portfolio_metrics(prices, positions, 10, rate) for rate in CASH_YIELD_ANNUAL_PCT]
+    liquidity_sensitivity = [liquidity_metrics(etf_rows, positions, aum) for aum in (1000000, 10000000, 50000000)]
     component_sensitivity = []
     for scenario in COST_COMPONENT_SCENARIOS:
         parts = {"commission": scenario["commission_bps_per_side"], "spread": scenario["spread_bps_per_side"], "slippage": scenario["slippage_bps_per_side"]}
@@ -150,6 +208,7 @@ def evaluate_fund(fund: dict, bars: list[dict], index_history: list[dict]) -> di
         "strategy_cost_sensitivity": costs,
         "cash_yield_sensitivity_10bp": cash_sensitivity,
         "transaction_cost_component_sensitivity": component_sensitivity,
+        "liquidity_sensitivity": liquidity_sensitivity,
         "buy_and_hold": buy_hold,
         "same_period_index_strategy_10bp": index_strategy,
         "same_period_index_buy_hold": index_buy_hold,
@@ -186,6 +245,7 @@ def build_report(index_csv: Path = DEFAULT_CSV, fetcher=fetch_etf_bars) -> dict:
         "cost_sensitivity_one_way_bps": list(COST_BPS),
         "cash_yield_scenarios_annual_pct": list(CASH_YIELD_ANNUAL_PCT),
         "transaction_cost_components": "Per-side bps; commission, half-spread and slippage are separate assumptions, not measured quote-level observations.",
+        "liquidity_screen": "Daily rebalance notional is compared with ETF daily traded value for illustrative starting AUM of CNY 1m/10m/50m. This is a participation-rate screen only, not an executable order or market-impact estimate.",
         "funds": results,
         "errors": errors,
         "limitations": [
@@ -195,7 +255,7 @@ def build_report(index_csv: Path = DEFAULT_CSV, fetcher=fetch_etf_bars) -> dict:
             "Fund management and custody fees are embedded in fund NAV/market-price performance and must not be deducted again.",
             "The backtest assumes close-generated signals execute at the next session close-to-close return; opening-auction and intraday execution slippage are not separately modeled.",
             "Cash yield is shown as flat annualized 0%/1%/2% scenario sensitivity on uninvested capital, not as a reconstructed historical deposit or money-market-fund return series.",
-            "Taxes, account-specific commission minimums, ETF premium/discount intraday path, and market impact are not separately modeled.",
+            "Taxes, account-specific commission minimums, ETF premium/discount intraday path, and market impact are not separately modeled. Liquidity participation is a daily traded-value screen and cannot establish intraday fill capacity.",
             "The strategy's index signals are computed from the full index history, but each ETF result starts only when that ETF exists; no pre-inception ETF history is fabricated.",
         ],
     }
