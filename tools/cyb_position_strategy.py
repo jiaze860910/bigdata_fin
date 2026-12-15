@@ -320,6 +320,62 @@ def state_attribution_analysis(history, positions, cost_bps=10):
     }
 
 
+
+def state_episode_analysis(history, positions, cost_bps=10):
+    """拆分连续周期状态片段，定位策略亏损最大的真实连续区间。"""
+    if len(history) != len(positions) or len(history) < 2:
+        raise ValueError("行情与仓位序列长度不匹配或样本不足")
+    episodes = []
+    start = 0
+    for i in range(1, len(history)):
+        if history[i]["state"] != history[i-1]["state"]:
+            _append_state_episode(episodes, history, positions, start, i-1, cost_bps)
+            start = i
+    _append_state_episode(episodes, history, positions, start, len(history)-1, cost_bps)
+    worst = sorted(episodes, key=lambda x: x["strategy_return_pct"])[:10]
+    best = sorted(episodes, key=lambda x: x["strategy_return_pct"], reverse=True)[:5]
+    return {
+        "method": "按周期状态连续不间断片段计算；每段首个收益日使用段开始前一日收盘后已知仓位，策略收益含单边成本，基准为同期100%持有指数。",
+        "cost_bps": cost_bps,
+        "episode_count": len(episodes),
+        "worst_strategy_episodes": worst,
+        "best_strategy_episodes": best,
+        "caveat": "片段收益是历史区间归因，不是独立样本；片段起止由周期模型状态切换定义，不能据此推断未来信号表现。"
+    }
+
+
+def _append_state_episode(episodes, history, positions, start, end, cost_bps):
+    first_return = max(1, start)
+    if end < first_return:
+        return
+    strat_returns, benchmark_returns, exposures = [], [], []
+    turnover = 0.0
+    for i in range(first_return, end+1):
+        index_return = history[i]["close"] / history[i-1]["close"] - 1.0
+        traded = abs(positions[i] - positions[i-1])
+        strat_returns.append((index_return * positions[i-1], traded))
+        benchmark_returns.append((index_return, 0.0))
+        exposures.append(positions[i-1])
+        turnover += traded
+    if not strat_returns:
+        return
+    strat = _episode_stats(strat_returns, exposures, cost_bps)
+    bench = _episode_stats(benchmark_returns, [1.0] * len(benchmark_returns), 0)
+    episodes.append({
+        "state": history[start]["state"],
+        "start": history[first_return]["date"],
+        "end": history[end]["date"],
+        "days": len(strat_returns),
+        "strategy_return_pct": strat["return_pct"],
+        "benchmark_return_pct": bench["return_pct"],
+        "excess_return_pct": round(strat["return_pct"] - bench["return_pct"], 2),
+        "max_drawdown_pct": strat["max_drawdown_pct"],
+        "average_exposure_pct": strat["average_exposure_pct"],
+        "one_way_turnover_pct": round(turnover * 100, 2),
+        "estimated_cost_drag_pct": round(turnover * cost_bps / 100.0, 2),
+    })
+
+
 def run_strategy(rows):
     cycle = run(rows, include_history=True)
     history = cycle["daily_history"]
@@ -334,6 +390,7 @@ def run_strategy(rows):
     rolling_stability = rolling_stability_analysis(history, positions, cost_bps=10, rolling_years=3)
     return_concentration = return_concentration_analysis(history, positions, cost_bps=10)
     state_attribution = state_attribution_analysis(history, positions, cost_bps=10)
+    state_episodes = state_episode_analysis(history, positions, cost_bps=10)
     return {
         "version": "Position Strategy V1.0",
         "data_start": cycle["data_start"],
@@ -357,6 +414,7 @@ def run_strategy(rows):
         "rolling_stability": rolling_stability,
         "return_concentration": return_concentration,
         "state_attribution": state_attribution,
+        "state_episodes": state_episodes,
         "comparison_note": "仓位在收盘后确定，下一交易日生效。成本敏感性按每100%单边成交额分别扣除2/5/10/20个基点；这是综合成本假设，不等同于真实券商费率。现金收益未计入，税费及ETF跟踪误差未单独建模。回放为规则检验，不是未来收益预测。",
     }
 
