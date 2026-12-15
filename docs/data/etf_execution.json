@@ -16,6 +16,7 @@
     1.0,
     2.0
   ],
+  "transaction_cost_components": "Per-side bps; commission, half-spread and slippage are separate assumptions, not measured quote-level observations.",
   "funds": [
     {
       "code": "159915",
@@ -42,7 +43,9 @@
           "one_way_turnover_pct": 6240.0,
           "ending_equity": 3.30832,
           "one_way_cost_bps": 0,
-          "cash_yield_annual_pct_assumption": 0.0
+          "cash_yield_annual_pct_assumption": 0.0,
+          "cost_components_bps_per_side": {},
+          "total_cost_bps_per_side": 0
         },
         {
           "total_return_pct": 220.67,
@@ -53,7 +56,9 @@
           "one_way_turnover_pct": 6240.0,
           "ending_equity": 3.20669,
           "one_way_cost_bps": 5,
-          "cash_yield_annual_pct_assumption": 0.0
+          "cash_yield_annual_pct_assumption": 0.0,
+          "cost_components_bps_per_side": {},
+          "total_cost_bps_per_side": 5
         },
         {
           "total_return_pct": 210.82,
@@ -64,7 +69,9 @@
           "one_way_turnover_pct": 6240.0,
           "ending_equity": 3.10817,
           "one_way_cost_bps": 10,
-          "cash_yield_annual_pct_assumption": 0.0
+          "cash_yield_annual_pct_assumption": 0.0,
+          "cost_components_bps_per_side": {},
+          "total_cost_bps_per_side": 10
         },
         {
           "total_return_pct": 192.01,
@@ -75,7 +82,9 @@
           "one_way_turnover_pct": 6240.0,
           "ending_equity": 2.92008,
           "one_way_cost_bps": 20,
-          "cash_yield_annual_pct_assumption": 0.0
+          "cash_yield_annual_pct_assumption": 0.0,
+          "cost_components_bps_per_side": {},
+          "total_cost_bps_per_side": 20
         },
         {
           "total_return_pct": 174.33,
@@ -86,7 +95,9 @@
           "one_way_turnover_pct": 6240.0,
           "ending_equity": 2.74334,
           "one_way_cost_bps": 30,
-          "cash_yield_annual_pct_assumption": 0.0
+          "cash_yield_annual_pct_assumption": 0.0,
+          "cost_components_bps_per_side": {},
+          "total_cost_bps_per_side": 30
         }
       ],
       "cash_yield_sensitivity_10bp": [
@@ -99,7 +110,9 @@
           "one_way_turnover_pct": 6240.0,
           "ending_equity": 3.10817,
           "one_way_cost_bps": 10,
-          "cash_yield_annual_pct_assumption": 0.0
+          "cash_yield_annual_pct_assumption": 0.0,
+          "cost_components_bps_per_side": {},
+          "total_cost_bps_per_side": 10
         },
         {
           "total_return_pct": 229.79,
@@ -110,7 +123,9 @@
           "one_way_turnover_pct": 6240.0,
           "ending_equity": 3.29786,
           "one_way_cost_bps": 10,
-          "cash_yield_annual_pct_assumption": 1.0
+          "cash_yield_annual_pct_assumption": 1.0,
+          "cost_components_bps_per_side": {},
+          "total_cost_bps_per_side": 10
         },
         {
           "total_return_pct": 249.71,
@@ -121,7 +136,74 @@
           "one_way_turnover_pct": 6240.0,
           "ending_equity": 3.49709,
           "one_way_cost_bps": 10,
-          "cash_yield_annual_pct_assumption": 2.0
+          "cash_yield_annual_pct_assumption": 2.0,
+          "cost_components_bps_per_side": {},
+          "total_cost_bps_per_side": 10
+        }
+      ],
+      "transaction_cost_component_sensitivity": [
+        {
+          "name": "低成本",
+          "commission_bps_per_side": 2.5,
+          "spread_bps_per_side": 1.0,
+          "slippage_bps_per_side": 0.5,
+          "total_return_pct": 222.68,
+          "cagr_pct": 8.44,
+          "max_drawdown_pct": 44.79,
+          "average_exposure_pct": 58.81,
+          "position_change_count": 414,
+          "one_way_turnover_pct": 6240.0,
+          "ending_equity": 3.22676,
+          "one_way_cost_bps": 0,
+          "cash_yield_annual_pct_assumption": 0.0,
+          "cost_components_bps_per_side": {
+            "commission": 2.5,
+            "spread": 1.0,
+            "slippage": 0.5
+          },
+          "total_cost_bps_per_side": 4.0
+        },
+        {
+          "name": "中性成本",
+          "commission_bps_per_side": 2.5,
+          "spread_bps_per_side": 2.0,
+          "slippage_bps_per_side": 1.0,
+          "total_return_pct": 219.67,
+          "cagr_pct": 8.37,
+          "max_drawdown_pct": 44.9,
+          "average_exposure_pct": 58.81,
+          "position_change_count": 414,
+          "one_way_turnover_pct": 6240.0,
+          "ending_equity": 3.1967,
+          "one_way_cost_bps": 0,
+          "cash_yield_annual_pct_assumption": 0.0,
+          "cost_components_bps_per_side": {
+            "commission": 2.5,
+            "spread": 2.0,
+            "slippage": 1.0
+          },
+          "total_cost_bps_per_side": 5.5
+        },
+        {
+          "name": "偏高成本",
+          "commission_bps_per_side": 2.5,
+          "spread_bps_per_side": 4.0,
+          "slippage_bps_per_side": 2.0,
+          "total_return_pct": 213.74,
+          "cagr_pct": 8.23,
+          "max_drawdown_pct": 45.12,
+          "average_exposure_pct": 58.81,
+          "position_change_count": 414,
+          "one_way_turnover_pct": 6240.0,
+          "ending_equity": 3.1374,
+          "one_way_cost_bps": 0,
+          "cash_yield_annual_pct_assumption": 0.0,
+          "cost_components_bps_per_side": {
+            "commission": 2.5,
+            "spread": 4.0,
+            "slippage": 2.0
+          },
+          "total_cost_bps_per_side": 8.5
         }
       ],
       "buy_and_hold": {
@@ -133,7 +215,9 @@
         "one_way_turnover_pct": 0.0,
         "ending_equity": 2.94354,
         "one_way_cost_bps": 0,
-        "cash_yield_annual_pct_assumption": 0.0
+        "cash_yield_annual_pct_assumption": 0.0,
+        "cost_components_bps_per_side": {},
+        "total_cost_bps_per_side": 0
       },
       "same_period_index_strategy_10bp": {
         "total_return_pct": 206.23,
@@ -144,7 +228,9 @@
         "one_way_turnover_pct": 6240.0,
         "ending_equity": 3.06229,
         "one_way_cost_bps": 10,
-        "cash_yield_annual_pct_assumption": 0.0
+        "cash_yield_annual_pct_assumption": 0.0,
+        "cost_components_bps_per_side": {},
+        "total_cost_bps_per_side": 10
       },
       "same_period_index_buy_hold": {
         "total_return_pct": 191.57,
@@ -155,7 +241,9 @@
         "one_way_turnover_pct": 0.0,
         "ending_equity": 2.91569,
         "one_way_cost_bps": 0,
-        "cash_yield_annual_pct_assumption": 0.0
+        "cash_yield_annual_pct_assumption": 0.0,
+        "cost_components_bps_per_side": {},
+        "total_cost_bps_per_side": 0
       },
       "tracking_gap_vs_index_strategy_pct": 4.59,
       "data_note": "ETF qfq daily close; same-day index signal is known after close and takes effect on the next ETF session. ETF trading returns include market-price premium/discount and embedded fund operating expenses reflected in price/NAV; no separate fee subtraction. Brokerage commission and spread are represented by one-way cost sensitivity."
@@ -185,7 +273,9 @@
           "one_way_turnover_pct": 4040.0,
           "ending_equity": 1.34242,
           "one_way_cost_bps": 0,
-          "cash_yield_annual_pct_assumption": 0.0
+          "cash_yield_annual_pct_assumption": 0.0,
+          "cost_components_bps_per_side": {},
+          "total_cost_bps_per_side": 0
         },
         {
           "total_return_pct": 31.56,
@@ -196,7 +286,9 @@
           "one_way_turnover_pct": 4040.0,
           "ending_equity": 1.31557,
           "one_way_cost_bps": 5,
-          "cash_yield_annual_pct_assumption": 0.0
+          "cash_yield_annual_pct_assumption": 0.0,
+          "cost_components_bps_per_side": {},
+          "total_cost_bps_per_side": 5
         },
         {
           "total_return_pct": 28.93,
@@ -207,7 +299,9 @@
           "one_way_turnover_pct": 4040.0,
           "ending_equity": 1.28926,
           "one_way_cost_bps": 10,
-          "cash_yield_annual_pct_assumption": 0.0
+          "cash_yield_annual_pct_assumption": 0.0,
+          "cost_components_bps_per_side": {},
+          "total_cost_bps_per_side": 10
         },
         {
           "total_return_pct": 23.82,
@@ -218,7 +312,9 @@
           "one_way_turnover_pct": 4040.0,
           "ending_equity": 1.23819,
           "one_way_cost_bps": 20,
-          "cash_yield_annual_pct_assumption": 0.0
+          "cash_yield_annual_pct_assumption": 0.0,
+          "cost_components_bps_per_side": {},
+          "total_cost_bps_per_side": 20
         },
         {
           "total_return_pct": 18.91,
@@ -229,7 +325,9 @@
           "one_way_turnover_pct": 4040.0,
           "ending_equity": 1.18914,
           "one_way_cost_bps": 30,
-          "cash_yield_annual_pct_assumption": 0.0
+          "cash_yield_annual_pct_assumption": 0.0,
+          "cost_components_bps_per_side": {},
+          "total_cost_bps_per_side": 30
         }
       ],
       "cash_yield_sensitivity_10bp": [
@@ -242,7 +340,9 @@
           "one_way_turnover_pct": 4040.0,
           "ending_equity": 1.28926,
           "one_way_cost_bps": 10,
-          "cash_yield_annual_pct_assumption": 0.0
+          "cash_yield_annual_pct_assumption": 0.0,
+          "cost_components_bps_per_side": {},
+          "total_cost_bps_per_side": 10
         },
         {
           "total_return_pct": 34.76,
@@ -253,7 +353,9 @@
           "one_way_turnover_pct": 4040.0,
           "ending_equity": 1.34761,
           "one_way_cost_bps": 10,
-          "cash_yield_annual_pct_assumption": 1.0
+          "cash_yield_annual_pct_assumption": 1.0,
+          "cost_components_bps_per_side": {},
+          "total_cost_bps_per_side": 10
         },
         {
           "total_return_pct": 40.8,
@@ -264,7 +366,74 @@
           "one_way_turnover_pct": 4040.0,
           "ending_equity": 1.408,
           "one_way_cost_bps": 10,
-          "cash_yield_annual_pct_assumption": 2.0
+          "cash_yield_annual_pct_assumption": 2.0,
+          "cost_components_bps_per_side": {},
+          "total_cost_bps_per_side": 10
+        }
+      ],
+      "transaction_cost_component_sensitivity": [
+        {
+          "name": "低成本",
+          "commission_bps_per_side": 2.5,
+          "spread_bps_per_side": 1.0,
+          "slippage_bps_per_side": 0.5,
+          "total_return_pct": 32.09,
+          "cagr_pct": 2.82,
+          "max_drawdown_pct": 48.01,
+          "average_exposure_pct": 55.57,
+          "position_change_count": 294,
+          "one_way_turnover_pct": 4040.0,
+          "ending_equity": 1.3209,
+          "one_way_cost_bps": 0,
+          "cash_yield_annual_pct_assumption": 0.0,
+          "cost_components_bps_per_side": {
+            "commission": 2.5,
+            "spread": 1.0,
+            "slippage": 0.5
+          },
+          "total_cost_bps_per_side": 4.0
+        },
+        {
+          "name": "中性成本",
+          "commission_bps_per_side": 2.5,
+          "spread_bps_per_side": 2.0,
+          "slippage_bps_per_side": 1.0,
+          "total_return_pct": 31.29,
+          "cagr_pct": 2.76,
+          "max_drawdown_pct": 48.12,
+          "average_exposure_pct": 55.57,
+          "position_change_count": 294,
+          "one_way_turnover_pct": 4040.0,
+          "ending_equity": 1.31291,
+          "one_way_cost_bps": 0,
+          "cash_yield_annual_pct_assumption": 0.0,
+          "cost_components_bps_per_side": {
+            "commission": 2.5,
+            "spread": 2.0,
+            "slippage": 1.0
+          },
+          "total_cost_bps_per_side": 5.5
+        },
+        {
+          "name": "偏高成本",
+          "commission_bps_per_side": 2.5,
+          "spread_bps_per_side": 4.0,
+          "slippage_bps_per_side": 2.0,
+          "total_return_pct": 29.71,
+          "cagr_pct": 2.63,
+          "max_drawdown_pct": 48.33,
+          "average_exposure_pct": 55.57,
+          "position_change_count": 294,
+          "one_way_turnover_pct": 4040.0,
+          "ending_equity": 1.2971,
+          "one_way_cost_bps": 0,
+          "cash_yield_annual_pct_assumption": 0.0,
+          "cost_components_bps_per_side": {
+            "commission": 2.5,
+            "spread": 4.0,
+            "slippage": 2.0
+          },
+          "total_cost_bps_per_side": 8.5
         }
       ],
       "buy_and_hold": {
@@ -276,7 +445,9 @@
         "one_way_turnover_pct": 0.0,
         "ending_equity": 1.04255,
         "one_way_cost_bps": 0,
-        "cash_yield_annual_pct_assumption": 0.0
+        "cash_yield_annual_pct_assumption": 0.0,
+        "cost_components_bps_per_side": {},
+        "total_cost_bps_per_side": 0
       },
       "same_period_index_strategy_10bp": {
         "total_return_pct": 22.0,
@@ -287,7 +458,9 @@
         "one_way_turnover_pct": 4040.0,
         "ending_equity": 1.22001,
         "one_way_cost_bps": 10,
-        "cash_yield_annual_pct_assumption": 0.0
+        "cash_yield_annual_pct_assumption": 0.0,
+        "cost_components_bps_per_side": {},
+        "total_cost_bps_per_side": 10
       },
       "same_period_index_buy_hold": {
         "total_return_pct": 3.52,
@@ -298,7 +471,9 @@
         "one_way_turnover_pct": 0.0,
         "ending_equity": 1.03518,
         "one_way_cost_bps": 0,
-        "cash_yield_annual_pct_assumption": 0.0
+        "cash_yield_annual_pct_assumption": 0.0,
+        "cost_components_bps_per_side": {},
+        "total_cost_bps_per_side": 0
       },
       "tracking_gap_vs_index_strategy_pct": 6.93,
       "data_note": "ETF qfq daily close; same-day index signal is known after close and takes effect on the next ETF session. ETF trading returns include market-price premium/discount and embedded fund operating expenses reflected in price/NAV; no separate fee subtraction. Brokerage commission and spread are represented by one-way cost sensitivity."
@@ -308,7 +483,7 @@
   "limitations": [
     "159915 follows the ChiNext Composite Index and is the primary execution proxy.",
     "159949 follows the ChiNext 50 Index; it is a style/constituent-concentration comparison, not a like-for-like tracker of 399006.",
-    "The simulation uses forward-adjusted daily closing prices, not tick-level executable bid/ask prices. One-way cost sensitivity approximates commission plus spread/slippage.",
+    "Commission, half-spread and slippage are separate per-side assumptions; historical bid/ask and fill data are unavailable, so spread/slippage are not measured observations.",
     "Fund management and custody fees are embedded in fund NAV/market-price performance and must not be deducted again.",
     "The backtest assumes close-generated signals execute at the next session close-to-close return; opening-auction and intraday execution slippage are not separately modeled.",
     "Cash yield is shown as flat annualized 0%/1%/2% scenario sensitivity on uninvested capital, not as a reconstructed historical deposit or money-market-fund return series.",
