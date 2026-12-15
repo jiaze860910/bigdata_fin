@@ -557,6 +557,54 @@ def deep_tracking_position_sensitivity(history, baseline_positions, cost_bps=10)
     }
 
 
+
+def rebound_failure_diagnostics(events, history):
+    """比较候选反弹最终失败与正式确认的结构特征；仅使用事件终点可知数据。"""
+    date_index = {row["date"]: i for i, row in enumerate(history)}
+    groups = {"失败反弹": [], "正式确认": []}
+    for event in events:
+        result = event.get("result")
+        group = "正式确认" if result == "正式确认" else "失败反弹" if result == "候选谷底被跌破" else None
+        if group is None:
+            continue
+        trough = event.get("trough_close")
+        peak = event.get("rebound_peak")
+        start = event.get("rebound_start")
+        end = event.get("confirmation_date") or event.get("end_date")
+        if not trough or not peak or not start or not end:
+            continue
+        start_i, end_i = date_index.get(start), date_index.get(end)
+        if start_i is None or end_i is None:
+            continue
+        duration = max(0, end_i - start_i)
+        pullback = event.get("pullback_low")
+        groups[group].append({
+            "max_rebound_pct": (peak / trough - 1) * 100,
+            "duration_days": duration,
+            "pullback_from_peak_pct": (1 - pullback / peak) * 100 if pullback else None,
+            "recovery75": bool(event.get("recovery75_date")),
+        })
+    output = {}
+    for name, items in groups.items():
+        n = len(items)
+        def avg(key):
+            values = [x[key] for x in items if x[key] is not None]
+            return round(sum(values) / len(values), 2) if values else None
+        output[name] = {
+            "episodes": n,
+            "average_max_rebound_pct": avg("max_rebound_pct"),
+            "median_max_rebound_pct": round(sorted(x["max_rebound_pct"] for x in items)[(n-1)//2], 2) if n else None,
+            "average_duration_trading_days": avg("duration_days"),
+            "average_pullback_from_peak_pct": avg("pullback_from_peak_pct"),
+            "recovery75_rate_pct": round(sum(x["recovery75"] for x in items) / n * 100, 1) if n else None,
+        }
+    return {
+        "method": "以事件最终结果分组：候选谷底被跌破=失败反弹，突破原反弹高点=正式确认；比较反弹最大幅度、从反弹启动到事件终点的交易日数、回撤幅度及75%恢复信号。分组标签仅用于事后诊断，不可作为实时预测信号。",
+        "groups": output,
+        "caveat": "事件样本可能较少且同一大周期可能有多次反弹；描述性统计不能证明某个阈值具有预测能力。正式确认组天然包含较长存活的事件，存在结果分组偏差。",
+    }
+
+
 def run_strategy(rows):
     cycle = run(rows, include_history=True)
     history = cycle["daily_history"]
@@ -575,6 +623,7 @@ def run_strategy(rows):
     recovery_sensitivity = recovery_exposure_sensitivity(history, positions, cost_bps=10)
     deep_tracking_progress = deep_tracking_progress_analysis(history)
     deep_tracking_sensitivity = deep_tracking_position_sensitivity(history, positions, cost_bps=10)
+    rebound_diagnostics = rebound_failure_diagnostics(cycle["events"], history)
     return {
         "version": "Position Strategy V1.0",
         "data_start": cycle["data_start"],
@@ -602,6 +651,7 @@ def run_strategy(rows):
         "recovery_exposure_sensitivity": recovery_sensitivity,
         "deep_tracking_progress_analysis": deep_tracking_progress,
         "deep_tracking_position_sensitivity": deep_tracking_sensitivity,
+        "rebound_failure_diagnostics": rebound_diagnostics,
         "comparison_note": "仓位在收盘后确定，下一交易日生效。成本敏感性按每100%单边成交额分别扣除2/5/10/20个基点；这是综合成本假设，不等同于真实券商费率。现金收益未计入，税费及ETF跟踪误差未单独建模。回放为规则检验，不是未来收益预测。",
     }
 
