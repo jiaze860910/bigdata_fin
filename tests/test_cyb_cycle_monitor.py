@@ -142,7 +142,7 @@ class CycleMonitorTests(unittest.TestCase):
         self.assertEqual(result["strongest_year_return_pct"], 100.0)
         self.assertEqual(result["full_period_return_pct"], 0.0)
         self.assertEqual(result["full_period_return_if_strongest_year_flat_pct"], -50.0)
-        self.assertAlmostEqual(sum(x["return_pct"] for x in result["annual_contributions"]), 0.0)
+        self.assertEqual([x["return_pct"] for x in result["annual_contributions"]], [100.0, -50.0])
 
     def test_primary_source_is_preferred_when_current(self):
         from update_cyb_data import select_latest_source, SOURCE
