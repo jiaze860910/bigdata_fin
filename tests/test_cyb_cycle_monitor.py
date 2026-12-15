@@ -571,5 +571,30 @@ class CycleMonitorTests(unittest.TestCase):
         self.assertTrue(all(x["days_from_signal_to_outcome"] == 4 for x in result["records"]))
         self.assertIn("每个反弹事件只取", result["method"])
 
+
+    def test_event_split_pullback_structure_uses_only_landmark_history(self):
+        from cyb_position_strategy import rebound_event_time_split_validation
+        closes = [100.0] * 70 + [100.0, 104.0, 110.0, 108.0, 105.0, 106.0, 107.0, 108.0, 107.0, 107.0, 107.0, 107.0, 107.0, 107.0, 107.0, 107.0]
+        history = [
+            {"date":(date(2020,1,1)+timedelta(days=i)).isoformat(),"close":v}
+            for i,v in enumerate(closes)
+        ]
+        start_i = 70
+        end_i = start_i + 15
+        event = {
+            "result":"正式确认",
+            "rebound_start":history[start_i]["date"],
+            "confirmation_date":history[end_i]["date"],
+            "trough_close":90.0,
+        }
+        result = rebound_event_time_split_validation([event], history, horizon=10)
+        row = result["records"][0]
+        self.assertEqual(row["landmark_date"], history[start_i+10]["date"])
+        self.assertTrue(row["pullback_observed"])
+        self.assertAlmostEqual(row["pullback_depth_pct"], round((1-107/110)*100,2))
+        self.assertAlmostEqual(row["pullback_low_vs_trough_pct"], round((105/90-1)*100,2))
+        self.assertFalse(row["recovered_75pct_of_pullback"])
+        self.assertEqual(row["outcome_date"], history[end_i]["date"])
+
 if __name__ == "__main__":
     unittest.main()
