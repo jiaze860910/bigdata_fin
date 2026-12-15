@@ -431,7 +431,7 @@ def deep_tracking_progress_analysis(history, horizons=(20, 60, 120)):
             result[f"forward_{horizon}d"] = {
                 "samples": len(outcomes),
                 "average_return_pct": round(sum(x[0] for x in outcomes) / len(outcomes) * 100, 2) if outcomes else None,
-                "median_return_pct": round(sorted(x[0] for x in outcomes)[len(outcomes)//2] * 100, 2) if outcomes else None,
+                "median_return_pct": round((sorted(x[0] for x in outcomes)[(len(outcomes)-1)//2] + sorted(x[0] for x in outcomes)[len(outcomes)//2]) / 2 * 100, 2) if outcomes else None,
                 "positive_rate_pct": round(sum(x[0] > 0 for x in outcomes) / len(outcomes) * 100, 1) if outcomes else None,
                 "average_max_drawdown_pct": round(sum(x[1] for x in outcomes) / len(outcomes) * 100, 2) if outcomes else None,
             }
