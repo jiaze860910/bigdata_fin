@@ -393,9 +393,19 @@ def recovery_exposure_sensitivity(history, positions, cost_bps=10):
             if len(indices) < 2:
                 continue
             left, right = indices[0], indices[-1]
-            part = portfolio_metrics(closes[left:right+1], adjusted[left:right+1], cost_bps)
-            period_rows.append({"period": label, "start": history[left]["date"],
-                                "end": history[right]["date"], **part})
+            # 保留区间首日之前的价格和收盘后仓位，避免切片边界错位。
+            part = _window_metrics(history, adjusted, left, right + 1, cost_bps)
+            benchmark = _window_metrics(history, [1.0] * len(history), left, right + 1, 0)
+            period_rows.append({
+                "period": label,
+                **part,
+                "benchmark_100pct": {
+                    "total_return_pct": benchmark["total_return_pct"],
+                    "cagr_pct": benchmark["cagr_pct"],
+                    "max_drawdown_pct": benchmark["max_drawdown_pct"],
+                },
+                "excess_return_pct": round(part["total_return_pct"] - benchmark["total_return_pct"], 2),
+            })
         scenarios.append({
             "scenario": f"回撤修复仓位上限{int(cap*100)}%",
             **stats,
