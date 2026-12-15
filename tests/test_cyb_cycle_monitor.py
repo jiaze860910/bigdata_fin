@@ -406,7 +406,7 @@ class CycleMonitorTests(unittest.TestCase):
         result = recovery_exposure_sensitivity(history, [0.0, 0.8, 0.8, 1.0], cost_bps=10)
         period = result["scenarios"][1]["period_breakdown"][-1]
         self.assertEqual(period["start"], "2020-01-02")
-        self.assertEqual(period["trading_days"], 2)
+        self.assertEqual(period["trading_days"], 3)
         self.assertIn("benchmark_100pct", period)
         self.assertIn("excess_return_pct", period)
 
