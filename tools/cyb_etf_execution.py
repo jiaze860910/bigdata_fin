@@ -117,7 +117,7 @@ def portfolio_metrics(prices: list[float], positions: list[float], cost_bps: flo
 
 
 def liquidity_metrics(bars: list[dict], positions: list[float], initial_aum_cny: float,
-                     thresholds_pct: tuple[float, ...] = (1.0, 5.0, 10.0),
+                     thresholds_pct: tuple[float, ...] = (0.5, 1.0, 2.0, 5.0, 10.0),
                      capacity_target_participation_pct: float = 1.0) -> dict:
     """Screen daily rebalance notional against traded value; not a market-impact model."""
     if len(bars) != len(positions) or len(bars) < 2:
@@ -151,6 +151,7 @@ def liquidity_metrics(bars: list[dict], positions: list[float], initial_aum_cny:
             "max_participation_pct": None, "p95_participation_pct": None,
             "sessions_over_threshold_pct": {str(x): None for x in thresholds_pct},
             "aum_capacity_target_p95_cny": None,
+            "capacity_scenarios": [],
         }
     ordered = sorted(participations)
     p95_index = min(len(ordered) - 1, max(0, (95 * len(ordered) + 99) // 100 - 1))
@@ -170,6 +171,7 @@ def liquidity_metrics(bars: list[dict], positions: list[float], initial_aum_cny:
             for x in thresholds_pct
         },
         "aum_capacity_target_p95_cny": round(capacity_p05 * capacity_target_participation_pct / 100.0, 2),
+        "capacity_scenarios": [{"max_participation_pct": p, "aum_capacity_p95_cny": round(capacity_p05 * p / 100.0, 2)} for p in (0.5, 1.0, 2.0)],
         "capacity_target_participation_pct": capacity_target_participation_pct,
         "method_note": "Daily rebalance notional divided by that session's ETF turnover amount; percentile is a historical screening statistic, not guaranteed capacity or an impact estimate.",
     }
@@ -239,7 +241,28 @@ def build_report(index_csv: Path = DEFAULT_CSV, fetcher=fetch_etf_bars) -> dict:
         except Exception as exc:
             errors.append({"code": fund["code"], "name": fund["name"], "error": str(exc)})
     if not results:
-        raise RuntimeError("No ETF execution results available: " + json.dumps(errors, ensure_ascii=False))
+        # Preserve last verified metrics during temporary upstream outages.
+        cache_path = Path("docs/data/etf_execution.json")
+        if not cache_path.exists():
+            raise RuntimeError("No ETF execution results or cached report available: " + json.dumps(errors, ensure_ascii=False))
+        cached = json.loads(cache_path.read_text(encoding="utf-8"))
+        cached["refresh_status"] = "stale_upstream_unavailable"
+        cached["refresh_attempt_date"] = date.today().isoformat()
+        cached["last_successful_data_date"] = cached.get("generated_at")
+        cached["errors"] = errors
+        cached["data_warning"] = "ETF quote source unavailable; previous verified metrics retained without updating their observation date."
+        return cached
+    if errors:
+        cache_path = Path("docs/data/etf_execution.json")
+        if cache_path.exists():
+            cached = json.loads(cache_path.read_text(encoding="utf-8"))
+            cached_by_code = {x.get("code"): x for x in cached.get("funds", [])}
+            fresh_codes = {x.get("code") for x in results}
+            for code, item in cached_by_code.items():
+                if code not in fresh_codes and any(e.get("code") == code for e in errors):
+                    results.append({**item, "data_status": "stale_cached"})
+        for item in results:
+            item.setdefault("data_status", "fresh")
     return {
         "version": "ChiNext ETF Execution Audit V1.0",
         "generated_at": date.today().isoformat(),
@@ -249,7 +272,7 @@ def build_report(index_csv: Path = DEFAULT_CSV, fetcher=fetch_etf_bars) -> dict:
         "cost_sensitivity_one_way_bps": list(COST_BPS),
         "cash_yield_scenarios_annual_pct": list(CASH_YIELD_ANNUAL_PCT),
         "transaction_cost_components": "Per-side bps; commission, half-spread and slippage are separate assumptions, not measured quote-level observations.",
-        "liquidity_screen": "Daily rebalance notional is compared with ETF daily traded value for illustrative starting AUM of CNY 1m/10m/50m. This is a participation-rate screen only, not an executable order or market-impact estimate.",
+        "liquidity_screen": "Daily rebalance notional is compared with ETF daily traded value. Capacity scenarios at 0.5%/1%/2% participation use the 5th percentile of historical per-day AUM capacity; screening only, not guaranteed execution capacity.",
         "funds": results,
         "errors": errors,
         "limitations": [
