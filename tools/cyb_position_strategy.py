@@ -386,11 +386,22 @@ def recovery_exposure_sensitivity(history, positions, cost_bps=10):
         adjusted = [min(p, cap) if history[i]["state"] == "回撤修复" else p
                     for i, p in enumerate(positions)]
         stats = portfolio_metrics(closes, adjusted, cost_bps)
+        period_rows = []
+        for label, start, end in (("开发段", "2010-01-01", "2019-12-31"),
+                                  ("验证段", "2020-01-01", history[-1]["date"])):
+            indices = [i for i, row in enumerate(history) if start <= row["date"] <= end]
+            if len(indices) < 2:
+                continue
+            left, right = indices[0], indices[-1]
+            part = portfolio_metrics(closes[left:right+1], adjusted[left:right+1], cost_bps)
+            period_rows.append({"period": label, "start": history[left]["date"],
+                                "end": history[right]["date"], **part})
         scenarios.append({
             "scenario": f"回撤修复仓位上限{int(cap*100)}%",
             **stats,
             "cagr_change_pp": round(stats["cagr_pct"] - baseline["cagr_pct"], 2),
             "max_drawdown_change_pp": round(stats["max_drawdown_pct"] - baseline["max_drawdown_pct"], 2),
+            "period_breakdown": period_rows,
         })
     return {
         "method": "只在收盘后状态为回撤修复时，将该日目标仓位限制为指定上限；其他状态规则不变。仓位次日生效，成本统一按单边10bp。",
