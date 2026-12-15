@@ -786,9 +786,17 @@ def rebound_event_time_split_validation(events, history, horizon=10, train_fract
         post_peak = path[peak_pos:]
         pullback_low = min(post_peak) if len(post_peak) > 1 else None
         pullback_depth = (1-close/peak_value)*100 if peak_value else None
-        higher_low = (pullback_low/float(event["trough_close"])-1)*100 if pullback_low is not None and event.get("trough_close") else None
+        # trough_close is fixed before rebound_start by the cycle engine; use the
+        # recorded start close as an additional fully observable reference.
+        known_trough = float(event["trough_close"]) if event.get("trough_close") else None
+        start_close = float(history[start]["close"])
+        higher_low = (pullback_low/known_trough-1)*100 if pullback_low is not None and known_trough else None
+        low_vs_start = (pullback_low/start_close-1)*100 if pullback_low is not None and start_close else None
         recovery_from_low = (close/pullback_low-1)*100 if pullback_low is not None and pullback_low else None
+        recovery_50 = bool(pullback_low is not None and close >= pullback_low + 0.50*(peak_value-pullback_low))
         recovery_75 = bool(pullback_low is not None and close >= pullback_low + 0.75*(peak_value-pullback_low))
+        reclaimed_start = close > start_close
+        structure_combo = bool(higher_low is not None and higher_low > 0 and recovery_50 and reclaimed_start)
         records.append({
             "rebound_start": event.get("rebound_start"),
             "landmark_date": history[i]["date"],
@@ -801,8 +809,12 @@ def rebound_event_time_split_validation(events, history, horizon=10, train_fract
             "pullback_observed": pullback_low is not None,
             "pullback_depth_pct": round(pullback_depth, 2) if pullback_depth is not None else None,
             "pullback_low_vs_trough_pct": round(higher_low, 2) if higher_low is not None else None,
+            "pullback_low_vs_rebound_start_pct": round(low_vs_start, 2) if low_vs_start is not None else None,
             "recovery_from_pullback_low_pct": round(recovery_from_low, 2) if recovery_from_low is not None else None,
+            "reclaimed_rebound_start_close": reclaimed_start,
+            "recovered_50pct_of_pullback": recovery_50,
             "recovered_75pct_of_pullback": recovery_75,
+            "structure_combo_candidate": structure_combo,
         })
 
     records.sort(key=lambda x: x["rebound_start"])
@@ -845,15 +857,19 @@ def rebound_event_time_split_validation(events, history, horizon=10, train_fract
             result[label] = {
                 "episodes": len(group),
                 "pullback_observed_count": sum(x["pullback_observed"] for x in group),
+                "recovered_50pct_count": sum(x["recovered_50pct_of_pullback"] for x in group),
                 "recovered_75pct_count": sum(x["recovered_75pct_of_pullback"] for x in group),
+                "reclaimed_rebound_start_count": sum(x["reclaimed_rebound_start_close"] for x in group),
+                "structure_combo_candidate_count": sum(x["structure_combo_candidate"] for x in group),
                 "average_pullback_depth_pct": avg("pullback_depth_pct"),
                 "average_pullback_low_vs_trough_pct": avg("pullback_low_vs_trough_pct"),
+                "average_pullback_low_vs_rebound_start_pct": avg("pullback_low_vs_rebound_start_pct"),
                 "average_recovery_from_pullback_low_pct": avg("recovery_from_pullback_low_pct"),
             }
         return result
 
     return {
-        "method":"每个反弹事件只取启动后第10个交易日一个截面；按反弹启动日期排序，前70%作为早期段，后30%作为时间留出段。新增结构特征仅用截面及之前收盘价：最高收盘后的回撤低点、回撤幅度、回撤低点相对候选谷底、从回撤低点反弹幅度，以及是否收复回撤区间75%。",
+        "method":"每个反弹事件只取启动后第10个交易日一个截面；按反弹启动日期排序，前70%作为早期段，后30%作为时间留出段。新增结构特征仅用截面及之前收盘价；候选谷底在反弹启动前已固定，另以反弹启动收盘价作可观察基准。新增组合条件为回撤低点高于候选谷底、收复至少50%回撤区间且重新站上反弹启动收盘价。",
         "horizon_trading_days":int(horizon),
         "total_eligible_episodes":len(records),
         "train":summarize(train),
