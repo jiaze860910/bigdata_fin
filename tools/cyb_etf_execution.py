@@ -169,7 +169,7 @@ def liquidity_metrics(bars: list[dict], positions: list[float], initial_aum_cny:
             str(x): round(sum(v > x for v in participations) / len(participations) * 100.0, 2)
             for x in thresholds_pct
         },
-        "aum_capacity_1pct_p95_cny": round(capacity_p05 * capacity_target_participation_pct / 100.0, 2),
+        "aum_capacity_target_p95_cny": round(capacity_p05 * capacity_target_participation_pct / 100.0, 2),
         "capacity_target_participation_pct": capacity_target_participation_pct,
         "method_note": "Daily rebalance notional divided by that session's ETF turnover amount; percentile is a historical screening statistic, not guaranteed capacity or an impact estimate.",
     }
