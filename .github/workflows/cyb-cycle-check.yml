@@ -4,6 +4,7 @@ on:
     paths:
       - 'tools/cyb_cycle_monitor.py'
       - 'tools/cyb_position_strategy.py'
+      - 'tools/cyb_etf_execution.py'
       - 'tools/update_cyb_data.py'
       - 'tools/check_cyb_backup_source.py'
       - 'tools/update_forward_tracking.py'
@@ -80,6 +81,7 @@ jobs:
           python tools/cyb_cycle_monitor.py > cyb_cycle_result.json
           python -c "import json,datetime; p='cyb_cycle_result.json'; d=json.load(open(p,encoding='utf-8')); d['generated_at']=datetime.datetime.now(datetime.timezone.utc).isoformat(); json.dump(d,open('docs/data_latest.json','w',encoding='utf-8'),ensure_ascii=False,indent=2)"
           python tools/cyb_position_strategy.py > docs/strategy_latest.json
+          python tools/cyb_etf_execution.py
           python tools/audit_cyb_drawdown.py
           python tools/update_forward_tracking.py docs/strategy_latest.json docs/data/forward_tracking.json
           cat cyb_cycle_result.json
