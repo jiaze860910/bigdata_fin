@@ -508,6 +508,7 @@ def run_strategy(rows):
     state_attribution = state_attribution_analysis(history, positions, cost_bps=10)
     state_episodes = state_episode_analysis(history, positions, cost_bps=10)
     recovery_sensitivity = recovery_exposure_sensitivity(history, positions, cost_bps=10)
+    deep_tracking_progress = deep_tracking_progress_analysis(history)
     return {
         "version": "Position Strategy V1.0",
         "data_start": cycle["data_start"],
@@ -533,6 +534,7 @@ def run_strategy(rows):
         "state_attribution": state_attribution,
         "state_episodes": state_episodes,
         "recovery_exposure_sensitivity": recovery_sensitivity,
+        "deep_tracking_progress_analysis": deep_tracking_progress,
         "comparison_note": "仓位在收盘后确定，下一交易日生效。成本敏感性按每100%单边成交额分别扣除2/5/10/20个基点；这是综合成本假设，不等同于真实券商费率。现金收益未计入，税费及ETF跟踪误差未单独建模。回放为规则检验，不是未来收益预测。",
     }
 
