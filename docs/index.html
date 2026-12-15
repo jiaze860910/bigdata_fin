@@ -217,6 +217,9 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <div class="kv"><span>策略累计收益 / 年化</span><b id="etfCompareReturn">—</b></div>
 <div class="kv"><span>最大回撤 / 买入持有</span><b id="etfCompareRisk">—</b></div>
 <div class="kv"><span>样本区间 / 交易日</span><b id="etfComparePeriod">—</b></div>
+<h3 style="font-size:15px;margin:16px 0 8px">ETF资金规模适配｜双标的并列</h3>
+<div id="etfCapacityDecision" class="muted">资金容量决策表加载中…</div>
+<div class="advice-note">适配标签按历史P95单日容量分级：资金规模≤0.5%容量为“较稳妥”；0.5%–1%容量为“观察区”；1%–2%容量为“需谨慎评估”；超过2%容量为“流动性压力较高”。这是日成交额筛查，不代表实际成交保证。</div>
 <div class="advice-note" id="etfAuditNote">ETF审计说明加载中…</div>
 </section>
 
@@ -462,10 +465,19 @@ fetch('./data/etf_execution.json?v='+Date.now()).then(r=>{if(!r.ok)throw Error('
   }
   put('etfComparePeriod',comp.data_start+' 至 '+comp.data_end+'｜'+comp.trading_days+' 个交易日');
  }
+ const capacityTable=(a.funds||[]).map(f=>{
+  const liq=(f.liquidity_sensitivity||[])[0];
+  const caps=liq?.capacity_scenarios||[];
+  const cost=(f.strategy_cost_sensitivity||[]).find(y=>Number(y.one_way_cost_bps)===10);
+  const money=i=>caps[i]?.aum_capacity_p95_cny==null?'—':(caps[i].aum_capacity_p95_cny/10000).toFixed(0)+'万元';
+  return '<tr><td style="padding:8px;border-bottom:1px solid var(--line)">'+f.code+' '+f.name+'<br><span class="muted">'+f.role+'｜'+f.data_start+'—'+f.data_end+'</span></td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+(cost?fmt(cost.cagr_pct):'—')+'</td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+(cost?fmt(cost.max_drawdown_pct):'—')+'</td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+money(0)+'</td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+money(1)+'</td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+money(2)+'</td><td style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">'+(liq?liq.measured_trade_sessions+'/'+liq.traded_sessions+'｜缺失 '+liq.missing_amount_sessions:'—')+'</td></tr>';
+ }).join('');
+ const decisionEl=document.getElementById('etfCapacityDecision');
+ if(decisionEl)decisionEl.innerHTML='<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:13px"><thead><tr><th style="text-align:left;padding:8px;border-bottom:1px solid var(--line)">标的</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">10bp年化</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">最大回撤</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">0.5%容量</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">1%容量</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">2%容量</th><th style="text-align:right;padding:8px;border-bottom:1px solid var(--line)">样本/缺失</th></tr></thead><tbody>'+capacityTable+'</tbody></table></div>';
  const caveats=(a.limitations||[]).join('；');
  put('etfAuditNote',(a.refresh_status==='stale_upstream_unavailable'?'数据警告：本次行情源不可用，以下为上次成功数据。':'')+'审计生成 '+a.generated_at+'｜价格源 '+a.price_source+'。'+caveats+(a.errors?.length?'；抓取异常：'+a.errors.map(x=>x.code+' '+x.error).join('；'):'；本次两只ETF均无抓取异常。'));
 }).catch(e=>{
- ['etfMainReturn','etfMainMeta','etfMainHold','etfMainHoldMeta','etfMainMdd','etfMainMddMeta','etfCostRows','etfComponentRows','etfLiquidityRows','etfCashRows','etfCompareReturn','etfCompareRisk','etfComparePeriod','etfAuditNote'].forEach(id=>{const e2=document.getElementById(id);if(e2)e2.textContent='ETF审计数据暂不可用：'+e.message;});
+ ['etfMainReturn','etfMainMeta','etfMainHold','etfMainHoldMeta','etfMainMdd','etfMainMddMeta','etfCostRows','etfComponentRows','etfLiquidityRows','etfCashRows','etfCompareReturn','etfCompareRisk','etfComparePeriod','etfCapacityDecision','etfAuditNote'].forEach(id=>{const e2=document.getElementById(id);if(e2)e2.textContent='ETF审计数据暂不可用：'+e.message;});
 });
 </script>
 </body></html>
