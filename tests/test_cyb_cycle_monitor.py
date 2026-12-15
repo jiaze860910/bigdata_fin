@@ -347,5 +347,20 @@ class CycleMonitorTests(unittest.TestCase):
             if row["days"]:
                 self.assertIsNotNone(row["benchmark_100pct"]["return_pct"])
 
+
+    def test_state_attribution_reports_turnover_and_transitions(self):
+        from cyb_position_strategy import state_attribution_analysis
+        history = [
+            {"date":"2020-01-01","close":100.0,"state":"正常观察"},
+            {"date":"2020-01-02","close":110.0,"state":"深跌跟踪"},
+            {"date":"2020-01-03","close":100.0,"state":"深跌跟踪"},
+            {"date":"2020-01-04","close":105.0,"state":"超跌反弹"},
+        ]
+        result = state_attribution_analysis(history, [0.0, 0.1, 0.2, 0.6], cost_bps=10)
+        self.assertEqual(result["transition_count"], 2)
+        self.assertEqual(result["state_rows"][0]["days"], 2)
+        self.assertIn("正常观察→深跌跟踪", [x["transition"] for x in result["transition_matrix"]])
+        self.assertTrue(all("estimated_cost_drag_pct" in x for x in result["state_rows"]))
+
 if __name__ == "__main__":
     unittest.main()
