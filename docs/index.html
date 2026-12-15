@@ -117,6 +117,13 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <div class="advice-note" id="ladderMethod">仓位梯度对照加载中…</div>
 </section>
 
+
+<section class="card section"><h2>仓位档位稳定性实验｜研究对照，不改变正式规则</h2>
+<p class="section-intro">只比较深跌跟踪阶段的档位切换：A现行单日切换；B升档与降档均需连续2日确认；C在1/3、2/3反弹完成度边界两侧设置±0.5个百分点缓冲。其他周期阶段保持原样，按单边10bp成本回放。</p>
+<div id="positionStabilityRows" class="muted">稳定性实验加载中…</div>
+<div class="advice-note" id="positionStabilityMethod">实验方法与限制加载中…</div>
+</section>
+
 <section class="card section"><h2>底部反弹早期识别验证</h2>
 <p class="section-intro">分别观察反弹启动后的第5、10、20个交易日，只使用该截面当日及之前的收盘价特征；只统计截面之后才失败或正式确认的事件，避免把结果标签泄漏进预测特征。</p>
 <div id="reboundLandmarkRows" class="muted">读取中…</div>
@@ -284,6 +291,13 @@ const ladderIds=[['ladderBaseFull','ladderBaseValidation','ladderBaseMeta'],['la
 ladderRows.forEach((x,i)=>{const ids=ladderIds[i];if(!ids)return;const v=(x.period_breakdown||[]).find(y=>String(y.period||'').includes('验证段'))||{};put(ids[0],(x.total_return_pct??'—')+'%累计 / '+(x.cagr_pct??'—')+'%年化');put(ids[1],'验证段 '+(v.total_return_pct??'—')+'%累计 / '+(v.cagr_pct??'—')+'%年化');put(ids[2],'全样本最大回撤 '+(x.max_drawdown_pct??'—')+'% · 平均仓位 '+(x.average_exposure_pct??'—')+'% · 换手 '+(x.one_way_turnover_pct??'—')+'%\\n验证段最大回撤 '+(v.max_drawdown_pct??'—')+'% · 基准年化 '+(v.benchmark_100pct?.cagr_pct??'—')+'%');});
 const lbh=ladder.buy_and_hold_100pct_full_sample||{};put('ladderBenchmark',(lbh.total_return_pct??'—')+'%累计 / '+(lbh.cagr_pct??'—')+'%年化 / '+(lbh.max_drawdown_pct??'—')+'%最大回撤');
 put('ladderMethod',(ladder.method||'对照方法说明暂不可用。')+' '+(ladder.caveat||''));
+
+const stability=s.position_stability_analysis||{};
+const stabilityRows=stability.scenarios||[];
+const fmtStability=v=>v===null||v===undefined?'—':v;
+put('positionStabilityRows',stabilityRows.map(x=>'<div class="card" style="margin:8px 0;padding:12px"><b>'+x.scenario+'</b><div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px"><div><span class="muted">累计收益</span><br><b>'+fmtStability(x.total_return_pct)+'%</b></div><div><span class="muted">年化收益</span><br><b>'+fmtStability(x.cagr_pct)+'%</b></div><div><span class="muted">最大回撤</span><br><b>'+fmtStability(x.max_drawdown_pct)+'%</b></div><div><span class="muted">仓位变化次数</span><br><b>'+fmtStability(x.position_change_count)+'</b></div><div><span class="muted">单边换手</span><br><b>'+fmtStability(x.one_way_turnover_pct)+'%</b></div><div><span class="muted">当前模型目标</span><br><b>'+fmtStability(x.latest_target_position_pct)+'%</b></div></div><div class="muted" style="margin-top:6px">深跌跟踪内部变化 '+fmtStability(x.deep_tracking_position_change_count)+' 次 · 内部单边换手 '+fmtStability(x.deep_tracking_one_way_turnover_pct)+'%</div></div>').join('')||'稳定性实验结果暂不可用。');
+put('positionStabilityMethod',(stability.method||'实验方法说明暂不可用。')+' '+(stability.caveat||''));
+
 const landmark=s.rebound_landmark_validation||{};
 const landmarkRows=landmark.landmarks||[];
 put('reboundLandmarkRows',landmarkRows.map(x=>{
