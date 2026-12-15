@@ -375,6 +375,75 @@ def _append_state_episode(episodes, history, state, items, cost_bps):
     })
 
 
+
+def deep_tracking_progress_analysis(history, horizons=(20, 60, 120)):
+    """按深跌跟踪阶段首次触及的反弹进度档，统计未来收益与路径回撤。"""
+    if len(history) < 2:
+        raise ValueError("历史行情不足")
+    if any(h <= 0 for h in horizons):
+        raise ValueError("前瞻观察窗口必须为正整数")
+    bins = (
+        ("初步反弹（0–1/3）", 0.0, 100.0 / 3.0),
+        ("中段反弹（1/3–2/3）", 100.0 / 3.0, 200.0 / 3.0),
+        ("接近确认（2/3–100%）", 200.0 / 3.0, 100.000001),
+    )
+    samples = {label: [] for label, _, _ in bins}
+    episode_count = 0
+    in_episode = False
+    episode_seen = set()
+    for i, row in enumerate(history):
+        active = row.get("state") == "深跌跟踪"
+        if active and not in_episode:
+            episode_count += 1
+            episode_seen = set()
+        in_episode = active
+        if not active:
+            continue
+        progress = row.get("rebound_progress_pct")
+        if progress is None:
+            continue
+        for label, lower, upper in bins:
+            if label in episode_seen or not (lower < progress <= upper if lower > 0 else lower <= progress < upper):
+                continue
+            episode_seen.add(label)
+            samples[label].append((i, float(progress)))
+            break
+
+    rows = []
+    for label, _, _ in bins:
+        entries = samples[label]
+        result = {"stage": label, "episode_samples": len(entries)}
+        for horizon in horizons:
+            outcomes = []
+            for index, _ in entries:
+                end = index + horizon
+                if end >= len(history):
+                    continue
+                start_close = float(history[index]["close"])
+                path = [float(x["close"]) for x in history[index:end + 1]]
+                forward_return = path[-1] / start_close - 1.0
+                peak = start_close
+                max_drawdown = 0.0
+                for close in path[1:]:
+                    peak = max(peak, close)
+                    max_drawdown = max(max_drawdown, 1.0 - close / peak)
+                outcomes.append((forward_return, max_drawdown))
+            result[f"forward_{horizon}d"] = {
+                "samples": len(outcomes),
+                "average_return_pct": round(sum(x[0] for x in outcomes) / len(outcomes) * 100, 2) if outcomes else None,
+                "median_return_pct": round(sorted(x[0] for x in outcomes)[len(outcomes)//2] * 100, 2) if outcomes else None,
+                "positive_rate_pct": round(sum(x[0] > 0 for x in outcomes) / len(outcomes) * 100, 1) if outcomes else None,
+                "average_max_drawdown_pct": round(sum(x[1] for x in outcomes) / len(outcomes) * 100, 2) if outcomes else None,
+            }
+        rows.append(result)
+    return {
+        "method": "每段连续深跌跟踪状态中，每个反弹进度档只取首次触及日；在该日收盘后观察未来20/60/120个交易日指数收益及路径最大回撤。信号日收盘后可知，未来收益从信号日收盘起算；不使用未来数据生成信号。",
+        "episode_count": episode_count,
+        "bins": rows,
+        "caveat": "同一周期可能贡献多个进度档样本，且相邻周期的前瞻窗口可能重叠；样本数量是周期片段数而非独立统计样本。该分析是指数价格前瞻统计，不是策略净收益回测，也不构成仓位参数优化或未来收益保证。",
+    }
+
+
 def recovery_exposure_sensitivity(history, positions, cost_bps=10):
     """仅对回撤修复阶段设置仓位上限；基准策略保持不变，用于风险敏感性对照。"""
     closes = [x["close"] for x in history]
