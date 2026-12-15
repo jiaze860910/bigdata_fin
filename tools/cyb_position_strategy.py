@@ -688,6 +688,66 @@ def rebound_landmark_validation(events, history, horizons=(5, 10, 20)):
         "caveat": "这是小样本探索性、事后标签的时间截面比较，不是已校准预测模型；早期已结束的事件会被排除，因此不同截面的样本数不同。当前周期引擎只向历史记录提供收盘价，未纳入成交量特征。",
     }
 
+
+def rebound_rule_confusion(events, history, horizons=(5, 10, 20)):
+    """对固定候选规则作探索性混淆矩阵；不搜索最优阈值。"""
+    date_index = {row["date"]: i for i, row in enumerate(history)}
+    closes = [float(row["close"]) for row in history]
+
+    def avg(values):
+        return sum(values) / len(values) if values else None
+
+    def sma(index, window):
+        if index + 1 < window:
+            return None
+        return avg(closes[index-window+1:index+1])
+
+    output = []
+    for horizon in horizons:
+        rows = []
+        for event in events:
+            result = event.get("result")
+            if result not in ("正式确认", "候选谷底被跌破"):
+                continue
+            start = date_index.get(event.get("rebound_start"))
+            end = date_index.get(event.get("confirmation_date") or event.get("end_date"))
+            if start is None or end is None or start + int(horizon) >= end:
+                continue
+            i = start + int(horizon)
+            m20, m60 = sma(i,20), sma(i,60)
+            m20_old = sma(i-5,20) if i >= 5 else None
+            if m20 is None or m60 is None or m20_old is None:
+                continue
+            close = closes[i]
+            vs60 = (close/m60-1)*100
+            slope = (m20/m20_old-1)*100 if m20_old else 0
+            # 固定观察规则：中期趋势位置明显转强，且短中期均线斜率为正。
+            predicted = vs60 >= 8.0 and slope > 2.0
+            actual = result == "正式确认"
+            rows.append({"predicted_confirmed": predicted, "actual_confirmed": actual,
+                         "close_vs_sma60_pct": round(vs60,2), "sma20_slope_5d_pct":round(slope,2)})
+        tp=sum(x["predicted_confirmed"] and x["actual_confirmed"] for x in rows)
+        fp=sum(x["predicted_confirmed"] and not x["actual_confirmed"] for x in rows)
+        fn=sum((not x["predicted_confirmed"]) and x["actual_confirmed"] for x in rows)
+        tn=sum((not x["predicted_confirmed"]) and not x["actual_confirmed"] for x in rows)
+        n=len(rows)
+        output.append({
+            "horizon_trading_days":int(horizon),"episodes":n,
+            "rule":"收盘价高于MA60至少8%，且MA20近5日斜率大于2%，判为反转候选",
+            "confusion":{"true_positive":tp,"false_positive":fp,"false_negative":fn,"true_negative":tn},
+            "precision_pct":round(tp/(tp+fp)*100,1) if tp+fp else None,
+            "recall_pct":round(tp/(tp+fn)*100,1) if tp+fn else None,
+            "specificity_pct":round(tn/(tn+fp)*100,1) if tn+fp else None,
+            "accuracy_pct":round((tp+tn)/n*100,1) if n else None,
+            "predicted_candidate_count":tp+fp,
+        })
+    return {
+        "method":"固定阈值探索，不在本样本内寻优：收盘价相对MA60偏离≥8%，且MA20近5个交易日斜率>2%时提示反转候选。标签为之后是否正式确认。指标为同一历史样本上的描述性混淆矩阵，不是样本外预测表现。",
+        "thresholds":{"close_vs_sma60_pct_min":8.0,"sma20_slope_5d_pct_min":2.0},
+        "results":output,
+        "caveat":"样本仅十余个事件且存在同一周期相关性；准确率、精确率、召回率不稳定，不得直接作为实盘买卖或仓位规则。需积累更多事件并进行按时间切分验证。",
+    }
+
 def run_strategy(rows):
     cycle = run(rows, include_history=True)
     history = cycle["daily_history"]
@@ -708,6 +768,7 @@ def run_strategy(rows):
     deep_tracking_sensitivity = deep_tracking_position_sensitivity(history, positions, cost_bps=10)
     rebound_diagnostics = rebound_failure_diagnostics(cycle["events"], history)
     rebound_landmarks = rebound_landmark_validation(cycle["events"], history)
+    rebound_rule_metrics = rebound_rule_confusion(cycle["events"], history)
     return {
         "version": "Position Strategy V1.0",
         "data_start": cycle["data_start"],
@@ -737,6 +798,7 @@ def run_strategy(rows):
         "deep_tracking_position_sensitivity": deep_tracking_sensitivity,
         "rebound_failure_diagnostics": rebound_diagnostics,
         "rebound_landmark_validation": rebound_landmarks,
+        "rebound_rule_confusion": rebound_rule_metrics,
         "comparison_note": "仓位在收盘后确定，下一交易日生效。成本敏感性按每100%单边成交额分别扣除2/5/10/20个基点；这是综合成本假设，不等同于真实券商费率。现金收益未计入，税费及ETF跟踪误差未单独建模。回放为规则检验，不是未来收益预测。",
     }
 
