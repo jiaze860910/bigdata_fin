@@ -11,6 +11,11 @@
     20,
     30
   ],
+  "cash_yield_scenarios_annual_pct": [
+    0.0,
+    1.0,
+    2.0
+  ],
   "funds": [
     {
       "code": "159915",
@@ -36,7 +41,8 @@
           "position_change_count": 414,
           "one_way_turnover_pct": 6240.0,
           "ending_equity": 3.30832,
-          "one_way_cost_bps": 0
+          "one_way_cost_bps": 0,
+          "cash_yield_annual_pct_assumption": 0.0
         },
         {
           "total_return_pct": 220.67,
@@ -46,7 +52,8 @@
           "position_change_count": 414,
           "one_way_turnover_pct": 6240.0,
           "ending_equity": 3.20669,
-          "one_way_cost_bps": 5
+          "one_way_cost_bps": 5,
+          "cash_yield_annual_pct_assumption": 0.0
         },
         {
           "total_return_pct": 210.82,
@@ -56,7 +63,8 @@
           "position_change_count": 414,
           "one_way_turnover_pct": 6240.0,
           "ending_equity": 3.10817,
-          "one_way_cost_bps": 10
+          "one_way_cost_bps": 10,
+          "cash_yield_annual_pct_assumption": 0.0
         },
         {
           "total_return_pct": 192.01,
@@ -66,7 +74,8 @@
           "position_change_count": 414,
           "one_way_turnover_pct": 6240.0,
           "ending_equity": 2.92008,
-          "one_way_cost_bps": 20
+          "one_way_cost_bps": 20,
+          "cash_yield_annual_pct_assumption": 0.0
         },
         {
           "total_return_pct": 174.33,
@@ -76,7 +85,43 @@
           "position_change_count": 414,
           "one_way_turnover_pct": 6240.0,
           "ending_equity": 2.74334,
-          "one_way_cost_bps": 30
+          "one_way_cost_bps": 30,
+          "cash_yield_annual_pct_assumption": 0.0
+        }
+      ],
+      "cash_yield_sensitivity_10bp": [
+        {
+          "total_return_pct": 210.82,
+          "cagr_pct": 8.16,
+          "max_drawdown_pct": 45.23,
+          "average_exposure_pct": 58.81,
+          "position_change_count": 414,
+          "one_way_turnover_pct": 6240.0,
+          "ending_equity": 3.10817,
+          "one_way_cost_bps": 10,
+          "cash_yield_annual_pct_assumption": 0.0
+        },
+        {
+          "total_return_pct": 229.79,
+          "cagr_pct": 8.6,
+          "max_drawdown_pct": 44.23,
+          "average_exposure_pct": 58.81,
+          "position_change_count": 414,
+          "one_way_turnover_pct": 6240.0,
+          "ending_equity": 3.29786,
+          "one_way_cost_bps": 10,
+          "cash_yield_annual_pct_assumption": 1.0
+        },
+        {
+          "total_return_pct": 249.71,
+          "cagr_pct": 9.04,
+          "max_drawdown_pct": 43.22,
+          "average_exposure_pct": 58.81,
+          "position_change_count": 414,
+          "one_way_turnover_pct": 6240.0,
+          "ending_equity": 3.49709,
+          "one_way_cost_bps": 10,
+          "cash_yield_annual_pct_assumption": 2.0
         }
       ],
       "buy_and_hold": {
@@ -87,7 +132,8 @@
         "position_change_count": 0,
         "one_way_turnover_pct": 0.0,
         "ending_equity": 2.94354,
-        "one_way_cost_bps": 0
+        "one_way_cost_bps": 0,
+        "cash_yield_annual_pct_assumption": 0.0
       },
       "same_period_index_strategy_10bp": {
         "total_return_pct": 206.23,
@@ -97,7 +143,8 @@
         "position_change_count": 414,
         "one_way_turnover_pct": 6240.0,
         "ending_equity": 3.06229,
-        "one_way_cost_bps": 10
+        "one_way_cost_bps": 10,
+        "cash_yield_annual_pct_assumption": 0.0
       },
       "same_period_index_buy_hold": {
         "total_return_pct": 191.57,
@@ -107,7 +154,8 @@
         "position_change_count": 0,
         "one_way_turnover_pct": 0.0,
         "ending_equity": 2.91569,
-        "one_way_cost_bps": 0
+        "one_way_cost_bps": 0,
+        "cash_yield_annual_pct_assumption": 0.0
       },
       "tracking_gap_vs_index_strategy_pct": 4.59,
       "data_note": "ETF qfq daily close; same-day index signal is known after close and takes effect on the next ETF session. ETF trading returns include market-price premium/discount and embedded fund operating expenses reflected in price/NAV; no separate fee subtraction. Brokerage commission and spread are represented by one-way cost sensitivity."
@@ -136,7 +184,8 @@
           "position_change_count": 294,
           "one_way_turnover_pct": 4040.0,
           "ending_equity": 1.34242,
-          "one_way_cost_bps": 0
+          "one_way_cost_bps": 0,
+          "cash_yield_annual_pct_assumption": 0.0
         },
         {
           "total_return_pct": 31.56,
@@ -146,7 +195,8 @@
           "position_change_count": 294,
           "one_way_turnover_pct": 4040.0,
           "ending_equity": 1.31557,
-          "one_way_cost_bps": 5
+          "one_way_cost_bps": 5,
+          "cash_yield_annual_pct_assumption": 0.0
         },
         {
           "total_return_pct": 28.93,
@@ -156,7 +206,8 @@
           "position_change_count": 294,
           "one_way_turnover_pct": 4040.0,
           "ending_equity": 1.28926,
-          "one_way_cost_bps": 10
+          "one_way_cost_bps": 10,
+          "cash_yield_annual_pct_assumption": 0.0
         },
         {
           "total_return_pct": 23.82,
@@ -166,7 +217,8 @@
           "position_change_count": 294,
           "one_way_turnover_pct": 4040.0,
           "ending_equity": 1.23819,
-          "one_way_cost_bps": 20
+          "one_way_cost_bps": 20,
+          "cash_yield_annual_pct_assumption": 0.0
         },
         {
           "total_return_pct": 18.91,
@@ -176,7 +228,43 @@
           "position_change_count": 294,
           "one_way_turnover_pct": 4040.0,
           "ending_equity": 1.18914,
-          "one_way_cost_bps": 30
+          "one_way_cost_bps": 30,
+          "cash_yield_annual_pct_assumption": 0.0
+        }
+      ],
+      "cash_yield_sensitivity_10bp": [
+        {
+          "total_return_pct": 28.93,
+          "cagr_pct": 2.57,
+          "max_drawdown_pct": 48.43,
+          "average_exposure_pct": 55.57,
+          "position_change_count": 294,
+          "one_way_turnover_pct": 4040.0,
+          "ending_equity": 1.28926,
+          "one_way_cost_bps": 10,
+          "cash_yield_annual_pct_assumption": 0.0
+        },
+        {
+          "total_return_pct": 34.76,
+          "cagr_pct": 3.02,
+          "max_drawdown_pct": 47.48,
+          "average_exposure_pct": 55.57,
+          "position_change_count": 294,
+          "one_way_turnover_pct": 4040.0,
+          "ending_equity": 1.34761,
+          "one_way_cost_bps": 10,
+          "cash_yield_annual_pct_assumption": 1.0
+        },
+        {
+          "total_return_pct": 40.8,
+          "cagr_pct": 3.48,
+          "max_drawdown_pct": 46.53,
+          "average_exposure_pct": 55.57,
+          "position_change_count": 294,
+          "one_way_turnover_pct": 4040.0,
+          "ending_equity": 1.408,
+          "one_way_cost_bps": 10,
+          "cash_yield_annual_pct_assumption": 2.0
         }
       ],
       "buy_and_hold": {
@@ -187,7 +275,8 @@
         "position_change_count": 0,
         "one_way_turnover_pct": 0.0,
         "ending_equity": 1.04255,
-        "one_way_cost_bps": 0
+        "one_way_cost_bps": 0,
+        "cash_yield_annual_pct_assumption": 0.0
       },
       "same_period_index_strategy_10bp": {
         "total_return_pct": 22.0,
@@ -197,7 +286,8 @@
         "position_change_count": 294,
         "one_way_turnover_pct": 4040.0,
         "ending_equity": 1.22001,
-        "one_way_cost_bps": 10
+        "one_way_cost_bps": 10,
+        "cash_yield_annual_pct_assumption": 0.0
       },
       "same_period_index_buy_hold": {
         "total_return_pct": 3.52,
@@ -207,7 +297,8 @@
         "position_change_count": 0,
         "one_way_turnover_pct": 0.0,
         "ending_equity": 1.03518,
-        "one_way_cost_bps": 0
+        "one_way_cost_bps": 0,
+        "cash_yield_annual_pct_assumption": 0.0
       },
       "tracking_gap_vs_index_strategy_pct": 6.93,
       "data_note": "ETF qfq daily close; same-day index signal is known after close and takes effect on the next ETF session. ETF trading returns include market-price premium/discount and embedded fund operating expenses reflected in price/NAV; no separate fee subtraction. Brokerage commission and spread are represented by one-way cost sensitivity."
@@ -220,7 +311,8 @@
     "The simulation uses forward-adjusted daily closing prices, not tick-level executable bid/ask prices. One-way cost sensitivity approximates commission plus spread/slippage.",
     "Fund management and custody fees are embedded in fund NAV/market-price performance and must not be deducted again.",
     "The backtest assumes close-generated signals execute at the next session close-to-close return; opening-auction and intraday execution slippage are not separately modeled.",
-    "No cash yield, taxes, account-specific commission minimums, ETF premium/discount intraday path, or market impact are modeled.",
+    "Cash yield is shown as flat annualized 0%/1%/2% scenario sensitivity on uninvested capital, not as a reconstructed historical deposit or money-market-fund return series.",
+    "Taxes, account-specific commission minimums, ETF premium/discount intraday path, and market impact are not separately modeled.",
     "The strategy's index signals are computed from the full index history, but each ETF result starts only when that ETF exists; no pre-inception ETF history is fabricated."
   ]
 }
