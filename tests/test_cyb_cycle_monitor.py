@@ -304,6 +304,20 @@ class CycleMonitorTests(unittest.TestCase):
         self.assertAlmostEqual(invested["ending_equity"], 1.0, places=8)
         self.assertEqual(cash["cash_yield_annual_pct_assumption"], 2.0)
 
+    def test_etf_liquidity_screen_calculates_participation_and_capacity(self):
+        from cyb_etf_execution import liquidity_metrics
+        bars = [
+            {"close": 100.0, "amount": 1000000.0},
+            {"close": 100.0, "amount": 1000000.0},
+            {"close": 100.0, "amount": 2000000.0},
+        ]
+        result = liquidity_metrics(bars, [0.0, 0.5, 1.0], 100000.0)
+        self.assertEqual(result["traded_sessions"], 2)
+        self.assertEqual(result["measured_trade_sessions"], 2)
+        self.assertAlmostEqual(result["max_participation_pct"], 2.5, places=4)
+        self.assertAlmostEqual(result["p95_participation_pct"], 2.5, places=4)
+        self.assertAlmostEqual(result["aum_capacity_p95_cny"], 4000000.0, places=2)
+
     def test_etf_cost_components_are_separate_and_additive(self):
         from cyb_etf_execution import portfolio_metrics
         parts = {"commission": 2.5, "spread": 2.0, "slippage": 1.0}
