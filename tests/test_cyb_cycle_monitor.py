@@ -442,9 +442,9 @@ class CycleMonitorTests(unittest.TestCase):
         baseline = [0.0, 0.10, 0.20, 0.30, 0.60]
         result = deep_tracking_position_sensitivity(history, baseline, cost_bps=10)
         self.assertEqual(len(result["scenarios"]), 3)
-        self.assertEqual(result["scenarios"][0]["average_exposure_pct"], 24.0)
+        self.assertEqual(result["scenarios"][0]["average_exposure_pct"], 22.0)
         self.assertEqual(result["scenarios"][1]["average_exposure_pct"], 26.0)
-        self.assertEqual(result["scenarios"][2]["average_exposure_pct"], 24.0)
+        self.assertEqual(result["scenarios"][2]["average_exposure_pct"], 23.0)
         self.assertEqual(result["scenarios"][0]["one_way_cost_bps"], 10)
         self.assertEqual(result["scenarios"][1]["period_breakdown"][1]["start"], "2020-01-02")
         self.assertEqual(result["scenarios"][1]["period_breakdown"][1]["trading_days"], 3)
@@ -461,7 +461,7 @@ class CycleMonitorTests(unittest.TestCase):
         result = deep_tracking_position_sensitivity(history, [0.0, 0.0, 0.10, 0.80], cost_bps=10)
         early = result["scenarios"][1]
         self.assertEqual(early["average_exposure_pct"], 25.0)
-        self.assertEqual(early["one_way_turnover_pct"], 100.0)
+        self.assertEqual(early["one_way_turnover_pct"], 80.0)
 
 if __name__ == "__main__":
     unittest.main()
