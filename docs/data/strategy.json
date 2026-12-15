@@ -3224,7 +3224,7 @@
     "caveat": "样本仅十余个事件且存在同一周期相关性；准确率、精确率、召回率不稳定，不得直接作为实盘买卖或仓位规则。需积累更多事件并进行按时间切分验证。"
   },
   "rebound_event_time_split": {
-    "method": "每个反弹事件只取启动后第10个交易日一个截面；按反弹启动日期排序，前70%作为早期段，后30%作为时间留出段。阈值沿用预先固定规则（收盘价相对MA60≥8%，MA20近5日斜率>2%），不在样本内重新寻优。",
+    "method": "每个反弹事件只取启动后第10个交易日一个截面；按反弹启动日期排序，前70%作为早期段，后30%作为时间留出段。新增结构特征仅用截面及之前收盘价：最高收盘后的回撤低点、回撤幅度、回撤低点相对候选谷底、从回撤低点反弹幅度，以及是否收复回撤区间75%。",
     "horizon_trading_days": 10,
     "total_eligible_episodes": 13,
     "train": {
@@ -3263,6 +3263,42 @@
       "accuracy_pct": 50.0,
       "average_days_signal_to_outcome": 178.5
     },
+    "train_structure_by_outcome": {
+      "失败反弹": {
+        "episodes": 5,
+        "pullback_observed_count": 5,
+        "recovered_75pct_count": 0,
+        "average_pullback_depth_pct": 6.57,
+        "average_pullback_low_vs_trough_pct": 15.05,
+        "average_recovery_from_pullback_low_pct": 2.02
+      },
+      "正式确认": {
+        "episodes": 4,
+        "pullback_observed_count": 3,
+        "recovered_75pct_count": 0,
+        "average_pullback_depth_pct": 1.59,
+        "average_pullback_low_vs_trough_pct": 28.94,
+        "average_recovery_from_pullback_low_pct": 0.4
+      }
+    },
+    "test_structure_by_outcome": {
+      "失败反弹": {
+        "episodes": 3,
+        "pullback_observed_count": 3,
+        "recovered_75pct_count": 0,
+        "average_pullback_depth_pct": 2.97,
+        "average_pullback_low_vs_trough_pct": 22.86,
+        "average_recovery_from_pullback_low_pct": 0.58
+      },
+      "正式确认": {
+        "episodes": 1,
+        "pullback_observed_count": 1,
+        "recovered_75pct_count": 0,
+        "average_pullback_depth_pct": 13.93,
+        "average_pullback_low_vs_trough_pct": 32.86,
+        "average_recovery_from_pullback_low_pct": 7.95
+      }
+    },
     "records": [
       {
         "rebound_start": "2011-07-15",
@@ -3272,7 +3308,12 @@
         "actual_confirmed": false,
         "predicted_confirmed": false,
         "close_vs_sma60_pct": 4.73,
-        "sma20_slope_5d_pct": 1.69
+        "sma20_slope_5d_pct": 1.69,
+        "pullback_observed": true,
+        "pullback_depth_pct": 3.98,
+        "pullback_low_vs_trough_pct": 12.07,
+        "recovery_from_pullback_low_pct": 2.96,
+        "recovered_75pct_of_pullback": false
       },
       {
         "rebound_start": "2011-11-14",
@@ -3282,7 +3323,12 @@
         "actual_confirmed": false,
         "predicted_confirmed": false,
         "close_vs_sma60_pct": 1.12,
-        "sma20_slope_5d_pct": 1.3
+        "sma20_slope_5d_pct": 1.3,
+        "pullback_observed": true,
+        "pullback_depth_pct": 5.88,
+        "pullback_low_vs_trough_pct": 13.08,
+        "recovery_from_pullback_low_pct": 0.43,
+        "recovered_75pct_of_pullback": false
       },
       {
         "rebound_start": "2012-02-22",
@@ -3292,7 +3338,12 @@
         "actual_confirmed": false,
         "predicted_confirmed": false,
         "close_vs_sma60_pct": 3.65,
-        "sma20_slope_5d_pct": 2.52
+        "sma20_slope_5d_pct": 2.52,
+        "pullback_observed": true,
+        "pullback_depth_pct": 1.71,
+        "pullback_low_vs_trough_pct": 17.67,
+        "recovery_from_pullback_low_pct": 1.89,
+        "recovered_75pct_of_pullback": false
       },
       {
         "rebound_start": "2012-12-31",
@@ -3302,7 +3353,12 @@
         "actual_confirmed": true,
         "predicted_confirmed": true,
         "close_vs_sma60_pct": 13.57,
-        "sma20_slope_5d_pct": 4.35
+        "sma20_slope_5d_pct": 4.35,
+        "pullback_observed": true,
+        "pullback_depth_pct": 1.32,
+        "pullback_low_vs_trough_pct": 29.42,
+        "recovery_from_pullback_low_pct": 0.0,
+        "recovered_75pct_of_pullback": false
       },
       {
         "rebound_start": "2014-09-03",
@@ -3312,7 +3368,12 @@
         "actual_confirmed": true,
         "predicted_confirmed": false,
         "close_vs_sma60_pct": 6.5,
-        "sma20_slope_5d_pct": 1.48
+        "sma20_slope_5d_pct": 1.48,
+        "pullback_observed": true,
+        "pullback_depth_pct": 2.32,
+        "pullback_low_vs_trough_pct": 20.11,
+        "recovery_from_pullback_low_pct": 1.2,
+        "recovered_75pct_of_pullback": false
       },
       {
         "rebound_start": "2015-07-20",
@@ -3322,7 +3383,12 @@
         "actual_confirmed": false,
         "predicted_confirmed": false,
         "close_vs_sma60_pct": -23.8,
-        "sma20_slope_5d_pct": -1.1
+        "sma20_slope_5d_pct": -1.1,
+        "pullback_observed": true,
+        "pullback_depth_pct": 19.16,
+        "pullback_low_vs_trough_pct": 2.01,
+        "recovery_from_pullback_low_pct": 0.0,
+        "recovered_75pct_of_pullback": false
       },
       {
         "rebound_start": "2015-10-08",
@@ -3332,7 +3398,12 @@
         "actual_confirmed": false,
         "predicted_confirmed": false,
         "close_vs_sma60_pct": 6.59,
-        "sma20_slope_5d_pct": 6.12
+        "sma20_slope_5d_pct": 6.12,
+        "pullback_observed": true,
+        "pullback_depth_pct": 2.11,
+        "pullback_low_vs_trough_pct": 30.44,
+        "recovery_from_pullback_low_pct": 4.84,
+        "recovered_75pct_of_pullback": false
       },
       {
         "rebound_start": "2019-02-22",
@@ -3342,7 +3413,12 @@
         "actual_confirmed": true,
         "predicted_confirmed": true,
         "close_vs_sma60_pct": 22.86,
-        "sma20_slope_5d_pct": 7.6
+        "sma20_slope_5d_pct": 7.6,
+        "pullback_observed": true,
+        "pullback_depth_pct": 2.71,
+        "pullback_low_vs_trough_pct": 37.3,
+        "recovery_from_pullback_low_pct": 0.0,
+        "recovered_75pct_of_pullback": false
       },
       {
         "rebound_start": "2020-06-10",
@@ -3352,7 +3428,12 @@
         "actual_confirmed": true,
         "predicted_confirmed": true,
         "close_vs_sma60_pct": 13.99,
-        "sma20_slope_5d_pct": 3.05
+        "sma20_slope_5d_pct": 3.05,
+        "pullback_observed": false,
+        "pullback_depth_pct": 0.0,
+        "pullback_low_vs_trough_pct": null,
+        "recovery_from_pullback_low_pct": null,
+        "recovered_75pct_of_pullback": false
       },
       {
         "rebound_start": "2021-05-25",
@@ -3362,7 +3443,12 @@
         "actual_confirmed": false,
         "predicted_confirmed": true,
         "close_vs_sma60_pct": 9.26,
-        "sma20_slope_5d_pct": 2.04
+        "sma20_slope_5d_pct": 2.04,
+        "pullback_observed": true,
+        "pullback_depth_pct": 3.04,
+        "pullback_low_vs_trough_pct": 21.58,
+        "recovery_from_pullback_low_pct": 0.21,
+        "recovered_75pct_of_pullback": false
       },
       {
         "rebound_start": "2022-06-16",
@@ -3372,7 +3458,12 @@
         "actual_confirmed": false,
         "predicted_confirmed": true,
         "close_vs_sma60_pct": 13.64,
-        "sma20_slope_5d_pct": 4.42
+        "sma20_slope_5d_pct": 4.42,
+        "pullback_observed": true,
+        "pullback_depth_pct": 1.05,
+        "pullback_low_vs_trough_pct": 28.74,
+        "recovery_from_pullback_low_pct": 1.52,
+        "recovered_75pct_of_pullback": false
       },
       {
         "rebound_start": "2024-03-11",
@@ -3382,7 +3473,12 @@
         "actual_confirmed": false,
         "predicted_confirmed": false,
         "close_vs_sma60_pct": 3.43,
-        "sma20_slope_5d_pct": 1.78
+        "sma20_slope_5d_pct": 1.78,
+        "pullback_observed": true,
+        "pullback_depth_pct": 4.83,
+        "pullback_low_vs_trough_pct": 18.26,
+        "recovery_from_pullback_low_pct": 0.0,
+        "recovered_75pct_of_pullback": false
       },
       {
         "rebound_start": "2024-09-27",
@@ -3392,7 +3488,12 @@
         "actual_confirmed": true,
         "predicted_confirmed": true,
         "close_vs_sma60_pct": 29.21,
-        "sma20_slope_5d_pct": 7.88
+        "sma20_slope_5d_pct": 7.88,
+        "pullback_observed": true,
+        "pullback_depth_pct": 13.93,
+        "pullback_low_vs_trough_pct": 32.86,
+        "recovery_from_pullback_low_pct": 7.95,
+        "recovered_75pct_of_pullback": false
       }
     ],
     "caveat": "事件级时间留出比重复窗口统计更严格，但样本仍很小；训练段也未用于拟合参数，测试段指标只作初步稳定性检查。平均信号至结果天数是事件结果出现的间隔，不代表实际可兑现收益或完全可交易的预警提前量。"
