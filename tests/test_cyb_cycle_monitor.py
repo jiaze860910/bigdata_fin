@@ -529,7 +529,7 @@ class CycleMonitorTests(unittest.TestCase):
     def test_rebound_rule_confusion_reports_fixed_rule_metrics(self):
         from cyb_position_strategy import rebound_rule_confusion
         history = [
-            {"date":(date(2020,1,1)+timedelta(days=i)).isoformat(),"close":100.0+i*0.5}
+            {"date":(date(2020,1,1)+timedelta(days=i)).isoformat(),"close":100.0+i*0.6}
             for i in range(120)
         ]
         events = [
