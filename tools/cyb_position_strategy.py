@@ -322,20 +322,28 @@ def state_attribution_analysis(history, positions, cost_bps=10):
 
 
 def state_episode_analysis(history, positions, cost_bps=10):
-    """拆分连续周期状态片段，定位策略亏损最大的真实连续区间。"""
+    """按每日收益实际承受的前一日周期状态，拆分连续状态片段。"""
     if len(history) != len(positions) or len(history) < 2:
         raise ValueError("行情与仓位序列长度不匹配或样本不足")
     episodes = []
-    start = 0
+    current_state = None
+    current = []
     for i in range(1, len(history)):
-        if history[i]["state"] != history[i-1]["state"]:
-            _append_state_episode(episodes, history, positions, start, i-1, cost_bps)
-            start = i
-    _append_state_episode(episodes, history, positions, start, len(history)-1, cost_bps)
+        state = history[i-1]["state"]
+        index_return = history[i]["close"] / history[i-1]["close"] - 1.0
+        traded = abs(positions[i] - positions[i-1])
+        item = (i, index_return * positions[i-1], traded, index_return, positions[i-1])
+        if current and state != current_state:
+            _append_state_episode(episodes, history, current_state, current, cost_bps)
+            current = []
+        current_state = state
+        current.append(item)
+    if current:
+        _append_state_episode(episodes, history, current_state, current, cost_bps)
     worst = sorted(episodes, key=lambda x: x["strategy_return_pct"])[:10]
     best = sorted(episodes, key=lambda x: x["strategy_return_pct"], reverse=True)[:5]
     return {
-        "method": "按周期状态连续不间断片段计算；每段首个收益日使用段开始前一日收盘后已知仓位，策略收益含单边成本，基准为同期100%持有指数。",
+        "method": "按当日收益实际承受的前一日收盘后周期状态，拆分连续不间断片段；策略收益含单边成本，基准为同期100%持有指数。",
         "cost_bps": cost_bps,
         "episode_count": len(episodes),
         "worst_strategy_episodes": worst,
@@ -344,28 +352,19 @@ def state_episode_analysis(history, positions, cost_bps=10):
     }
 
 
-def _append_state_episode(episodes, history, positions, start, end, cost_bps):
-    first_return = max(1, start)
-    if end < first_return:
-        return
-    strat_returns, benchmark_returns, exposures = [], [], []
-    turnover = 0.0
-    for i in range(first_return, end+1):
-        index_return = history[i]["close"] / history[i-1]["close"] - 1.0
-        traded = abs(positions[i] - positions[i-1])
-        strat_returns.append((index_return * positions[i-1], traded))
-        benchmark_returns.append((index_return, 0.0))
-        exposures.append(positions[i-1])
-        turnover += traded
-    if not strat_returns:
-        return
+def _append_state_episode(episodes, history, state, items, cost_bps):
+    strat_returns = [(x[1], x[2]) for x in items]
+    benchmark_returns = [(x[3], 0.0) for x in items]
+    exposures = [x[4] for x in items]
+    turnover = sum(x[2] for x in items)
     strat = _episode_stats(strat_returns, exposures, cost_bps)
     bench = _episode_stats(benchmark_returns, [1.0] * len(benchmark_returns), 0)
+    first_i, last_i = items[0][0], items[-1][0]
     episodes.append({
-        "state": history[start]["state"],
-        "start": history[first_return]["date"],
-        "end": history[end]["date"],
-        "days": len(strat_returns),
+        "state": state,
+        "start": history[first_i-1]["date"],
+        "end": history[last_i]["date"],
+        "days": len(items),
         "strategy_return_pct": strat["return_pct"],
         "benchmark_return_pct": bench["return_pct"],
         "excess_return_pct": round(strat["return_pct"] - bench["return_pct"], 2),
