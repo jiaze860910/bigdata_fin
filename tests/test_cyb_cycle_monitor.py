@@ -316,7 +316,7 @@ class CycleMonitorTests(unittest.TestCase):
         self.assertEqual(result["measured_trade_sessions"], 2)
         self.assertAlmostEqual(result["max_participation_pct"], 5.0, places=4)
         self.assertAlmostEqual(result["p95_participation_pct"], 5.0, places=4)
-        self.assertAlmostEqual(result["aum_capacity_p95_cny"], 2000000.0, places=2)
+        self.assertAlmostEqual(result["aum_capacity_target_p95_cny"], 20000.0, places=2)
 
     def test_etf_cost_components_are_separate_and_additive(self):
         from cyb_etf_execution import portfolio_metrics
