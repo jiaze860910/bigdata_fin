@@ -103,6 +103,18 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <h3 style="font-size:15px;margin:16px 0 8px">与100%持有对照</h3>
 <div id="splitBenchmark" class="kv"><span>读取中…</span><b>—</b></div>
 <div class="advice-note" id="splitCaveat">这是固定时间切片历史验证，不是严格独立的前瞻样本外测试；规则及历史结果已在完整历史区间被讨论和检视。</div>
+
+</section>
+
+<section class="card section"><h2>深跌跟踪仓位梯度对照</h2>
+<p class="section-intro">只调整深跌跟踪阶段的三档仓位，其他周期规则保持不变；统一单边10bp成本。全样本结果与2020年后的验证段并列展示，正式仓位规则暂不因此改变。</p>
+<div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0">
+ <div class="card"><div class="label">现行方案 10/20/30%</div><div class="value" id="ladderBaseFull">读取中…</div><div class="muted" id="ladderBaseValidation">—</div><div class="muted" id="ladderBaseMeta">—</div></div>
+ <div class="card"><div class="label">提前建仓 20/20/30%</div><div class="value" id="ladderEarlyFull">读取中…</div><div class="muted" id="ladderEarlyValidation">—</div><div class="muted" id="ladderEarlyMeta">—</div></div>
+ <div class="card"><div class="label">均衡建仓 15/20/25%</div><div class="value" id="ladderBalancedFull">读取中…</div><div class="muted" id="ladderBalancedValidation">—</div><div class="muted" id="ladderBalancedMeta">—</div></div>
+</div>
+<div class="kv"><span>全样本100%持有创业板基准</span><b id="ladderBenchmark">读取中…</b></div>
+<div class="advice-note" id="ladderMethod">仓位梯度对照加载中…</div>
 </section>
 
 <section class="card section"><h2>不同市场环境的稳定性检验</h2>
@@ -247,6 +259,11 @@ put('splitTrainReturn',tr10?tr10.total_return_pct+'%':'—');put('splitTrainMeta
 put('splitTestReturn',va10?va10.total_return_pct+'%':'—');put('splitTestMeta',va.start+' 至 '+va.end+' · '+va.trading_days+'日 · 最大回撤 '+(va10?.max_drawdown_pct??'—')+'% · CAGR '+(va10?.cagr_pct??'—')+'% · 起始仓位 '+(va.initial_position_pct??'—')+'%');
 put('splitCostRows',(va.strategy_cost_sensitivity||[]).map(x=>x.one_way_cost_bps+'bp：'+x.total_return_pct+'%累计 / '+x.max_drawdown_pct+'%回撤 / '+x.cagr_pct+'%年化').join('　｜　')||'暂无验证段成本数据');
 const bh=va.buy_and_hold_100pct||{};put('splitBenchmark','验证段100%持有：'+(bh.total_return_pct??'—')+'%累计 / '+(bh.max_drawdown_pct??'—')+'%最大回撤 / '+(bh.cagr_pct??'—')+'%年化');
+const ladder=s.deep_tracking_position_sensitivity||{};const ladderRows=ladder.scenarios||[];
+const ladderIds=[['ladderBaseFull','ladderBaseValidation','ladderBaseMeta'],['ladderEarlyFull','ladderEarlyValidation','ladderEarlyMeta'],['ladderBalancedFull','ladderBalancedValidation','ladderBalancedMeta']];
+ladderRows.forEach((x,i)=>{const ids=ladderIds[i];if(!ids)return;const v=(x.period_breakdown||[]).find(y=>String(y.period||'').includes('验证段'))||{};put(ids[0],(x.total_return_pct??'—')+'%累计 / '+(x.cagr_pct??'—')+'%年化');put(ids[1],'验证段 '+(v.total_return_pct??'—')+'%累计 / '+(v.cagr_pct??'—')+'%年化');put(ids[2],'全样本最大回撤 '+(x.max_drawdown_pct??'—')+'% · 平均仓位 '+(x.average_exposure_pct??'—')+'% · 换手 '+(x.one_way_turnover_pct??'—')+'%\\n验证段最大回撤 '+(v.max_drawdown_pct??'—')+'% · 基准年化 '+(v.benchmark_100pct?.cagr_pct??'—')+'%');});
+const lbh=ladder.buy_and_hold_100pct_full_sample||{};put('ladderBenchmark',(lbh.total_return_pct??'—')+'%累计 / '+(lbh.cagr_pct??'—')+'%年化 / '+(lbh.max_drawdown_pct??'—')+'%最大回撤');
+put('ladderMethod',(ladder.method||'对照方法说明暂不可用。')+' '+(ladder.caveat||''));
 put('splitCaveat',(sv.method||'切分方法说明暂不可用。')+' '+(sv.caveat||''));const ra=s.regime_analysis||{};const rs=ra.regime_summary||{};
 [['牛市','regBull','regBullMeta'],['震荡市','regSide','regSideMeta'],['熊市','regBear','regBearMeta']].forEach(([k,v,m])=>{const x=rs[k]||{};put(v,x.return_pct===null||x.return_pct===undefined?'样本不足':x.return_pct+'%');put(m,(x.days??0)+'个交易日 · 平均仓位 '+(x.average_exposure_pct??'—')+'% · 最大回撤 '+(x.max_drawdown_pct??'—')+'% · 买入持有 '+(x.benchmark_100pct?.return_pct??'—')+'% · 超额 '+(x.excess_return_pct??'—')+'%');});
 const ar=ra.annual_returns||[];put('annualReturns',ar.map(x=>x.year+'年：'+x.return_pct+'%（'+x.days+'日）').join('　｜　')||'暂无逐年数据');
