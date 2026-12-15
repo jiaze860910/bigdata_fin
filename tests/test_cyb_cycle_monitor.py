@@ -274,3 +274,23 @@ class CycleMonitorTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+    def test_etf_execution_metrics_apply_previous_close_position_and_cost(self):
+        from cyb_etf_execution import portfolio_metrics
+        result = portfolio_metrics([100.0, 110.0, 100.0], [0.0, 1.0, 0.5], 10)
+        # Day 2 is fully invested from the position established at day 1 close.
+        self.assertAlmostEqual(result["ending_equity"], 1.09945, places=5)
+        self.assertEqual(result["position_change_count"], 2)
+        self.assertEqual(result["one_way_cost_bps"], 10)
+
+    def test_etf_execution_requires_matched_sessions(self):
+        from cyb_etf_execution import evaluate_fund
+        with self.assertRaises(RuntimeError):
+            evaluate_fund(
+                {"code": "159915", "name": "test", "benchmark": "399006",
+                 "management_fee_pct": 0.15, "custody_fee_pct": 0.05,
+                 "inception": "2011-09-20", "role": "test"},
+                [{"date": "2020-01-01", "close": 1.0, "amount": 1.0}],
+                []
+            )
