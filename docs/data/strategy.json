@@ -3057,6 +3057,60 @@
     },
     "caveat": "这是固定规则下的历史敏感性研究，不是独立前瞻样本外验证。开发段与验证段都曾被用于策略讨论；候选梯度不应仅凭历史结果直接替换正式规则。现金收益、税费、ETF跟踪误差未单独建模。"
   },
+  "position_stability_analysis": {
+    "method": "只对深跌跟踪的0/10/20/30%档位切换做稳定性对照；其他周期阶段沿用正式策略。A为现行单日档位；B为升档和降档均需连续2个交易日满足；C在1/3与2/3反弹完成度边界两侧设置±0.5个百分点滞回带，0→10%仍即时。收盘后信号次日生效，统一单边10bp成本。",
+    "buffer_points": 0.5,
+    "confirm_days": 2,
+    "scenarios": [
+      {
+        "scenario": "A 现行单日切换",
+        "total_return_pct": 162.31,
+        "cagr_pct": 6.24,
+        "max_drawdown_pct": 45.79,
+        "average_exposure_pct": 54.72,
+        "position_change_count": 435,
+        "one_way_turnover_pct": 6580.0,
+        "ending_equity": 2.6231,
+        "one_way_cost_bps": 10,
+        "deep_tracking_position_change_count": 291,
+        "deep_tracking_one_way_turnover_pct": 2920.0,
+        "deep_tracking_sessions": 1139,
+        "latest_target_position_pct": 20.0
+      },
+      {
+        "scenario": "B 连续2日确认",
+        "total_return_pct": 168.97,
+        "cagr_pct": 6.41,
+        "max_drawdown_pct": 45.77,
+        "average_exposure_pct": 54.61,
+        "position_change_count": 269,
+        "one_way_turnover_pct": 4970.0,
+        "ending_equity": 2.6897,
+        "one_way_cost_bps": 10,
+        "deep_tracking_position_change_count": 125,
+        "deep_tracking_one_way_turnover_pct": 1300.0,
+        "deep_tracking_sessions": 1139,
+        "latest_target_position_pct": 10.0
+      },
+      {
+        "scenario": "C ±0.5个百分点缓冲",
+        "total_return_pct": 161.13,
+        "cagr_pct": 6.21,
+        "max_drawdown_pct": 45.8,
+        "average_exposure_pct": 54.71,
+        "position_change_count": 423,
+        "one_way_turnover_pct": 6450.0,
+        "ending_equity": 2.6113,
+        "one_way_cost_bps": 10,
+        "deep_tracking_position_change_count": 279,
+        "deep_tracking_one_way_turnover_pct": 2790.0,
+        "deep_tracking_sessions": 1139,
+        "latest_target_position_pct": 10.0
+      }
+    ],
+    "formal_rule_changed": false,
+    "caveat": "B/C均为研究对照，不参与current_target_position_pct计算，不替代正式规则。全历史回放存在规则讨论与样本反复检视，不能视为独立样本外验证；成本为单边10bp假设，现金收益、税费及ETF跟踪误差未单独建模。"
+  },
   "rebound_failure_diagnostics": {
     "method": "以事件最终结果分组：候选谷底被跌破=失败反弹，突破原反弹高点=正式确认；比较反弹最大幅度、从反弹启动到事件终点的交易日数、回撤幅度及75%恢复信号。分组标签仅用于事后诊断，不可作为实时预测信号。",
     "groups": {
