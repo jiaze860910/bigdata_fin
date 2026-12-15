@@ -96,6 +96,9 @@ def run(rows, include_history=False):
             "pullback_low_date": pullback_low_date,
             "pullback_low": round(pullback_low, 3) if pullback_low is not None else None,
             "recovery75_date": recovery75_date,
+            "rebound_peak_date": rebound_peak_date,
+            "rebound_peak": round(rebound_peak, 3) if rebound_peak is not None else None,
+            "max_rebound_pct": round((rebound_peak / trough - 1) * 100, 2) if rebound_peak is not None and trough else None,
             "result": reason,
             "end_date": day,
         })
@@ -168,6 +171,7 @@ def run(rows, include_history=False):
                     "rebound_start_close": round(rebound_start_price, 3),
                     "rebound_peak_date": rebound_peak_date,
                     "rebound_peak": round(rebound_peak, 3),
+                    "max_rebound_pct": round((rebound_peak / trough - 1) * 100, 2),
                     "pullback_low_date": pullback_low_date,
                     "pullback_low": round(pullback_low, 3),
                     "recovery75_date": recovery75_date,
