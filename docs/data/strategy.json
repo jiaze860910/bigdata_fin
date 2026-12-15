@@ -3223,5 +3223,179 @@
     ],
     "caveat": "样本仅十余个事件且存在同一周期相关性；准确率、精确率、召回率不稳定，不得直接作为实盘买卖或仓位规则。需积累更多事件并进行按时间切分验证。"
   },
+  "rebound_event_time_split": {
+    "method": "每个反弹事件只取启动后第10个交易日一个截面；按反弹启动日期排序，前70%作为早期段，后30%作为时间留出段。阈值沿用预先固定规则（收盘价相对MA60≥8%，MA20近5日斜率>2%），不在样本内重新寻优。",
+    "horizon_trading_days": 10,
+    "total_eligible_episodes": 13,
+    "train": {
+      "episodes": 9,
+      "date_range": {
+        "first_rebound_start": "2011-07-15",
+        "last_rebound_start": "2020-06-10"
+      },
+      "confusion": {
+        "true_positive": 3,
+        "false_positive": 0,
+        "false_negative": 1,
+        "true_negative": 5
+      },
+      "precision_pct": 100.0,
+      "recall_pct": 75.0,
+      "specificity_pct": 100.0,
+      "accuracy_pct": 88.9,
+      "average_days_signal_to_outcome": 125.3
+    },
+    "test": {
+      "episodes": 4,
+      "date_range": {
+        "first_rebound_start": "2021-05-25",
+        "last_rebound_start": "2024-09-27"
+      },
+      "confusion": {
+        "true_positive": 1,
+        "false_positive": 2,
+        "false_negative": 0,
+        "true_negative": 1
+      },
+      "precision_pct": 33.3,
+      "recall_pct": 100.0,
+      "specificity_pct": 33.3,
+      "accuracy_pct": 50.0,
+      "average_days_signal_to_outcome": 178.5
+    },
+    "records": [
+      {
+        "rebound_start": "2011-07-15",
+        "landmark_date": "2011-07-29",
+        "outcome_date": "2011-09-30",
+        "days_from_signal_to_outcome": 44,
+        "actual_confirmed": false,
+        "predicted_confirmed": false,
+        "close_vs_sma60_pct": 4.73,
+        "sma20_slope_5d_pct": 1.69
+      },
+      {
+        "rebound_start": "2011-11-14",
+        "landmark_date": "2011-11-28",
+        "outcome_date": "2011-12-14",
+        "days_from_signal_to_outcome": 12,
+        "actual_confirmed": false,
+        "predicted_confirmed": false,
+        "close_vs_sma60_pct": 1.12,
+        "sma20_slope_5d_pct": 1.3
+      },
+      {
+        "rebound_start": "2012-02-22",
+        "landmark_date": "2012-03-07",
+        "outcome_date": "2012-11-27",
+        "days_from_signal_to_outcome": 178,
+        "actual_confirmed": false,
+        "predicted_confirmed": false,
+        "close_vs_sma60_pct": 3.65,
+        "sma20_slope_5d_pct": 2.52
+      },
+      {
+        "rebound_start": "2012-12-31",
+        "landmark_date": "2013-01-17",
+        "outcome_date": "2013-07-03",
+        "days_from_signal_to_outcome": 106,
+        "actual_confirmed": true,
+        "predicted_confirmed": true,
+        "close_vs_sma60_pct": 13.57,
+        "sma20_slope_5d_pct": 4.35
+      },
+      {
+        "rebound_start": "2014-09-03",
+        "landmark_date": "2014-09-18",
+        "outcome_date": "2015-01-20",
+        "days_from_signal_to_outcome": 81,
+        "actual_confirmed": true,
+        "predicted_confirmed": false,
+        "close_vs_sma60_pct": 6.5,
+        "sma20_slope_5d_pct": 1.48
+      },
+      {
+        "rebound_start": "2015-07-20",
+        "landmark_date": "2015-08-03",
+        "outcome_date": "2015-08-21",
+        "days_from_signal_to_outcome": 14,
+        "actual_confirmed": false,
+        "predicted_confirmed": false,
+        "close_vs_sma60_pct": -23.8,
+        "sma20_slope_5d_pct": -1.1
+      },
+      {
+        "rebound_start": "2015-10-08",
+        "landmark_date": "2015-10-22",
+        "outcome_date": "2017-05-08",
+        "days_from_signal_to_outcome": 376,
+        "actual_confirmed": false,
+        "predicted_confirmed": false,
+        "close_vs_sma60_pct": 6.59,
+        "sma20_slope_5d_pct": 6.12
+      },
+      {
+        "rebound_start": "2019-02-22",
+        "landmark_date": "2019-03-08",
+        "outcome_date": "2019-12-16",
+        "days_from_signal_to_outcome": 190,
+        "actual_confirmed": true,
+        "predicted_confirmed": true,
+        "close_vs_sma60_pct": 22.86,
+        "sma20_slope_5d_pct": 7.6
+      },
+      {
+        "rebound_start": "2020-06-10",
+        "landmark_date": "2020-06-24",
+        "outcome_date": "2020-12-30",
+        "days_from_signal_to_outcome": 127,
+        "actual_confirmed": true,
+        "predicted_confirmed": true,
+        "close_vs_sma60_pct": 13.99,
+        "sma20_slope_5d_pct": 3.05
+      },
+      {
+        "rebound_start": "2021-05-25",
+        "landmark_date": "2021-06-08",
+        "outcome_date": "2022-03-07",
+        "days_from_signal_to_outcome": 180,
+        "actual_confirmed": false,
+        "predicted_confirmed": true,
+        "close_vs_sma60_pct": 9.26,
+        "sma20_slope_5d_pct": 2.04
+      },
+      {
+        "rebound_start": "2022-06-16",
+        "landmark_date": "2022-06-30",
+        "outcome_date": "2023-06-07",
+        "days_from_signal_to_outcome": 228,
+        "actual_confirmed": false,
+        "predicted_confirmed": true,
+        "close_vs_sma60_pct": 13.64,
+        "sma20_slope_5d_pct": 4.42
+      },
+      {
+        "rebound_start": "2024-03-11",
+        "landmark_date": "2024-03-25",
+        "outcome_date": "2024-08-22",
+        "days_from_signal_to_outcome": 102,
+        "actual_confirmed": false,
+        "predicted_confirmed": false,
+        "close_vs_sma60_pct": 3.43,
+        "sma20_slope_5d_pct": 1.78
+      },
+      {
+        "rebound_start": "2024-09-27",
+        "landmark_date": "2024-10-18",
+        "outcome_date": "2025-08-18",
+        "days_from_signal_to_outcome": 204,
+        "actual_confirmed": true,
+        "predicted_confirmed": true,
+        "close_vs_sma60_pct": 29.21,
+        "sma20_slope_5d_pct": 7.88
+      }
+    ],
+    "caveat": "事件级时间留出比重复窗口统计更严格，但样本仍很小；训练段也未用于拟合参数，测试段指标只作初步稳定性检查。平均信号至结果天数是事件结果出现的间隔，不代表实际可兑现收益或完全可交易的预警提前量。"
+  },
   "comparison_note": "仓位在收盘后确定，下一交易日生效。成本敏感性按每100%单边成交额分别扣除2/5/10/20个基点；这是综合成本假设，不等同于真实券商费率。现金收益未计入，税费及ETF跟踪误差未单独建模。回放为规则检验，不是未来收益预测。"
 }
