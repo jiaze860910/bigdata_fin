@@ -92,6 +92,7 @@ def regime_analysis(history, positions, cost_bps=10):
     """用上一交易日已知的过去252日收益率给下一日行情分类，避免前视偏差。"""
     buckets = {"牛市": [], "震荡市": [], "熊市": []}
     bucket_positions = {"牛市": [], "震荡市": [], "熊市": []}
+    benchmark_buckets = {"牛市": [], "震荡市": [], "熊市": []}
     episodes = []
     annual = {}
     current_regime = None
@@ -103,10 +104,12 @@ def regime_analysis(history, positions, cost_bps=10):
         lookback = history[max(0, i-1-252)]["close"]
         trailing_return = prev_close / lookback - 1.0 if i-1 >= 252 else 0.0
         regime = "牛市" if trailing_return >= 0.20 else ("熊市" if trailing_return <= -0.20 else "震荡市")
-        daily_return = (today_close / prev_close - 1.0) * positions[i-1]
+        index_return = today_close / prev_close - 1.0
+        daily_return = index_return * positions[i-1]
         traded = abs(positions[i] - positions[i-1])
         buckets[regime].append((daily_return, traded))
         bucket_positions[regime].append(positions[i-1])
+        benchmark_buckets[regime].append((index_return, 0.0))
         if current_regime != regime:
             if current_returns:
                 episodes.append({"regime": current_regime, **_episode_stats(current_returns, current_positions, cost_bps)})
@@ -126,6 +129,15 @@ def regime_analysis(history, positions, cost_bps=10):
             summary[regime] = {"days": 0, "return_pct": None, "max_drawdown_pct": None, "average_exposure_pct": None}
         else:
             summary[regime] = _episode_stats(vals, bucket_positions[regime], cost_bps)
+        benchmark_vals = benchmark_buckets[regime]
+        benchmark_summary = _episode_stats(benchmark_vals, [1.0] * len(benchmark_vals), 0) if benchmark_vals else {
+            "days": 0, "return_pct": None, "max_drawdown_pct": None, "average_exposure_pct": None
+        }
+        summary[regime]["benchmark_100pct"] = benchmark_summary
+        summary[regime]["excess_return_pct"] = (
+            round(summary[regime]["return_pct"] - benchmark_summary["return_pct"], 2)
+            if summary[regime]["return_pct"] is not None and benchmark_summary["return_pct"] is not None else None
+        )
     # Annual attribution uses actual daily P&L, not a synthetic position estimate.
     annual_rows = []
     for year, vals in sorted(annual.items()):
