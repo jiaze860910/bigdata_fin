@@ -596,5 +596,29 @@ class CycleMonitorTests(unittest.TestCase):
         self.assertFalse(row["recovered_75pct_of_pullback"])
         self.assertEqual(row["outcome_date"], history[end_i]["date"])
 
+
+    def test_rebound_structure_combo_uses_known_trough_and_rebound_start(self):
+        from cyb_position_strategy import rebound_event_time_split_validation
+        closes = [100.0] * 70 + [100.0, 104.0, 110.0, 108.0, 105.0, 106.0, 107.0, 108.0, 107.0, 109.0, 107.0, 107.0, 107.0, 107.0, 107.0, 107.0]
+        history = [
+            {"date":(date(2020,1,1)+timedelta(days=i)).isoformat(),"close":v}
+            for i,v in enumerate(closes)
+        ]
+        start_i = 70
+        end_i = start_i + 15
+        event = {
+            "result":"正式确认",
+            "rebound_start":history[start_i]["date"],
+            "confirmation_date":history[end_i]["date"],
+            "trough_close":90.0,
+        }
+        result = rebound_event_time_split_validation([event], history, horizon=10)
+        row = result["records"][0]
+        self.assertGreater(row["pullback_low_vs_trough_pct"], 0)
+        self.assertGreater(row["pullback_low_vs_rebound_start_pct"], 0)
+        self.assertTrue(row["reclaimed_rebound_start_close"])
+        self.assertTrue(row["recovered_50pct_of_pullback"])
+        self.assertTrue(row["structure_combo_candidate"])
+
 if __name__ == "__main__":
     unittest.main()
