@@ -392,8 +392,11 @@ def recovery_exposure_sensitivity(history, positions, cost_bps=10):
             indices = [i for i, row in enumerate(history) if start <= row["date"] <= end]
             if len(indices) < 2:
                 continue
-            left, right = indices[0], indices[-1]
-            # 保留区间首日之前的价格和收盘后仓位，避免切片边界错位。
+            # 若区间首条行情就是全样本首日，则缺少前一交易日价格，不能计算该日收益；
+            # 从第二条行情开始，且保留区间首个收益日前一日的价格与收盘后仓位。
+            left, right = max(1, indices[0]), indices[-1]
+            if right <= left:
+                continue
             part = _window_metrics(history, adjusted, left, right + 1, cost_bps)
             benchmark = _window_metrics(history, [1.0] * len(history), left, right + 1, 0)
             period_rows.append({
