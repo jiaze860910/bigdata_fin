@@ -3165,5 +3165,63 @@
     },
     "caveat": "这是小样本探索性、事后标签的时间截面比较，不是已校准预测模型；早期已结束的事件会被排除，因此不同截面的样本数不同。当前周期引擎只向历史记录提供收盘价，未纳入成交量特征。"
   },
+  "rebound_rule_confusion": {
+    "method": "固定阈值探索，不在本样本内寻优：收盘价相对MA60偏离≥8%，且MA20近5个交易日斜率>2%时提示反转候选。标签为之后是否正式确认。指标为同一历史样本上的描述性混淆矩阵，不是样本外预测表现。",
+    "thresholds": {
+      "close_vs_sma60_pct_min": 8.0,
+      "sma20_slope_5d_pct_min": 2.0
+    },
+    "results": [
+      {
+        "horizon_trading_days": 5,
+        "episodes": 13,
+        "rule": "收盘价高于MA60至少8%，且MA20近5日斜率大于2%，判为反转候选",
+        "confusion": {
+          "true_positive": 4,
+          "false_positive": 2,
+          "false_negative": 1,
+          "true_negative": 6
+        },
+        "precision_pct": 66.7,
+        "recall_pct": 80.0,
+        "specificity_pct": 75.0,
+        "accuracy_pct": 76.9,
+        "predicted_candidate_count": 6
+      },
+      {
+        "horizon_trading_days": 10,
+        "episodes": 13,
+        "rule": "收盘价高于MA60至少8%，且MA20近5日斜率大于2%，判为反转候选",
+        "confusion": {
+          "true_positive": 4,
+          "false_positive": 2,
+          "false_negative": 1,
+          "true_negative": 6
+        },
+        "precision_pct": 66.7,
+        "recall_pct": 80.0,
+        "specificity_pct": 75.0,
+        "accuracy_pct": 76.9,
+        "predicted_candidate_count": 6
+      },
+      {
+        "horizon_trading_days": 20,
+        "episodes": 13,
+        "rule": "收盘价高于MA60至少8%，且MA20近5日斜率大于2%，判为反转候选",
+        "confusion": {
+          "true_positive": 4,
+          "false_positive": 1,
+          "false_negative": 1,
+          "true_negative": 7
+        },
+        "precision_pct": 80.0,
+        "recall_pct": 80.0,
+        "specificity_pct": 87.5,
+        "accuracy_pct": 84.6,
+        "predicted_candidate_count": 5
+      }
+    ],
+    "caveat": "样本仅十余个事件且存在同一周期相关性；准确率、精确率、召回率不稳定，不得直接作为实盘买卖或仓位规则。需积累更多事件并进行按时间切分验证。"
+  },
   "comparison_note": "仓位在收盘后确定，下一交易日生效。成本敏感性按每100%单边成交额分别扣除2/5/10/20个基点；这是综合成本假设，不等同于真实券商费率。现金收益未计入，税费及ETF跟踪误差未单独建模。回放为规则检验，不是未来收益预测。"
 }
