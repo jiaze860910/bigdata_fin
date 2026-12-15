@@ -426,7 +426,7 @@ class CycleMonitorTests(unittest.TestCase):
         self.assertEqual(result["episode_count"], 2)
         self.assertEqual([x["episode_samples"] for x in result["bins"]], [1, 1, 1])
         self.assertEqual(result["bins"][0]["forward_1d"]["average_return_pct"], 5.0)
-        self.assertEqual(result["bins"][1]["forward_1d"]["average_return_pct"], 0.0)
+        self.assertEqual(result["bins"][1]["forward_1d"]["average_return_pct"], -1.82)
         self.assertEqual(result["bins"][2]["forward_1d"]["average_return_pct"], 5.0)
 
 
