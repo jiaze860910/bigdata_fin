@@ -599,7 +599,7 @@ class CycleMonitorTests(unittest.TestCase):
 
     def test_rebound_structure_combo_uses_known_trough_and_rebound_start(self):
         from cyb_position_strategy import rebound_event_time_split_validation
-        closes = [100.0] * 70 + [100.0, 104.0, 110.0, 108.0, 105.0, 106.0, 107.0, 108.0, 107.0, 109.0, 107.0, 107.0, 107.0, 107.0, 107.0, 107.0]
+        closes = [100.0] * 70 + [100.0, 104.0, 110.0, 108.0, 105.0, 106.0, 107.0, 108.0, 107.0, 109.0, 108.0, 107.0, 107.0, 107.0, 107.0, 107.0]
         history = [
             {"date":(date(2020,1,1)+timedelta(days=i)).isoformat(),"close":v}
             for i,v in enumerate(closes)
