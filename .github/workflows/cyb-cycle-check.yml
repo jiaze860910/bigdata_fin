@@ -93,7 +93,7 @@ jobs:
           mv docs/strategy_latest.json docs/data/strategy.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data/latest.json docs/data/strategy.json docs/data/forward_tracking.json docs/data/update_status.json docs/data/drawdown_audit.json
+          git add docs/data/latest.json docs/data/strategy.json docs/data/forward_tracking.json docs/data/update_status.json docs/data/drawdown_audit.json docs/data/etf_execution.json
           if ! git diff --cached --quiet; then
             git commit -m "Update ChiNext cycle dashboard data"
             git fetch origin "${GITHUB_REF_NAME}"
