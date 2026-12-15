@@ -17,7 +17,7 @@
     2.0
   ],
   "transaction_cost_components": "Per-side bps; commission, half-spread and slippage are separate assumptions, not measured quote-level observations.",
-  "liquidity_screen": "Daily rebalance notional is compared with ETF daily traded value for illustrative starting AUM of CNY 1m/10m/50m. This is a participation-rate screen only, not an executable order or market-impact estimate.",
+  "liquidity_screen": "Daily rebalance notional is compared with ETF daily traded value. Capacity scenarios at 0.5%/1%/2% participation use the 5th percentile of historical per-day AUM capacity; screening only, not guaranteed execution capacity.",
   "funds": [
     {
       "code": "159915",
@@ -216,11 +216,27 @@
           "max_participation_pct": 3.7418,
           "p95_participation_pct": 0.202,
           "sessions_over_threshold_pct": {
+            "0.5": 1.69,
             "1.0": 0.72,
+            "2.0": 0.24,
             "5.0": 0.0,
             "10.0": 0.0
           },
           "aum_capacity_target_p95_cny": 4951113.32,
+          "capacity_scenarios": [
+            {
+              "max_participation_pct": 0.5,
+              "aum_capacity_p95_cny": 2475556.66
+            },
+            {
+              "max_participation_pct": 1.0,
+              "aum_capacity_p95_cny": 4951113.32
+            },
+            {
+              "max_participation_pct": 2.0,
+              "aum_capacity_p95_cny": 9902226.64
+            }
+          ],
           "capacity_target_participation_pct": 1.0,
           "method_note": "Daily rebalance notional divided by that session's ETF turnover amount; percentile is a historical screening statistic, not guaranteed capacity or an impact estimate."
         },
@@ -232,11 +248,27 @@
           "max_participation_pct": 37.4182,
           "p95_participation_pct": 2.0197,
           "sessions_over_threshold_pct": {
+            "0.5": 33.09,
             "1.0": 18.6,
+            "2.0": 5.07,
             "5.0": 1.69,
             "10.0": 0.72
           },
           "aum_capacity_target_p95_cny": 4951113.32,
+          "capacity_scenarios": [
+            {
+              "max_participation_pct": 0.5,
+              "aum_capacity_p95_cny": 2475556.66
+            },
+            {
+              "max_participation_pct": 1.0,
+              "aum_capacity_p95_cny": 4951113.32
+            },
+            {
+              "max_participation_pct": 2.0,
+              "aum_capacity_p95_cny": 9902226.64
+            }
+          ],
           "capacity_target_participation_pct": 1.0,
           "method_note": "Daily rebalance notional divided by that session's ETF turnover amount; percentile is a historical screening statistic, not guaranteed capacity or an impact estimate."
         },
@@ -248,11 +280,27 @@
           "max_participation_pct": 187.0909,
           "p95_participation_pct": 10.0987,
           "sessions_over_threshold_pct": {
+            "0.5": 82.85,
             "1.0": 55.8,
+            "2.0": 37.44,
             "5.0": 18.6,
             "10.0": 5.07
           },
           "aum_capacity_target_p95_cny": 4951113.32,
+          "capacity_scenarios": [
+            {
+              "max_participation_pct": 0.5,
+              "aum_capacity_p95_cny": 2475556.66
+            },
+            {
+              "max_participation_pct": 1.0,
+              "aum_capacity_p95_cny": 4951113.32
+            },
+            {
+              "max_participation_pct": 2.0,
+              "aum_capacity_p95_cny": 9902226.64
+            }
+          ],
           "capacity_target_participation_pct": 1.0,
           "method_note": "Daily rebalance notional divided by that session's ETF turnover amount; percentile is a historical screening statistic, not guaranteed capacity or an impact estimate."
         }
@@ -496,11 +544,27 @@
           "max_participation_pct": 26.1882,
           "p95_participation_pct": 0.9581,
           "sessions_over_threshold_pct": {
+            "0.5": 8.5,
             "1.0": 4.08,
+            "2.0": 1.7,
             "5.0": 0.34,
             "10.0": 0.34
           },
           "aum_capacity_target_p95_cny": 1043762.18,
+          "capacity_scenarios": [
+            {
+              "max_participation_pct": 0.5,
+              "aum_capacity_p95_cny": 521881.09
+            },
+            {
+              "max_participation_pct": 1.0,
+              "aum_capacity_p95_cny": 1043762.18
+            },
+            {
+              "max_participation_pct": 2.0,
+              "aum_capacity_p95_cny": 2087524.36
+            }
+          ],
           "capacity_target_participation_pct": 1.0,
           "method_note": "Daily rebalance notional divided by that session's ETF turnover amount; percentile is a historical screening statistic, not guaranteed capacity or an impact estimate."
         },
@@ -512,11 +576,27 @@
           "max_participation_pct": 261.8822,
           "p95_participation_pct": 9.5807,
           "sessions_over_threshold_pct": {
+            "0.5": 12.93,
             "1.0": 10.88,
+            "2.0": 10.54,
             "5.0": 8.5,
             "10.0": 4.08
           },
           "aum_capacity_target_p95_cny": 1043762.18,
+          "capacity_scenarios": [
+            {
+              "max_participation_pct": 0.5,
+              "aum_capacity_p95_cny": 521881.09
+            },
+            {
+              "max_participation_pct": 1.0,
+              "aum_capacity_p95_cny": 1043762.18
+            },
+            {
+              "max_participation_pct": 2.0,
+              "aum_capacity_p95_cny": 2087524.36
+            }
+          ],
           "capacity_target_participation_pct": 1.0,
           "method_note": "Daily rebalance notional divided by that session's ETF turnover amount; percentile is a historical screening statistic, not guaranteed capacity or an impact estimate."
         },
@@ -528,11 +608,27 @@
           "max_participation_pct": 1309.4112,
           "p95_participation_pct": 47.9036,
           "sessions_over_threshold_pct": {
+            "0.5": 72.45,
             "1.0": 28.91,
+            "2.0": 14.29,
             "5.0": 10.88,
             "10.0": 10.54
           },
           "aum_capacity_target_p95_cny": 1043762.18,
+          "capacity_scenarios": [
+            {
+              "max_participation_pct": 0.5,
+              "aum_capacity_p95_cny": 521881.09
+            },
+            {
+              "max_participation_pct": 1.0,
+              "aum_capacity_p95_cny": 1043762.18
+            },
+            {
+              "max_participation_pct": 2.0,
+              "aum_capacity_p95_cny": 2087524.36
+            }
+          ],
           "capacity_target_participation_pct": 1.0,
           "method_note": "Daily rebalance notional divided by that session's ETF turnover amount; percentile is a historical screening statistic, not guaranteed capacity or an impact estimate."
         }
