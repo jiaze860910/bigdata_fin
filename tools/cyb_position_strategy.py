@@ -605,6 +605,89 @@ def rebound_failure_diagnostics(events, history):
     }
 
 
+
+def rebound_landmark_validation(events, history, horizons=(5, 10, 20)):
+    """在反弹启动后的固定交易日截面提取特征，预测其后才发生的事件结果。"""
+    date_index = {row["date"]: i for i, row in enumerate(history)}
+    closes = [float(row["close"]) for row in history]
+
+    def mean(values):
+        return sum(values) / len(values) if values else None
+
+    def sma_at(index, window):
+        if index + 1 < window:
+            return None
+        return mean(closes[index - window + 1:index + 1])
+
+    records = []
+    for event in events:
+        result = event.get("result")
+        label = "正式确认" if result == "正式确认" else "失败反弹" if result == "候选谷底被跌破" else None
+        if label is None:
+            continue
+        start_i = date_index.get(event.get("rebound_start"))
+        end_i = date_index.get(event.get("confirmation_date") or event.get("end_date"))
+        trough = event.get("trough_close")
+        if start_i is None or end_i is None or not trough or end_i <= start_i:
+            continue
+        for horizon in horizons:
+            landmark_i = start_i + int(horizon)
+            # 只纳入截面之后才出现最终结果的事件，避免把已知结果当作预测。
+            if landmark_i >= end_i or landmark_i >= len(history):
+                continue
+            close = closes[landmark_i]
+            peak = max(closes[start_i:landmark_i + 1])
+            sma20 = sma_at(landmark_i, 20)
+            sma20_prev = sma_at(landmark_i - 5, 20) if landmark_i >= 5 else None
+            sma60 = sma_at(landmark_i, 60)
+            records.append({
+                "horizon_days": int(horizon),
+                "label": label,
+                "rebound_pct": (close / float(trough) - 1) * 100,
+                "max_rebound_to_date_pct": (peak / float(trough) - 1) * 100,
+                "pullback_from_peak_pct": (1 - close / peak) * 100 if peak else None,
+                "close_vs_sma20_pct": (close / sma20 - 1) * 100 if sma20 else None,
+                "sma20_slope_5d_pct": (sma20 / sma20_prev - 1) * 100 if sma20 and sma20_prev else None,
+                "close_vs_sma60_pct": (close / sma60 - 1) * 100 if sma60 else None,
+            })
+
+    feature_keys = (
+        "rebound_pct", "max_rebound_to_date_pct", "pullback_from_peak_pct",
+        "close_vs_sma20_pct", "sma20_slope_5d_pct", "close_vs_sma60_pct",
+    )
+    landmark_rows = []
+    for horizon in horizons:
+        horizon_records = [x for x in records if x["horizon_days"] == int(horizon)]
+        groups = {}
+        for label in ("失败反弹", "正式确认"):
+            subset = [x for x in horizon_records if x["label"] == label]
+            groups[label] = {
+                "episodes": len(subset),
+                **{
+                    key: round(mean([x[key] for x in subset if x[key] is not None]), 2)
+                    if any(x[key] is not None for x in subset) else None
+                    for key in feature_keys
+                },
+            }
+        landmark_rows.append({
+            "horizon_trading_days": int(horizon),
+            "eligible_episodes": len(horizon_records),
+            "groups": groups,
+        })
+    return {
+        "method": "每个反弹启动后第N个交易日收盘作为观察截面；只纳入截面之后才失败或正式确认的事件。所有特征仅使用截面当日及之前收盘价；事件最终标签仅用于评估。均线使用收盘价简单移动平均。",
+        "landmarks": landmark_rows,
+        "feature_definitions": {
+            "rebound_pct": "截面收盘价相对本次候选谷底涨幅",
+            "max_rebound_to_date_pct": "截面前已出现的最高收盘价相对候选谷底涨幅",
+            "pullback_from_peak_pct": "截面收盘价相对截面前最高收盘价回撤",
+            "close_vs_sma20_pct": "截面收盘价相对20日均线偏离",
+            "sma20_slope_5d_pct": "20日均线相对5个交易日前的变化",
+            "close_vs_sma60_pct": "截面收盘价相对60日均线偏离",
+        },
+        "caveat": "这是小样本探索性、事后标签的时间截面比较，不是已校准预测模型；早期已结束的事件会被排除，因此不同截面的样本数不同。当前周期引擎只向历史记录提供收盘价，未纳入成交量特征。",
+    }
+
 def run_strategy(rows):
     cycle = run(rows, include_history=True)
     history = cycle["daily_history"]
@@ -624,6 +707,7 @@ def run_strategy(rows):
     deep_tracking_progress = deep_tracking_progress_analysis(history)
     deep_tracking_sensitivity = deep_tracking_position_sensitivity(history, positions, cost_bps=10)
     rebound_diagnostics = rebound_failure_diagnostics(cycle["events"], history)
+    rebound_landmarks = rebound_landmark_validation(cycle["events"], history)
     return {
         "version": "Position Strategy V1.0",
         "data_start": cycle["data_start"],
@@ -652,6 +736,7 @@ def run_strategy(rows):
         "deep_tracking_progress_analysis": deep_tracking_progress,
         "deep_tracking_position_sensitivity": deep_tracking_sensitivity,
         "rebound_failure_diagnostics": rebound_diagnostics,
+        "rebound_landmark_validation": rebound_landmarks,
         "comparison_note": "仓位在收盘后确定，下一交易日生效。成本敏感性按每100%单边成交额分别扣除2/5/10/20个基点；这是综合成本假设，不等同于真实券商费率。现金收益未计入，税费及ETF跟踪误差未单独建模。回放为规则检验，不是未来收益预测。",
     }
 
