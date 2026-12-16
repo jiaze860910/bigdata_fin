@@ -1,15 +1,17 @@
 {
-  "checked_at": "2026-12-16T19:03:44.953152+00:00",
+  "checked_at": "2026-12-16T22:05:18.384987+00:00",
   "symbol": "399006",
   "source": "Tencent 399006 unadjusted daily index K-line",
-  "status": "already_current",
+  "status": "stale_no_new_rows",
   "latest_source_date": "2026-12-16",
   "new_rows": 0,
   "overlap_sessions_checked": 23,
   "max_overlap_close_difference": 0.0,
   "close_tolerance": 0.05,
   "calendar_status": "available",
-  "freshness_status": "current",
-  "expected_sessions_since_latest": 0,
-  "missing_expected_session_dates": []
+  "freshness_status": "stale",
+  "expected_sessions_since_latest": 1,
+  "missing_expected_session_dates": [
+    "2026-12-17"
+  ]
 }
