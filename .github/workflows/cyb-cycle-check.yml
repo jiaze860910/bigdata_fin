@@ -69,7 +69,8 @@ jobs:
             git rebase -X theirs "origin/${GITHUB_REF_NAME}"
             git push
           fi
-      - name: Block strategy refresh when market data is stale
+      - name: Check market data freshness gate
+        id: freshness
         run: |
           python - <<'PY'
           import datetime, json
@@ -79,14 +80,15 @@ jobs:
           freshness = status.get("freshness_status")
           update_status = status.get("status")
           missing = status.get("missing_expected_session_dates", [])
-          if freshness == "current" and update_status in ("updated", "already_current"):
+          fresh = freshness == "current" and update_status in ("updated", "already_current")
+          if fresh:
               print(f"Freshness gate passed: {status.get('latest_source_date')} ({update_status})")
-              raise SystemExit(0)
-          if freshness == "stale":
-              phase = "awaiting_close" if china_now.hour < 18 else "stale_after_close"
-              print(json.dumps({"gate": "blocked", "phase": phase, "china_time": china_now.isoformat(), "latest_source_date": status.get("latest_source_date"), "missing_expected_session_dates": missing}, ensure_ascii=False, indent=2))
-              raise SystemExit("Market data is not fresh; preserving the last valid strategy/dashboard snapshot.")
-          raise SystemExit(f"Market data freshness cannot be verified (freshness_status={freshness}, status={update_status}); strategy refresh blocked.")
+          else:
+              phase = "awaiting_close" if china_now.hour < 18 else "stale_after_close" if freshness == "stale" else "calendar_or_source_unverified"
+              print(json.dumps({"gate": "blocked", "phase": phase, "china_time": china_now.isoformat(), "latest_source_date": status.get("latest_source_date"), "freshness_status": freshness, "status": update_status, "missing_expected_session_dates": missing}, ensure_ascii=False, indent=2))
+              print("Keeping last valid strategy outputs; publishing the freshness warning only.")
+          with open(__import__("os").environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"fresh={'true' if fresh else 'false'}\\n")
           PY
       - name: Unit tests
         run: python -m unittest discover -s tests -v
@@ -96,6 +98,7 @@ jobs:
         continue-on-error: true
         run: python tools/check_cyb_backup_source.py
       - name: Real historical replay
+        if: steps.freshness.outputs.fresh == 'true'
         run: |
           python tools/cyb_cycle_monitor.py > cyb_cycle_result.json
           python -c "import json,datetime; p='cyb_cycle_result.json'; d=json.load(open(p,encoding='utf-8')); d['generated_at']=datetime.datetime.now(datetime.timezone.utc).isoformat(); json.dump(d,open('docs/data_latest.json','w',encoding='utf-8'),ensure_ascii=False,indent=2)"
@@ -106,6 +109,7 @@ jobs:
           cat cyb_cycle_result.json
           cat docs/strategy_latest.json
       - name: Publish dashboard data
+        if: steps.freshness.outputs.fresh == 'true'
         run: |
           mkdir -p docs/data
           mv docs/data_latest.json docs/data/latest.json
