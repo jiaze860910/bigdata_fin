@@ -298,7 +298,11 @@ def main():
         "expected_sessions_since_latest": missing_expected_sessions,
         "missing_expected_session_dates": [d.isoformat() for d in expected_sessions],
         "freshness_status": freshness_status,
-        "status": "updated" if additions else "already_current",
+        "status": (
+            "updated" if additions
+            else "stale_no_new_rows" if missing_expected_sessions
+            else "already_current"
+        ),
     }, ensure_ascii=False, indent=2))
 
 
