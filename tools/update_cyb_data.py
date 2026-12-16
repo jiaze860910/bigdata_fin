@@ -195,6 +195,17 @@ def expected_cn_trading_weekdays(start_exclusive: date, end_inclusive: date):
     return days
 
 
+def classify_update_status(new_rows: int, missing_expected_sessions: int | None) -> str:
+    """Separate a no-op update from a genuinely fresh dataset."""
+    if new_rows > 0:
+        return "updated"
+    if missing_expected_sessions is None:
+        return "calendar_unavailable"
+    if missing_expected_sessions > 0:
+        return "stale_no_new_rows"
+    return "already_current"
+
+
 def main():
     if not CSV_PATH.exists():
         raise FileNotFoundError(CSV_PATH)
@@ -298,11 +309,7 @@ def main():
         "expected_sessions_since_latest": missing_expected_sessions,
         "missing_expected_session_dates": [d.isoformat() for d in expected_sessions],
         "freshness_status": freshness_status,
-        "status": (
-            "updated" if additions
-            else "stale_no_new_rows" if missing_expected_sessions
-            else "already_current"
-        ),
+        "status": classify_update_status(len(additions), missing_expected_sessions),
     }, ensure_ascii=False, indent=2))
 
 
