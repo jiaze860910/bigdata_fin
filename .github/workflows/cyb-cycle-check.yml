@@ -15,7 +15,7 @@ on:
       - 'docs/index.html'
   workflow_dispatch:
   schedule:
-    - cron: '30 8 * * 1-5'
+    - cron: '30 10 * * 1-5'  # 18:30 Asia/Shanghai, after the A-share close and data-provider delay window
 concurrency:
   group: cyb-pages-deploy
   cancel-in-progress: false
@@ -69,6 +69,25 @@ jobs:
             git rebase -X theirs "origin/${GITHUB_REF_NAME}"
             git push
           fi
+      - name: Block strategy refresh when market data is stale
+        run: |
+          python - <<'PY'
+          import datetime, json
+          from zoneinfo import ZoneInfo
+          status = json.load(open("docs/data/update_status.json", encoding="utf-8"))
+          china_now = datetime.datetime.now(ZoneInfo("Asia/Shanghai"))
+          freshness = status.get("freshness_status")
+          update_status = status.get("status")
+          missing = status.get("missing_expected_session_dates", [])
+          if freshness == "current" and update_status in ("updated", "already_current"):
+              print(f"Freshness gate passed: {status.get('latest_source_date')} ({update_status})")
+              raise SystemExit(0)
+          if freshness == "stale":
+              phase = "awaiting_close" if china_now.hour < 18 else "stale_after_close"
+              print(json.dumps({"gate": "blocked", "phase": phase, "china_time": china_now.isoformat(), "latest_source_date": status.get("latest_source_date"), "missing_expected_session_dates": missing}, ensure_ascii=False, indent=2))
+              raise SystemExit("Market data is not fresh; preserving the last valid strategy/dashboard snapshot.")
+          raise SystemExit(f"Market data freshness cannot be verified (freshness_status={freshness}, status={update_status}); strategy refresh blocked.")
+          PY
       - name: Unit tests
         run: python -m unittest discover -s tests -v
       - name: Live read-only backup failover verification
