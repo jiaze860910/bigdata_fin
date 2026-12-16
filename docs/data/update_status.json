@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-15T20:19:52.929135+00:00",
+  "checked_at": "2026-12-16T03:51:50.908480+00:00",
   "symbol": "399006",
   "source": "Tencent 399006 unadjusted daily index K-line",
   "status": "already_current",
@@ -9,7 +9,9 @@
   "max_overlap_close_difference": 0.0,
   "close_tolerance": 0.05,
   "calendar_status": "available",
-  "freshness_status": "current",
-  "expected_sessions_since_latest": 0,
-  "missing_expected_session_dates": []
+  "freshness_status": "stale",
+  "expected_sessions_since_latest": 1,
+  "missing_expected_session_dates": [
+    "2026-12-16"
+  ]
 }
