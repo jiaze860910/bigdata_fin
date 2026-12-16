@@ -13,7 +13,8 @@ import random
 import time
 import urllib.parse
 import urllib.request
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 
@@ -24,13 +25,19 @@ BACKUP_SOURCE = "Eastmoney 399006 unadjusted daily index K-line"
 OVERLAP_DAYS = 30
 CLOSE_TOLERANCE = 0.05
 FIELDS = ["date", "open", "high", "low", "close", "volume"]
+CHINA_TZ = ZoneInfo("Asia/Shanghai")
+
+
+def china_today():
+    """Return the current calendar date in the China A-share market timezone."""
+    return datetime.now(CHINA_TZ).date()
 
 
 def fetch_tencent_bars():
     url = "https://proxy.finance.qq.com/ifzqgtimg/appstock/app/newfqkline/get"
     params = {
         "_var": "kline_day",
-        "param": f"{SYMBOL},day,2010-01-01,{date.today().year + 1}-12-31,640,day",
+        "param": f"{SYMBOL},day,2010-01-01,{china_today().year + 1}-12-31,640,day",
         "r": str(random.random()),
     }
     request_url = url + "?" + urllib.parse.urlencode(params)
@@ -117,7 +124,7 @@ def fetch_eastmoney_bars():
         "klt": "101",
         "fqt": "0",
         "beg": "20100101",
-        "end": f"{date.today().year + 1}1231",
+        "end": f"{china_today().year + 1}1231",
     }
     request_url = url + "?" + urllib.parse.urlencode(params)
     last_error = None
@@ -282,7 +289,7 @@ def main():
                 })
 
     latest_remote_day = max(remote)
-    today = date.today()
+    today = china_today()
     try:
         expected_sessions = expected_cn_trading_weekdays(latest_remote_day, today)
         missing_expected_sessions = len(expected_sessions)
