@@ -681,5 +681,13 @@ class CycleMonitorTests(unittest.TestCase):
             self.assertEqual(second["snapshot_count"], 2)
 
 
+    def test_update_status_distinguishes_stale_noop_from_current(self):
+        from update_cyb_data import classify_update_status
+        self.assertEqual(classify_update_status(0, 1), "stale_no_new_rows")
+        self.assertEqual(classify_update_status(0, 0), "already_current")
+        self.assertEqual(classify_update_status(3, 1), "updated")
+        self.assertEqual(classify_update_status(0, None), "calendar_unavailable")
+
+
 if __name__ == "__main__":
     unittest.main()
