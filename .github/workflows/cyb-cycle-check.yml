@@ -6,6 +6,8 @@ on:
       - 'tools/cyb_position_strategy.py'
       - 'tools/cyb_etf_execution.py'
       - 'tools/update_cyb_data.py'
+      - 'tools/cyb_freshness_gate.py'
+      - 'tests/test_cyb_freshness_gate.py'
       - 'tools/check_cyb_backup_source.py'
       - 'tools/update_forward_tracking.py'
       - 'tools/audit_cyb_drawdown.py'
