@@ -33,7 +33,7 @@
       "matched_sessions": 3648,
       "unmatched_etf_sessions": 0,
       "latest_qfq_close": 2.352,
-      "average_amount_20_sessions_cny": 12795001742.03,
+      "average_amount_20_sessions_cny": 12805938125.22,
       "strategy_cost_sensitivity": [
         {
           "total_return_pct": 231.01,
@@ -361,7 +361,7 @@
       "matched_sessions": 2528,
       "unmatched_etf_sessions": 0,
       "latest_qfq_close": 1.037,
-      "average_amount_20_sessions_cny": 2450075607.34,
+      "average_amount_20_sessions_cny": 2451379414.79,
       "strategy_cost_sensitivity": [
         {
           "total_return_pct": 34.45,
