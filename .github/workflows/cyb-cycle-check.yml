@@ -90,7 +90,7 @@ jobs:
           with open("docs/data/update_status.json", "w", encoding="utf-8") as f:
               json.dump(status, f, ensure_ascii=False, indent=2)
           with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-              out.write(f"fresh={'true' if fresh else 'false'}\\n")
+              out.write(f"fresh={'true' if fresh else 'false'}\n")
           PY
       - name: Persist freshness gate audit
         run: |
