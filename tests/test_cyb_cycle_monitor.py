@@ -681,6 +681,41 @@ class CycleMonitorTests(unittest.TestCase):
             self.assertEqual(second["snapshot_count"], 2)
 
 
+    def test_freshness_gate_allows_only_verified_current_data(self):
+        from datetime import datetime
+        from cyb_freshness_gate import evaluate_freshness
+        now = datetime(2026, 12, 18, 20, 0)
+        for status in (
+            {"freshness_status": "current", "status": "updated"},
+            {"freshness_status": "current", "status": "already_current"},
+        ):
+            decision = evaluate_freshness(status, now)
+            self.assertTrue(decision["fresh"])
+            self.assertEqual(decision["freshness_gate"], "passed")
+            self.assertEqual(decision["strategy_refresh"], "allowed")
+
+    def test_freshness_gate_blocks_stale_and_preserves_last_valid_strategy(self):
+        from datetime import datetime
+        from cyb_freshness_gate import evaluate_freshness
+        after_close = datetime(2026, 12, 18, 20, 0)
+        stale = evaluate_freshness({"freshness_status": "stale", "status": "stale_no_new_rows"}, after_close)
+        self.assertFalse(stale["fresh"])
+        self.assertEqual(stale["freshness_gate"], "blocked")
+        self.assertEqual(stale["strategy_refresh"], "skipped_preserve_last_valid")
+        self.assertEqual(stale["gate_phase"], "stale_after_close")
+        unverified = evaluate_freshness({"freshness_status": "unknown", "status": "calendar_unavailable"}, after_close)
+        self.assertFalse(unverified["fresh"])
+        self.assertEqual(unverified["strategy_refresh"], "skipped_preserve_last_valid")
+        self.assertEqual(unverified["gate_phase"], "calendar_or_source_unverified")
+
+    def test_freshness_gate_marks_preclose_stale_as_awaiting_close(self):
+        from datetime import datetime
+        from cyb_freshness_gate import evaluate_freshness
+        decision = evaluate_freshness({"freshness_status": "stale", "status": "stale_no_new_rows"}, datetime(2026, 12, 18, 16, 0))
+        self.assertFalse(decision["fresh"])
+        self.assertEqual(decision["gate_phase"], "awaiting_close")
+
+
     def test_update_status_distinguishes_stale_noop_from_current(self):
         from update_cyb_data import classify_update_status
         self.assertEqual(classify_update_status(0, 1), "stale_no_new_rows")
