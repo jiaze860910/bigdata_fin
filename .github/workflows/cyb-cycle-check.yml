@@ -73,28 +73,24 @@ jobs:
         id: freshness
         run: |
           python - <<'PY'
-          import datetime, json
+          import datetime, json, os
           from zoneinfo import ZoneInfo
+          from tools.cyb_freshness_gate import evaluate_freshness
           status = json.load(open("docs/data/update_status.json", encoding="utf-8"))
           china_now = datetime.datetime.now(ZoneInfo("Asia/Shanghai"))
-          freshness = status.get("freshness_status")
-          update_status = status.get("status")
-          missing = status.get("missing_expected_session_dates", [])
-          fresh = freshness == "current" and update_status in ("updated", "already_current")
+          decision = evaluate_freshness(status, china_now)
+          fresh = decision["fresh"]
           if fresh:
-              print(f"Freshness gate passed: {status.get('latest_source_date')} ({update_status})")
+              print(f"Freshness gate passed: {status.get('latest_source_date')} ({status.get('status')})")
           else:
-              phase = "awaiting_close" if china_now.hour < 18 else "stale_after_close" if freshness == "stale" else "calendar_or_source_unverified"
-              print(json.dumps({"gate": "blocked", "phase": phase, "china_time": china_now.isoformat(), "latest_source_date": status.get("latest_source_date"), "freshness_status": freshness, "status": update_status, "missing_expected_session_dates": missing}, ensure_ascii=False, indent=2))
+              print(json.dumps({"gate": decision["freshness_gate"], "phase": decision["gate_phase"], "china_time": china_now.isoformat(), "latest_source_date": status.get("latest_source_date"), "freshness_status": status.get("freshness_status"), "status": status.get("status"), "missing_expected_session_dates": status.get("missing_expected_session_dates", [])}, ensure_ascii=False, indent=2))
               print("Keeping last valid strategy outputs; publishing the freshness warning only.")
-          status["freshness_gate"] = "passed" if fresh else "blocked"
-          status["strategy_refresh"] = "allowed" if fresh else "skipped_preserve_last_valid"
-          status["gate_phase"] = "current" if fresh else phase
+          status.update({k: v for k, v in decision.items() if k != "fresh"})
           status["gate_checked_at"] = china_now.isoformat()
           with open("docs/data/update_status.json", "w", encoding="utf-8") as f:
               json.dump(status, f, ensure_ascii=False, indent=2)
-          with open(__import__("os").environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-              out.write(f"fresh={'true' if fresh else 'false'}\n")
+          with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
+              out.write(f"fresh={'true' if fresh else 'false'}\\n")
           PY
       - name: Persist freshness gate audit
         run: |
