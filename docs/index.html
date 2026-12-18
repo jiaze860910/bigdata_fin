@@ -407,8 +407,9 @@ fetch('./data/update_status.json?v='+Date.now()).then(r=>{if(!r.ok)throw Error('
   const calendar=a.calendar_status==='available'?'中国大陆工作日/法定节假日历可用':'交易日历不可用，无法判断应有交易日';
   const missing=Array.isArray(a.missing_expected_session_dates)?a.missing_expected_session_dates:[];
   const freshnessState=a.freshness_status==='stale'?'【交易日数据缺失】':(a.freshness_status==='current'?'【交易日数据正常】':'【交易日状态未知】');
+  const gateState=a.freshness_gate==='blocked'?'【策略刷新已暂停，保留上次有效结果】':(a.freshness_gate==='passed'?'【策略刷新许可通过】':'【策略门控状态未记录】');
   const gap=missing.length?'；缺失应有交易日：'+missing.join('、'):'；未发现已确认缺失的应有交易日';
-  put('updateStatus',freshnessState+state+'；来源最新交易日：'+latest+'；'+calendar+gap+'；检查时间：'+checked+'；'+overlap+'。');
+  put('updateStatus',freshnessState+gateState+state+'；来源最新交易日：'+latest+'；'+calendar+gap+'；检查时间：'+checked+'；'+overlap+'。');
   if(a.freshness_status!=='current')document.getElementById('updateStatus').classList.add('error');
 }).catch(e=>{put('updateStatus','来源审计文件暂不可用：'+e.message);document.getElementById('updateStatus').classList.add('error')});
 fetch('https://api.github.com/repos/jiaze860910/bigdata_fin/actions/workflows/cyb-cycle-check.yml/runs?per_page=1').then(r=>{if(!r.ok)throw Error('自动任务状态暂不可读取');return r.json()}).then(d=>{
