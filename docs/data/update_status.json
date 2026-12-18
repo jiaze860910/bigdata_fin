@@ -1,10 +1,10 @@
 {
-  "checked_at": "2026-12-18T12:54:17.196083+00:00",
+  "checked_at": "2026-12-18T12:55:16.660761+00:00",
   "symbol": "399006",
   "source": "Tencent 399006 unadjusted daily index K-line",
-  "status": "updated",
+  "status": "already_current",
   "latest_source_date": "2026-12-18",
-  "new_rows": 1,
+  "new_rows": 0,
   "overlap_sessions_checked": 23,
   "max_overlap_close_difference": 0.0,
   "close_tolerance": 0.05,
