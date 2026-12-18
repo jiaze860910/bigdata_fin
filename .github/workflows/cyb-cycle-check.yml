@@ -94,8 +94,19 @@ jobs:
           with open("docs/data/update_status.json", "w", encoding="utf-8") as f:
               json.dump(status, f, ensure_ascii=False, indent=2)
           with open(__import__("os").environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
-              out.write(f"fresh={'true' if fresh else 'false'}\\n")
+              out.write(f"fresh={'true' if fresh else 'false'}\n")
           PY
+      - name: Persist freshness gate audit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/data/update_status.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Record ChiNext freshness gate outcome"
+            git fetch origin "${GITHUB_REF_NAME}"
+            git rebase -X theirs "origin/${GITHUB_REF_NAME}"
+            git push
+          fi
       - name: Unit tests
         run: python -m unittest discover -s tests -v
       - name: Live read-only backup failover verification
