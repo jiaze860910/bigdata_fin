@@ -13,5 +13,9 @@
   "expected_sessions_since_latest": 1,
   "missing_expected_session_dates": [
     "2026-12-22"
-  ]
+  ],
+  "freshness_gate": "blocked",
+  "strategy_refresh": "skipped_preserve_last_valid",
+  "gate_phase": "awaiting_close",
+  "gate_checked_at": "2026-12-22T03:52:54.716576+08:00"
 }
