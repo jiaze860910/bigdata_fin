@@ -33,6 +33,18 @@ def china_today():
     return datetime.now(CHINA_TZ).date()
 
 
+def expected_data_cutoff_date(china_now: datetime) -> date:
+    """Latest session date that should have a completed close at this China time.
+
+    Before 18:00 China time, today's A-share close is not yet expected. This
+    also makes delayed overnight Actions runs correctly validate the previous
+    completed session instead of treating the not-yet-open current day as stale.
+    """
+    if china_now.hour < 18:
+        return china_now.date() - timedelta(days=1)
+    return china_now.date()
+
+
 def fetch_tencent_bars():
     url = "https://proxy.finance.qq.com/ifzqgtimg/appstock/app/newfqkline/get"
     params = {
@@ -289,9 +301,10 @@ def main():
                 })
 
     latest_remote_day = max(remote)
-    today = china_today()
+    china_now = datetime.now(CHINA_TZ)
+    expected_through = expected_data_cutoff_date(china_now)
     try:
-        expected_sessions = expected_cn_trading_weekdays(latest_remote_day, today)
+        expected_sessions = expected_cn_trading_weekdays(latest_remote_day, expected_through)
         missing_expected_sessions = len(expected_sessions)
         freshness_status = "stale" if missing_expected_sessions else "current"
         calendar_status = "available"
