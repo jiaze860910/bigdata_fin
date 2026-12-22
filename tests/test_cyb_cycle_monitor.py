@@ -723,6 +723,24 @@ class CycleMonitorTests(unittest.TestCase):
         self.assertEqual(classify_update_status(3, 1), "updated")
         self.assertEqual(classify_update_status(0, None), "calendar_unavailable")
 
+    def test_preclose_freshness_cutoff_uses_previous_completed_session(self):
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        from update_cyb_data import expected_data_cutoff_date
+        china = ZoneInfo("Asia/Shanghai")
+        self.assertEqual(
+            expected_data_cutoff_date(datetime(2026, 12, 23, 1, 37, tzinfo=china)).isoformat(),
+            "2026-12-22",
+        )
+        self.assertEqual(
+            expected_data_cutoff_date(datetime(2026, 12, 23, 17, 59, tzinfo=china)).isoformat(),
+            "2026-12-22",
+        )
+        self.assertEqual(
+            expected_data_cutoff_date(datetime(2026, 12, 23, 18, 0, tzinfo=china)).isoformat(),
+            "2026-12-23",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
