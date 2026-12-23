@@ -8,15 +8,16 @@
   "current_stage_rule": "0–30%，分三档10/20/30%建仓；反弹达到20%时转入60%",
   "latest_post_confirmation_drawdown_pct": null,
   "strategy": {
-    "total_return_pct": 178.41,
-    "cagr_pct": 6.63,
-    "max_drawdown_pct": 45.06,
+    "total_return_pct": 160.65,
+    "cagr_pct": 6.19,
+    "max_drawdown_pct": 45.79,
     "average_exposure_pct": 54.67,
     "position_change_count": 436,
     "one_way_turnover_pct": 6590.0,
-    "ending_equity": 2.7841,
-    "one_way_cost_bps": 0.0
+    "ending_equity": 2.6065,
+    "one_way_cost_bps": 10
   },
+  "headline_cost_basis": "单边10bp；主指标与成本敏感性中的10bp情景保持一致",
   "buy_and_hold_100pct": {
     "total_return_pct": 128.86,
     "cagr_pct": 5.32,
