@@ -1,9 +1,9 @@
 {
   "version": "V1.0",
   "data_start": "2010-06-01",
-  "data_end": "2026-12-22",
-  "trading_days": 4022,
-  "latest_close": 2284.84,
+  "data_end": "2026-12-23",
+  "trading_days": 4023,
+  "latest_close": 2227.33,
   "state": "深跌跟踪",
   "cycle_no": 6,
   "rebound_no": 13,
@@ -235,5 +235,5 @@
   ],
   "next_trigger": "收盘价较候选谷底上涨20%",
   "data_note": "仅使用输入CSV中的创业板指数日线收盘价；不使用成分股数据，不预测指数点位，不自动补齐缺失交易日。",
-  "generated_at": "2026-12-22T20:55:28.253827+00:00"
+  "generated_at": "2026-12-23T17:28:51.522701+00:00"
 }

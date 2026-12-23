@@ -217,8 +217,47 @@
           "message": "当前分歧方案：B；实验值仅供前瞻比较，不改变正式目标仓位"
         }
       ]
+    },
+    {
+      "date": "2026-12-23",
+      "cycle_state": "深跌跟踪",
+      "target_position_pct": 10.0,
+      "strategy_total_return_pct": 178.41,
+      "strategy_max_drawdown_pct": 45.06,
+      "strategy_cagr_pct": 6.63,
+      "average_exposure_pct": 54.67,
+      "one_way_turnover_pct": 6590.0,
+      "return_10bp_pct": 160.65,
+      "latest_3y_window": {
+        "window": "2024-2026",
+        "start": "2024-01-02",
+        "end": "2026-12-23",
+        "trading_days": 721,
+        "total_return_pct": 34.95,
+        "cagr_pct": 11.04,
+        "max_drawdown_pct": 22.3,
+        "average_exposure_pct": 65.5,
+        "position_change_count": 115,
+        "one_way_turnover_pct": 1700.0,
+        "cost_bps": 10
+      },
+      "position_stability": {
+        "A_formal_pct": 10.0,
+        "B_confirm_2d_pct": 10.0,
+        "C_buffer_pct": 10.0,
+        "divergent_scenarios_vs_formal": [],
+        "max_gap_pct_points": 0.0,
+        "formal_rule_changed": false
+      },
+      "alerts": [
+        {
+          "level": "观察",
+          "type": "实验档位与正式规则分歧变化",
+          "message": "当前分歧方案：无；实验值仅供前瞻比较，不改变正式目标仓位"
+        }
+      ]
     }
   ],
-  "latest_date": "2026-12-22",
-  "snapshot_count": 6
+  "latest_date": "2026-12-23",
+  "snapshot_count": 7
 }
