@@ -201,6 +201,25 @@ def validate(rows):
     for d in durations:
         duration_by_stage[str(d["stage"])].append(d["sessions"])
 
+    date_to_index = {x["date"]: i for i, x in enumerate(observations)}
+    def _add_forward_outcomes(items):
+        enriched = []
+        for item in items:
+            idx = date_to_index[item["date"]]
+            future = rows[252 + idx + 1:]
+            record = dict(item)
+            for horizon in (20, 60, 120):
+                window = future[:horizon]
+                if len(window) == horizon:
+                    changes = [(float(close) / item["close"] - 1) * 100 for _, close in window]
+                    record[f"forward_return_{horizon}d_pct"] = round(changes[-1], 2)
+                    record[f"forward_max_adverse_{horizon}d_pct"] = round(min(changes), 2)
+                else:
+                    record[f"forward_return_{horizon}d_pct"] = None
+                    record[f"forward_max_adverse_{horizon}d_pct"] = None
+            enriched.append(record)
+        return enriched
+
     def _quantile_samples(items, limit=12):
         if len(items) <= limit:
             return items
@@ -238,11 +257,11 @@ def validate(rows):
             "selection_method": "按日期顺序对完整案例序列等距抽样，最多每类12例；非随机抽样，仅用于人工核验。",
             "stage4_frozen_true_current_stricter_false": {
                 "total_cases": len(stage4_mismatch_cases),
-                "samples": _quantile_samples(stage4_mismatch_cases),
+                "samples": _add_forward_outcomes(_quantile_samples(stage4_mismatch_cases)),
             },
             "stage6_eligible_after_actual_stage3_or_4": {
                 "total_cases": len(stage6_jump_cases),
-                "samples": _quantile_samples(stage6_jump_cases),
+                "samples": _add_forward_outcomes(_quantile_samples(stage6_jump_cases)),
             },
         },
         "stage4_context_audit": {
