@@ -1,31 +1,103 @@
 #!/usr/bin/env python3
-"""创业板六阶段严格逐日历史验证；每个截面仅使用当日及之前数据。"""
+"""创业板六阶段严格逐日历史验证；每个截面仅使用当日及以前数据。"""
 from __future__ import annotations
 import json
+import statistics
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from cyb_cycle_monitor import load_rows, run
-from cyb_six_stage import identify_six_stage
+from cyb_six_stage import identify_six_stage, _sma, _weekly_closes
+
+
+def _stage_entries(observations, stage_no):
+    return [i for i, x in enumerate(observations)
+            if x["stage"] == stage_no and (i == 0 or observations[i-1]["stage"] != stage_no)]
+
+
+def _forward_stage3(rows, observations, indices):
+    records = []
+    for i in indices:
+        row = observations[i]
+        if row["trough_close"] is None or not row["trough_date"]:
+            continue
+        future = rows[252+i:]
+        rec = {"signal_date": row["date"], "trough_date": row["trough_date"],
+               "trough_close": row["trough_close"]}
+        for h in (20, 40, 60):
+            window = future[:h]
+            rec[f"new_low_within_{h}d"] = (
+                any(float(c) < float(row["trough_close"]) for _, c in window)
+                if len(window) == h else None)
+        records.append(rec)
+    return records
+
+
+def _forward_stage6(rows, observations, indices):
+    records = []
+    for i in indices:
+        row = observations[i]
+        future = rows[252+i:]
+        rec = {"signal_date": row["date"], "signal_close": row["close"]}
+        for h in (20, 40, 60):
+            window = future[:h]
+            if len(window) == h:
+                changes = [(float(c) / row["close"] - 1) * 100 for _, c in window]
+                rec[f"return_{h}d_pct"] = round(changes[-1], 2)
+                rec[f"max_adverse_excursion_{h}d_pct"] = round(min(changes), 2)
+            else:
+                rec[f"return_{h}d_pct"] = None
+                rec[f"max_adverse_excursion_{h}d_pct"] = None
+        records.append(rec)
+    return records
+
+
+def _summarize(records, fields):
+    out = {}
+    for field in fields:
+        vals = [r[field] for r in records if r.get(field) is not None]
+        out[field] = {
+            "n": len(vals),
+            "positive_or_true": sum(bool(v) for v in vals) if field.startswith("new_low") else None,
+            "rate_pct": round(sum(bool(v) for v in vals) / len(vals) * 100, 2)
+                        if vals and field.startswith("new_low") else None,
+            "mean": round(statistics.mean(vals), 2) if vals and not field.startswith("new_low") else None,
+            "median": round(statistics.median(vals), 2) if vals and not field.startswith("new_low") else None,
+        }
+    return out
 
 
 def validate(rows):
     observations = []
+    stage4_rule_audit = Counter()
     for end in range(252, len(rows) + 1):
         prefix = rows[:end]
         engine = run(prefix)
         stage = identify_six_stage(prefix, engine)
         trough = (engine.get("current", {}).get("candidate_trough") or {})
         observations.append({
-            "date": prefix[-1][0].isoformat(),
-            "close": float(prefix[-1][1]),
-            "stage": int(stage["stage_no"]),
-            "trough_date": trough.get("date"),
+            "date": prefix[-1][0].isoformat(), "close": float(prefix[-1][1]),
+            "stage": int(stage["stage_no"]), "trough_date": trough.get("date"),
             "trough_close": trough.get("close"),
         })
+
+        closes = [float(x[1]) for x in prefix]
+        weekly = _weekly_closes(prefix)
+        sma20, sma50 = _sma(closes, 20), _sma(closes, 50)
+        prev20 = _sma(closes[:-5], 20)
+        close = closes[-1]
+        # 冻结定义：收盘高于20/50日均线，且20日均线上行。
+        intended = bool(sma20 and sma50 and prev20 and close > sma20 and
+                        close > sma50 and sma20 > prev20)
+        # 当前代码的额外限制：20日均线还必须高于50日均线。
+        stricter = bool(sma20 and sma50 and prev20 and close > sma20 > sma50 and
+                        sma20 > prev20)
+        stage4_rule_audit["intended_daily_condition_true"] += int(intended)
+        stage4_rule_audit["current_stricter_condition_true"] += int(stricter)
+        stage4_rule_audit["mismatch_intended_true_but_stricter_false"] += int(intended and not stricter)
 
     counts = Counter(x["stage"] for x in observations)
     transitions = []
@@ -35,50 +107,72 @@ def validate(rows):
     durations = []
     for i, item in enumerate(transitions):
         start_idx = next(j for j, x in enumerate(observations) if x["date"] == item["date"])
-        end_date = transitions[i+1]["date"] if i+1 < len(transitions) else None
-        end_idx = next((j for j, x in enumerate(observations) if x["date"] == end_date), len(observations)) if end_date else len(observations)
-        durations.append({"stage": item["stage"], "start": item["date"], "end": end_date, "sessions": end_idx-start_idx})
+        end_idx = (next((j for j, x in enumerate(observations) if x["date"] == transitions[i+1]["date"]),
+                        len(observations)) if i+1 < len(transitions) else len(observations))
+        durations.append({"stage": item["stage"], "start": item["date"],
+                          "end": transitions[i+1]["date"] if i+1 < len(transitions) else None,
+                          "sessions": end_idx-start_idx})
 
-    def forward_audit(stage_no, horizons=(20, 40, 60)):
-        signals = [i for i, x in enumerate(observations) if x["stage"] == stage_no and (i == 0 or observations[i-1]["stage"] != stage_no)]
-        results = []
-        for i in signals:
-            row = observations[i]
-            future = rows[252+i:]
-            if stage_no == 3:
-                if row["trough_close"] is None:
-                    continue
-                record = {"signal_date": row["date"], "trough_date": row["trough_date"], "trough_close": row["trough_close"]}
-                for h in horizons:
-                    window = future[:h]
-                    record[f"new_low_within_{h}d"] = any(c < float(row["trough_close"]) for _, c in window) if len(window) == h else None
-            else:
-                record = {"signal_date": row["date"], "signal_close": row["close"]}
-                for h in horizons:
-                    window = future[:h]
-                    if len(window) == h:
-                        closes = [float(c) for _, c in window]
-                        record[f"return_{h}d_pct"] = round((closes[-1]/row["close"]-1)*100, 2)
-                        record[f"max_drawdown_{h}d_pct"] = round((min(closes)/row["close"]-1)*100, 2)
-                    else:
-                        record[f"return_{h}d_pct"] = None
-                        record[f"max_drawdown_{h}d_pct"] = None
-            results.append(record)
-        return results
+    stage3_entries = _stage_entries(observations, 3)
+    # 同一候选谷底只计首次阶段3进入，避免重复信号夸大样本量。
+    unique_stage3 = []
+    seen_troughs = set()
+    for i in stage3_entries:
+        td = observations[i]["trough_date"]
+        if td and td not in seen_troughs:
+            unique_stage3.append(i)
+            seen_troughs.add(td)
+
+    stage6_entries = _stage_entries(observations, 6)
+    transition_pairs = Counter(
+        f'{transitions[i]["stage"]}->{transitions[i+1]["stage"]}'
+        for i in range(len(transitions)-1))
+    stage6_exits = Counter(
+        str(transitions[i+1]["stage"])
+        for i in range(len(transitions)-1) if transitions[i]["stage"] == 6)
+
+    raw_stage3 = _forward_stage3(rows, observations, stage3_entries)
+    unique_stage3_records = _forward_stage3(rows, observations, unique_stage3)
+    stage6_records = _forward_stage6(rows, observations, stage6_entries)
+
+    duration_by_stage = defaultdict(list)
+    for d in durations:
+        duration_by_stage[str(d["stage"])].append(d["sessions"])
 
     return {
-        "validation_version": "walk-forward-v1",
-        "method": "逐交易日截断历史数据；每个日期仅使用当日及之前的日线收盘价；原周期引擎与六阶段规则均按当日重新计算。",
-        "data_start": rows[0][0].isoformat(),
-        "data_end": rows[-1][0].isoformat(),
-        "trading_days": len(rows),
-        "evaluated_days": len(observations),
+        "validation_version": "walk-forward-v2",
+        "method": "逐交易日截断历史数据；每个日期仅使用当日及之前的收盘价；原周期引擎与六阶段规则按当日重算。",
+        "data_start": rows[0][0].isoformat(), "data_end": rows[-1][0].isoformat(),
+        "trading_days": len(rows), "evaluated_days": len(observations),
+        "evaluation_start": observations[0]["date"] if observations else None,
+        "stage1_scope_note": "六阶段函数要求至少252个交易日；因此最早251个交易日未被阶段分类。阶段1天数为评估区间内的观察值，不代表完整历史阶段1不存在。",
         "stage_day_counts": {str(k): counts.get(k, 0) for k in range(1, 7)},
-        "stage_transitions": transitions,
         "stage_durations": durations,
-        "stage3_entry_forward_audit": forward_audit(3),
-        "stage6_entry_forward_audit": forward_audit(6),
-        "caveat": "这是规则的历史识别稳定性审计，不是收益回测或未来预测；破位/收益统计仅对完整未来观察窗口报告。",
+        "stage_duration_summary": {
+            str(k): {"segments": len(v), "median_sessions": round(statistics.median(v), 2),
+                     "one_to_three_session_segments": sum(1 for n in v if n <= 3)}
+            for k, v in sorted(duration_by_stage.items())},
+        "transition_pair_counts": dict(sorted(transition_pairs.items())),
+        "stage6_exit_stage_counts": dict(sorted(stage6_exits.items())),
+        "stage3_signal_deduplication": {
+            "raw_stage3_entries": len(stage3_entries),
+            "unique_candidate_troughs": len(unique_stage3),
+            "raw_forward_audit": raw_stage3,
+            "unique_trough_forward_audit": unique_stage3_records,
+            "unique_trough_summary": _summarize(
+                unique_stage3_records, [f"new_low_within_{h}d" for h in (20, 40, 60)]),
+        },
+        "stage6_entry_forward_audit": stage6_records,
+        "stage6_forward_summary": _summarize(
+            stage6_records, [f"return_{h}d_pct" for h in (20, 40, 60)] +
+                            [f"max_adverse_excursion_{h}d_pct" for h in (20, 40, 60)]),
+        "stage4_frozen_rule_audit": {
+            "frozen_definition": "收盘价高于20日及50日均线，且20日均线上行。",
+            "current_code_extra_condition": "20日均线必须高于50日均线。",
+            "daily_condition_counts": dict(stage4_rule_audit),
+            "note": "仅审计条件差异，不更改六阶段识别规则。"
+        },
+        "caveat": "历史识别稳定性审计，不是收益回测或未来预测；阶段3唯一谷底统计按候选谷底日期去重；未来窗口不完整的记录不计入统计。",
     }
 
 
