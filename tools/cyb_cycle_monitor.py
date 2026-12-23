@@ -241,7 +241,7 @@ def run(rows, include_history=False):
 
 def main():
     path = Path(sys.argv[1]) if len(sys.argv) > 1 else DEFAULT_CSV
-    print(json.dumps(run(load_rows(path)), ensure_ascii=False, indent=2))
+    rows = load_rows(path)\n    result = run(rows)\n    from cyb_six_stage import identify_six_stage\n    result["six_stage"] = identify_six_stage(rows, result)\n    print(json.dumps(result, ensure_ascii=False, indent=2))
 
 
 if __name__ == "__main__":
