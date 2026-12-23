@@ -2,7 +2,7 @@ name: ChiNext cycle monitor validation
 on:
   push:
     paths:
-      - 'tools/cyb_cycle_monitor.py'
+      - 'tools/cyb_cycle_monitor.py'\n      - 'tools/cyb_six_stage.py'\n      - 'tests/test_cyb_six_stage.py'
       - 'tools/cyb_position_strategy.py'
       - 'tools/cyb_etf_execution.py'
       - 'tools/update_cyb_data.py'
