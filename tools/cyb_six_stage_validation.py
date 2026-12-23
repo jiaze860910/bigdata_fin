@@ -78,6 +78,8 @@ def validate(rows):
     sequential_stage6_audit = Counter()
     sequential_stage6_seen_stage5 = False
     previous_actual_stage = None
+    stage4_mismatch_cases = []
+    stage6_jump_cases = []
     for end in range(252, len(rows) + 1):
         prefix = rows[:end]
         engine = run(prefix)
@@ -104,6 +106,13 @@ def validate(rows):
         stage4_rule_audit["intended_daily_condition_true"] += int(intended)
         stage4_rule_audit["current_stricter_condition_true"] += int(stricter)
         stage4_rule_audit["mismatch_intended_true_but_stricter_false"] += int(intended and not stricter)
+        if intended and not stricter:
+            stage4_mismatch_cases.append({
+                "date": prefix[-1][0].isoformat(), "close": round(close, 3),
+                "sma20": round(sma20, 3), "sma50": round(sma50, 3),
+                "sma20_prev5": round(prev20, 3), "engine_state": engine.get("state"),
+                "actual_stage": stage_no,
+            })
 
         engine_state = engine.get("state")
         stage4_context_audit["frozen_condition_and_rebound_state"] += int(
@@ -122,6 +131,16 @@ def validate(rows):
         stage5_eligible = bool(ev.get("weekly_trend_up") and engine_state == "确认后跟踪")
         if stage6_eligible:
             stage6_entry_audit["stage6_condition_days"] += 1
+            if previous_actual_stage in (3, 4):
+                stage6_jump_cases.append({
+                    "date": prefix[-1][0].isoformat(), "close": round(close, 3),
+                    "previous_actual_stage": previous_actual_stage, "actual_stage": stage_no,
+                    "engine_state": engine_state,
+                    "weekly_close": round(weekly[-1], 3),
+                    "weekly_sma10": round(_sma(weekly, 10), 3),
+                    "weekly_sma20": round(_sma(weekly, 20), 3),
+                    "prior_26_week_high": round(max(weekly[-27:-1]), 3) if len(weekly) >= 27 else None,
+                })
             if previous_actual_stage in (3, 4):
                 stage6_entry_audit["eligible_after_stage3_or_4"] += 1
             if previous_actual_stage == 5:
@@ -182,6 +201,12 @@ def validate(rows):
     for d in durations:
         duration_by_stage[str(d["stage"])].append(d["sessions"])
 
+    def _quantile_samples(items, limit=12):
+        if len(items) <= limit:
+            return items
+        indexes = sorted(set(round(i * (len(items) - 1) / (limit - 1)) for i in range(limit)))
+        return [items[i] for i in indexes]
+
     return {
         "validation_version": "walk-forward-v2",
         "method": "逐交易日截断历史数据；每个日期仅使用当日及之前的收盘价；原周期引擎与六阶段规则按当日重算。",
@@ -209,6 +234,17 @@ def validate(rows):
         "stage6_forward_summary": _summarize(
             stage6_records, [f"return_{h}d_pct" for h in (20, 40, 60)] +
                             [f"max_adverse_excursion_{h}d_pct" for h in (20, 40, 60)]),
+        "representative_case_samples": {
+            "selection_method": "按日期顺序对完整案例序列等距抽样，最多每类12例；非随机抽样，仅用于人工核验。",
+            "stage4_frozen_true_current_stricter_false": {
+                "total_cases": len(stage4_mismatch_cases),
+                "samples": _quantile_samples(stage4_mismatch_cases),
+            },
+            "stage6_eligible_after_actual_stage3_or_4": {
+                "total_cases": len(stage6_jump_cases),
+                "samples": _quantile_samples(stage6_jump_cases),
+            },
+        },
         "stage4_context_audit": {
             "counts": dict(stage4_context_audit),
             "note": "进一步区分均线冻结条件、周期引擎状态与实际阶段结果；条件满足不代表一定应进入阶段4。"
