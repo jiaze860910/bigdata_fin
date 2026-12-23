@@ -15,7 +15,24 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 .advice-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.advice-stage{border:1px solid var(--line);border-radius:11px;padding:13px;background:#101a2d}.advice-stage.active{border:2px solid var(--amber);background:#30291c;box-shadow:0 0 0 1px #ffc66d22}.advice-stage h3{font-size:14px;margin:0 0 8px}.advice-stage p{font-size:12px;color:var(--muted);margin:6px 0}.advice-stage .allocation{font-size:20px;font-weight:750;color:var(--amber);margin:5px 0}.advice-current{padding:12px 14px;border-left:3px solid var(--blue);background:#17243a;border-radius:8px;margin:10px 0 14px}.advice-note{font-size:12px;color:var(--muted);margin-top:12px}@media(max-width:900px){.advice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.advice-grid{grid-template-columns:1fr}}
 .notice{border-left:3px solid var(--amber);padding:12px 14px;background:#2a2419;border-radius:8px;color:#f6d9a7;margin-top:16px}.bar{height:9px;background:#26334d;border-radius:20px;overflow:hidden;margin:12px 0}.bar>i{display:block;height:100%;background:var(--green);width:0}.footer{margin:24px 0;color:var(--muted);font-size:12px}.error{color:var(--red)}a{color:var(--blue)}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.twocol{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.stage{min-height:0;padding:12px}.stage:not(:last-child):after{content:"↓";right:15px;top:auto;bottom:-18px}.explain-grid{grid-template-columns:1fr}.value{font-size:23px}}
-.sixflow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.sixstage{border:1px solid var(--line);border-radius:10px;padding:11px 9px;background:#101a2d;min-height:112px}.sixstage b{display:block;font-size:13px;margin:6px 0}.sixstage small{color:var(--muted);font-size:11px;line-height:1.45}.sixstage .num{display:inline-flex;width:25px;height:25px;align-items:center;justify-content:center;border-radius:7px;background:#252b36;color:#dce5f5;font-weight:700}.sixstage.done{border-color:#476b83}.sixstage.active{border:2px solid var(--amber);background:#30291c}.sixstage.active .num{background:#95661b;color:white}@media(max-width:900px){.sixflow{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:520px){.sixflow{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head><body><main>
+.sixflow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.sixstage{border:1px solid var(--line);border-radius:10px;padding:11px 9px;background:#101a2d;min-height:112px}.sixstage b{display:block;font-size:13px;margin:6px 0}.sixstage small{color:var(--muted);font-size:11px;line-height:1.45}.sixstage .num{display:inline-flex;width:25px;height:25px;align-items:center;justify-content:center;border-radius:7px;background:#252b36;color:#dce5f5;font-weight:700}.sixstage.done{border-color:#476b83}.sixstage.active{border:2px solid var(--amber);background:#30291c}.sixstage.active .num{background:#95661b;color:white}@media(max-width:900px){.sixflow{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:520px){.sixflow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* 首页信息层级：研究内容折叠收纳，原有图表和脚本ID保持不变 */
+.research-center { margin-top: 14px; }
+.research-center > summary {
+ cursor:pointer; list-style:none; display:flex; align-items:center;
+ justify-content:space-between; gap:12px; font-weight:700; padding:4px 0;
+}
+.research-center > summary::-webkit-details-marker { display:none; }
+.research-center > summary::after { content:"＋"; font-size:18px; opacity:.75; }
+.research-center[open] > summary::after { content:"－"; }
+.research-center > summary small { font-weight:400; opacity:.68; text-align:right; }
+.research-center-body { padding-top:12px; }
+.research-center-body > section { margin-top:12px; }
+@media (max-width:640px) {
+ .research-center > summary { align-items:flex-start; flex-direction:column; gap:4px; }
+ .research-center > summary small { text-align:left; }
+}
+</style></head><body><main>
 <div class="top"><div><h1>创业板指数周期监测</h1><div class="sub">创业板指（399006）｜用历史日线收盘价识别大幅下跌后的修复与新周期｜规则版本 V1.0</div></div><div class="tag" id="freshness">正在读取回放数据…</div></div>
 <section class="card section"><h2>数据更新与来源审计</h2>
 <p class="section-intro">同时检查数据源最近交易日与自动更新任务状态。数据源没有新交易日，不等于更新失败；若自动任务失败，会在这里明确提示。</p>
@@ -69,6 +86,9 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <div class="advice-note">这是规则化示例，不是确定买卖指令。仓位按个人可投资资产组合中创业板相关资产占比计算。下方另列2/5/10/20个基点的单边交易成本压力测试；现金收益未计入，税费及ETF跟踪误差未单独建模。历史结果不能保证未来表现。</div>
 </section>
 
+<details class="research-center card section" id="researchCenter">
+<summary><span>研究中心｜历史回测、规则验证与风险审计</span><small>默认收起；不影响数据计算与原有图表</small></summary>
+<div class="research-center-body">
 <section class="card section"><h2>仓位生命周期｜满仓与减仓监控</h2>
 <p class="section-intro">独立展示当前建仓进度、满仓门槛和满仓后的减仓阶梯。只读取现有周期数据与冻结策略，不改变任何计算规则。</p>
 <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0">
@@ -236,12 +256,17 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <div class="explain"><b>75%恢复</b><p>从回撤低点到反弹高点的区间，收复其中75%。这是观察标记，不单独构成正式确认。</p></div>
 <div class="explain"><b>正式确认</b><p>回撤修复后，收盘价重新高于原反弹最高收盘价，才记录为正式确认。</p></div>
 <div class="explain"><b>新周期启动</b><p>正式确认后，若收盘价较确认后的最高收盘回撤20%，系统启动下一轮深跌跟踪。</p></div>
-</div></section>
+</div></section></div>
+</details>
+
 
 <section class="card section"><h2>下一步看什么？</h2><div id="trigger">—</div><p class="section-intro" style="margin:9px 0 0">建议先看“当前阶段”，再看“关键位置”，最后看下一触发条件。没有触发条件时，不把阶段变化提前当成已经发生。</p></section>
 <div class="notice" id="warning">口径提示：显示的是最近一次成功回放的数据，不是实时行情；如数据日期滞后，请先检查自动更新任务。</div>
 <div class="footer">数据范围：<span id="range">—</span>｜数据文件：real_data/01_指数数据/cyb_index_daily.csv<br>规则摘要：252交易日回撤20% → 谷底反弹20% → 反弹高点回撤10% → 观察75%恢复 → 突破反弹高点确认 → 确认后回撤20%开启新周期。<br><span id="updated"></span> · <a href="https://github.com/jiaze860910/bigdata_fin">查看项目仓库</a></div>
 </main>
+<details class="research-center card section" id="executionResearch">
+<summary><span>执行与前瞻｜策略跟踪、ETF映射与交易审计</span><small>默认收起；保留全部原始数据和功能</small></summary>
+<div class="research-center-body">
 <section class="card section"><h2>冻结策略前瞻跟踪记录</h2>
 <p class="section-intro">从本次上线起逐交易日保存快照；同一交易日重复运行只更新当日记录。历史快照不用于调参，仅观察策略在新行情中的实际表现。</p>
 <div class="kv"><span>已记录交易日</span><b id="forwardCount">读取中…</b></div>
@@ -277,7 +302,9 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <div id="etfCapacityDecision" class="muted">资金容量决策表加载中…</div>
 <div class="advice-note">适配标签按历史P95单日容量分级：资金规模≤0.5%容量为“较稳妥”；0.5%–1%容量为“观察区”；1%–2%容量为“需谨慎评估”；超过2%容量为“流动性压力较高”。这是日成交额筛查，不代表实际成交保证。</div>
 <div class="advice-note" id="etfAuditNote">ETF审计说明加载中…</div>
-</section>
+</section></div>
+</details>
+
 
 <script>
 const DATA_URL='./data/latest.json';
