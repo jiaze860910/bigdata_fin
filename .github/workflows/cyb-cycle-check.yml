@@ -4,6 +4,7 @@ on:
     paths:
       - 'tools/cyb_cycle_monitor.py'
       - 'tools/cyb_six_stage.py'
+      - 'tools/cyb_six_stage_validation.py'
       - 'tests/test_cyb_six_stage.py'
       - 'tools/cyb_position_strategy.py'
       - 'tools/cyb_etf_execution.py'
@@ -109,6 +110,14 @@ jobs:
           fi
       - name: Unit tests
         run: python -m unittest discover -s tests -v
+      - name: Walk-forward six-stage historical validation
+        run: python tools/cyb_six_stage_validation.py > six_stage_validation.json
+      - name: Upload six-stage validation report
+        uses: actions/upload-artifact@v4
+        with:
+          name: cyb-six-stage-walk-forward-validation
+          path: six_stage_validation.json
+          retention-days: 90
       - name: Live read-only backup failover verification
         # Backup health is advisory when the primary source is current.
         # A temporary third-party outage must not block historical replay or Pages deployment.
