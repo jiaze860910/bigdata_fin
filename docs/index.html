@@ -15,7 +15,7 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 .advice-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}.advice-stage{border:1px solid var(--line);border-radius:11px;padding:13px;background:#101a2d}.advice-stage.active{border:2px solid var(--amber);background:#30291c;box-shadow:0 0 0 1px #ffc66d22}.advice-stage h3{font-size:14px;margin:0 0 8px}.advice-stage p{font-size:12px;color:var(--muted);margin:6px 0}.advice-stage .allocation{font-size:20px;font-weight:750;color:var(--amber);margin:5px 0}.advice-current{padding:12px 14px;border-left:3px solid var(--blue);background:#17243a;border-radius:8px;margin:10px 0 14px}.advice-note{font-size:12px;color:var(--muted);margin-top:12px}@media(max-width:900px){.advice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.advice-grid{grid-template-columns:1fr}}
 .notice{border-left:3px solid var(--amber);padding:12px 14px;background:#2a2419;border-radius:8px;color:#f6d9a7;margin-top:16px}.bar{height:9px;background:#26334d;border-radius:20px;overflow:hidden;margin:12px 0}.bar>i{display:block;height:100%;background:var(--green);width:0}.footer{margin:24px 0;color:var(--muted);font-size:12px}.error{color:var(--red)}a{color:var(--blue)}
 @media(max-width:800px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.twocol{grid-template-columns:1fr}.flow{grid-template-columns:1fr}.stage{min-height:0;padding:12px}.stage:not(:last-child):after{content:"↓";right:15px;top:auto;bottom:-18px}.explain-grid{grid-template-columns:1fr}.value{font-size:23px}}
-</style></head><body><main>
+.sixflow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px}.sixstage{border:1px solid var(--line);border-radius:10px;padding:11px 9px;background:#101a2d;min-height:112px}.sixstage b{display:block;font-size:13px;margin:6px 0}.sixstage small{color:var(--muted);font-size:11px;line-height:1.45}.sixstage .num{display:inline-flex;width:25px;height:25px;align-items:center;justify-content:center;border-radius:7px;background:#252b36;color:#dce5f5;font-weight:700}.sixstage.done{border-color:#476b83}.sixstage.active{border:2px solid var(--amber);background:#30291c}.sixstage.active .num{background:#95661b;color:white}@media(max-width:900px){.sixflow{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(max-width:520px){.sixflow{grid-template-columns:repeat(2,minmax(0,1fr))}}</style></head><body><main>
 <div class="top"><div><h1>创业板指数周期监测</h1><div class="sub">创业板指（399006）｜用历史日线收盘价识别大幅下跌后的修复与新周期｜规则版本 V1.0</div></div><div class="tag" id="freshness">正在读取回放数据…</div></div>
 <section class="card section"><h2>数据更新与来源审计</h2>
 <p class="section-intro">同时检查数据源最近交易日与自动更新任务状态。数据源没有新交易日，不等于更新失败；若自动任务失败，会在这里明确提示。</p>
@@ -32,6 +32,17 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <div class="card"><div class="label">最近正式确认</div><div class="value" id="confirm">—</div><div class="muted">突破原反弹高点才算正式确认</div></div>
 <div class="card"><div class="label">确认后最高收盘</div><div class="value" id="high">—</div><div class="muted" id="highdate">日期：—</div></div>
 </div>
+
+<section class="card section" id="sixStagePanel">
+<h2>六阶段周期定位</h2>
+<p class="section-intro">独立市场状态识别层：深度下跌 → 底部候选区 → 底部构筑 → 初步反转 → 周线趋势反转 → 牛市主升浪。不会改变正式仓位策略A。</p>
+<div id="sixStageFlow" class="sixflow"><div class="muted">等待六阶段回放数据…</div></div>
+<div class="explain-grid" style="margin-top:12px">
+ <div class="explain"><b>当前阶段判断依据</b><p id="sixStageReason">—</p></div>
+ <div class="explain"><b>下一阶段</b><p id="sixStageNext">—</p></div>
+</div>
+<div class="muted" id="sixStageAudit" style="font-size:12px;margin-top:10px">六阶段规则版本：V1.0｜研究模块</div>
+</section>
 
 <section class="card section"><h2>创业板周期路线图</h2><p class="section-intro">按规则从左到右推进；绿色边框代表当前所处阶段。阶段变化由收盘价触发，不是人工主观判断。</p>
 <div class="flow" id="cycleFlow">
@@ -382,7 +393,7 @@ put('strategyAudit','回放区间：'+s.data_start+' 至 '+s.data_end+'，共 '+
 
 fetch(DATA_URL+'?v='+Date.now()).then(r=>{if(!r.ok)throw Error('尚无自动生成的回放数据');return r.json()}).then(d=>{
 put('close',fmt(d.latest_close));put('asof','数据日期：'+d.data_end);put('state',d.state);put('cycle','周期编号：'+d.cycle_no);
-put('confirm',d.current.confirmation_date||'—');put('high',d.current.post_confirmation_high?fmt(d.current.post_confirmation_high.close):'—');put('highdate','日期：'+(d.current.post_confirmation_high?.date||'—'));
+if(d.six_stage){const ss=d.six_stage;const defs=ss.stage_definitions||[];const flow=document.getElementById('sixStageFlow');if(flow){flow.innerHTML=defs.map(x=>'<div class="sixstage '+(x.stage===ss.stage_no?'active':(x.stage<ss.stage_no?'done':''))+'"><span class="num">'+x.stage+'</span><b>'+x.name+'</b><small>'+x.description+'</small>'+(x.stage===ss.stage_no?'<small style="color:var(--amber);font-weight:700">当前阶段</small>':'')+'</div>').join('');}put('sixStageReason',(ss.reasons||[]).join('；'));put('sixStageNext',ss.next_stage||'已到第六阶段；继续监测趋势持续性');put('sixStageAudit','六阶段 V'+ss.version+'｜数据截至 '+ss.data_end+'｜'+ss.status+'｜'+ss.method+' '+ss.caveat);}else{put('sixStageReason','当前回放数据尚未包含六阶段字段；请等待新版本工作流完成。');}put('confirm',d.current.confirmation_date||'—');put('high',d.current.post_confirmation_high?fmt(d.current.post_confirmation_high.close):'—');put('highdate','日期：'+(d.current.post_confirmation_high?.date||'—'));
 put('rebounds',d.rebound_no);put('confirmed',d.confirmed_count);put('failed',d.failed_count);put('recovery',d.recovery75_count);put('days',d.trading_days);put('range',d.data_start+' 至 '+d.data_end);markStage(d.state);markAdviceStage(d.state);
 const h=d.current.post_confirmation_high,t=d.current.candidate_trough;
 if(d.state==='深跌跟踪'&&t){const line=Number((t.close*1.2).toFixed(3));const distance=Number((line-d.latest_close).toFixed(3));const rise=Number(((line/d.latest_close-1)*100).toFixed(2));const rebound=Number(((d.latest_close/t.close-1)*100).toFixed(2));const progress=Math.max(0,Math.min(100,rebound/20*100));put('label1','当前候选谷底');put('label2','谷底上涨20%的触发价');put('label3','距触发价点数');put('label4','还需上涨');put('label5','谷底反弹幅度 / 阈值进度');put('confirmdate',fmt(t.close)+'（'+t.date+'）');put('trackhigh',fmt(line));put('triggerline',fmt(distance)+' 点');put('distance',pct(rise));put('drawdown',pct(rebound)+' / '+progress.toFixed(1)+'%');document.getElementById('progress').style.width=progress+'%';put('progressNote','当前反弹幅度占20%触发阈值的比例；达到100%时转入“超跌反弹”。');}
