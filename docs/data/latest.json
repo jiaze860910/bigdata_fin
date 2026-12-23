@@ -235,5 +235,72 @@
   ],
   "next_trigger": "收盘价较候选谷底上涨20%",
   "data_note": "仅使用输入CSV中的创业板指数日线收盘价；不使用成分股数据，不预测指数点位，不自动补齐缺失交易日。",
-  "generated_at": "2026-12-23T17:28:51.522701+00:00"
+  "six_stage": {
+    "version": "V1.0",
+    "model": "创业板六阶段周期定位",
+    "data_end": "2026-12-23",
+    "latest_close": 2227.33,
+    "stage_no": 3,
+    "stage_name": "底部构筑",
+    "stage_description": "候选低点稳定，底部结构逐步形成",
+    "next_stage": "初步反转",
+    "status": "结构确认中",
+    "reasons": [
+      "候选谷底尚未满足原周期引擎的20%反弹确认",
+      "候选谷底后至少20个交易日未创新低，且近20日区间未扩大"
+    ],
+    "evidence": {
+      "close": 2227.33,
+      "sma20": 2356.939,
+      "sma50": 2438.952,
+      "daily_trend_up": false,
+      "weekly_close": 2227.33,
+      "weekly_sma10": 2388.19,
+      "weekly_sma20": 2834.97,
+      "weekly_trend_up": false,
+      "prior_26_week_high": 4194.21,
+      "weekly_breakout_26w": false,
+      "weekly_observations": 849,
+      "candidate_trough_date": "2026-11-25",
+      "candidate_trough_close": 2183.58,
+      "sessions_since_candidate_trough": 20,
+      "last_20_sessions_no_new_low": true,
+      "last_20_range_not_wider_than_prior_20": true
+    },
+    "stage_definitions": [
+      {
+        "stage": 1,
+        "name": "深度下跌",
+        "description": "前期主要下跌阶段"
+      },
+      {
+        "stage": 2,
+        "name": "底部候选区",
+        "description": "出现候选低点，底部尚未确认"
+      },
+      {
+        "stage": 3,
+        "name": "底部构筑",
+        "description": "候选低点稳定，底部结构逐步形成"
+      },
+      {
+        "stage": 4,
+        "name": "初步反转",
+        "description": "日线趋势转强，仍需周线确认"
+      },
+      {
+        "stage": 5,
+        "name": "周线趋势反转",
+        "description": "周线中期趋势得到确认"
+      },
+      {
+        "stage": 6,
+        "name": "牛市主升浪",
+        "description": "周线多头趋势及突破结构成立"
+      }
+    ],
+    "method": "日线/周线收盘价识别；周线取每周最后一个实际交易日。阶段3需候选谷底后至少20个交易日未创新低且近20日区间不扩大；阶段6需周线多头结构并突破此前26周最高收盘。",
+    "caveat": "六阶段仅作市场状态识别，不改变正式仓位策略A；新增阶段规则需历史回放验收后再冻结。"
+  },
+  "generated_at": "2026-12-23T23:40:36.081366+00:00"
 }
