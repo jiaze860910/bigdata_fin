@@ -38,6 +38,7 @@ def identify_six_stage(rows, engine_result):
     sma20, sma50 = _sma(closes, 20), _sma(closes, 50)
     sma20_prev5 = _sma(closes[:-5], 20)
     close = closes[-1]
+    sma20_flat_or_rising = bool(sma20 and sma20_prev5 and sma20 >= sma20_prev5)
     daily_up = bool(sma20 and sma50 and sma20_prev5 and close > sma20 > sma50 and sma20 > sma20_prev5)
     ws10, ws20 = _sma(weekly, 10), _sma(weekly, 20)
     ws10_prev4 = _sma(weekly[:-4], 10)
@@ -46,7 +47,7 @@ def identify_six_stage(rows, engine_result):
     breakout26 = bool(weekly_up and prior26 and weekly[-1] > prior26)
     evidence.update({
         "close": round(close, 3), "sma20": round(sma20, 3) if sma20 else None,
-        "sma50": round(sma50, 3) if sma50 else None, "daily_trend_up": daily_up,
+        "sma50": round(sma50, 3) if sma50 else None, "sma20_flat_or_rising": sma20_flat_or_rising, "daily_trend_up": daily_up,
         "weekly_close": round(weekly[-1], 3), "weekly_sma10": round(ws10, 3) if ws10 else None,
         "weekly_sma20": round(ws20, 3) if ws20 else None, "weekly_trend_up": weekly_up,
         "prior_26_week_high": round(prior26, 3) if prior26 else None,
@@ -79,11 +80,11 @@ def identify_six_stage(rows, engine_result):
                 "sessions_since_candidate_trough": sessions, "last_20_sessions_no_new_low": no_new_low,
                 "last_20_range_not_wider_than_prior_20": range_not_wider,
             })
-            if sessions >= 20 and no_new_low and range_not_wider:
+            if sessions >= 20 and no_new_low and range_not_wider and sma20_flat_or_rising:
                 stage = 3
                 reasons.append("候选谷底后至少20个交易日未创新低，且近20日区间未扩大")
             else:
-                reasons.append("底部构筑条件未全部满足：需观察谷底稳定时间与波动收敛")
+                reasons.append("底部构筑条件未全部满足：需至少20个交易日不创新低、波动区间收敛且20日均线走平或上行")
     else:
         stage = 1
         reasons.append("尚未进入深跌跟踪周期，处于长期下跌/常态观察区")
@@ -95,6 +96,6 @@ def identify_six_stage(rows, engine_result):
         "status": "规则识别" if stage in (1, 2) else "结构确认中" if stage in (3, 4) else "趋势确认",
         "reasons": reasons, "evidence": evidence,
         "stage_definitions": [{"stage": i+1, "name": n, "description": d} for i,(n,d) in enumerate(STAGES)],
-        "method": "日线/周线收盘价识别；周线取每周最后一个实际交易日。阶段3需候选谷底后至少20个交易日未创新低且近20日区间不扩大；阶段6需周线多头结构并突破此前26周最高收盘。",
+        "method": "日线/周线收盘价识别；周线取每周最后一个实际交易日。阶段3需候选谷底后至少20个交易日未创新低、近20日区间不扩大且20日均线走平或上行；阶段6需周线多头结构并突破此前26周最高收盘。",
         "caveat": "六阶段仅作市场状态识别，不改变正式仓位策略A；新增阶段规则需历史回放验收后再冻结。"
     }
