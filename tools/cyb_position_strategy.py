@@ -1034,7 +1034,8 @@ def run_strategy(rows):
     history = cycle["daily_history"]
     closes = [x["close"] for x in history]
     positions = [target_position(x) for x in history]
-    strategy_stats = portfolio_metrics(closes, positions)
+    # Dashboard headline uses the project standard one-way 10bp cost assumption.
+    strategy_stats = portfolio_metrics(closes, positions, one_way_cost_bps=10)
     buy_hold = portfolio_metrics(closes, [1.0] * len(closes))
     cost_sensitivity = [portfolio_metrics(closes, positions, bps) for bps in (2, 5, 10, 20)]
     latest = history[-1]
@@ -1068,6 +1069,7 @@ def run_strategy(rows):
         }[cycle["state"]],
         "latest_post_confirmation_drawdown_pct": latest.get("post_confirmation_drawdown_pct"),
         "strategy": strategy_stats,
+        "headline_cost_basis": "单边10bp；主指标与成本敏感性中的10bp情景保持一致",
         "buy_and_hold_100pct": buy_hold,
         "cost_sensitivity": cost_sensitivity,
         "regime_analysis": regimes,
