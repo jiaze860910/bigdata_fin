@@ -82,7 +82,7 @@ def identify_six_stage(rows, engine_result):
             })
             if sessions >= 20 and no_new_low and range_not_wider and sma20_flat_or_rising:
                 stage = 3
-                reasons.append("候选谷底后至少20个交易日未创新低，且近20日区间未扩大")
+                reasons.append("候选谷底后至少20个交易日未创新低、近20日区间未扩大，且20日均线走平或上行")
             else:
                 reasons.append("底部构筑条件未全部满足：需至少20个交易日不创新低、波动区间收敛且20日均线走平或上行")
     else:
