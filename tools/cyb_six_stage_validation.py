@@ -73,10 +73,16 @@ def _summarize(records, fields):
 def validate(rows):
     observations = []
     stage4_rule_audit = Counter()
+    stage4_context_audit = Counter()
+    stage6_entry_audit = Counter()
+    sequential_stage6_audit = Counter()
+    sequential_stage6_seen_stage5 = False
+    previous_actual_stage = None
     for end in range(252, len(rows) + 1):
         prefix = rows[:end]
         engine = run(prefix)
         stage = identify_six_stage(prefix, engine)
+        stage_no = int(stage["stage_no"])
         trough = (engine.get("current", {}).get("candidate_trough") or {})
         observations.append({
             "date": prefix[-1][0].isoformat(), "close": float(prefix[-1][1]),
@@ -98,6 +104,43 @@ def validate(rows):
         stage4_rule_audit["intended_daily_condition_true"] += int(intended)
         stage4_rule_audit["current_stricter_condition_true"] += int(stricter)
         stage4_rule_audit["mismatch_intended_true_but_stricter_false"] += int(intended and not stricter)
+
+        engine_state = engine.get("state")
+        stage4_context_audit["frozen_condition_and_rebound_state"] += int(
+            intended and engine_state in ("超跌反弹", "回撤修复", "确认后跟踪"))
+        stage4_context_audit["frozen_condition_but_not_rebound_state"] += int(
+            intended and engine_state not in ("超跌反弹", "回撤修复", "确认后跟踪"))
+        stage4_context_audit["stricter_condition_and_rebound_state"] += int(
+            stricter and engine_state in ("超跌反弹", "回撤修复", "确认后跟踪"))
+        stage4_context_audit["frozen_condition_actual_stage4"] += int(intended and stage_no == 4)
+        stage4_context_audit["frozen_condition_actual_stage5_or_6"] += int(intended and stage_no in (5, 6))
+        stage4_context_audit["frozen_condition_actual_stage3_or_lower"] += int(intended and stage_no <= 3)
+
+        # 阶段6条件与阶段5条件同时成立时，比较现行即时越级与“先观察到阶段5”影子规则。
+        ev = stage.get("evidence", {})
+        stage6_eligible = bool(ev.get("weekly_trend_up") and ev.get("weekly_breakout_26w"))
+        stage5_eligible = bool(ev.get("weekly_trend_up") and engine_state == "确认后跟踪")
+        if stage6_eligible:
+            stage6_entry_audit["stage6_condition_days"] += 1
+            if previous_actual_stage in (3, 4):
+                stage6_entry_audit["eligible_after_stage3_or_4"] += 1
+            if previous_actual_stage == 5:
+                stage6_entry_audit["eligible_after_stage5"] += 1
+            if not sequential_stage6_seen_stage5:
+                sequential_stage6_audit["first_eligible_day_as_stage5"] += 1
+                sequential_stage6_seen_stage5 = True
+                shadow_stage = 5
+            else:
+                sequential_stage6_audit["stage6_after_prior_stage5"] += 1
+                shadow_stage = 6
+        else:
+            shadow_stage = stage_no
+            if not stage5_eligible:
+                sequential_stage6_seen_stage5 = False
+        sequential_stage6_audit[f"shadow_stage_{shadow_stage}_days"] += 1
+        if stage_no == 6 and not stage6_eligible:
+            stage6_entry_audit["actual_stage6_without_condition_flag"] += 1
+        previous_actual_stage = stage_no
 
     counts = Counter(x["stage"] for x in observations)
     transitions = []
@@ -166,6 +209,16 @@ def validate(rows):
         "stage6_forward_summary": _summarize(
             stage6_records, [f"return_{h}d_pct" for h in (20, 40, 60)] +
                             [f"max_adverse_excursion_{h}d_pct" for h in (20, 40, 60)]),
+        "stage4_context_audit": {
+            "counts": dict(stage4_context_audit),
+            "note": "进一步区分均线冻结条件、周期引擎状态与实际阶段结果；条件满足不代表一定应进入阶段4。"
+        },
+        "stage6_sequential_rule_comparison": {
+            "current_rule_counts": dict(stage6_entry_audit),
+            "shadow_rule_counts": dict(sequential_stage6_audit),
+            "shadow_definition": "仅作对照：阶段6条件首次成立时先记为阶段5；在同一连续周线趋势确认区间内，后续再次满足阶段6条件才记为阶段6；周线趋势确认条件失效后重置。此影子规则不改变正式识别。",
+            "note": "用于衡量先经过阶段5的代价与影响，不代表已批准修改正式阶段定义。"
+        },
         "stage4_frozen_rule_audit": {
             "frozen_definition": "收盘价高于20日及50日均线，且20日均线上行。",
             "current_code_extra_condition": "20日均线必须高于50日均线。",
