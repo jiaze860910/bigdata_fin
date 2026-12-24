@@ -83,7 +83,12 @@ def update_ledger(strategy_path, ledger_path):
     }
     rows = ledger.setdefault("snapshots", [])
     if rows and snapshot["date"] < rows[-1]["date"]:
-        raise ValueError("新快照日期早于现有记录，拒绝倒序写入")
+        # A delayed/older data snapshot must never roll the ledger backward.
+        # Treat it as a safe no-op so the dashboard can still publish the
+        # verified current data while preserving the newer existing ledger.
+        ledger["_update_status"] = "stale_snapshot_ignored"
+        ledger["_incoming_snapshot_date"] = snapshot["date"]
+        return ledger
     previous = rows[-2] if rows and snapshot["date"] == rows[-1]["date"] and len(rows) > 1 else (rows[-1] if rows and snapshot["date"] != rows[-1]["date"] else None)
     snapshot["alerts"] = detect_alerts(previous, snapshot)
     if rows and snapshot["date"] == rows[-1]["date"]:
@@ -92,6 +97,7 @@ def update_ledger(strategy_path, ledger_path):
         rows.append(snapshot)
     ledger["latest_date"] = snapshot["date"]
     ledger["snapshot_count"] = len(rows)
+    ledger["_update_status"] = "updated"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(ledger, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return ledger
@@ -100,4 +106,9 @@ if __name__ == "__main__":
     strategy_file = sys.argv[1] if len(sys.argv) > 1 else "docs/strategy_latest.json"
     ledger_file = sys.argv[2] if len(sys.argv) > 2 else "docs/data/forward_tracking.json"
     result = update_ledger(strategy_file, ledger_file)
-    print(json.dumps({"latest_date": result["latest_date"], "snapshot_count": result["snapshot_count"]}, ensure_ascii=False))
+    print(json.dumps({
+        "latest_date": result["latest_date"],
+        "snapshot_count": result["snapshot_count"],
+        "status": result.get("_update_status", "unchanged"),
+        "incoming_snapshot_date": result.get("_incoming_snapshot_date"),
+    }, ensure_ascii=False))
