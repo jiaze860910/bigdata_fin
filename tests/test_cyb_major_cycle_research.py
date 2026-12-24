@@ -633,3 +633,25 @@ class RegimeContextAuditTests(unittest.TestCase):
                       ("confirmed_bear_market", "bull_market_internal_pullback",
                        "bear_transition_or_early_bear", "bear_recovery_or_transition", "parabolic_advance_breakdown",
                        "unresolved_transition"))
+
+
+class RegimeContextClassificationTests(unittest.TestCase):
+    def test_parabolic_breakdown_is_not_internal_bull_pullback(self):
+        from cyb_bottom_formation import regime_context_audit
+        start = date(2020, 1, 3)
+        closes = [100.0] * 58 + [400.0, 380.0, 360.0, 340.0, 300.0]
+        weekly = []
+        for i, close in enumerate(closes):
+            weekly.append({
+                "date": (start + timedelta(days=7*i)).isoformat(),
+                "close": close,
+                "bottom_base_candidate": i == len(closes)-1,
+                "ma20": 320.0 if i == len(closes)-1 else 150.0,
+                "ma40": 250.0 if i == len(closes)-1 else 140.0,
+                "ma60": 180.0 if i == len(closes)-1 else 130.0
+            })
+        weekly[-5]["ma20"] = 310.0
+        weekly[-5]["ma40"] = 240.0
+        result = regime_context_audit(weekly)
+        self.assertEqual(result["events"][0]["regime_at_signal"], "parabolic_advance_breakdown")
+        self.assertIn("13", result["forward_outcome_summary_by_regime"])
