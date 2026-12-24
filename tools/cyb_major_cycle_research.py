@@ -2442,18 +2442,25 @@ def bear_risk_rule_comparison_audit(weekly, rolling_audit, transition_windows=(8
         for rule in rules:
             active_runs = []
             current = None
+            prior_rows = [row for row in states if date.fromisoformat(row["date"]) < start]
+            if prior_rows and bool(prior_rows[-1][rule]):
+                current = {"start_date": prior_rows[-1]["date"], "end_date": prior_rows[-1]["date"],
+                           "weeks": 0, "preexisting_at_phase_start": True}
             for row in states:
                 d = date.fromisoformat(row["date"])
                 if d < start or d > end:
                     continue
                 active = bool(row[rule])
                 if active and current is None:
-                    current = {"start_date": row["date"], "end_date": row["date"], "weeks": 1}
+                    current = {"start_date": row["date"], "end_date": row["date"], "weeks": 1,
+                               "preexisting_at_phase_start": False}
                 elif active and current is not None:
                     current["end_date"] = row["date"]; current["weeks"] += 1
                 elif not active and current is not None:
-                    active_runs.append(current); current = None
-            if current is not None:
+                    if not current.get("preexisting_at_phase_start"):
+                        active_runs.append(current)
+                    current = None
+            if current is not None and not current.get("preexisting_at_phase_start"):
                 active_runs.append(current)
             all_first = active_runs[0]["start_date"] if active_runs else None
             by_window = {}
