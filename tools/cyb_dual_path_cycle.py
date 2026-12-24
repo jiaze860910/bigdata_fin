@@ -160,7 +160,8 @@ def dual_path_cycle_audit(
             "path": path,
             "regime_at_episode_start_for_attribution_only": regime_by_date.get(group["first_date"], "unresolved_transition"),
             "confirmation_forward_audit": _forward_audit(rows, confirm_i, horizons) if confirm_i is not None else {},
-            "path_classification_retrospective_only": True,\n            "candidate_signal_dates_are_causal": True,
+            "path_classification_retrospective_only": True,
+            "candidate_signal_dates_are_causal": True,
         }
         episodes.append(episode)
 
@@ -195,7 +196,8 @@ def dual_path_cycle_audit(
             "survival_thresholds_pct": [15, 20, 25],
             "note": "15/20/25%回撤阈值只用于事后耐久性分类，不是确认当周可用的过滤条件或交易信号。"
         },
-        "candidate_signal_generation_is_causal": True,\n        "path_grouping_and_path_classification_are_retrospective": True,
+        "candidate_signal_generation_is_causal": True,
+        "path_grouping_and_path_classification_are_retrospective": True,
         "future_data_used_for_path_grouping_and_post_confirmation_audit_only": True,
         "retrospective_labels_used_for_signal_generation": False,
         "research_only": True,
