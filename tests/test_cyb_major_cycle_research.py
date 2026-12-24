@@ -222,6 +222,32 @@ class MajorCycleResearchTests(unittest.TestCase):
         self.assertEqual(item["cycle_completion_status"], "completed_boundary_disagreement")
         self.assertEqual(len(item["end_trough_dates"]), 5)
 
+    def test_bear_phase_audit_pairs_prior_peak_to_next_major_trough(self):
+        from datetime import date, timedelta
+        from cyb_major_cycle_research import bear_phase_audit
+        weekly = [(date(2020, 1, 3) + timedelta(days=7*i), price)
+                  for i, price in enumerate([100, 90, 80, 85, 95, 90, 70, 75])]
+        research = {"30pct": {"confirmed_pivots": [
+            {"type": "peak", "date": "2020-01-03", "price": 100, "confirmed_date": "2020-01-24"},
+            {"type": "trough", "date": "2020-01-17", "price": 80, "confirmed_date": "2020-01-31"},
+            {"type": "peak", "date": "2020-01-31", "price": 95, "confirmed_date": "2020-02-21"}
+        ]}}
+        labels = {"cycles": [
+            {"cycle_type": "major_bull_candidate", "start_trough_date": "2019-12-20",
+             "peak_date": "2020-01-03"},
+            {"cycle_type": "major_bull_candidate", "start_trough_date": "2020-01-17",
+             "peak_date": "2020-01-31"}
+        ]}
+        result = bear_phase_audit(weekly, research, labels)
+        completed, opened = result["regimes"]
+        self.assertEqual(completed["start_peak_date"], "2020-01-03")
+        self.assertEqual(completed["end_trough_date"], "2020-01-17")
+        self.assertEqual(completed["drawdown_pct"], -20.0)
+        self.assertEqual(completed["status"], "historical_bear_phase_candidate")
+        self.assertEqual(opened["status"], "open_bear_phase_trough_unconfirmed")
+        self.assertEqual(opened["latest_drawdown_from_peak_pct"], -21.05)
+        self.assertEqual(opened["lowest_close_date_since_peak"], "2020-02-14")
+
     def test_report_contains_two_separate_tracks(self):
         start = date(2010, 1, 4)
         rows = [(start + timedelta(days=i), 100 + (i % 30)) for i in range(500)]
