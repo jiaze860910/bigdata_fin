@@ -736,3 +736,39 @@ class StageTransitionSequenceAuditTests(unittest.TestCase):
         self.assertFalse(horizon["complete"])
         self.assertIsNone(horizon["return_pct"])
 
+
+
+class StageTransitionRobustnessAuditTests(unittest.TestCase):
+    def test_window_sensitivity_and_persistence_filter_are_reported(self):
+        from cyb_bottom_formation import stage_transition_robustness_audit
+        start = date(2020, 1, 3)
+        rows = []
+        for i in range(100):
+            confirmed = 20 <= i <= 35
+            rows.append({
+                "date": (start + timedelta(days=7*i)).isoformat(),
+                "close": 100.0 + i,
+                "downside_exhaustion_candidate": i == 1,
+                "bottom_base_candidate": i == 5,
+                "trend_reversal_watch": i == 10,
+                "bull_trend_confirmed": confirmed,
+                "bull_confirmation_run_weeks": max(0, i-19) if confirmed else 0
+            })
+        regimes = [{"date": x["date"], "regime": "confirmed_bear_market"} for x in rows]
+        result = stage_transition_robustness_audit(rows, regimes, windows=(5, 13, 26),
+                                                   persistence_weeks=(4, 8), horizons=(13,))
+        self.assertEqual(result["window_sensitivity"]["5"]["complete_four_stage_sequence_count"], 1)
+        self.assertEqual(result["strict_bull_confirmation_episode_count"], 1)
+        self.assertEqual(result["persistence_filter_ablation"]["4"]["accepted_episode_count"], 1)
+        self.assertEqual(result["persistence_filter_ablation"]["8"]["accepted_episode_count"], 1)
+        self.assertTrue(result["causal_at_signal"])
+
+    def test_short_confirmation_episode_fails_long_persistence_filter(self):
+        from cyb_bottom_formation import stage_transition_robustness_audit
+        start = date(2020, 1, 3)
+        rows = [{"date": (start + timedelta(days=7*i)).isoformat(),
+                 "close": 100+i, "bull_trend_confirmed": 10 <= i <= 13}
+                for i in range(40)]
+        result = stage_transition_robustness_audit(rows, windows=(13,), persistence_weeks=(4, 8), horizons=(13,))
+        self.assertEqual(result["persistence_filter_ablation"]["4"]["accepted_episode_count"], 1)
+        self.assertEqual(result["persistence_filter_ablation"]["8"]["accepted_episode_count"], 0)
