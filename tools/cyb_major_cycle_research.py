@@ -1782,6 +1782,160 @@ def major_bull_breakdown_sensitivity_audit(
     }
 
 
+
+def trend_reversal_episode_risk_cohort_audit(
+        weekly_states, regime_states, horizons=(13, 26, 52),
+        ma40_streak_windows=(2, 3, 4), recovery_window=8,
+        severe_drawdown_pct=20.0):
+    """在全部趋势修复观察episode中审计结构风险预警；独立于是否最终完成突破回踩确认。"""
+    if any(h < 1 for h in horizons) or any(n < 1 for n in ma40_streak_windows):
+        raise ValueError("audit windows must be positive")
+    if recovery_window < 1 or not 0 < severe_drawdown_pct < 100:
+        raise ValueError("invalid recovery or drawdown threshold")
+    dates = [x["date"] for x in weekly_states]
+    index = {d: i for i, d in enumerate(dates)}
+    regimes = {x["date"]: x.get("regime", "unresolved_transition") for x in regime_states}
+    episodes, active = [], []
+    for row in weekly_states:
+        if row.get("trend_reversal_watch", False):
+            active.append(row)
+        elif active:
+            episodes.append(active)
+            active = []
+    if active:
+        episodes.append(active)
+
+    events = []
+    for ep in episodes:
+        signal = ep[0]
+        si = index[signal["date"]]
+        base = float(signal["close"])
+        prior = weekly_states[max(0, si-13):si]
+        prior_low = min((float(x["close"]) for x in prior), default=None) if len(prior) == 13 else None
+        future = weekly_states[si+1:si+1+max(horizons)]
+        below = [x.get("ma40") is not None and float(x["close"]) < float(x["ma40"]) for x in future]
+        streak_dates = {}
+        for n in ma40_streak_windows:
+            streak_dates[str(n)] = next((future[i]["date"] for i in range(n-1, len(future))
+                if all(below[j] for j in range(i-n+1, i+1))), None)
+        strict_date = None
+        for i in range(1, len(future)):
+            if not (below[i-1] and below[i]):
+                continue
+            indices = (si + i, si + i + 1)
+            if all(
+                gi >= 4 and weekly_states[gi].get("ma40") is not None
+                and weekly_states[gi-4].get("ma40") is not None
+                and float(weekly_states[gi]["ma40"]) <= float(weekly_states[gi-4]["ma40"])
+                for gi in indices
+            ):
+                strict_date = future[i]["date"]
+                break
+        low_break_date = next((x["date"] for x in future
+                               if prior_low is not None and float(x["close"]) < prior_low), None)
+        severe_date = next((x["date"] for x in future
+                            if float(x["close"]) <= base * (1-severe_drawdown_pct/100)), None)
+        trigger_dates = {
+            **{f"ma40_below_{n}w": d for n, d in ((int(k), v) for k, v in streak_dates.items())},
+            "strict_ma40_downtrend": strict_date,
+            "prior_13w_low_break": low_break_date
+        }
+
+        def weeks_after(d):
+            return index[d] - si if d is not None else None
+
+        def recovered_ma40(d):
+            if d is None:
+                return None
+            ti = next((i for i, x in enumerate(future) if x["date"] == d), None)
+            if ti is None:
+                return None
+            return any(x.get("ma40") is not None and float(x["close"]) >= float(x["ma40"])
+                       for x in future[ti+1:ti+1+recovery_window])
+
+        trigger_diagnostics = {}
+        for name, trigger_date in trigger_dates.items():
+            delay = weeks_after(trigger_date)
+            trigger_diagnostics[name] = {
+                "date": trigger_date, "weeks_after_signal": delay,
+                "before_20pct_drawdown": bool(trigger_date and severe_date and trigger_date <= severe_date),
+                "after_20pct_drawdown": bool(trigger_date and severe_date and trigger_date > severe_date),
+                "no_20pct_drawdown_in_observed_window": severe_date is None,
+                "recovered_ma40_within_8w": recovered_ma40(trigger_date)
+            }
+        horizons_out = {}
+        for h in horizons:
+            path = future[:h]
+            complete = len(path) == h
+            triggers = {name: bool(d and any(x["date"] == d for x in path))
+                        for name, d in trigger_dates.items()}
+            path_closes = [float(x["close"]) for x in path]
+            horizons_out[str(h)] = {
+                "complete": complete, "observed_weeks": len(path),
+                "return_pct": round((path_closes[-1]/base-1)*100, 2) if complete else None,
+                "close_mfe_pct": round((max(path_closes)/base-1)*100, 2) if complete else None,
+                "close_mae_pct": round((min(path_closes)/base-1)*100, 2) if complete else None,
+                "severe_20pct_drawdown": bool(complete and min(path_closes) <= base*(1-severe_drawdown_pct/100)) if complete else None,
+                "triggered": triggers
+            }
+        events.append({
+            "signal_date": signal["date"], "signal_close": round(base, 3),
+            "episode_end_date": ep[-1]["date"], "episode_weeks": len(ep),
+            "regime_at_signal": regimes.get(signal["date"], "unresolved_transition"),
+            "pre_signal_13w_low": round(prior_low, 3) if prior_low is not None else None,
+            "first_20pct_drawdown_date": severe_date,
+            "trigger_diagnostics": trigger_diagnostics,
+            "forward_horizons": horizons_out
+        })
+
+    by_regime = {}
+    for regime in sorted({x["regime_at_signal"] for x in events}):
+        subset = [x for x in events if x["regime_at_signal"] == regime]
+        item = {"episode_count": len(subset), "horizons": {}}
+        for h in horizons:
+            complete = [x for x in subset if x["forward_horizons"][str(h)]["complete"]]
+            item["horizons"][str(h)] = {
+                "complete_count": len(complete),
+                "severe_20pct_drawdown_count": sum(x["forward_horizons"][str(h)]["severe_20pct_drawdown"] for x in complete),
+                "mean_return_pct": round(mean([x["forward_horizons"][str(h)]["return_pct"] for x in complete]), 2) if complete else None,
+                "trigger_counts": {
+                    name: sum(x["forward_horizons"][str(h)]["triggered"].get(name, False) for x in complete)
+                    for name in [f"ma40_below_{n}w" for n in ma40_streak_windows] +
+                                ["strict_ma40_downtrend", "prior_13w_low_break"]
+                }
+            }
+        item["trigger_outcome_diagnostics"] = {
+            name: {
+                "triggered_episode_count": sum(x["trigger_diagnostics"][name]["date"] is not None for x in subset),
+                "before_20pct_drawdown_count": sum(x["trigger_diagnostics"][name]["before_20pct_drawdown"] for x in subset),
+                "after_20pct_drawdown_count": sum(x["trigger_diagnostics"][name]["after_20pct_drawdown"] for x in subset),
+                "no_20pct_drawdown_observed_count": sum(
+                    x["trigger_diagnostics"][name]["date"] is not None and
+                    x["trigger_diagnostics"][name]["no_20pct_drawdown_in_observed_window"] for x in subset),
+                "recovered_ma40_within_8w_count": sum(x["trigger_diagnostics"][name]["recovered_ma40_within_8w"] is True for x in subset)
+            } for name in [f"ma40_below_{n}w" for n in ma40_streak_windows] +
+                          ["strict_ma40_downtrend", "prior_13w_low_break"]
+        }
+        by_regime[regime] = item
+    return {
+        "method": "纳入全部连续trend_reversal_watch观察episode，不要求最终完成前高突破/回踩确认；信号周背景分类只用当周及此前数据。比较连续2/3/4周低于MA40、MA40下行且连续失守、跌破信号前13周最低收盘。20%从信号周收盘计算的未来回撤仅作为独立事后严重恶化标签，不参与触发；同时报告触发先后、8周内收复MA40和13/26/52周前瞻结果。",
+        "episode_count": len(events), "events": events, "by_regime": by_regime,
+        "parameters": {"horizons_weeks": list(horizons),
+                       "ma40_below_streak_weeks": list(ma40_streak_windows),
+                       "recovery_window_weeks": recovery_window,
+                       "severe_drawdown_from_signal_close_pct": severe_drawdown_pct,
+                       "prior_low_lookback_weeks": 13},
+        "research_only": True, "causal_at_signal": True,
+        "limitations": [
+            "20%未来回撤是事后结果标签，不是实时信号，也不是唯一正确的熊市定义。",
+            "8周内收复MA40是预警持续性诊断，不自动等于误报。",
+            "事件来自同一历史市场的重叠行情，episode不是独立样本，分组计数不能解释为概率或准确率。",
+            "未完成前瞻窗口不外推；不同背景标签可能存在边界误分。",
+            "该队列扩大覆盖，但只纳入趋势修复观察episode，不能代表所有市场周或所有牛熊周期。"
+        ]
+    }
+
+
 def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=None):
     weekly = weekly_bars(rows)
     research = {}
@@ -1811,10 +1965,12 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
     major_bull_persistence = major_bull_persistence_ablation(bottom_formation["weekly_states"], major_bull_sequence)
     major_bull_post_confirmation = major_bull_post_confirmation_structure_audit(bottom_formation["weekly_states"], major_bull_sequence)
     major_bull_breakdown_sensitivity = major_bull_breakdown_sensitivity_audit(bottom_formation["weekly_states"], major_bull_sequence)
+    trend_reversal_risk_cohort = trend_reversal_episode_risk_cohort_audit(
+        bottom_formation["weekly_states"], regime_context["weekly_regime_states"])
     trough_coverage = historical_trough_coverage_audit(bottom_formation["weekly_states"], daily_ohlc if daily_ohlc is not None else [(d, close, close, close) for d, close in rows], bear_audit)
     return {
         "model": "创业板完整大周期研究版",
-        "version": "1.1.1",
+        "version": "1.1.2",
         "data_start": rows[0][0].isoformat(),
         "analysis_start": START_DATE.isoformat(),
         "data_end": rows[-1][0].isoformat(),
@@ -1838,6 +1994,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         "major_bull_persistence_ablation": major_bull_persistence,
         "major_bull_post_confirmation_structure_audit": major_bull_post_confirmation,
         "major_bull_breakdown_sensitivity_audit": major_bull_breakdown_sensitivity,
+        "trend_reversal_episode_risk_cohort_audit": trend_reversal_risk_cohort,
         "historical_trough_coverage_audit": trough_coverage,
         "walk_forward": {
             "method": "周MA20/40/60结构、MA20/40四周斜率；熊市预警需连续3周收盘低于MA20且MA20下行；牛市确认需连续3周收盘>MA20>MA40>MA60且MA20/40均上行。",
