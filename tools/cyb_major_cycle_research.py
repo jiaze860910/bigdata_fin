@@ -12,7 +12,7 @@ import csv
 import json
 from datetime import date
 from pathlib import Path
-from statistics import mean
+from statistics import mean, median
 
 DEFAULT_CSV = Path("real_data/01_指数数据/cyb_index_daily.csv")
 DEFAULT_OUTPUT = Path("research/cyb_major_cycle_research.json")
@@ -1002,7 +1002,7 @@ def bull_signal_forward_event_study(rows, transition_audit, horizons=(13, 26, 52
                 "horizon_weeks": horizon,
                 "complete_sample_count": len(rows_h),
                 "mean_forward_close_return_pct": round(mean([x["forward_close_return_pct"] for x in rows_h]), 2) if rows_h else None,
-                "median_forward_close_return_pct": round(sorted(x["forward_close_return_pct"] for x in rows_h)[len(rows_h)//2], 2) if rows_h else None,
+                "median_forward_close_return_pct": round(median([x["forward_close_return_pct"] for x in rows_h]), 2) if rows_h else None,
                 "mean_mfe_pct": round(mean([x["max_favorable_excursion_pct"] for x in rows_h]), 2) if rows_h else None,
                 "mean_mae_pct": round(mean([x["max_adverse_excursion_pct"] for x in rows_h]), 2) if rows_h else None,
                 "new_lookback_low_count": sum(x["made_new_low_vs_prior_lookback"] is True for x in rows_h)
