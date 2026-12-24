@@ -130,6 +130,7 @@ def dual_path_cycle_audit(
         str(gap): len(_merge_candidates(rows, candidates, gap))
         for gap in merge_windows
     }
+    bull_confirmation_starts = [start for start, _ in _episodes(rows, "bull_trend_confirmed")]
     groups = _merge_candidates(rows, candidates, max(merge_windows))
     episodes = []
 
@@ -151,12 +152,14 @@ def dual_path_cycle_audit(
             (x for x in group["candidate_episodes"] if x["kind"] == "bottom_base"), None
         )
 
-        if base_event and base_event.get("retest_defended") is True:
+        if base_event and base_event.get("retest_defended") is True and base_event.get("status") == "bull_confirmed":
             path = "base_retest_defended"
+        elif base_event and base_event.get("retest_defended") is True and str(base_event.get("status", "")).startswith("failed"):
+            path = "base_retest_defended_then_failed"
+        elif base_event and base_event.get("retest_defended") is True:
+            path = "base_retest_defended_unresolved"
         elif base_event and base_event.get("retest_start_date"):
-            path = "base_retest_failed_or_unconfirmed"
-        elif base_event and base_event.get("bull_confirmation_date"):
-            path = "early_exhaustion_direct_recovery"
+            path = "base_retest_not_defended"
         elif base_first:
             path = "base_candidate_without_confirmed_retest"
         else:
@@ -171,9 +174,10 @@ def dual_path_cycle_audit(
                  if rows[i].get("trend_reversal_watch")), None
             )
         confirm_i = next(
-            (i for i in range(repair_i, min(len(rows), repair_i + 53))
-             if rows[i].get("bull_trend_confirmed") and rows[i]["date"] not in used_confirmation_dates), None
-        ) if repair_i is not None else None
+            (i for i in bull_confirmation_starts
+             if repair_i is not None and repair_i <= i < min(len(rows), repair_i + 53)
+             and rows[i]["date"] not in used_confirmation_dates), None
+        )
 
         if confirm_i is not None:
             used_confirmation_dates.add(rows[confirm_i]["date"])
