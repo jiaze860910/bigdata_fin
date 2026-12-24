@@ -365,7 +365,7 @@ class MajorCycleResearchTests(unittest.TestCase):
         rows = [(start + timedelta(days=i), 100 + (i % 30)) for i in range(500)]
         report = build_report(rows)
         self.assertIn("realtime_cycle_experiment", report)
-        self.assertEqual(report["version"], "1.1.3")
+        self.assertEqual(report["version"], "1.1.4")
         self.assertIn("second_retest_structure_audit", report)
         self.assertIn("bottom_formation_experiment", report)
         self.assertIn("regime_context_audit", report)
@@ -491,6 +491,63 @@ class MajorCycleResearchTests(unittest.TestCase):
         self.assertTrue(base["events"][0]["horizons"][0]["complete"])
         self.assertFalse(base["events"][0]["horizons"][1]["complete"])
         self.assertEqual(base["events"][0]["horizons"][1]["observed_weeks"], 4)
+
+
+class FullCyclePhaseSignalAuditTests(unittest.TestCase):
+    def test_maps_causal_signals_to_full_bull_and_bear_phases(self):
+        from cyb_major_cycle_research import full_cycle_phase_signal_audit
+        label = {"cycles": [{
+            "cycle_type": "major_bull_candidate",
+            "start_trough_date": "2020-01-03", "peak_date": "2021-01-01"
+        }]}
+        bear = {"regimes": [{
+            "start_peak_date": "2021-01-01", "end_trough_date": "2022-01-07",
+            "status": "historical_bear_phase_candidate"
+        }]}
+        realtime = {"latest_week": "2022-01-07", "signal_quality_audit": {
+            "candidate_episodes": [
+                {"direction": "bull", "start_date": "2020-05-01", "end_date": "2020-05-15", "first_trigger_date": "2020-05-15"},
+                {"direction": "bear", "start_date": "2020-06-01", "end_date": "2020-06-15", "first_trigger_date": "2020-06-15"},
+                {"direction": "bear", "start_date": "2021-04-01", "end_date": "2021-04-15", "first_trigger_date": "2021-04-15"},
+                {"direction": "bull", "start_date": "2021-05-01", "end_date": "2021-05-15", "first_trigger_date": "2021-05-15"}
+            ],
+            "confirmation_episodes": [
+                {"direction": "bull", "start_date": "2020-07-01", "end_date": "2020-07-15", "first_trigger_date": "2020-07-15"},
+                {"direction": "bear", "start_date": "2021-07-01", "end_date": "2021-07-15", "first_trigger_date": "2021-07-15"}
+            ]
+        }}
+        result = full_cycle_phase_signal_audit(label, bear, realtime, transition_weeks=4)
+        self.assertEqual(result["bull_phase_count"], 1)
+        self.assertEqual(result["bear_phase_count"], 1)
+        bull = result["summary"]["major_bull"]["phase_details"]
+        self.assertEqual(len(bull), 1)
+        bull_phase = next(x for x in result["phases"] if x["phase_type"] == "major_bull")
+        self.assertEqual(bull_phase["signal_counts"]["phase_interior"]["candidate_with_phase"], 1)
+        self.assertEqual(bull_phase["signal_counts"]["phase_interior"]["candidate_against_phase"], 1)
+        bear_phase = next(x for x in result["phases"] if x["phase_type"] == "bear_market")
+        self.assertEqual(bear_phase["signal_counts"]["phase_interior"]["candidate_with_phase"], 1)
+        self.assertEqual(bear_phase["signal_counts"]["phase_interior"]["candidate_against_phase"], 1)
+        self.assertTrue(result["causal_signal_generation"])
+        self.assertTrue(result["retrospective_phase_labels"])
+
+    def test_open_bear_phase_is_not_marked_completed(self):
+        from cyb_major_cycle_research import full_cycle_phase_signal_audit
+        result = full_cycle_phase_signal_audit(
+            {"cycles": []},
+            {"regimes": [{"start_peak_date": "2026-06-01", "end_trough_date": None,
+                          "status": "open_bear_phase_trough_unconfirmed"}]},
+            {"latest_week": "2026-12-24", "signal_quality_audit": {"candidate_episodes": [], "confirmation_episodes": []}},
+            as_of_date="2026-12-24"
+        )
+        phase = result["phases"][0]
+        self.assertIsNone(phase["end_date"])
+        self.assertEqual(result["summary"]["bear_market"]["open_phase_count"], 1)
+        self.assertEqual(result["summary"]["bear_market"]["completed_phase_count"], 0)
+
+    def test_transition_buffer_must_not_be_negative(self):
+        from cyb_major_cycle_research import full_cycle_phase_signal_audit
+        with self.assertRaises(ValueError):
+            full_cycle_phase_signal_audit({}, {}, {}, transition_weeks=-1)
 
 
 if __name__ == "__main__":
