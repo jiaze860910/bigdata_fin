@@ -1153,6 +1153,66 @@ def bear_bull_signal_trough_proximity_audit(daily_ohlc, bear_audit, forward_even
     }
 
 
+
+def historical_trough_coverage_audit(weekly_states, daily_ohlc, bear_phase_audit, window_weeks=26):
+    """仅事后审计真实熊市最低收盘附近，候选信号是否及时出现；绝不用于实时分类。"""
+    from datetime import timedelta
+    regimes = bear_phase_audit.get("regimes", [])
+    candidates = {
+        "downside_exhaustion_candidate": [x for x in weekly_states if x.get("downside_exhaustion_candidate")],
+        "bottom_base_candidate": [x for x in weekly_states if x.get("bottom_base_candidate")],
+        "trend_reversal_watch": [x for x in weekly_states if x.get("trend_reversal_watch")],
+        "bull_trend_confirmed": [x for x in weekly_states if x.get("bull_trend_confirmed")]
+    }
+    daily = [(d, float(close)) for d, close, high, low in daily_ohlc]
+    audits = []
+    for regime in regimes:
+        start = date.fromisoformat(regime["start_peak_date"])
+        end = date.fromisoformat(regime["end_trough_date"]) if regime.get("end_trough_date") else max(d for d, _ in daily)
+        segment = [(d, c) for d, c in daily if start <= d <= end]
+        if not segment:
+            continue
+        trough_date, trough_close = min(segment, key=lambda x: x[1])
+        signal_audit = {}
+        for kind, rows in candidates.items():
+            nearby = []
+            for row in rows:
+                signal_date = date.fromisoformat(row["date"])
+                delta = (trough_date - signal_date).days / 7
+                if abs(delta) <= window_weeks:
+                    nearby.append((abs(delta), delta, row))
+            nearby.sort(key=lambda x: x[0])
+            if nearby:
+                _, lead, row = nearby[0]
+                signal_audit[kind] = {
+                    "nearest_signal_date": row["date"],
+                    "weeks_before_trough": round(lead, 2),
+                    "signal_close": row["close"],
+                    "trough_to_signal_price_change_pct": round((trough_close / float(row["close"]) - 1) * 100, 2),
+                    "signal_stage": row.get("research_stage")
+                }
+            else:
+                signal_audit[kind] = {"nearest_signal_date": None, "weeks_before_trough": None}
+        audits.append({
+            "bear_start_peak_date": regime["start_peak_date"],
+            "bear_end_date_label": regime.get("end_trough_date"),
+            "actual_lowest_daily_close_date": trough_date.isoformat(),
+            "actual_lowest_daily_close": round(trough_close, 3),
+            "window_weeks": window_weeks,
+            "candidate_signals_near_trough": signal_audit,
+            "retrospective_benchmark_only": True
+        })
+    return {
+        "method": "以事后重建的熊市区间寻找区间内最低日收盘价，再检查前后26周内各类因果周线候选信号的最近日期与提前/滞后；最低点只用于评估，不参与任何实时信号生成。",
+        "bear_trough_count": len(audits), "audits": audits,
+        "limitations": [
+            "最低日收盘价是事后基准，不可能在当时实时知道。",
+            "每轮熊市样本很少，不能据此计算可靠准确率或成功概率。",
+            "候选信号出现在最低点附近不代表确认后不会再创新低。"
+        ]
+    }
+
+
 def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=None):
     weekly = weekly_bars(rows)
     research = {}
@@ -1175,10 +1235,10 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         bear_audit, forward_event_study)
     bottom_formation = bottom_formation_experiment(weekly, START_DATE)
     second_retest = second_retest_structure_audit(bottom_formation["weekly_states"])
-    regime_context = regime_context_audit(bottom_formation["weekly_states"])
+    regime_context = regime_context_audit(bottom_formation["weekly_states"])\n    trough_coverage = historical_trough_coverage_audit(bottom_formation["weekly_states"], daily_ohlc if daily_ohlc is not None else [(d, close, close, close) for d, close in rows], bear_audit)
     return {
         "model": "创业板完整大周期研究版",
-        "version": "1.0.4",
+        "version": "1.0.5",
         "data_start": rows[0][0].isoformat(),
         "analysis_start": START_DATE.isoformat(),
         "data_end": rows[-1][0].isoformat(),
@@ -1195,7 +1255,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         "bear_bull_signal_trough_proximity_audit": trough_proximity_audit,
         "bottom_formation_experiment": bottom_formation,
         "second_retest_structure_audit": second_retest,
-        "regime_context_audit": regime_context,
+        "regime_context_audit": regime_context,\n        "historical_trough_coverage_audit": trough_coverage,
         "walk_forward": {
             "method": "周MA20/40/60结构、MA20/40四周斜率；熊市预警需连续3周收盘低于MA20且MA20下行；牛市确认需连续3周收盘>MA20>MA40>MA60且MA20/40均上行。",
             "first_bear_warning_date": wf["first_bear_warning_date"],
@@ -1232,7 +1292,7 @@ def main():
         "first_bull_confirmation_date": report["walk_forward"]["first_bull_confirmation_date"],
         "bottom_formation_latest_stage": (report["bottom_formation_experiment"]["latest_state"] or {}).get("research_stage"),
         "bottom_formation_stage_counts": report["bottom_formation_experiment"]["stage_week_counts"],
-        "output": str(args.output)
+        "output": str(args.output),\n        "trough_coverage_count": report["historical_trough_coverage_audit"]["bear_trough_count"]
     }, ensure_ascii=False, indent=2))
 
 
