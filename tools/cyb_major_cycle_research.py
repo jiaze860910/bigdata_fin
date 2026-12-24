@@ -2025,12 +2025,51 @@ def trend_reversal_dedup_sensitivity_audit(cohort, dedup_windows=(13, 26, 39),
             "raw_event_count": len(events),
             "rules": rule_results
         }
+    regime_sensitivity = {}
+    all_regimes = sorted({e.get("regime_at_signal", "unresolved_transition") for e in events})
+    for window in dedup_windows:
+        regime_sensitivity[str(window)] = {}
+        for regime in all_regimes:
+            subset = [e for e in events if e.get("regime_at_signal", "unresolved_transition") == regime]
+            clusters = []
+            for event in subset:
+                if not clusters or week_distance(clusters[-1][0]["signal_date"], event["signal_date"]) > window:
+                    clusters.append([event])
+                else:
+                    clusters[-1].append(event)
+            selected = [c[0] for c in clusters]
+            threshold_stats = {}
+            for threshold in drawdown_thresholds:
+                key = str(int(threshold))
+                complete = [e for e in selected if e.get("forward_horizons", {}).get("52", {}).get("complete")]
+                hits = [e for e in complete if e.get("forward_horizons", {}).get("52", {}).get("severe_drawdown_by_threshold", {}).get(key)]
+                trigger_stats = {}
+                names = sorted({name for e in selected for name in e.get("trigger_diagnostics", {})})
+                for name in names:
+                    trigger_stats[name] = {
+                        "triggered": sum(e.get("trigger_diagnostics", {}).get(name, {}).get("date") is not None for e in selected),
+                        "before_drawdown": sum(e.get("trigger_diagnostics", {}).get(name, {}).get("relative_to_severe_thresholds", {}).get(key, {}).get("trigger_before_drawdown", False) for e in selected),
+                        "after_drawdown": sum(e.get("trigger_diagnostics", {}).get(name, {}).get("relative_to_severe_thresholds", {}).get(key, {}).get("trigger_after_drawdown", False) for e in selected)
+                    }
+                threshold_stats[key] = {
+                    "complete_52w_count": len(complete),
+                    "drawdown_hit_count": len(hits),
+                    "drawdown_not_hit_count": len(complete) - len(hits),
+                    "trigger_timing": trigger_stats
+                }
+            regime_sensitivity[str(window)][regime] = {
+                "raw_episode_count": len(subset),
+                "deduplicated_count": len(selected),
+                "cluster_sizes": [len(c) for c in clusters],
+                "drawdown_thresholds": threshold_stats
+            }
     return {
         "method": "按信号日期与每簇最早信号的周数差进行贪心聚类；13/26/39周窗口分别去重。代表事件比较最早信号、52周路径最严重事件、最长观察episode。严重回撤阈值按信号周收盘价的未来15/20/25%下跌定义，仅为事后结果标签。",
         "raw_event_count": len(events),
         "dedup_windows_weeks": list(dedup_windows),
         "drawdown_thresholds_pct": list(drawdown_thresholds),
         "by_window": output,
+        "by_regime": regime_sensitivity,
         "limitations": [
             "去重聚类是研究口径，不代表客观独立牛熊周期；簇内代表事件规则会改变样本构成。",
             "52周未完成的事件不计入52周回撤命中/未命中分母。",
