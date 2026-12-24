@@ -357,3 +357,164 @@ def causal_dual_path_replay(weekly_states, bottom_state_machine=None, exhaustion
             "确认后的13/26/52周收益与MAE只在独立事后审计中计算，不参与当周状态。",
         ],
     }
+
+
+def confirmation_quality_audit(weekly_states, horizons=(13, 26, 52), dedup_windows=(13, 26, 39)):
+    """Compare information visible at each first strict-bull confirmation week with later outcomes.
+
+    Forward outcomes are retrospective labels only. No forward field is used to build
+    the as-of feature snapshot or the confirmation event itself.
+    """
+    rows = list(weekly_states or [])
+    if any(h < 1 for h in horizons) or any(w < 1 for w in dedup_windows):
+        raise ValueError("horizons and dedup windows must be positive")
+    if not rows:
+        return {
+            "version": "1.2.2", "as_of_date": None, "confirmation_event_count": 0,
+            "events": [], "dedup_sensitivity": {}, "outcome_counts_52w": {},
+            "research_only": True, "future_data_used_for_features": False,
+        }
+
+    def avg(values):
+        vals = [float(x) for x in values if x is not None]
+        return round(sum(vals) / len(vals), 3) if vals else None
+
+    def med(values):
+        vals = sorted(float(x) for x in values if x is not None)
+        if not vals:
+            return None
+        n = len(vals)
+        return round((vals[n // 2] if n % 2 else (vals[n // 2 - 1] + vals[n // 2]) / 2), 3)
+
+    closes = [float(x["close"]) for x in rows]
+    starts = [start for start, _ in _episodes(rows, "bull_trend_confirmed")]
+    events = []
+    for i in starts:
+        row = rows[i]
+        hist = closes[:i + 1]
+        ma40 = float(row["ma40"]) if row.get("ma40") is not None else None
+        ma60 = float(row["ma60"]) if row.get("ma60") is not None else None
+        prev40 = sum(hist[:-4][-40:]) / 40 if len(hist[:-4]) >= 40 else None
+        prev60 = sum(hist[:-4][-60:]) / 60 if len(hist[:-4]) >= 60 else None
+        ma40_slope = (ma40 / prev40 - 1) * 100 if ma40 is not None and prev40 else None
+        ma60_slope = (ma60 / prev60 - 1) * 100 if ma60 is not None and prev60 else None
+        ma40_ma60 = (ma40 / ma60 - 1) * 100 if ma40 is not None and ma60 else None
+        close_ma60 = (float(row["close"]) / ma60 - 1) * 100 if ma60 else None
+        features = {
+            "close": round(float(row["close"]), 3),
+            "drawdown_from_52w_high_pct": row.get("drawdown_from_52w_high_pct"),
+            "close_to_ma60_pct": round(close_ma60, 2) if close_ma60 is not None else None,
+            "ma40_to_ma60_spread_pct": round(ma40_ma60, 2) if ma40_ma60 is not None else None,
+            "ma40_4w_slope_pct": round(ma40_slope, 2) if ma40_slope is not None else None,
+            "ma60_4w_slope_pct": round(ma60_slope, 2) if ma60_slope is not None else None,
+            "weeks_since_26w_low": row.get("weeks_since_26w_low"),
+            "current_4w_return_pct": row.get("current_4w_return_pct"),
+            "previous_4w_return_pct": row.get("previous_4w_return_pct"),
+            "volatility_ratio": row.get("volatility_ratio"),
+            "ma20_rising_4w": row.get("ma20_rising_4w"),
+            "downside_decelerating": row.get("downside_decelerating"),
+            "trend_reversal_watch": row.get("trend_reversal_watch"),
+            "strict_bull_structure": row.get("strict_bull_structure"),
+        }
+        forward = {}
+        for horizon in horizons:
+            sample = rows[i + 1:i + 1 + horizon]
+            sample_closes = [float(x["close"]) for x in sample]
+            complete = len(sample) == horizon
+            below_ma40 = [
+                bool(x.get("ma40") is not None and float(x["close"]) < float(x["ma40"]))
+                for x in sample
+            ]
+            longest_below_ma40 = run = 0
+            for flag in below_ma40:
+                run = run + 1 if flag else 0
+                longest_below_ma40 = max(longest_below_ma40, run)
+            forward[str(horizon)] = {
+                "complete": complete,
+                "observed_weeks": len(sample),
+                "return_pct": round((sample_closes[-1] / closes[i] - 1) * 100, 2)
+                    if complete else None,
+                "mfe_pct": round((max(sample_closes) / closes[i] - 1) * 100, 2)
+                    if sample_closes else None,
+                "mae_pct": round((min(sample_closes) / closes[i] - 1) * 100, 2)
+                    if sample_closes else None,
+                "weeks_below_ma40": sum(below_ma40),
+                "longest_consecutive_weeks_below_ma40": longest_below_ma40,
+                "first_ma40_break_date": next(
+                    (x["date"] for x, flag in zip(sample, below_ma40) if flag), None
+                ),
+            }
+        h52 = forward.get("52")
+        if h52 and h52["complete"]:
+            if h52["return_pct"] > 0 and h52["mae_pct"] > -20:
+                outcome = "durable_advance"
+            elif h52["return_pct"] <= 0 or h52["mae_pct"] <= -20:
+                outcome = "non_durable_or_deep_drawdown"
+            else:
+                outcome = "mixed"
+        else:
+            outcome = "pending_52w"
+        events.append({
+            "confirmation_date": row["date"],
+            "as_of_features": features,
+            "forward_outcomes": forward,
+            "52w_outcome_label_retrospective_only": outcome,
+            "feature_snapshot_uses_only_confirmation_week_and_prior": True,
+        })
+
+    sensitivity = {}
+    for window in dedup_windows:
+        selected = []
+        for i in starts:
+            if not selected or i - selected[-1] >= window:
+                selected.append(i)
+        sensitivity[str(window)] = len(selected)
+
+    complete = [x for x in events if x["52w_outcome_label_retrospective_only"] != "pending_52w"]
+    counts = {}
+    for label in ("durable_advance", "non_durable_or_deep_drawdown", "mixed", "pending_52w"):
+        counts[label] = sum(x["52w_outcome_label_retrospective_only"] == label for x in events)
+
+    feature_names = (
+        "drawdown_from_52w_high_pct", "close_to_ma60_pct",
+        "ma40_to_ma60_spread_pct", "ma40_4w_slope_pct", "ma60_4w_slope_pct",
+        "weeks_since_26w_low", "current_4w_return_pct",
+        "previous_4w_return_pct", "volatility_ratio",
+    )
+    cohorts = {}
+    for label in ("durable_advance", "non_durable_or_deep_drawdown"):
+        cohort = [x["as_of_features"] for x in complete
+                  if x["52w_outcome_label_retrospective_only"] == label]
+        cohorts[label] = {
+            "count": len(cohort),
+            "feature_means": {name: avg([x.get(name) for x in cohort]) for name in feature_names},
+            "feature_medians": {name: med([x.get(name) for x in cohort]) for name in feature_names},
+        }
+
+    cases = {}
+    for day in ("2021-01-08", "2021-05-28", "2021-11-12", "2024-12-20", "2026-04-24"):
+        cases[day] = next((x for x in events if x["confirmation_date"] == day), None)
+
+    return {
+        "version": "1.2.2",
+        "as_of_date": rows[-1]["date"],
+        "confirmation_event_count": len(events),
+        "dedup_sensitivity": sensitivity,
+        "outcome_counts_52w": counts,
+        "complete_52w_outcome_sample_count": len(complete),
+        "cohort_feature_comparison": cohorts,
+        "case_comparison": cases,
+        "events": events,
+        "method": "以连续严格周线牛市确认区间的首周作为一个确认事件；确认周特征只读取当周及此前周线。确认后13/26/52周收益、MAE、MA40失守仅作事后结果。52周耐久标签：52周收益为正且MAE高于-20%记为持续推进；收益非正或MAE不高于-20%记为未持续/深回撤；未满52周保持待观察。",
+        "candidate_discrimination_conclusion": "本审计只做小样本特征对照，不训练或发布预测阈值。若耐久与未持续样本的特征范围明显重叠，则不据此修改确认规则。",
+        "future_data_used_for_features": False,
+        "future_data_used_for_outcome_labels_only": True,
+        "research_only": True,
+        "limitations": [
+            "历史确认事件存在行情阶段聚集，去重窗口会改变事件数；敏感性计数不等于独立周期数。",
+            "52周耐久标签依赖事后收益与MAE，只用于分组比较，绝不能作为确认当周条件。",
+            "样本数量有限，均值/中位数差异不能证明预测能力，也不能称准确率或成功概率。",
+            "2026-04-24确认后的52周观察期尚未结束，保持待观察。",
+            "不修改策略A、正式六阶段、仓位阈值或cron。",
+        ],
+    }
