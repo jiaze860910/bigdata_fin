@@ -2427,11 +2427,15 @@ def bear_risk_rule_comparison_audit(weekly, rolling_audit, transition_windows=(8
         flags["fast_or"] = flags["ma40_below_2w"] or low_break
         flags["selective_and"] = flags["ma40_below_2w"] and low_break
         flags["base_plus_structure"] = flags["ma20_bear_candidate"] and (flags["ma40_below_2w"] or low_break)
+        flags["base_and_low_break"] = flags["ma20_bear_candidate"] and low_break
+        flags["base_and_ma40"] = flags["ma20_bear_candidate"] and flags["ma40_below_2w"]
+        flags["base_and_both"] = flags["ma20_bear_candidate"] and flags["ma40_below_2w"] and low_break
         flags["low_break_plus_strict"] = low_break and strict
         states.append({"date": d.isoformat(), "close": round(close, 3), **flags})
     rules = ("ma20_bear_candidate", "ma40_below_2w", "prior_13w_low_break",
              "strict_ma40_bear", "fast_or", "selective_and",
-             "base_plus_structure", "low_break_plus_strict")
+             "base_plus_structure", "base_and_low_break", "base_and_ma40",
+             "base_and_both", "low_break_plus_strict")
     phases = rolling_audit.get("phases", [])
     phase_results = []
     for phase in phases:
@@ -2507,6 +2511,9 @@ def bear_risk_rule_comparison_audit(weekly, rolling_audit, transition_windows=(8
             "fast_or": "MA40连续2周失守 或 前13周低点破坏",
             "selective_and": "MA40连续2周失守 且 前13周低点破坏",
             "base_plus_structure": "MA20熊市候选 且（MA40连续2周失守 或 前13周低点破坏）",
+            "base_and_low_break": "MA20熊市候选 且 前13周低点破坏",
+            "base_and_ma40": "MA20熊市候选 且 MA40连续2周失守",
+            "base_and_both": "MA20熊市候选 且 MA40连续2周失守 且 前13周低点破坏",
             "low_break_plus_strict": "前13周低点破坏 且 严格MA40熊市结构"
         },
         "summary": summary, "phases": phase_results, "weekly_states": states,
