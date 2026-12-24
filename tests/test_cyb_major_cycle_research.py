@@ -1322,3 +1322,82 @@ class BearRiskRuleComparisonAuditTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             bear_risk_rule_comparison_audit(self._weekly(), {"phases": []},
                                             transition_windows=(8, -1, 13))
+
+
+class BottomReversalStateMachineTests(unittest.TestCase):
+    def _row(self, day, close, **kwargs):
+        row = {
+            "date": day.isoformat(), "close": float(close),
+            "downside_exhaustion_candidate": False,
+            "bottom_base_candidate": False,
+            "trend_reversal_watch": False,
+            "bull_trend_confirmed": False,
+            "rolling_26w_low_close": 100.0,
+            "ma20": 105.0, "ma40": 110.0,
+            "ma20_rising_4w": False
+        }
+        row.update(kwargs)
+        return row
+
+    def _sequence(self):
+        start = date(2020, 1, 3)
+        values = [
+            self._row(start, 95, downside_exhaustion_candidate=True),
+            self._row(start + timedelta(days=7), 105, bottom_base_candidate=True),
+            self._row(start + timedelta(days=14), 107),
+            self._row(start + timedelta(days=21), 109),
+            self._row(start + timedelta(days=28), 109),
+            self._row(start + timedelta(days=35), 103.5),
+            self._row(start + timedelta(days=42), 102.5),
+            self._row(start + timedelta(days=49), 104),
+            self._row(start + timedelta(days=56), 106, trend_reversal_watch=True),
+            self._row(start + timedelta(days=63), 112, bull_trend_confirmed=True),
+        ]
+        return values
+
+    def test_full_bottom_to_bull_sequence_is_causal_and_ordered(self):
+        from cyb_bottom_reversal import bottom_reversal_state_machine_audit
+        result = bottom_reversal_state_machine_audit(self._sequence())
+        states = [x["state"] for x in result["weekly_states"]]
+        self.assertEqual(states, [
+            "exhaustion_watch", "base_watch", "base_watch", "base_watch",
+            "rebound_watch", "retest_watch", "retest_watch",
+            "retest_defended", "reversal_watch", "bull_confirmed"
+        ])
+        self.assertEqual(result["summary"]["retest_defended_events"], 1)
+        self.assertEqual(result["summary"]["bull_confirmed_events"], 1)
+        self.assertTrue(result["causal_signal_generation"])
+        self.assertFalse(result["retrospective_labels_used_for_signal_generation"])
+
+    def test_prior_low_break_invalidates_candidate(self):
+        from cyb_bottom_reversal import bottom_reversal_state_machine_audit
+        rows = [
+            self._row(date(2020, 1, 3), 105, bottom_base_candidate=True),
+            self._row(date(2020, 1, 10), 97),
+        ]
+        result = bottom_reversal_state_machine_audit(rows)
+        self.assertEqual(result["weekly_states"][-1]["state"], "bear_trend")
+        self.assertEqual(result["events"][0]["status"], "failed_anchor_break")
+
+    def test_future_changes_do_not_rewrite_past_states(self):
+        from cyb_bottom_reversal import bottom_reversal_state_machine_audit
+        rows = self._sequence()
+        full = bottom_reversal_state_machine_audit(rows)
+        changed = list(rows)
+        changed[-1] = dict(changed[-1], close=75.0, bull_trend_confirmed=False)
+        prefix = bottom_reversal_state_machine_audit(changed)
+        self.assertEqual(full["weekly_states"][:-1], prefix["weekly_states"][:-1])
+
+    def test_only_one_transition_per_week(self):
+        from cyb_bottom_reversal import bottom_reversal_state_machine_audit
+        result = bottom_reversal_state_machine_audit(self._sequence())
+        dates = [x["date"] for x in result["transitions"]]
+        self.assertEqual(len(dates), len(set(dates)))
+
+    def test_invalid_parameters_are_rejected(self):
+        from cyb_bottom_reversal import bottom_reversal_state_machine_audit
+        with self.assertRaises(ValueError):
+            bottom_reversal_state_machine_audit(self._sequence(), anchor_tolerance_pct=0.2)
+        with self.assertRaises(ValueError):
+            bottom_reversal_state_machine_audit(self._sequence(), max_retest_weeks=0)
+
