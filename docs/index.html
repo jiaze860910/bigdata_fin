@@ -775,7 +775,7 @@ fetch('data/major_cycle_research.json').then(r=>{if(!r.ok)throw new Error('研�
  if(el)el.innerHTML=Object.entries(counts).map(([k,v])=>'<div class="kv"><span>'+(labels[k]||k)+'</span><b>'+v+'段</b></div>').join('')||'暂无区间';
  const phases=a.historical_phase_comparison||[];
  const pe=document.getElementById('fanPhaseRows');
- if(pe)pe.innerHTML=phases.map(p=>'<div class="kv"><span><b>'+(p.cycle_type==='major_bull_candidate'?'大级别上涨候选':'熊市反弹候选')+'</b><br><span class="muted">'+p.start_date+' → '+p.peak_date+'｜涨幅区间 '+(p.rise_pct_range||[]).join('～')+'%</span><br><span class="muted">首次空头收敛：'+(p.first_bear_contraction_date||'无')+'｜首次均线压缩：'+(p.first_fan_compression_date||'无')+'｜首次多头扇：'+(p.first_bull_fan_date||'无')+'</span></span><b>'+p.monthly_observations+'个月</b></div>').join('')||'暂无可比历史阶段';
+ if(pe)pe.innerHTML=phases.map(p=>'<div class="kv"><span><b>'+(p.cycle_type==='major_bull_candidate'?'大级别上涨候选':(p.cycle_type==='bear_market_rally'?'熊市反弹候选':'未决波段'))+'</b><br><span class="muted">'+p.start_date+' → '+p.peak_date+'｜涨幅区间 '+(p.rise_pct_range||[]).join('～')+'%</span><br><span class="muted">首次空头收敛：'+(p.first_bear_contraction_date||'无')+'｜首次均线压缩：'+(p.first_fan_compression_date||'无')+'｜扇宽骤缩：'+(p.first_fan_convergence_date||'无')+'｜首次多头扇：'+(p.first_bull_fan_date||'无')+'</span></span><b>'+p.monthly_observations+'个月</b></div>').join('')||'暂无可比历史阶段';
  put('fanMethod','计算口径：'+a.method+'。状态不是交易信号。特别注意：熊市反弹也可能触发短期均线收敛，只有历史对照与因果回放通过后才考虑加入周期过滤。');
 }).catch(e=>['fanLatestMonth','fanLatestState','fanMonthCount','fanSpread','fanSlope','fanVs50','fanStateCounts','fanPhaseRows','fanMethod'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='月线EMA扇数据暂不可用：'+e.message;}));
 </script></body></html>
