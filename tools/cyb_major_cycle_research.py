@@ -1330,6 +1330,177 @@ def major_bull_confirmation_sequence_audit(weekly_states, regime_states=None,
     }
 
 
+
+def major_bull_persistence_ablation(weekly_states, sequence_audit,
+                                    persistence_weeks=(2, 3, 4),
+                                    forward_horizons=(13, 26, 52),
+                                    continuation_window=13,
+                                    continuation_pct=3.0):
+    """对已完成突破-真实回踩-重新收复序列，离线比较持续性与周线结构门槛。"""
+    if any(x < 1 for x in persistence_weeks) or continuation_window < 1:
+        raise ValueError("persistence and continuation windows must be positive")
+    dates = [x["date"] for x in weekly_states]
+    closes = [float(x["close"]) for x in weekly_states]
+    index = {d: i for i, d in enumerate(dates)}
+
+    def forward(i):
+        result = {}
+        for h in forward_horizons:
+            end = i + h
+            if end >= len(closes):
+                result[str(h)] = {"complete": False, "return_pct": None,
+                                 "mfe_pct": None, "mae_pct": None}
+                continue
+            path = closes[i+1:end+1]
+            base = closes[i]
+            result[str(h)] = {
+                "complete": True,
+                "return_pct": round((closes[end] / base - 1) * 100, 2),
+                "mfe_pct": round((max(path) / base - 1) * 100, 2),
+                "mae_pct": round((min(path) / base - 1) * 100, 2)
+            }
+        return result
+
+    candidates = []
+    for event in sequence_audit.get("events", []):
+        if event.get("sequence_status") != "breakout_and_retest_held":
+            continue
+        confirm_date = event.get("retest_hold_date")
+        breakout_date = event.get("breakout_date")
+        if confirm_date not in index or breakout_date not in index:
+            continue
+        ci, bi = index[confirm_date], index[breakout_date]
+        breakout_close = closes[bi]
+        row = weekly_states[ci]
+        ma_values = [row.get("ma20"), row.get("ma40"), row.get("ma60")]
+        prior_i = ci - 4
+        ma_ready = prior_i >= 0 and all(v is not None for v in ma_values) and all(
+            weekly_states[prior_i].get(k) is not None for k in ("ma20", "ma40", "ma60"))
+        ma_structure = bool(
+            ma_ready and closes[ci] > float(ma_values[0]) > float(ma_values[1]) > float(ma_values[2])
+            and float(ma_values[0]) > float(weekly_states[prior_i]["ma20"])
+            and float(ma_values[1]) > float(weekly_states[prior_i]["ma40"])
+            and float(ma_values[2]) > float(weekly_states[prior_i]["ma60"])
+        )
+        persistence = {}
+        for required in persistence_weeks:
+            future = closes[ci+1:ci+1+required]
+            complete = len(future) == required
+            persistence[str(required)] = {
+                "complete": complete,
+                "passed": all(x >= breakout_close for x in future) if complete else None,
+                "observed_weeks": len(future),
+                "added_delay_weeks": required if complete and all(x >= breakout_close for x in future) else None
+            }
+        future_cont = closes[ci+1:ci+1+continuation_window]
+        continuation_complete = len(future_cont) == continuation_window
+        continuation = {
+            "complete": continuation_complete,
+            "reached_threshold": bool(continuation_complete and
+                max(future_cont) >= breakout_close * (1 + continuation_pct / 100)),
+            "observed_weeks": len(future_cont),
+            "threshold_pct": continuation_pct
+        }
+        candidates.append({
+            "signal_date": event["signal_date"],
+            "breakout_date": breakout_date,
+            "breakout_close": round(breakout_close, 3),
+            "retest_confirm_date": confirm_date,
+            "retest_confirm_close": round(closes[ci], 3),
+            "regime_at_signal": event.get("regime_at_signal"),
+            "ma_structure_at_confirmation": ma_structure if ma_ready else None,
+            "ma_structure_data_ready": ma_ready,
+            "persistence": persistence,
+            "continuation_strength_outcome": continuation,
+            "forward_from_retest_confirmation": forward(ci)
+        })
+
+    variants = {"baseline": lambda e: True}
+    for n in persistence_weeks:
+        variants[f"hold_{n}_weeks"] = lambda e, n=n: e["persistence"][str(n)]["passed"] is True
+    variants["weekly_ma20_40_60_structure"] = lambda e: e["ma_structure_at_confirmation"] is True
+    for n in persistence_weeks:
+        variants[f"hold_{n}_weeks_plus_ma_structure"] = lambda e, n=n: (
+            e["persistence"][str(n)]["passed"] is True and
+            e["ma_structure_at_confirmation"] is True)
+
+    ablation = {}
+    for name, predicate in variants.items():
+        accepted, rejected, pending = [], [], []
+        for event in candidates:
+            if name == "baseline":
+                accepted.append(event)
+                continue
+            if name.startswith("hold_"):
+                n = int(name.split("_")[1])
+                check = event["persistence"][str(n)]
+                if not check["complete"]:
+                    pending.append(event)
+                elif predicate(event):
+                    accepted.append(event)
+                else:
+                    rejected.append(event)
+            else:
+                if not event["ma_structure_data_ready"]:
+                    pending.append(event)
+                elif predicate(event):
+                    accepted.append(event)
+                else:
+                    rejected.append(event)
+        delays = []
+        for event in accepted:
+            if name.startswith("hold_"):
+                delays.append(int(name.split("_")[1]))
+            else:
+                delays.append(0)
+        ablation[name] = {
+            "accepted_count": len(accepted),
+            "rejected_count": len(rejected),
+            "pending_count": len(pending),
+            "median_added_delay_weeks": round(median(delays), 1) if delays else None,
+            "accepted_dates": [x["retest_confirm_date"] for x in accepted],
+            "rejected_dates": [x["retest_confirm_date"] for x in rejected],
+            "pending_dates": [x["retest_confirm_date"] for x in pending],
+            "accepted_forward_audit": {
+                str(h): {
+                    "complete_count": sum(x["forward_from_retest_confirmation"][str(h)]["complete"] for x in accepted),
+                    "mean_return_pct": round(mean([
+                        x["forward_from_retest_confirmation"][str(h)]["return_pct"]
+                        for x in accepted if x["forward_from_retest_confirmation"][str(h)]["complete"]]), 2)
+                        if any(x["forward_from_retest_confirmation"][str(h)]["complete"] for x in accepted) else None,
+                    "mean_mae_pct": round(mean([
+                        x["forward_from_retest_confirmation"][str(h)]["mae_pct"]
+                        for x in accepted if x["forward_from_retest_confirmation"][str(h)]["complete"]]), 2)
+                        if any(x["forward_from_retest_confirmation"][str(h)]["complete"] for x in accepted) else None
+                } for h in forward_horizons
+            }
+        }
+
+    return {
+        "method": "只对V1.0.8已完成突破、真实回踩、重新收复的事件做离线消融。持续性要求重新收复后连续N周收盘不低于突破位；周线结构要求确认周收盘>MA20>MA40>MA60且三条均线均高于4周前。观察窗口未完成标记pending。另报告13周内是否较突破位再上涨3%，该项是未来结果诊断，不是可用实时过滤条件。",
+        "baseline_sequence_event_count": len(candidates),
+        "events": candidates,
+        "variant_comparison": ablation,
+        "continuation_strength_diagnostic": {
+            "window_weeks": continuation_window,
+            "threshold_pct": continuation_pct,
+            "complete_count": sum(x["continuation_strength_outcome"]["complete"] for x in candidates),
+            "reached_count": sum(x["continuation_strength_outcome"]["reached_threshold"] for x in candidates),
+            "not_reached_count": sum(x["continuation_strength_outcome"]["complete"] and not x["continuation_strength_outcome"]["reached_threshold"] for x in candidates),
+            "pending_count": sum(not x["continuation_strength_outcome"]["complete"] for x in candidates)
+        },
+        "research_only": True,
+        "causal_filter_inputs": "所有持续性与均线结构门槛只使用确认周及之前数据；持续性门槛的确认日期按满足N周后的日期延迟计量。",
+        "limitations": [
+            "事件可能来自同一轮市场波动且彼此相关，数量不是独立周期样本或成功概率。",
+            "持续性过滤会增加确认延迟；未来窗口未完成时必须保留pending，不得视为失败。",
+            "周线均线结构可能在确认周之前已经形成，但本审计只检查重新收复周是否满足，不追溯改写信号日期。",
+            "13周内再上涨3%是事后结果诊断，不能作为实时信号条件。",
+            "前瞻收益按周收盘价计算，不含盘中极值、交易成本与滑点。",
+            "本实验不修改策略A、正式六阶段、仓位阈值或定时任务。"
+        ]
+    }
+
 def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=None):
     weekly = weekly_bars(rows)
     research = {}
@@ -1356,10 +1527,11 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
     stage_transitions = stage_transition_sequence_audit(bottom_formation["weekly_states"], regime_context["weekly_regime_states"])
     stage_robustness = stage_transition_robustness_audit(bottom_formation["weekly_states"], regime_context["weekly_regime_states"])
     major_bull_sequence = major_bull_confirmation_sequence_audit(bottom_formation["weekly_states"], regime_context["weekly_regime_states"])
+    major_bull_persistence = major_bull_persistence_ablation(bottom_formation["weekly_states"], major_bull_sequence)
     trough_coverage = historical_trough_coverage_audit(bottom_formation["weekly_states"], daily_ohlc if daily_ohlc is not None else [(d, close, close, close) for d, close in rows], bear_audit)
     return {
         "model": "创业板完整大周期研究版",
-        "version": "1.0.8",
+        "version": "1.0.9",
         "data_start": rows[0][0].isoformat(),
         "analysis_start": START_DATE.isoformat(),
         "data_end": rows[-1][0].isoformat(),
@@ -1380,6 +1552,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         "stage_transition_sequence_audit": stage_transitions,
         "stage_transition_robustness_audit": stage_robustness,
         "major_bull_sequence_audit": major_bull_sequence,
+        "major_bull_persistence_ablation": major_bull_persistence,
         "historical_trough_coverage_audit": trough_coverage,
         "walk_forward": {
             "method": "周MA20/40/60结构、MA20/40四周斜率；熊市预警需连续3周收盘低于MA20且MA20下行；牛市确认需连续3周收盘>MA20>MA40>MA60且MA20/40均上行。",
