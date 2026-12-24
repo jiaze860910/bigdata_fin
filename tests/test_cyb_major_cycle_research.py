@@ -265,6 +265,30 @@ class MajorCycleResearchTests(unittest.TestCase):
         self.assertEqual(pivot["median_delay_days"], 28.0)
         self.assertEqual(pivot["median_delay_weeks"], 4.0)
 
+
+    def test_bull_signal_forward_event_study_deduplicates_same_date_and_marks_partial_horizons(self):
+        from datetime import date, timedelta
+        from cyb_major_cycle_research import bull_signal_forward_event_study
+        start = date(2020, 1, 3)
+        rows = []
+        for i in range(40):
+            d = start + timedelta(days=7*i)
+            close = 100 + i
+            rows.append((d, close, close + 3, close - 2))
+        audit = {"episode_classifications": [
+            {"phase": "bear_market", "direction": "bull", "stage": "candidate", "signal_date": "2020-01-03"},
+            {"phase": "bear_market", "direction": "bull", "stage": "confirmed", "signal_date": "2020-01-03"},
+            {"phase": "major_bull", "direction": "bull", "stage": "candidate", "signal_date": "2020-01-10"}
+        ]}
+        result = bull_signal_forward_event_study(rows, audit, horizons=(13, 52))
+        bear = [x for x in result["events"] if x["phase"] == "bear_market"]
+        self.assertEqual(len(bear), 1)
+        self.assertEqual(bear[0]["signal_stages"], ["candidate", "confirmed"])
+        self.assertTrue(bear[0]["horizons"][0]["complete"])
+        self.assertFalse(bear[0]["horizons"][1]["complete"])
+        self.assertEqual(bear[0]["horizons"][1]["observed_weeks"], 39)
+        self.assertTrue(result["retrospective_only"])
+
     def test_report_contains_two_separate_tracks(self):
         start = date(2010, 1, 4)
         rows = [(start + timedelta(days=i), 100 + (i % 30)) for i in range(500)]
@@ -308,7 +332,7 @@ class MajorCycleResearchTests(unittest.TestCase):
         rows = [(start + timedelta(days=i), 100 + (i % 30)) for i in range(500)]
         report = build_report(rows)
         self.assertIn("realtime_cycle_experiment", report)
-        self.assertEqual(report["version"], "0.7.0")
+        self.assertEqual(report["version"], "0.8.0")
 
 
     def test_signal_quality_audit_matches_episodes_one_to_one(self):
