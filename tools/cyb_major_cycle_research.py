@@ -1024,6 +1024,100 @@ def bull_signal_forward_event_study(rows, transition_audit, horizons=(13, 26, 52
     }
 
 
+
+def bear_bull_signal_trough_proximity_audit(daily_ohlc, bear_audit, forward_event_study):
+    """事后测量熊市内多头信号距离最终熊市谷底的位置；开放熊市不虚构谷底。"""
+    regimes = bear_audit.get("regimes", [])
+    daily = sorted(daily_ohlc, key=lambda x: x[0])
+    close_by_date = {d: float(c) for d, c, _, _ in daily}
+    events = []
+    for event in forward_event_study.get("events", []):
+        if event.get("phase") != "bear_market":
+            continue
+        signal_date = date.fromisoformat(event["signal_date"])
+        matched = None
+        for regime in regimes:
+            peak = date.fromisoformat(regime["start_peak_date"])
+            trough = date.fromisoformat(regime["end_trough_date"]) if regime.get("end_trough_date") else None
+            if peak <= signal_date and (trough is None or signal_date <= trough):
+                matched = regime
+                break
+        if matched is None:
+            continue
+        peak_date = date.fromisoformat(matched["start_peak_date"])
+        trough_date = date.fromisoformat(matched["end_trough_date"]) if matched.get("end_trough_date") else None
+        signal_close = float(event["signal_close"])
+        if trough_date is None:
+            events.append({
+                "signal_date": event["signal_date"], "signal_stages": event.get("signal_stages", []),
+                "bear_market_start_peak": matched["start_peak_date"], "bear_market_status": "open_trough_unconfirmed",
+                "signal_close": round(signal_close, 3), "weeks_to_final_trough": None,
+                "final_trough_date": None, "final_trough_price": None,
+                "signal_to_final_trough_return_pct": None, "signal_above_final_trough_pct": None,
+                "within_13_weeks_of_final_trough": None, "within_26_weeks_of_final_trough": None,
+                "within_52_weeks_of_final_trough": None, "status": "insufficient_followup"
+            })
+            continue
+        trough_price = float(matched["end_trough_price"])
+        weeks_to_trough = (trough_date - signal_date).days / 7
+        after = [(d, c, h, l) for d, c, h, l in daily if signal_date < d <= trough_date]
+        min_close = min((c for _, c, _, _ in after), default=None)
+        min_low = min((l for _, _, _, l in after), default=None)
+        events.append({
+            "signal_date": event["signal_date"], "signal_stages": event.get("signal_stages", []),
+            "bear_market_start_peak": matched["start_peak_date"], "bear_market_status": matched.get("status"),
+            "signal_close": round(signal_close, 3),
+            "final_trough_date": matched["end_trough_date"], "final_trough_price": round(trough_price, 3),
+            "weeks_to_final_trough": round(weeks_to_trough, 1),
+            "signal_to_final_trough_return_pct": round((trough_price / signal_close - 1) * 100, 2),
+            "signal_above_final_trough_pct": round((signal_close / trough_price - 1) * 100, 2),
+            "lowest_close_after_signal_before_trough": round(min_close, 3) if min_close is not None else None,
+            "lowest_intraday_low_after_signal_before_trough": round(min_low, 3) if min_low is not None else None,
+            "within_13_weeks_of_final_trough": weeks_to_trough <= 13,
+            "within_26_weeks_of_final_trough": weeks_to_trough <= 26,
+            "within_52_weeks_of_final_trough": weeks_to_trough <= 52,
+            "status": "retrospective_trough_distance_measured"
+        })
+
+    completed = [e for e in events if e["status"] == "retrospective_trough_distance_measured"]
+    by_regime = {}
+    for e in events:
+        key = e["bear_market_start_peak"]
+        by_regime.setdefault(key, []).append(e)
+    summaries = {}
+    for key, subset in by_regime.items():
+        measured = [e for e in subset if e["weeks_to_final_trough"] is not None]
+        summaries[key] = {
+            "signal_count": len(subset),
+            "measured_count": len(measured),
+            "within_13_weeks_count": sum(e["within_13_weeks_of_final_trough"] is True for e in measured),
+            "within_26_weeks_count": sum(e["within_26_weeks_of_final_trough"] is True for e in measured),
+            "within_52_weeks_count": sum(e["within_52_weeks_of_final_trough"] is True for e in measured),
+            "median_weeks_to_final_trough": round(median([e["weeks_to_final_trough"] for e in measured]), 1) if measured else None,
+            "median_signal_above_final_trough_pct": round(median([e["signal_above_final_trough_pct"] for e in measured]), 2) if measured else None
+        }
+    return {
+        "method": "将熊市内每个独立多头信号日期与事后确认的该轮熊市最终谷底比较；计算相隔周数、信号价到最终谷底的跌幅，以及信号后至谷底前的最低收盘/盘中低点。13/26/52周仅为事后距离分桶。",
+        "events": events,
+        "summary_by_bear_market_start_peak": summaries,
+        "aggregate": {
+            "historical_signal_count": len(events),
+            "measured_final_trough_count": len(completed),
+            "within_13_weeks_count": sum(e["within_13_weeks_of_final_trough"] is True for e in completed),
+            "within_26_weeks_count": sum(e["within_26_weeks_of_final_trough"] is True for e in completed),
+            "within_52_weeks_count": sum(e["within_52_weeks_of_final_trough"] is True for e in completed),
+            "median_weeks_to_final_trough": round(median([e["weeks_to_final_trough"] for e in completed]), 1) if completed else None
+        },
+        "limitations": [
+            "最终谷底来自事后历史周期重建，信号当时并不知道未来谷底日期或价格。",
+            "仅有两轮已完成熊市可供测量，样本不足以形成可靠概率或实时阈值。",
+            "开放熊市若无最终谷底，只标记insufficient_followup，不计算距离或收益。",
+            "距离谷底近不等于信号能够实时确认底部；本审计不生成新交易规则。"
+        ],
+        "retrospective_only": True
+    }
+
+
 def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=None):
     weekly = weekly_bars(rows)
     research = {}
@@ -1041,9 +1135,12 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
     realtime = realtime_cycle_experiment(weekly, label_audit)
     transition_audit = cycle_transition_quality_audit(label_audit, realtime, rows[-1][0].isoformat())
     forward_event_study = bull_signal_forward_event_study(daily_ohlc if daily_ohlc is not None else [(d, close, close, close) for d, close in rows], transition_audit)
+    trough_proximity_audit = bear_bull_signal_trough_proximity_audit(
+        daily_ohlc if daily_ohlc is not None else [(d, close, close, close) for d, close in rows],
+        bear_audit, forward_event_study)
     return {
         "model": "创业板完整大周期研究版",
-        "version": "0.8.0",
+        "version": "0.9.0",
         "data_start": rows[0][0].isoformat(),
         "analysis_start": START_DATE.isoformat(),
         "data_end": rows[-1][0].isoformat(),
@@ -1057,6 +1154,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         "realtime_cycle_experiment": realtime,
         "cycle_transition_quality_audit": transition_audit,
         "bull_signal_forward_event_study": forward_event_study,
+        "bear_bull_signal_trough_proximity_audit": trough_proximity_audit,
         "walk_forward": {
             "method": "周MA20/40/60结构、MA20/40四周斜率；熊市预警需连续3周收盘低于MA20且MA20下行；牛市确认需连续3周收盘>MA20>MA40>MA60且MA20/40均上行。",
             "first_bear_warning_date": wf["first_bear_warning_date"],
