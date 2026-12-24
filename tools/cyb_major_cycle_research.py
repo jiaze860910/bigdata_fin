@@ -581,6 +581,96 @@ def walk_forward(weekly, start_date=START_DATE):
             "first_bull_confirmation_date": first_confirm}
 
 
+def realtime_cycle_experiment(weekly, label_audit, start_date=START_DATE, consecutive_weeks=3):
+    """独立、因果式周线候选/确认实验；不接入正式周期、策略A或六阶段。"""
+    if consecutive_weeks < 1:
+        raise ValueError("consecutive_weeks必须大于0")
+    closes = [float(x[1]) for x in weekly]
+    bear_watch_run = bull_watch_run = bear_confirm_run = bull_confirm_run = 0
+    events = []
+    for i, (d, close) in enumerate(weekly):
+        if d < start_date:
+            continue
+        hist = closes[:i + 1]
+        ma20, ma40, ma60 = sma(hist, 20), sma(hist, 40), sma(hist, 60)
+        prev20 = sma(hist[:-4], 20) if len(hist) >= 24 else None
+        prev40 = sma(hist[:-4], 40) if len(hist) >= 44 else None
+        ready = all(x is not None for x in (ma20, ma40, ma60, prev20, prev40))
+        bear_watch = bool(ready and close < ma20 and ma20 < prev20)
+        bull_watch = bool(ready and close > ma20 and ma20 > prev20)
+        bear_confirm = bool(ready and close < ma20 < ma40 and ma20 < prev20 and ma40 < prev40)
+        bull_confirm = bool(ready and close > ma20 > ma40 > ma60 and ma20 > prev20 and ma40 > prev40)
+        bear_watch_run = bear_watch_run + 1 if bear_watch else 0
+        bull_watch_run = bull_watch_run + 1 if bull_watch else 0
+        bear_confirm_run = bear_confirm_run + 1 if bear_confirm else 0
+        bull_confirm_run = bull_confirm_run + 1 if bull_confirm else 0
+        day = d.isoformat()
+        for condition, run, direction, stage in (
+            (bear_watch, bear_watch_run, "bear", "candidate"),
+            (bull_watch, bull_watch_run, "bull", "candidate"),
+            (bear_confirm, bear_confirm_run, "bear", "confirmed"),
+            (bull_confirm, bull_confirm_run, "bull", "confirmed")
+        ):
+            if condition and run == consecutive_weeks:
+                events.append({"date": day, "direction": direction, "stage": stage,
+                               "close": round(float(close), 3)})
+
+    anchors = []
+    for cycle in label_audit.get("cycles", []):
+        if cycle.get("cycle_type") != "major_bull_candidate":
+            continue
+        anchors.extend([
+            {"anchor_type": "trough", "date": cycle["start_trough_date"], "expected_direction": "bull"},
+            {"anchor_type": "peak", "date": cycle["peak_date"], "expected_direction": "bear"}
+        ])
+    matches = []
+    for anchor in sorted(anchors, key=lambda x: (x["date"], x["anchor_type"])):
+        relevant = [e for e in events if e["direction"] == anchor["expected_direction"]
+                    and e["date"] >= anchor["date"]]
+        candidate = next((e for e in relevant if e["stage"] == "candidate"), None)
+        confirmed = next((e for e in relevant if e["stage"] == "confirmed"), None)
+        def delay(event):
+            if not event:
+                return None
+            days = (date.fromisoformat(event["date"]) - date.fromisoformat(anchor["date"])).days
+            return {"date": event["date"], "delay_days": days, "delay_weeks": round(days / 7, 2)}
+        matches.append({
+            "anchor_type": anchor["anchor_type"], "anchor_date": anchor["date"],
+            "expected_direction": anchor["expected_direction"],
+            "candidate": delay(candidate), "confirmed": delay(confirmed),
+            "candidate_status": "detected" if candidate else "not_detected",
+            "confirmation_status": "detected" if confirmed else "not_detected"
+        })
+    last_confirmed = next((e for e in reversed(events) if e["stage"] == "confirmed"), None)
+    return {
+        "method": (
+            f"周线候选：连续{consecutive_weeks}周收盘价位于MA20同侧且MA20四周斜率同向；"
+            f"确认：连续{consecutive_weeks}周满足严格周线多/空头均线结构及MA20/40同向斜率。"
+            "每周只使用当周及此前数据；事后候选拐点仅用于延迟对照。"
+        ),
+        "parameters": {"consecutive_weeks": consecutive_weeks, "ma20_slope_lookback_weeks": 4,
+                       "start_date": start_date.isoformat()},
+        "event_counts": {
+            "bull_candidate": sum(1 for e in events if e["direction"] == "bull" and e["stage"] == "candidate"),
+            "bear_candidate": sum(1 for e in events if e["direction"] == "bear" and e["stage"] == "candidate"),
+            "bull_confirmed": sum(1 for e in events if e["direction"] == "bull" and e["stage"] == "confirmed"),
+            "bear_confirmed": sum(1 for e in events if e["direction"] == "bear" and e["stage"] == "confirmed")
+        },
+        "anchor_matches": matches,
+        "events": events,
+        "latest_week": weekly[-1][0].isoformat() if weekly else None,
+        "latest_confirmed_direction": last_confirmed["direction"] if last_confirmed else None,
+        "latest_confirmation_date": last_confirmed["date"] if last_confirmed else None,
+        "limitations": [
+            "这是独立研究实验，不是已验收的实时周期引擎，也不产生仓位指令。",
+            "候选锚点来自事后历史标签，样本数量有限；延迟匹配不能代表统计置信度。",
+            "均线条件可能在震荡市反复触发；本版尚未对误报率、漏报率和参数稳健性作充分验证。",
+            "不使用未来数据生成每周事件；不修改原walk_forward、正式六阶段或策略A。"
+        ]
+    }
+
+
+
 def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45)):
     weekly = weekly_bars(rows)
     research = {}
@@ -597,7 +687,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45)):
     wf = walk_forward(weekly)
     return {
         "model": "创业板完整大周期研究版",
-        "version": "0.4.0",
+        "version": "0.5.0",
         "data_start": rows[0][0].isoformat(),
         "analysis_start": START_DATE.isoformat(),
         "data_end": rows[-1][0].isoformat(),
@@ -608,6 +698,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45)):
         "bear_phase_audit": bear_audit,
         "pivot_confirmation_delay_audit": pivot_confirmation_delay_audit(research),
         "pivot_forward_structure_diagnostics": pivot_forward_structure_diagnostics(weekly, research),
+        "realtime_cycle_experiment": realtime_cycle_experiment(weekly, label_audit),
         "walk_forward": {
             "method": "周MA20/40/60结构、MA20/40四周斜率；熊市预警需连续3周收盘低于MA20且MA20下行；牛市确认需连续3周收盘>MA20>MA40>MA60且MA20/40均上行。",
             "first_bear_warning_date": wf["first_bear_warning_date"],
