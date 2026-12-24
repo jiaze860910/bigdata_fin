@@ -71,7 +71,7 @@ def _summarize(records, fields):
 
 
 
-def _matched_control_audit(rows, observations, events, all_event_indices, controls_per_event=1):
+def _matched_control_audit(rows, observations, events, all_event_indices, controls_per_event=1, lookback_trading_days=500):
     """严格时间方向匹配：对照日在信号前，且对照未来120日窗口在信号前结束。"""
     closes = [float(x[1]) for x in rows]
     base = 252
@@ -99,8 +99,8 @@ def _matched_control_audit(rows, observations, events, all_event_indices, contro
         target = features(idx)
         if target is None: continue
         candidates = []
-        # 只从信号日前最多500个交易日找对照；对照的120日结果必须在信号日前完成。
-        for j in range(max(60, idx-500), idx-120):
+        # 只从指定历史窗口找对照；对照的120日结果必须在信号日前完成。
+        for j in range(max(60, idx-lookback_trading_days), idx-120):
             if any(abs(j-e) < 120 for e in event_set): continue
             if any(abs(j-u) < 120 for u in used_controls): continue
             fv = features(j)
@@ -137,7 +137,8 @@ def _matched_control_audit(rows, observations, events, all_event_indices, contro
             "mean_return_difference_pct_points": round(statistics.mean(dr), 2) if dr else None,
             "median_return_difference_pct_points": round(statistics.median(dr), 2) if dr else None,
             "mean_max_adverse_difference_pct_points": round(statistics.mean(dm), 2) if dm else None}
-    return {"matching_method": "仅从信号日前最多500个交易日选取；对照日未来120交易日窗口必须在信号日前结束；此前20日收益、60日收益及60日波动率按固定尺度最近邻匹配；每个对照日期全局唯一，任意两个对照日期至少间隔120个交易日；排除距任一同类信号120日以内的对照日。",
+    return {"matching_method": f"仅从信号日前最多{lookback_trading_days}个交易日选取；对照日未来120交易日窗口必须在信号日前结束；此前20日收益、60日收益及60日波动率按固定尺度最近邻匹配；每个对照日期全局唯一，任意两个对照日期至少间隔120个交易日；排除距任一同类信号120日以内的对照日。",
+        "lookback_trading_days": lookback_trading_days,
         "controls_per_event": controls_per_event, "event_count": len(results),
         "matched_event_count": sum(1 for x in results if x["controls"]),
         "unique_control_count": len(used_controls), "control_dates_unique": len(used_controls) == len(set(used_controls)),
@@ -378,6 +379,27 @@ def validate(rows):
                     rows, observations, x["selected_events"], x["selected_indices"])
             })(_non_overlapping_events(stage6_jump_cases, date_to_index)),
             "caveat": "非重叠事件筛选降低信号自身窗口重叠，但会减少样本；贪心选择受最早事件顺序影响。仍属探索性匹配，不能作因果推断。"
+        },
+        "lookback_sensitivity_audit": {
+            "lookback_windows_trading_days": [500, 1000, 1500],
+            "fixed_constraints": "保持信号事件集合不变；仅改变对照历史搜索窗口。时间方向、对照未来120日窗口必须在信号日前结束、对照全局唯一、对照窗口至少间隔120日、排除距同类事件120日以内的对照日期等条件不变。",
+            "stage4_mismatch": {
+                str(window): _matched_control_audit(
+                    rows, observations,
+                    _non_overlapping_events(stage4_mismatch_cases, date_to_index)["selected_events"],
+                    _non_overlapping_events(stage4_mismatch_cases, date_to_index)["selected_indices"],
+                    lookback_trading_days=window)
+                for window in (500, 1000, 1500)
+            },
+            "stage6_jump": {
+                str(window): _matched_control_audit(
+                    rows, observations,
+                    _non_overlapping_events(stage6_jump_cases, date_to_index)["selected_events"],
+                    _non_overlapping_events(stage6_jump_cases, date_to_index)["selected_indices"],
+                    lookback_trading_days=window)
+                for window in (500, 1000, 1500)
+            },
+            "caveat": "扩大历史搜索窗口可能引入更早年代的制度、波动及市场结构差异；匹配数量增加不等于匹配质量提高。应同时比较匹配距离、三个前置变量差异、对照年份分布及收益结果。"
         },
         "representative_case_samples": {
             "selection_method": "按日期顺序对完整案例序列等距抽样，最多每类12例；非随机抽样，仅用于人工核验。",
