@@ -70,6 +70,69 @@ def _summarize(records, fields):
     return out
 
 
+
+def _matched_control_audit(rows, observations, events, all_event_indices, controls_per_event=3):
+    """按前置收益与波动匹配附近普通交易日；仅作探索性对照。"""
+    closes = [float(x[1]) for x in rows]
+    base = 252
+    def features(idx):
+        pos = base + idx
+        if pos < 60: return None
+        c = closes[pos]
+        r20 = (c / closes[pos-20] - 1) * 100
+        r60 = (c / closes[pos-60] - 1) * 100
+        daily = [(closes[k] / closes[k-1] - 1) * 100 for k in range(pos-59, pos+1)]
+        return (r20, r60, statistics.pstdev(daily))
+    def outcome(idx, horizon):
+        pos = base + idx
+        if pos + horizon >= len(closes): return None
+        path = [(closes[k] / closes[pos] - 1) * 100 for k in range(pos+1, pos+horizon+1)]
+        return {"return_pct": round(path[-1], 2), "max_adverse_pct": round(min(path), 2)}
+    event_set = set(all_event_indices)
+    results = []
+    for event in events:
+        idx = next((i for i, x in enumerate(observations) if x["date"] == event["date"]), None)
+        if idx is None: continue
+        target = features(idx)
+        if target is None: continue
+        candidates = []
+        for j in range(max(60, idx-120), min(len(observations)-120, idx+121)):
+            if abs(j-idx) <= 20 or any(abs(j-e) <= 20 for e in event_set): continue
+            fv = features(j)
+            if fv is None: continue
+            dist = (((fv[0]-target[0])/8.0)**2 + ((fv[1]-target[1])/15.0)**2 + ((fv[2]-target[2])/1.5)**2) ** 0.5
+            candidates.append((dist, j, fv))
+        candidates.sort(key=lambda x: x[0])
+        rec = {"signal_date": event["date"], "signal_features": {
+            "return_20d_pct": round(target[0], 2), "return_60d_pct": round(target[1], 2),
+            "daily_volatility_60d_pct": round(target[2], 3)}, "controls": []}
+        for dist, j, fv in candidates[:controls_per_event]:
+            ctrl = {"date": observations[j]["date"], "distance": round(dist, 3),
+                    "features": {"return_20d_pct": round(fv[0], 2), "return_60d_pct": round(fv[1], 2),
+                                 "daily_volatility_60d_pct": round(fv[2], 3)}}
+            for h in (20, 60, 120): ctrl[f"forward_{h}d"] = outcome(j, h)
+            rec["controls"].append(ctrl)
+        for h in (20, 60, 120): rec[f"signal_forward_{h}d"] = outcome(idx, h)
+        results.append(rec)
+    summary = {}
+    for h in (20, 60, 120):
+        dr, dm = [], []
+        for rec in results:
+            sig = rec.get(f"signal_forward_{h}d")
+            ctrls = [c.get(f"forward_{h}d") for c in rec["controls"]]
+            ctrls = [c for c in ctrls if c is not None]
+            if sig and ctrls:
+                dr.append(sig["return_pct"] - statistics.mean(c["return_pct"] for c in ctrls))
+                dm.append(sig["max_adverse_pct"] - statistics.mean(c["max_adverse_pct"] for c in ctrls))
+        summary[str(h)] = {"paired_cases": len(dr),
+            "mean_return_difference_pct_points": round(statistics.mean(dr), 2) if dr else None,
+            "median_return_difference_pct_points": round(statistics.median(dr), 2) if dr else None,
+            "mean_max_adverse_difference_pct_points": round(statistics.mean(dm), 2) if dm else None}
+    return {"matching_method": "事件前后120个交易日内，按此前20日收益、60日收益、60日日收益波动率匹配最近3个普通交易日；排除距任何事件20个交易日以内的日期。固定尺度距离。",
+        "controls_per_event": controls_per_event, "event_count": len(results),
+        "summary_signal_minus_control": summary, "cases": results,
+        "caveat": "探索性近邻匹配；控制日期可能在事件日期之后但匹配变量只使用各日期当时及以前数据。样本小、匹配可能重复、事件窗口重叠，不能作因果推断。"}
+
 def validate(rows):
     observations = []
     stage4_rule_audit = Counter()
@@ -253,6 +316,12 @@ def validate(rows):
         "stage6_forward_summary": _summarize(
             stage6_records, [f"return_{h}d_pct" for h in (20, 40, 60)] +
                             [f"max_adverse_excursion_{h}d_pct" for h in (20, 40, 60)]),
+        "matched_control_audit": {
+            "stage4_mismatch": _matched_control_audit(rows, observations, stage4_mismatch_cases,
+                [date_to_index[x["date"]] for x in stage4_mismatch_cases]),
+            "stage6_jump": _matched_control_audit(rows, observations, stage6_jump_cases,
+                [date_to_index[x["date"]] for x in stage6_jump_cases]),
+        },
         "representative_case_samples": {
             "selection_method": "按日期顺序对完整案例序列等距抽样，最多每类12例；非随机抽样，仅用于人工核验。",
             "stage4_frozen_true_current_stricter_false": {
