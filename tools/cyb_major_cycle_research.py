@@ -1688,7 +1688,7 @@ def major_bull_breakdown_sensitivity_audit(
                     if old is not None and now is not None and float(now) > float(old):
                         ok = False
             if ok:
-                strict_date = future[i-1]["date"]
+                strict_date = future[i]["date"]
                 break
         low_date = next((x["date"] for x in future
                          if prior_low is not None and float(x["close"]) < prior_low), None)
@@ -1860,7 +1860,7 @@ def trend_reversal_episode_risk_cohort_audit(
                 "date": trigger_date, "weeks_after_signal": delay,
                 "before_20pct_drawdown": bool(trigger_date and severe_date and trigger_date <= severe_date),
                 "after_20pct_drawdown": bool(trigger_date and severe_date and trigger_date > severe_date),
-                "no_20pct_drawdown_in_observed_window": severe_date is None,
+                "no_20pct_drawdown_in_observed_window": severe_date is None,\n                "no_20pct_drawdown_in_complete_52w_window": bool(len(future) >= 52 and severe_date is None),\n                "52w_outcome_complete": len(future) >= 52,
                 "recovered_ma40_within_8w": recovered_ma40(trigger_date)
             }
         horizons_out = {}
