@@ -5,7 +5,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from cyb_major_cycle_research import weekly_bars, retrospective_pivots, walk_forward, build_report
+from cyb_major_cycle_research import weekly_bars, retrospective_pivots, walk_forward, build_report, pair_cycles
 
 
 class MajorCycleResearchTests(unittest.TestCase):
@@ -32,6 +32,20 @@ class MajorCycleResearchTests(unittest.TestCase):
         full = walk_forward(weekly)["weekly_states"]
         prefix = walk_forward(weekly[:80])["weekly_states"]
         self.assertEqual(full[79], prefix[-1])
+
+    def test_pairing_uses_latest_pre_start_trough_anchor(self):
+        pivots = [
+            {"type": "trough", "date": "2010-07-02", "price": 873.12},
+            {"type": "peak", "date": "2011-01-07", "price": 1232.98},
+            {"type": "trough", "date": "2012-11-30", "price": 606.77},
+            {"type": "peak", "date": "2015-06-12", "price": 3899.70},
+            {"type": "trough", "date": "2015-09-02", "price": 1855.03},
+        ]
+        cycles = pair_cycles(pivots)
+        self.assertEqual(len(cycles), 1)
+        self.assertEqual(cycles[0]["start_trough"]["date"], "2012-11-30")
+        self.assertEqual(cycles[0]["peak"]["date"], "2015-06-12")
+        self.assertEqual(cycles[0]["end_trough"]["date"], "2015-09-02")
 
     def test_report_contains_two_separate_tracks(self):
         start = date(2010, 1, 4)
