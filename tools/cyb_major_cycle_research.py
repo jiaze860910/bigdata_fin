@@ -2080,6 +2080,136 @@ def trend_reversal_dedup_sensitivity_audit(cohort, dedup_windows=(13, 26, 39),
     }
 
 
+def full_cycle_phase_signal_audit(label_audit, bear_audit, realtime_audit,
+                                  transition_weeks=13, as_of_date=None):
+    """将因果周线候选/确认episode映射到完整历史牛熊区间，检验内部调整与熊市趋势信号的区分度。"""
+    if transition_weeks < 0:
+        raise ValueError("transition_weeks must be non-negative")
+    bull_cycles = sorted(
+        [x for x in label_audit.get("cycles", []) if x.get("cycle_type") == "major_bull_candidate"],
+        key=lambda x: x["start_trough_date"]
+    )
+    bear_phases = sorted(
+        [x for x in bear_audit.get("regimes", [])
+         if x.get("status") in ("historical_bear_phase_candidate", "open_bear_phase_trough_unconfirmed")],
+        key=lambda x: x["start_peak_date"]
+    )
+    quality = realtime_audit.get("signal_quality_audit", {})
+    episodes = []
+    for stage, key in (("candidate", "candidate_episodes"), ("confirmed", "confirmation_episodes")):
+        for ep in quality.get(key, []):
+            signal_date = ep.get("first_trigger_date")
+            if signal_date:
+                episodes.append({
+                    "stage": stage, "direction": ep["direction"],
+                    "signal_date": signal_date,
+                    "episode_start": ep["start_date"], "episode_end": ep["end_date"]
+                })
+    episodes.sort(key=lambda x: (x["signal_date"], x["stage"], x["direction"]))
+    buffer_days = transition_weeks * 7
+
+    def summarize_interval(kind, start, end, status, identity):
+        start_d = date.fromisoformat(start)
+        end_d = date.fromisoformat(end) if end else date.fromisoformat(as_of_date or realtime_audit.get("latest_week"))
+        if end_d < start_d:
+            return None
+        expected = "bull" if kind == "major_bull" else "bear"
+        interior_start = start_d + timedelta(days=buffer_days)
+        interior_end = end_d - timedelta(days=buffer_days)
+        rows = []
+        for ep in episodes:
+            d = date.fromisoformat(ep["signal_date"])
+            if not start_d <= d <= end_d:
+                continue
+            if d < interior_start or d > interior_end:
+                location = "turning_transition_window"
+            else:
+                location = "phase_interior"
+            rows.append({
+                **ep, "location": location,
+                "directional_alignment": "with_phase" if ep["direction"] == expected else "against_phase",
+                "weeks_from_phase_start": round((d-start_d).days/7, 2),
+                "weeks_to_phase_end": round((end_d-d).days/7, 2) if end else None
+            })
+        interior = [x for x in rows if x["location"] == "phase_interior"]
+        transition = [x for x in rows if x["location"] == "turning_transition_window"]
+        aligned = [x for x in interior if x["directional_alignment"] == "with_phase"]
+        opposed = [x for x in interior if x["directional_alignment"] == "against_phase"]
+        first_aligned = min(aligned, key=lambda x: x["signal_date"]) if aligned else None
+        counts = {}
+        for location_name, group in (("phase_interior", interior), ("turning_transition_window", transition)):
+            counts[location_name] = {
+                "total": len(group),
+                "candidate_with_phase": sum(x["stage"] == "candidate" and x["directional_alignment"] == "with_phase" for x in group),
+                "candidate_against_phase": sum(x["stage"] == "candidate" and x["directional_alignment"] == "against_phase" for x in group),
+                "confirmed_with_phase": sum(x["stage"] == "confirmed" and x["directional_alignment"] == "with_phase" for x in group),
+                "confirmed_against_phase": sum(x["stage"] == "confirmed" and x["directional_alignment"] == "against_phase" for x in group)
+            }
+        return {
+            "phase_type": kind, "identity": identity, "start_date": start,
+            "end_date": end, "as_of_date": end_d.isoformat() if end is None else None,
+            "status": status, "duration_weeks": round((end_d-start_d).days/7, 2),
+            "transition_buffer_weeks_each_side": transition_weeks,
+            "signal_counts": counts,
+            "first_with_phase_signal": first_aligned,
+            "first_with_phase_signal_delay_weeks": first_aligned["weeks_from_phase_start"] if first_aligned else None,
+            "interior_counter_direction_signals": len(opposed),
+            "signals": rows
+        }
+
+    phases = []
+    for cycle in bull_cycles:
+        phase = summarize_interval("major_bull", cycle["start_trough_date"], cycle["peak_date"],
+                                   "retrospective_cycle_candidate",
+                                   f'{cycle["start_trough_date"]}__{cycle["peak_date"]}')
+        if phase:
+            phases.append(phase)
+    for bear in bear_phases:
+        end = bear.get("end_trough_date")
+        phase = summarize_interval("bear_market", bear["start_peak_date"], end,
+                                   bear.get("status", "unknown"),
+                                   f'{bear["start_peak_date"]}__{end or "open"}')
+        if phase:
+            phases.append(phase)
+    phases.sort(key=lambda x: (x["start_date"], x["phase_type"]))
+    summary = {}
+    for kind in ("major_bull", "bear_market"):
+        subset = [x for x in phases if x["phase_type"] == kind]
+        summary[kind] = {
+            "phase_count": len(subset),
+            "completed_phase_count": sum(x["end_date"] is not None for x in subset),
+            "open_phase_count": sum(x["end_date"] is None for x in subset),
+            "interior_signals": {
+                key: sum(x["signal_counts"]["phase_interior"][key] for x in subset)
+                for key in ("total", "candidate_with_phase", "candidate_against_phase",
+                            "confirmed_with_phase", "confirmed_against_phase")
+            },
+            "transition_signals": {
+                key: sum(x["signal_counts"]["turning_transition_window"][key] for x in subset)
+                for key in ("total", "candidate_with_phase", "candidate_against_phase",
+                            "confirmed_with_phase", "confirmed_against_phase")
+            },
+            "phases_with_no_aligned_interior_signal": sum(x["first_with_phase_signal"] is None for x in subset),
+            "phase_details": [x["identity"] for x in subset]
+        }
+    return {
+        "method": "使用多数阈值支持的历史大级别上涨候选（谷底至顶部）及相邻候选之间的熊市区间作为事后阶段参照；将每周仅用当周及此前数据生成的候选/确认episode映射到区间。每个阶段首尾各排除指定周数作为转换观察带，分别统计阶段内部同向/反向信号与转换带信号。",
+        "transition_buffer_weeks_each_side": transition_weeks,
+        "bull_phase_count": len(bull_cycles), "bear_phase_count": len(bear_phases),
+        "signal_episode_count": len(episodes),
+        "summary": summary, "phases": phases,
+        "limitations": [
+            "阶段边界来自事后历史周期重建，只用于归因，不是当时可知的实时标签。",
+            "候选与确认episode分别统计；同一行情可出现多个相关episode，不是独立样本。",
+            "首尾转换带宽度是研究分层参数；不同宽度会改变内部与转换信号的分配。",
+            "没有同向信号不代表漏报；反向信号也不自动等于误报，需结合周期结构判断。",
+            "最新开放熊市段没有确认底部，不能视为完整熊市周期。"
+        ],
+        "research_only": True, "causal_signal_generation": True,
+        "retrospective_phase_labels": True
+    }
+
+
 def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=None):
     weekly = weekly_bars(rows)
     research = {}
@@ -2112,10 +2242,12 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
     trend_reversal_risk_cohort = trend_reversal_episode_risk_cohort_audit(
         bottom_formation["weekly_states"], regime_context["weekly_regime_states"])
     trend_reversal_dedup = trend_reversal_dedup_sensitivity_audit(trend_reversal_risk_cohort)
+    full_cycle_phase_signals = full_cycle_phase_signal_audit(
+        label_audit, bear_audit, realtime, transition_weeks=13, as_of_date=rows[-1][0].isoformat())
     trough_coverage = historical_trough_coverage_audit(bottom_formation["weekly_states"], daily_ohlc if daily_ohlc is not None else [(d, close, close, close) for d, close in rows], bear_audit)
     return {
         "model": "创业板完整大周期研究版",
-        "version": "1.1.3",
+        "version": "1.1.4",
         "data_start": rows[0][0].isoformat(),
         "analysis_start": START_DATE.isoformat(),
         "data_end": rows[-1][0].isoformat(),
@@ -2141,6 +2273,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         "major_bull_breakdown_sensitivity_audit": major_bull_breakdown_sensitivity,
         "trend_reversal_episode_risk_cohort_audit": trend_reversal_risk_cohort,
         "trend_reversal_dedup_sensitivity_audit": trend_reversal_dedup,
+        "full_cycle_phase_signal_audit": full_cycle_phase_signals,
         "historical_trough_coverage_audit": trough_coverage,
         "walk_forward": {
             "method": "周MA20/40/60结构、MA20/40四周斜率；熊市预警需连续3周收盘低于MA20且MA20下行；牛市确认需连续3周收盘>MA20>MA40>MA60且MA20/40均上行。",
