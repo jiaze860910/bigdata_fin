@@ -462,3 +462,93 @@ def second_retest_structure_audit(weekly_states, tolerances=(0.0, 0.02, 0.03),
             "突破里程碑前瞻结果从突破后的下一周开始计算，不能与回踩确认后的收益窗口混为一谈。"
         ]
     }
+
+
+def regime_context_audit(weekly_states, horizons=(13, 26, 52)):
+    """按候选出现当周可见信息，区分熊市底部、牛市内部调整与转换期。"""
+    states = []
+    bear_run = 0
+    for i, row in enumerate(weekly_states):
+        ma20, ma40, ma60 = row.get("ma20"), row.get("ma40"), row.get("ma60")
+        hist = weekly_states[:i + 1]
+        closes = [float(x["close"]) for x in hist]
+        high52 = max(closes[-52:]) if len(closes) >= 52 else None
+        ret26 = closes[-1] / closes[-27] - 1 if len(closes) >= 27 else None
+        ret52 = closes[-1] / closes[-53] - 1 if len(closes) >= 53 else None
+        prev20 = weekly_states[i - 4].get("ma20") if i >= 4 else None
+        prev40 = weekly_states[i - 4].get("ma40") if i >= 4 else None
+        bear_week = bool(ma20 is not None and prev20 is not None
+                         and row["close"] < ma20 and ma20 < prev20)
+        bear_run = bear_run + 1 if bear_week else 0
+        confirmed_bear = bear_run >= 3
+        bull_structure = bool(ma20 is not None and ma40 is not None and ma60 is not None
+                              and row["close"] > ma20 > ma40 > ma60
+                              and prev20 is not None and prev40 is not None
+                              and ma20 > prev20 and ma40 > prev40)
+        drawdown = row["close"] / high52 - 1 if high52 else None
+        if confirmed_bear:
+            regime = "confirmed_bear_market"
+        elif bull_structure:
+            regime = "bull_market_internal_pullback"
+        elif (ma20 is not None and ma40 is not None and row["close"] < ma20 < ma40):
+            regime = "bear_transition_or_early_bear"
+        elif (ma20 is not None and row["close"] > ma20
+              and drawdown is not None and drawdown <= -0.20):
+            regime = "bear_recovery_or_transition"
+        else:
+            regime = "unresolved_transition"
+        states.append({
+            "date": row["date"], "close": row["close"], "regime": regime,
+            "confirmed_bear_run_weeks": bear_run,
+            "drawdown_from_trailing_52w_high_pct": round(drawdown * 100, 2) if drawdown is not None else None,
+            "return_26w_pct": round(ret26 * 100, 2) if ret26 is not None else None,
+            "return_52w_pct": round(ret52 * 100, 2) if ret52 is not None else None,
+            "ma20": ma20, "ma40": ma40, "ma60": ma60,
+            "ma20_slope_4w_up": bool(prev20 is not None and ma20 is not None and ma20 > prev20),
+            "ma40_slope_4w_up": bool(prev40 is not None and ma40 is not None and ma40 > prev40)
+        })
+
+    index = {x["date"]: i for i, x in enumerate(states)}
+    episodes, active = [], []
+    for row in weekly_states:
+        if row.get("bottom_base_candidate"):
+            active.append(row)
+        elif active:
+            episodes.append(active)
+            active = []
+    if active:
+        episodes.append(active)
+
+    events = []
+    for ep in episodes:
+        signal = ep[0]
+        context = states[index[signal["date"]]]
+        events.append({
+            "signal_date": signal["date"], "signal_close": signal["close"],
+            "episode_end_date": ep[-1]["date"], "episode_weeks": len(ep),
+            "regime_at_signal": context["regime"],
+            "context": context,
+            "historical_outcome_audit": {
+                "future_13w_return_pct": None, "future_26w_return_pct": None,
+                "future_52w_return_pct": None
+            }
+        })
+    counts = {}
+    for event in events:
+        key = event["regime_at_signal"]
+        counts[key] = counts.get(key, 0) + 1
+    return {
+        "method": "每个连续底部候选episode首周分类；所有背景变量仅用信号周及此前周线数据。熊市确认要求连续3周收盘低于MA20且MA20较4周前下降；牛市内部调整要求完整周线多头排列及MA20/MA40四周上行。其他情形归入转换/未决。",
+        "classification_counts": counts, "candidate_episode_count": len(events),
+        "events": events, "weekly_regime_states": states,
+        "parameters": {"bear_confirmation_weeks": 3, "slope_lookback_weeks": 4,
+                       "context_windows_weeks": [26, 52]},
+        "research_only": True, "causal_at_signal": True,
+        "limitations": [
+            "该背景分类是研究分层，不是已验证的底部识别规则。",
+            "熊市状态需先连续3周确认，必然存在滞后；熊市早期可能被归入转换期。",
+            "周线MA结构可能无法区分牛市内部调整与熊市初段，需结合后续样本继续审计。",
+            "候选episode可能相关，计数不是独立周期样本或概率。",
+            "历史未来收益与事后牛熊标签不参与信号周分类。"
+        ]
+    }
