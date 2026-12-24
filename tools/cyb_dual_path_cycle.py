@@ -112,7 +112,7 @@ def dual_path_cycle_audit(
 
         candidate_base_events = [
             event for day, event in base_by_date.items()
-            if day in date_index and start_i <= date_index[day] <= end_i
+            if day in date_index and start_i <= date_index[day] <= last_i
         ]
         base_event = min(candidate_base_events, key=lambda x: date_index[x["base_candidate_date"]]) if candidate_base_events else None
 
@@ -160,7 +160,7 @@ def dual_path_cycle_audit(
             "path": path,
             "regime_at_episode_start_for_attribution_only": regime_by_date.get(group["first_date"], "unresolved_transition"),
             "confirmation_forward_audit": _forward_audit(rows, confirm_i, horizons) if confirm_i is not None else {},
-            "signal_generation_uses_future_data": False,
+            "path_classification_retrospective_only": True,\n            "candidate_signal_dates_are_causal": True,
         }
         episodes.append(episode)
 
@@ -195,8 +195,8 @@ def dual_path_cycle_audit(
             "survival_thresholds_pct": [15, 20, 25],
             "note": "15/20/25%回撤阈值只用于事后耐久性分类，不是确认当周可用的过滤条件或交易信号。"
         },
-        "causal_signal_generation": True,
-        "future_data_used_only_for_post_confirmation_audit": True,
+        "candidate_signal_generation_is_causal": True,\n        "path_grouping_and_path_classification_are_retrospective": True,
+        "future_data_used_for_path_grouping_and_post_confirmation_audit_only": True,
         "retrospective_labels_used_for_signal_generation": False,
         "research_only": True,
         "limitations": [
