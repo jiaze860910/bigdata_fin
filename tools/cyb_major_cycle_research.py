@@ -1294,7 +1294,8 @@ def main():
         "first_bull_confirmation_date": report["walk_forward"]["first_bull_confirmation_date"],
         "bottom_formation_latest_stage": (report["bottom_formation_experiment"]["latest_state"] or {}).get("research_stage"),
         "bottom_formation_stage_counts": report["bottom_formation_experiment"]["stage_week_counts"],
-        "output": str(args.output),\n        "trough_coverage_count": report["historical_trough_coverage_audit"]["bear_trough_count"]
+        "output": str(args.output),
+        "trough_coverage_count": report["historical_trough_coverage_audit"]["bear_trough_count"]
     }, ensure_ascii=False, indent=2))
 
 
