@@ -312,6 +312,55 @@ def historical_cycle_label_audit(research):
     }
 
 
+
+def pivot_confirmation_delay_audit(research):
+    """按阈值报告事后拐点从发生到被算法确认的延迟；用于评估实时滞后风险。"""
+    grouped = {}
+    for threshold, result in research.items():
+        for pivot in result.get("confirmed_pivots", []):
+            pivot_date = pivot["date"]
+            confirmed_date = pivot.get("confirmed_date")
+            if not confirmed_date:
+                continue
+            days = (date.fromisoformat(confirmed_date) - date.fromisoformat(pivot_date)).days
+            key = (pivot["type"], pivot_date)
+            item = grouped.setdefault(key, {
+                "pivot_type": pivot["type"],
+                "pivot_date": pivot_date,
+                "pivot_price": pivot.get("price"),
+                "confirmations": []
+            })
+            item["confirmations"].append({
+                "threshold": threshold,
+                "confirmed_date": confirmed_date,
+                "delay_days": days,
+                "delay_weeks": round(days / 7, 2)
+            })
+    output = []
+    for item in grouped.values():
+        delays = sorted(x["delay_days"] for x in item["confirmations"])
+        mid = len(delays) // 2
+        median_days = (delays[mid] if len(delays) % 2 else
+                       (delays[mid - 1] + delays[mid]) / 2)
+        item["threshold_support_count"] = len(item["confirmations"])
+        item["delay_days_range"] = [min(delays), max(delays)]
+        item["delay_weeks_range"] = [round(min(delays) / 7, 2), round(max(delays) / 7, 2)]
+        item["median_delay_days"] = round(median_days, 1)
+        item["median_delay_weeks"] = round(median_days / 7, 2)
+        item["confirmations"].sort(key=lambda x: x["threshold"])
+        output.append(item)
+    output.sort(key=lambda x: (x["pivot_date"], x["pivot_type"]))
+    return {
+        "method": "逐阈值计算 confirmed_date - pivot_date；仅用于历史确认延迟审计，不代表任何实时状态的未来表现。",
+        "pivots": output,
+        "limitations": [
+            "百分比ZigZag确认日期由反向阈值触发，天然滞后于事后拐点日期。",
+            "不同阈值的确认延迟不可直接视为独立样本。",
+            "历史延迟不等于未来延迟，实时识别器仍需逐周walk-forward验收。"
+        ]
+    }
+
+
 def pivot_forward_structure_diagnostics(weekly, research, horizons=(13, 26, 52, 104)):
     """对各阈值确认的事后拐点，统计后续固定周数内的价格路径；仅用于历史结构审计。"""
     index_by_date = {d.isoformat(): i for i, (d, _) in enumerate(weekly)}
@@ -557,6 +606,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45)):
         "retrospective_threshold_sensitivity": research,
         "historical_cycle_label_audit": label_audit,
         "bear_phase_audit": bear_audit,
+        "pivot_confirmation_delay_audit": pivot_confirmation_delay_audit(research),
         "pivot_forward_structure_diagnostics": pivot_forward_structure_diagnostics(weekly, research),
         "walk_forward": {
             "method": "周MA20/40/60结构、MA20/40四周斜率；熊市预警需连续3周收盘低于MA20且MA20下行；牛市确认需连续3周收盘>MA20>MA40>MA60且MA20/40均上行。",
