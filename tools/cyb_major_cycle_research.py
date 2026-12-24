@@ -1503,6 +1503,151 @@ def major_bull_persistence_ablation(weekly_states, sequence_audit,
         ]
     }
 
+
+def major_bull_post_confirmation_structure_audit(
+        weekly_states, sequence_audit, horizons=(13, 26, 52),
+        ma40_break_weeks=2, ma40_recovery_window=8):
+    """评估突破回踩确认后中长期结构是否持续；前瞻窗口仅作结果审计。"""
+    if any(h < 1 for h in horizons) or ma40_break_weeks < 1 or ma40_recovery_window < 1:
+        raise ValueError("audit windows must be positive")
+    dates = [x["date"] for x in weekly_states]
+    closes = [float(x["close"]) for x in weekly_states]
+    index = {d: i for i, d in enumerate(dates)}
+    events = []
+
+    for event in sequence_audit.get("events", []):
+        if event.get("sequence_status") != "breakout_and_retest_held":
+            continue
+        confirm_date = event.get("retest_hold_date")
+        if confirm_date not in index:
+            continue
+        ci = index[confirm_date]
+        base = closes[ci]
+        prior13 = closes[max(0, ci-13):ci]
+        prior13_low = min(prior13) if len(prior13) == 13 else None
+        prior13_high = max(prior13) if len(prior13) == 13 else None
+        outcomes = {}
+        first_ma40_break = None
+        first_lower_low = None
+
+        for horizon in horizons:
+            future_rows = weekly_states[ci+1:ci+1+horizon]
+            complete = len(future_rows) == horizon
+            path = [float(x["close"]) for x in future_rows]
+            if not path:
+                outcomes[str(horizon)] = {
+                    "complete": complete, "observed_weeks": 0,
+                    "return_pct": None, "mfe_pct": None, "mae_pct": None,
+                    "peak_to_trough_drawdown_pct": None,
+                    "below_ma20_weeks": None, "below_ma40_weeks": None,
+                    "max_consecutive_below_ma40": None,
+                    "ma40_break_date": None, "ma40_recovered_within_window": None,
+                    "broke_preconfirmation_13w_low": None
+                }
+                continue
+
+            below20 = [float(r["close"]) < float(r["ma20"])
+                       for r in future_rows if r.get("ma20") is not None]
+            below40 = [float(r["close"]) < float(r["ma40"])
+                       for r in future_rows if r.get("ma40") is not None]
+            max_streak = streak = 0
+            for flag in below40:
+                streak = streak + 1 if flag else 0
+                max_streak = max(max_streak, streak)
+
+            break_i = None
+            for k in range(len(future_rows)):
+                r = future_rows[k]
+                if (k + 1 >= ma40_break_weeks and r.get("ma40") is not None
+                        and float(r["close"]) < float(r["ma40"])):
+                    window = future_rows[k-ma40_break_weeks+1:k+1]
+                    if all(x.get("ma40") is not None and float(x["close"]) < float(x["ma40"])
+                           for x in window) and
+                       all(x.get("ma40") is not None and
+                           (ci + k - ma40_break_weeks + 1 + q - 4 < 0 or
+                            weekly_states[ci + k - ma40_break_weeks + 1 + q - 4].get("ma40") is None or
+                            float(x["ma40"]) <= float(weekly_states[ci + k - ma40_break_weeks + 1 + q - 4]["ma40"]))
+                           for q, x in enumerate(window)):
+                        break_i = k - ma40_break_weeks + 1
+                        break
+            break_date = future_rows[break_i]["date"] if break_i is not None else None
+            recovered = None
+            if break_i is not None:
+                recovery_slice = future_rows[break_i+1:break_i+1+ma40_recovery_window]
+                recovered = any(x.get("ma40") is not None and
+                                float(x["close"]) >= float(x["ma40"]) for x in recovery_slice)
+            lower_low = bool(prior13_low is not None and min(path) < prior13_low)
+            lower_low_date = next((r["date"] for r in future_rows
+                                   if prior13_low is not None and float(r["close"]) < prior13_low), None)
+            peak = base
+            max_dd = 0.0
+            for value in path:
+                peak = max(peak, value)
+                max_dd = min(max_dd, (value / peak - 1) * 100)
+            result = {
+                "complete": complete, "observed_weeks": len(path),
+                "return_pct": round((path[-1] / base - 1) * 100, 2) if complete else None,
+                "mfe_pct": round((max(path) / base - 1) * 100, 2),
+                "mae_pct": round((min(path) / base - 1) * 100, 2),
+                "peak_to_trough_drawdown_pct": round(max_dd, 2),
+                "below_ma20_weeks": sum(below20),
+                "below_ma40_weeks": sum(below40),
+                "max_consecutive_below_ma40": max_streak,
+                "ma40_break_date": break_date,
+                "ma40_recovered_within_window": recovered,
+                "broke_preconfirmation_13w_low": lower_low,
+                "preconfirmation_13w_low": round(prior13_low, 3) if prior13_low is not None else None,
+                "preconfirmation_13w_high": round(prior13_high, 3) if prior13_high is not None else None,
+                "lower_low_date": lower_low_date
+            }
+            outcomes[str(horizon)] = result
+            if break_date is not None and (first_ma40_break is None or break_date < first_ma40_break):
+                first_ma40_break = break_date
+            if lower_low_date is not None and (first_lower_low is None or lower_low_date < first_lower_low):
+                first_lower_low = lower_low_date
+
+        events.append({
+            "signal_date": event.get("signal_date"),
+            "regime_at_signal": event.get("regime_at_signal"),
+            "breakout_date": event.get("breakout_date"),
+            "retest_confirm_date": confirm_date,
+            "retest_confirm_close": round(base, 3),
+            "first_ma40_structural_break_date": first_ma40_break,
+            "first_preconfirmation_13w_low_break_date": first_lower_low,
+            "forward_structure": outcomes
+        })
+
+    summary = {}
+    for horizon in horizons:
+        key = str(horizon)
+        complete_events = [e for e in events if e["forward_structure"][key]["complete"]]
+        summary[key] = {
+            "complete_event_count": len(complete_events),
+            "ma40_break_count": sum(e["forward_structure"][key]["ma40_break_date"] is not None for e in complete_events),
+            "ma40_recovered_count": sum(e["forward_structure"][key]["ma40_recovered_within_window"] is True for e in complete_events),
+            "preconfirmation_13w_low_break_count": sum(e["forward_structure"][key]["broke_preconfirmation_13w_low"] is True for e in complete_events),
+            "mean_return_pct": round(mean([e["forward_structure"][key]["return_pct"] for e in complete_events]), 2) if complete_events else None,
+            "mean_mae_pct": round(mean([e["forward_structure"][key]["mae_pct"] for e in complete_events]), 2) if complete_events else None
+        }
+    return {
+        "method": "对V1.0.8已完成突破、真实回踩、重新收复的事件，分别观察后续13/26/52周。记录周收盘低于MA20/MA40的周数、连续低于MA40长度、MA40下行且连续收盘失守的结构破坏、之后8周内收复情况，以及是否跌破确认前13周最低收盘。所有未来路径仅用于事后质量审计，不作为信号周过滤条件。",
+        "event_count": len(events), "events": events,
+        "horizon_summary": summary,
+        "parameters": {"horizons_weeks": list(horizons),
+                       "ma40_break_consecutive_weeks": ma40_break_weeks,
+                       "ma40_recovery_window_weeks": ma40_recovery_window,
+                       "prior_low_lookback_weeks": 13},
+        "research_only": True, "causal_signal_date_inputs": True,
+        "limitations": [
+            "前瞻结构指标是确认后的结果审计，不能伪装成确认当时已知的过滤条件。",
+            "周收盘价不能替代盘中高低点；MA40结构破坏需满足连续收盘低于MA40且MA40不高于对应4周前水平。",
+            "跌破确认前13周最低收盘是结构恶化指标，不单独等同熊市确认。",
+            "同一轮行情的事件可能高度相关，样本数量不代表独立周期概率。",
+            "未完成13/26/52周窗口标记不完整，不外推收益或结构结论。",
+            "本研究不修改策略A、正式六阶段、仓位阈值或定时任务。"
+        ]
+    }
+
 def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=None):
     weekly = weekly_bars(rows)
     research = {}
@@ -1530,10 +1675,11 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
     stage_robustness = stage_transition_robustness_audit(bottom_formation["weekly_states"], regime_context["weekly_regime_states"])
     major_bull_sequence = major_bull_confirmation_sequence_audit(bottom_formation["weekly_states"], regime_context["weekly_regime_states"])
     major_bull_persistence = major_bull_persistence_ablation(bottom_formation["weekly_states"], major_bull_sequence)
+    major_bull_post_confirmation = major_bull_post_confirmation_structure_audit(bottom_formation["weekly_states"], major_bull_sequence)
     trough_coverage = historical_trough_coverage_audit(bottom_formation["weekly_states"], daily_ohlc if daily_ohlc is not None else [(d, close, close, close) for d, close in rows], bear_audit)
     return {
         "model": "创业板完整大周期研究版",
-        "version": "1.0.9",
+        "version": "1.1.0",
         "data_start": rows[0][0].isoformat(),
         "analysis_start": START_DATE.isoformat(),
         "data_end": rows[-1][0].isoformat(),
@@ -1555,6 +1701,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         "stage_transition_robustness_audit": stage_robustness,
         "major_bull_sequence_audit": major_bull_sequence,
         "major_bull_persistence_ablation": major_bull_persistence,
+        "major_bull_post_confirmation_structure_audit": major_bull_post_confirmation,
         "historical_trough_coverage_audit": trough_coverage,
         "walk_forward": {
             "method": "周MA20/40/60结构、MA20/40四周斜率；熊市预警需连续3周收盘低于MA20且MA20下行；牛市确认需连续3周收盘>MA20>MA40>MA60且MA20/40均上行。",
