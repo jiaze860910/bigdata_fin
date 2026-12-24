@@ -67,5 +67,40 @@ class FullCycleLifecycleAuditTests(unittest.TestCase):
         self.assertIsNone(audit["retrospective_phase_attribution"]["bear_phase_references"][0]["end_trough_date"])
 
 
+    def test_phase_signals_are_extracted_from_attribution_records(self):
+        phase = {
+            "phase_type": "major_bull", "identity": "2024-01-01__2025-01-01",
+            "start_date": "2024-01-01", "end_date": "2025-01-01",
+            "status": "retrospective_cycle_candidate", "duration_weeks": 52,
+            "signals": [
+                {"stage": "candidate", "direction": "bull", "signal_date": "2024-02-01",
+                 "directional_alignment": "with_phase", "weeks_from_phase_start": 4},
+                {"stage": "confirmed", "direction": "bull", "signal_date": "2024-03-01",
+                 "directional_alignment": "with_phase", "weeks_from_phase_start": 8},
+                {"stage": "candidate", "direction": "bear", "signal_date": "2024-07-01",
+                 "directional_alignment": "against_phase", "weeks_from_phase_start": 26},
+            ],
+        }
+        audit = full_cycle_lifecycle_audit(
+            {"weekly_states": [], "transitions": []}, {"phases": [phase]}, {}, {}
+        )
+        p = audit["retrospective_phase_attribution"]["phases"][0]
+        self.assertEqual(p["first_aligned_candidate"]["signal_date"], "2024-02-01")
+        self.assertEqual(p["first_aligned_confirmed"]["signal_date"], "2024-03-01")
+        self.assertEqual(p["opposing_episode_count"], 1)
+        self.assertEqual(p["candidate_delay_weeks"], 4)
+        self.assertEqual(p["confirmed_delay_weeks"], 8)
+
+    def test_only_explicit_open_bear_reference_counts_as_open(self):
+        bear = {"regimes": [
+            {"status": "historical_bear_phase_candidate", "end_trough_date": "2024-01-01"},
+            {"status": "open_bear_phase_trough_unconfirmed", "end_trough_date": None},
+        ]}
+        audit = full_cycle_lifecycle_audit(
+            {"weekly_states": [], "transitions": []}, {}, {}, bear
+        )
+        self.assertEqual(audit["retrospective_phase_attribution"]["open_bear_phase_count"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()
