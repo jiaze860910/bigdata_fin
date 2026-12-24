@@ -154,9 +154,9 @@ def dual_path_cycle_audit(
         if base_event and base_event.get("retest_defended") is True:
             path = "base_retest_defended"
         elif base_event and base_event.get("retest_start_date"):
+            path = "base_retest_failed_or_unconfirmed"
         elif base_event and base_event.get("bull_confirmation_date"):
             path = "early_exhaustion_direct_recovery"
-            path = "base_retest_failed_or_unconfirmed"
         elif base_first:
             path = "base_candidate_without_confirmed_retest"
         else:
