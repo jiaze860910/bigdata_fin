@@ -1786,12 +1786,14 @@ def major_bull_breakdown_sensitivity_audit(
 def trend_reversal_episode_risk_cohort_audit(
         weekly_states, regime_states, horizons=(13, 26, 52),
         ma40_streak_windows=(2, 3, 4), recovery_window=8,
-        severe_drawdown_pct=20.0):
+        severe_drawdown_pct=20.0, severe_drawdown_thresholds=(15.0, 20.0, 25.0)):
     """在全部趋势修复观察episode中审计结构风险预警；独立于是否最终完成突破回踩确认。"""
     if any(h < 1 for h in horizons) or any(n < 1 for n in ma40_streak_windows):
         raise ValueError("audit windows must be positive")
     if recovery_window < 1 or not 0 < severe_drawdown_pct < 100:
         raise ValueError("invalid recovery or drawdown threshold")
+    if not severe_drawdown_thresholds or any(not 0 < x < 100 for x in severe_drawdown_thresholds):
+        raise ValueError("severe drawdown thresholds must be between 0 and 100")
     dates = [x["date"] for x in weekly_states]
     index = {d: i for i, d in enumerate(dates)}
     regimes = {x["date"]: x.get("regime", "unresolved_transition") for x in regime_states}
@@ -1833,8 +1835,12 @@ def trend_reversal_episode_risk_cohort_audit(
                 break
         low_break_date = next((x["date"] for x in future
                                if prior_low is not None and float(x["close"]) < prior_low), None)
-        severe_date = next((x["date"] for x in future
-                            if float(x["close"]) <= base * (1-severe_drawdown_pct/100)), None)
+        severe_dates = {
+            str(int(threshold)): next((x["date"] for x in future
+                if float(x["close"]) <= base * (1-threshold/100)), None)
+            for threshold in sorted(set(severe_drawdown_thresholds) | {float(severe_drawdown_pct)})
+        }
+        severe_date = severe_dates[str(int(severe_drawdown_pct))]
         trigger_dates = {
             **{f"ma40_below_{n}w": d for n, d in ((int(k), v) for k, v in streak_dates.items())},
             "strict_ma40_downtrend": strict_date,
@@ -1863,7 +1869,14 @@ def trend_reversal_episode_risk_cohort_audit(
                 "no_20pct_drawdown_in_observed_window": severe_date is None,
                 "no_20pct_drawdown_in_complete_52w_window": bool(len(future) >= 52 and severe_date is None),
                 "52w_outcome_complete": len(future) >= 52,
-                "recovered_ma40_within_8w": recovered_ma40(trigger_date)
+                "recovered_ma40_within_8w": recovered_ma40(trigger_date),
+                "relative_to_severe_thresholds": {
+                    threshold: {
+                        "first_drawdown_date": severe_dates[threshold],
+                        "trigger_before_drawdown": bool(trigger_date and severe_dates[threshold] and trigger_date <= severe_dates[threshold]),
+                        "trigger_after_drawdown": bool(trigger_date and severe_dates[threshold] and trigger_date > severe_dates[threshold])
+                    } for threshold in severe_dates
+                }
             }
         horizons_out = {}
         for h in horizons:
@@ -1878,6 +1891,10 @@ def trend_reversal_episode_risk_cohort_audit(
                 "close_mfe_pct": round((max(path_closes)/base-1)*100, 2) if complete else None,
                 "close_mae_pct": round((min(path_closes)/base-1)*100, 2) if complete else None,
                 "severe_20pct_drawdown": bool(complete and min(path_closes) <= base*(1-severe_drawdown_pct/100)) if complete else None,
+                "severe_drawdown_by_threshold": {
+                    threshold: (bool(complete and min(path_closes) <= base*(1-float(threshold)/100)) if complete else None)
+                    for threshold in severe_dates
+                },
                 "triggered": triggers
             }
         events.append({
@@ -1886,6 +1903,7 @@ def trend_reversal_episode_risk_cohort_audit(
             "regime_at_signal": regimes.get(signal["date"], "unresolved_transition"),
             "pre_signal_13w_low": round(prior_low, 3) if prior_low is not None else None,
             "first_20pct_drawdown_date": severe_date,
+            "first_severe_drawdown_dates": severe_dates,
             "trigger_diagnostics": trigger_diagnostics,
             "forward_horizons": horizons_out
         })
@@ -1942,6 +1960,86 @@ def trend_reversal_episode_risk_cohort_audit(
     }
 
 
+def trend_reversal_dedup_sensitivity_audit(cohort, dedup_windows=(13, 26, 39),
+                                            drawdown_thresholds=(15, 20, 25)):
+    """以信号日期聚类去重，检查结论对窗口和代表事件选择的敏感性。"""
+    events = sorted(cohort.get("events", []), key=lambda x: x["signal_date"])
+    if any(w < 1 for w in dedup_windows) or any(not 0 < x < 100 for x in drawdown_thresholds):
+        raise ValueError("invalid deduplication or drawdown sensitivity parameters")
+    def week_distance(a, b):
+        return (date.fromisoformat(b) - date.fromisoformat(a)).days / 7.0
+    def severity(event):
+        h = event.get("forward_horizons", {}).get("52", {})
+        if h.get("complete"):
+            return h.get("close_mae_pct", 0.0)
+        observed = event.get("first_severe_drawdown_dates", {})
+        return -max((int(k) for k, v in observed.items() if v), default=0)
+    output = {}
+    for window in dedup_windows:
+        clusters = []
+        for event in events:
+            if not clusters or week_distance(clusters[-1][0]["signal_date"], event["signal_date"]) > window:
+                clusters.append([event])
+            else:
+                clusters[-1].append(event)
+        representatives = {
+            "earliest_signal": [c[0] for c in clusters],
+            "most_severe_52w_path": [min(c, key=severity) for c in clusters],
+            "longest_watch_episode": [max(c, key=lambda x: (x["episode_weeks"], x["signal_date"])) for c in clusters]
+        }
+        rule_results = {}
+        for rule, selected in representatives.items():
+            threshold_results = {}
+            for threshold in drawdown_thresholds:
+                key = str(int(threshold))
+                complete = [e for e in selected if e.get("forward_horizons", {}).get("52", {}).get("complete")]
+                hits = [e for e in complete if e.get("forward_horizons", {}).get("52", {}).get("severe_drawdown_by_threshold", {}).get(key)]
+                trigger_results = {}
+                trigger_names = sorted({name for e in selected for name in e.get("trigger_diagnostics", {})})
+                for name in trigger_names:
+                    before = sum(
+                        e.get("trigger_diagnostics", {}).get(name, {}).get("relative_to_severe_thresholds", {}).get(key, {}).get("trigger_before_drawdown", False)
+                        for e in selected
+                    )
+                    after = sum(
+                        e.get("trigger_diagnostics", {}).get(name, {}).get("relative_to_severe_thresholds", {}).get(key, {}).get("trigger_after_drawdown", False)
+                        for e in selected
+                    )
+                    triggered = sum(e.get("trigger_diagnostics", {}).get(name, {}).get("date") is not None for e in selected)
+                    trigger_results[name] = {"triggered_events": triggered, "before_drawdown": before, "after_drawdown": after}
+                threshold_results[key] = {
+                    "complete_52w_count": len(complete),
+                    "drawdown_hit_count": len(hits),
+                    "drawdown_not_hit_count": len(complete) - len(hits),
+                    "trigger_timing": trigger_results
+                }
+            rule_results[rule] = {
+                "deduplicated_event_count": len(selected),
+                "cluster_sizes": [len(c) for c in clusters],
+                "selected_signal_dates": [e["signal_date"] for e in selected],
+                "drawdown_thresholds": threshold_results
+            }
+        output[str(window)] = {
+            "window_weeks": window,
+            "cluster_count": len(clusters),
+            "raw_event_count": len(events),
+            "rules": rule_results
+        }
+    return {
+        "method": "按信号日期与每簇最早信号的周数差进行贪心聚类；13/26/39周窗口分别去重。代表事件比较最早信号、52周路径最严重事件、最长观察episode。严重回撤阈值按信号周收盘价的未来15/20/25%下跌定义，仅为事后结果标签。",
+        "raw_event_count": len(events),
+        "dedup_windows_weeks": list(dedup_windows),
+        "drawdown_thresholds_pct": list(drawdown_thresholds),
+        "by_window": output,
+        "limitations": [
+            "去重聚类是研究口径，不代表客观独立牛熊周期；簇内代表事件规则会改变样本构成。",
+            "52周未完成的事件不计入52周回撤命中/未命中分母。",
+            "15/20/25%为相对信号周收盘价的未来下跌标签，不是实时触发条件或正式熊市定义。",
+            "事件样本来自同一指数历史，仍有跨簇相关性，不能解释为独立样本概率或准确率。"
+        ]
+    }
+
+
 def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=None):
     weekly = weekly_bars(rows)
     research = {}
@@ -1973,10 +2071,11 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
     major_bull_breakdown_sensitivity = major_bull_breakdown_sensitivity_audit(bottom_formation["weekly_states"], major_bull_sequence)
     trend_reversal_risk_cohort = trend_reversal_episode_risk_cohort_audit(
         bottom_formation["weekly_states"], regime_context["weekly_regime_states"])
+    trend_reversal_dedup = trend_reversal_dedup_sensitivity_audit(trend_reversal_risk_cohort)
     trough_coverage = historical_trough_coverage_audit(bottom_formation["weekly_states"], daily_ohlc if daily_ohlc is not None else [(d, close, close, close) for d, close in rows], bear_audit)
     return {
         "model": "创业板完整大周期研究版",
-        "version": "1.1.2",
+        "version": "1.1.3",
         "data_start": rows[0][0].isoformat(),
         "analysis_start": START_DATE.isoformat(),
         "data_end": rows[-1][0].isoformat(),
@@ -2001,6 +2100,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         "major_bull_post_confirmation_structure_audit": major_bull_post_confirmation,
         "major_bull_breakdown_sensitivity_audit": major_bull_breakdown_sensitivity,
         "trend_reversal_episode_risk_cohort_audit": trend_reversal_risk_cohort,
+        "trend_reversal_dedup_sensitivity_audit": trend_reversal_dedup,
         "historical_trough_coverage_audit": trough_coverage,
         "walk_forward": {
             "method": "周MA20/40/60结构、MA20/40四周斜率；熊市预警需连续3周收盘低于MA20且MA20下行；牛市确认需连续3周收盘>MA20>MA40>MA60且MA20/40均上行。",
