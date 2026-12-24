@@ -1648,6 +1648,125 @@ def major_bull_post_confirmation_structure_audit(
         ]
     }
 
+
+def major_bull_breakdown_sensitivity_audit(
+        weekly_states, sequence_audit, horizons=(13, 26, 52),
+        ma40_streak_windows=(2, 3, 4), recovery_window=8):
+    """比较确认后结构破坏触发器；未来数据只用于事后审计，不作为确认过滤。"""
+    if any(h < 1 for h in horizons) or any(n < 1 for n in ma40_streak_windows) or recovery_window < 1:
+        raise ValueError("audit windows must be positive")
+    dates = [x["date"] for x in weekly_states]
+    index = {d: i for i, d in enumerate(dates)}
+    events = []
+    for event in sequence_audit.get("events", []):
+        if event.get("sequence_status") != "breakout_and_retest_held":
+            continue
+        confirm_date = event.get("retest_hold_date")
+        if confirm_date not in index:
+            continue
+        ci = index[confirm_date]
+        prior = weekly_states[max(0, ci-13):ci]
+        prior_low = min(float(x["close"]) for x in prior) if len(prior) == 13 else None
+        max_h = max(horizons)
+        future = weekly_states[ci+1:ci+1+max_h]
+        below = [x.get("ma40") is not None and float(x["close"]) < float(x["ma40"]) for x in future]
+        simple_dates = {}
+        for n in ma40_streak_windows:
+            simple_dates[str(n)] = next((future[i]["date"] for i in range(n-1, len(future))
+                if all(below[j] for j in range(i-n+1, i+1))), None)
+        strict_date = None
+        for i in range(1, len(future)):
+            if i < 1 or not below[i-1] or not below[i]:
+                continue
+            ok = True
+            for j in (i-1, i):
+                gi = ci + 1 + j
+                prev_i = gi - 4
+                if prev_i >= 0:
+                    old = weekly_states[prev_i].get("ma40")
+                    now = future[j].get("ma40")
+                    if old is not None and now is not None and float(now) > float(old):
+                        ok = False
+            if ok:
+                strict_date = future[i-1]["date"]
+                break
+        low_date = next((x["date"] for x in future
+                         if prior_low is not None and float(x["close"]) < prior_low), None)
+
+        def recovery_after(trigger_date):
+            if trigger_date is None:
+                return None
+            ti = next(i for i, x in enumerate(future) if x["date"] == trigger_date)
+            return any(x.get("ma40") is not None and float(x["close"]) >= float(x["ma40"])
+                       for x in future[ti+1:ti+1+recovery_window])
+
+        event_out = {
+            "signal_date": event.get("signal_date"),
+            "regime_at_signal": event.get("regime_at_signal"),
+            "retest_confirm_date": confirm_date,
+            "preconfirmation_13w_low": round(prior_low, 3) if prior_low is not None else None,
+            "ma40_below_streak_trigger_dates": simple_dates,
+            "strict_ma40_downtrend_trigger_date": strict_date,
+            "preconfirmation_13w_low_break_date": low_date,
+            "recovery_within_8w": {
+                **{f"ma40_below_{n}w": recovery_after(d) for n, d in
+                   ((int(k), v) for k, v in simple_dates.items())},
+                "strict_ma40_downtrend": recovery_after(strict_date),
+                "prior_13w_low_break": recovery_after(low_date)
+            },
+            "horizons": {}
+        }
+        for h in horizons:
+            rows_h = future[:h]
+            complete = len(rows_h) == h
+            def within(d):
+                return d is not None and any(x["date"] == d for x in rows_h)
+            triggers = {f"ma40_below_{n}w": within(d) for n, d in
+                        ((int(k), v) for k, v in simple_dates.items())}
+            triggers["strict_ma40_downtrend"] = within(strict_date)
+            triggers["prior_13w_low_break"] = within(low_date)
+            first_simple = min((d for d in simple_dates.values() if d and within(d)), default=None)
+            low_in = low_date if within(low_date) else None
+            triggers["either_ma40_streak_or_prior_low"] = bool(first_simple or low_in)
+            triggers["both_ma40_streak_and_prior_low"] = bool(first_simple and low_in)
+            event_out["horizons"][str(h)] = {
+                "complete": complete, "observed_weeks": len(rows_h),
+                "triggered": triggers,
+                "first_ma40_streak_date": first_simple,
+                "prior_low_break_date": low_in
+            }
+        events.append(event_out)
+
+    summary = {}
+    for h in horizons:
+        key = str(h)
+        complete = [e for e in events if e["horizons"][key]["complete"]]
+        names = [f"ma40_below_{n}w" for n in ma40_streak_windows] + [
+            "strict_ma40_downtrend", "prior_13w_low_break",
+            "either_ma40_streak_or_prior_low", "both_ma40_streak_and_prior_low"]
+        summary[key] = {
+            "complete_event_count": len(complete),
+            "trigger_counts": {name: sum(bool(e["horizons"][key]["triggered"][name]) for e in complete)
+                               for name in names}
+        }
+    return {
+        "method": "对每个已完成突破回踩确认事件，比较连续2/3/4周收盘低于MA40（不要求MA40斜率）、原严格MA40下行且连续失守、跌破确认前13周最低收盘，以及组合触发。触发后8周内重新站回MA40仅作为恢复/潜在误报诊断。",
+        "event_count": len(events), "events": events, "horizon_summary": summary,
+        "parameters": {"horizons_weeks": list(horizons),
+                       "ma40_below_streak_weeks": list(ma40_streak_windows),
+                       "recovery_window_weeks": recovery_window,
+                       "prior_low_lookback_weeks": 13},
+        "research_only": True, "causal_inputs_at_confirmation": True,
+        "limitations": [
+            "所有触发均发生在突破回踩确认之后；仅作确认后风险监测条件研究，不回溯修改原确认日。",
+            "8周内收复MA40是事后恢复诊断，不等同于误报的统计真值。",
+            "不同事件可能来自同一轮行情，不能把事件数解释为独立样本概率。",
+            "未完成的13/26/52周窗口保留不完整状态，不外推。",
+            "本实验不修改策略A、正式六阶段、仓位阈值或定时任务。"
+        ]
+    }
+
+
 def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=None):
     weekly = weekly_bars(rows)
     research = {}
@@ -1676,10 +1795,11 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
     major_bull_sequence = major_bull_confirmation_sequence_audit(bottom_formation["weekly_states"], regime_context["weekly_regime_states"])
     major_bull_persistence = major_bull_persistence_ablation(bottom_formation["weekly_states"], major_bull_sequence)
     major_bull_post_confirmation = major_bull_post_confirmation_structure_audit(bottom_formation["weekly_states"], major_bull_sequence)
+    major_bull_breakdown_sensitivity = major_bull_breakdown_sensitivity_audit(bottom_formation["weekly_states"], major_bull_sequence)
     trough_coverage = historical_trough_coverage_audit(bottom_formation["weekly_states"], daily_ohlc if daily_ohlc is not None else [(d, close, close, close) for d, close in rows], bear_audit)
     return {
         "model": "创业板完整大周期研究版",
-        "version": "1.1.0",
+        "version": "1.1.1",
         "data_start": rows[0][0].isoformat(),
         "analysis_start": START_DATE.isoformat(),
         "data_end": rows[-1][0].isoformat(),
@@ -1702,6 +1822,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         "major_bull_sequence_audit": major_bull_sequence,
         "major_bull_persistence_ablation": major_bull_persistence,
         "major_bull_post_confirmation_structure_audit": major_bull_post_confirmation,
+        "major_bull_breakdown_sensitivity_audit": major_bull_breakdown_sensitivity,
         "historical_trough_coverage_audit": trough_coverage,
         "walk_forward": {
             "method": "周MA20/40/60结构、MA20/40四周斜率；熊市预警需连续3周收盘低于MA20且MA20下行；牛市确认需连续3周收盘>MA20>MA40>MA60且MA20/40均上行。",
