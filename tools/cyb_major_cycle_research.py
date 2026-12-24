@@ -104,14 +104,14 @@ def retrospective_pivots(weekly, reversal_pct):
 
 
 def pair_cycles(pivots, start_date=START_DATE):
+    """按严格的谷底→顶部→后续谷底顺序配对；未入选的前置波段谷底也必须更新锚点。"""
     cycles, trough = [], None
     for p in pivots:
         if p["type"] == "trough":
-            if trough is None:
-                trough = p
-            elif cycles and cycles[-1].get("end_trough") is None:
+            if trough is not None and cycles and cycles[-1].get("end_trough") is None:
                 cycles[-1]["end_trough"] = p
-                trough = p
+            # 无论是否已到研究起点，都更新最近谷底，避免沿用过时的前置锚点。
+            trough = p
         elif p["type"] == "peak" and trough is not None:
             if date.fromisoformat(p["date"]) >= start_date:
                 cycles.append({"start_trough": trough, "peak": p, "end_trough": None})
