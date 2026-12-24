@@ -889,3 +889,44 @@ class MajorBullPersistenceAblationTests(unittest.TestCase):
         event = result["events"][0]
         self.assertTrue(event["ma_structure_at_confirmation"])
         self.assertEqual(result["variant_comparison"]["weekly_ma20_40_60_structure"]["accepted_count"], 1)
+
+
+class MajorBullPostConfirmationStructureAuditTests(unittest.TestCase):
+    def test_detects_ma40_break_and_prior_low_break_after_confirmation(self):
+        from cyb_major_cycle_research import major_bull_post_confirmation_structure_audit
+        start = date(2020, 1, 3)
+        rows = []
+        closes = [100.0 + i * 0.2 for i in range(20)]
+        closes += [104.0, 103.0, 104.5]
+        closes += [100.0, 98.0, 97.0, 96.0, 95.0, 94.0, 93.0, 92.0, 91.0, 90.0, 89.0, 88.0, 87.0]
+        for i, close in enumerate(closes):
+            ma40 = 100.0 if i < 23 else 99.0 - (i-23) * 0.2
+            rows.append({"date": (start + timedelta(days=7*i)).isoformat(),
+                         "close": close, "ma20": ma40 + 1.0, "ma40": ma40})
+        seq = {"events": [{
+            "sequence_status": "breakout_and_retest_held",
+            "signal_date": rows[20]["date"], "breakout_date": rows[21]["date"],
+            "retest_hold_date": rows[22]["date"], "regime_at_signal": "unresolved_transition"
+        }]}
+        result = major_bull_post_confirmation_structure_audit(rows, seq, horizons=(13,))
+        audit = result["events"][0]["forward_structure"]["13"]
+        self.assertTrue(audit["complete"])
+        self.assertTrue(audit["broke_preconfirmation_13w_low"])
+        self.assertIsNotNone(audit["ma40_break_date"])
+
+    def test_incomplete_forward_horizon_is_not_extrapolated(self):
+        from cyb_major_cycle_research import major_bull_post_confirmation_structure_audit
+        start = date(2020, 1, 3)
+        rows = [{"date": (start + timedelta(days=7*i)).isoformat(),
+                 "close": 100.0+i, "ma20": 99.0+i, "ma40": 98.0+i}
+                for i in range(8)]
+        seq = {"events": [{
+            "sequence_status": "breakout_and_retest_held",
+            "signal_date": rows[3]["date"], "breakout_date": rows[4]["date"],
+            "retest_hold_date": rows[5]["date"]
+        }]}
+        result = major_bull_post_confirmation_structure_audit(rows, seq, horizons=(13,))
+        audit = result["events"][0]["forward_structure"]["13"]
+        self.assertFalse(audit["complete"])
+        self.assertIsNone(audit["return_pct"])
+        self.assertEqual(audit["observed_weeks"], 2)
