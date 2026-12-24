@@ -97,7 +97,20 @@ class DualPathCycleAuditTests(unittest.TestCase):
         self.assertEqual(result["excluded_candidate_count"], 1)
         self.assertEqual(result["excluded_candidates"][0]["reason"],
                          "candidate_too_far_above_rolling_26w_low")
-    def test_invalid_windows_rejected(self):
+
+    def test_one_contiguous_bull_confirmation_episode_is_not_counted_twice(self):
+        rows = make_rows()
+        rows[1]["downside_exhaustion_candidate"] = True
+        rows[5]["trend_reversal_watch"] = True
+        rows[20]["downside_exhaustion_candidate"] = True
+        rows[22]["trend_reversal_watch"] = True
+        for i in (25, 26, 27):
+            rows[i]["bull_trend_confirmed"] = True
+            rows[i]["strict_bull_structure"] = True
+        result = dual_path_cycle_audit(rows, merge_windows=(13,))
+        self.assertEqual(result["episode_count"], 2)
+        self.assertEqual(result["confirmed_episode_count"], 1)
+\n    def test_invalid_windows_rejected(self):
         with self.assertRaises(ValueError):
             dual_path_cycle_audit(make_rows(), merge_windows=(0, 26, 39))
 
