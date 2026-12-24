@@ -978,3 +978,49 @@ class MajorBullBreakdownSensitivityAuditTests(unittest.TestCase):
         result = major_bull_breakdown_sensitivity_audit(rows[:16], sequence, horizons=(13,))
         self.assertFalse(result["events"][0]["horizons"]["13"]["complete"])
         self.assertEqual(result["horizon_summary"]["13"]["complete_event_count"], 0)
+
+
+
+class TrendReversalRiskCohortAuditTests(unittest.TestCase):
+    def _fixture(self):
+        from datetime import date, timedelta
+        start = date(2021, 1, 1)
+        rows = []
+        closes = [100, 102, 103, 101, 98, 97, 96, 95, 94, 93, 92, 91, 90, 89, 88, 87, 86, 85, 84, 83, 82, 81, 80, 79, 78, 77, 76, 75, 74, 73, 72, 71, 70, 69, 68, 67, 66, 65, 64, 63, 62, 61, 60, 59, 58, 57, 56, 55, 54, 53, 52, 51, 50, 49, 48]
+        for i, close in enumerate(closes):
+            rows.append({
+                "date": (start + timedelta(days=7*i)).isoformat(),
+                "close": float(close), "ma40": 99.0 if i < 4 else 100.0,
+                "trend_reversal_watch": 2 <= i <= 3
+            })
+        regimes = [{
+            "date": rows[2]["date"], "regime": "bull_market_internal_pullback"
+        }]
+        return rows, regimes
+
+    def test_cohort_includes_trend_reversal_episode_without_confirmed_breakout(self):
+        from cyb_major_cycle_research import trend_reversal_episode_risk_cohort_audit
+        rows, regimes = self._fixture()
+        result = trend_reversal_episode_risk_cohort_audit(rows, regimes, horizons=(13, 26))
+        self.assertEqual(result["episode_count"], 1)
+        self.assertEqual(result["events"][0]["regime_at_signal"], "bull_market_internal_pullback")
+        self.assertIsNotNone(result["events"][0]["trigger_diagnostics"]["ma40_below_2w"]["date"])
+        self.assertTrue(result["events"][0]["forward_horizons"]["13"]["severe_20pct_drawdown"])
+        self.assertTrue(result["research_only"])
+
+    def test_incomplete_forward_window_is_not_extrapolated(self):
+        from cyb_major_cycle_research import trend_reversal_episode_risk_cohort_audit
+        rows, regimes = self._fixture()
+        result = trend_reversal_episode_risk_cohort_audit(rows[:8], regimes, horizons=(13,))
+        horizon = result["events"][0]["forward_horizons"]["13"]
+        self.assertFalse(horizon["complete"])
+        self.assertIsNone(horizon["return_pct"])
+        self.assertIsNone(horizon["severe_20pct_drawdown"])
+
+    def test_severe_drawdown_is_an_outcome_label_not_a_trigger(self):
+        from cyb_major_cycle_research import trend_reversal_episode_risk_cohort_audit
+        rows, regimes = self._fixture()
+        result = trend_reversal_episode_risk_cohort_audit(rows, regimes, horizons=(13,))
+        event = result["events"][0]
+        self.assertIsNotNone(event["first_20pct_drawdown_date"])
+        self.assertNotIn("severe_drawdown", event["trigger_diagnostics"])
