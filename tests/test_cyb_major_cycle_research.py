@@ -626,6 +626,7 @@ class RegimeContextAuditTests(unittest.TestCase):
         self.assertEqual(full["events"], prefix["events"])
         self.assertEqual(full["candidate_episode_count"], 1)
         self.assertTrue(full["causal_at_signal"])
+        self.assertIn("future_13w", full["events"][0]["historical_outcome_audit"])
         self.assertIn(full["events"][0]["regime_at_signal"],
                       ("confirmed_bear_market", "bull_market_internal_pullback",
                        "bear_transition_or_early_bear", "bear_recovery_or_transition",
