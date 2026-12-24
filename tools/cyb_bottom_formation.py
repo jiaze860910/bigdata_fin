@@ -241,8 +241,12 @@ def second_retest_structure_audit(weekly_states, tolerances=(0.0, 0.02, 0.03),
                 "max_anchor_distance_pct": max_anchor_distance_pct,
                 "defended_prior_low": None, "formed_higher_low": None,
                 "ma20_reclaim_after_retest_date": None,
+                "ma20_ma40_reclaim_date": None,
+                "breakout_rebound_high_date": None,
+                "combined_confirmation_date": None,
                 "strict_bull_confirmation_date": None,
-                "forward_horizons": []
+                "forward_horizons": [],
+                "milestone_forward_horizons": {}
             }
             if anchor is None or anchor <= 0:
                 event["status"] = "missing_anchor"
@@ -299,28 +303,64 @@ def second_retest_structure_audit(weekly_states, tolerances=(0.0, 0.02, 0.03),
                         break
 
             if event["retest_confirm_date"]:
-                for row in weekly_states[retest_i:]:
-                    if (event["ma20_reclaim_after_retest_date"] is None
-                            and row.get("ma20") is not None
-                            and row.get("close", 0) > row["ma20"]
-                            and row.get("ma20_rising_4w")):
-                        event["ma20_reclaim_after_retest_date"] = row["date"]
-                    if (event["strict_bull_confirmation_date"] is None
-                            and row.get("strict_bull_structure")):
+                ma20_ma40_i = None
+                breakout_i = None
+                strict_bull_i = None
+                rebound_peak = float(event["rebound_peak_close"])
+                for k in range(retest_i + 1, len(weekly_states)):
+                    row = weekly_states[k]
+                    close_k = float(row["close"])
+                    ma20_k, ma40_k = row.get("ma20"), row.get("ma40")
+                    if (ma20_ma40_i is None and ma20_k is not None and ma40_k is not None
+                            and close_k > ma20_k and close_k > ma40_k
+                            and ma20_k > ma40_k and row.get("ma20_rising_4w")):
+                        ma20_ma40_i = k
+                        event["ma20_ma40_reclaim_date"] = row["date"]
+                    if strict_bull_i is None and row.get("bull_trend_confirmed"):
+                        strict_bull_i = k
                         event["strict_bull_confirmation_date"] = row["date"]
-                    if (event["ma20_reclaim_after_retest_date"] is not None
-                            and event["strict_bull_confirmation_date"] is not None):
+                    if (ma20_ma40_i is not None and breakout_i is None and close_k > rebound_peak):
+                        breakout_i = k
+                        event["breakout_rebound_high_date"] = row["date"]
+                        event["combined_confirmation_date"] = row["date"]
                         break
+
+                event["ma20_reclaim_after_retest_date"] = event["ma20_ma40_reclaim_date"]
+                milestone_indices = {
+                    "retest": retest_i,
+                    "ma20_ma40_reclaim": ma20_ma40_i,
+                    "breakout_rebound_high": breakout_i,
+                    "combined_confirmation": breakout_i,
+                    "strict_bull_confirmation": strict_bull_i
+                }
+                for milestone, milestone_i in milestone_indices.items():
+                    if milestone_i is None:
+                        event["milestone_forward_horizons"][milestone] = []
+                        continue
+                    base_close = float(weekly_states[milestone_i]["close"])
+                    metrics = []
+                    for horizon in horizons:
+                        future = weekly_states[milestone_i + 1:milestone_i + horizon + 1]
+                        complete = len(future) == horizon
+                        metrics.append({
+                            "weeks": horizon, "complete": complete,
+                            "observed_weeks": len(future),
+                            "return_pct": round((float(future[-1]["close"]) / base_close - 1) * 100, 2) if complete else None,
+                            "mfe_pct": round((max(float(x["close"]) for x in future) / base_close - 1) * 100, 2) if future else None,
+                            "mae_pct": round((min(float(x["close"]) for x in future) / base_close - 1) * 100, 2) if future else None,
+                            "made_lower_close": min(float(x["close"]) for x in future) < base_close if future else None
+                        })
+                    event["milestone_forward_horizons"][milestone] = metrics
                 for horizon in horizons:
                     future = weekly_states[retest_i + 1:retest_i + horizon + 1]
                     complete = len(future) == horizon
                     event["forward_horizons"].append({
                         "weeks": horizon, "complete": complete,
                         "observed_weeks": len(future),
-                        "return_pct": round((future[-1]["close"] / float(weekly_states[retest_i]["close"]) - 1) * 100, 2) if complete else None,
-                        "mfe_pct": round((max(x["close"] for x in future) / float(weekly_states[retest_i]["close"]) - 1) * 100, 2) if future else None,
-                        "mae_pct": round((min(x["close"] for x in future) / float(weekly_states[retest_i]["close"]) - 1) * 100, 2) if future else None,
-                        "made_lower_close": min(x["close"] for x in future) < weekly_states[retest_i]["close"] if future else None
+                        "return_pct": round((float(future[-1]["close"]) / float(weekly_states[retest_i]["close"]) - 1) * 100, 2) if complete else None,
+                        "mfe_pct": round((max(float(x["close"]) for x in future) / float(weekly_states[retest_i]["close"]) - 1) * 100, 2) if future else None,
+                        "mae_pct": round((min(float(x["close"]) for x in future) / float(weekly_states[retest_i]["close"]) - 1) * 100, 2) if future else None,
+                        "made_lower_close": min(float(x["close"]) for x in future) < float(weekly_states[retest_i]["close"]) if future else None
                     })
             events.append(event)
 
@@ -331,7 +371,26 @@ def second_retest_structure_audit(weekly_states, tolerances=(0.0, 0.02, 0.03),
         too_far_candidates = [x for x in events if x["status"] == "candidate_too_far_above_anchor"]
         too_far_retests = [x for x in events if x["status"] == "retest_too_far_above_anchor"]
         delays = [x["weeks_signal_to_retest"] for x in confirmed]
+        milestone_summary = {}
+        for milestone in ("retest", "ma20_ma40_reclaim", "breakout_rebound_high",
+                          "combined_confirmation", "strict_bull_confirmation"):
+            milestone_events = [x for x in events if x.get("milestone_forward_horizons", {}).get(milestone)]
+            milestone_summary[milestone] = {"event_count": len(milestone_events), "horizons": []}
+            for horizon in horizons:
+                samples = [metric for x in milestone_events
+                           for metric in x["milestone_forward_horizons"][milestone]
+                           if metric["weeks"] == horizon and metric["complete"]]
+                returns = [x["return_pct"] for x in samples if x["return_pct"] is not None]
+                milestone_summary[milestone]["horizons"].append({
+                    "weeks": horizon, "complete_count": len(samples),
+                    "mean_return_pct": round(mean(returns), 2) if returns else None,
+                    "median_return_pct": round(median(returns), 2) if returns else None,
+                    "mean_mfe_pct": round(mean([x["mfe_pct"] for x in samples]), 2) if samples else None,
+                    "mean_mae_pct": round(mean([x["mae_pct"] for x in samples]), 2) if samples else None,
+                    "made_lower_close_count": sum(bool(x["made_lower_close"]) for x in samples)
+                })
         events_by_tolerance[str(round(tolerance * 100, 1))] = {
+            "milestone_forward_audit": milestone_summary,
             "episode_count": len(events), "eligible_candidate_count": len(events) - len(too_far_candidates),
             "candidate_too_far_count": len(too_far_candidates),
             "observed_pullback_bounce_count": len(observed_retests),
@@ -358,6 +417,8 @@ def second_retest_structure_audit(weekly_states, tolerances=(0.0, 0.02, 0.03),
             "容差是敏感性参数，不代表可接受的真实破位幅度，也未做样本外校准。",
             "episode可能重叠且同属一个熊市，事件数不等于独立周期样本或成功概率。",
             "前瞻收益只统计回踩确认后的完整13/26/52周；未完成窗口不外推。",
-            "MA20重新站回与严格牛市结构是后续独立观察，不自动改变正式六阶段或策略A。"
+            "MA20/MA40修复、突破反弹高点及严格牛市结构是分层研究里程碑；不自动改变正式六阶段或策略A。",
+            "组合确认要求先回踩确认，再收盘站上MA20/MA40且MA20高于MA40并抬升，随后收盘突破此前反弹峰值；严格牛市确认单独统计。",
+            "突破里程碑前瞻结果从突破后的下一周开始计算，不能与回踩确认后的收益窗口混为一谈。"
         ]
     }
