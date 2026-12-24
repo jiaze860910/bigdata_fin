@@ -1700,6 +1700,18 @@ def major_bull_breakdown_sensitivity_audit(
             return any(x.get("ma40") is not None and float(x["close"]) >= float(x["ma40"])
                        for x in future[ti+1:ti+1+recovery_window])
 
+        trigger_dates = {
+            **{f"ma40_below_{n}w": d for n, d in ((int(k), v) for k, v in simple_dates.items())},
+            "strict_ma40_downtrend": strict_date,
+            "prior_13w_low_break": low_date
+        }
+        trigger_delays = {
+            name: (index[d] - ci if d is not None else None)
+            for name, d in trigger_dates.items()
+        }
+        either_date = min((d for d in trigger_dates.values() if d is not None), default=None)
+        both_date = (max(simple_dates.get("2") or "", low_date or "")
+                     if simple_dates.get("2") and low_date else None)
         event_out = {
             "signal_date": event.get("signal_date"),
             "regime_at_signal": event.get("regime_at_signal"),
@@ -1708,6 +1720,9 @@ def major_bull_breakdown_sensitivity_audit(
             "ma40_below_streak_trigger_dates": simple_dates,
             "strict_ma40_downtrend_trigger_date": strict_date,
             "preconfirmation_13w_low_break_date": low_date,
+            "trigger_delay_weeks_after_confirmation": trigger_delays,
+            "either_trigger_first_date": either_date,
+            "both_2w_ma40_streak_and_prior_low_date": both_date,
             "recovery_within_8w": {
                 **{f"ma40_below_{n}w": recovery_after(d) for n, d in
                    ((int(k), v) for k, v in simple_dates.items())},
