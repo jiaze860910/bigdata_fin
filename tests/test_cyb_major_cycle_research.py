@@ -1238,6 +1238,23 @@ class BearRiskRuleComparisonAuditTests(unittest.TestCase):
         self.assertEqual(first["weekly_states"][:-1], second["weekly_states"][:-1])
         self.assertEqual(first["summary"], second["summary"])
 
+
+    def test_preexisting_rule_activation_is_not_counted_as_new_phase_trigger(self):
+        from cyb_major_cycle_research import bear_risk_rule_comparison_audit
+        weekly = self._weekly()
+        start_i, end_i = 75, 105
+        audit = {"as_of_date": weekly[-1][0].isoformat(), "phases": [
+            {"type": "major_bull", "start": weekly[start_i][0].isoformat(),
+             "end": weekly[end_i][0].isoformat(), "complete": True}
+        ]}
+        result = bear_risk_rule_comparison_audit(weekly, audit)
+        prior = result["weekly_states"][start_i - 1]
+        current = result["weekly_states"][start_i]
+        for rule in result["rule_definitions"]:
+            if prior[rule] and current[rule]:
+                self.assertNotEqual(result["phases"][0]["rules"][rule]["first_trigger_date"],
+                                    weekly[start_i][0].isoformat())
+
     def test_invalid_transition_windows_are_rejected(self):
         from cyb_major_cycle_research import bear_risk_rule_comparison_audit
         with self.assertRaises(ValueError):
