@@ -83,6 +83,38 @@ class MajorCycleResearchTests(unittest.TestCase):
         self.assertTrue(result[0]["retrospective_only"])
         self.assertLess(result[0]["post_peak_drawdown_pct"], -30)
 
+
+    def test_historical_label_audit_requires_duration_and_reports_threshold_support(self):
+        from cyb_major_cycle_research import historical_cycle_label_audit
+        research = {
+            "20pct": {"cycles": [
+                {"start_trough": {"date": "2015-09-02"}, "peak": {"date": "2015-12-18"},
+                 "rise_pct": 52.57, "end_trough": {"date": "2016-03-04"}}
+            ], "duration_diagnostics": [
+                {"start_trough_date": "2015-09-02", "peak_date": "2015-12-18",
+                 "trough_to_peak_weeks": 15.29, "post_peak_drawdown_pct": -32.62}
+            ]},
+            "30pct": {"cycles": [
+                {"start_trough": {"date": "2015-09-02"}, "peak": {"date": "2015-12-18"},
+                 "rise_pct": 52.57, "end_trough": {"date": "2019-01-04"}}
+            ], "duration_diagnostics": [
+                {"start_trough_date": "2015-09-02", "peak_date": "2015-12-18",
+                 "trough_to_peak_weeks": 15.29, "post_peak_drawdown_pct": -56.01}
+            ]},
+            "35pct": {"cycles": [], "duration_diagnostics": []},
+            "40pct": {"cycles": [], "duration_diagnostics": []},
+            "45pct": {"cycles": [], "duration_diagnostics": []}
+        }
+        audit = historical_cycle_label_audit(research)
+        self.assertEqual(len(audit["cycles"]), 1)
+        item = audit["cycles"][0]
+        self.assertEqual(item["cycle_type"], "bear_market_rally")
+        self.assertEqual(item["threshold_support_count"], 2)
+        self.assertEqual(item["threshold_total"], 5)
+        self.assertTrue(item["retrospective_only"])
+        self.assertEqual(item["label_status"], "candidate_not_frozen")
+
+
     def test_report_contains_two_separate_tracks(self):
         start = date(2010, 1, 4)
         rows = [(start + timedelta(days=i), 100 + (i % 30)) for i in range(500)]
