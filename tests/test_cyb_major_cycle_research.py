@@ -473,6 +473,24 @@ class MajorCycleResearchTests(unittest.TestCase):
             bottom_formation_experiment([], date(2020, 1, 1), base_hold_weeks=0)
 
 
+    def test_bottom_candidate_forward_audit_groups_episodes_and_marks_short_horizons(self):
+        from cyb_bottom_formation import audit_candidate_episodes
+        states = []
+        for i, close in enumerate([100, 95, 96, 98, 90]):
+            states.append({
+                "date": (date(2020, 1, 3) + timedelta(days=7*i)).isoformat(),
+                "close": close,
+                "downside_exhaustion_candidate": i in (0, 1),
+                "bottom_base_candidate": i in (0, 1)
+            })
+        result = audit_candidate_episodes(states, horizons=(2, 6))
+        base = result["candidate_types"]["bottom_base_candidate"]
+        self.assertEqual(base["episode_count"], 1)
+        self.assertTrue(base["events"][0]["horizons"][0]["complete"])
+        self.assertFalse(base["events"][0]["horizons"][1]["complete"])
+        self.assertEqual(base["events"][0]["horizons"][1]["observed_weeks"], 4)
+
+
 
 if __name__ == "__main__":
     unittest.main()
