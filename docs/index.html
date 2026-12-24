@@ -257,7 +257,7 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <div class="explain"><b>正式确认</b><p>回撤修复后，收盘价重新高于原反弹最高收盘价，才记录为正式确认。</p></div>
 <div class="explain"><b>新周期启动</b><p>正式确认后，若收盘价较确认后的最高收盘回撤20%，系统启动下一轮深跌跟踪。</p></div>
 </div></section>
-<section class="card section"><h2>完整大周期研究｜实时因果双路径回放与确认质量审计 V1.2.2</h2>
+<section class="card section"><h2>完整大周期研究｜实时因果双路径回放、确认质量与完整生命周期审计 V1.2.3</h2>
 <p class="section-intro">独立研究模块：逐周重放V形/直接恢复路径A与底部构筑/回踩路径B；每个周末只记录当时可见状态，事后绩效另行审计。此研究不改变策略A、正式六阶段、仓位阈值或定时任务。</p>
 <div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr));margin:10px 0">
  <div class="card"><div class="label">研究事件</div><div class="value" id="dualPathEpisodes">读取中…</div></div>
@@ -276,6 +276,21 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <h3 style="font-size:15px;margin:16px 0 8px">关键确认对照｜2021假确认与2024恢复</h3>
 <div id="qualityCaseRows" class="muted">确认质量数据加载中…</div>
 <div class="advice-note" id="qualityCohortNote">确认质量审计口径加载中…</div>
+<h3 style="font-size:15px;margin:18px 0 8px">完整牛熊生命周期｜逐周因果状态与历史阶段归因</h3>
+<p class="section-intro">实时状态只由逐周状态机生成；历史牛熊周期和熊市反弹仅作事后归因，不反向改变当时状态。</p>
+<div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr));margin:10px 0">
+ <div class="card"><div class="label">周线状态观察</div><div class="value" id="lifeWeeklyCount">—</div></div>
+ <div class="card"><div class="label">状态阶段区间</div><div class="value" id="lifeEpisodeCount">—</div></div>
+ <div class="card"><div class="label">历史大牛候选</div><div class="value" id="lifeBullPhases">—</div></div>
+ <div class="card"><div class="label">历史熊市阶段</div><div class="value" id="lifeBearPhases">—</div></div>
+</div>
+<div class="kv"><span>最新因果生命周期状态</span><b id="lifeLatestState">—</b></div>
+<div class="kv"><span>状态转移次数</span><b id="lifeTransitionCount">—</b></div>
+<h3 style="font-size:14px;margin:14px 0 8px">生命周期状态分布（状态区间数）</h3>
+<div id="lifeStageCounts" class="muted">读取中…</div>
+<h3 style="font-size:14px;margin:14px 0 8px">历史阶段：启动、转换、熊市延续与恢复</h3>
+<div id="lifePhaseRows" class="muted">读取中…</div>
+<div class="advice-note" id="lifeAuditMethod">生命周期审计口径加载中…</div>
 </section>
 </div>
 </details>
@@ -696,5 +711,35 @@ fetch('data/major_cycle_research.json').then(r=>{if(!r.ok)throw new Error('研�
  put('causalTransitionCount',replay.transition_count??'—');
  put('causalReplayNote','截至 '+(replay.as_of_date||'—')+'｜逐周快照 '+(replay.weekly_snapshots||[]).length+' 周｜每周信息截止日独立记录；未来数据不回填实时状态。确认按日期去重，路径A/B同周确认只计一次。当前研究状态不构成策略A仓位或正式六阶段信号。');
 }).catch(e=>{['dualPathEpisodes','dualPathConfirmed','dualPathExcluded','dualPathAsOf','dualPathCounts','dualPathCases','dualPathMethod'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='双路径研究数据暂不可用：'+e.message;});});
+</script>
+
+<script>
+fetch('data/major_cycle_research.json').then(r=>{if(!r.ok)throw new Error('研究报告尚未发布');return r.json();}).then(report=>{
+ const a=report.full_cycle_lifecycle_audit;if(!a)throw new Error('报告缺少V1.2.3生命周期审计字段');
+ const put=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+ const c=a.causal_state_machine||{},r=a.retrospective_phase_attribution||{};
+ put('lifeWeeklyCount',c.weekly_observation_count??'—');
+ put('lifeEpisodeCount',c.state_episode_count??'—');
+ put('lifeBullPhases',r.major_bull_count??'—');
+ put('lifeBearPhases',r.bear_market_count??'—');
+ put('lifeLatestState',(c.latest_state||'—')+'｜'+(c.latest_lifecycle_stage||'—'));
+ put('lifeTransitionCount',c.transition_count??'—');
+ const labels={early_bull_recovery_watch:'早期牛市恢复观察',major_bull_trend:'牛市趋势',top_stalling_or_bear_transition_watch:'顶部钝化/熊市转换观察',bear_trend_continuation:'熊市延续',bottom_recovery_watch:'底部恢复观察',unresolved_transition:'未决过渡'};
+ const stages=c.lifecycle_stage_episode_counts||{};
+ const stageHtml=Object.entries(stages).map(([k,v])=>'<div class="kv"><span>'+(labels[k]||k)+'</span><b>'+v+' 段</b></div>').join('');
+ const se=document.getElementById('lifeStageCounts');if(se)se.innerHTML=stageHtml||'暂无状态区间';
+ const phases=r.phases||[];
+ const pct=x=>x==null?'—':(Number(x)>0?'+':'')+Number(x).toFixed(2)+'%';
+ const rows=phases.map(p=>{
+  const kind=p.phase_type==='major_bull'?'大级别上涨候选':'熊市阶段';
+  const first=p.first_aligned_candidate||{},confirmed=p.first_aligned_confirmed||{};
+  const risk=p.structural_risk_trigger_dates_after_transition_buffer||p.structural_risk_trigger_dates||{};
+  const riskDate=Object.values(risk).find(x=>x)||'未出现/未记录';
+  return '<div class="kv"><span><b>'+kind+'</b><br><span class="muted">'+(p.start_date||'—')+' → '+(p.end_date||'开放中')+'｜'+(p.duration_weeks??'—')+'周｜'+(p.status||'—')+'</span><br><span class="muted">候选 '+(first.trigger_date||'未记录')+'｜确认 '+(confirmed.trigger_date||'未记录')+'｜首个结构风险观察 '+riskDate+'｜逆向episode '+(p.opposing_episode_count??0)+'</span></span><b style="text-align:right">候选延迟 '+(p.candidate_delay_weeks??'—')+'周<br>确认延迟 '+(p.confirmed_delay_weeks??'—')+'周</b></div>';
+ }).join('');
+ const pe=document.getElementById('lifePhaseRows');if(pe)pe.innerHTML=rows||'暂无历史阶段归因';
+ const rallies=r.bear_market_rallies||[];
+ put('lifeAuditMethod','实时状态序列：'+c.weekly_observation_count+'周、'+c.transition_count+'次转移；历史归因：'+r.major_bull_count+'段大级别上涨候选、'+r.bear_market_count+'段熊市阶段、'+rallies.length+'段熊市反弹候选。熊市反弹标签依赖事后跨阈值审计；顶部风险日期是结构观察，不是实时最高点预测。开放熊市底部未确认，不代表完整周期结束。策略A、正式六阶段和仓位规则保持冻结。');
+}).catch(e=>['lifeWeeklyCount','lifeEpisodeCount','lifeBullPhases','lifeBearPhases','lifeLatestState','lifeTransitionCount','lifeStageCounts','lifePhaseRows','lifeAuditMethod'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='生命周期数据暂不可用：'+e.message;}));
 </script>
 </body></html>
