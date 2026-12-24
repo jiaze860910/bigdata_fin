@@ -1408,3 +1408,13 @@ class BottomReversalStateMachineTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             bottom_reversal_state_machine_audit(self._sequence(), max_retest_weeks=0)
 
+    def test_reversal_watch_expires_after_configured_window(self):
+        from cyb_bottom_reversal import bottom_reversal_state_machine_audit
+        rows = self._sequence()[:9]
+        start = date.fromisoformat(rows[-1]["date"]) + timedelta(days=7)
+        for i in range(28):
+            rows.append(self._row(start + timedelta(days=7*i), 106.0))
+        result = bottom_reversal_state_machine_audit(rows, max_reversal_watch_weeks=8)
+        self.assertEqual(result["weekly_states"][-1]["state"], "bear_trend")
+        self.assertEqual(result["events"][0]["status"], "failed_reversal_timeout")
+
