@@ -31,7 +31,7 @@
       "data_end": "2026-12-23",
       "trading_days": 3651,
       "matched_sessions": 3651,
-      "unmatched_etf_sessions": 0,
+      "unmatched_etf_sessions": 1,
       "latest_qfq_close": 2.243,
       "average_amount_20_sessions_cny": 11977789944.83,
       "strategy_cost_sensitivity": [
@@ -345,7 +345,8 @@
         "total_cost_bps_per_side": 0
       },
       "tracking_gap_vs_index_strategy_pct": 4.53,
-      "data_note": "ETF qfq daily close; same-day index signal is known after close and takes effect on the next ETF session. ETF trading returns include market-price premium/discount and embedded fund operating expenses reflected in price/NAV; no separate fee subtraction. Brokerage commission and spread are represented by one-way cost sensitivity."
+      "data_note": "ETF qfq daily close; same-day index signal is known after close and takes effect on the next ETF session. ETF trading returns include market-price premium/discount and embedded fund operating expenses reflected in price/NAV; no separate fee subtraction. Brokerage commission and spread are represented by one-way cost sensitivity.",
+      "data_status": "fresh"
     },
     {
       "code": "159949",
@@ -673,15 +674,11 @@
         "total_cost_bps_per_side": 0
       },
       "tracking_gap_vs_index_strategy_pct": 6.77,
-      "data_note": "ETF qfq daily close; same-day index signal is known after close and takes effect on the next ETF session. ETF trading returns include market-price premium/discount and embedded fund operating expenses reflected in price/NAV; no separate fee subtraction. Brokerage commission and spread are represented by one-way cost sensitivity."
+      "data_note": "ETF qfq daily close; same-day index signal is known after close and takes effect on the next ETF session. ETF trading returns include market-price premium/discount and embedded fund operating expenses reflected in price/NAV; no separate fee subtraction. Brokerage commission and spread are represented by one-way cost sensitivity.",
+      "data_status": "stale_cached"
     }
   ],
   "errors": [
-    {
-      "code": "159915",
-      "name": "易方达创业板ETF",
-      "error": "Remote end closed connection without response"
-    },
     {
       "code": "159949",
       "name": "华安创业板50ETF",
@@ -697,9 +694,5 @@
     "Cash yield is shown as flat annualized 0%/1%/2% scenario sensitivity on uninvested capital, not as a reconstructed historical deposit or money-market-fund return series.",
     "Taxes, account-specific commission minimums, ETF premium/discount intraday path, and market impact are not separately modeled. Liquidity participation is a daily traded-value screen and cannot establish intraday fill capacity.",
     "The strategy's index signals are computed from the full index history, but each ETF result starts only when that ETF exists; no pre-inception ETF history is fabricated."
-  ],
-  "refresh_status": "stale_upstream_unavailable",
-  "refresh_attempt_date": "2026-12-24",
-  "last_successful_data_date": "2026-12-24",
-  "data_warning": "ETF quote source unavailable; previous verified metrics retained without updating their observation date."
+  ]
 }
