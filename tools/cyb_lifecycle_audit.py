@@ -58,6 +58,19 @@ def _group_state_episodes(weekly_states):
     return episodes
 
 
+
+def _signal_for_date(phases, signal_date):
+    for phase in phases or []:
+        for signal in phase.get("signals", []):
+            if signal.get("signal_date") == signal_date:
+                return {
+                    "phase_identity": phase.get("identity"),
+                    "phase_type": phase.get("phase_type"),
+                    "signal": signal,
+                }
+    return None
+
+
 def full_cycle_lifecycle_audit(
     state_machine, phase_signal_audit, historical_cycle_labels,
     bear_phase_audit, as_of_date=None
@@ -181,29 +194,18 @@ def full_cycle_lifecycle_audit(
             ],
         },
         "case_checks": {
-            "2019_recovery_confirmation": next(
-                ({"phase_identity": p.get("identity"), "phase_type": p.get("phase_type"), "signal": s}
-                 for p in retrospective_phases for s in
-                 (next((x for x in (phase_signal_audit or {}).get("phases", [])
-                        if x.get("identity") == p.get("identity")), {}).get("signals", [])
-                 if s.get("signal_date") == "2019-09-30"), None
+            "2019_recovery_confirmation": _signal_for_date(
+                (phase_signal_audit or {}).get("phases", []), "2019-09-30"
             ),
-            "2021_internal_bull_confirmation": next(
-                ({"phase_identity": p.get("identity"), "phase_type": p.get("phase_type"), "signal": s}
-                 for p in retrospective_phases for s in
-                 (next((x for x in (phase_signal_audit or {}).get("phases", [])
-                        if x.get("identity") == p.get("identity")), {}).get("signals", [])
-                 if s.get("signal_date") == "2021-05-28"), None
+            "2021_internal_bull_confirmation": _signal_for_date(
+                (phase_signal_audit or {}).get("phases", []), "2021-05-28"
             ),
-            "2024_recovery_confirmation": next(
-                ({"phase_identity": p.get("identity"), "phase_type": p.get("phase_type"), "signal": s}
-                 for p in retrospective_phases for s in
-                 (next((x for x in (phase_signal_audit or {}).get("phases", [])
-                        if x.get("identity") == p.get("identity")), {}).get("signals", [])
-                 if s.get("signal_date") == "2024-12-20"), None
+            "2024_recovery_confirmation": _signal_for_date(
+                (phase_signal_audit or {}).get("phases", []), "2024-12-20"
             ),
             "2026_open_bear_phase": next(
-                (x for x in bear_phases if x.get("status") == "open_bear_phase_trough_unconfirmed"), None
+                (x for x in bear_phases
+                 if x.get("status") == "open_bear_phase_trough_unconfirmed"), None
             ),
         },
         "method": (
