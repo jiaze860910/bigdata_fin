@@ -655,3 +655,25 @@ class RegimeContextClassificationTests(unittest.TestCase):
         result = regime_context_audit(weekly)
         self.assertEqual(result["events"][0]["regime_at_signal"], "parabolic_advance_breakdown")
         self.assertIn("13", result["forward_outcome_summary_by_regime"])
+
+ 
+class HistoricalTroughCoverageAuditTests(unittest.TestCase):
+    def test_historical_trough_coverage_audit_uses_retrospective_low_only(self):
+        from cyb_major_cycle_research import historical_trough_coverage_audit
+        weekly = [
+            {"date":"2020-01-03","close":100,"downside_exhaustion_candidate":True,"bottom_base_candidate":False,"research_stage":"downside_exhaustion_candidate"},
+            {"date":"2020-01-10","close":95,"downside_exhaustion_candidate":False,"bottom_base_candidate":True,"research_stage":"bottom_base_candidate"},
+            {"date":"2020-01-17","close":90,"downside_exhaustion_candidate":False,"bottom_base_candidate":False,"research_stage":"bear_trend_continuation"}
+        ]
+        daily = [
+            (date(2020,1,3),100,101,99),
+            (date(2020,1,10),95,97,94),
+            (date(2020,1,17),90,92,88),
+            (date(2020,1,24),96,98,95)
+        ]
+        bear = {"regimes":[{"start_peak_date":"2020-01-01","end_trough_date":"2020-01-24"}]}
+        result = historical_trough_coverage_audit(weekly,daily,bear,window_weeks=4)
+        audit = result["audits"][0]
+        self.assertEqual(audit["actual_lowest_daily_close_date"],"2020-01-17")
+        self.assertEqual(audit["candidate_signals_near_trough"]["bottom_base_candidate"]["nearest_signal_date"],"2020-01-10")
+        self.assertTrue(audit["retrospective_benchmark_only"])
