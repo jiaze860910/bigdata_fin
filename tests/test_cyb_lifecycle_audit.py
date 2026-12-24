@@ -1,6 +1,6 @@
 import unittest
 
-from tools.cyb_lifecycle_audit import full_cycle_lifecycle_audit
+from cyb_lifecycle_audit import full_cycle_lifecycle_audit
 
 
 class FullCycleLifecycleAuditTests(unittest.TestCase):
