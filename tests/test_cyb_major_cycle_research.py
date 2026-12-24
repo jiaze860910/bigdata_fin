@@ -365,7 +365,7 @@ class MajorCycleResearchTests(unittest.TestCase):
         rows = [(start + timedelta(days=i), 100 + (i % 30)) for i in range(500)]
         report = build_report(rows)
         self.assertIn("realtime_cycle_experiment", report)
-        self.assertEqual(report["version"], "1.0.8")
+        self.assertEqual(report["version"], "1.0.9")
         self.assertIn("second_retest_structure_audit", report)
         self.assertIn("bottom_formation_experiment", report)
         self.assertIn("regime_context_audit", report)
@@ -849,6 +849,7 @@ class MajorBullPersistenceAblationTests(unittest.TestCase):
         closes[27] = 104.0
         closes[28] = 105.0
         closes[29] = 104.5
+        closes.append(104.0)
         rows = []
         for i, close in enumerate(closes):
             rows.append({"date": (start + timedelta(days=7*i)).isoformat(),
@@ -871,10 +872,10 @@ class MajorBullPersistenceAblationTests(unittest.TestCase):
         rows = []
         for i in range(35):
             rows.append({"date": (start + timedelta(days=7*i)).isoformat(),
-                         "close": 120.0 if i >= 30 else 100.0 + i * 0.1,
-                         "ma20": 110.0 if i >= 30 else 100.0,
-                         "ma40": 105.0 if i >= 30 else 99.0,
-                         "ma60": 101.0 if i >= 30 else 98.0})
+                         "close": 120.0 if i >= 28 else 100.0 + i * 0.1,
+                         "ma20": 110.0 if i >= 28 else 100.0,
+                         "ma40": 105.0 if i >= 28 else 99.0,
+                         "ma60": 101.0 if i >= 28 else 98.0})
         rows[26]["close"] = 115.0
         rows[27]["close"] = 114.0
         rows[28]["close"] = 115.0
