@@ -5,6 +5,8 @@ on:
       - 'tools/cyb_cycle_monitor.py'
       - 'tools/cyb_major_cycle_research.py'
       - 'tools/cyb_lifecycle_audit.py'
+      - 'tools/cyb_monthly_ema_fan.py'
+      - 'tests/test_cyb_monthly_ema_fan.py'
       - 'tests/test_cyb_lifecycle_audit.py'
       - 'tools/cyb_bottom_formation.py'
       - 'tools/cyb_bottom_pathways.py'
