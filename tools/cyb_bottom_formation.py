@@ -255,7 +255,7 @@ def second_retest_structure_audit(weekly_states, tolerances=(0.0, 0.02, 0.03),
                 events.append(event)
                 continue
 
-            peak = float(signal["close")
+            peak = float(signal["close"])
             peak_i = start_i
             pullback_i = None
             retest_low = None
