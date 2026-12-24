@@ -2049,7 +2049,8 @@ def trend_reversal_dedup_sensitivity_audit(cohort, dedup_windows=(13, 26, 39),
                     trigger_stats[name] = {
                         "triggered": sum(e.get("trigger_diagnostics", {}).get(name, {}).get("date") is not None for e in selected),
                         "before_drawdown": sum(e.get("trigger_diagnostics", {}).get(name, {}).get("relative_to_severe_thresholds", {}).get(key, {}).get("trigger_before_drawdown", False) for e in selected),
-                        "after_drawdown": sum(e.get("trigger_diagnostics", {}).get(name, {}).get("relative_to_severe_thresholds", {}).get(key, {}).get("trigger_after_drawdown", False) for e in selected)
+                        "after_drawdown": sum(e.get("trigger_diagnostics", {}).get(name, {}).get("relative_to_severe_thresholds", {}).get(key, {}).get("trigger_after_drawdown", False) for e in selected),
+                        "recovered_ma40_within_8w": sum(e.get("trigger_diagnostics", {}).get(name, {}).get("recovered_ma40_within_8w") is True for e in selected)
                     }
                 threshold_stats[key] = {
                     "complete_52w_count": len(complete),
