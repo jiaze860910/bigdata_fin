@@ -274,18 +274,19 @@ class MajorCycleResearchTests(unittest.TestCase):
             (date(2020, 2, 1), 90, 95, 85),
             (date(2020, 3, 1), 80, 85, 75),
             (date(2020, 4, 1), 70, 75, 65),
+            (date(2020, 4, 3), 68, 72, 66),
         ]
         bear = {"regimes": [
             {"start_peak_date": "2020-01-01", "end_trough_date": "2020-04-01",
              "end_trough_price": 85, "status": "historical_bear_phase_candidate"},
-            {"start_peak_date": "2020-04-15", "end_trough_date": None,
+            {"start_peak_date": "2020-04-02", "end_trough_date": None,
              "end_trough_price": None, "status": "open_bear_phase_trough_unconfirmed"}
         ]}
         study = {"events": [
             {"phase": "bear_market", "signal_date": "2020-01-03",
              "signal_stages": ["candidate"], "signal_close": 100},
-            {"phase": "bear_market", "signal_date": "2020-04-01",
-             "signal_stages": ["candidate"], "signal_close": 70}
+            {"phase": "bear_market", "signal_date": "2020-04-03",
+             "signal_stages": ["candidate"], "signal_close": 68}
         ]}
         result = bear_bull_signal_trough_proximity_audit(daily, bear, study)
         event = result["events"][0]
