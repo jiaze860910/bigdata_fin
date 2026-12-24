@@ -127,6 +127,45 @@ def pair_cycles(pivots, start_date=START_DATE):
     return result
 
 
+def peak_regime_diagnostics(weekly, pivots):
+    """在事后峰值日期读取当时可得的周线均线结构；只诊断，不改写ZigZag拐点。"""
+    index_by_date = {d.isoformat(): i for i, (d, _) in enumerate(weekly)}
+    closes = [float(c) for _, c in weekly]
+    output = []
+    for pivot in pivots:
+        if pivot["type"] != "peak" or pivot["date"] not in index_by_date:
+            continue
+        i = index_by_date[pivot["date"]]
+        hist = closes[:i + 1]
+        ma20, ma40, ma60 = sma(hist, 20), sma(hist, 40), sma(hist, 60)
+        prev20 = sma(hist[:-4], 20) if len(hist) >= 24 else None
+        prev40 = sma(hist[:-4], 40) if len(hist) >= 44 else None
+        prev60 = sma(hist[:-4], 60) if len(hist) >= 64 else None
+        ready = all(x is not None for x in (ma20, ma40, ma60, prev20, prev40, prev60))
+        price_above_ma40 = bool(ready and pivot["price"] > ma40)
+        ma40_above_ma60 = bool(ready and ma40 > ma60)
+        ma40_rising = bool(ready and ma40 > prev40)
+        ma60_rising = bool(ready and ma60 > prev60)
+        strong_long_term = bool(price_above_ma40 and ma40_above_ma60 and ma40_rising and ma60_rising)
+        output.append({
+            "peak_date": pivot["date"], "peak_price": pivot["price"],
+            "ma20": round(ma20, 3) if ma20 is not None else None,
+            "ma40": round(ma40, 3) if ma40 is not None else None,
+            "ma60": round(ma60, 3) if ma60 is not None else None,
+            "ma20_4w_change_pct": round((ma20 / prev20 - 1) * 100, 2) if ma20 is not None and prev20 else None,
+            "ma40_4w_change_pct": round((ma40 / prev40 - 1) * 100, 2) if ma40 is not None and prev40 else None,
+            "ma60_4w_change_pct": round((ma60 / prev60 - 1) * 100, 2) if ma60 is not None and prev60 else None,
+            "price_above_ma40": price_above_ma40 if ready else None,
+            "ma40_above_ma60": ma40_above_ma60 if ready else None,
+            "ma40_rising_4w": ma40_rising if ready else None,
+            "ma60_rising_4w": ma60_rising if ready else None,
+            "strong_long_term_structure": strong_long_term if ready else None,
+            "diagnostic_ready": ready
+        })
+    return output
+
+
+
 def walk_forward(weekly, start_date=START_DATE):
     """完成周线上的保守趋势分类；所有指标只取当前及历史周线。"""
     closes = [x[1] for x in weekly]
@@ -181,12 +220,13 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45)):
         pivots = retrospective_pivots(weekly, threshold)
         research[f"{int(threshold*100)}pct"] = {
             "confirmed_pivots": pivots,
-            "cycles": pair_cycles(pivots)
+            "cycles": pair_cycles(pivots),
+            "peak_regime_diagnostics": peak_regime_diagnostics(weekly, pivots)
         }
     wf = walk_forward(weekly)
     return {
         "model": "创业板完整大周期研究版",
-        "version": "0.1.0",
+        "version": "0.2.0",
         "data_start": rows[0][0].isoformat(),
         "analysis_start": START_DATE.isoformat(),
         "data_end": rows[-1][0].isoformat(),
@@ -201,6 +241,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45)):
         },
         "limitations": [
             "ZigZag阈值只用于事后拐点敏感性分析，不能作为实时信号。",
+            "峰值长期均线结构诊断仅用于候选峰值事后筛查，不修改ZigZag拐点，也不是实时确认规则。",
             "周线均线规则为研究假设，尚未冻结、尚未完成误判/延迟验收。",
             "历史起点为2013-01-01，计算均线时允许使用2013年前前置行情。",
             "本研究脚本不导入、不修改策略A、正式周期引擎、六阶段或定时任务。"
