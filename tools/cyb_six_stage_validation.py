@@ -71,8 +71,8 @@ def _summarize(records, fields):
 
 
 
-def _matched_control_audit(rows, observations, events, all_event_indices, controls_per_event=3):
-    """按前置收益与波动匹配附近普通交易日；仅作探索性对照。"""
+def _matched_control_audit(rows, observations, events, all_event_indices, controls_per_event=1):
+    """严格时间方向匹配：对照日在信号前，且对照未来120日窗口在信号前结束。"""
     closes = [float(x[1]) for x in rows]
     base = 252
     def features(idx):
@@ -89,24 +89,33 @@ def _matched_control_audit(rows, observations, events, all_event_indices, contro
         path = [(closes[k] / closes[pos] - 1) * 100 for k in range(pos+1, pos+horizon+1)]
         return {"return_pct": round(path[-1], 2), "max_adverse_pct": round(min(path), 2)}
     event_set = set(all_event_indices)
+    used_controls = []
     results = []
-    for event in events:
+    overlap_pairs = sum(1 for i, a in enumerate(sorted(all_event_indices))
+                        for b in sorted(all_event_indices)[i+1:] if b-a < 120)
+    for event in sorted(events, key=lambda x: x["date"]):
         idx = next((i for i, x in enumerate(observations) if x["date"] == event["date"]), None)
         if idx is None: continue
         target = features(idx)
         if target is None: continue
         candidates = []
-        for j in range(max(60, idx-120), min(len(observations)-120, idx+121)):
-            if abs(j-idx) <= 20 or any(abs(j-e) <= 20 for e in event_set): continue
+        # 只从信号日前最多500个交易日找对照；对照的120日结果必须在信号日前完成。
+        for j in range(max(60, idx-500), idx-120):
+            if any(abs(j-e) < 120 for e in event_set): continue
+            if any(abs(j-u) < 120 for u in used_controls): continue
             fv = features(j)
             if fv is None: continue
-            dist = (((fv[0]-target[0])/8.0)**2 + ((fv[1]-target[1])/15.0)**2 + ((fv[2]-target[2])/1.5)**2) ** 0.5
+            dist = (((fv[0]-target[0])/8.0)**2 +
+                    ((fv[1]-target[1])/15.0)**2 +
+                    ((fv[2]-target[2])/1.5)**2) ** 0.5
             candidates.append((dist, j, fv))
         candidates.sort(key=lambda x: x[0])
+        chosen = candidates[:controls_per_event]
         rec = {"signal_date": event["date"], "signal_features": {
             "return_20d_pct": round(target[0], 2), "return_60d_pct": round(target[1], 2),
             "daily_volatility_60d_pct": round(target[2], 3)}, "controls": []}
-        for dist, j, fv in candidates[:controls_per_event]:
+        for dist, j, fv in chosen:
+            used_controls.append(j)
             ctrl = {"date": observations[j]["date"], "distance": round(dist, 3),
                     "features": {"return_20d_pct": round(fv[0], 2), "return_60d_pct": round(fv[1], 2),
                                  "daily_volatility_60d_pct": round(fv[2], 3)}}
@@ -128,10 +137,14 @@ def _matched_control_audit(rows, observations, events, all_event_indices, contro
             "mean_return_difference_pct_points": round(statistics.mean(dr), 2) if dr else None,
             "median_return_difference_pct_points": round(statistics.median(dr), 2) if dr else None,
             "mean_max_adverse_difference_pct_points": round(statistics.mean(dm), 2) if dm else None}
-    return {"matching_method": "事件前后120个交易日内，按此前20日收益、60日收益、60日日收益波动率匹配最近3个普通交易日；排除距任何事件20个交易日以内的日期。固定尺度距离。",
+    return {"matching_method": "仅从信号日前最多500个交易日选取；对照日未来120交易日窗口必须在信号日前结束；此前20日收益、60日收益及60日波动率按固定尺度最近邻匹配；每个对照日期全局唯一，任意两个对照日期至少间隔120个交易日；排除距任一同类信号120日以内的对照日。",
         "controls_per_event": controls_per_event, "event_count": len(results),
+        "matched_event_count": sum(1 for x in results if x["controls"]),
+        "unique_control_count": len(used_controls), "control_dates_unique": len(used_controls) == len(set(used_controls)),
+        "control_windows_non_overlapping": all(abs(a-b) >= 120 for i,a in enumerate(used_controls) for b in used_controls[i+1:]),
+        "event_pairs_with_overlapping_120d_windows": overlap_pairs,
         "summary_signal_minus_control": summary, "cases": results,
-        "caveat": "探索性近邻匹配；控制日期可能在事件日期之后但匹配变量只使用各日期当时及以前数据。样本小、匹配可能重复、事件窗口重叠，不能作因果推断。"}
+        "caveat": "严格时间方向的探索性匹配；控制日期和其120日结果均早于信号日，控制样本全局去重且窗口不重叠。事件自身可能密集并共享未来窗口，因此事件组统计仍非独立样本，不能作因果推断。"}
 
 def validate(rows):
     observations = []
