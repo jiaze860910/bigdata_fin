@@ -185,7 +185,7 @@ class MajorCycleResearchTests(unittest.TestCase):
                 {"type": "trough", "date": "2020-01-03", "price": 100}
             ]}
         }
-        result = pivot_forward_structure_diagnostics(weekly, research, horizons=(2, 8))
+        result = pivot_forward_structure_diagnostics(weekly, research, horizons=(4, 8))
         pivot = result["pivots"][0]
         self.assertEqual(pivot["threshold_support_count"], 2)
         self.assertEqual(pivot["horizons"][0]["max_return_from_pivot_pct"], 20.0)
