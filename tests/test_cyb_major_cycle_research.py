@@ -458,8 +458,8 @@ class MajorCycleResearchTests(unittest.TestCase):
         values += [100.0 + i * 1.0 for i in range(12)]
         weekly = [(start + timedelta(days=7*i), value) for i, value in enumerate(values)]
         full = bottom_formation_experiment(weekly, date(2020, 1, 1))
-        prefix = bottom_formation_experiment(weekly[:68], date(2020, 1, 1))
-        cutoff = weekly[67][0].isoformat()
+        prefix = bottom_formation_experiment(weekly[:70], date(2020, 1, 1))
+        cutoff = weekly[69][0].isoformat()
         full_prefix = [row for row in full["weekly_states"] if row["date"] <= cutoff]
         self.assertEqual(full_prefix, prefix["weekly_states"])
         self.assertTrue(any(row["bottom_base_candidate"] for row in prefix["weekly_states"]))
