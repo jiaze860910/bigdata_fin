@@ -1,0 +1,28 @@
+name: ChiNext major-cycle research validation
+on:
+  push:
+    paths:
+      - 'tools/cyb_major_cycle_research.py'
+      - 'tests/test_cyb_major_cycle_research.py'
+      - '.github/workflows/cyb-research-validation.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate-research:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run isolated research unit tests
+        run: python -m unittest discover -s tests -v
+      - name: Generate research report from last verified repository data
+        run: python tools/cyb_major_cycle_research.py --output cyb_major_cycle_research.json
+      - name: Upload isolated research report
+        uses: actions/upload-artifact@v4
+        with:
+          name: cyb-major-cycle-research-validation
+          path: cyb_major_cycle_research.json
+          retention-days: 30
