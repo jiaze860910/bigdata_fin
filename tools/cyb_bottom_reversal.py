@@ -5,14 +5,15 @@ from statistics import mean
 def bottom_reversal_state_machine_audit(
     weekly_states, regime_states=None, rebound_pct=0.08, pullback_pct=0.05,
     anchor_tolerance_pct=0.02, min_rebound_weeks=3, max_retest_weeks=26,
-    candidate_grace_weeks=3, horizons=(13, 26, 52)
+    candidate_grace_weeks=3, max_reversal_watch_weeks=26, horizons=(13, 26, 52)
 ):
     """Run a strictly causal weekly sequence from downside exhaustion to bull confirmation."""
     if not 0 < rebound_pct < 1 or not 0 < pullback_pct < 1:
         raise ValueError("rebound and pullback thresholds must be between 0 and 1")
     if not 0 <= anchor_tolerance_pct < 0.2:
         raise ValueError("anchor tolerance must be in [0, 0.2)")
-    if min_rebound_weeks < 1 or max_retest_weeks < 1 or candidate_grace_weeks < 1:
+    if (min_rebound_weeks < 1 or max_retest_weeks < 1 or candidate_grace_weeks < 1
+            or max_reversal_watch_weeks < 1):
         raise ValueError("week parameters must be positive")
     if any(h < 1 for h in horizons):
         raise ValueError("forward horizons must be positive")
@@ -25,6 +26,7 @@ def bottom_reversal_state_machine_audit(
     anchor = peak = retest_low = None
     base_index = None
     inactive_weeks = 0
+    reversal_watch_index = None
     previous_close = None
 
     def transition(day, new_state, reason, close):
@@ -160,6 +162,7 @@ def bottom_reversal_state_machine_audit(
         elif state == "retest_defended":
             if active_event is not None and reversal:
                 active_event["reversal_watch_date"] = day
+                reversal_watch_index = i
                 transition(day, "reversal_watch", "trend_repair_after_defended_retest", close)
                 reason = "trend_repair_after_defended_retest"
             elif active_event is not None and anchor is not None and close < anchor * (1 - anchor_tolerance_pct):
@@ -180,6 +183,13 @@ def bottom_reversal_state_machine_audit(
                                      "failure_reason": "anchor_lost_during_reversal"})
                 transition(day, "bear_trend", "anchor_lost_during_reversal", close)
                 reason = "anchor_lost_during_reversal"
+                active_event = None
+            elif (active_event is not None and reversal_watch_index is not None
+                  and i - reversal_watch_index > max_reversal_watch_weeks):
+                active_event.update({"status": "failed_reversal_timeout", "failure_date": day,
+                                     "failure_reason": "reversal_confirmation_timeout"})
+                transition(day, "bear_trend", "reversal_confirmation_timeout", close)
+                reason = "reversal_confirmation_timeout"
                 active_event = None
 
         elif state == "bull_confirmed":
@@ -278,6 +288,7 @@ def bottom_reversal_state_machine_audit(
             "min_rebound_weeks": min_rebound_weeks,
             "max_retest_weeks": max_retest_weeks,
             "candidate_grace_weeks": candidate_grace_weeks,
+            "max_reversal_watch_weeks": max_reversal_watch_weeks,
             "forward_horizons_weeks": list(horizons)
         },
         "causal_signal_generation": True,
