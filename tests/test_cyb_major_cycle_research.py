@@ -172,6 +172,28 @@ class MajorCycleResearchTests(unittest.TestCase):
         self.assertEqual(item["peak_confirmed_dates"], ["2026-10-01"])
         self.assertEqual(item["end_trough_dates"], [])
 
+    def test_forward_structure_diagnostics_marks_partial_horizon(self):
+        from datetime import date, timedelta
+        from cyb_major_cycle_research import pivot_forward_structure_diagnostics
+        weekly = [(date(2020, 1, 3) + timedelta(days=7*i), price)
+                  for i, price in enumerate([100, 110, 105, 120, 90])]
+        research = {
+            "20pct": {"confirmed_pivots": [
+                {"type": "trough", "date": "2020-01-03", "price": 100}
+            ]},
+            "30pct": {"confirmed_pivots": [
+                {"type": "trough", "date": "2020-01-03", "price": 100}
+            ]}
+        }
+        result = pivot_forward_structure_diagnostics(weekly, research, horizons=(2, 8))
+        pivot = result["pivots"][0]
+        self.assertEqual(pivot["threshold_support_count"], 2)
+        self.assertEqual(pivot["horizons"][0]["max_return_from_pivot_pct"], 20.0)
+        self.assertEqual(pivot["horizons"][0]["max_peak_to_trough_drawdown_pct"], -25.0)
+        self.assertTrue(pivot["horizons"][0]["complete"])
+        self.assertFalse(pivot["horizons"][1]["complete"])
+        self.assertEqual(pivot["horizons"][1]["observed_weeks"], 4)
+
     def test_report_contains_two_separate_tracks(self):
         start = date(2010, 1, 4)
         rows = [(start + timedelta(days=i), 100 + (i % 30)) for i in range(500)]
