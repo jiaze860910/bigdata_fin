@@ -555,3 +555,30 @@ class SecondRetestAuditTests(unittest.TestCase):
         self.assertEqual(event["status"], "candidate_too_far_above_anchor")
         self.assertEqual(stats["candidate_too_far_count"], 1)
         self.assertEqual(stats["retest_confirmed_count"], 0)
+
+
+    def test_confirmation_ladder_requires_ma20_ma40_then_rebound_high_break(self):
+        from cyb_bottom_formation import second_retest_structure_audit
+        closes = [100, 108, 112, 110, 105, 103, 104, 107, 113, 114, 115]
+        states = []
+        for i, close in enumerate(closes):
+            states.append({
+                "date": (date(2020, 1, 3) + timedelta(days=7*i)).isoformat(),
+                "close": close,
+                "bottom_base_candidate": i == 0,
+                "rolling_26w_low_close": 100 if i == 0 else None,
+                "ma20": 102 if i >= 7 else 106,
+                "ma40": 101 if i >= 7 else 107,
+                "ma20_rising_4w": i >= 7,
+                "bull_trend_confirmed": i >= 9
+            })
+        result = second_retest_structure_audit(states, tolerances=(0.0,))
+        event = result["sensitivity_by_low_tolerance"]["0.0"]["events"][0]
+        self.assertEqual(event["retest_confirm_date"], states[6]["date"])
+        self.assertEqual(event["ma20_ma40_reclaim_date"], states[7]["date"])
+        self.assertEqual(event["breakout_rebound_high_date"], states[8]["date"])
+        self.assertEqual(event["combined_confirmation_date"], states[8]["date"])
+        self.assertEqual(event["strict_bull_confirmation_date"], states[9]["date"])
+        ladder = result["sensitivity_by_low_tolerance"]["0.0"]["milestone_forward_audit"]
+        self.assertEqual(ladder["combined_confirmation"]["event_count"], 1)
+        self.assertEqual(ladder["combined_confirmation"]["horizons"][0]["complete_count"], 1)
