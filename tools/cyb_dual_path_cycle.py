@@ -1,13 +1,12 @@
 """V1.2.0 unified dual-path recovery and post-confirmation durability audit.
 
-Research-only. The two entry paths converge on the same causal strict weekly
-bull confirmation. Retrospective labels and forward returns never generate signals.
+Research-only. Entry paths converge on one strict weekly bull confirmation.
+Path grouping is retrospective; weekly candidate and confirmation flags are causal.
 """
 
 
 def _episodes(rows, flag):
-    groups = []
-    active = []
+    groups, active = [], []
     for i, row in enumerate(rows):
         if row.get(flag):
             active.append(i)
@@ -19,18 +18,36 @@ def _episodes(rows, flag):
     return groups
 
 
-def _merge_candidates(rows, max_gap_weeks):
-    candidates = []
+def _candidate_episodes(rows, max_anchor_distance_pct):
+    candidates, excluded = [], []
     for flag, kind in (
         ("downside_exhaustion_candidate", "early_exhaustion"),
         ("bottom_base_candidate", "bottom_base"),
     ):
         for start, end in _episodes(rows, flag):
-            candidates.append({
+            row = rows[start]
+            anchor = row.get("rolling_26w_low_close")
+            close = float(row["close"])
+            distance = ((close / float(anchor)) - 1) * 100 if anchor and float(anchor) > 0 else None
+            record = {
                 "kind": kind, "start_index": start, "end_index": end,
-                "start_date": rows[start]["date"], "end_date": rows[end]["date"],
-            })
+                "start_date": row["date"], "end_date": rows[end]["date"],
+                "anchor_distance_pct": round(distance, 2) if distance is not None else None,
+            }
+            if distance is not None and distance > max_anchor_distance_pct:
+                excluded.append({
+                    "candidate_type": kind, "candidate_date": row["date"],
+                    "candidate_close": round(close, 3), "anchor_low": float(anchor),
+                    "distance_above_anchor_pct": round(distance, 2),
+                    "reason": "candidate_too_far_above_rolling_26w_low",
+                })
+                continue
+            candidates.append(record)
     candidates.sort(key=lambda x: (x["start_index"], x["kind"]))
+    return candidates, excluded
+
+
+def _merge_candidates(rows, candidates, max_gap_weeks):
     merged = []
     for candidate in candidates:
         if not merged or candidate["start_index"] - merged[-1]["last_index"] > max_gap_weeks:
@@ -84,40 +101,52 @@ def _forward_audit(rows, confirm_index, horizons):
 
 def dual_path_cycle_audit(
     weekly_states, bottom_state_machine=None, regime_states=None,
-    merge_windows=(13, 26, 39), horizons=(13, 26, 52)
+    merge_windows=(13, 26, 39), horizons=(13, 26, 52),
+    max_anchor_distance_pct=20.0
 ):
-    """Join early-exhaustion/V recovery and base/retest paths at one strict bull endpoint."""
+    """Reconcile V/direct recovery and base/retest recovery at a shared bull endpoint."""
     if not weekly_states:
         return {"version": "1.2.0", "episode_count": 0, "episodes": [], "research_only": True}
     if any(x < 1 for x in merge_windows) or any(x < 1 for x in horizons):
         raise ValueError("merge windows and horizons must be positive")
+    if not 0 < max_anchor_distance_pct <= 100:
+        raise ValueError("max anchor distance must be in (0, 100]")
 
     rows = list(weekly_states)
     date_index = {row["date"]: i for i, row in enumerate(rows)}
     regime_by_date = {x["date"]: x.get("regime", "unresolved_transition")
                       for x in (regime_states or [])}
-    base_events = (bottom_state_machine or {}).get("events", [])
-    base_by_date = {x["base_candidate_date"]: x for x in base_events}
+    candidates, excluded = _candidate_episodes(rows, max_anchor_distance_pct)
 
-    sensitivity = {}
-    for gap in merge_windows:
-        sensitivity[str(gap)] = len(_merge_candidates(rows, gap))
+    base_by_date = {}
+    for event in (bottom_state_machine or {}).get("events", []):
+        anchor, close = event.get("anchor_low"), event.get("base_candidate_close")
+        if anchor and close and (float(close) / float(anchor) - 1) * 100 <= max_anchor_distance_pct:
+            base_by_date[event["base_candidate_date"]] = event
 
-    groups = _merge_candidates(rows, max(merge_windows))
+    sensitivity = {
+        str(gap): len(_merge_candidates(rows, candidates, gap))
+        for gap in merge_windows
+    }
+    groups = _merge_candidates(rows, candidates, max(merge_windows))
     episodes = []
-    for group in groups:
-        start_i = group["start_index"]
-        last_i = group["last_index"]
-        end_i = min(len(rows) - 1, last_i + max(horizons) + 26)
 
-        candidate_base_events = [
+    for group in groups:
+        start_i, last_i = group["start_index"], group["last_index"]
+        eligible_base_events = [
             event for day, event in base_by_date.items()
             if day in date_index and start_i <= date_index[day] <= last_i
         ]
-        base_event = min(candidate_base_events, key=lambda x: date_index[x["base_candidate_date"]]) if candidate_base_events else None
-
-        exhaustion_first = next((x for x in group["candidate_episodes"] if x["kind"] == "early_exhaustion"), None)
-        base_first = next((x for x in group["candidate_episodes"] if x["kind"] == "bottom_base"), None)
+        base_event = min(
+            eligible_base_events,
+            key=lambda x: date_index[x["base_candidate_date"]]
+        ) if eligible_base_events else None
+        exhaustion_first = next(
+            (x for x in group["candidate_episodes"] if x["kind"] == "early_exhaustion"), None
+        )
+        base_first = next(
+            (x for x in group["candidate_episodes"] if x["kind"] == "bottom_base"), None
+        )
 
         if base_event and base_event.get("retest_defended") is True:
             path = "base_retest_defended"
@@ -128,23 +157,18 @@ def dual_path_cycle_audit(
         else:
             path = "early_exhaustion_direct_recovery"
 
-        # Shared endpoint: strict weekly bull confirmation, strictly after the path's
-        # relevant repair signal. Base path waits for its reversal-watch milestone;
-        # direct path waits for a trend-reversal-watch observation.
+        repair_i = None
         if base_event and base_event.get("reversal_watch_date") in date_index:
-            eligible_from = date_index[base_event["reversal_watch_date"]]
+            repair_i = date_index[base_event["reversal_watch_date"]]
         else:
-            repair = next((i for i in range(start_i, end_i + 1)
-                           if rows[i].get("trend_reversal_watch")), None)
-            eligible_from = repair if repair is not None else start_i
-
-        confirm_i = next((i for i in range(eligible_from, len(rows))
-                          if rows[i].get("bull_trend_confirmed")), None)
-        confirm_date = rows[confirm_i]["date"] if confirm_i is not None else None
-
-        if confirm_i is not None and confirm_i < start_i:
-            confirm_i = None
-            confirm_date = None
+            repair_i = next(
+                (i for i in range(start_i, min(len(rows), start_i + 53))
+                 if rows[i].get("trend_reversal_watch")), None
+            )
+        confirm_i = next(
+            (i for i in range(repair_i, min(len(rows), repair_i + 53))
+             if rows[i].get("bull_trend_confirmed")), None
+        ) if repair_i is not None else None
 
         episode = {
             "episode_start_date": group["first_date"],
@@ -155,8 +179,8 @@ def dual_path_cycle_audit(
             "base_state_machine_status": base_event.get("status") if base_event else None,
             "base_retest_confirm_date": base_event.get("retest_confirm_date") if base_event else None,
             "base_retest_defended": base_event.get("retest_defended") if base_event else None,
-            "trend_repair_date": rows[eligible_from]["date"] if eligible_from is not None else None,
-            "shared_strict_bull_confirmation_date": confirm_date,
+            "trend_repair_date": rows[repair_i]["date"] if repair_i is not None else None,
+            "shared_strict_bull_confirmation_date": rows[confirm_i]["date"] if confirm_i is not None else None,
             "path": path,
             "regime_at_episode_start_for_attribution_only": regime_by_date.get(group["first_date"], "unresolved_transition"),
             "confirmation_forward_audit": _forward_audit(rows, confirm_i, horizons) if confirm_i is not None else {},
@@ -165,36 +189,44 @@ def dual_path_cycle_audit(
         }
         episodes.append(episode)
 
-    # Explicit case comparison; absent cases remain null rather than inferred.
     case_dates = {
         "2019_v_recovery": "2019-02-22",
         "2021_internal_pullback": "2021-03-19",
         "2024_recovery": "2023-12-15",
     }
-    comparisons = {}
-    for label, day in case_dates.items():
-        match = next((x for x in episodes if x["episode_start_date"] == day), None)
-        comparisons[label] = match
-
+    comparisons = {
+        label: next((x for x in episodes if x["episode_start_date"] == day), None)
+        for label, day in case_dates.items()
+    }
+    path_counts = {
+        path: sum(x["path"] == path for x in episodes)
+        for path in sorted({x["path"] for x in episodes})
+    }
     return {
         "version": "1.2.0",
         "as_of_date": rows[-1]["date"],
         "method": "先将连续周候选信号压缩为episode，再将早期衰竭与底部构筑候选按时间窗口合并为同一轮恢复事件；V形直接恢复与底部回踩路径共享同一个严格周线牛市确认终点。历史背景仅用于事后归因，未来数据仅用于确认后持续性审计。",
         "merge_window_sensitivity_episode_counts": sensitivity,
         "merge_window_weeks": max(merge_windows),
-        "episode_count": len(episodes),
-        "path_counts": {
-            path: sum(x["path"] == path for x in episodes)
-            for path in sorted({x["path"] for x in episodes})
+        "candidate_distance_filter": {
+            "reference": "rolling_26w_low_close at candidate week",
+            "max_distance_above_anchor_pct": max_anchor_distance_pct,
+            "purpose": "排除明显远离当时可见26周低点的候选；实验参数，不是正式信号阈值",
         },
-        "confirmed_episode_count": sum(x["shared_strict_bull_confirmation_date"] is not None for x in episodes),
+        "excluded_candidate_count": len(excluded),
+        "excluded_candidates": excluded,
+        "episode_count": len(episodes),
+        "path_counts": path_counts,
+        "confirmed_episode_count": sum(
+            x["shared_strict_bull_confirmation_date"] is not None for x in episodes
+        ),
         "episodes": episodes,
         "case_comparison": comparisons,
         "confirmation_durability_method": {
             "horizons_weeks": list(horizons),
             "measures": ["forward_return", "MFE", "MAE", "strict_structure_weeks", "MA40_support_weeks"],
             "survival_thresholds_pct": [15, 20, 25],
-            "note": "15/20/25%回撤阈值只用于事后耐久性分类，不是确认当周可用的过滤条件或交易信号。"
+            "note": "15/20/25%回撤阈值只用于事后耐久性分类，不是确认当周可用的过滤条件或交易信号。",
         },
         "candidate_signal_generation_is_causal": True,
         "path_grouping_and_path_classification_are_retrospective": True,
@@ -203,9 +235,10 @@ def dual_path_cycle_audit(
         "research_only": True,
         "limitations": [
             "事件合并窗口会影响独立事件数，13/26/39周敏感性并列展示；事件数不等于独立周期数。",
+            "26周锚点距离过滤为实验性质量门槛，可能漏掉远离低点的快速V形恢复。",
             "严格周线确认沿用现有研究定义，未证明能区分所有牛市与牛市内部反弹。",
             "确认后MAE、收益和结构保持是事后验收，不能反向写入确认当周。",
             "历史背景标签不参与实时路径识别。",
-            "不接入策略A、正式六阶段、仓位阈值或cron。"
-        ]
+            "不接入策略A、正式六阶段、仓位阈值或cron。",
+        ],
     }
