@@ -2,7 +2,7 @@
 from statistics import mean
 
 
-def bottom_pathway_comparison_audit(weekly_states, regime_states=None, horizons=(13, 26, 52)):
+def bottom_pathway_comparison_audit(weekly_states, regime_states=None, horizons=(13, 26, 52), state_machine_events=None):
     """Compare V-shaped recovery and retest paths; future data is used only for retrospective outcomes."""
     regimes = {x["date"]: x.get("regime", "unresolved_transition")
                for x in (regime_states or [])}
@@ -46,7 +46,7 @@ def bottom_pathway_comparison_audit(weekly_states, regime_states=None, horizons=
         event = {
             "candidate_date": dates[i], "candidate_close": round(close[i], 3),
             "anchor_low": round(anchor, 3), "regime_at_candidate_for_attribution_only": regimes.get(dates[i], "unresolved_transition"),
-            "path_classification_retrospective_only": path,
+            "path_classification_retrospective_only": path,\n            "state_machine_status": state_event.get("status"),\n            "state_machine_failure_reason": state_event.get("failure_reason"),
             "rebound_date": dates[rebound_i] if rebound_i is not None else None,
             "retest_date": dates[retest_i] if retest_i is not None else None,
             "reversal_watch_date": dates[reversal_i] if reversal_i is not None else None,
@@ -94,7 +94,7 @@ def bottom_pathway_comparison_audit(weekly_states, regime_states=None, horizons=
         path_counts[key] = path_counts.get(key, 0) + 1
     return {
         "version": "1.1.9",
-        "method": "逐周候选事件对照。V形/回踩路径分类使用候选日之后的价格，仅作事后路径归因；信号时结构字段只取候选当周可见数据；确认后收益只作事后绩效。",
+        "method": "逐周候选事件对照。优先使用V1.1.8状态机的唯一候选事件，避免重复计数；V形/回踩路径分类使用候选日之后的价格，仅作事后路径归因；回踩守住必须同时满足状态机确认；信号时结构字段只取候选当周可见数据。",
         "candidate_event_count": len(candidates),
         "path_counts_retrospective_only": path_counts,
         "events": candidates,
