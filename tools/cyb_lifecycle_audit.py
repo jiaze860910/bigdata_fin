@@ -79,21 +79,33 @@ def full_cycle_lifecycle_audit(
 
     retrospective_phases = []
     for phase in (phase_signal_audit or {}).get("phases", []):
+        signals = list(phase.get("signals", []))
+        aligned_candidates = [x for x in signals
+                              if x.get("stage") == "candidate"
+                              and x.get("directional_alignment") == "with_phase"]
+        aligned_confirmed = [x for x in signals
+                             if x.get("stage") == "confirmed"
+                             and x.get("directional_alignment") == "with_phase"]
+        opposing = [x for x in signals if x.get("directional_alignment") == "against_phase"]
         retrospective_phases.append({
             "phase_type": phase.get("phase_type"),
             "identity": phase.get("identity"),
             "start_date": phase.get("start_date"),
             "end_date": phase.get("end_date"),
             "status": phase.get("status"),
-            "complete": phase.get("complete"),
+            "complete": phase.get("end_date") is not None,
             "duration_weeks": phase.get("duration_weeks"),
-            "first_aligned_candidate": phase.get("first_aligned_candidate"),
-            "first_aligned_confirmed": phase.get("first_aligned_confirmed"),
-            "candidate_delay_weeks": phase.get("candidate_delay_weeks"),
-            "confirmed_delay_weeks": phase.get("confirmed_delay_weeks"),
-            "opposing_episode_count": phase.get("opposing_episode_count", 0),
-            "opposing_candidate_count": phase.get("opposing_candidate_count", 0),
-            "opposing_confirmed_count": phase.get("opposing_confirmed_count", 0),
+            "first_aligned_candidate": aligned_candidates[0] if aligned_candidates else None,
+            "first_aligned_confirmed": aligned_confirmed[0] if aligned_confirmed else None,
+            "candidate_delay_weeks": (
+                aligned_candidates[0].get("weeks_from_phase_start") if aligned_candidates else None
+            ),
+            "confirmed_delay_weeks": (
+                aligned_confirmed[0].get("weeks_from_phase_start") if aligned_confirmed else None
+            ),
+            "opposing_episode_count": len(opposing),
+            "opposing_candidate_count": sum(x.get("stage") == "candidate" for x in opposing),
+            "opposing_confirmed_count": sum(x.get("stage") == "confirmed" for x in opposing),
             "signal_counts": phase.get("signal_counts", {}),
             "structural_risk_trigger_dates": phase.get("structural_risk_trigger_dates", {}),
             "structural_risk_trigger_dates_after_transition_buffer":
@@ -152,8 +164,8 @@ def full_cycle_lifecycle_audit(
             "phases": retrospective_phases,
             "bear_market_rallies": internal_rallies,
             "open_bear_phase_count": sum(
-                x.get("phase_type") == "bear_market" and not x.get("complete")
-                for x in retrospective_phases
+                x.get("status") == "open_bear_phase_trough_unconfirmed"
+                for x in bear_phases
             ),
             "bear_phase_references": [
                 {
@@ -170,16 +182,25 @@ def full_cycle_lifecycle_audit(
         },
         "case_checks": {
             "2019_recovery_confirmation": next(
-                (x for x in retrospective_phases
-                 if x.get("phase_type") == "major_bull" and x.get("start_date") == "2019-01-04"), None
+                ({"phase_identity": p.get("identity"), "phase_type": p.get("phase_type"), "signal": s}
+                 for p in retrospective_phases for s in
+                 (next((x for x in (phase_signal_audit or {}).get("phases", [])
+                        if x.get("identity") == p.get("identity")), {}).get("signals", [])
+                 if s.get("signal_date") == "2019-09-30"), None
             ),
             "2021_internal_bull_confirmation": next(
-                (x for x in retrospective_phases
-                 if x.get("phase_type") == "major_bull" and x.get("end_date") == "2021-08-06"), None
+                ({"phase_identity": p.get("identity"), "phase_type": p.get("phase_type"), "signal": s}
+                 for p in retrospective_phases for s in
+                 (next((x for x in (phase_signal_audit or {}).get("phases", [])
+                        if x.get("identity") == p.get("identity")), {}).get("signals", [])
+                 if s.get("signal_date") == "2021-05-28"), None
             ),
             "2024_recovery_confirmation": next(
-                (x for x in retrospective_phases
-                 if x.get("phase_type") == "major_bull" and x.get("start_date") == "2024-09-13"), None
+                ({"phase_identity": p.get("identity"), "phase_type": p.get("phase_type"), "signal": s}
+                 for p in retrospective_phases for s in
+                 (next((x for x in (phase_signal_audit or {}).get("phases", [])
+                        if x.get("identity") == p.get("identity")), {}).get("signals", [])
+                 if s.get("signal_date") == "2024-12-20"), None
             ),
             "2026_open_bear_phase": next(
                 (x for x in bear_phases if x.get("status") == "open_bear_phase_trough_unconfirmed"), None
