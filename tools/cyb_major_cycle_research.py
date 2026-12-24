@@ -1235,7 +1235,8 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         bear_audit, forward_event_study)
     bottom_formation = bottom_formation_experiment(weekly, START_DATE)
     second_retest = second_retest_structure_audit(bottom_formation["weekly_states"])
-    regime_context = regime_context_audit(bottom_formation["weekly_states"])\n    trough_coverage = historical_trough_coverage_audit(bottom_formation["weekly_states"], daily_ohlc if daily_ohlc is not None else [(d, close, close, close) for d, close in rows], bear_audit)
+    regime_context = regime_context_audit(bottom_formation["weekly_states"])
+    trough_coverage = historical_trough_coverage_audit(bottom_formation["weekly_states"], daily_ohlc if daily_ohlc is not None else [(d, close, close, close) for d, close in rows], bear_audit)
     return {
         "model": "创业板完整大周期研究版",
         "version": "1.0.5",
