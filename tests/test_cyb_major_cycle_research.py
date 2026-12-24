@@ -537,3 +537,21 @@ class SecondRetestAuditTests(unittest.TestCase):
         from cyb_bottom_formation import second_retest_structure_audit
         with self.assertRaises(ValueError):
             second_retest_structure_audit([], tolerances=(0.2,))
+
+
+    def test_retest_audit_excludes_candidates_and_retests_far_above_anchor(self):
+        from cyb_bottom_formation import second_retest_structure_audit
+        states = []
+        closes = [130, 145, 150, 140, 135, 136]
+        for i, close in enumerate(closes):
+            states.append({"date": (date(2020, 1, 3) + timedelta(days=7*i)).isoformat(),
+                           "close": close, "bottom_base_candidate": i == 0,
+                           "rolling_26w_low_close": 100 if i == 0 else None,
+                           "ma20": 120, "ma20_rising_4w": True,
+                           "strict_bull_structure": False})
+        result = second_retest_structure_audit(states)
+        stats = result["sensitivity_by_low_tolerance"]["0.0"]
+        event = stats["events"][0]
+        self.assertEqual(event["status"], "candidate_too_far_above_anchor")
+        self.assertEqual(stats["candidate_too_far_count"], 1)
+        self.assertEqual(stats["retest_confirmed_count"], 0)
