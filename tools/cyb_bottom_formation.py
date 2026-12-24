@@ -396,7 +396,23 @@ def second_retest_structure_audit(weekly_states, tolerances=(0.0, 0.02, 0.03),
         for milestone in ("retest", "ma20_ma40_reclaim", "breakout_rebound_high",
                           "combined_confirmation", "strict_bull_confirmation"):
             milestone_events = [x for x in events if x.get("milestone_forward_horizons", {}).get(milestone)]
-            milestone_summary[milestone] = {"event_count": len(milestone_events), "horizons": []}
+            delay_field = {
+                "ma20_ma40_reclaim": "weeks_retest_to_ma20_ma40_reclaim",
+                "breakout_rebound_high": "weeks_ma20_ma40_reclaim_to_breakout",
+                "combined_confirmation": "weeks_signal_to_combined_confirmation"
+            }.get(milestone)
+            delays = [x.get(delay_field) for x in events if delay_field and x.get(delay_field) is not None]
+            late_field = {
+                "ma20_ma40_reclaim": "late_ma20_ma40_reclaim_date",
+                "breakout_rebound_high": "late_breakout_rebound_high_date",
+                "strict_bull_confirmation": "late_strict_bull_confirmation_date"
+            }.get(milestone)
+            milestone_summary[milestone] = {
+                "event_count": len(milestone_events),
+                "median_delay_weeks": round(median(delays), 1) if delays else None,
+                "late_event_count": sum(1 for x in events if late_field and x.get(late_field)),
+                "horizons": []
+            }
             for horizon in horizons:
                 samples = [metric for x in milestone_events
                            for metric in x["milestone_forward_horizons"][milestone]
