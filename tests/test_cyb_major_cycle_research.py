@@ -1131,3 +1131,58 @@ class TrendReversalRiskCohortAuditTests(unittest.TestCase):
         self.assertEqual(audit["by_window"]["26"]["cluster_count"], 2)
         self.assertEqual(audit["by_window"]["39"]["cluster_count"], 1)
 
+
+
+class RollingWalkForwardFullCycleAuditTests(unittest.TestCase):
+    def _fixture(self):
+        from datetime import date, timedelta
+        start = date(2020, 1, 3)
+        closes = []
+        for i in range(180):
+            if i < 60:
+                close = 100 + i * 1.4
+            elif i < 110:
+                close = 184 - (i - 60) * 2.2
+            else:
+                close = 74 + (i - 110) * 2.0
+            closes.append((start + timedelta(days=7*i), float(close)))
+        return closes
+
+    def test_weekly_states_are_causal_and_future_changes_do_not_rewrite_past(self):
+        from cyb_major_cycle_research import rolling_walk_forward_full_cycle_audit
+        weekly = self._fixture()
+        labels = {"cycles": []}
+        bears = {"regimes": []}
+        first = rolling_walk_forward_full_cycle_audit(weekly, labels, bears)
+        changed = list(weekly)
+        changed[-1] = (changed[-1][0], changed[-1][1] * 5)
+        second = rolling_walk_forward_full_cycle_audit(changed, labels, bears)
+        self.assertEqual(first["weekly_states"][:-1], second["weekly_states"][:-1])
+        self.assertTrue(first["causal_signal_generation"])
+        self.assertFalse(first["retrospective_labels_used_for_signal_generation"])
+
+    def test_episode_revocation_and_open_phase_are_explicit(self):
+        from cyb_major_cycle_research import rolling_walk_forward_full_cycle_audit
+        weekly = self._fixture()
+        labels = {"cycles": [{"cycle_type": "major_bull_candidate",
+                              "start_trough_date": weekly[0][0].isoformat(),
+                              "peak_date": weekly[70][0].isoformat()}]}
+        bears = {"regimes": [{"status": "open_bear_phase_trough_unconfirmed",
+                              "start_peak_date": weekly[70][0].isoformat(),
+                              "end_trough_date": None}]}
+        result = rolling_walk_forward_full_cycle_audit(weekly, labels, bears)
+        self.assertTrue(any(x["status"] == "revoked" for x in result["episodes"]))
+        open_bear = next(x for x in result["phases"] if x["type"] == "bear_market")
+        self.assertFalse(open_bear["complete"])
+        self.assertIsNotNone(open_bear["as_of_date"])
+        self.assertEqual(open_bear["recognition_status"] in ("recognized", "no_aligned_signal_observed"), True)
+
+    def test_transition_window_validation(self):
+        from cyb_major_cycle_research import rolling_walk_forward_full_cycle_audit
+        with self.assertRaises(ValueError):
+            rolling_walk_forward_full_cycle_audit(self._fixture(), {"cycles": []}, {"regimes": []},
+                                                  transition_windows=(8, -1, 13))
+        with self.assertRaises(ValueError):
+            rolling_walk_forward_full_cycle_audit(self._fixture(), {"cycles": []}, {"regimes": []},
+                                                  transition_windows=(8, 8))
+
