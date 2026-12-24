@@ -1,0 +1,116 @@
+"""V1.1.9 causal bottom-path comparison and post-confirmation persistence audit."""
+from statistics import mean
+
+
+def bottom_pathway_comparison_audit(weekly_states, regime_states=None, horizons=(13, 26, 52)):
+    """Compare V-shaped recovery and retest paths; future data is used only for retrospective outcomes."""
+    regimes = {x["date"]: x.get("regime", "unresolved_transition")
+               for x in (regime_states or [])}
+    rows = list(weekly_states)
+    dates = [x["date"] for x in rows]
+    close = [float(x["close"]) for x in rows]
+    candidates = []
+    last_candidate_index = -10_000
+    for i, row in enumerate(rows):
+        if not row.get("bottom_base_candidate"):
+            continue
+        # Collapse adjacent candidate weeks into one episode.
+        if i - last_candidate_index <= 8:
+            continue
+        last_candidate_index = i
+        anchor = float(row.get("rolling_26w_low_close") or close[i])
+        peak = close[i]
+        rebound_i = retest_i = reversal_i = confirm_i = None
+        first_retest_low = None
+        for j in range(i + 1, min(len(rows), i + 53)):
+            peak = max(peak, close[j])
+            if rebound_i is None and close[j] >= anchor * 1.08:
+                rebound_i = j
+            if rebound_i is not None and retest_i is None and close[j] <= peak * 0.95:
+                retest_i = j
+                first_retest_low = close[j]
+            if reversal_i is None and rows[j].get("trend_reversal_watch"):
+                reversal_i = j
+            if confirm_i is None and rows[j].get("bull_trend_confirmed"):
+                confirm_i = j
+        if rebound_i is None:
+            path = "no_8pct_rebound"
+        elif retest_i is None and (reversal_i is not None or confirm_i is not None):
+            path = "v_shaped_or_direct_recovery"
+        elif retest_i is not None:
+            defended = first_retest_low >= anchor * 0.98
+            path = "retest_defended" if defended else "retest_failed"
+        else:
+            path = "rebound_without_confirmation"
+        signal = rows[i]
+        event = {
+            "candidate_date": dates[i], "candidate_close": round(close[i], 3),
+            "anchor_low": round(anchor, 3), "regime_at_candidate_for_attribution_only": regimes.get(dates[i], "unresolved_transition"),
+            "path_classification_retrospective_only": path,
+            "rebound_date": dates[rebound_i] if rebound_i is not None else None,
+            "retest_date": dates[retest_i] if retest_i is not None else None,
+            "reversal_watch_date": dates[reversal_i] if reversal_i is not None else None,
+            "bull_confirmation_date": dates[confirm_i] if confirm_i is not None else None,
+            "signal_time_structure": {
+                key: signal.get(key) for key in (
+                    "drawdown_from_52w_high_pct", "weeks_since_26w_low",
+                    "current_4w_return_pct", "previous_4w_return_pct",
+                    "recent_8w_volatility_pct", "volatility_ratio",
+                    "ma20", "ma40", "ma60", "ma20_rising_4w",
+                    "strict_bull_structure", "bull_confirmation_run_weeks"
+                )
+            },
+            "forward_after_confirmation": {}
+        }
+        if confirm_i is not None:
+            base = close[confirm_i]
+            future = close[confirm_i + 1:]
+            for h in horizons:
+                sample = future[:h]
+                complete = len(sample) == h
+                event["forward_after_confirmation"][str(h)] = {
+                    "complete": complete, "observed_weeks": len(sample),
+                    "return_pct": round((sample[-1] / base - 1) * 100, 2) if complete else None,
+                    "mfe_pct": round((max(sample) / base - 1) * 100, 2) if sample else None,
+                    "mae_pct": round((min(sample) / base - 1) * 100, 2) if sample else None,
+                    "below_ma40_weeks": sum(
+                        1 for k, value in enumerate(sample, confirm_i + 1)
+                        if rows[k].get("ma40") is not None and value < float(rows[k]["ma40"])
+                    )
+                }
+        candidates.append(event)
+
+    def named_case(target):
+        exact = [x for x in candidates if x["candidate_date"] == target]
+        if exact:
+            return exact[0]
+        return None
+
+    case_2021 = named_case("2021-03-19")
+    case_2024 = named_case("2024-04-03")
+    path_counts = {}
+    for event in candidates:
+        key = event["path_classification_retrospective_only"]
+        path_counts[key] = path_counts.get(key, 0) + 1
+    return {
+        "version": "1.1.9",
+        "method": "逐周候选事件对照。V形/回踩路径分类使用候选日之后的价格，仅作事后路径归因；信号时结构字段只取候选当周可见数据；确认后收益只作事后绩效。",
+        "candidate_event_count": len(candidates),
+        "path_counts_retrospective_only": path_counts,
+        "events": candidates,
+        "2021_vs_2024_case_comparison": {
+            "2021-03-19": case_2021,
+            "2024-04-03": case_2024,
+            "comparison_available": bool(case_2021 and case_2024)
+        },
+        "causal_signal_time_features_only": True,
+        "future_data_used_only_for_path_and_forward_attribution": True,
+        "research_only": True,
+        "limitations": [
+            "路径分类是事后诊断，不可当作实时信号或成功率。",
+            "底部候选仍继承V1.1.8研究候选定义，未修改正式六阶段。",
+            "13/26/52周未满期限标记为不完整，不外推。",
+            "事件之间可能属于同一宏观周期，不是独立统计样本。",
+            "不接入策略A、正式六阶段、仓位阈值或cron。"
+        ]
+    }
