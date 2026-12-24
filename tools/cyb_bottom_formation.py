@@ -203,12 +203,13 @@ def bottom_formation_experiment(weekly, start_date, drawdown_threshold=0.20,
 
 
 def second_retest_structure_audit(weekly_states, tolerances=(0.0, 0.02, 0.03),
-                                  rebound_pct=0.08, pullback_pct=0.05,
+                                  rebound_pct=0.08, pullback_pct=0.05, max_anchor_distance_pct=15.0,
                                   min_rebound_weeks=3, horizons=(13, 26, 52)):
     """因果二次回踩状态机：首次底部候选→反弹→回撤→回踩低点确认。"""
     if any(not 0 <= x < 0.2 for x in tolerances):
         raise ValueError("tolerances must be in [0, 0.2)")
-    if not 0 < rebound_pct < 1 or not 0 < pullback_pct < 1 or min_rebound_weeks < 1:
+    if (not 0 < rebound_pct < 1 or not 0 < pullback_pct < 1
+            or not 0 < max_anchor_distance_pct < 100 or min_rebound_weeks < 1):
         raise ValueError("invalid retest parameters")
 
     index_by_date = {row["date"]: i for i, row in enumerate(weekly_states)}
@@ -237,6 +238,7 @@ def second_retest_structure_audit(weekly_states, tolerances=(0.0, 0.02, 0.03),
                 "retest_low_close": None, "weeks_signal_to_retest": None,
                 "max_adverse_excursion_to_retest_pct": None,
                 "anchor_tolerance_pct": round(tolerance * 100, 1),
+                "max_anchor_distance_pct": max_anchor_distance_pct,
                 "defended_prior_low": None, "formed_higher_low": None,
                 "ma20_reclaim_after_retest_date": None,
                 "strict_bull_confirmation_date": None,
@@ -246,8 +248,14 @@ def second_retest_structure_audit(weekly_states, tolerances=(0.0, 0.02, 0.03),
                 event["status"] = "missing_anchor"
                 events.append(event)
                 continue
+            if float(signal["close"]) > anchor * (1 + max_anchor_distance_pct / 100):
+                event["status"] = "candidate_too_far_above_anchor"
+                event["signal_distance_above_anchor_pct"] = round(
+                    (float(signal["close"]) / anchor - 1) * 100, 2)
+                events.append(event)
+                continue
 
-            peak = float(signal["close"])
+            peak = float(signal["close")
             peak_i = start_i
             pullback_i = None
             retest_low = None
@@ -276,12 +284,17 @@ def second_retest_structure_audit(weekly_states, tolerances=(0.0, 0.02, 0.03),
                         event["weeks_signal_to_retest"] = j - start_i
                         event["max_adverse_excursion_to_retest_pct"] = round(
                             (min_seen / float(signal["close"]) - 1) * 100, 2)
-                        defended = retest_low >= anchor * (1 - tolerance)
-                        higher = retest_low > anchor
-                        event["defended_prior_low"] = defended
-                        event["formed_higher_low"] = higher
-                        event["status"] = "higher_low_retest_confirmed" if defended and higher else (
-                            "prior_low_defended_retest_confirmed" if defended else "prior_low_broken")
+                        distance_above_anchor = (retest_low / anchor - 1) * 100
+                        event["retest_distance_above_anchor_pct"] = round(distance_above_anchor, 2)
+                        near_anchor = retest_low <= anchor * (1 + max_anchor_distance_pct / 100)
+                        defended = retest_low >= anchor * (1 - tolerance) and near_anchor
+                        higher = retest_low > anchor and near_anchor
+                        event["defended_prior_low"] = defended if near_anchor else None
+                        event["formed_higher_low"] = higher if near_anchor else None
+                        event["status"] = ("higher_low_retest_confirmed" if defended and higher else
+                            "prior_low_defended_retest_confirmed" if defended else
+                            "prior_low_broken" if retest_low < anchor * (1 - tolerance) else
+                            "retest_too_far_above_anchor")
                         retest_i = j
                         break
 
@@ -311,12 +324,19 @@ def second_retest_structure_audit(weekly_states, tolerances=(0.0, 0.02, 0.03),
                     })
             events.append(event)
 
-        confirmed = [x for x in events if x["retest_confirm_date"]]
+        observed_retests = [x for x in events if x["retest_confirm_date"]]
+        confirmed = [x for x in observed_retests if x["defended_prior_low"] is not None]
         defended = [x for x in confirmed if x["defended_prior_low"]]
         higher = [x for x in confirmed if x["formed_higher_low"]]
+        too_far_candidates = [x for x in events if x["status"] == "candidate_too_far_above_anchor"]
+        too_far_retests = [x for x in events if x["status"] == "retest_too_far_above_anchor"]
         delays = [x["weeks_signal_to_retest"] for x in confirmed]
         events_by_tolerance[str(round(tolerance * 100, 1))] = {
-            "episode_count": len(events), "retest_confirmed_count": len(confirmed),
+            "episode_count": len(events), "eligible_candidate_count": len(events) - len(too_far_candidates),
+            "candidate_too_far_count": len(too_far_candidates),
+            "observed_pullback_bounce_count": len(observed_retests),
+            "retest_too_far_count": len(too_far_retests),
+            "retest_confirmed_count": len(confirmed),
             "prior_low_defended_count": len(defended),
             "higher_low_count": len(higher),
             "prior_low_defended_rate_pct": round(len(defended) / len(confirmed) * 100, 2) if confirmed else None,
@@ -326,8 +346,9 @@ def second_retest_structure_audit(weekly_states, tolerances=(0.0, 0.02, 0.03),
             "events": events
         }
     return {
-        "method": "以每个连续底部构筑候选episode首周的滚动26周最低收盘作为前低锚点；其后须先反弹至少8%，再从反弹峰值回撤至少5%，回踩后首次出现周收盘高于前一周即确认回踩低点。所有状态逐周推进，不读取未来最终谷底。",
+        "method": "以每个连续底部构筑候选episode首周的滚动26周最低收盘作为前低锚点；候选信号本身须处于前低上方15%以内；其后须先反弹至少8%，再从反弹峰值回撤至少5%，回踩后首次出现周收盘高于前一周即确认回踩低点；回踩低点仍须处于前低上方15%以内才计入前低防守统计。所有状态逐周推进，不读取未来最终谷底。",
         "parameters": {"rebound_pct": rebound_pct * 100, "pullback_pct": pullback_pct * 100,
+                       "max_anchor_distance_pct": max_anchor_distance_pct,
                        "min_rebound_weeks": min_rebound_weeks,
                        "low_tolerances_pct": [round(x * 100, 1) for x in tolerances]},
         "sensitivity_by_low_tolerance": events_by_tolerance,
