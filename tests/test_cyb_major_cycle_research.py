@@ -343,5 +343,56 @@ class MajorCycleResearchTests(unittest.TestCase):
         self.assertIn("pending_open", outcomes)
 
 
+    def test_cycle_transition_audit_separates_bull_bear_and_transition_windows(self):
+        from cyb_major_cycle_research import cycle_transition_quality_audit
+        labels = {"cycles": [
+            {"cycle_type": "major_bull_candidate", "start_trough_date": "2020-01-03",
+             "peak_date": "2021-01-01"},
+            {"cycle_type": "major_bull_candidate", "start_trough_date": "2022-01-07",
+             "peak_date": "2023-01-06"}
+        ]}
+        def ep(direction, stage, start, end, trigger):
+            return {"direction": direction, "stage": stage, "start_date": start,
+                    "end_date": end, "first_trigger_date": trigger}
+        realtime = {"signal_quality_audit": {
+            "candidate_episodes": [
+                ep("bear", "candidate", "2020-07-03", "2020-08-07", "2020-07-17"),
+                ep("bull", "candidate", "2021-07-02", "2021-08-06", "2021-07-16"),
+                ep("bear", "candidate", "2021-01-08", "2021-02-05", "2021-01-15")
+            ],
+            "confirmation_episodes": [
+                ep("bull", "confirmed", "2020-07-03", "2020-08-07", "2020-07-24"),
+                ep("bear", "confirmed", "2021-07-02", "2021-08-06", "2021-07-23")
+            ],
+            "candidate_anchor_matches": [],
+            "confirmed_anchor_matches": []
+        }}
+        result = cycle_transition_quality_audit(labels, realtime, "2023-06-30")
+        counts = result["episode_counts_by_phase"]
+        self.assertEqual(counts["major_bull"]["interpretations"]["bear_signal_inside_bull"], 1)
+        self.assertEqual(counts["bear_market"]["interpretations"]["bull_rally_inside_bear"], 1)
+        self.assertEqual(counts["transition_window"]["interpretations"]["near_major_turning_point"], 1)
+        self.assertTrue(result["retrospective_only"])
+        self.assertEqual(result["phases"][-1]["status"], "open_unconfirmed")
+
+    def test_cycle_transition_audit_does_not_infer_false_positives(self):
+        from cyb_major_cycle_research import cycle_transition_quality_audit
+        labels = {"cycles": [
+            {"cycle_type": "major_bull_candidate", "start_trough_date": "2020-01-03",
+             "peak_date": "2021-01-01"},
+            {"cycle_type": "major_bull_candidate", "start_trough_date": "2022-01-07",
+             "peak_date": "2023-01-06"}
+        ]}
+        realtime = {"signal_quality_audit": {
+            "candidate_episodes": [{"direction": "bull", "start_date": "2021-07-02",
+                "end_date": "2021-08-06", "first_trigger_date": "2021-07-16"}],
+            "confirmation_episodes": [], "candidate_anchor_matches": [], "confirmed_anchor_matches": []
+        }}
+        result = cycle_transition_quality_audit(labels, realtime, "2023-06-30")
+        row = result["episode_classifications"][0]
+        self.assertEqual(row["interpretation"], "bull_rally_inside_bear")
+        self.assertNotIn("false_positive", row["interpretation"])
+
+
 if __name__ == "__main__":
     unittest.main()
