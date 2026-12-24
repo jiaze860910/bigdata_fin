@@ -1561,13 +1561,13 @@ def major_bull_post_confirmation_structure_audit(
                 if (k + 1 >= ma40_break_weeks and r.get("ma40") is not None
                         and float(r["close"]) < float(r["ma40"])):
                     window = future_rows[k-ma40_break_weeks+1:k+1]
-                    if all(x.get("ma40") is not None and float(x["close"]) < float(x["ma40"])
-                           for x in window) and
-                       all(x.get("ma40") is not None and
+                    if (all(x.get("ma40") is not None and float(x["close"]) < float(x["ma40"])
+                            for x in window) and
+                        all(x.get("ma40") is not None and
                            (ci + k - ma40_break_weeks + 1 + q - 4 < 0 or
                             weekly_states[ci + k - ma40_break_weeks + 1 + q - 4].get("ma40") is None or
                             float(x["ma40"]) <= float(weekly_states[ci + k - ma40_break_weeks + 1 + q - 4]["ma40"]))
-                           for q, x in enumerate(window)):
+                            for q, x in enumerate(window))):
                         break_i = k - ma40_break_weeks + 1
                         break
             break_date = future_rows[break_i]["date"] if break_i is not None else None
