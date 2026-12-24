@@ -1,0 +1,232 @@
+#!/usr/bin/env python3
+"""创业板完整大周期研究版（独立实验，不接入正式仓位/六阶段/定时任务）。
+
+双轨输出：
+1) retrospective_cycles：百分比 ZigZag 仅用于事后标注主要拐点，包含确认日期；
+2) walk_forward_states：每个已完成周只使用截至该周的数据，记录趋势状态、预警和确认。
+不把事后拐点日期冒充实时可识别日期。
+"""
+from __future__ import annotations
+import argparse
+import csv
+import json
+from datetime import date
+from pathlib import Path
+from statistics import mean
+
+DEFAULT_CSV = Path("real_data/01_指数数据/cyb_index_daily.csv")
+DEFAULT_OUTPUT = Path("research/cyb_major_cycle_research.json")
+START_DATE = date(2013, 1, 1)
+
+
+def load_daily(path: Path):
+    by_date = {}
+    with path.open("r", encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(f)
+        if not reader.fieldnames or not {"date", "close"}.issubset(reader.fieldnames):
+            raise ValueError("CSV必须包含date、close字段")
+        for n, row in enumerate(reader, 2):
+            try:
+                d = date.fromisoformat(row["date"][:10])
+                c = float(row["close"].replace(",", ""))
+            except Exception as exc:
+                raise ValueError(f"第{n}行无效：{exc}") from exc
+            if c <= 0:
+                raise ValueError(f"第{n}行收盘价必须大于0")
+            if d in by_date and by_date[d] != c:
+                raise ValueError(f"日期重复且收盘价冲突：{d}")
+            by_date[d] = c
+    rows = sorted(by_date.items())
+    if len(rows) < 260:
+        raise ValueError("历史数据不足260个交易日")
+    return rows
+
+
+def weekly_bars(rows):
+    """每个ISO周仅保留该周最后一个实际交易日的收盘价。"""
+    grouped = {}
+    for d, close in rows:
+        iso = d.isocalendar()
+        grouped[(iso.year, iso.week)] = (d, float(close))
+    return [v for _, v in sorted(grouped.items())]
+
+
+def sma(values, n):
+    return mean(values[-n:]) if len(values) >= n else None
+
+
+def retrospective_pivots(weekly, reversal_pct):
+    """确认式ZigZag：极值日期与后来达到反向幅度的确认日期分开记录。"""
+    if not 0 < reversal_pct < 1:
+        raise ValueError("reversal_pct必须在0和1之间")
+    pivots = []
+    direction = None
+    extreme_i = 0
+    high_i = low_i = 0
+    high = low = weekly[0][1]
+    for i in range(1, len(weekly)):
+        d, c = weekly[i]
+        if c > high:
+            high, high_i = c, i
+        if c < low:
+            low, low_i = c, i
+        if direction is None:
+            if c >= low * (1 + reversal_pct):
+                pivots.append({"type": "trough", "date": weekly[low_i][0].isoformat(),
+                               "price": round(low, 3), "confirmed_date": d.isoformat(),
+                               "confirmation_price": round(c, 3)})
+                direction, extreme_i = "up", i
+                high, high_i = c, i
+            elif c <= high * (1 - reversal_pct):
+                pivots.append({"type": "peak", "date": weekly[high_i][0].isoformat(),
+                               "price": round(high, 3), "confirmed_date": d.isoformat(),
+                               "confirmation_price": round(c, 3)})
+                direction, extreme_i = "down", i
+                low, low_i = c, i
+        elif direction == "up":
+            if c > high:
+                high, high_i = c, i
+            elif c <= high * (1 - reversal_pct):
+                pivots.append({"type": "peak", "date": weekly[high_i][0].isoformat(),
+                               "price": round(high, 3), "confirmed_date": d.isoformat(),
+                               "confirmation_price": round(c, 3)})
+                direction, low, low_i = "down", c, i
+        else:
+            if c < low:
+                low, low_i = c, i
+            elif c >= low * (1 + reversal_pct):
+                pivots.append({"type": "trough", "date": weekly[low_i][0].isoformat(),
+                               "price": round(low, 3), "confirmed_date": d.isoformat(),
+                               "confirmation_price": round(c, 3)})
+                direction, high, high_i = "up", c, i
+    # 当前未完成的末端极值不算已确认拐点
+    return pivots
+
+
+def pair_cycles(pivots, start_date=START_DATE):
+    cycles, trough = [], None
+    for p in pivots:
+        if p["type"] == "trough":
+            if trough is None:
+                trough = p
+            elif cycles and cycles[-1].get("end_trough") is None:
+                cycles[-1]["end_trough"] = p
+                trough = p
+        elif p["type"] == "peak" and trough is not None:
+            if date.fromisoformat(p["date"]) >= start_date:
+                cycles.append({"start_trough": trough, "peak": p, "end_trough": None})
+    result = []
+    for i, c in enumerate(cycles, 1):
+        a, b, z = c["start_trough"], c["peak"], c["end_trough"]
+        result.append({
+            "cycle_no": i, "start_trough": a, "peak": b, "end_trough": z,
+            "rise_pct": round((b["price"] / a["price"] - 1) * 100, 2),
+            "drawdown_to_end_pct": round((z["price"] / b["price"] - 1) * 100, 2) if z else None,
+            "status": "completed" if z else "peak_confirmed_end_trough_pending"
+        })
+    return result
+
+
+def walk_forward(weekly, start_date=START_DATE):
+    """完成周线上的保守趋势分类；所有指标只取当前及历史周线。"""
+    closes = [x[1] for x in weekly]
+    output, state = [], "未定"
+    warning_run = confirmation_run = 0
+    first_warning = first_confirm = None
+    for i, (d, close) in enumerate(weekly):
+        if d < start_date:
+            continue
+        hist = closes[:i+1]
+        m20, m40, m60 = sma(hist, 20), sma(hist, 40), sma(hist, 60)
+        prev20 = sma(hist[:-4], 20) if len(hist) > 23 else None
+        prev40 = sma(hist[:-4], 40) if len(hist) > 43 else None
+        ready = all(x is not None for x in (m20, m40, m60, prev20, prev40))
+        bull = bool(ready and close > m20 > m40 > m60 and m20 > prev20 and m40 > prev40)
+        bear = bool(ready and close < m20 < m40 and m20 < prev20 and m40 < prev40)
+        warning = bool(ready and close < m20 and m20 < prev20)
+        warning_run = warning_run + 1 if warning else 0
+        confirmation_run = confirmation_run + 1 if bull else 0
+        if warning_run >= 3 and state != "熊市确认":
+            state = "熊市观察"
+            if first_warning is None:
+                first_warning = d.isoformat()
+        if confirmation_run >= 3 and state != "牛市确认":
+            state = "牛市确认"
+            if first_confirm is None:
+                first_confirm = d.isoformat()
+        elif bear and state != "熊市确认":
+            state = "熊市确认"
+        elif not bull and not bear and warning_run == 0 and state == "熊市观察":
+            state = "趋势过渡"
+        output.append({
+            "week_end": d.isoformat(), "close": round(close, 3),
+            "ma20": round(m20, 3) if m20 else None,
+            "ma40": round(m40, 3) if m40 else None,
+            "ma60": round(m60, 3) if m60 else None,
+            "ma20_4w_change_pct": round((m20 / prev20 - 1) * 100, 2) if m20 and prev20 else None,
+            "ma40_4w_change_pct": round((m40 / prev40 - 1) * 100, 2) if m40 and prev40 else None,
+            "bull_structure": bull, "bear_structure": bear,
+            "bear_warning_3w": warning_run >= 3,
+            "bull_confirmation_3w": confirmation_run >= 3,
+            "state": state
+        })
+    return {"weekly_states": output, "first_bear_warning_date": first_warning,
+            "first_bull_confirmation_date": first_confirm}
+
+
+def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45)):
+    weekly = weekly_bars(rows)
+    research = {}
+    for threshold in thresholds:
+        pivots = retrospective_pivots(weekly, threshold)
+        research[f"{int(threshold*100)}pct"] = {
+            "confirmed_pivots": pivots,
+            "cycles": pair_cycles(pivots)
+        }
+    wf = walk_forward(weekly)
+    return {
+        "model": "创业板完整大周期研究版",
+        "version": "0.1.0",
+        "data_start": rows[0][0].isoformat(),
+        "analysis_start": START_DATE.isoformat(),
+        "data_end": rows[-1][0].isoformat(),
+        "daily_observations": len(rows), "weekly_observations": len(weekly),
+        "weekly_method": "ISO周内最后一个实际交易日收盘价",
+        "retrospective_threshold_sensitivity": research,
+        "walk_forward": {
+            "method": "周MA20/40/60结构、MA20/40四周斜率；熊市预警需连续3周收盘低于MA20且MA20下行；牛市确认需连续3周收盘>MA20>MA40>MA60且MA20/40均上行。",
+            "first_bear_warning_date": wf["first_bear_warning_date"],
+            "first_bull_confirmation_date": wf["first_bull_confirmation_date"],
+            "weekly_states": wf["weekly_states"]
+        },
+        "limitations": [
+            "ZigZag阈值只用于事后拐点敏感性分析，不能作为实时信号。",
+            "周线均线规则为研究假设，尚未冻结、尚未完成误判/延迟验收。",
+            "历史起点为2013-01-01，计算均线时允许使用2013年前前置行情。",
+            "本研究脚本不导入、不修改策略A、正式周期引擎、六阶段或定时任务。"
+        ]
+    }
+
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--csv", type=Path, default=DEFAULT_CSV)
+    parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
+    args = parser.parse_args()
+    rows = load_daily(args.csv)
+    report = build_report(rows)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({
+        "data_start": report["data_start"], "data_end": report["data_end"],
+        "daily_observations": report["daily_observations"],
+        "weekly_observations": report["weekly_observations"],
+        "threshold_cycle_counts": {k: len(v["cycles"]) for k,v in report["retrospective_threshold_sensitivity"].items()},
+        "first_bear_warning_date": report["walk_forward"]["first_bear_warning_date"],
+        "first_bull_confirmation_date": report["walk_forward"]["first_bull_confirmation_date"],
+        "output": str(args.output)
+    }, ensure_ascii=False, indent=2))
+
+
+if __name__ == "__main__":
+    main()
