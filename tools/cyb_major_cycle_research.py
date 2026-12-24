@@ -2749,7 +2749,8 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         "rolling_walk_forward_full_cycle_audit": rolling_full_cycle,
         "bear_risk_rule_comparison_audit": bear_risk_rule_comparison,
         "full_cycle_state_machine_audit": full_cycle_state_machine,
-        "bottom_reversal_state_machine_audit": bottom_reversal_state_machine,\n        "bottom_pathway_comparison_audit": bottom_pathways,
+        "bottom_reversal_state_machine_audit": bottom_reversal_state_machine,
+        "bottom_pathway_comparison_audit": bottom_pathways,
         "historical_trough_coverage_audit": trough_coverage,
         "walk_forward": {
             "method": "周MA20/40/60结构、MA20/40四周斜率；熊市预警需连续3周收盘低于MA20且MA20下行；牛市确认需连续3周收盘>MA20>MA40>MA60且MA20/40均上行。",
