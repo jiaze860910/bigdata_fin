@@ -2335,6 +2335,19 @@ def rolling_walk_forward_full_cycle_audit(weekly, label_audit, bear_audit, trans
                 episodes.append(current); transitions.append({"date":row["date"],"signal":k,"transition":"revoked"}); current=None
         if current is not None:
             current["status"]="open_at_as_of"; episodes.append(current)
+    candidate_eps=[e for e in episodes if e["stage"]=="candidate"]
+    confirmed_eps=[e for e in episodes if e["stage"]=="confirmed"]
+    for candidate in candidate_eps:
+        c0=date.fromisoformat(candidate["start_date"])
+        c1=date.fromisoformat(candidate["end_date"])
+        linked=[e for e in confirmed_eps if e["direction"]==candidate["direction"]
+                and date.fromisoformat(e["start_date"])<=c1+timedelta(weeks=2)
+                and date.fromisoformat(e["end_date"])>=c0]
+        candidate["linked_confirmation_start"]=linked[0]["start_date"] if linked else None
+        if linked:
+            candidate["status"]="advanced_to_confirmation"
+        elif candidate["status"]=="revoked":
+            candidate["status"]="revoked_without_confirmation"
     phases=[]
     bull=[{"type":"major_bull","start":x["start_trough_date"],"end":x["peak_date"],"status":"retrospective_completed_bull_reference"} for x in label_audit.get("cycles",[]) if x.get("cycle_type")=="major_bull_candidate"]
     bear=[{"type":"bear_market","start":x["start_peak_date"],"end":x.get("end_trough_date"),"status":x.get("status","unknown")} for x in bear_audit.get("regimes",[]) if x.get("status") in ("historical_bear_phase_candidate","open_bear_phase_trough_unconfirmed")]
@@ -2362,7 +2375,7 @@ def rolling_walk_forward_full_cycle_audit(weekly, label_audit, bear_audit, trans
     for kind in ("major_bull","bear_market"):
         group=[x for x in phases if x["type"]==kind]
         summary[kind]={"phase_count":len(group),"completed_phase_count":sum(x["complete"] for x in group),"open_phase_count":sum(not x["complete"] for x in group),"phases_without_aligned_candidate":sum(x["first_aligned_candidate"] is None for x in group),"phases_without_aligned_confirmation":sum(x["first_aligned_confirmed"] is None for x in group),"opposing_candidate_episodes":sum(x["opposing_candidate_count"] for x in group),"opposing_confirmed_episodes":sum(x["opposing_confirmed_count"] for x in group)}
-    return {"method":"每周仅使用当周及此前数据重算MA20/40/60和四周斜率；连续达到门槛后才触发，条件失效则撤销。历史标签仅用于归因。","as_of_date":latest,"weekly_state_count":len(states),"consecutive_weeks_required":consecutive_weeks,"transition_windows_weeks_each_side":list(windows),"causal_signal_generation":True,"retrospective_labels_used_for_signal_generation":False,"weekly_states":states,"state_counts":{k:sum(r[k] for r in states) for k in keys},"episode_counts":{k:sum(e["signal"]==k for e in episodes) for k in keys},"revoked_episode_counts":{k:sum(e["signal"]==k and e["status"]=="revoked" for e in episodes) for k in keys},"open_episode_counts":{k:sum(e["signal"]==k and e["status"]=="open_at_as_of" for e in episodes) for k in keys},"state_transition_count":len(transitions),"state_transitions":transitions,"episodes":episodes,"summary":summary,"phases":phases,"limitations":["历史牛熊边界是事后参照，只用于分段验收。","候选/确认episode不是独立样本准确率或概率。","撤销表示信号条件失效，不等于交易失败。","开放熊市没有后续底部，未完成窗口不外推。","8/13/20周仅用于边界敏感性，13周为主口径。"],"research_only":True}
+    return {"method":"每周仅使用当周及此前数据重算MA20/40/60和四周斜率；连续达到门槛后才触发，条件失效则撤销。历史标签仅用于归因。","as_of_date":latest,"weekly_state_count":len(states),"consecutive_weeks_required":consecutive_weeks,"transition_windows_weeks_each_side":list(windows),"causal_signal_generation":True,"retrospective_labels_used_for_signal_generation":False,"weekly_states":states,"state_counts":{k:sum(r[k] for r in states) for k in keys},"episode_counts":{k:sum(e["signal"]==k for e in episodes) for k in keys},"revoked_episode_counts":{k:sum(e["signal"]==k and e["status"] in ("revoked","revoked_without_confirmation") for e in episodes) for k in keys},"open_episode_counts":{k:sum(e["signal"]==k and e["status"]=="open_at_as_of" for e in episodes) for k in keys},"state_transition_count":len(transitions),"state_transitions":transitions,"episodes":episodes,"summary":summary,"phases":phases,"limitations":["历史牛熊边界是事后参照，只用于分段验收。","候选/确认episode不是独立样本准确率或概率。","撤销表示信号条件失效，不等于交易失败。","开放熊市没有后续底部，未完成窗口不外推。","8/13/20周仅用于边界敏感性，13周为主口径。"],"research_only":True}
 
 
 
