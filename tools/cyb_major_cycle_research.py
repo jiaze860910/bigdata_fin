@@ -764,6 +764,134 @@ def realtime_cycle_experiment(weekly, label_audit, start_date=START_DATE, consec
     }
 
 
+
+def cycle_transition_quality_audit(label_audit, realtime_audit, as_of_date=None, transition_weeks=13):
+    """将实时信号episode放入事后牛/熊阶段背景中；只做历史归因，不判定误报。"""
+    cycles = [x for x in label_audit.get("cycles", [])
+              if x.get("cycle_type") == "major_bull_candidate"]
+    cycles.sort(key=lambda x: x["start_trough_date"])
+    if not cycles:
+        return {"method": "无多数阈值支持的完整上涨候选，无法建立阶段参照。",
+                "phases": [], "episode_classifications": [],
+                "limitations": ["事后阶段标签不足；不推断牛熊阶段。"]}
+
+    anchors = []
+    phases = []
+    for i, cycle in enumerate(cycles):
+        trough = date.fromisoformat(cycle["start_trough_date"])
+        peak = date.fromisoformat(cycle["peak_date"])
+        anchors.extend([
+            {"date": trough, "type": "trough", "cycle_start": cycle["start_trough_date"]},
+            {"date": peak, "type": "peak", "cycle_start": cycle["start_trough_date"]}
+        ])
+        phases.append({
+            "phase": "major_bull",
+            "start_date": cycle["start_trough_date"],
+            "end_date": cycle["peak_date"],
+            "source_cycle_start": cycle["start_trough_date"],
+            "status": "retrospective_candidate"
+        })
+        if i + 1 < len(cycles):
+            next_trough = cycles[i + 1]["start_trough_date"]
+            phases.append({
+                "phase": "bear_market",
+                "start_date": cycle["peak_date"],
+                "end_date": next_trough,
+                "source_cycle_start": cycle["start_trough_date"],
+                "status": "retrospective_candidate"
+            })
+        elif as_of_date:
+            phases.append({
+                "phase": "bear_market",
+                "start_date": cycle["peak_date"],
+                "end_date": as_of_date,
+                "source_cycle_start": cycle["start_trough_date"],
+                "status": "open_unconfirmed"
+            })
+
+    window_days = transition_weeks * 7
+    episode_rows = []
+    sources = [
+        ("candidate", realtime_audit.get("signal_quality_audit", {}).get("candidate_episodes", [])),
+        ("confirmed", realtime_audit.get("signal_quality_audit", {}).get("confirmation_episodes", []))
+    ]
+    for stage, episodes in sources:
+        for ep in episodes:
+            signal_date = ep.get("first_trigger_date")
+            if not signal_date:
+                continue
+            d = date.fromisoformat(signal_date)
+            nearby = [a for a in anchors if abs((d - a["date"]).days) <= window_days]
+            if nearby:
+                nearest = min(nearby, key=lambda a: abs((d - a["date"]).days))
+                phase = "transition_window"
+                phase_detail = f"near_{nearest['type']}"
+                anchor_date = nearest["date"].isoformat()
+            else:
+                matching = [p for p in phases
+                            if date.fromisoformat(p["start_date"]) <= d <= date.fromisoformat(p["end_date"])]
+                chosen = matching[0] if matching else None
+                phase = chosen["phase"] if chosen else "unclassified"
+                phase_detail = chosen["status"] if chosen else "outside_supported_cycle_windows"
+                anchor_date = None
+            if phase == "major_bull":
+                interpretation = "bull_trend_continuation" if ep["direction"] == "bull" else "bear_signal_inside_bull"
+            elif phase == "bear_market":
+                interpretation = "bear_trend_continuation" if ep["direction"] == "bear" else "bull_rally_inside_bear"
+            elif phase == "transition_window":
+                interpretation = "near_major_turning_point"
+            else:
+                interpretation = "unclassified"
+            episode_rows.append({
+                "stage": stage, "direction": ep["direction"],
+                "episode_start": ep["start_date"], "episode_end": ep["end_date"],
+                "signal_date": signal_date, "phase": phase, "phase_detail": phase_detail,
+                "nearest_anchor_date": anchor_date, "interpretation": interpretation
+            })
+
+    def summarize(rows):
+        result = {}
+        for phase in ("major_bull", "bear_market", "transition_window", "unclassified"):
+            subset = [x for x in rows if x["phase"] == phase]
+            result[phase] = {
+                "total": len(subset),
+                "bull_candidate": sum(x["stage"] == "candidate" and x["direction"] == "bull" for x in subset),
+                "bear_candidate": sum(x["stage"] == "candidate" and x["direction"] == "bear" for x in subset),
+                "bull_confirmed": sum(x["stage"] == "confirmed" and x["direction"] == "bull" for x in subset),
+                "bear_confirmed": sum(x["stage"] == "confirmed" and x["direction"] == "bear" for x in subset),
+                "interpretations": {
+                    key: sum(x["interpretation"] == key for x in subset)
+                    for key in ("bull_trend_continuation", "bear_signal_inside_bull",
+                                "bear_trend_continuation", "bull_rally_inside_bear",
+                                "near_major_turning_point", "unclassified")
+                }
+            }
+        return result
+
+    return {
+        "method": (
+            "先用多数阈值支持的事后major_bull_candidate构造上涨段（谷底至顶部）与熊市段（前一顶部至下一谷底）；"
+            f"拐点前后各{transition_weeks}周单列为转换观察窗口，再按episode首次触发日期归类。"
+        ),
+        "transition_window_weeks_each_side": transition_weeks,
+        "phases": phases,
+        "episode_counts_by_phase": summarize(episode_rows),
+        "episode_classifications": episode_rows,
+        "anchor_transition_matches": {
+            "candidate": realtime_audit.get("signal_quality_audit", {}).get("candidate_anchor_matches", []),
+            "confirmed": realtime_audit.get("signal_quality_audit", {}).get("confirmed_anchor_matches", [])
+        },
+        "limitations": [
+            "牛熊阶段来自事后历史候选标签，不是实时可用信息；本审计只回答信号发生在什么历史阶段。",
+            "转换窗口宽度是审计分层约定，不是正式牛熊边界或交易阈值。",
+            "上涨段内的下跌信号可能是内部调整；熊市段内的上涨信号可能是熊市反弹，均不自动判定误报。",
+            "同一episode可能同时出现在候选与确认两个阶段统计中；二者不可相加视为独立样本。",
+            "样本周期数量有限，结果不能解释为未来准确率或概率。"
+        ],
+        "retrospective_only": True
+    }
+
+
 def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45)):
     weekly = weekly_bars(rows)
     research = {}
@@ -780,7 +908,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45)):
     wf = walk_forward(weekly)
     return {
         "model": "创业板完整大周期研究版",
-        "version": "0.6.0",
+        "version": "0.7.0",
         "data_start": rows[0][0].isoformat(),
         "analysis_start": START_DATE.isoformat(),
         "data_end": rows[-1][0].isoformat(),
@@ -792,6 +920,9 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45)):
         "pivot_confirmation_delay_audit": pivot_confirmation_delay_audit(research),
         "pivot_forward_structure_diagnostics": pivot_forward_structure_diagnostics(weekly, research),
         "realtime_cycle_experiment": realtime_cycle_experiment(weekly, label_audit),
+        "cycle_transition_quality_audit": cycle_transition_quality_audit(
+            label_audit, realtime_cycle_experiment(weekly, label_audit), rows[-1][0].isoformat()
+        ),
         "walk_forward": {
             "method": "周MA20/40/60结构、MA20/40四周斜率；熊市预警需连续3周收盘低于MA20且MA20下行；牛市确认需连续3周收盘>MA20>MA40>MA60且MA20/40均上行。",
             "first_bear_warning_date": wf["first_bear_warning_date"],
