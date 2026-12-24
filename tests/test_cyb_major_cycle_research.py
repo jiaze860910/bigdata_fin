@@ -365,7 +365,7 @@ class MajorCycleResearchTests(unittest.TestCase):
         rows = [(start + timedelta(days=i), 100 + (i % 30)) for i in range(500)]
         report = build_report(rows)
         self.assertIn("realtime_cycle_experiment", report)
-        self.assertEqual(report["version"], "1.1.6")
+        self.assertEqual(report["version"], "1.1.7")
         self.assertIn("second_retest_structure_audit", report)
         self.assertIn("bottom_formation_experiment", report)
         self.assertIn("regime_context_audit", report)
@@ -1189,6 +1189,57 @@ class RollingWalkForwardFullCycleAuditTests(unittest.TestCase):
             rolling_walk_forward_full_cycle_audit(self._fixture(), {"cycles": []}, {"regimes": []},
                                                   transition_windows=(8, 8))
 
+
+
+
+class FullCycleStateMachineAuditTests(unittest.TestCase):
+    def _inputs(self, flags):
+        from datetime import date, timedelta
+        weekly = [(date(2020, 1, 3) + timedelta(days=7*i), 100.0+i) for i in range(len(flags))]
+        base = []
+        risk = []
+        for i, f in enumerate(flags):
+            key = weekly[i][0].isoformat()
+            base.append({"date": key, "bear_candidate": f.get("bear_candidate", False),
+                         "bear_confirmed": f.get("bear_confirmed", False),
+                         "bull_candidate": f.get("bull_candidate", False),
+                         "bull_confirmed": f.get("bull_confirmed", False)})
+            risk.append({"date": key, "prior_13w_low_break": f.get("low_break", False)})
+        return weekly, {"weekly_states": base}, {"weekly_states": risk}
+
+    def test_bear_watch_confirmation_recovery_and_bull_confirmation(self):
+        from cyb_major_cycle_research import full_cycle_state_machine_audit
+        flags = [
+            {"bear_candidate": True, "low_break": True},
+            {"bear_candidate": True, "low_break": True},
+            {"bear_confirmed": True, "low_break": True},
+            {"bull_candidate": True},
+            {"bull_candidate": True},
+            {"bull_confirmed": True}
+        ]
+        weekly, base, risk = self._inputs(flags)
+        result = full_cycle_state_machine_audit(weekly, base, risk, revoke_grace_weeks=3)
+        states = [x["state"] for x in result["weekly_states"]]
+        self.assertEqual(states, ["bear_watch", "bear_watch", "bear_confirmed",
+                                  "recovery_watch", "recovery_watch", "bull_confirmed"])
+        self.assertTrue(result["causal_signal_generation"])
+        self.assertFalse(result["retrospective_labels_used_for_signal_generation"])
+
+    def test_candidate_revokes_only_after_grace_period(self):
+        from cyb_major_cycle_research import full_cycle_state_machine_audit
+        flags = [{"bear_candidate": True, "low_break": True},
+                 {}, {}, {}, {}]
+        weekly, base, risk = self._inputs(flags)
+        result = full_cycle_state_machine_audit(weekly, base, risk, revoke_grace_weeks=3)
+        states = [x["state"] for x in result["weekly_states"]]
+        self.assertEqual(states, ["bear_watch", "bear_watch", "bear_watch", "neutral", "neutral"])
+        self.assertIn("bear_watch->neutral", result["transition_counts"])
+
+    def test_invalid_revoke_grace_is_rejected(self):
+        from cyb_major_cycle_research import full_cycle_state_machine_audit
+        weekly, base, risk = self._inputs([{}])
+        with self.assertRaises(ValueError):
+            full_cycle_state_machine_audit(weekly, base, risk, revoke_grace_weeks=0)
 
 
 class BearRiskRuleComparisonAuditTests(unittest.TestCase):
