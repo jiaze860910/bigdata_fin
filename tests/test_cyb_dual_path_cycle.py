@@ -30,6 +30,7 @@ class DualPathCycleAuditTests(unittest.TestCase):
         rows[7]["strict_bull_structure"] = True
         event = {
             "base_candidate_date": rows[4]["date"],
+            "anchor_low": 104.0, "base_candidate_close": 104.0,
             "retest_defended": True,
             "retest_confirm_date": rows[5]["date"],
             "reversal_watch_date": rows[6]["date"],
