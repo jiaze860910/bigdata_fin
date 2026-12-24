@@ -102912,7 +102912,7 @@
         "phase_identity": "2019-01-04__2021-08-06",
         "phase_type": "major_bull",
         "signal": {
-          "stage": "candidate",
+          "stage": "confirmed",
           "direction": "bull",
           "signal_date": "2019-09-30",
           "episode_start": "2019-09-20",
@@ -102927,7 +102927,7 @@
         "phase_identity": "2019-01-04__2021-08-06",
         "phase_type": "major_bull",
         "signal": {
-          "stage": "candidate",
+          "stage": "confirmed",
           "direction": "bull",
           "signal_date": "2021-05-28",
           "episode_start": "2021-05-14",
