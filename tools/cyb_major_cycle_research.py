@@ -221,7 +221,10 @@ def historical_cycle_label_audit(research):
                 "duration_weeks": diag.get("trough_to_peak_weeks"),
                 "rise_pct": cycle.get("rise_pct"),
                 "post_peak_drawdown_pct": diag.get("post_peak_drawdown_pct"),
+                "peak_confirmed_date": cycle.get("peak", {}).get("confirmed_date"),
                 "end_trough_date": cycle.get("end_trough", {}).get("date")
+                    if cycle.get("end_trough") else None,
+                "end_trough_confirmed_date": cycle.get("end_trough", {}).get("confirmed_date")
                     if cycle.get("end_trough") else None
             })
 
@@ -235,6 +238,13 @@ def historical_cycle_label_audit(research):
         drawdowns = [x["post_peak_drawdown_pct"] for x in obs
                      if x["post_peak_drawdown_pct"] is not None]
         support = len(item["thresholds_supporting"])
+        closed_count = sum(1 for x in obs if x.get("end_trough_date"))
+        if closed_count == len(obs):
+            completion_status = "completed"
+        elif closed_count == 0:
+            completion_status = "peak_confirmed_end_trough_pending"
+        else:
+            completion_status = "thresholds_disagree_on_completion"
 
         # 不用不同阈值的最大值/最小值拼接出一个从未真实出现过的周期。
         # 必须达到多数阈值支持，且所有支持观察都满足同一类条件。
@@ -266,6 +276,9 @@ def historical_cycle_label_audit(research):
             "start_trough_date": item["start_trough_date"],
             "peak_date": item["peak_date"],
             "cycle_type": cycle_type,
+            "cycle_completion_status": completion_status,
+            "peak_confirmed_dates": sorted({x["peak_confirmed_date"] for x in obs if x.get("peak_confirmed_date")}),
+            "end_trough_dates": sorted({x["end_trough_date"] for x in obs if x.get("end_trough_date")}),
             "threshold_support_count": support,
             "threshold_total": total,
             "threshold_support_ratio_pct": round(support / total * 100, 1),
@@ -288,7 +301,7 @@ def historical_cycle_label_audit(research):
             "阈值支持度是算法敏感性统计，不代表独立样本或统计置信概率。",
             "26周、50%涨幅、20%后续回撤仅为本轮历史标签审计规则，不是实时信号或正式周期规则。",
             "分类不再跨阈值取最大持续时间、最大涨幅或最大回撤拼接条件；冲突或少数阈值支持时保留未定。",
-            "未确认后续谷底的开放周期不能视为已完成牛熊周期。",
+            "周期标签与完成状态分开输出；未确认后续谷底的开放周期不能视为已完成牛熊周期。",
             "周期起点和顶部日期为事后拐点；实时识别必须另行使用当时可得数据验收。"
         ]
     }
