@@ -327,6 +327,10 @@ class MajorCycleResearchTests(unittest.TestCase):
         self.assertIn("confirmed", audit["candidate_outcomes"])
         self.assertIn("candidate_episodes", audit)
         self.assertIn("confirmation_episodes", audit)
+        self.assertIn("below_trigger_threshold", audit["candidate_outcomes"])
+        self.assertTrue(all(m["signal_date"] is not None
+                            for m in audit["candidate_anchor_matches"]
+                            if m["matched_episode_start"] is not None))
 
     def test_open_candidate_episode_is_pending_not_withdrawn(self):
         from cyb_major_cycle_research import realtime_cycle_experiment
