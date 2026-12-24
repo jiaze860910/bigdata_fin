@@ -6,6 +6,81 @@ def _sma(values, n):
     return mean(values[-n:]) if len(values) >= n else None
 
 
+
+def audit_candidate_episodes(weekly_states, horizons=(13, 26, 52)):
+    """对候选特征episode做前瞻周线收益/MFE/MAE审计；不足期限不外推。"""
+    results = {}
+    for flag in ("downside_exhaustion_candidate", "bottom_base_candidate"):
+        episodes, current = [], []
+        for row in weekly_states:
+            if row[flag]:
+                current.append(row)
+            elif current:
+                episodes.append(current)
+                current = []
+        if current:
+            episodes.append(current)
+
+        events = []
+        for episode in episodes:
+            start_idx = weekly_states.index(episode[0])
+            event = {
+                "signal_date": episode[0]["date"],
+                "episode_end_date": episode[-1]["date"],
+                "episode_weeks": len(episode),
+                "signal_close": episode[0]["close"],
+                "horizons": []
+            }
+            for horizon in horizons:
+                future = weekly_states[start_idx + 1:start_idx + horizon + 1]
+                complete = len(future) == horizon
+                if not future:
+                    event["horizons"].append({"weeks": horizon, "complete": False,
+                                              "observed_weeks": 0, "return_pct": None,
+                                              "mfe_pct": None, "mae_pct": None,
+                                              "made_lower_close": None})
+                    continue
+                price = episode[0]["close"]
+                event["horizons"].append({
+                    "weeks": horizon, "complete": complete, "observed_weeks": len(future),
+                    "return_pct": round((future[-1]["close"] / price - 1) * 100, 2) if complete else None,
+                    "mfe_pct": round((max(x["close"] for x in future) / price - 1) * 100, 2),
+                    "mae_pct": round((min(x["close"] for x in future) / price - 1) * 100, 2),
+                    "made_lower_close": min(x["close"] for x in future) < price
+                })
+            events.append(event)
+
+        summaries = {}
+        for horizon in horizons:
+            measured = [e["horizons"][list(horizons).index(horizon)]
+                        for e in events if e["horizons"][list(horizons).index(horizon)]["complete"]]
+            returns = [x["return_pct"] for x in measured]
+            summaries[str(horizon)] = {
+                "complete_events": len(measured),
+                "mean_forward_return_pct": round(mean(returns), 2) if returns else None,
+                "median_forward_return_pct": round(median(returns), 2) if returns else None,
+                "mean_mfe_pct": round(mean([x["mfe_pct"] for x in measured]), 2) if measured else None,
+                "mean_mae_pct": round(mean([x["mae_pct"] for x in measured]), 2) if measured else None,
+                "events_making_lower_close": sum(x["made_lower_close"] for x in measured),
+                "lower_close_rate_pct": round(mean([100.0 if x["made_lower_close"] else 0.0
+                                                    for x in measured]), 2) if measured else None
+            }
+        results[flag] = {"episode_count": len(events), "events": events,
+                         "forward_summary": summaries}
+    return {
+        "method": "以每个连续候选特征episode的首次出现周为信号周，使用之后完整13/26/52周收盘价计算前瞻收益、MFE、MAE及是否出现更低收盘；不完整期限只记录观察周数，不计入完整样本统计。",
+        "candidate_types": results,
+        "retrospective_only": True,
+        "limitations": [
+            "episode首周是研究观察点，不代表可交易买点或底部确认。",
+            "同一熊市内多个episode可能高度相关，样本数不等于独立周期数。",
+            "前瞻路径为事后评价；不用于生成当时信号。",
+            "收益仅用周收盘价，不含盘中路径、交易成本或执行假设。"
+        ]
+    }
+
+
+
 def bottom_formation_experiment(weekly, start_date, drawdown_threshold=0.20,
                                 base_hold_weeks=8, base_rebound_pct=0.05,
                                 volatility_ratio_threshold=0.85, confirmation_weeks=3):
@@ -104,6 +179,7 @@ def bottom_formation_experiment(weekly, start_date, drawdown_threshold=0.20,
         counts[item["research_stage"]] = counts.get(item["research_stage"], 0) + 1
     return {
         "method": "逐周仅用当周及之前数据：深回撤+跌势减速/波动率收缩观察衰竭；距滚动26周低点达到持稳周数且反弹达到阈值观察底部构筑；收盘站上MA20且MA20抬升观察趋势反转；严格周线多头结构连续确认作为趋势确认。",
+        "candidate_forward_audit": audit_candidate_episodes(output),
         "parameters": {"drawdown_threshold_pct": drawdown_threshold * 100,
                        "base_hold_weeks": base_hold_weeks, "base_rebound_pct": base_rebound_pct * 100,
                        "volatility_ratio_threshold": volatility_ratio_threshold,
