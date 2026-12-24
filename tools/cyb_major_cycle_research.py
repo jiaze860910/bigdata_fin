@@ -892,6 +892,115 @@ def cycle_transition_quality_audit(label_audit, realtime_audit, as_of_date=None,
     }
 
 
+
+def bull_signal_forward_event_study(rows, transition_audit, horizons=(13, 26, 52),
+                                    prior_low_lookback=26):
+    """多头候选/确认信号的前瞻路径事件研究；只评估后续表现，不改变信号规则。"""
+    grouped = {}
+    for d, close, high, low in rows:
+        iso = d.isocalendar()
+        key = (iso.year, iso.week)
+        if key not in grouped:
+            grouped[key] = {"date": d, "close": float(close),
+                            "high": float(high), "low": float(low)}
+        else:
+            bar = grouped[key]
+            if d > bar["date"]:
+                bar["date"], bar["close"] = d, float(close)
+            bar["high"] = max(bar["high"], float(high))
+            bar["low"] = min(bar["low"], float(low))
+    weekly = [grouped[k] for k in sorted(grouped)]
+    index = {bar["date"].isoformat(): i for i, bar in enumerate(weekly)}
+
+    # 同一信号日期的候选与确认合并，避免重复计数；不同日期仍分别保留。
+    unique = {}
+    for item in transition_audit.get("episode_classifications", []):
+        if item.get("direction") != "bull" or item.get("phase") not in ("bear_market", "major_bull"):
+            continue
+        signal_date = item.get("signal_date")
+        if signal_date not in index:
+            continue
+        key = (item["phase"], signal_date)
+        if key not in unique:
+            unique[key] = {"phase": item["phase"], "signal_date": signal_date,
+                           "signal_stages": []}
+        stage = item.get("stage")
+        if stage and stage not in unique[key]["signal_stages"]:
+            unique[key]["signal_stages"].append(stage)
+
+    events = []
+    for key in sorted(unique, key=lambda x: (x[0], x[1])):
+        event = unique[key]
+        i = index[event["signal_date"]]
+        signal_close = weekly[i]["close"]
+        prior = weekly[max(0, i-prior_low_lookback):i]
+        prior_low = min((x["low"] for x in prior), default=None)
+        horizons_out = []
+        for horizon in horizons:
+            future = weekly[i+1:i+1+horizon]
+            observed = len(future)
+            complete = observed >= horizon
+            target = weekly[i+horizon] if complete else None
+            max_high = max((x["high"] for x in future), default=None)
+            min_low = min((x["low"] for x in future), default=None)
+            horizons_out.append({
+                "horizon_weeks": horizon,
+                "observed_weeks": observed,
+                "complete": complete,
+                "forward_close_date": target["date"].isoformat() if target else None,
+                "forward_close_return_pct": round((target["close"]/signal_close-1)*100, 2) if target else None,
+                "max_favorable_excursion_pct": round((max_high/signal_close-1)*100, 2) if max_high is not None else None,
+                "max_adverse_excursion_pct": round((min_low/signal_close-1)*100, 2) if min_low is not None else None,
+                "prior_lookback_low": round(prior_low, 3) if prior_low is not None else None,
+                "made_new_low_vs_prior_lookback": bool(min_low < prior_low) if min_low is not None and prior_low is not None else None,
+                "future_close_below_prior_lookback_low": bool(target["close"] < prior_low) if target and prior_low is not None else None
+            })
+        events.append({
+            "phase": event["phase"], "signal_date": event["signal_date"],
+            "signal_stages": sorted(event["signal_stages"]),
+            "signal_close": round(signal_close, 3),
+            "prior_low_lookback_weeks": prior_low_lookback,
+            "horizons": horizons_out
+        })
+
+    summaries = {}
+    for phase in ("bear_market", "major_bull"):
+        subset = [e for e in events if e["phase"] == phase]
+        summaries[phase] = {
+            "unique_signal_count": len(subset),
+            "candidate_included": sum("candidate" in e["signal_stages"] for e in subset),
+            "confirmed_included": sum("confirmed" in e["signal_stages"] for e in subset),
+            "horizons": []
+        }
+        for horizon in horizons:
+            rows_h = [h for e in subset for h in e["horizons"]
+                      if h["horizon_weeks"] == horizon and h["complete"]]
+            summaries[phase]["horizons"].append({
+                "horizon_weeks": horizon,
+                "complete_sample_count": len(rows_h),
+                "mean_forward_close_return_pct": round(mean([x["forward_close_return_pct"] for x in rows_h]), 2) if rows_h else None,
+                "median_forward_close_return_pct": round(sorted(x["forward_close_return_pct"] for x in rows_h)[len(rows_h)//2], 2) if rows_h else None,
+                "mean_mfe_pct": round(mean([x["max_favorable_excursion_pct"] for x in rows_h]), 2) if rows_h else None,
+                "mean_mae_pct": round(mean([x["max_adverse_excursion_pct"] for x in rows_h]), 2) if rows_h else None,
+                "new_lookback_low_count": sum(x["made_new_low_vs_prior_lookback"] is True for x in rows_h)
+            })
+    return {
+        "method": "按周聚合日线OHLC；信号周收盘价作为基准，统计之后13/26/52周收盘收益、期间最高/最低价MFE/MAE，以及是否跌破信号前26周最低价。候选与确认若同日触发则合并为一个独立事件。",
+        "horizons_weeks": list(horizons),
+        "prior_low_lookback_weeks": prior_low_lookback,
+        "events": events,
+        "summary_by_phase": summaries,
+        "limitations": [
+            "这是事后前瞻事件研究，使用未来价格只评估信号后表现，不可用于当时决策。",
+            "牛熊阶段来自事后历史标签；熊市多头信号样本很少，不能据此估算可靠成功概率。",
+            "窗口未完整覆盖时只报告已观察周数，不计算完整窗口收益；不对缺失未来数据外推。",
+            "信号事件可能在时间上重叠，样本不满足独立同分布假设；均值仅作描述。",
+            "跌破此前26周最低价是局部风险观察，不等同于跌破整个熊市的最终历史谷底。"
+        ],
+        "retrospective_only": True
+    }
+
+
 def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45)):
     weekly = weekly_bars(rows)
     research = {}
@@ -908,9 +1017,10 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45)):
     wf = walk_forward(weekly)
     realtime = realtime_cycle_experiment(weekly, label_audit)
     transition_audit = cycle_transition_quality_audit(label_audit, realtime, rows[-1][0].isoformat())
+    forward_event_study = bull_signal_forward_event_study(rows, transition_audit)
     return {
         "model": "创业板完整大周期研究版",
-        "version": "0.7.0",
+        "version": "0.8.0",
         "data_start": rows[0][0].isoformat(),
         "analysis_start": START_DATE.isoformat(),
         "data_end": rows[-1][0].isoformat(),
@@ -923,6 +1033,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45)):
         "pivot_forward_structure_diagnostics": pivot_forward_structure_diagnostics(weekly, research),
         "realtime_cycle_experiment": realtime,
         "cycle_transition_quality_audit": transition_audit,
+        "bull_signal_forward_event_study": forward_event_study,
         "walk_forward": {
             "method": "周MA20/40/60结构、MA20/40四周斜率；熊市预警需连续3周收盘低于MA20且MA20下行；牛市确认需连续3周收盘>MA20>MA40>MA60且MA20/40均上行。",
             "first_bear_warning_date": wf["first_bear_warning_date"],
