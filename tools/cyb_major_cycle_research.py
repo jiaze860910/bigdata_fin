@@ -13,7 +13,7 @@ import json
 from datetime import date
 from pathlib import Path
 from statistics import mean, median
-from cyb_bottom_formation import bottom_formation_experiment, second_retest_structure_audit, regime_context_audit, stage_transition_sequence_audit
+from cyb_bottom_formation import bottom_formation_experiment, second_retest_structure_audit, regime_context_audit, stage_transition_sequence_audit, stage_transition_robustness_audit
 
 DEFAULT_CSV = Path("real_data/01_指数数据/cyb_index_daily.csv")
 DEFAULT_OUTPUT = Path("research/cyb_major_cycle_research.json")
@@ -1236,11 +1236,11 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
     bottom_formation = bottom_formation_experiment(weekly, START_DATE)
     second_retest = second_retest_structure_audit(bottom_formation["weekly_states"])
     regime_context = regime_context_audit(bottom_formation["weekly_states"])
-    stage_transitions = stage_transition_sequence_audit(bottom_formation["weekly_states"], regime_context["weekly_regime_states"])
+    stage_transitions = stage_transition_sequence_audit(bottom_formation["weekly_states"], regime_context["weekly_regime_states"])\n    stage_robustness = stage_transition_robustness_audit(bottom_formation["weekly_states"], regime_context["weekly_regime_states"])
     trough_coverage = historical_trough_coverage_audit(bottom_formation["weekly_states"], daily_ohlc if daily_ohlc is not None else [(d, close, close, close) for d, close in rows], bear_audit)
     return {
         "model": "创业板完整大周期研究版",
-        "version": "1.0.6",
+        "version": "1.0.7",
         "data_start": rows[0][0].isoformat(),
         "analysis_start": START_DATE.isoformat(),
         "data_end": rows[-1][0].isoformat(),
@@ -1258,7 +1258,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         "bottom_formation_experiment": bottom_formation,
         "second_retest_structure_audit": second_retest,
         "regime_context_audit": regime_context,
-        "stage_transition_sequence_audit": stage_transitions,
+        "stage_transition_sequence_audit": stage_transitions,\n        "stage_transition_robustness_audit": stage_robustness,
         "historical_trough_coverage_audit": trough_coverage,
         "walk_forward": {
             "method": "周MA20/40/60结构、MA20/40四周斜率；熊市预警需连续3周收盘低于MA20且MA20下行；牛市确认需连续3周收盘>MA20>MA40>MA60且MA20/40均上行。",
