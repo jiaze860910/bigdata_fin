@@ -15,6 +15,7 @@ on:
       - 'tests/test_cyb_freshness_gate.py'
       - 'tools/check_cyb_backup_source.py'
       - 'tools/update_forward_tracking.py'
+      - 'tests/test_update_forward_tracking.py'
       - 'tools/audit_cyb_drawdown.py'
       - 'tests/test_cyb_cycle_monitor.py'
       - '.github/workflows/cyb-cycle-check.yml'
