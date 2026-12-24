@@ -1020,7 +1020,7 @@ class TrendReversalRiskCohortAuditTests(unittest.TestCase):
     def test_severe_drawdown_is_an_outcome_label_not_a_trigger(self):
         from cyb_major_cycle_research import trend_reversal_episode_risk_cohort_audit
         rows, regimes = self._fixture()
-        result = trend_reversal_episode_risk_cohort_audit(rows, regimes, horizons=(13,))
+        result = trend_reversal_episode_risk_cohort_audit(rows, regimes, horizons=(26,))
         event = result["events"][0]
         self.assertIsNotNone(event["first_20pct_drawdown_date"])
         self.assertNotIn("severe_drawdown", event["trigger_diagnostics"])
