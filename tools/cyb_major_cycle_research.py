@@ -199,7 +199,7 @@ def cycle_duration_diagnostics(cycles):
 
 
 def historical_cycle_label_audit(research):
-    """跨阈值历史标签审计；只作事后研究，不生成实时信号。"""
+    """跨阈值历史标签审计；保守分类，低支持度或指标冲突时保留未定。"""
     records = {}
     threshold_names = list(research.keys())
     for threshold, result in research.items():
@@ -227,25 +227,41 @@ def historical_cycle_label_audit(research):
 
     output = []
     total = len(threshold_names)
+    majority_support = total // 2 + 1
     for item in records.values():
         obs = item["observations"]
         durations = [x["duration_weeks"] for x in obs if x["duration_weeks"] is not None]
         rises = [x["rise_pct"] for x in obs if x["rise_pct"] is not None]
         drawdowns = [x["post_peak_drawdown_pct"] for x in obs
                      if x["post_peak_drawdown_pct"] is not None]
-        duration = max(durations) if durations else None
-        rise = max(rises) if rises else None
-        drawdown = min(drawdowns) if drawdowns else None
-        if duration is not None and duration >= 26 and rise is not None and rise >= 50:
-            cycle_type = "major_bull_candidate"
-            reason = "谷底至顶部至少26周且涨幅至少50%；仅为事后候选"
-        elif duration is not None and duration < 26 and drawdown is not None and drawdown <= -20:
-            cycle_type = "bear_market_rally"
-            reason = "上涨持续不足26周，且后续回撤至少20%；符合熊市反弹特征"
-        else:
-            cycle_type = "intermediate_swing"
-            reason = "未同时满足大级别上涨候选或熊市反弹的事后条件"
         support = len(item["thresholds_supporting"])
+
+        # 不用不同阈值的最大值/最小值拼接出一个从未真实出现过的周期。
+        # 必须达到多数阈值支持，且所有支持观察都满足同一类条件。
+        all_major = bool(obs) and all(
+            x["duration_weeks"] is not None and x["duration_weeks"] >= 26
+            and x["rise_pct"] is not None and x["rise_pct"] >= 50
+            for x in obs
+        )
+        all_short_rally = bool(obs) and all(
+            x["duration_weeks"] is not None and x["duration_weeks"] < 26
+            and x["post_peak_drawdown_pct"] is not None
+            and x["post_peak_drawdown_pct"] <= -20
+            for x in obs
+        )
+        if support >= majority_support and all_major:
+            cycle_type = "major_bull_candidate"
+            reason = "多数阈值支持，且所有支持观察均持续至少26周、涨幅至少50%；仅为事后候选"
+        elif support >= majority_support and all_short_rally:
+            cycle_type = "bear_market_rally"
+            reason = "多数阈值支持，且所有支持观察均不足26周、后续回撤至少20%"
+        elif support < majority_support:
+            cycle_type = "unresolved"
+            reason = "支持阈值不足多数；不能仅凭单一阈值将其认定为完整周期或熊市反弹"
+        else:
+            cycle_type = "unresolved"
+            reason = "支持阈值之间的持续时间、涨幅或后续回撤条件不一致，暂不分类"
+
         output.append({
             "start_trough_date": item["start_trough_date"],
             "peak_date": item["peak_date"],
@@ -264,12 +280,14 @@ def historical_cycle_label_audit(research):
         })
     output.sort(key=lambda x: (x["start_trough_date"], x["peak_date"]))
     return {
-        "method": "按谷底与顶部日期精确配对统计20/30/35/40/45%阈值支持度；分类仅使用持续时间、涨幅及后续回撤",
+        "method": "按谷底与顶部日期精确配对统计20/30/35/40/45%阈值支持度；分类要求多数阈值支持且所有支持观察一致满足条件",
         "thresholds_evaluated": threshold_names,
+        "majority_support_required": majority_support,
         "cycles": output,
         "limitations": [
             "阈值支持度是算法敏感性统计，不代表独立样本或统计置信概率。",
             "26周、50%涨幅、20%后续回撤仅为本轮历史标签审计规则，不是实时信号或正式周期规则。",
+            "分类不再跨阈值取最大持续时间、最大涨幅或最大回撤拼接条件；冲突或少数阈值支持时保留未定。",
             "未确认后续谷底的开放周期不能视为已完成牛熊周期。",
             "周期起点和顶部日期为事后拐点；实时识别必须另行使用当时可得数据验收。"
         ]
