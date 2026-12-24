@@ -1224,6 +1224,16 @@ class FullCycleStateMachineAuditTests(unittest.TestCase):
                                   "recovery_watch", "recovery_watch", "bull_confirmed"])
         self.assertTrue(result["causal_signal_generation"])
         self.assertFalse(result["retrospective_labels_used_for_signal_generation"])
+        self.assertEqual([e["duration_weeks"] for e in result["episodes"]], [2, 1, 2, 1])
+        self.assertEqual(len(result["phase_attribution"]), 0)
+
+    def test_confirmed_bear_state_persists_through_temporary_signal_gap(self):
+        from cyb_major_cycle_research import full_cycle_state_machine_audit
+        flags = [{"bear_confirmed": True, "low_break": True}, {}, {}, {}]
+        weekly, base, risk = self._inputs(flags)
+        result = full_cycle_state_machine_audit(weekly, base, risk, revoke_grace_weeks=3)
+        self.assertEqual([x["state"] for x in result["weekly_states"]],
+                         ["bear_confirmed"] * 4)
 
     def test_candidate_revokes_only_after_grace_period(self):
         from cyb_major_cycle_research import full_cycle_state_machine_audit
