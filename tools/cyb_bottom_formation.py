@@ -1,5 +1,5 @@
 """Causal weekly bottom-formation research; isolated from formal strategy and stage engines."""
-from statistics import mean
+from statistics import mean, median
 
 
 def _sma(values, n):
