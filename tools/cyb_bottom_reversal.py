@@ -199,7 +199,18 @@ def bottom_reversal_state_machine_audit(
         })
         previous_close = close
 
+    date_index = {x["date"]: i for i, x in enumerate(weekly_states)}
     for event in events:
+        base_i = date_index[event["base_candidate_date"]]
+        for milestone, day_key in (
+            ("rebound", "rebound_date"), ("retest", "retest_confirm_date"),
+            ("reversal_watch", "reversal_watch_date"), ("bull_confirmation", "bull_confirmation_date"),
+            ("failure", "failure_date")
+        ):
+            milestone_day = event.get(day_key)
+            event["weeks_base_to_" + milestone] = (
+                date_index[milestone_day] - base_i if milestone_day in date_index else None
+            )
         for milestone, day_key in (
             ("base_candidate", "base_candidate_date"), ("retest", "retest_confirm_date"),
             ("reversal_watch", "reversal_watch_date"), ("bull_confirmation", "bull_confirmation_date")
@@ -236,6 +247,18 @@ def bottom_reversal_state_machine_audit(
     for item in transitions:
         key = item["from"] + "->" + item["to"]
         transition_counts[key] = transition_counts.get(key, 0) + 1
+    by_regime = {}
+    for event in events:
+        bucket = by_regime.setdefault(event["regime_at_signal"], {
+            "base_candidate_events": 0, "retest_defended_events": 0,
+            "reversal_watch_events": 0, "bull_confirmed_events": 0,
+            "failed_events": 0
+        })
+        bucket["base_candidate_events"] += 1
+        bucket["retest_defended_events"] += int(event.get("retest_defended") is True)
+        bucket["reversal_watch_events"] += int(event.get("reversal_watch_date") is not None)
+        bucket["bull_confirmed_events"] += int(event.get("bull_confirmation_date") is not None)
+        bucket["failed_events"] += int(event.get("status", "").startswith("failed"))
     summary = {
         "base_candidate_events": len(events),
         "retest_defended_events": sum(x.get("retest_defended") is True for x in events),
@@ -243,7 +266,8 @@ def bottom_reversal_state_machine_audit(
         "reversal_watch_events": sum(x.get("reversal_watch_date") is not None for x in events),
         "bull_confirmed_events": sum(x.get("bull_confirmation_date") is not None for x in events),
         "failed_events": sum(x.get("status", "").startswith("failed") for x in events),
-        "open_events": sum(x.get("status") == "base_candidate_open" for x in events)
+        "open_events": sum(x.get("status") == "base_candidate_open" for x in events),
+        "by_regime_at_candidate": by_regime
     }
     return {
         "method": "逐周因果状态机：下跌衰竭→底部构筑候选→反弹→回踩→守住前低→趋势修复→严格周线牛市确认。每周最多发生一次状态转移；历史牛熊背景只用于事后归因。前瞻收益仅用于事后验收。",
