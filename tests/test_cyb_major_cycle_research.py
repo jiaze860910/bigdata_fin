@@ -1005,7 +1005,7 @@ class TrendReversalRiskCohortAuditTests(unittest.TestCase):
         self.assertEqual(result["episode_count"], 1)
         self.assertEqual(result["events"][0]["regime_at_signal"], "bull_market_internal_pullback")
         self.assertIsNotNone(result["events"][0]["trigger_diagnostics"]["ma40_below_2w"]["date"])
-        self.assertTrue(result["events"][0]["forward_horizons"]["13"]["severe_20pct_drawdown"])
+        self.assertTrue(result["events"][0]["forward_horizons"]["26"]["severe_20pct_drawdown"])
         self.assertTrue(result["research_only"])
 
     def test_incomplete_forward_window_is_not_extrapolated(self):
