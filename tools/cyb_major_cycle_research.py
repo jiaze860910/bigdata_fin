@@ -745,6 +745,7 @@ def realtime_cycle_experiment(weekly, label_audit, start_date=START_DATE, consec
             "bear_confirmed": sum(1 for e in events if e["direction"] == "bear" and e["stage"] == "confirmed")
         },
         "signal_quality_audit": quality,
+        "anchor_matches": candidate_matches,
         "events": events,
         "latest_week": weekly[-1][0].isoformat() if weekly else None,
         "latest_confirmed_direction": last_confirmed["direction"] if last_confirmed else None,
