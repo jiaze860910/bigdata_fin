@@ -1435,12 +1435,12 @@ class BottomPathwayComparisonTests(unittest.TestCase):
                 "ma20": 105.0, "ma40": 104.0, "ma60": 103.0,
                 "ma20_rising_4w": True, "strict_bull_structure": i >= 8
             })
-        first = bottom_pathway_comparison_audit(rows, state_machine_events=[{"base_candidate_date": start.isoformat(), "retest_defended": True, "status": "retest_defended"}])
+        first = bottom_pathway_comparison_audit(rows, state_machine_events=[{"base_candidate_date": start.isoformat(), "retest_defended": True, "status": "bull_confirmed"}])
         self.assertEqual(first["candidate_event_count"], 1)
-        self.assertEqual(first["events"][0]["path_classification_retrospective_only"], "retest_defended")
+        self.assertEqual(first["events"][0]["path_classification_retrospective_only"], "retest_defended_then_confirmed")
         changed = [dict(x) for x in rows]
         changed[-1]["close"] = 50.0
-        second = bottom_pathway_comparison_audit(changed, state_machine_events=[{"base_candidate_date": start.isoformat(), "retest_defended": True, "status": "retest_defended"}])
+        second = bottom_pathway_comparison_audit(changed, state_machine_events=[{"base_candidate_date": start.isoformat(), "retest_defended": True, "status": "bull_confirmed"}])
         self.assertEqual(first["events"][0]["signal_time_structure"],
                          second["events"][0]["signal_time_structure"])
         self.assertTrue(first["research_only"])
