@@ -2282,6 +2282,90 @@ def full_cycle_phase_signal_audit(label_audit, bear_audit, realtime_audit, weekl
     }
 
 
+
+def rolling_walk_forward_full_cycle_audit(weekly, label_audit, bear_audit, transition_windows=(8, 13, 20), consecutive_weeks=3, start_date=START_DATE):
+    """逐周截断历史数据计算信号；事后标签只用于归因。"""
+    if consecutive_weeks < 1:
+        raise ValueError("consecutive_weeks must be positive")
+    windows = tuple(int(x) for x in transition_windows)
+    if not windows or any(x < 0 for x in windows) or len(set(windows)) != len(windows):
+        raise ValueError("transition_windows must be unique non-negative integers")
+    closes = [float(x[1]) for x in weekly]
+    keys = ("bull_candidate", "bear_candidate", "bull_confirmed", "bear_confirmed")
+    raw = {k: [] for k in keys}
+    states = []
+    for i, (d, close) in enumerate(weekly):
+        if d < start_date:
+            continue
+        hist = closes[:i+1]
+        m20, m40, m60 = sma(hist,20), sma(hist,40), sma(hist,60)
+        p20 = sma(hist[:-4],20) if len(hist)>=24 else None
+        p40 = sma(hist[:-4],40) if len(hist)>=44 else None
+        ready = all(x is not None for x in (m20,m40,m60,p20,p40))
+        flags = {
+            "bull_candidate": bool(ready and close>m20 and m20>p20),
+            "bear_candidate": bool(ready and close<m20 and m20<p20),
+            "bull_confirmed": bool(ready and close>m20>m40>m60 and m20>p20 and m40>p40),
+            "bear_confirmed": bool(ready and close<m20<m40 and m20<p20 and m40<p40)
+        }
+        row={"date":d.isoformat(),"close":round(close,3),"ready":ready}
+        for k in keys:
+            raw[k].append(flags[k])
+            run=0
+            for v in reversed(raw[k]):
+                if not v: break
+                run+=1
+            row[k]=run>=consecutive_weeks
+            row[k+"_run"]=run
+        active=[k for k in keys if row[k]]
+        row["active_states"]=active
+        row["primary_state"]=next((k for k in ("bull_confirmed","bear_confirmed","bull_candidate","bear_candidate") if k in active),"neutral_transition")
+        states.append(row)
+    episodes=[]; transitions=[]
+    for k in keys:
+        current=None
+        for row in states:
+            if row[k] and current is None:
+                current={"signal":k,"direction":k.split("_")[0],"stage":"confirmed" if k.endswith("confirmed") else "candidate","start_date":row["date"],"trigger_date":row["date"],"end_date":row["date"],"weeks":0}
+                transitions.append({"date":row["date"],"signal":k,"transition":"activated"})
+            if row[k] and current is not None:
+                current["end_date"]=row["date"]; current["weeks"]+=1
+            elif not row[k] and current is not None:
+                current["status"]="revoked"; current["revoked_date"]=row["date"]
+                episodes.append(current); transitions.append({"date":row["date"],"signal":k,"transition":"revoked"}); current=None
+        if current is not None:
+            current["status"]="open_at_as_of"; episodes.append(current)
+    phases=[]
+    bull=[{"type":"major_bull","start":x["start_trough_date"],"end":x["peak_date"],"status":"retrospective_completed_bull_reference"} for x in label_audit.get("cycles",[]) if x.get("cycle_type")=="major_bull_candidate"]
+    bear=[{"type":"bear_market","start":x["start_peak_date"],"end":x.get("end_trough_date"),"status":x.get("status","unknown")} for x in bear_audit.get("regimes",[]) if x.get("status") in ("historical_bear_phase_candidate","open_bear_phase_trough_unconfirmed")]
+    latest=states[-1]["date"] if states else None
+    for phase in sorted(bull+bear,key=lambda x:(x["start"],x["type"])):
+        a=date.fromisoformat(phase["start"]); b=date.fromisoformat(phase["end"]) if phase["end"] else date.fromisoformat(latest)
+        expected="bull" if phase["type"]=="major_bull" else "bear"
+        eps=[]
+        for ep in episodes:
+            sd=date.fromisoformat(ep["trigger_date"])
+            if a<=sd<=b:
+                eps.append({**ep,"alignment":"with_phase" if ep["direction"]==expected else "against_phase","weeks_from_start":round((sd-a).days/7,2)})
+        aligned=sorted([e for e in eps if e["alignment"]=="with_phase"],key=lambda e:e["trigger_date"])
+        opposing=[e for e in eps if e["alignment"]=="against_phase"]
+        first_c=next((e for e in aligned if e["stage"]=="candidate"),None)
+        first_f=next((e for e in aligned if e["stage"]=="confirmed"),None)
+        sensitivity={}
+        for w in windows:
+            lo,hi=a+timedelta(weeks=w),b-timedelta(weeks=w)
+            inside=[e for e in eps if lo<=date.fromisoformat(e["trigger_date"])<=hi]
+            edge=[e for e in eps if e not in inside]
+            sensitivity[str(w)]={"transition_buffer_weeks_each_side":w,"interior_episode_count":len(inside),"interior_aligned_candidate":sum(e["alignment"]=="with_phase" and e["stage"]=="candidate" for e in inside),"interior_aligned_confirmed":sum(e["alignment"]=="with_phase" and e["stage"]=="confirmed" for e in inside),"interior_opposing_candidate":sum(e["alignment"]=="against_phase" and e["stage"]=="candidate" for e in inside),"interior_opposing_confirmed":sum(e["alignment"]=="against_phase" and e["stage"]=="confirmed" for e in inside),"transition_episode_count":len(edge)}
+        phases.append({**phase,"as_of_date":latest if phase["end"] is None else None,"complete":phase["end"] is not None,"duration_observed_weeks":round((b-a).days/7,2),"first_aligned_candidate":first_c,"first_aligned_confirmed":first_f,"candidate_delay_weeks":first_c["weeks_from_start"] if first_c else None,"confirmed_delay_weeks":first_f["weeks_from_start"] if first_f else None,"opposing_episode_count":len(opposing),"opposing_candidate_count":sum(e["stage"]=="candidate" for e in opposing),"opposing_confirmed_count":sum(e["stage"]=="confirmed" for e in opposing),"aligned_episode_count":len(aligned),"episodes":eps,"transition_window_sensitivity":sensitivity,"recognition_status":"recognized" if aligned else "no_aligned_signal_observed"})
+    summary={}
+    for kind in ("major_bull","bear_market"):
+        group=[x for x in phases if x["type"]==kind]
+        summary[kind]={"phase_count":len(group),"completed_phase_count":sum(x["complete"] for x in group),"open_phase_count":sum(not x["complete"] for x in group),"phases_without_aligned_candidate":sum(x["first_aligned_candidate"] is None for x in group),"phases_without_aligned_confirmation":sum(x["first_aligned_confirmed"] is None for x in group),"opposing_candidate_episodes":sum(x["opposing_candidate_count"] for x in group),"opposing_confirmed_episodes":sum(x["opposing_confirmed_count"] for x in group)}
+    return {"method":"每周仅使用当周及此前数据重算MA20/40/60和四周斜率；连续达到门槛后才触发，条件失效则撤销。历史标签仅用于归因。","as_of_date":latest,"weekly_state_count":len(states),"consecutive_weeks_required":consecutive_weeks,"transition_windows_weeks_each_side":list(windows),"causal_signal_generation":True,"retrospective_labels_used_for_signal_generation":False,"state_counts":{k:sum(r[k] for r in states) for k in keys},"episode_counts":{k:sum(e["signal"]==k for e in episodes) for k in keys},"revoked_episode_counts":{k:sum(e["signal"]==k and e["status"]=="revoked" for e in episodes) for k in keys},"open_episode_counts":{k:sum(e["signal"]==k and e["status"]=="open_at_as_of" for e in episodes) for k in keys},"state_transition_count":len(transitions),"state_transitions":transitions,"episodes":episodes,"summary":summary,"phases":phases,"limitations":["历史牛熊边界是事后参照，只用于分段验收。","候选/确认episode不是独立样本准确率或概率。","撤销表示信号条件失效，不等于交易失败。","开放熊市没有后续底部，未完成窗口不外推。","8/13/20周仅用于边界敏感性，13周为主口径。"],"research_only":True}
+
+
+
 def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=None):
     weekly = weekly_bars(rows)
     research = {}
@@ -2317,10 +2401,13 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
     full_cycle_phase_signals = full_cycle_phase_signal_audit(
         label_audit, bear_audit, realtime, weekly_states=bottom_formation["weekly_states"],
         transition_weeks=13, as_of_date=rows[-1][0].isoformat())
+    rolling_full_cycle = rolling_walk_forward_full_cycle_audit(
+        weekly, label_audit, bear_audit, transition_windows=(8, 13, 20),
+        consecutive_weeks=3, start_date=START_DATE)
     trough_coverage = historical_trough_coverage_audit(bottom_formation["weekly_states"], daily_ohlc if daily_ohlc is not None else [(d, close, close, close) for d, close in rows], bear_audit)
     return {
         "model": "创业板完整大周期研究版",
-        "version": "1.1.4",
+        "version": "1.1.5",
         "data_start": rows[0][0].isoformat(),
         "analysis_start": START_DATE.isoformat(),
         "data_end": rows[-1][0].isoformat(),
@@ -2347,6 +2434,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         "trend_reversal_episode_risk_cohort_audit": trend_reversal_risk_cohort,
         "trend_reversal_dedup_sensitivity_audit": trend_reversal_dedup,
         "full_cycle_phase_signal_audit": full_cycle_phase_signals,
+        "rolling_walk_forward_full_cycle_audit": rolling_full_cycle,
         "historical_trough_coverage_audit": trough_coverage,
         "walk_forward": {
             "method": "周MA20/40/60结构、MA20/40四周斜率；熊市预警需连续3周收盘低于MA20且MA20下行；牛市确认需连续3周收盘>MA20>MA40>MA60且MA20/40均上行。",
