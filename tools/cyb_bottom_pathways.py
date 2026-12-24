@@ -21,13 +21,13 @@ def bottom_pathway_comparison_audit(weekly_states, regime_states=None, horizons=
                 base_indices.append(i)
                 last = i
 
-    # Independent early-warning cohort: exhaustion flags not already represented by a base candidate.
+    # Independent early-warning cohort; exclude only near-duplicates of a base candidate.
     exhaustion_indices = []
     last = -10_000
     for i, row in enumerate(rows):
         if not row.get("downside_exhaustion_candidate"):
             continue
-        if any(abs(i - j) <= 26 for j in base_indices):
+        if any(abs(i - j) <= 8 for j in base_indices):
             continue
         if i - last > 26:
             exhaustion_indices.append(i)
@@ -41,14 +41,16 @@ def bottom_pathway_comparison_audit(weekly_states, regime_states=None, horizons=
         rebound_i = retest_i = reversal_i = confirm_i = None
         for j in range(i + 1, min(len(rows), i + 53)):
             peak = max(peak, close[j])
-            if rebound_i is None and close[j] >= anchor * 1.08:
-                rebound_i = j
-            if rebound_i is not None and retest_i is None and close[j] <= peak * 0.95:
-                retest_i = j
             if reversal_i is None and rows[j].get("trend_reversal_watch"):
                 reversal_i = j
             if confirm_i is None and rows[j].get("bull_trend_confirmed"):
                 confirm_i = j
+            if rebound_i is None and close[j] >= anchor * 1.08:
+                rebound_i = j
+            if (rebound_i is not None and retest_i is None
+                    and reversal_i is None and confirm_i is None
+                    and close[j] <= peak * 0.95):
+                retest_i = j
 
         status = str(state_event.get("status", ""))
         if rebound_i is None:
