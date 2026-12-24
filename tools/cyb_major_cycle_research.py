@@ -2116,6 +2116,8 @@ def full_cycle_phase_signal_audit(label_audit, bear_audit, realtime_audit, weekl
         names = ("prior_13w_low_break", "ma40_below_2w", "ma40_below_3w",
                  "ma40_below_4w", "strict_ma40_downtrend")
         found = {name: None for name in names}
+        interior_start = start_d + timedelta(days=buffer_days)
+        interior_found = {name: None for name in names}
         streak = 0
         previous_strict_active = False
         for i, row in enumerate(weekly_states):
@@ -2140,25 +2142,29 @@ def full_cycle_phase_signal_audit(label_audit, bear_audit, realtime_audit, weekl
                                and float(ma40_prev) <= float(ma40_four_weeks_before_prev))
                 strict_active = bool(two_below and slopes_down)
             if d >= start_d:
+                candidates = {}
                 for n in (2, 3, 4):
                     key = f"ma40_below_{n}w"
-                    if streak == n and found[key] is None:
-                        found[key] = d.isoformat()
-                if i >= 13 and found["prior_13w_low_break"] is None:
-                    prior_low = min(weekly_closes[i-13:i])
-                    if weekly_closes[i] < prior_low:
-                        found["prior_13w_low_break"] = d.isoformat()
-                if strict_active and not previous_strict_active and found["strict_ma40_downtrend"] is None:
-                    found["strict_ma40_downtrend"] = d.isoformat()
+                    if streak == n:
+                        candidates[key] = d.isoformat()
+                if i >= 13 and weekly_closes[i] < min(weekly_closes[i-13:i]):
+                    candidates["prior_13w_low_break"] = d.isoformat()
+                if strict_active and not previous_strict_active:
+                    candidates["strict_ma40_downtrend"] = d.isoformat()
+                for name, signal_date in candidates.items():
+                    if found[name] is None:
+                        found[name] = signal_date
+                    if d >= interior_start and interior_found[name] is None:
+                        interior_found[name] = signal_date
             previous_strict_active = strict_active
-        ordered = sorted(
-            ({"name": name, "date": dt,
-              "weeks_after_phase_start": round((date.fromisoformat(dt)-start_d).days/7, 2)}
-             for name, dt in found.items() if dt),
-            key=lambda x: (x["date"], x["name"])
-        )
-        return found, ordered
-
+        def order_dates(values, base):
+            return sorted(
+                ({"name": name, "date": dt,
+                  "weeks_after_phase_start": round((date.fromisoformat(dt)-base).days/7, 2)}
+                 for name, dt in values.items() if dt),
+                key=lambda x: (x["date"], x["name"])
+            )
+        return found, order_dates(found, start_d), interior_found, order_dates(interior_found, start_d)
     def summarize_interval(kind, start, end, status, identity):
         start_d = date.fromisoformat(start)
         end_d = date.fromisoformat(end) if end else date.fromisoformat(as_of_date or realtime_audit.get("latest_week"))
@@ -2196,7 +2202,7 @@ def full_cycle_phase_signal_audit(label_audit, bear_audit, realtime_audit, weekl
                 "confirmed_with_phase": sum(x["stage"] == "confirmed" and x["directional_alignment"] == "with_phase" for x in group),
                 "confirmed_against_phase": sum(x["stage"] == "confirmed" and x["directional_alignment"] == "against_phase" for x in group)
             }
-        risk_dates, risk_order = risk_triggers(start_d, end_d)
+        risk_dates, risk_order, risk_interior_dates, risk_interior_order = risk_triggers(start_d, end_d)
         return {
             "phase_type": kind, "identity": identity, "start_date": start,
             "end_date": end, "as_of_date": end_d.isoformat() if end is None else None,
@@ -2204,6 +2210,8 @@ def full_cycle_phase_signal_audit(label_audit, bear_audit, realtime_audit, weekl
             "transition_buffer_weeks_each_side": transition_weeks,
             "structural_risk_trigger_dates": risk_dates,
             "structural_risk_trigger_order": risk_order,
+            "structural_risk_trigger_dates_after_transition_buffer": risk_interior_dates,
+            "structural_risk_trigger_order_after_transition_buffer": risk_interior_order,
             "signal_counts": counts,
             "first_with_phase_signal": first_aligned,
             "first_with_phase_signal_delay_weeks": first_aligned["weeks_from_phase_start"] if first_aligned else None,
@@ -2253,7 +2261,8 @@ def full_cycle_phase_signal_audit(label_audit, bear_audit, realtime_audit, weekl
             "method": "对每个完整牛熊阶段，从阶段起点起比较前13周低点跌破、连续2/3/4周收盘低于MA40、MA40下行且连续两周失守的首次触发日期；所有条件只使用触发周及此前周线。",
             "phase_order": [{
                 "phase_type": p["phase_type"], "identity": p["identity"],
-                "trigger_order": p["structural_risk_trigger_order"]
+                "trigger_order": p["structural_risk_trigger_order"],
+                "trigger_order_after_transition_buffer": p["structural_risk_trigger_order_after_transition_buffer"]
             } for p in phases],
             "limitations": ["历史阶段起点是事后锚点；触发顺序只用于回看结构，不证明实时可提前知道周期边界。",
                             "前13周低点破坏和MA40触发是结构预警，不直接等同熊市确认。"]
