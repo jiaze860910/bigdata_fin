@@ -9,7 +9,7 @@ def make_rows(count=100):
     for i in range(count):
         day = date(2020, 1, 3) + timedelta(days=7 * i)
         rows.append({
-            "date": day.isoformat(), "close": 100.0 + i,
+            "date": day.isoformat(), "close": 100.0 + i, "rolling_26w_low_close": 100.0 + i,
             "downside_exhaustion_candidate": False,
             "bottom_base_candidate": False,
             "trend_reversal_watch": False,
@@ -85,7 +85,18 @@ class DualPathCycleAuditTests(unittest.TestCase):
         self.assertIsNone(audit["26"]["return_pct"])
         self.assertFalse(audit["52"]["complete"])
 
-    def test_invalid_windows_rejected(self):
+
+    def test_excludes_candidate_far_above_observable_26_week_low(self):
+        rows = make_rows()
+        rows[2]["downside_exhaustion_candidate"] = True
+        rows[2]["rolling_26w_low_close"] = 100.0
+        rows[2]["close"] = 130.0
+        result = dual_path_cycle_audit(rows)
+        self.assertEqual(result["episode_count"], 0)
+        self.assertEqual(result["excluded_candidate_count"], 1)
+        self.assertEqual(result["excluded_candidates"][0]["reason"],
+                         "candidate_too_far_above_rolling_26w_low")
+\n    def test_invalid_windows_rejected(self):
         with self.assertRaises(ValueError):
             dual_path_cycle_audit(make_rows(), merge_windows=(0, 26, 39))
 
