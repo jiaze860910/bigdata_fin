@@ -13,7 +13,7 @@ import json
 from datetime import date
 from pathlib import Path
 from statistics import mean, median
-from cyb_bottom_formation import bottom_formation_experiment, second_retest_structure_audit
+from cyb_bottom_formation import bottom_formation_experiment, second_retest_structure_audit, regime_context_audit
 
 DEFAULT_CSV = Path("real_data/01_指数数据/cyb_index_daily.csv")
 DEFAULT_OUTPUT = Path("research/cyb_major_cycle_research.json")
