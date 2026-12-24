@@ -321,7 +321,8 @@ def second_retest_structure_audit(weekly_states, tolerances=(0.0, 0.02, 0.03),
                             and strict_bull_i is None and row.get("bull_trend_confirmed")):
                         strict_bull_i = k
                         event["strict_bull_confirmation_date"] = row["date"]
-                    if (ma20_ma40_i is not None and breakout_i is None and close_k > rebound_peak):
+                    if (ma20_ma40_i is not None and k > ma20_ma40_i
+                            and breakout_i is None and close_k > rebound_peak):
                         breakout_i = k
                         event["breakout_rebound_high_date"] = row["date"]
                         event["combined_confirmation_date"] = row["date"]
