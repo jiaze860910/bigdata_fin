@@ -5,6 +5,7 @@ on:
       - 'tools/cyb_cycle_monitor.py'
       - 'tools/cyb_major_cycle_research.py'
       - 'tools/cyb_bottom_formation.py'
+      - 'tools/cyb_bottom_pathways.py'
       - 'tests/test_cyb_major_cycle_research.py'
       - 'tools/cyb_six_stage.py'
       - 'tools/cyb_six_stage_validation.py'
