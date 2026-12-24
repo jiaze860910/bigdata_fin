@@ -134,6 +134,7 @@ def dual_path_cycle_audit(
     groups = _merge_candidates(rows, candidates, max(merge_windows))
     episodes = []
 
+    used_repair_dates = set()
     used_confirmation_dates = set()
     for group in groups:
         start_i, last_i = group["start_index"], group["last_index"]
@@ -173,6 +174,13 @@ def dual_path_cycle_audit(
                 (i for i in range(start_i, min(len(rows), start_i + 53))
                  if rows[i].get("trend_reversal_watch")), None
             )
+        repair_already_attributed = False
+        if repair_i is not None and rows[repair_i]["date"] in used_repair_dates:
+            repair_already_attributed = True
+            repair_i = None
+        elif repair_i is not None:
+            used_repair_dates.add(rows[repair_i]["date"])
+
         confirm_i = next(
             (i for i in bull_confirmation_starts
              if repair_i is not None and repair_i <= i < min(len(rows), repair_i + 53)
@@ -193,6 +201,7 @@ def dual_path_cycle_audit(
             "base_retest_confirm_date": base_event.get("retest_confirm_date") if base_event else None,
             "base_retest_defended": base_event.get("retest_defended") if base_event else None,
             "trend_repair_date": rows[repair_i]["date"] if repair_i is not None else None,
+            "trend_repair_already_attributed": repair_already_attributed,
             "shared_strict_bull_confirmation_date": rows[confirm_i]["date"] if confirm_i is not None else None,
             "path": path,
             "regime_at_episode_start_for_attribution_only": regime_by_date.get(group["first_date"], "unresolved_transition"),
