@@ -127,5 +127,29 @@ class DualPathCycleAuditTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             dual_path_cycle_audit(make_rows(), merge_windows=(0, 26, 39))
 
+
+    def test_causal_replay_is_prefix_invariant_and_confirmation_unique(self):
+        rows = make_rows(40)
+        rows[2]["downside_exhaustion_candidate"] = True
+        rows[5]["trend_reversal_watch"] = True
+        for i in (8, 9, 10):
+            rows[i]["bull_trend_confirmed"] = True
+        from tools.cyb_dual_path_cycle import causal_dual_path_replay
+        full = causal_dual_path_replay(rows)
+        prefix = causal_dual_path_replay(rows[:12])
+        self.assertEqual(full["weekly_snapshots"][:12], prefix["weekly_snapshots"])
+        self.assertEqual(full["unique_confirmation_count"], 1)
+        self.assertEqual(full["confirmations"][0]["date"], rows[8]["date"])
+        self.assertTrue(all(not x["uses_future_data"] for x in full["weekly_snapshots"]))
+
+    def test_causal_replay_does_not_backfill_future_repair(self):
+        rows = make_rows(20)
+        rows[2]["downside_exhaustion_candidate"] = True
+        rows[8]["trend_reversal_watch"] = True
+        from tools.cyb_dual_path_cycle import causal_dual_path_replay
+        prefix = causal_dual_path_replay(rows[:5])
+        self.assertEqual(prefix["weekly_snapshots"][-1]["path_a_state"], "exhaustion_watch")
+        self.assertFalse(any(x["date"] == rows[8]["date"] for x in prefix["transitions"]))
+
 if __name__ == "__main__":
     unittest.main()
