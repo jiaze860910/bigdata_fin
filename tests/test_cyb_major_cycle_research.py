@@ -1044,6 +1044,7 @@ class TrendReversalRiskCohortAuditTests(unittest.TestCase):
         self.assertIn("most_severe_52w_path", audit["by_window"]["26"]["rules"])
         self.assertIn("25", audit["by_window"]["39"]["rules"]["earliest_signal"]["drawdown_thresholds"])
         self.assertIn("bull_market_internal_pullback", audit["by_regime"]["13"])
+        self.assertIn("recovered_ma40_within_8w", audit["by_regime"]["13"]["bull_market_internal_pullback"]["drawdown_thresholds"]["20"]["trigger_timing"]["ma40_below_2w"])
         self.assertTrue(audit["limitations"])
 
     def test_deduplication_separates_overlapping_episodes(self):
