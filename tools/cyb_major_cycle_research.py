@@ -1434,7 +1434,7 @@ def major_bull_persistence_ablation(weekly_states, sequence_audit,
             if name.startswith("hold_"):
                 n = int(name.split("_")[1])
                 check = event["persistence"][str(n)]
-                if not check["complete"]:
+                if not check["complete"] or ("plus_ma_structure" in name and not event["ma_structure_data_ready"]):
                     pending.append(event)
                 elif predicate(event):
                     accepted.append(event)
@@ -1448,30 +1448,32 @@ def major_bull_persistence_ablation(weekly_states, sequence_audit,
                 else:
                     rejected.append(event)
         delays = []
+        accepted_forward = []
         for event in accepted:
-            if name.startswith("hold_"):
-                delays.append(int(name.split("_")[1]))
-            else:
-                delays.append(0)
+            delay = int(name.split("_")[1]) if name.startswith("hold_") else 0
+            delays.append(delay)
+            accepted_i = index[event["retest_confirm_date"]] + delay
+            accepted_forward.append(forward(accepted_i))
         ablation[name] = {
             "accepted_count": len(accepted),
             "rejected_count": len(rejected),
             "pending_count": len(pending),
             "median_added_delay_weeks": round(median(delays), 1) if delays else None,
-            "accepted_dates": [x["retest_confirm_date"] for x in accepted],
+            "accepted_dates": [
+                dates[index[x["retest_confirm_date"]] + (int(name.split("_")[1]) if name.startswith("hold_") else 0)]
+                for x in accepted
+            ],
             "rejected_dates": [x["retest_confirm_date"] for x in rejected],
             "pending_dates": [x["retest_confirm_date"] for x in pending],
             "accepted_forward_audit": {
                 str(h): {
-                    "complete_count": sum(x["forward_from_retest_confirmation"][str(h)]["complete"] for x in accepted),
+                    "complete_count": sum(x[str(h)]["complete"] for x in accepted_forward),
                     "mean_return_pct": round(mean([
-                        x["forward_from_retest_confirmation"][str(h)]["return_pct"]
-                        for x in accepted if x["forward_from_retest_confirmation"][str(h)]["complete"]]), 2)
-                        if any(x["forward_from_retest_confirmation"][str(h)]["complete"] for x in accepted) else None,
+                        x[str(h)]["return_pct"] for x in accepted_forward if x[str(h)]["complete"]]), 2)
+                        if any(x[str(h)]["complete"] for x in accepted_forward) else None,
                     "mean_mae_pct": round(mean([
-                        x["forward_from_retest_confirmation"][str(h)]["mae_pct"]
-                        for x in accepted if x["forward_from_retest_confirmation"][str(h)]["complete"]]), 2)
-                        if any(x["forward_from_retest_confirmation"][str(h)]["complete"] for x in accepted) else None
+                        x[str(h)]["mae_pct"] for x in accepted_forward if x[str(h)]["complete"]]), 2)
+                        if any(x[str(h)]["complete"] for x in accepted_forward) else None
                 } for h in forward_horizons
             }
         }
