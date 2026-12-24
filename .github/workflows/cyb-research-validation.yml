@@ -4,6 +4,7 @@ on:
     paths:
       - 'tools/cyb_major_cycle_research.py'
       - 'tools/cyb_bottom_formation.py'
+      - 'tools/cyb_bottom_reversal.py'
       - 'tests/test_cyb_major_cycle_research.py'
       - 'tools/update_cyb_data.py'
       - 'tests/test_update_cyb_data.py'
