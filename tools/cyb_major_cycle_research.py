@@ -2379,6 +2379,138 @@ def rolling_walk_forward_full_cycle_audit(weekly, label_audit, bear_audit, trans
 
 
 
+
+def bear_risk_rule_comparison_audit(weekly, rolling_audit, transition_windows=(8, 13, 20)):
+    """比较熊市预警结构组合；逐周因果计算，历史阶段仅用于归因。"""
+    windows = tuple(int(x) for x in transition_windows)
+    if not windows or any(x < 0 for x in windows) or len(set(windows)) != len(windows):
+        raise ValueError("transition_windows must be unique non-negative integers")
+    closes = [float(c) for _, c in weekly]
+    dates = [d for d, _ in weekly]
+    raw = {k: [] for k in ("ma20_bear_candidate", "ma40_below_2w",
+                            "prior_13w_low_break", "strict_ma40_bear")}
+    states = []
+    streak40 = 0
+    for i, (d, close) in enumerate(weekly):
+        if d < START_DATE:
+            continue
+        hist = closes[:i+1]
+        ma20, ma40, ma60 = sma(hist, 20), sma(hist, 40), sma(hist, 60)
+        prev20 = sma(hist[:-4], 20) if len(hist) >= 24 else None
+        prev40 = sma(hist[:-4], 40) if len(hist) >= 44 else None
+        below40 = ma40 is not None and close < ma40
+        streak40 = streak40 + 1 if below40 else 0
+        base = bool(ma20 is not None and prev20 is not None and close < ma20 and ma20 < prev20)
+        low_break = bool(i >= 13 and close < min(closes[i-13:i]))
+        strict = bool(ma20 is not None and ma40 is not None and prev20 is not None
+                      and prev40 is not None and close < ma20 < ma40
+                      and ma20 < prev20 and ma40 < prev40)
+        flags = {
+            "ma20_bear_candidate": base and len(raw["ma20_bear_candidate"]) >= 2
+                and raw["ma20_bear_candidate"][-1] and raw["ma20_bear_candidate"][-2],
+            "ma40_below_2w": streak40 >= 2,
+            "prior_13w_low_break": low_break,
+            "strict_ma40_bear": strict
+        }
+        for k, v in (("ma20_bear_candidate", base), ("ma40_below_2w", streak40 >= 2),
+                     ("prior_13w_low_break", low_break), ("strict_ma40_bear", strict)):
+            raw[k].append(v)
+        # Baseline MA20 candidate requires three consecutive weekly closes below MA20 while MA20 slopes down.
+        base_run = 0
+        for v in reversed(raw["ma20_bear_candidate"]):
+            if not v: break
+            base_run += 1
+        flags["ma20_bear_candidate"] = base_run >= 3
+        flags["ma40_below_2w"] = streak40 >= 2
+        flags["prior_13w_low_break"] = low_break
+        flags["strict_ma40_bear"] = strict
+        flags["fast_or"] = flags["ma40_below_2w"] or low_break
+        flags["selective_and"] = flags["ma40_below_2w"] and low_break
+        flags["base_plus_structure"] = flags["ma20_bear_candidate"] and (flags["ma40_below_2w"] or low_break)
+        flags["low_break_plus_strict"] = low_break and strict
+        states.append({"date": d.isoformat(), "close": round(close, 3), **flags})
+    rules = ("ma20_bear_candidate", "ma40_below_2w", "prior_13w_low_break",
+             "strict_ma40_bear", "fast_or", "selective_and",
+             "base_plus_structure", "low_break_plus_strict")
+    phases = rolling_audit.get("phases", [])
+    phase_results = []
+    for phase in phases:
+        start = date.fromisoformat(phase["start"])
+        end = date.fromisoformat(phase["end"]) if phase.get("end") else date.fromisoformat(rolling_audit["as_of_date"])
+        kind = phase["type"]
+        per_rule = {}
+        for rule in rules:
+            active_runs = []
+            current = None
+            for row in states:
+                d = date.fromisoformat(row["date"])
+                if d < start or d > end:
+                    continue
+                active = bool(row[rule])
+                if active and current is None:
+                    current = {"start_date": row["date"], "end_date": row["date"], "weeks": 1}
+                elif active and current is not None:
+                    current["end_date"] = row["date"]; current["weeks"] += 1
+                elif not active and current is not None:
+                    active_runs.append(current); current = None
+            if current is not None:
+                active_runs.append(current)
+            all_first = active_runs[0]["start_date"] if active_runs else None
+            by_window = {}
+            for w in windows:
+                lo, hi = start + timedelta(weeks=w), end - timedelta(weeks=w)
+                inside = [e for e in active_runs if lo <= date.fromisoformat(e["start_date"]) <= hi]
+                by_window[str(w)] = {
+                    "transition_buffer_weeks_each_side": w,
+                    "first_interior_trigger_date": inside[0]["start_date"] if inside else None,
+                    "interior_trigger_episode_count": len(inside),
+                    "interior_trigger_weeks": sum(e["weeks"] for e in inside)
+                }
+            per_rule[rule] = {
+                "first_trigger_date": all_first,
+                "delay_weeks_from_phase_start": round((date.fromisoformat(all_first)-start).days/7, 2) if all_first else None,
+                "trigger_episode_count": len(active_runs),
+                "active_weeks": sum(e["weeks"] for e in active_runs),
+                "episodes": active_runs,
+                "by_transition_window": by_window
+            }
+        phase_results.append({"phase_type": kind, "start_date": phase["start"], "end_date": phase.get("end"),
+                              "complete": phase["complete"], "rules": per_rule})
+    summary = {}
+    for rule in rules:
+        bulls = [p for p in phase_results if p["phase_type"] == "major_bull"]
+        bears = [p for p in phase_results if p["phase_type"] == "bear_market"]
+        summary[rule] = {
+            "bull_phases_with_any_trigger": sum(p["rules"][rule]["trigger_episode_count"] > 0 for p in bulls),
+            "bull_phase_trigger_episodes": sum(p["rules"][rule]["trigger_episode_count"] for p in bulls),
+            "bear_phases_with_any_trigger": sum(p["rules"][rule]["trigger_episode_count"] > 0 for p in bears),
+            "bear_phase_trigger_episodes": sum(p["rules"][rule]["trigger_episode_count"] for p in bears),
+            "completed_bear_phases_detected": sum(p["complete"] and p["rules"][rule]["first_trigger_date"] is not None for p in bears),
+            "open_bear_phase_detected": any(not p["complete"] and p["rules"][rule]["first_trigger_date"] is not None for p in bears)
+        }
+    return {
+        "method": "MA20候选、MA40连续两周失守、前13周最低收盘突破、严格MA40熊市结构及其OR/AND组合；所有条件仅用当周及此前周线数据。触发按连续激活episode计数，历史牛熊区间只用于归因。",
+        "as_of_date": states[-1]["date"] if states else None,
+        "transition_windows_weeks_each_side": list(windows),
+        "rule_definitions": {
+            "ma20_bear_candidate": "连续3周收盘低于MA20且MA20低于4周前MA20",
+            "ma40_below_2w": "连续至少2周收盘低于MA40",
+            "prior_13w_low_break": "本周收盘低于此前13周最低收盘",
+            "strict_ma40_bear": "收盘低于MA20低于MA40，且MA20/MA40均低于4周前对应均线",
+            "fast_or": "MA40连续2周失守 或 前13周低点破坏",
+            "selective_and": "MA40连续2周失守 且 前13周低点破坏",
+            "base_plus_structure": "MA20熊市候选 且（MA40连续2周失守 或 前13周低点破坏）",
+            "low_break_plus_strict": "前13周低点破坏 且 严格MA40熊市结构"
+        },
+        "summary": summary, "phases": phase_results,
+        "limitations": ["历史标签为事后分段，只能用于验收归因。","历史周期数量有限，不可称准确率或概率。",
+                        "MA40两周失守可能出现在牛市调整中。","开放熊市不计算最终底部识别滞后。",
+                        "本研究不修改策略A、正式六阶段或仓位规则。"],
+        "research_only": True
+    }
+
+
+
 def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=None):
     weekly = weekly_bars(rows)
     research = {}
@@ -2417,10 +2549,12 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
     rolling_full_cycle = rolling_walk_forward_full_cycle_audit(
         weekly, label_audit, bear_audit, transition_windows=(8, 13, 20),
         consecutive_weeks=3, start_date=START_DATE)
+    bear_risk_rule_comparison = bear_risk_rule_comparison_audit(
+        weekly, rolling_full_cycle, transition_windows=(8, 13, 20))
     trough_coverage = historical_trough_coverage_audit(bottom_formation["weekly_states"], daily_ohlc if daily_ohlc is not None else [(d, close, close, close) for d, close in rows], bear_audit)
     return {
         "model": "创业板完整大周期研究版",
-        "version": "1.1.5",
+        "version": "1.1.6",
         "data_start": rows[0][0].isoformat(),
         "analysis_start": START_DATE.isoformat(),
         "data_end": rows[-1][0].isoformat(),
@@ -2448,6 +2582,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         "trend_reversal_dedup_sensitivity_audit": trend_reversal_dedup,
         "full_cycle_phase_signal_audit": full_cycle_phase_signals,
         "rolling_walk_forward_full_cycle_audit": rolling_full_cycle,
+        "bear_risk_rule_comparison_audit": bear_risk_rule_comparison,
         "historical_trough_coverage_audit": trough_coverage,
         "walk_forward": {
             "method": "周MA20/40/60结构、MA20/40四周斜率；熊市预警需连续3周收盘低于MA20且MA20下行；牛市确认需连续3周收盘>MA20>MA40>MA60且MA20/40均上行。",
