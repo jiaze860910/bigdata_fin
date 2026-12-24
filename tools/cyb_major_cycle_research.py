@@ -306,6 +306,78 @@ def historical_cycle_label_audit(research):
         ]
     }
 
+
+def pivot_forward_structure_diagnostics(weekly, research, horizons=(13, 26, 52, 104)):
+    """对各阈值确认的事后拐点，统计后续固定周数内的价格路径；仅用于历史结构审计。"""
+    index_by_date = {d.isoformat(): i for i, (d, _) in enumerate(weekly)}
+    pivot_support = {}
+    for threshold, result in research.items():
+        for pivot in result.get("confirmed_pivots", []):
+            key = (pivot["type"], pivot["date"])
+            item = pivot_support.setdefault(key, {
+                "type": pivot["type"], "date": pivot["date"],
+                "price": pivot["price"], "thresholds_supporting": []
+            })
+            item["thresholds_supporting"].append(threshold)
+
+    closes = [float(c) for _, c in weekly]
+    output = []
+    for key, pivot in sorted(pivot_support.items(), key=lambda kv: (kv[0][1], kv[0][0])):
+        start_i = index_by_date.get(pivot["date"])
+        if start_i is None:
+            continue
+        row = {
+            "pivot_type": pivot["type"],
+            "pivot_date": pivot["date"],
+            "pivot_price": pivot["price"],
+            "threshold_support_count": len(pivot["thresholds_supporting"]),
+            "thresholds_supporting": sorted(pivot["thresholds_supporting"]),
+            "horizons": []
+        }
+        for weeks in horizons:
+            end_i = min(len(weekly) - 1, start_i + weeks)
+            future = weekly[start_i:end_i + 1]
+            vals = [float(x[1]) for x in future]
+            max_i = max(range(len(vals)), key=lambda j: vals[j])
+            min_i = min(range(len(vals)), key=lambda j: vals[j])
+            running_peak = vals[0]
+            max_drawdown = 0.0
+            max_drawdown_date = future[0][0].isoformat()
+            for j, value in enumerate(vals):
+                running_peak = max(running_peak, value)
+                dd = (value / running_peak - 1) * 100
+                if dd < max_drawdown:
+                    max_drawdown = dd
+                    max_drawdown_date = future[j][0].isoformat()
+            horizon = {
+                "requested_weeks": weeks,
+                "observed_weeks": end_i - start_i,
+                "complete": end_i - start_i >= weeks,
+                "end_date": future[-1][0].isoformat(),
+                "max_close_date": future[max_i][0].isoformat(),
+                "max_close": round(vals[max_i], 3),
+                "max_return_from_pivot_pct": round((vals[max_i] / pivot["price"] - 1) * 100, 2),
+                "min_close_date": future[min_i][0].isoformat(),
+                "min_close": round(vals[min_i], 3),
+                "min_return_from_pivot_pct": round((vals[min_i] / pivot["price"] - 1) * 100, 2),
+                "max_peak_to_trough_drawdown_pct": round(max_drawdown, 2),
+                "max_drawdown_date": max_drawdown_date
+            }
+            row["horizons"].append(horizon)
+        output.append(row)
+    return {
+        "method": "对每个阈值识别的周线拐点，计算拐点后13/26/52/104周收盘路径、区间高低点及滚动峰谷回撤；仅事后诊断",
+        "horizons_weeks": list(horizons),
+        "pivots": output,
+        "limitations": [
+            "固定期限路径只用于区分低点后的反弹、回撤和持续性，不是实时识别规则。",
+            "周线价格为每个ISO周最后一个实际交易日收盘价，可能遗漏周内极值。",
+            "未走完的期限标记complete=false，不将部分窗口与完整窗口等同。",
+            "不同阈值识别的拐点可能高度相关，不是独立统计样本。"
+        ]
+    }
+
+
 def walk_forward(weekly, start_date=START_DATE):
     """完成周线上的保守趋势分类；所有指标只取当前及历史周线。"""
     closes = [x[1] for x in weekly]
@@ -375,6 +447,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45)):
         "weekly_method": "ISO周内最后一个实际交易日收盘价",
         "retrospective_threshold_sensitivity": research,
         "historical_cycle_label_audit": historical_cycle_label_audit(research),
+        "pivot_forward_structure_diagnostics": pivot_forward_structure_diagnostics(weekly, research),
         "walk_forward": {
             "method": "周MA20/40/60结构、MA20/40四周斜率；熊市预警需连续3周收盘低于MA20且MA20下行；牛市确认需连续3周收盘>MA20>MA40>MA60且MA20/40均上行。",
             "first_bear_warning_date": wf["first_bear_warning_date"],
