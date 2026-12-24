@@ -171,7 +171,45 @@ def _non_overlapping_events(events, date_to_index, min_gap=120):
         "selected_indices": selected_indices,
     }
 
+def _recent_cycle_scope(rows, cycle_count=3):
+    """按正式周期引擎识别最近N个大周期；保留周期前252日仅作指标预热，不纳入统计。"""
+    full = run(rows, include_history=True)
+    history = full.get("daily_history", [])
+    starts = []
+    previous_state = None
+    date_to_idx = {day.isoformat(): i for i, (day, _) in enumerate(rows)}
+    for item in history:
+        state = item.get("state")
+        if state == "深跌跟踪" and previous_state in ("正常观察", "确认后跟踪"):
+            starts.append(item["date"])
+        previous_state = state
+    # 防止数据起点恰好处于深跌周期时漏掉首个可观察周期。
+    if history and history[0].get("state") == "深跌跟踪":
+        starts.insert(0, history[0]["date"])
+    selected = starts[-cycle_count:]
+    if not selected:
+        raise ValueError("无法从正式周期引擎识别大周期起点，不能执行最近周期验证")
+    scope_start = selected[0]
+    scope_idx = date_to_idx[scope_start]
+    warmup_idx = max(0, scope_idx - 252)
+    scoped_rows = rows[warmup_idx:]
+    return scoped_rows, {
+        "selection_rule": "沿用正式周期引擎：从正常观察进入深跌跟踪，或从确认后跟踪回撤20%进入新深跌周期；按最近周期起点倒序取最近3个，包含当前未完成周期。",
+        "requested_cycle_count": cycle_count,
+        "available_cycle_count": len(starts),
+        "selected_cycle_start_dates": selected,
+        "evaluation_start_date": scope_start,
+        "warmup_start_date": scoped_rows[0][0].isoformat(),
+        "warmup_trading_days": scope_idx - warmup_idx,
+        "warmup_excluded_from_statistics": True,
+        "full_data_end": rows[-1][0].isoformat(),
+        "full_data_trading_days": len(rows),
+        "scoped_data_trading_days_including_warmup": len(scoped_rows),
+    }
+
+
 def validate(rows):
+    rows, cycle_scope = _recent_cycle_scope(rows, cycle_count=3)
     observations = []
     stage4_rule_audit = Counter()
     stage4_context_audit = Counter()
@@ -328,7 +366,8 @@ def validate(rows):
         return [items[i] for i in indexes]
 
     return {
-        "validation_version": "walk-forward-v2",
+        "validation_version": "walk-forward-v3-recent-3-cycles",
+        "cycle_scope": cycle_scope,
         "method": "逐交易日截断历史数据；每个日期仅使用当日及之前的收盘价；原周期引擎与六阶段规则按当日重算。",
         "data_start": rows[0][0].isoformat(), "data_end": rows[-1][0].isoformat(),
         "trading_days": len(rows), "evaluated_days": len(observations),
@@ -399,7 +438,7 @@ def validate(rows):
                     lookback_trading_days=window)
                 for window in (500, 1000, 1500)
             },
-            "caveat": "扩大历史搜索窗口可能引入更早年代的制度、波动及市场结构差异；匹配数量增加不等于匹配质量提高。应同时比较匹配距离、三个前置变量差异、对照年份分布及收益结果。"
+            "caveat": "所有匹配对照候选均限制在最近3个大周期的评估区间内；周期起点之前的预热数据不参与匹配。窗口敏感性仅用于比较这3个周期内部不同历史回看长度的匹配质量。"
         },
         "representative_case_samples": {
             "selection_method": "按日期顺序对完整案例序列等距抽样，最多每类12例；非随机抽样，仅用于人工核验。",
