@@ -257,7 +257,7 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <div class="explain"><b>正式确认</b><p>回撤修复后，收盘价重新高于原反弹最高收盘价，才记录为正式确认。</p></div>
 <div class="explain"><b>新周期启动</b><p>正式确认后，若收盘价较确认后的最高收盘回撤20%，系统启动下一轮深跌跟踪。</p></div>
 </div></section>
-<section class="card section"><h2>完整大周期研究｜实时因果双路径回放 V1.2.1</h2>
+<section class="card section"><h2>完整大周期研究｜实时因果双路径回放与确认质量审计 V1.2.2</h2>
 <p class="section-intro">独立研究模块：逐周重放V形/直接恢复路径A与底部构筑/回踩路径B；每个周末只记录当时可见状态，事后绩效另行审计。此研究不改变策略A、正式六阶段、仓位阈值或定时任务。</p>
 <div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr));margin:10px 0">
  <div class="card"><div class="label">研究事件</div><div class="value" id="dualPathEpisodes">读取中…</div></div>
@@ -270,6 +270,12 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <h3 style="font-size:15px;margin:16px 0 8px">三个关键历史案例｜确认后持续性</h3>
 <div id="dualPathCases" class="muted">研究数据加载中…</div>
 <div class="advice-note" id="dualPathMethod">研究口径与限制加载中…</div>\n<div class="kv"><span>因果回放｜路径A 直接恢复</span><b id="causalPathA">—</b></div>\n<div class="kv"><span>因果回放｜路径B 底部回踩</span><b id="causalPathB">—</b></div>\n<div class="kv"><span>唯一计数的严格确认</span><b id="causalConfirmCount">—</b></div>\n<div class="kv"><span>因果状态转移</span><b id="causalTransitionCount">—</b></div>\n<div class="advice-note" id="causalReplayNote">逐周状态加载中…</div>
+<div class="kv"><span>严格周线确认事件（连续区间首周）</span><b id="qualityEventCount">—</b></div>
+<div class="kv"><span>52周观察结果｜持续推进 / 未持续或深回撤 / 未满期</span><b id="qualityOutcomeCounts">—</b></div>
+<div class="kv"><span>13 / 26 / 39周最小间隔去重</span><b id="qualityDedup">—</b></div>
+<h3 style="font-size:15px;margin:16px 0 8px">关键确认对照｜2021假确认与2024恢复</h3>
+<div id="qualityCaseRows" class="muted">确认质量数据加载中…</div>
+<div class="advice-note" id="qualityCohortNote">确认质量审计口径加载中…</div>
 </section>
 </div>
 </details>
@@ -668,6 +674,21 @@ fetch('data/major_cycle_research.json').then(r=>{if(!r.ok)throw new Error('研�
  const m=d.merge_window_sensitivity_episode_counts||{};
  put('dualPathMethod','候选按当周滚动26周低点距离不超过'+d.candidate_distance_filter.max_distance_above_anchor_pct+'%纳入；超出者单列排除。事件合并窗口敏感性：13周 '+(m['13']??'—')+' 个｜26周 '+(m['26']??'—')+' 个｜39周 '+(m['39']??'—')+' 个。路径分类与确认后收益为事后审计，不是实时概率或交易信号。');
  const replay=report.causal_dual_path_replay||{},latest=(replay.weekly_snapshots||[]).slice(-1)[0]||{};
+ const q=report.confirmation_quality_audit||{},oc=q.outcome_counts_52w||{},ds=q.dedup_sensitivity||{};
+ put('qualityEventCount',q.confirmation_event_count??'—');
+ put('qualityOutcomeCounts',(oc.durable_advance??0)+' / '+(oc.non_durable_or_deep_drawdown??0)+' / '+(oc.pending_52w??0));
+ put('qualityDedup',(ds['13']??'—')+' / '+(ds['26']??'—')+' / '+(ds['39']??'—'));
+ const qcases=q.case_comparison||{},fmtQ=x=>x==null?'—':(Number(x)>0?'+':'')+Number(x).toFixed(2)+'%';
+ const caseNames={'2021-05-28':'2021-05｜牛市内部调整确认','2021-11-12':'2021-11｜后续再次确认','2024-12-20':'2024-12｜底部恢复确认','2026-04-24':'2026-04｜观察期未满'};
+ const qrows=Object.entries(caseNames).map(([day,label])=>{
+  const e=qcases[day];if(!e)return '<div class="kv"><span>'+label+'</span><b>无匹配记录</b></div>';
+  const f=e.as_of_features||{},o=e.forward_outcomes||{},a=o['13']||{},b=o['26']||{},z=o['52']||{};
+  return '<div class="kv"><span>'+label+'<br><span class="muted">当周：距52周高点 '+fmtQ(f.drawdown_from_52w_high_pct)+'｜距26周低点 '+(f.weeks_since_26w_low??'—')+'周｜波动比 '+(f.volatility_ratio??'—')+'｜MA40/60差 '+fmtQ(f.ma40_to_ma60_spread_pct)+'｜MA60四周斜率 '+fmtQ(f.ma60_4w_slope_pct)+'</span></span><b style="text-align:right">13周 '+fmtQ(a.return_pct)+'<br>26周 '+fmtQ(b.return_pct)+'<br>52周 '+(z.complete?('收益 '+fmtQ(z.return_pct)+'｜MAE '+fmtQ(z.mae_pct)):'未满期')+'</b></div>';
+ }).join('');
+ const qel=document.getElementById('qualityCaseRows');if(qel)qel.innerHTML=qrows||'暂无确认案例';
+ const cohorts=q.cohort_feature_comparison||{},weak=cohorts.non_durable_or_deep_drawdown||{},dur=cohorts.durable_advance||{};
+ put('qualityCohortNote','52周完整样本 '+(q.complete_52w_outcome_sample_count??'—')+' 个；持续推进组 '+(dur.count??0)+' 个，未持续/深回撤组 '+(weak.count??0)+' 个。分组只用于事后对照，不是准确率或概率。当前特征仍有重叠，暂不生成过滤阈值；2026-04确认保持未满52周。');
+
  const stateNames={bear_trend:'熊市趋势',exhaustion_watch:'下跌衰竭观察',trend_repair_watch:'趋势修复观察',bull_confirmed:'严格周线确认',base_watch:'底部构筑观察',rebound_watch:'反弹观察',retest_watch:'二次回踩观察',retest_defended:'回踩守住',reversal_watch:'趋势反转观察',not_available:'无数据'};
  put('causalPathA',stateNames[latest.path_a_state]||latest.path_a_state||'—');
  put('causalPathB',stateNames[latest.path_b_state]||latest.path_b_state||'—');
