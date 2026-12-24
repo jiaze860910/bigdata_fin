@@ -491,8 +491,14 @@ def regime_context_audit(weekly_states, horizons=(13, 26, 52)):
             and ma60 is not None and row["close"] > ma60
             and prev40 is not None and ma40 is not None and ma40 > prev40
         )
+        parabolic_breakdown = bool(
+            ret26 is not None and ret26 >= 0.60
+            and drawdown is not None and drawdown <= -0.20
+        )
         if confirmed_bear:
             regime = "confirmed_bear_market"
+        elif parabolic_breakdown:
+            regime = "parabolic_advance_breakdown"
         elif bull_structure or bull_context_correction:
             regime = "bull_market_internal_pullback"
         elif (ma20 is not None and ma40 is not None and ma60 is not None
@@ -559,12 +565,31 @@ def regime_context_audit(weekly_states, horizons=(13, 26, 52)):
     for event in events:
         key = event["regime_at_signal"]
         counts[key] = counts.get(key, 0) + 1
+    forward_summary = {}
+    for horizon in horizons:
+        key = f"future_{horizon}w"
+        grouped = {}
+        for event in events:
+            regime = event["regime_at_signal"]
+            result = event["historical_outcome_audit"][key]
+            bucket = grouped.setdefault(regime, [])
+            if result["complete"]:
+                bucket.append(result)
+        forward_summary[str(horizon)] = {
+            regime: {
+                "complete_count": len(samples),
+                "mean_return_pct": round(sum(x["return_pct"] for x in samples) / len(samples), 2) if samples else None,
+                "median_return_pct": round(sorted(x["return_pct"] for x in samples)[len(samples)//2] if len(samples)%2 else (sorted(x["return_pct"] for x in samples)[len(samples)//2-1] + sorted(x["return_pct"] for x in samples)[len(samples)//2]) / 2, 2) if samples else None,
+                "made_lower_close_count": sum(x["made_lower_close"] for x in samples)
+            } for regime, samples in grouped.items()
+        }
     return {
-        "method": "每个连续底部候选episode首周分类；所有背景变量仅用信号周及此前周线数据。熊市确认要求连续3周收盘低于MA20且MA20较4周前下降；牛市内部调整可由完整周线多头排列确认，或由52周收益至少20%、26周收益为正、收盘高于MA60且MA40四周上行识别。其他情形归入转换/未决。",
+        "method": "每个连续底部候选episode首周分类；所有背景变量仅用信号周及此前周线数据。熊市确认要求连续3周收盘低于MA20且MA20较4周前下降；牛市内部调整可由完整周线多头排列确认，或由52周收益至少20%、26周收益为正、收盘高于MA60且MA40四周上行识别；若26周收益至少60%且从52周高点回撤至少20%，优先标记为加速上涨后破坏。其他情形归入转换/未决。",
         "classification_counts": counts, "candidate_episode_count": len(events),
+        "forward_outcome_summary_by_regime": forward_summary,
         "events": events, "weekly_regime_states": states,
         "parameters": {"bear_confirmation_weeks": 3, "slope_lookback_weeks": 4,
-                       "context_windows_weeks": [26, 52], "bull_context_min_return_52w_pct": 20, "bull_context_min_return_26w_pct": 0},
+                       "context_windows_weeks": [26, 52], "bull_context_min_return_52w_pct": 20, "bull_context_min_return_26w_pct": 0, "parabolic_26w_return_threshold_pct": 60},
         "research_only": True, "causal_at_signal": True,
         "limitations": [
             "该背景分类是研究分层，不是已验证的底部识别规则。",
