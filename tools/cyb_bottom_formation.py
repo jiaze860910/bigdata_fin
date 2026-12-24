@@ -287,11 +287,16 @@ def second_retest_structure_audit(weekly_states, tolerances=(0.0, 0.02, 0.03),
 
             if event["retest_confirm_date"]:
                 for row in weekly_states[retest_i:]:
-                    if row.get("ma20") is not None and row.get("close", 0) > row["ma20"] and row.get("ma20_rising_4w"):
+                    if (event["ma20_reclaim_after_retest_date"] is None
+                            and row.get("ma20") is not None
+                            and row.get("close", 0) > row["ma20"]
+                            and row.get("ma20_rising_4w")):
                         event["ma20_reclaim_after_retest_date"] = row["date"]
-                        break
-                    if row.get("strict_bull_structure"):
+                    if (event["strict_bull_confirmation_date"] is None
+                            and row.get("strict_bull_structure")):
                         event["strict_bull_confirmation_date"] = row["date"]
+                    if (event["ma20_reclaim_after_retest_date"] is not None
+                            and event["strict_bull_confirmation_date"] is not None):
                         break
                 for horizon in horizons:
                     future = weekly_states[retest_i + 1:retest_i + horizon + 1]
