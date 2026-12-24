@@ -2715,7 +2715,8 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         rebound_pct=0.08, pullback_pct=0.05, anchor_tolerance_pct=0.02,
         min_rebound_weeks=3, max_retest_weeks=26, candidate_grace_weeks=3)
     bottom_pathways = bottom_pathway_comparison_audit(
-        bottom_formation["weekly_states"], regime_context["weekly_regime_states"])
+        bottom_formation["weekly_states"], regime_context["weekly_regime_states"],
+        state_machine_events=bottom_reversal_state_machine["events"])
     trough_coverage = historical_trough_coverage_audit(bottom_formation["weekly_states"], daily_ohlc if daily_ohlc is not None else [(d, close, close, close) for d, close in rows], bear_audit)
     return {
         "model": "创业板完整大周期研究版",
