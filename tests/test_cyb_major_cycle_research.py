@@ -248,6 +248,23 @@ class MajorCycleResearchTests(unittest.TestCase):
         self.assertEqual(opened["latest_drawdown_from_peak_pct"], -21.05)
         self.assertEqual(opened["lowest_close_date_since_peak"], "2020-02-14")
 
+    def test_pivot_confirmation_delay_audit_calculates_per_threshold_lag(self):
+        from cyb_major_cycle_research import pivot_confirmation_delay_audit
+        research = {
+            "20pct": {"confirmed_pivots": [
+                {"type": "peak", "date": "2020-01-03", "price": 100, "confirmed_date": "2020-01-17"}
+            ]},
+            "40pct": {"confirmed_pivots": [
+                {"type": "peak", "date": "2020-01-03", "price": 100, "confirmed_date": "2020-02-14"}
+            ]}
+        }
+        result = pivot_confirmation_delay_audit(research)
+        pivot = result["pivots"][0]
+        self.assertEqual(pivot["threshold_support_count"], 2)
+        self.assertEqual(pivot["delay_days_range"], [14, 42])
+        self.assertEqual(pivot["median_delay_days"], 28.0)
+        self.assertEqual(pivot["median_delay_weeks"], 4.0)
+
     def test_report_contains_two_separate_tracks(self):
         start = date(2010, 1, 4)
         rows = [(start + timedelta(days=i), 100 + (i % 30)) for i in range(500)]
