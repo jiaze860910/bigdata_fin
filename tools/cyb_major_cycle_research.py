@@ -1216,13 +1216,33 @@ def historical_trough_coverage_audit(weekly_states, daily_ohlc, bear_phase_audit
 
 def major_bull_confirmation_sequence_audit(weekly_states, regime_states=None,
                                            breakout_window=26, retest_window=13,
-                                           pullback_tolerance_pct=5.0):
-    """研究趋势修复后是否依次突破前高并回踩守住；每一步只使用当时已知数据。"""
+                                           pullback_tolerance_pct=5.0,
+                                           forward_horizons=(13, 26, 52)):
+    """研究趋势修复后是否依次突破前高、真实回踩、再收复；每一步只用当时已知数据。"""
     if breakout_window < 1 or retest_window < 1 or not 0 <= pullback_tolerance_pct < 100:
         raise ValueError("invalid sequence audit parameters")
     regime_by_date = {x["date"]: x.get("regime", "unresolved_transition")
                       for x in (regime_states or [])}
     closes = [float(x["close"]) for x in weekly_states]
+
+    def forward_audit(confirm_i):
+        result = {}
+        base = closes[confirm_i]
+        for horizon in forward_horizons:
+            end_i = confirm_i + horizon
+            if end_i >= len(closes):
+                result[str(horizon)] = {"complete": False, "return_pct": None,
+                                        "mfe_pct": None, "mae_pct": None}
+                continue
+            path = closes[confirm_i + 1:end_i + 1]
+            result[str(horizon)] = {
+                "complete": True,
+                "return_pct": round((closes[end_i] / base - 1) * 100, 2),
+                "mfe_pct": round((max(path) / base - 1) * 100, 2),
+                "mae_pct": round((min(path) / base - 1) * 100, 2)
+            }
+        return result
+
     events = []
     i = 0
     while i < len(weekly_states):
@@ -1233,47 +1253,77 @@ def major_bull_confirmation_sequence_audit(weekly_states, regime_states=None,
         signal = weekly_states[i]
         while i + 1 < len(weekly_states) and weekly_states[i + 1].get("trend_reversal_watch", False):
             i += 1
+
         breakout = None
-        for j in range(signal_i + 1, min(len(weekly_states), signal_i + breakout_window + 1)):
+        breakout_last = min(len(weekly_states) - 1, signal_i + breakout_window)
+        for j in range(signal_i + 1, breakout_last + 1):
             prior = closes[max(0, j - 26):j]
             if len(prior) == 26 and closes[j] > max(prior):
                 breakout = j
                 break
+
         retest = None
+        pullback_i = None
+        invalidated = False
+        retest_window_complete = False
         if breakout is not None:
             floor = closes[breakout] * (1 - pullback_tolerance_pct / 100)
-            end = min(len(weekly_states), breakout + retest_window + 1)
-            for j in range(breakout + 1, end):
-                if min(closes[breakout + 1:j + 1]) >= floor and closes[j] >= closes[breakout]:
+            retest_last = min(len(weekly_states) - 1, breakout + retest_window)
+            retest_window_complete = len(weekly_states) - 1 >= breakout + retest_window
+            for j in range(breakout + 1, retest_last + 1):
+                if closes[j] < floor:
+                    invalidated = True
+                    break
+                if closes[j] < closes[breakout]:
+                    pullback_i = j
+                elif pullback_i is not None and closes[j] >= closes[breakout]:
                     retest = j
                     break
+
+        if breakout is None:
+            status = ("no_breakout_within_window" if len(weekly_states) - 1 >= signal_i + breakout_window
+                      else "pending_breakout_window")
+        elif invalidated:
+            status = "breakout_failed_pullback"
+        elif retest is not None:
+            status = "breakout_and_retest_held"
+        elif retest_window_complete:
+            status = "breakout_without_retest_confirmation"
+        else:
+            status = "pending_retest_window"
+
         events.append({
             "signal_date": signal["date"], "signal_close": closes[signal_i],
             "regime_at_signal": regime_by_date.get(signal["date"], "unresolved_transition"),
             "breakout_date": weekly_states[breakout]["date"] if breakout is not None else None,
             "breakout_close": closes[breakout] if breakout is not None else None,
             "breakout_wait_weeks": breakout - signal_i if breakout is not None else None,
+            "pullback_date": weekly_states[pullback_i]["date"] if pullback_i is not None else None,
+            "pullback_close": closes[pullback_i] if pullback_i is not None else None,
             "retest_hold_date": weekly_states[retest]["date"] if retest is not None else None,
             "retest_wait_weeks": retest - breakout if retest is not None and breakout is not None else None,
             "pullback_floor_pct": -pullback_tolerance_pct,
-            "sequence_status": ("breakout_and_retest_held" if retest is not None else
-                                "breakout_without_retest_confirmation" if breakout is not None else
-                                "no_breakout_within_window"),
+            "sequence_status": status,
+            "confirmation_forward_audit": forward_audit(retest) if retest is not None else {},
             "causal_at_each_step": True
         })
         i += 1
+
     return {
-        "method": "趋势修复观察episode首周之后26周内突破此前26周最高周收盘，再于突破后13周内回踩不超过5%并重新收于突破位或之上。",
+        "method": "趋势修复观察episode首周之后26周内突破此前26周最高周收盘；突破后必须先出现至少一次低于突破位、但未跌破-5%容忍底线的周收盘回踩，再于13周窗口内重新收于突破位或之上。未走完窗口标记pending；跌破容忍底线标记失败。",
         "events": events, "event_count": len(events),
         "breakout_count": sum(x["breakout_date"] is not None for x in events),
         "breakout_and_retest_held_count": sum(x["sequence_status"] == "breakout_and_retest_held" for x in events),
+        "pending_count": sum(x["sequence_status"].startswith("pending_") for x in events),
+        "failed_pullback_count": sum(x["sequence_status"] == "breakout_failed_pullback" for x in events),
         "by_regime": {regime: {"count": sum(x["regime_at_signal"] == regime for x in events),
                                "dates": [x["signal_date"] for x in events if x["regime_at_signal"] == regime]}
                       for regime in sorted({x["regime_at_signal"] for x in events})},
         "research_only": True, "causal_at_each_step": True,
         "limitations": [
             "5%回踩容忍度、26周突破窗口和13周回踩窗口是研究参数，不是正式周期规则。",
-            "回踩判断使用周收盘价，不含盘中低点；尚未走完观察窗口的事件不能判为失败。",
+            "回踩判断使用周收盘价，不含盘中低点；未走完观察窗口的事件标记pending，不判为失败。",
+            "前瞻收益/MFE/MAE只在对应完整观察期可用时计算，使用周收盘价而非盘中极值。",
             "同一大级别周期内事件可能相关，数量不是独立样本或成功概率。",
             "历史背景标签只用于分组，不参与突破与回踩条件。"
         ]
