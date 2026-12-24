@@ -772,3 +772,25 @@ class StageTransitionRobustnessAuditTests(unittest.TestCase):
         result = stage_transition_robustness_audit(rows, windows=(13,), persistence_weeks=(4, 8), horizons=(13,))
         self.assertEqual(result["persistence_filter_ablation"]["4"]["accepted_episode_count"], 1)
         self.assertEqual(result["persistence_filter_ablation"]["8"]["accepted_episode_count"], 0)
+
+
+
+class MajorBullConfirmationSequenceAuditTests(unittest.TestCase):
+    def test_breakout_then_retest_hold_requires_order(self):
+        from cyb_major_cycle_research import major_bull_confirmation_sequence_audit
+        start = date(2020, 1, 3)
+        closes = [100.0 + i * 0.1 for i in range(26)] + [105.0, 104.0, 105.2]
+        rows = [{"date": (start + timedelta(days=7*i)).isoformat(), "close": close,
+                 "trend_reversal_watch": i == 25} for i, close in enumerate(closes)]
+        result = major_bull_confirmation_sequence_audit(rows, breakout_window=5, retest_window=5)
+        self.assertEqual(result["breakout_count"], 1)
+        self.assertEqual(result["breakout_and_retest_held_count"], 1)
+
+    def test_no_breakout_does_not_confirm_sequence(self):
+        from cyb_major_cycle_research import major_bull_confirmation_sequence_audit
+        start = date(2020, 1, 3)
+        rows = [{"date": (start + timedelta(days=7*i)).isoformat(), "close": 100.0,
+                 "trend_reversal_watch": i == 26} for i in range(40)]
+        result = major_bull_confirmation_sequence_audit(rows, breakout_window=5)
+        self.assertEqual(result["breakout_count"], 0)
+        self.assertEqual(result["events"][0]["sequence_status"], "no_breakout_within_window")
