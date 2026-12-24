@@ -112,6 +112,14 @@ jobs:
           fi
       - name: Unit tests
         run: python -m unittest discover -s tests -v
+      - name: Run isolated major-cycle research
+        run: python tools/cyb_major_cycle_research.py --output cyb_major_cycle_research.json
+      - name: Upload major-cycle research report
+        uses: actions/upload-artifact@v4
+        with:
+          name: cyb-major-cycle-research
+          path: cyb_major_cycle_research.json
+          retention-days: 90
       - name: Walk-forward six-stage historical validation
         run: python tools/cyb_six_stage_validation.py > six_stage_validation.json
       - name: Upload six-stage validation report
