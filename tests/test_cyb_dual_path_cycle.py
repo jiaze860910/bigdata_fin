@@ -151,5 +151,43 @@ class DualPathCycleAuditTests(unittest.TestCase):
         self.assertEqual(prefix["weekly_snapshots"][-1]["path_a_state"], "exhaustion_watch")
         self.assertFalse(any(x["date"] == rows[8]["date"] for x in prefix["transitions"]))
 
+
+    def test_confirmation_quality_uses_asof_features_and_retrospective_only_labels(self):
+        rows = make_rows(80)
+        for i in (10, 11, 12, 40, 41, 42):
+            rows[i]["bull_trend_confirmed"] = True
+            rows[i]["strict_bull_structure"] = True
+        rows[10]["ma40"] = 110.0
+        rows[10]["ma60"] = 100.0
+        rows[10]["drawdown_from_52w_high_pct"] = -8.0
+        rows[10]["volatility_ratio"] = 0.8
+        from tools.cyb_dual_path_cycle import confirmation_quality_audit
+        audit = confirmation_quality_audit(rows)
+        self.assertEqual(audit["confirmation_event_count"], 2)
+        self.assertEqual(audit["events"][0]["confirmation_date"], rows[10]["date"])
+        self.assertEqual(audit["events"][0]["as_of_features"]["ma40_to_ma60_spread_pct"], 10.0)
+        self.assertTrue(audit["events"][0]["feature_snapshot_uses_only_confirmation_week_and_prior"])
+        self.assertFalse(audit["future_data_used_for_features"])
+        self.assertTrue(audit["future_data_used_for_outcome_labels_only"])
+
+    def test_confirmation_quality_does_not_label_incomplete_52_week_horizon(self):
+        rows = make_rows(30)
+        rows[10]["bull_trend_confirmed"] = True
+        from tools.cyb_dual_path_cycle import confirmation_quality_audit
+        audit = confirmation_quality_audit(rows)
+        event = audit["events"][0]
+        self.assertEqual(event["52w_outcome_label_retrospective_only"], "pending_52w")
+        self.assertFalse(event["forward_outcomes"]["52"]["complete"])
+
+    def test_confirmation_quality_deduplicates_contiguous_confirmation_weeks(self):
+        rows = make_rows(100)
+        for i in (10, 11, 12, 40, 41):
+            rows[i]["bull_trend_confirmed"] = True
+        from tools.cyb_dual_path_cycle import confirmation_quality_audit
+        audit = confirmation_quality_audit(rows, dedup_windows=(13, 26, 39))
+        self.assertEqual(audit["confirmation_event_count"], 2)
+        self.assertEqual(audit["dedup_sensitivity"]["13"], 2)
+        self.assertEqual(audit["dedup_sensitivity"]["26"], 1)
+
 if __name__ == "__main__":
     unittest.main()
