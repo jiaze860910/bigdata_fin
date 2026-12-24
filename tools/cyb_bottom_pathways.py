@@ -46,7 +46,9 @@ def bottom_pathway_comparison_audit(weekly_states, regime_states=None, horizons=
         event = {
             "candidate_date": dates[i], "candidate_close": round(close[i], 3),
             "anchor_low": round(anchor, 3), "regime_at_candidate_for_attribution_only": regimes.get(dates[i], "unresolved_transition"),
-            "path_classification_retrospective_only": path,\n            "state_machine_status": state_event.get("status"),\n            "state_machine_failure_reason": state_event.get("failure_reason"),
+            "path_classification_retrospective_only": path,
+            "state_machine_status": state_event.get("status"),
+            "state_machine_failure_reason": state_event.get("failure_reason"),
             "rebound_date": dates[rebound_i] if rebound_i is not None else None,
             "retest_date": dates[retest_i] if retest_i is not None else None,
             "reversal_watch_date": dates[reversal_i] if reversal_i is not None else None,
