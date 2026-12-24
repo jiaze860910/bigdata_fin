@@ -110,6 +110,19 @@ class DualPathCycleAuditTests(unittest.TestCase):
         result = dual_path_cycle_audit(rows, merge_windows=(13,))
         self.assertEqual(result["episode_count"], 2)
         self.assertEqual(result["confirmed_episode_count"], 1)
+    def test_shared_repair_milestone_is_not_reused_by_later_candidate(self):
+        rows = make_rows()
+        rows[1]["downside_exhaustion_candidate"] = True
+        rows[20]["downside_exhaustion_candidate"] = True
+        rows[25]["trend_reversal_watch"] = True
+        for i in (26, 27, 28):
+            rows[i]["bull_trend_confirmed"] = True
+            rows[i]["strict_bull_structure"] = True
+        result = dual_path_cycle_audit(rows, merge_windows=(13,))
+        self.assertEqual(result["episode_count"], 2)
+        self.assertEqual(result["confirmed_episode_count"], 1)
+        self.assertTrue(result["episodes"][1]["trend_repair_already_attributed"])
+
     def test_invalid_windows_rejected(self):
         with self.assertRaises(ValueError):
             dual_path_cycle_audit(make_rows(), merge_windows=(0, 26, 39))
