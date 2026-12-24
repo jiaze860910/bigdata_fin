@@ -838,3 +838,53 @@ class MajorBullConfirmationSequenceAuditTests(unittest.TestCase):
         self.assertAlmostEqual(audit["2"]["return_pct"], round((107.0 / 105.2 - 1) * 100, 2))
         self.assertFalse(audit["4"]["complete"])
         self.assertIsNone(audit["4"]["return_pct"])
+
+
+class MajorBullPersistenceAblationTests(unittest.TestCase):
+    def test_persistence_requires_following_weeks_above_breakout_and_keeps_pending(self):
+        from cyb_major_cycle_research import major_bull_persistence_ablation
+        start = date(2020, 1, 3)
+        closes = [100.0 + i * 0.1 for i in range(30)]
+        closes[26] = 105.0
+        closes[27] = 104.0
+        closes[28] = 105.0
+        closes[29] = 104.5
+        rows = []
+        for i, close in enumerate(closes):
+            rows.append({"date": (start + timedelta(days=7*i)).isoformat(),
+                         "close": close, "ma20": 100, "ma40": 99, "ma60": 98})
+        sequence = {"events": [{
+            "sequence_status": "breakout_and_retest_held",
+            "signal_date": rows[25]["date"], "breakout_date": rows[26]["date"],
+            "retest_hold_date": rows[28]["date"], "regime_at_signal": "unresolved_transition"
+        }]}
+        result = major_bull_persistence_ablation(rows, sequence, persistence_weeks=(2, 3), forward_horizons=(1,))
+        variants = result["variant_comparison"]
+        self.assertEqual(variants["hold_2_weeks"]["accepted_count"], 0)
+        self.assertEqual(variants["hold_2_weeks"]["rejected_count"], 1)
+        self.assertEqual(variants["hold_3_weeks"]["pending_count"], 1)
+        self.assertTrue(result["research_only"])
+
+    def test_ma_structure_requires_order_and_all_three_rising(self):
+        from cyb_major_cycle_research import major_bull_persistence_ablation
+        start = date(2020, 1, 3)
+        rows = []
+        for i in range(35):
+            rows.append({"date": (start + timedelta(days=7*i)).isoformat(),
+                         "close": 120.0 if i >= 30 else 100.0 + i * 0.1,
+                         "ma20": 110.0 if i >= 30 else 100.0,
+                         "ma40": 105.0 if i >= 30 else 99.0,
+                         "ma60": 101.0 if i >= 30 else 98.0})
+        rows[26]["close"] = 115.0
+        rows[27]["close"] = 114.0
+        rows[28]["close"] = 115.0
+        rows[24].update({"ma20": 100.0, "ma40": 99.0, "ma60": 98.0})
+        sequence = {"events": [{
+            "sequence_status": "breakout_and_retest_held",
+            "signal_date": rows[25]["date"], "breakout_date": rows[26]["date"],
+            "retest_hold_date": rows[28]["date"]
+        }]}
+        result = major_bull_persistence_ablation(rows, sequence, persistence_weeks=(2,), forward_horizons=(1,))
+        event = result["events"][0]
+        self.assertTrue(event["ma_structure_at_confirmation"])
+        self.assertEqual(result["variant_comparison"]["weekly_ma20_40_60_structure"]["accepted_count"], 1)
