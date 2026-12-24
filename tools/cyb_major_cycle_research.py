@@ -197,6 +197,84 @@ def cycle_duration_diagnostics(cycles):
     return output
 
 
+
+def historical_cycle_label_audit(research):
+    """跨阈值历史标签审计；只作事后研究，不生成实时信号。"""
+    records = {}
+    threshold_names = list(research.keys())
+    for threshold, result in research.items():
+        for cycle in result.get("cycles", []):
+            start = cycle["start_trough"]["date"]
+            peak = cycle["peak"]["date"]
+            key = (start, peak)
+            item = records.setdefault(key, {
+                "start_trough_date": start,
+                "peak_date": peak,
+                "thresholds_supporting": [],
+                "observations": []
+            })
+            item["thresholds_supporting"].append(threshold)
+            diag = next((x for x in result.get("duration_diagnostics", [])
+                         if x["start_trough_date"] == start and x["peak_date"] == peak), {})
+            item["observations"].append({
+                "threshold": threshold,
+                "duration_weeks": diag.get("trough_to_peak_weeks"),
+                "rise_pct": cycle.get("rise_pct"),
+                "post_peak_drawdown_pct": diag.get("post_peak_drawdown_pct"),
+                "end_trough_date": cycle.get("end_trough", {}).get("date")
+                    if cycle.get("end_trough") else None
+            })
+
+    output = []
+    total = len(threshold_names)
+    for item in records.values():
+        obs = item["observations"]
+        durations = [x["duration_weeks"] for x in obs if x["duration_weeks"] is not None]
+        rises = [x["rise_pct"] for x in obs if x["rise_pct"] is not None]
+        drawdowns = [x["post_peak_drawdown_pct"] for x in obs
+                     if x["post_peak_drawdown_pct"] is not None]
+        duration = max(durations) if durations else None
+        rise = max(rises) if rises else None
+        drawdown = min(drawdowns) if drawdowns else None
+        if duration is not None and duration >= 26 and rise is not None and rise >= 50:
+            cycle_type = "major_bull_candidate"
+            reason = "谷底至顶部至少26周且涨幅至少50%；仅为事后候选"
+        elif duration is not None and duration < 26 and drawdown is not None and drawdown <= -20:
+            cycle_type = "bear_market_rally"
+            reason = "上涨持续不足26周，且后续回撤至少20%；符合熊市反弹特征"
+        else:
+            cycle_type = "intermediate_swing"
+            reason = "未同时满足大级别上涨候选或熊市反弹的事后条件"
+        support = len(item["thresholds_supporting"])
+        output.append({
+            "start_trough_date": item["start_trough_date"],
+            "peak_date": item["peak_date"],
+            "cycle_type": cycle_type,
+            "threshold_support_count": support,
+            "threshold_total": total,
+            "threshold_support_ratio_pct": round(support / total * 100, 1),
+            "thresholds_supporting": sorted(item["thresholds_supporting"]),
+            "duration_weeks_range": [min(durations), max(durations)] if durations else None,
+            "rise_pct_range": [min(rises), max(rises)] if rises else None,
+            "post_peak_drawdown_pct_range": [min(drawdowns), max(drawdowns)] if drawdowns else None,
+            "observations": obs,
+            "label_reason": reason,
+            "retrospective_only": True,
+            "label_status": "candidate_not_frozen"
+        })
+    output.sort(key=lambda x: (x["start_trough_date"], x["peak_date"]))
+    return {
+        "method": "按谷底与顶部日期精确配对统计20/30/35/40/45%阈值支持度；分类仅使用持续时间、涨幅及后续回撤",
+        "thresholds_evaluated": threshold_names,
+        "cycles": output,
+        "limitations": [
+            "阈值支持度是算法敏感性统计，不代表独立样本或统计置信概率。",
+            "26周、50%涨幅、20%后续回撤仅为本轮历史标签审计规则，不是实时信号或正式周期规则。",
+            "未确认后续谷底的开放周期不能视为已完成牛熊周期。",
+            "周期起点和顶部日期为事后拐点；实时识别必须另行使用当时可得数据验收。"
+        ]
+    }
+
 def walk_forward(weekly, start_date=START_DATE):
     """完成周线上的保守趋势分类；所有指标只取当前及历史周线。"""
     closes = [x[1] for x in weekly]
@@ -258,13 +336,14 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45)):
     wf = walk_forward(weekly)
     return {
         "model": "创业板完整大周期研究版",
-        "version": "0.3.0",
+        "version": "0.4.0",
         "data_start": rows[0][0].isoformat(),
         "analysis_start": START_DATE.isoformat(),
         "data_end": rows[-1][0].isoformat(),
         "daily_observations": len(rows), "weekly_observations": len(weekly),
         "weekly_method": "ISO周内最后一个实际交易日收盘价",
         "retrospective_threshold_sensitivity": research,
+        "historical_cycle_label_audit": historical_cycle_label_audit(research),
         "walk_forward": {
             "method": "周MA20/40/60结构、MA20/40四周斜率；熊市预警需连续3周收盘低于MA20且MA20下行；牛市确认需连续3周收盘>MA20>MA40>MA60且MA20/40均上行。",
             "first_bear_warning_date": wf["first_bear_warning_date"],
@@ -275,6 +354,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45)):
             "ZigZag阈值只用于事后拐点敏感性分析，不能作为实时信号。",
             "峰值长期均线结构诊断仅用于候选峰值事后筛查，不修改ZigZag拐点，也不是实时确认规则。",
             "谷底至顶部持续时间诊断仅用于事后比较26/39/52周敏感性；不能直接作为实时牛市确认条件。",
+            "跨阈值历史周期标签审计仅为候选分类，不是实时信号，不接入正式策略或仪表盘。",
             "周线均线规则为研究假设，尚未冻结、尚未完成误判/延迟验收。",
             "历史起点为2013-01-01，计算均线时允许使用2013年前前置行情。",
             "本研究脚本不导入、不修改策略A、正式周期引擎、六阶段或定时任务。"
