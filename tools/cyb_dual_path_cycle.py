@@ -50,7 +50,9 @@ def _candidate_episodes(rows, max_anchor_distance_pct):
 def _merge_candidates(rows, candidates, max_gap_weeks):
     merged = []
     for candidate in candidates:
-        if not merged or candidate["start_index"] - merged[-1]["start_index"] > max_gap_weeks:
+        if (not merged
+                or candidate["start_index"] - merged[-1]["last_index"] > max_gap_weeks
+                or candidate["start_index"] - merged[-1]["start_index"] > 52):
             merged.append({
                 "start_index": candidate["start_index"],
                 "last_index": candidate["end_index"],
@@ -131,6 +133,7 @@ def dual_path_cycle_audit(
     groups = _merge_candidates(rows, candidates, max(merge_windows))
     episodes = []
 
+    used_confirmation_dates = set()
     for group in groups:
         start_i, last_i = group["start_index"], group["last_index"]
         eligible_base_events = [
@@ -169,9 +172,13 @@ def dual_path_cycle_audit(
             )
         confirm_i = next(
             (i for i in range(repair_i, min(len(rows), repair_i + 53))
-             if rows[i].get("bull_trend_confirmed")), None
+             if rows[i].get("bull_trend_confirmed") and rows[i]["date"] not in used_confirmation_dates), None
         ) if repair_i is not None else None
 
+        if confirm_i is not None:
+            used_confirmation_dates.add(rows[confirm_i]["date"])
+        if base_event and not base_event.get("retest_confirm_date") and confirm_i is not None:
+            path = "early_exhaustion_direct_recovery"
         episode = {
             "episode_start_date": group["first_date"],
             "candidate_window_end_date": group["last_date"],
