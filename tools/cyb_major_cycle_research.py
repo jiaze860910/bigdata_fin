@@ -1259,7 +1259,8 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         "bottom_formation_experiment": bottom_formation,
         "second_retest_structure_audit": second_retest,
         "regime_context_audit": regime_context,
-        "stage_transition_sequence_audit": stage_transitions,\n        "stage_transition_robustness_audit": stage_robustness,
+        "stage_transition_sequence_audit": stage_transitions,
+        "stage_transition_robustness_audit": stage_robustness,
         "historical_trough_coverage_audit": trough_coverage,
         "walk_forward": {
             "method": "周MA20/40/60结构、MA20/40四周斜率；熊市预警需连续3周收盘低于MA20且MA20下行；牛市确认需连续3周收盘>MA20>MA40>MA60且MA20/40均上行。",
