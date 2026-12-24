@@ -117,8 +117,8 @@ jobs:
           fi
       - name: Unit tests
         run: python -m unittest discover -s tests -v
-      - name: Run isolated major-cycle research
-        run: python tools/cyb_major_cycle_research.py --output cyb_major_cycle_research.json
+        run: |
+          python tools/cyb_major_cycle_research.py --output cyb_major_cycle_research.json
           mkdir -p docs/data
           cp cyb_major_cycle_research.json docs/data/major_cycle_research.json
       - name: Upload major-cycle research report
