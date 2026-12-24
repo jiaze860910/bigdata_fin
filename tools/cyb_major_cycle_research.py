@@ -1911,8 +1911,12 @@ def trend_reversal_episode_risk_cohort_audit(
                 "triggered_episode_count": sum(x["trigger_diagnostics"][name]["date"] is not None for x in subset),
                 "before_20pct_drawdown_count": sum(x["trigger_diagnostics"][name]["before_20pct_drawdown"] for x in subset),
                 "after_20pct_drawdown_count": sum(x["trigger_diagnostics"][name]["after_20pct_drawdown"] for x in subset),
-                "no_20pct_drawdown_observed_count": sum(
+                "no_20pct_drawdown_in_complete_52w_window_count": sum(
                     x["trigger_diagnostics"][name]["date"] is not None and
+                    x["trigger_diagnostics"][name]["no_20pct_drawdown_in_complete_52w_window"] for x in subset),
+                "incomplete_52w_without_20pct_drawdown_yet_count": sum(
+                    x["trigger_diagnostics"][name]["date"] is not None and
+                    x["trigger_diagnostics"][name]["52w_outcome_complete"] is False and
                     x["trigger_diagnostics"][name]["no_20pct_drawdown_in_observed_window"] for x in subset),
                 "recovered_ma40_within_8w_count": sum(x["trigger_diagnostics"][name]["recovered_ma40_within_8w"] is True for x in subset)
             } for name in [f"ma40_below_{n}w" for n in ma40_streak_windows] +
