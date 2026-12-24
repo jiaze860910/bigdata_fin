@@ -572,7 +572,7 @@ class SecondRetestAuditTests(unittest.TestCase):
                 "ma20_rising_4w": i >= 7,
                 "bull_trend_confirmed": i >= 9
             })
-        result = second_retest_structure_audit(states, tolerances=(0.0,))
+        result = second_retest_structure_audit(states, tolerances=(0.0,), horizons=(2,))
         event = result["sensitivity_by_low_tolerance"]["0.0"]["events"][0]
         self.assertEqual(event["retest_confirm_date"], states[6]["date"])
         self.assertEqual(event["ma20_ma40_reclaim_date"], states[7]["date"])
