@@ -26,7 +26,7 @@ class MajorCycleResearchTests(unittest.TestCase):
         self.assertGreaterEqual(pivots[0]["confirmed_date"], pivots[0]["date"])
 
     def test_walk_forward_has_no_future_length_dependency(self):
-        start = date(2010, 1, 4)
+        start = date(2013, 1, 7)
         values = [100 + i for i in range(100)] + [200 - i for i in range(20)]
         weekly = [(start + timedelta(days=7*i), float(v)) for i, v in enumerate(values)]
         full = walk_forward(weekly)["weekly_states"]
