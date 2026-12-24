@@ -1213,6 +1213,73 @@ def historical_trough_coverage_audit(weekly_states, daily_ohlc, bear_phase_audit
     }
 
 
+
+def major_bull_confirmation_sequence_audit(weekly_states, regime_states=None,
+                                           breakout_window=26, retest_window=13,
+                                           pullback_tolerance_pct=5.0):
+    """研究趋势修复后是否依次突破前高并回踩守住；每一步只使用当时已知数据。"""
+    if breakout_window < 1 or retest_window < 1 or not 0 <= pullback_tolerance_pct < 100:
+        raise ValueError("invalid sequence audit parameters")
+    regime_by_date = {x["date"]: x.get("regime", "unresolved_transition")
+                      for x in (regime_states or [])}
+    closes = [float(x["close"]) for x in weekly_states]
+    events = []
+    i = 0
+    while i < len(weekly_states):
+        if not weekly_states[i].get("trend_reversal_watch", False):
+            i += 1
+            continue
+        signal_i = i
+        signal = weekly_states[i]
+        while i + 1 < len(weekly_states) and weekly_states[i + 1].get("trend_reversal_watch", False):
+            i += 1
+        breakout = None
+        for j in range(signal_i + 1, min(len(weekly_states), signal_i + breakout_window + 1)):
+            prior = closes[max(0, j - 26):j]
+            if len(prior) == 26 and closes[j] > max(prior):
+                breakout = j
+                break
+        retest = None
+        if breakout is not None:
+            floor = closes[breakout] * (1 - pullback_tolerance_pct / 100)
+            end = min(len(weekly_states), breakout + retest_window + 1)
+            for j in range(breakout + 1, end):
+                if min(closes[breakout + 1:j + 1]) >= floor and closes[j] >= closes[breakout]:
+                    retest = j
+                    break
+        events.append({
+            "signal_date": signal["date"], "signal_close": closes[signal_i],
+            "regime_at_signal": regime_by_date.get(signal["date"], "unresolved_transition"),
+            "breakout_date": weekly_states[breakout]["date"] if breakout is not None else None,
+            "breakout_close": closes[breakout] if breakout is not None else None,
+            "breakout_wait_weeks": breakout - signal_i if breakout is not None else None,
+            "retest_hold_date": weekly_states[retest]["date"] if retest is not None else None,
+            "retest_wait_weeks": retest - breakout if retest is not None and breakout is not None else None,
+            "pullback_floor_pct": -pullback_tolerance_pct,
+            "sequence_status": ("breakout_and_retest_held" if retest is not None else
+                                "breakout_without_retest_confirmation" if breakout is not None else
+                                "no_breakout_within_window"),
+            "causal_at_each_step": True
+        })
+        i += 1
+    return {
+        "method": "趋势修复观察episode首周之后26周内突破此前26周最高周收盘，再于突破后13周内回踩不超过5%并重新收于突破位或之上。",
+        "events": events, "event_count": len(events),
+        "breakout_count": sum(x["breakout_date"] is not None for x in events),
+        "breakout_and_retest_held_count": sum(x["sequence_status"] == "breakout_and_retest_held" for x in events),
+        "by_regime": {regime: {"count": sum(x["regime_at_signal"] == regime for x in events),
+                               "dates": [x["signal_date"] for x in events if x["regime_at_signal"] == regime]}
+                      for regime in sorted({x["regime_at_signal"] for x in events})},
+        "research_only": True, "causal_at_each_step": True,
+        "limitations": [
+            "5%回踩容忍度、26周突破窗口和13周回踩窗口是研究参数，不是正式周期规则。",
+            "回踩判断使用周收盘价，不含盘中低点；尚未走完观察窗口的事件不能判为失败。",
+            "同一大级别周期内事件可能相关，数量不是独立样本或成功概率。",
+            "历史背景标签只用于分组，不参与突破与回踩条件。"
+        ]
+    }
+
+
 def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=None):
     weekly = weekly_bars(rows)
     research = {}
@@ -1238,10 +1305,11 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
     regime_context = regime_context_audit(bottom_formation["weekly_states"])
     stage_transitions = stage_transition_sequence_audit(bottom_formation["weekly_states"], regime_context["weekly_regime_states"])
     stage_robustness = stage_transition_robustness_audit(bottom_formation["weekly_states"], regime_context["weekly_regime_states"])
+    major_bull_sequence = major_bull_confirmation_sequence_audit(bottom_formation["weekly_states"], regime_context["weekly_regime_states"])
     trough_coverage = historical_trough_coverage_audit(bottom_formation["weekly_states"], daily_ohlc if daily_ohlc is not None else [(d, close, close, close) for d, close in rows], bear_audit)
     return {
         "model": "创业板完整大周期研究版",
-        "version": "1.0.7",
+        "version": "1.0.8",
         "data_start": rows[0][0].isoformat(),
         "analysis_start": START_DATE.isoformat(),
         "data_end": rows[-1][0].isoformat(),
@@ -1261,6 +1329,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         "regime_context_audit": regime_context,
         "stage_transition_sequence_audit": stage_transitions,
         "stage_transition_robustness_audit": stage_robustness,
+        "major_bull_sequence_audit": major_bull_sequence,
         "historical_trough_coverage_audit": trough_coverage,
         "walk_forward": {
             "method": "周MA20/40/60结构、MA20/40四周斜率；熊市预警需连续3周收盘低于MA20且MA20下行；牛市确认需连续3周收盘>MA20>MA40>MA60且MA20/40均上行。",
