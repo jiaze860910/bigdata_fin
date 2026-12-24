@@ -59,10 +59,10 @@ def _group_state_episodes(weekly_states):
 
 
 
-def _signal_for_date(phases, signal_date):
+def _signal_for_date(phases, signal_date, stage=None):
     for phase in phases or []:
         for signal in phase.get("signals", []):
-            if signal.get("signal_date") == signal_date:
+            if signal.get("signal_date") == signal_date and (stage is None or signal.get("stage") == stage):
                 return {
                     "phase_identity": phase.get("identity"),
                     "phase_type": phase.get("phase_type"),
@@ -195,13 +195,13 @@ def full_cycle_lifecycle_audit(
         },
         "case_checks": {
             "2019_recovery_confirmation": _signal_for_date(
-                (phase_signal_audit or {}).get("phases", []), "2019-09-30"
+                (phase_signal_audit or {}).get("phases", []), "2019-09-30", "confirmed"
             ),
             "2021_internal_bull_confirmation": _signal_for_date(
-                (phase_signal_audit or {}).get("phases", []), "2021-05-28"
+                (phase_signal_audit or {}).get("phases", []), "2021-05-28", "confirmed"
             ),
             "2024_recovery_confirmation": _signal_for_date(
-                (phase_signal_audit or {}).get("phases", []), "2024-12-20"
+                (phase_signal_audit or {}).get("phases", []), "2024-12-20", "confirmed"
             ),
             "2026_open_bear_phase": next(
                 (x for x in bear_phases
