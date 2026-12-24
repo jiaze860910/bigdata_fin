@@ -365,7 +365,7 @@ class MajorCycleResearchTests(unittest.TestCase):
         rows = [(start + timedelta(days=i), 100 + (i % 30)) for i in range(500)]
         report = build_report(rows)
         self.assertIn("realtime_cycle_experiment", report)
-        self.assertEqual(report["version"], "1.1.5")
+        self.assertEqual(report["version"], "1.1.6")
         self.assertIn("second_retest_structure_audit", report)
         self.assertIn("bottom_formation_experiment", report)
         self.assertIn("regime_context_audit", report)
@@ -1189,3 +1189,59 @@ class RollingWalkForwardFullCycleAuditTests(unittest.TestCase):
             rolling_walk_forward_full_cycle_audit(self._fixture(), {"cycles": []}, {"regimes": []},
                                                   transition_windows=(8, 8))
 
+
+
+class BearRiskRuleComparisonAuditTests(unittest.TestCase):
+    def _weekly(self):
+        from datetime import date, timedelta
+        start = date(2018, 1, 5)
+        rows = []
+        for i in range(180):
+            if i < 60:
+                close = 100 + i * 1.5
+            elif i < 110:
+                close = 190 - (i - 60) * 2.4
+            else:
+                close = 70 + (i - 110) * 2.1
+            rows.append((start + timedelta(days=7*i), float(close)))
+        return rows
+
+    def test_rule_comparison_exposes_all_variants_and_phase_attribution(self):
+        from cyb_major_cycle_research import bear_risk_rule_comparison_audit
+        weekly = self._weekly()
+        audit = {"as_of_date": weekly[-1][0].isoformat(), "phases": [
+            {"type": "major_bull", "start": weekly[0][0].isoformat(),
+             "end": weekly[55][0].isoformat(), "complete": True},
+            {"type": "bear_market", "start": weekly[60][0].isoformat(),
+             "end": weekly[109][0].isoformat(), "complete": True},
+            {"type": "bear_market", "start": weekly[110][0].isoformat(),
+             "end": None, "complete": False}
+        ]}
+        result = bear_risk_rule_comparison_audit(weekly, audit)
+        self.assertEqual(set(result["summary"]), {
+            "ma20_bear_candidate", "ma40_below_2w", "prior_13w_low_break",
+            "strict_ma40_bear", "fast_or", "selective_and",
+            "base_plus_structure", "low_break_plus_strict"})
+        self.assertEqual(result["transition_windows_weeks_each_side"], [8, 13, 20])
+        self.assertEqual(len(result["phases"]), 3)
+        self.assertTrue(result["research_only"])
+        self.assertIn("fast_or", result["rule_definitions"])
+
+    def test_rule_comparison_is_causal_to_future_price_changes(self):
+        from cyb_major_cycle_research import bear_risk_rule_comparison_audit
+        weekly = self._weekly()
+        audit = {"as_of_date": weekly[-1][0].isoformat(), "phases": []}
+        first = bear_risk_rule_comparison_audit(weekly, audit)
+        changed = list(weekly)
+        changed[-1] = (changed[-1][0], changed[-1][1] * 4)
+        second = bear_risk_rule_comparison_audit(changed, audit)
+        self.assertEqual(first["weekly_states"] if "weekly_states" in first else
+                         first["as_of_date"], second["weekly_states"] if "weekly_states" in second else
+                         second["as_of_date"])
+        self.assertEqual(first["summary"], second["summary"])
+
+    def test_invalid_transition_windows_are_rejected(self):
+        from cyb_major_cycle_research import bear_risk_rule_comparison_audit
+        with self.assertRaises(ValueError):
+            bear_risk_rule_comparison_audit(self._weekly(), {"phases": []},
+                                            transition_windows=(8, -1, 13))
