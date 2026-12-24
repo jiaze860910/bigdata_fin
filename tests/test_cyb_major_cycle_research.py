@@ -516,7 +516,14 @@ class FullCyclePhaseSignalAuditTests(unittest.TestCase):
                 {"direction": "bear", "start_date": "2021-07-01", "end_date": "2021-07-15", "first_trigger_date": "2021-07-15"}
             ]
         }}
-        result = full_cycle_phase_signal_audit(label, bear, realtime, transition_weeks=4)
+        weekly = []
+        from datetime import date, timedelta
+        for i in range(110):
+            d = date(2019, 1, 1) + timedelta(days=7*i)
+            close = 100.0 - i*0.2
+            ma40 = 105.0 - i*0.1
+            weekly.append({"date": d.isoformat(), "close": close, "ma40": ma40})
+        result = full_cycle_phase_signal_audit(label, bear, realtime, weekly_states=weekly, transition_weeks=4)
         self.assertEqual(result["bull_phase_count"], 1)
         self.assertEqual(result["bear_phase_count"], 1)
         bull = result["summary"]["major_bull"]["phase_details"]
@@ -529,6 +536,8 @@ class FullCyclePhaseSignalAuditTests(unittest.TestCase):
         self.assertEqual(bear_phase["signal_counts"]["phase_interior"]["candidate_against_phase"], 1)
         self.assertTrue(result["causal_signal_generation"])
         self.assertTrue(result["retrospective_phase_labels"])
+        self.assertIn("prior_13w_low_break", bull_phase["structural_risk_trigger_dates"])
+        self.assertIn("structural_risk_trigger_comparison", result)
 
     def test_open_bear_phase_is_not_marked_completed(self):
         from cyb_major_cycle_research import full_cycle_phase_signal_audit
@@ -537,7 +546,7 @@ class FullCyclePhaseSignalAuditTests(unittest.TestCase):
             {"regimes": [{"start_peak_date": "2026-06-01", "end_trough_date": None,
                           "status": "open_bear_phase_trough_unconfirmed"}]},
             {"latest_week": "2026-12-24", "signal_quality_audit": {"candidate_episodes": [], "confirmation_episodes": []}},
-            as_of_date="2026-12-24"
+            weekly_states=[], as_of_date="2026-12-24"
         )
         phase = result["phases"][0]
         self.assertIsNone(phase["end_date"])
