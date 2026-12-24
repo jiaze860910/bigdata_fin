@@ -64,6 +64,25 @@ class MajorCycleResearchTests(unittest.TestCase):
         self.assertFalse(bear_diag["ma40_above_ma60"])
         self.assertFalse(bear_diag["strong_long_term_structure"])
 
+    def test_cycle_duration_diagnostics_separates_short_rally_from_longer_advances(self):
+        from cyb_major_cycle_research import cycle_duration_diagnostics
+        cycles = [
+            {"cycle_no": 1, "start_trough": {"date": "2015-09-02", "price": 1855.032},
+             "peak": {"date": "2015-12-18", "price": 2830.259},
+             "end_trough": {"date": "2019-01-04", "price": 1245.157},
+             "rise_pct": 52.57},
+            {"cycle_no": 2, "start_trough": {"date": "2019-01-04", "price": 1245.157},
+             "peak": {"date": "2021-08-06", "price": 3490.902},
+             "end_trough": {"date": "2024-09-13", "price": 1535.168},
+             "rise_pct": 180.36},
+        ]
+        result = cycle_duration_diagnostics(cycles)
+        self.assertFalse(result[0]["passes_26_week_duration"])
+        self.assertTrue(result[1]["passes_26_week_duration"])
+        self.assertTrue(result[1]["passes_52_week_duration"])
+        self.assertTrue(result[0]["retrospective_only"])
+        self.assertLess(result[0]["post_peak_drawdown_pct"], -30)
+
     def test_report_contains_two_separate_tracks(self):
         start = date(2010, 1, 4)
         rows = [(start + timedelta(days=i), 100 + (i % 30)) for i in range(500)]
