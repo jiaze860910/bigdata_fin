@@ -2117,41 +2117,40 @@ def full_cycle_phase_signal_audit(label_audit, bear_audit, realtime_audit, weekl
                  "ma40_below_4w", "strict_ma40_downtrend")
         found = {name: None for name in names}
         streak = 0
+        previous_strict_active = False
         for i, row in enumerate(weekly_states):
             d = weekly_dates[i]
-            if d < start_d or d > end_d:
-                if d < start_d and row.get("ma40") is not None and float(row["close"]) < float(row["ma40"]):
-                    streak += 1
-                elif d < start_d:
-                    streak = 0
-                continue
+            if d > end_d:
+                break
             ma40 = row.get("ma40")
             below = ma40 is not None and float(row["close"]) < float(ma40)
             streak = streak + 1 if below else 0
-            for n in (2, 3, 4):
-                key = f"ma40_below_{n}w"
-                if streak >= n and found[key] is None:
-                    found[key] = d.isoformat()
-            if i >= 13 and found["prior_13w_low_break"] is None:
-                prior_low = min(weekly_closes[i-13:i])
-                if weekly_closes[i] < prior_low:
-                    found["prior_13w_low_break"] = d.isoformat()
-            if i >= 4 and found["strict_ma40_downtrend"] is None and i >= 1:
+            strict_active = False
+            if i >= 5:
                 prev = weekly_states[i-1]
-                prev4 = weekly_states[i-5] if i >= 5 else None
-                ma40_prev4 = weekly_states[i-4].get("ma40")
-                ma40_prev = prev.get("ma40")
                 ma40_four_weeks_ago = weekly_states[i-4].get("ma40")
-                ma40_four_weeks_before_prev = weekly_states[i-5].get("ma40") if i >= 5 else None
-                two_below = (prev.get("ma40") is not None and ma40 is not None
+                ma40_four_weeks_before_prev = weekly_states[i-5].get("ma40")
+                ma40_prev = prev.get("ma40")
+                two_below = (ma40_prev is not None and ma40 is not None
                              and float(prev["close"]) < float(ma40_prev)
                              and float(row["close"]) < float(ma40))
-                slopes_down = (i >= 5 and ma40_four_weeks_ago is not None
+                slopes_down = (ma40_four_weeks_ago is not None
                                and ma40_four_weeks_before_prev is not None
                                and float(ma40) <= float(ma40_four_weeks_ago)
                                and float(ma40_prev) <= float(ma40_four_weeks_before_prev))
-                if two_below and slopes_down:
+                strict_active = bool(two_below and slopes_down)
+            if d >= start_d:
+                for n in (2, 3, 4):
+                    key = f"ma40_below_{n}w"
+                    if streak == n and found[key] is None:
+                        found[key] = d.isoformat()
+                if i >= 13 and found["prior_13w_low_break"] is None:
+                    prior_low = min(weekly_closes[i-13:i])
+                    if weekly_closes[i] < prior_low:
+                        found["prior_13w_low_break"] = d.isoformat()
+                if strict_active and not previous_strict_active and found["strict_ma40_downtrend"] is None:
                     found["strict_ma40_downtrend"] = d.isoformat()
+            previous_strict_active = strict_active
         ordered = sorted(
             ({"name": name, "date": dt,
               "weeks_after_phase_start": round((date.fromisoformat(dt)-start_d).days/7, 2)}
