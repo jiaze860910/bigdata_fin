@@ -38,7 +38,9 @@ def bottom_pathway_comparison_audit(weekly_states, regime_states=None, horizons=
         state_event = state_event or {}
         anchor = float(row.get("rolling_26w_low_close") or close[i])
         peak = close[i]
-        rebound_i = retest_i = reversal_i = confirm_i = None
+        rebound_i = retest_i = None
+        reversal_i = dates.index(state_event["reversal_watch_date"]) if state_event.get("reversal_watch_date") in dates else None
+        confirm_i = dates.index(state_event["bull_confirmation_date"]) if state_event.get("bull_confirmation_date") in dates else None
         for j in range(i + 1, min(len(rows), i + 53)):
             peak = max(peak, close[j])
             if reversal_i is None and rows[j].get("trend_reversal_watch"):
