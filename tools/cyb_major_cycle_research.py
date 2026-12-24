@@ -1025,11 +1025,50 @@ def bull_signal_forward_event_study(rows, transition_audit, horizons=(13, 26, 52
 
 
 
+
 def bear_bull_signal_trough_proximity_audit(daily_ohlc, bear_audit, forward_event_study):
-    """事后测量熊市内多头信号距离最终熊市谷底的位置；开放熊市不虚构谷底。"""
+    """复核事后熊市谷底锚点，并测量多头信号至区间实际最低收盘价的位置。"""
     regimes = bear_audit.get("regimes", [])
     daily = sorted(daily_ohlc, key=lambda x: x[0])
-    close_by_date = {d: float(c) for d, c, _, _ in daily}
+    regime_lows = {}
+    regime_anchor_audit = {}
+    for regime in regimes:
+        peak_date = date.fromisoformat(regime["start_peak_date"])
+        anchor_date = date.fromisoformat(regime["end_trough_date"]) if regime.get("end_trough_date") else None
+        key = regime["start_peak_date"]
+        if anchor_date is None:
+            regime_lows[key] = None
+            regime_anchor_audit[key] = {
+                "status": "open_trough_unconfirmed", "anchor_date": None,
+                "observed_min_close_date": None, "observed_min_close": None,
+                "anchor_price_difference_pct": None
+            }
+            continue
+        interval = [(d, float(c), float(h), float(l)) for d, c, h, l in daily
+                    if peak_date <= d <= anchor_date]
+        if not interval:
+            regime_lows[key] = None
+            regime_anchor_audit[key] = {"status": "missing_daily_coverage"}
+            continue
+        min_close_row = min(interval, key=lambda x: x[1])
+        min_low_row = min(interval, key=lambda x: x[3])
+        anchor_price = float(regime["end_trough_price"])
+        regime_lows[key] = {
+            "date": min_close_row[0], "close": min_close_row[1],
+            "intraday_low_date": min_low_row[0], "intraday_low": min_low_row[3]
+        }
+        regime_anchor_audit[key] = {
+            "status": "anchor_audited",
+            "anchor_date": regime["end_trough_date"],
+            "anchor_price": round(anchor_price, 3),
+            "observed_min_close_date": min_close_row[0].isoformat(),
+            "observed_min_close": round(min_close_row[1], 3),
+            "anchor_price_difference_pct": round((anchor_price / min_close_row[1] - 1) * 100, 2),
+            "observed_min_intraday_low_date": min_low_row[0].isoformat(),
+            "observed_min_intraday_low": round(min_low_row[3], 3),
+            "anchor_date_lag_weeks_after_min_close": round((anchor_date - min_close_row[0]).days / 7, 1)
+        }
+
     events = []
     for event in forward_event_study.get("events", []):
         if event.get("phase") != "bear_market":
@@ -1038,81 +1077,76 @@ def bear_bull_signal_trough_proximity_audit(daily_ohlc, bear_audit, forward_even
         matched = None
         for regime in regimes:
             peak = date.fromisoformat(regime["start_peak_date"])
-            trough = date.fromisoformat(regime["end_trough_date"]) if regime.get("end_trough_date") else None
-            if peak <= signal_date and (trough is None or signal_date <= trough):
+            anchor = date.fromisoformat(regime["end_trough_date"]) if regime.get("end_trough_date") else None
+            if peak <= signal_date and (anchor is None or signal_date <= anchor):
                 matched = regime
                 break
         if matched is None:
             continue
-        peak_date = date.fromisoformat(matched["start_peak_date"])
-        trough_date = date.fromisoformat(matched["end_trough_date"]) if matched.get("end_trough_date") else None
+        key = matched["start_peak_date"]
+        observed = regime_lows.get(key)
         signal_close = float(event["signal_close"])
-        if trough_date is None:
+        if observed is None:
             events.append({
                 "signal_date": event["signal_date"], "signal_stages": event.get("signal_stages", []),
-                "bear_market_start_peak": matched["start_peak_date"], "bear_market_status": "open_trough_unconfirmed",
-                "signal_close": round(signal_close, 3), "weeks_to_final_trough": None,
-                "final_trough_date": None, "final_trough_price": None,
-                "signal_to_final_trough_return_pct": None, "signal_above_final_trough_pct": None,
-                "within_13_weeks_of_final_trough": None, "within_26_weeks_of_final_trough": None,
-                "within_52_weeks_of_final_trough": None, "status": "insufficient_followup"
+                "bear_market_start_peak": key, "status": "insufficient_followup",
+                "signal_close": round(signal_close, 3), "observed_min_close_date": None,
+                "observed_min_close": None, "weeks_to_observed_min_close": None,
+                "signal_to_observed_min_close_return_pct": None,
+                "within_13_weeks_of_observed_min_close": None,
+                "within_26_weeks_of_observed_min_close": None,
+                "within_52_weeks_of_observed_min_close": None
             })
             continue
-        trough_price = float(matched["end_trough_price"])
-        weeks_to_trough = (trough_date - signal_date).days / 7
-        after = [(d, c, h, l) for d, c, h, l in daily if signal_date < d <= trough_date]
-        min_close = min((c for _, c, _, _ in after), default=None)
-        min_low = min((l for _, _, _, l in after), default=None)
+        days_to_low = (observed["date"] - signal_date).days
+        weeks_to_low = days_to_low / 7
         events.append({
             "signal_date": event["signal_date"], "signal_stages": event.get("signal_stages", []),
-            "bear_market_start_peak": matched["start_peak_date"], "bear_market_status": matched.get("status"),
+            "bear_market_start_peak": key, "status": "observed_close_low_measured",
             "signal_close": round(signal_close, 3),
-            "final_trough_date": matched["end_trough_date"], "final_trough_price": round(trough_price, 3),
-            "weeks_to_final_trough": round(weeks_to_trough, 1),
-            "signal_to_final_trough_return_pct": round((trough_price / signal_close - 1) * 100, 2),
-            "signal_above_final_trough_pct": round((signal_close / trough_price - 1) * 100, 2),
-            "lowest_close_after_signal_before_trough": round(min_close, 3) if min_close is not None else None,
-            "lowest_intraday_low_after_signal_before_trough": round(min_low, 3) if min_low is not None else None,
-            "within_13_weeks_of_final_trough": weeks_to_trough <= 13,
-            "within_26_weeks_of_final_trough": weeks_to_trough <= 26,
-            "within_52_weeks_of_final_trough": weeks_to_trough <= 52,
-            "status": "retrospective_trough_distance_measured"
+            "historical_cycle_trough_anchor_date": matched["end_trough_date"],
+            "observed_min_close_date": observed["date"].isoformat(),
+            "observed_min_close": round(observed["close"], 3),
+            "weeks_to_observed_min_close": round(weeks_to_low, 1),
+            "signal_to_observed_min_close_return_pct": round((observed["close"] / signal_close - 1) * 100, 2),
+            "signal_above_observed_min_close_pct": round((signal_close / observed["close"] - 1) * 100, 2),
+            "within_13_weeks_of_observed_min_close": 0 <= weeks_to_low <= 13,
+            "within_26_weeks_of_observed_min_close": 0 <= weeks_to_low <= 26,
+            "within_52_weeks_of_observed_min_close": 0 <= weeks_to_low <= 52,
+            "signal_after_observed_min_close": weeks_to_low < 0
         })
 
-    completed = [e for e in events if e["status"] == "retrospective_trough_distance_measured"]
-    by_regime = {}
-    for e in events:
-        key = e["bear_market_start_peak"]
-        by_regime.setdefault(key, []).append(e)
+    measured = [e for e in events if e.get("weeks_to_observed_min_close") is not None and e["weeks_to_observed_min_close"] >= 0]
     summaries = {}
-    for key, subset in by_regime.items():
-        measured = [e for e in subset if e["weeks_to_final_trough"] is not None]
+    for key in sorted({e["bear_market_start_peak"] for e in events}):
+        subset = [e for e in events if e["bear_market_start_peak"] == key]
+        valid = [e for e in subset if e.get("weeks_to_observed_min_close") is not None and e["weeks_to_observed_min_close"] >= 0]
         summaries[key] = {
-            "signal_count": len(subset),
-            "measured_count": len(measured),
-            "within_13_weeks_count": sum(e["within_13_weeks_of_final_trough"] is True for e in measured),
-            "within_26_weeks_count": sum(e["within_26_weeks_of_final_trough"] is True for e in measured),
-            "within_52_weeks_count": sum(e["within_52_weeks_of_final_trough"] is True for e in measured),
-            "median_weeks_to_final_trough": round(median([e["weeks_to_final_trough"] for e in measured]), 1) if measured else None,
-            "median_signal_above_final_trough_pct": round(median([e["signal_above_final_trough_pct"] for e in measured]), 2) if measured else None
+            "signal_count": len(subset), "measured_count": len(valid),
+            "within_13_weeks_count": sum(e["within_13_weeks_of_observed_min_close"] for e in valid),
+            "within_26_weeks_count": sum(e["within_26_weeks_of_observed_min_close"] for e in valid),
+            "within_52_weeks_count": sum(e["within_52_weeks_of_observed_min_close"] for e in valid),
+            "median_weeks_to_observed_min_close": round(median([e["weeks_to_observed_min_close"] for e in valid]), 1) if valid else None,
+            "median_signal_above_observed_min_close_pct": round(median([e["signal_above_observed_min_close_pct"] for e in valid]), 2) if valid else None
         }
     return {
-        "method": "将熊市内每个独立多头信号日期与事后确认的该轮熊市最终谷底比较；计算相隔周数、信号价到最终谷底的跌幅，以及信号后至谷底前的最低收盘/盘中低点。13/26/52周仅为事后距离分桶。",
+        "method": "先在每轮熊市顶部至原历史谷底锚点区间内复核最低日收盘价；信号距离按该最低收盘价日期计算。盘中最低价另列，不与收盘周期口径混用。",
+        "regime_anchor_audit": regime_anchor_audit,
         "events": events,
         "summary_by_bear_market_start_peak": summaries,
         "aggregate": {
-            "historical_signal_count": len(events),
-            "measured_final_trough_count": len(completed),
-            "within_13_weeks_count": sum(e["within_13_weeks_of_final_trough"] is True for e in completed),
-            "within_26_weeks_count": sum(e["within_26_weeks_of_final_trough"] is True for e in completed),
-            "within_52_weeks_count": sum(e["within_52_weeks_of_final_trough"] is True for e in completed),
-            "median_weeks_to_final_trough": round(median([e["weeks_to_final_trough"] for e in completed]), 1) if completed else None
+            "historical_signal_count": len(events), "measured_count": len(measured),
+            "within_13_weeks_count": sum(e["within_13_weeks_of_observed_min_close"] for e in measured),
+            "within_26_weeks_count": sum(e["within_26_weeks_of_observed_min_close"] for e in measured),
+            "within_52_weeks_count": sum(e["within_52_weeks_of_observed_min_close"] for e in measured),
+            "median_weeks_to_observed_min_close": round(median([e["weeks_to_observed_min_close"] for e in measured]), 1) if measured else None
         },
         "limitations": [
-            "最终谷底来自事后历史周期重建，信号当时并不知道未来谷底日期或价格。",
-            "仅有两轮已完成熊市可供测量，样本不足以形成可靠概率或实时阈值。",
-            "开放熊市若无最终谷底，只标记insufficient_followup，不计算距离或收益。",
-            "距离谷底近不等于信号能够实时确认底部；本审计不生成新交易规则。"
+            "最低收盘价只在已重建熊市区间及原谷底锚点日期范围内复核；不能证明锚点之后不会出现更低价格。",
+            "历史周期锚点和最低价均为事后信息，不能作为信号当时可用的条件。",
+            "仅有两轮已完成熊市，样本不足以形成可靠概率或实时阈值。",
+            "开放熊市无最终谷底时标记insufficient_followup，不计算距离。",
+            "接近事后最低收盘价不等于当时可以确认底部，本审计不生成交易规则。"
         ],
         "retrospective_only": True
     }
