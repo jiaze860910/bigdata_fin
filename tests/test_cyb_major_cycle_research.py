@@ -266,6 +266,36 @@ class MajorCycleResearchTests(unittest.TestCase):
         self.assertEqual(pivot["median_delay_weeks"], 4.0)
 
 
+
+    def test_bear_bull_signal_trough_proximity_audit_measures_only_completed_troughs(self):
+        from cyb_major_cycle_research import bear_bull_signal_trough_proximity_audit
+        daily = [
+            (date(2020, 1, 3), 100, 105, 95),
+            (date(2020, 2, 1), 90, 95, 85),
+            (date(2020, 3, 1), 80, 85, 75),
+            (date(2020, 4, 1), 70, 75, 65),
+        ]
+        bear = {"regimes": [
+            {"start_peak_date": "2020-01-01", "end_trough_date": "2020-03-01",
+             "end_trough_price": 80, "status": "historical_bear_phase_candidate"},
+            {"start_peak_date": "2020-03-15", "end_trough_date": None,
+             "end_trough_price": None, "status": "open_bear_phase_trough_unconfirmed"}
+        ]}
+        study = {"events": [
+            {"phase": "bear_market", "signal_date": "2020-01-03",
+             "signal_stages": ["candidate"], "signal_close": 100},
+            {"phase": "bear_market", "signal_date": "2020-04-01",
+             "signal_stages": ["candidate"], "signal_close": 70}
+        ]}
+        result = bear_bull_signal_trough_proximity_audit(daily, bear, study)
+        self.assertEqual(len(result["events"]), 2)
+        self.assertEqual(result["events"][0]["weeks_to_final_trough"], 8.3)
+        self.assertEqual(result["events"][0]["signal_to_final_trough_return_pct"], -20.0)
+        self.assertEqual(result["events"][1]["status"], "insufficient_followup")
+        self.assertIsNone(result["events"][1]["weeks_to_final_trough"])
+        self.assertEqual(result["aggregate"]["measured_final_trough_count"], 1)
+        self.assertTrue(result["retrospective_only"])
+
     def test_bull_signal_forward_event_study_deduplicates_same_date_and_marks_partial_horizons(self):
         from datetime import date, timedelta
         from cyb_major_cycle_research import bull_signal_forward_event_study
@@ -332,7 +362,7 @@ class MajorCycleResearchTests(unittest.TestCase):
         rows = [(start + timedelta(days=i), 100 + (i % 30)) for i in range(500)]
         report = build_report(rows)
         self.assertIn("realtime_cycle_experiment", report)
-        self.assertEqual(report["version"], "0.8.0")
+        self.assertEqual(report["version"], "0.9.0")
 
 
     def test_signal_quality_audit_matches_episodes_one_to_one(self):
