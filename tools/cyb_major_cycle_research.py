@@ -42,6 +42,29 @@ def load_daily(path: Path):
     return rows
 
 
+
+def load_daily_ohlc(path: Path):
+    """读取事件研究所需的日线OHLC；主周期引擎仍使用原有(date, close)输入。"""
+    output = []
+    with path.open("r", encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(f)
+        required = {"date", "high", "low", "close"}
+        if not reader.fieldnames or not required.issubset(reader.fieldnames):
+            raise ValueError("OHLC CSV必须包含date、high、low、close字段")
+        for n, row in enumerate(reader, 2):
+            try:
+                d = date.fromisoformat(row["date"][:10])
+                close = float(row["close"].replace(",", ""))
+                high = float(row["high"].replace(",", ""))
+                low = float(row["low"].replace(",", ""))
+            except Exception as exc:
+                raise ValueError(f"第{n}行OHLC无效：{exc}") from exc
+            if low <= 0 or high < low or not low <= close <= high:
+                raise ValueError(f"第{n}行OHLC价格关系无效")
+            output.append((d, close, high, low))
+    return sorted(output, key=lambda x: x[0])
+
+
 def weekly_bars(rows):
     """每个ISO周仅保留该周最后一个实际交易日的收盘价。"""
     grouped = {}
@@ -1001,7 +1024,7 @@ def bull_signal_forward_event_study(rows, transition_audit, horizons=(13, 26, 52
     }
 
 
-def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45)):
+def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=None):
     weekly = weekly_bars(rows)
     research = {}
     for threshold in thresholds:
@@ -1017,7 +1040,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45)):
     wf = walk_forward(weekly)
     realtime = realtime_cycle_experiment(weekly, label_audit)
     transition_audit = cycle_transition_quality_audit(label_audit, realtime, rows[-1][0].isoformat())
-    forward_event_study = bull_signal_forward_event_study(rows, transition_audit)
+    forward_event_study = bull_signal_forward_event_study(daily_ohlc if daily_ohlc is not None else [(d, close, close, close) for d, close in rows], transition_audit)
     return {
         "model": "创业板完整大周期研究版",
         "version": "0.8.0",
@@ -1058,7 +1081,7 @@ def main():
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     args = parser.parse_args()
     rows = load_daily(args.csv)
-    report = build_report(rows)
+    report = build_report(rows, daily_ohlc=load_daily_ohlc(args.csv))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
