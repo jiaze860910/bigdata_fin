@@ -81,6 +81,147 @@ def audit_candidate_episodes(weekly_states, horizons=(13, 26, 52)):
 
 
 
+def stage_transition_sequence_audit(weekly_states, regime_states=None, max_gap_weeks=26, horizons=(13, 26, 52)):
+    """按因果周线信号episode审计预警→构筑→趋势修复→严格确认的顺序、延迟与前瞻路径。"""
+    if max_gap_weeks < 1 or any(h < 1 for h in horizons):
+        raise ValueError("week windows must be positive")
+    flags = (
+        "downside_exhaustion_candidate",
+        "bottom_base_candidate",
+        "trend_reversal_watch",
+        "bull_trend_confirmed"
+    )
+    dates = [row["date"] for row in weekly_states]
+    index = {day: i for i, day in enumerate(dates)}
+    regime_by_date = {row["date"]: row.get("regime", "unresolved_transition")
+                      for row in (regime_states or [])}
+    episodes = {}
+    for flag in flags:
+        groups, active = [], []
+        for row in weekly_states:
+            if row.get(flag, False):
+                active.append(row)
+            elif active:
+                groups.append(active)
+                active = []
+        if active:
+            groups.append(active)
+        episodes[flag] = [{
+            "signal_date": group[0]["date"],
+            "episode_end_date": group[-1]["date"],
+            "signal_index": index[group[0]["date"]],
+            "end_index": index[group[-1]["date"]],
+            "episode_weeks": len(group),
+            "signal_close": float(group[0]["close"]),
+            "regime_at_signal": regime_by_date.get(group[0]["date"], "unresolved_transition")
+        } for group in groups]
+
+    def next_episode(flag, after_index):
+        return next((event for event in episodes[flag]
+                     if after_index < event["signal_index"] <= after_index + max_gap_weeks), None)
+
+    def forward_path(signal_index, signal_close):
+        result = {}
+        future = weekly_states[signal_index + 1:]
+        for horizon in horizons:
+            sample = future[:horizon]
+            complete = len(sample) == horizon
+            closes = [float(row["close"]) for row in sample]
+            result[str(horizon)] = {
+                "complete": complete,
+                "observed_weeks": len(sample),
+                "return_pct": round((closes[-1] / signal_close - 1) * 100, 2) if complete and signal_close else None,
+                "mfe_pct": round((max(closes) / signal_close - 1) * 100, 2) if closes and signal_close else None,
+                "mae_pct": round((min(closes) / signal_close - 1) * 100, 2) if closes and signal_close else None
+            }
+        return result
+
+    transitions = {}
+    pairs = list(zip(flags[:-1], flags[1:]))
+    for source_flag, target_flag in pairs:
+        events = []
+        for source in episodes[source_flag]:
+            target = next_episode(target_flag, source["signal_index"])
+            if target:
+                between = weekly_states[source["signal_index"]:target["signal_index"] + 1]
+                pre_min = min(float(row["close"]) for row in between)
+                pre_mae = (pre_min / source["signal_close"] - 1) * 100
+                events.append({
+                    "signal_date": source["signal_date"],
+                    "target_date": target["signal_date"],
+                    "delay_weeks": target["signal_index"] - source["signal_index"],
+                    "regime_at_source": source["regime_at_signal"],
+                    "source_episode_weeks": source["episode_weeks"],
+                    "source_episode_ended_before_target": source["end_index"] < target["signal_index"],
+                    "pre_confirmation_mae_pct": round(pre_mae, 2),
+                    "post_confirmation_forward": forward_path(target["signal_index"], target["signal_close"])
+                })
+        no_transition = [source for source in episodes[source_flag]
+                         if next_episode(target_flag, source["signal_index"]) is None]
+        grouped = {}
+        for event in events:
+            grouped.setdefault(event["regime_at_source"], []).append(event)
+        def summarize(items):
+            delays = sorted(x["delay_weeks"] for x in items)
+            maes = sorted(x["pre_confirmation_mae_pct"] for x in items)
+            return {
+                "event_count": len(items),
+                "median_delay_weeks": median(delays) if delays else None,
+                "median_pre_confirmation_mae_pct": round(median(maes), 2) if maes else None,
+                "source_episode_ended_before_target_count": sum(x["source_episode_ended_before_target"] for x in items)
+            }
+        transitions[f"{source_flag}_to_{target_flag}"] = {
+            **summarize(events),
+            "source_episode_count": len(episodes[source_flag]),
+            "no_transition_within_window_count": len(no_transition),
+            "no_transition_source_episode_ended_count": sum(x["end_index"] < min(len(weekly_states)-1, x["signal_index"] + max_gap_weeks) for x in no_transition),
+            "by_regime": {regime: summarize(items) for regime, items in grouped.items()},
+            "events": events
+        }
+
+    chains = []
+    for exhaustion in episodes[flags[0]]:
+        base = next_episode(flags[1], exhaustion["signal_index"])
+        trend = next_episode(flags[2], base["signal_index"]) if base else None
+        bull = next_episode(flags[3], trend["signal_index"]) if trend else None
+        milestones = [exhaustion, base, trend, bull]
+        complete = all(milestones)
+        delays = []
+        for left, right in zip(milestones[:-1], milestones[1:]):
+            delays.append(right["signal_index"] - left["signal_index"] if left and right else None)
+        chains.append({
+            "signal_date": exhaustion["signal_date"],
+            "regime_at_signal": exhaustion["regime_at_signal"],
+            "bottom_base_date": base["signal_date"] if base else None,
+            "trend_reversal_date": trend["signal_date"] if trend else None,
+            "bull_confirmation_date": bull["signal_date"] if bull else None,
+            "transition_delays_weeks": delays,
+            "complete_four_stage_sequence": complete
+        })
+
+    return {
+        "method": "四类信号分别按连续布尔episode切分；每一阶段只允许在上一阶段信号周之后的指定周数窗口内发生，严格确认不得与前一阶段同周；前瞻收益/MFE/MAE从目标阶段信号周之后开始计算。",
+        "stage_episode_counts": {flag: len(episodes[flag]) for flag in flags},
+        "max_gap_weeks_per_transition": max_gap_weeks,
+        "transitions": transitions,
+        "exhaustion_to_full_sequence": {
+            "source_episode_count": len(chains),
+            "complete_sequence_count": sum(x["complete_four_stage_sequence"] for x in chains),
+            "incomplete_sequence_count": sum(not x["complete_four_stage_sequence"] for x in chains),
+            "events": chains
+        },
+        "causal_at_each_signal": True,
+        "research_only": True,
+        "limitations": [
+            "历史背景分类只用于按信号周可见信息分组；不使用事后最低点参与实时分类。",
+            "同一市场阶段的多个episode可能重叠或相关，事件数不等于独立样本或概率。",
+            "未在窗口内出现下一阶段只表示本次序列未完成，不自动等同于假信号。",
+            "周收盘价前瞻MFE/MAE不包含盘中极值、交易成本或执行滑点。",
+            "未完成13/26/52周观察期的结果保留为不完整，不外推。"
+        ]
+    }
+
+
 def bottom_formation_experiment(weekly, start_date, drawdown_threshold=0.20,
                                 base_hold_weeks=8, base_rebound_pct=0.05,
                                 volatility_ratio_threshold=0.85, confirmation_weeks=3):
