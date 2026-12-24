@@ -274,5 +274,42 @@ class MajorCycleResearchTests(unittest.TestCase):
         self.assertTrue(report["limitations"])
 
 
+    def test_realtime_experiment_is_causal_under_prefix_extension(self):
+        from cyb_major_cycle_research import realtime_cycle_experiment
+        start = date(2020, 1, 3)
+        values = [200.0 - i * 1.5 for i in range(70)] + [95.0 + i * 2.0 for i in range(70)]
+        weekly = [(start + timedelta(days=7*i), value) for i, value in enumerate(values)]
+        labels = {"cycles": []}
+        full = realtime_cycle_experiment(weekly, labels)
+        prefix = realtime_cycle_experiment(weekly[:90], labels)
+        cutoff = weekly[89][0].isoformat()
+        full_prefix_events = [e for e in full["events"] if e["date"] <= cutoff]
+        self.assertEqual(full_prefix_events, prefix["events"])
+
+    def test_realtime_experiment_emits_candidate_and_confirmed_events(self):
+        from cyb_major_cycle_research import realtime_cycle_experiment
+        start = date(2020, 1, 3)
+        values = [200.0 - i * 1.5 for i in range(70)] + [95.0 + i * 2.0 for i in range(70)]
+        weekly = [(start + timedelta(days=7*i), value) for i, value in enumerate(values)]
+        labels = {"cycles": [
+            {"cycle_type": "major_bull_candidate", "start_trough_date": "2020-01-03",
+             "peak_date": "2021-05-01"}
+        ]}
+        result = realtime_cycle_experiment(weekly, labels)
+        event_types = {(e["direction"], e["stage"]) for e in result["events"]}
+        self.assertIn(("bear", "candidate"), event_types)
+        self.assertIn(("bear", "confirmed"), event_types)
+        self.assertIn(("bull", "candidate"), event_types)
+        self.assertIn(("bull", "confirmed"), event_types)
+        self.assertEqual(len(result["anchor_matches"]), 2)
+
+    def test_report_contains_isolated_realtime_experiment(self):
+        start = date(2010, 1, 4)
+        rows = [(start + timedelta(days=i), 100 + (i % 30)) for i in range(500)]
+        report = build_report(rows)
+        self.assertIn("realtime_cycle_experiment", report)
+        self.assertEqual(report["version"], "0.5.0")
+
+
 if __name__ == "__main__":
     unittest.main()
