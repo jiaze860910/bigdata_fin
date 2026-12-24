@@ -365,7 +365,7 @@ class MajorCycleResearchTests(unittest.TestCase):
         rows = [(start + timedelta(days=i), 100 + (i % 30)) for i in range(500)]
         report = build_report(rows)
         self.assertIn("realtime_cycle_experiment", report)
-        self.assertEqual(report["version"], "1.0.6")
+        self.assertEqual(report["version"], "1.0.7")
         self.assertIn("second_retest_structure_audit", report)
         self.assertIn("bottom_formation_experiment", report)
         self.assertIn("regime_context_audit", report)
@@ -744,7 +744,7 @@ class StageTransitionRobustnessAuditTests(unittest.TestCase):
         start = date(2020, 1, 3)
         rows = []
         for i in range(100):
-            confirmed = 20 <= i <= 35
+            confirmed = 15 <= i <= 35
             rows.append({
                 "date": (start + timedelta(days=7*i)).isoformat(),
                 "close": 100.0 + i,
@@ -752,7 +752,7 @@ class StageTransitionRobustnessAuditTests(unittest.TestCase):
                 "bottom_base_candidate": i == 5,
                 "trend_reversal_watch": i == 10,
                 "bull_trend_confirmed": confirmed,
-                "bull_confirmation_run_weeks": max(0, i-19) if confirmed else 0
+                "bull_confirmation_run_weeks": max(0, i-14) if confirmed else 0
             })
         regimes = [{"date": x["date"], "regime": "confirmed_bear_market"} for x in rows]
         result = stage_transition_robustness_audit(rows, regimes, windows=(5, 13, 26),
