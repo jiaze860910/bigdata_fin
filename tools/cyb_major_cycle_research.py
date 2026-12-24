@@ -2080,7 +2080,7 @@ def trend_reversal_dedup_sensitivity_audit(cohort, dedup_windows=(13, 26, 39),
     }
 
 
-def full_cycle_phase_signal_audit(label_audit, bear_audit, realtime_audit,
+def full_cycle_phase_signal_audit(label_audit, bear_audit, realtime_audit, weekly_states=None,
                                   transition_weeks=13, as_of_date=None):
     """将因果周线候选/确认episode映射到完整历史牛熊区间，检验内部调整与熊市趋势信号的区分度。"""
     if transition_weeks < 0:
@@ -2107,6 +2107,58 @@ def full_cycle_phase_signal_audit(label_audit, bear_audit, realtime_audit,
                 })
     episodes.sort(key=lambda x: (x["signal_date"], x["stage"], x["direction"]))
     buffer_days = transition_weeks * 7
+    weekly_states = weekly_states or []
+    weekly_dates = [date.fromisoformat(x["date"]) for x in weekly_states]
+    weekly_closes = [float(x["close"]) for x in weekly_states]
+    weekly_index = {x["date"]: i for i, x in enumerate(weekly_states)}
+
+    def risk_triggers(start_d, end_d):
+        names = ("prior_13w_low_break", "ma40_below_2w", "ma40_below_3w",
+                 "ma40_below_4w", "strict_ma40_downtrend")
+        found = {name: None for name in names}
+        streak = 0
+        for i, row in enumerate(weekly_states):
+            d = weekly_dates[i]
+            if d < start_d or d > end_d:
+                if d < start_d and row.get("ma40") is not None and float(row["close"]) < float(row["ma40"]):
+                    streak += 1
+                elif d < start_d:
+                    streak = 0
+                continue
+            ma40 = row.get("ma40")
+            below = ma40 is not None and float(row["close"]) < float(ma40)
+            streak = streak + 1 if below else 0
+            for n in (2, 3, 4):
+                key = f"ma40_below_{n}w"
+                if streak >= n and found[key] is None:
+                    found[key] = d.isoformat()
+            if i >= 13 and found["prior_13w_low_break"] is None:
+                prior_low = min(weekly_closes[i-13:i])
+                if weekly_closes[i] < prior_low:
+                    found["prior_13w_low_break"] = d.isoformat()
+            if i >= 4 and found["strict_ma40_downtrend"] is None and i >= 1:
+                prev = weekly_states[i-1]
+                prev4 = weekly_states[i-5] if i >= 5 else None
+                ma40_prev4 = weekly_states[i-4].get("ma40")
+                ma40_prev = prev.get("ma40")
+                ma40_four_weeks_ago = weekly_states[i-4].get("ma40")
+                ma40_four_weeks_before_prev = weekly_states[i-5].get("ma40") if i >= 5 else None
+                two_below = (prev.get("ma40") is not None and ma40 is not None
+                             and float(prev["close"]) < float(ma40_prev)
+                             and float(row["close"]) < float(ma40))
+                slopes_down = (i >= 5 and ma40_four_weeks_ago is not None
+                               and ma40_four_weeks_before_prev is not None
+                               and float(ma40) <= float(ma40_four_weeks_ago)
+                               and float(ma40_prev) <= float(ma40_four_weeks_before_prev))
+                if two_below and slopes_down:
+                    found["strict_ma40_downtrend"] = d.isoformat()
+        ordered = sorted(
+            ({"name": name, "date": dt,
+              "weeks_after_phase_start": round((date.fromisoformat(dt)-start_d).days/7, 2)}
+             for name, dt in found.items() if dt),
+            key=lambda x: (x["date"], x["name"])
+        )
+        return found, ordered
 
     def summarize_interval(kind, start, end, status, identity):
         start_d = date.fromisoformat(start)
@@ -2145,11 +2197,14 @@ def full_cycle_phase_signal_audit(label_audit, bear_audit, realtime_audit,
                 "confirmed_with_phase": sum(x["stage"] == "confirmed" and x["directional_alignment"] == "with_phase" for x in group),
                 "confirmed_against_phase": sum(x["stage"] == "confirmed" and x["directional_alignment"] == "against_phase" for x in group)
             }
+        risk_dates, risk_order = risk_triggers(start_d, end_d)
         return {
             "phase_type": kind, "identity": identity, "start_date": start,
             "end_date": end, "as_of_date": end_d.isoformat() if end is None else None,
             "status": status, "duration_weeks": round((end_d-start_d).days/7, 2),
             "transition_buffer_weeks_each_side": transition_weeks,
+            "structural_risk_trigger_dates": risk_dates,
+            "structural_risk_trigger_order": risk_order,
             "signal_counts": counts,
             "first_with_phase_signal": first_aligned,
             "first_with_phase_signal_delay_weeks": first_aligned["weeks_from_phase_start"] if first_aligned else None,
@@ -2195,6 +2250,15 @@ def full_cycle_phase_signal_audit(label_audit, bear_audit, realtime_audit,
     return {
         "method": "使用多数阈值支持的历史大级别上涨候选（谷底至顶部）及相邻候选之间的熊市区间作为事后阶段参照；将每周仅用当周及此前数据生成的候选/确认episode映射到区间。每个阶段首尾各排除指定周数作为转换观察带，分别统计阶段内部同向/反向信号与转换带信号。",
         "transition_buffer_weeks_each_side": transition_weeks,
+        "structural_risk_trigger_comparison": {
+            "method": "对每个完整牛熊阶段，从阶段起点起比较前13周低点跌破、连续2/3/4周收盘低于MA40、MA40下行且连续两周失守的首次触发日期；所有条件只使用触发周及此前周线。",
+            "phase_order": [{
+                "phase_type": p["phase_type"], "identity": p["identity"],
+                "trigger_order": p["structural_risk_trigger_order"]
+            } for p in phases],
+            "limitations": ["历史阶段起点是事后锚点；触发顺序只用于回看结构，不证明实时可提前知道周期边界。",
+                            "前13周低点破坏和MA40触发是结构预警，不直接等同熊市确认。"]
+        },
         "bull_phase_count": len(bull_cycles), "bear_phase_count": len(bear_phases),
         "signal_episode_count": len(episodes),
         "summary": summary, "phases": phases,
@@ -2243,7 +2307,8 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         bottom_formation["weekly_states"], regime_context["weekly_regime_states"])
     trend_reversal_dedup = trend_reversal_dedup_sensitivity_audit(trend_reversal_risk_cohort)
     full_cycle_phase_signals = full_cycle_phase_signal_audit(
-        label_audit, bear_audit, realtime, transition_weeks=13, as_of_date=rows[-1][0].isoformat())
+        label_audit, bear_audit, realtime, weekly_states=bottom_formation["weekly_states"],
+        transition_weeks=13, as_of_date=rows[-1][0].isoformat())
     trough_coverage = historical_trough_coverage_audit(bottom_formation["weekly_states"], daily_ohlc if daily_ohlc is not None else [(d, close, close, close) for d, close in rows], bear_audit)
     return {
         "model": "创业板完整大周期研究版",
