@@ -6,6 +6,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from cyb_major_cycle_research import weekly_bars, retrospective_pivots, walk_forward, build_report, pair_cycles, peak_regime_diagnostics
+from cyb_bottom_formation import bottom_formation_experiment
 
 
 class MajorCycleResearchTests(unittest.TestCase):
@@ -364,7 +365,8 @@ class MajorCycleResearchTests(unittest.TestCase):
         rows = [(start + timedelta(days=i), 100 + (i % 30)) for i in range(500)]
         report = build_report(rows)
         self.assertIn("realtime_cycle_experiment", report)
-        self.assertEqual(report["version"], "0.9.0")
+        self.assertEqual(report["version"], "1.0.0")
+        self.assertIn("bottom_formation_experiment", report)
 
 
     def test_signal_quality_audit_matches_episodes_one_to_one(self):
@@ -448,6 +450,28 @@ class MajorCycleResearchTests(unittest.TestCase):
         row = result["episode_classifications"][0]
         self.assertEqual(row["interpretation"], "bull_rally_inside_bear")
         self.assertNotIn("false_positive", row["interpretation"])
+
+
+    def test_bottom_formation_experiment_is_causal_under_prefix_extension(self):
+        start = date(2020, 1, 3)
+        values = [200.0 - i * (100.0 / 60) for i in range(61)]
+        values += [100.0 + i * 1.0 for i in range(12)]
+        weekly = [(start + timedelta(days=7*i), value) for i, value in enumerate(values)]
+        full = bottom_formation_experiment(weekly, date(2020, 1, 1))
+        prefix = bottom_formation_experiment(weekly[:68], date(2020, 1, 1))
+        cutoff = weekly[67][0].isoformat()
+        full_prefix = [row for row in full["weekly_states"] if row["date"] <= cutoff]
+        self.assertEqual(full_prefix, prefix["weekly_states"])
+        self.assertTrue(any(row["bottom_base_candidate"] for row in prefix["weekly_states"]))
+        self.assertTrue(prefix["research_only"])
+        self.assertFalse(prefix["retrospective_only"])
+
+    def test_bottom_formation_experiment_rejects_invalid_parameters(self):
+        with self.assertRaises(ValueError):
+            bottom_formation_experiment([], date(2020, 1, 1), drawdown_threshold=1.0)
+        with self.assertRaises(ValueError):
+            bottom_formation_experiment([], date(2020, 1, 1), base_hold_weeks=0)
+
 
 
 if __name__ == "__main__":
