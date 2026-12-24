@@ -1,6 +1,6 @@
 {
   "version": "ChiNext ETF Execution Audit V1.0",
-  "generated_at": "2026-12-23",
+  "generated_at": "2026-12-24",
   "signal_source": "创业板指数 399006",
   "price_source": "Eastmoney daily ETF K-line, fqt=1 forward-adjusted",
   "signal_rule": "冻结现有创业板周期识别及仓位阶梯；收盘后信号次日生效",
@@ -33,7 +33,7 @@
       "matched_sessions": 3651,
       "unmatched_etf_sessions": 0,
       "latest_qfq_close": 2.243,
-      "average_amount_20_sessions_cny": 11977789944.83,
+      "average_amount_20_sessions_cny": 11988709066.61,
       "strategy_cost_sensitivity": [
         {
           "total_return_pct": 228.75,
