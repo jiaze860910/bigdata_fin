@@ -365,7 +365,7 @@ class MajorCycleResearchTests(unittest.TestCase):
         rows = [(start + timedelta(days=i), 100 + (i % 30)) for i in range(500)]
         report = build_report(rows)
         self.assertIn("realtime_cycle_experiment", report)
-        self.assertEqual(report["version"], "1.1.2")
+        self.assertEqual(report["version"], "1.1.3")
         self.assertIn("second_retest_structure_audit", report)
         self.assertIn("bottom_formation_experiment", report)
         self.assertIn("regime_context_audit", report)
@@ -492,6 +492,45 @@ class MajorCycleResearchTests(unittest.TestCase):
         self.assertFalse(base["events"][0]["horizons"][1]["complete"])
         self.assertEqual(base["events"][0]["horizons"][1]["observed_weeks"], 4)
 
+
+
+    def test_drawdown_threshold_sensitivity_and_deduplication(self):
+        from cyb_major_cycle_research import (
+            trend_reversal_episode_risk_cohort_audit,
+            trend_reversal_dedup_sensitivity_audit
+        )
+        rows, regimes = self._fixture()
+        cohort = trend_reversal_episode_risk_cohort_audit(
+            rows, regimes, horizons=(13, 26, 52),
+            severe_drawdown_thresholds=(15, 20, 25)
+        )
+        event = cohort["events"][0]
+        self.assertEqual(set(event["first_severe_drawdown_dates"]), {"15", "20", "25"})
+        self.assertIn("15", event["forward_horizons"]["26"]["severe_drawdown_by_threshold"])
+        audit = trend_reversal_dedup_sensitivity_audit(cohort)
+        self.assertEqual(audit["raw_event_count"], 1)
+        self.assertEqual(audit["by_window"]["13"]["cluster_count"], 1)
+        self.assertIn("most_severe_52w_path", audit["by_window"]["26"]["rules"])
+        self.assertIn("25", audit["by_window"]["39"]["rules"]["earliest_signal"]["drawdown_thresholds"])
+        self.assertTrue(audit["limitations"])
+
+    def test_deduplication_separates_overlapping_episodes(self):
+        from cyb_major_cycle_research import trend_reversal_dedup_sensitivity_audit
+        base = {
+            "regime_at_signal": "unresolved_transition",
+            "episode_weeks": 1,
+            "first_severe_drawdown_dates": {"15": None, "20": None, "25": None},
+            "forward_horizons": {"52": {"complete": True, "close_mae_pct": -2,
+                "severe_drawdown_by_threshold": {"15": False, "20": False, "25": False}}},
+            "trigger_diagnostics": {}
+        }
+        events = []
+        for d in ("2020-01-03", "2020-03-06", "2021-01-01"):
+            events.append(dict(base, signal_date=d))
+        audit = trend_reversal_dedup_sensitivity_audit({"events": events})
+        self.assertEqual(audit["by_window"]["13"]["cluster_count"], 2)
+        self.assertEqual(audit["by_window"]["26"]["cluster_count"], 2)
+        self.assertEqual(audit["by_window"]["39"]["cluster_count"], 1)
 
 
 if __name__ == "__main__":
