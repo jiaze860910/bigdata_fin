@@ -3,6 +3,7 @@ on:
   push:
     paths:
       - 'tools/cyb_major_cycle_research.py'
+      - 'tools/cyb_bottom_formation.py'
       - 'tests/test_cyb_major_cycle_research.py'
       - 'tools/update_cyb_data.py'
       - 'tests/test_update_cyb_data.py'
