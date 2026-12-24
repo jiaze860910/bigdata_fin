@@ -214,6 +214,18 @@ def expected_cn_trading_weekdays(start_exclusive: date, end_inclusive: date):
     return days
 
 
+def filter_completed_session_bars(bars, cutoff_date: date):
+    """Discard the current A-share session until the official close-data cutoff."""
+    return {day: row for day, row in bars.items() if day <= cutoff_date}
+
+
+def exclude_unconfirmed_local_rows(existing, cutoff_date: date):
+    """Remove local rows newer than the latest session that should be finalized."""
+    kept = {day: row for day, row in existing.items() if day <= cutoff_date}
+    removed = sorted(day for day in existing if day > cutoff_date)
+    return kept, removed
+
+
 def classify_update_status(new_rows: int, missing_expected_sessions: int | None) -> str:
     """Separate a no-op update from a genuinely fresh dataset."""
     if new_rows > 0:
@@ -242,10 +254,21 @@ def main():
     if not existing:
         raise RuntimeError("Existing index CSV is empty")
 
-    old_latest = max(existing)
+    china_now = datetime.now(CHINA_TZ)
+    expected_through = expected_data_cutoff_date(china_now)
+    # Tencent/Eastmoney may expose an in-progress daily candle before the
+    # official post-close data window. Never compare or persist that partial bar.
     primary = fetch_tencent_bars()
-    # The same overlap validation below remains mandatory regardless of source.
-    remote, source_used = select_latest_source(primary, fetch_eastmoney_bars)
+    remote, source_used = select_latest_source(primary, fetch_eastmoney_bars, today=expected_through)
+    remote = filter_completed_session_bars(remote, expected_through)
+    if not remote:
+        raise RuntimeError(
+            f"No completed 399006 daily bars available through cutoff {expected_through.isoformat()}"
+        )
+    existing, provisional_local_rows_removed = exclude_unconfirmed_local_rows(existing, expected_through)
+    if not existing:
+        raise RuntimeError("No finalized local index history remains after excluding unconfirmed sessions")
+    old_latest = max(existing)
     remote_latest = max(remote)
     if remote_latest < old_latest:
         raise RuntimeError(
@@ -287,22 +310,25 @@ def main():
         )
 
     additions = [remote[day] for day in sorted(remote) if day > old_latest]
-    if additions:
-        with CSV_PATH.open("a", encoding="utf-8", newline="") as f:
-            writer = csv.DictWriter(f, fieldnames=FIELDS)
-            for row in additions:
-                writer.writerow({
-                    key: (
-                        row[key] if key == "date"
-                        else f"{row[key]:.0f}" if key == "volume"
-                        else f"{row[key]:.3f}"
-                    )
-                    for key in FIELDS
-                })
+    # Rewrite only after overlap checks pass; this also removes any previously
+    # persisted partial candle for the still-open current trading session.
+    merged = dict(existing)
+    merged.update({date.fromisoformat(row["date"]): row for row in additions})
+    with CSV_PATH.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=FIELDS)
+        writer.writeheader()
+        for day in sorted(merged):
+            row = merged[day]
+            writer.writerow({
+                key: (
+                    row[key] if key == "date"
+                    else f"{float(row[key]):.0f}" if key == "volume"
+                    else f"{float(row[key]):.3f}"
+                )
+                for key in FIELDS
+            })
 
     latest_remote_day = max(remote)
-    china_now = datetime.now(CHINA_TZ)
-    expected_through = expected_data_cutoff_date(china_now)
     try:
         expected_sessions = expected_cn_trading_weekdays(latest_remote_day, expected_through)
         missing_expected_sessions = len(expected_sessions)
@@ -323,6 +349,8 @@ def main():
         "max_overlap_close_difference": round(max_abs_diff, 6),
         "close_tolerance": CLOSE_TOLERANCE,
         "new_rows": len(additions),
+        "provisional_local_rows_removed": [d.isoformat() for d in provisional_local_rows_removed],
+        "completed_session_cutoff": expected_through.isoformat(),
         "new_latest_date": latest_remote_day.isoformat(),
         "new_latest_close": remote[latest_remote_day]["close"],
         "calendar_status": calendar_status,
