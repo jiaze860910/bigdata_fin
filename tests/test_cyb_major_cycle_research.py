@@ -5,7 +5,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-from cyb_major_cycle_research import weekly_bars, retrospective_pivots, walk_forward, build_report, pair_cycles
+from cyb_major_cycle_research import weekly_bars, retrospective_pivots, walk_forward, build_report, pair_cycles, peak_regime_diagnostics
 
 
 class MajorCycleResearchTests(unittest.TestCase):
@@ -46,6 +46,23 @@ class MajorCycleResearchTests(unittest.TestCase):
         self.assertEqual(cycles[0]["start_trough"]["date"], "2012-11-30")
         self.assertEqual(cycles[0]["peak"]["date"], "2015-06-12")
         self.assertEqual(cycles[0]["end_trough"]["date"], "2015-09-02")
+
+
+    def test_peak_diagnostics_distinguish_bull_trend_from_bear_rally(self):
+        start = date(2020, 1, 6)
+        bull = [(start + timedelta(days=7*i), float(100 + i*2)) for i in range(100)]
+        bull_peak = {"type": "peak", "date": bull[-1][0].isoformat(), "price": bull[-1][1]}
+        bull_diag = peak_regime_diagnostics(bull, [bull_peak])[0]
+        self.assertTrue(bull_diag["diagnostic_ready"])
+        self.assertTrue(bull_diag["strong_long_term_structure"])
+
+        bear_then_bounce_values = [300 - i*2 for i in range(80)] + [140 + i*1.5 for i in range(20)]
+        bear = [(start + timedelta(days=7*i), float(v)) for i, v in enumerate(bear_then_bounce_values)]
+        bear_peak = {"type": "peak", "date": bear[-1][0].isoformat(), "price": bear[-1][1]}
+        bear_diag = peak_regime_diagnostics(bear, [bear_peak])[0]
+        self.assertTrue(bear_diag["diagnostic_ready"])
+        self.assertFalse(bear_diag["ma40_above_ma60"])
+        self.assertFalse(bear_diag["strong_long_term_structure"])
 
     def test_report_contains_two_separate_tracks(self):
         start = date(2010, 1, 4)
