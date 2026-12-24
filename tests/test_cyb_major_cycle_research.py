@@ -1221,7 +1221,8 @@ class BearRiskRuleComparisonAuditTests(unittest.TestCase):
         self.assertEqual(set(result["summary"]), {
             "ma20_bear_candidate", "ma40_below_2w", "prior_13w_low_break",
             "strict_ma40_bear", "fast_or", "selective_and",
-            "base_plus_structure", "low_break_plus_strict"})
+            "base_plus_structure", "base_and_low_break", "base_and_ma40",
+            "base_and_both", "low_break_plus_strict"})
         self.assertEqual(result["transition_windows_weeks_each_side"], [8, 13, 20])
         self.assertEqual(len(result["phases"]), 3)
         self.assertTrue(result["research_only"])
