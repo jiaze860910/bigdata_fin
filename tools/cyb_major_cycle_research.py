@@ -906,6 +906,8 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45)):
     label_audit = historical_cycle_label_audit(research)
     bear_audit = bear_phase_audit(weekly, research, label_audit)
     wf = walk_forward(weekly)
+    realtime = realtime_cycle_experiment(weekly, label_audit)
+    transition_audit = cycle_transition_quality_audit(label_audit, realtime, rows[-1][0].isoformat())
     return {
         "model": "创业板完整大周期研究版",
         "version": "0.7.0",
@@ -919,10 +921,8 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45)):
         "bear_phase_audit": bear_audit,
         "pivot_confirmation_delay_audit": pivot_confirmation_delay_audit(research),
         "pivot_forward_structure_diagnostics": pivot_forward_structure_diagnostics(weekly, research),
-        "realtime_cycle_experiment": realtime_cycle_experiment(weekly, label_audit),
-        "cycle_transition_quality_audit": cycle_transition_quality_audit(
-            label_audit, realtime_cycle_experiment(weekly, label_audit), rows[-1][0].isoformat()
-        ),
+        "realtime_cycle_experiment": realtime,
+        "cycle_transition_quality_audit": transition_audit,
         "walk_forward": {
             "method": "周MA20/40/60结构、MA20/40四周斜率；熊市预警需连续3周收盘低于MA20且MA20下行；牛市确认需连续3周收盘>MA20>MA40>MA60且MA20/40均上行。",
             "first_bear_warning_date": wf["first_bear_warning_date"],
