@@ -308,7 +308,7 @@ class MajorCycleResearchTests(unittest.TestCase):
         rows = [(start + timedelta(days=i), 100 + (i % 30)) for i in range(500)]
         report = build_report(rows)
         self.assertIn("realtime_cycle_experiment", report)
-        self.assertEqual(report["version"], "0.6.0")
+        self.assertEqual(report["version"], "0.7.0")
 
 
     def test_signal_quality_audit_matches_episodes_one_to_one(self):
