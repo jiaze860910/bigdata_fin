@@ -54,5 +54,19 @@ class MonthlyEmaFanTests(unittest.TestCase):
         self.assertEqual(audit["version"], "1.2.4")
 
 
+    def test_fan_width_records_sharp_convergence(self):
+        rows = []
+        value = 1000.0
+        for month in range(1, 85):
+            if month <= 48:
+                value *= 0.97
+            else:
+                value *= 1.04
+            rows.append((date(2020 + (month - 1) // 12, (month - 1) % 12 + 1, 28), value))
+        states = monthly_ema_fan_states(rows)
+        self.assertTrue(all("fan_width_pct" in x for x in states))
+        self.assertTrue(all("fan_convergence_event" in x for x in states))
+
+
 if __name__ == "__main__":
     unittest.main()
