@@ -267,7 +267,7 @@ class MajorCycleResearchTests(unittest.TestCase):
 
 
 
-    def test_bear_bull_signal_trough_proximity_audit_measures_only_completed_troughs(self):
+    def test_bear_bull_signal_trough_proximity_audit_uses_observed_min_close_not_anchor(self):
         from cyb_major_cycle_research import bear_bull_signal_trough_proximity_audit
         daily = [
             (date(2020, 1, 3), 100, 105, 95),
@@ -276,9 +276,9 @@ class MajorCycleResearchTests(unittest.TestCase):
             (date(2020, 4, 1), 70, 75, 65),
         ]
         bear = {"regimes": [
-            {"start_peak_date": "2020-01-01", "end_trough_date": "2020-03-01",
-             "end_trough_price": 80, "status": "historical_bear_phase_candidate"},
-            {"start_peak_date": "2020-03-15", "end_trough_date": None,
+            {"start_peak_date": "2020-01-01", "end_trough_date": "2020-04-01",
+             "end_trough_price": 85, "status": "historical_bear_phase_candidate"},
+            {"start_peak_date": "2020-04-15", "end_trough_date": None,
              "end_trough_price": None, "status": "open_bear_phase_trough_unconfirmed"}
         ]}
         study = {"events": [
@@ -288,12 +288,13 @@ class MajorCycleResearchTests(unittest.TestCase):
              "signal_stages": ["candidate"], "signal_close": 70}
         ]}
         result = bear_bull_signal_trough_proximity_audit(daily, bear, study)
-        self.assertEqual(len(result["events"]), 2)
-        self.assertEqual(result["events"][0]["weeks_to_final_trough"], 8.3)
-        self.assertEqual(result["events"][0]["signal_to_final_trough_return_pct"], -20.0)
+        event = result["events"][0]
+        self.assertEqual(event["observed_min_close_date"], "2020-04-01")
+        self.assertEqual(event["observed_min_close"], 70)
+        self.assertEqual(event["weeks_to_observed_min_close"], 12.7)
+        self.assertEqual(result["regime_anchor_audit"]["2020-01-01"]["anchor_price_difference_pct"], 21.43)
         self.assertEqual(result["events"][1]["status"], "insufficient_followup")
-        self.assertIsNone(result["events"][1]["weeks_to_final_trough"])
-        self.assertEqual(result["aggregate"]["measured_final_trough_count"], 1)
+        self.assertEqual(result["aggregate"]["measured_count"], 1)
         self.assertTrue(result["retrospective_only"])
 
     def test_bull_signal_forward_event_study_deduplicates_same_date_and_marks_partial_horizons(self):
