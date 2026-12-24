@@ -50,10 +50,16 @@ def monthly_ema_fan_states(daily_rows, include_latest_partial=False):
         bear_order = all(fast[k] < fast[k + 1] for k in range(len(fast) - 1))
         bull_order = all(fast[k] > fast[k + 1] for k in range(len(fast) - 1))
         spread = (values[20] - values[3]) / month["close"] * 100
+        fan_width = (max(fast) - min(fast)) / month["close"] * 100
         prior = rows[i - 3] if i >= 3 else None
         prior_spread = prior["bear_fan_spread_pct"] if prior else None
-        spread_change = (
-            spread - prior_spread if prior_spread is not None else None
+        prior_width = prior["fan_width_pct"] if prior else None
+        spread_change = spread - prior_spread if prior_spread is not None else None
+        width_change = fan_width - prior_width if prior_width is not None else None
+        prior_month_width = rows[i - 1]["fan_width_pct"] if i >= 1 else None
+        convergence_1m = (
+            (fan_width / prior_month_width - 1) * 100
+            if prior_month_width is not None and prior_month_width > 0 else None
         )
         mid_slope = (
             (values[10] / ema_values[10][i - 3] - 1) * 100
@@ -64,21 +70,24 @@ def monthly_ema_fan_states(daily_rows, include_latest_partial=False):
         )
         state = "insufficient_history"
         if prior is not None:
-            if bear_order and spread > 0:
-                if spread_change is not None and spread_change > max(0.15, abs(prior_spread) * 0.08):
+            bearish_bias = month["close"] < values[20] and mid_slope is not None and mid_slope < -0.5
+            bullish_bias = month["close"] > values[20] and mid_slope is not None and mid_slope > 0.5
+            width_threshold = max(0.15, (prior_width or 0) * 0.08)
+            if bearish_bias and width_change is not None:
+                if width_change > width_threshold:
                     state = "bear_fan_divergence"
-                elif spread_change is not None and spread_change < -max(0.15, abs(prior_spread) * 0.08):
+                elif width_change < -width_threshold:
                     state = "bear_fan_contraction"
                 else:
                     state = "bear_fan_flat"
-            elif bull_order and spread < 0:
-                if spread_change is not None and spread_change < -max(0.15, abs(prior_spread) * 0.08):
+            elif bullish_bias and width_change is not None:
+                if width_change > width_threshold:
                     state = "bull_fan_divergence"
-                elif spread_change is not None and spread_change > max(0.15, abs(prior_spread) * 0.08):
+                elif width_change < -width_threshold:
                     state = "bull_fan_contraction"
                 else:
                     state = "bull_fan_flat"
-            elif abs(spread) <= 0.8 and mid_slope is not None and abs(mid_slope) <= 1.5:
+            elif fan_width <= 0.8 and mid_slope is not None and abs(mid_slope) <= 1.5:
                 state = "fan_compression"
             else:
                 state = "mixed_or_transition"
@@ -87,6 +96,10 @@ def monthly_ema_fan_states(daily_rows, include_latest_partial=False):
             "ema": {str(k): round(v, 3) for k, v in values.items()},
             "bear_order": bear_order, "bull_order": bull_order,
             "bear_fan_spread_pct": round(spread, 3),
+            "fan_width_pct": round(fan_width, 3),
+            "fan_width_change_3m_pct_point": round(width_change, 3) if width_change is not None else None,
+            "fan_convergence_1m_pct": round(convergence_1m, 2) if convergence_1m is not None else None,
+            "fan_convergence_event": bool(convergence_1m is not None and convergence_1m <= -25),
             "fan_spread_change_3m_pct_point": round(spread_change, 3) if spread_change is not None else None,
             "ema10_slope_3m_pct": round(mid_slope, 3) if mid_slope is not None else None,
             "price_vs_ema50_pct": round(price_vs_ema50, 3) if price_vs_ema50 is not None else None,
@@ -132,7 +145,7 @@ def monthly_ema_fan_audit(daily_rows, historical_cycles=None, as_of_date=None):
     by_date = {x["date"]: i for i, x in enumerate(states)}
     phase_results = []
     for cycle in (historical_cycles or {}).get("cycles", []):
-        if cycle.get("cycle_type") not in ("major_bull_candidate", "bear_market_rally"):
+        if cycle.get("cycle_type") not in ("major_bull_candidate", "bear_market_rally", "unresolved"):
             continue
         start = cycle.get("start_trough_date")
         end = cycle.get("peak_date")
@@ -142,6 +155,7 @@ def monthly_ema_fan_audit(daily_rows, historical_cycles=None, as_of_date=None):
         contraction = next((x for x in selected if x["state"] == "bear_fan_contraction"), None)
         compression = next((x for x in selected if x["state"] == "fan_compression"), None)
         bull_turn = next((x for x in selected if x["state"] in ("bull_fan_contraction", "bull_fan_divergence", "bull_fan_flat")), None)
+        convergence = next((x for x in selected if x.get("fan_convergence_event")), None)
         phase_results.append({
             "cycle_type": cycle.get("cycle_type"),
             "start_date": start, "peak_date": end,
@@ -150,7 +164,9 @@ def monthly_ema_fan_audit(daily_rows, historical_cycles=None, as_of_date=None):
             "monthly_observations": len(selected),
             "first_bear_contraction_date": contraction["date"] if contraction else None,
             "first_fan_compression_date": compression["date"] if compression else None,
+            "first_fan_convergence_date": convergence["date"] if convergence else None,
             "first_bull_fan_date": bull_turn["date"] if bull_turn else None,
+            "fan_convergence_month_count": sum(bool(x.get("fan_convergence_event")) for x in selected),
             "state_sequence": [x["state"] for x in selected],
             "retrospective_label_only": True,
         })
