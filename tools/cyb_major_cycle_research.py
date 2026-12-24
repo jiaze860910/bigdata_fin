@@ -2502,7 +2502,7 @@ def bear_risk_rule_comparison_audit(weekly, rolling_audit, transition_windows=(8
             "base_plus_structure": "MA20熊市候选 且（MA40连续2周失守 或 前13周低点破坏）",
             "low_break_plus_strict": "前13周低点破坏 且 严格MA40熊市结构"
         },
-        "summary": summary, "phases": phase_results,
+        "summary": summary, "phases": phase_results, "weekly_states": states,
         "limitations": ["历史标签为事后分段，只能用于验收归因。","历史周期数量有限，不可称准确率或概率。",
                         "MA40两周失守可能出现在牛市调整中。","开放熊市不计算最终底部识别滞后。",
                         "本研究不修改策略A、正式六阶段或仓位规则。"],
