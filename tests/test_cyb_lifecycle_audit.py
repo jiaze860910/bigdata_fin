@@ -63,7 +63,7 @@ class FullCycleLifecycleAuditTests(unittest.TestCase):
         audit = full_cycle_lifecycle_audit(
             {"weekly_states": [], "transitions": []}, {}, {}, bear, "2026-12-24"
         )
-        self.assertEqual(audit["retrospective_phase_attribution"]["open_bear_phase_count"], 0)
+        self.assertEqual(audit["retrospective_phase_attribution"]["open_bear_phase_count"], 1)
         self.assertIsNone(audit["retrospective_phase_attribution"]["bear_phase_references"][0]["end_trough_date"])
 
 
