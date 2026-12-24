@@ -740,3 +740,113 @@ def regime_context_audit(weekly_states, horizons=(13, 26, 52)):
             "前瞻结果按周收盘价计算MFE/MAE，不含盘中极值；历史未来收益与事后牛熊标签不参与信号周分类。"
         ]
     }
+
+
+def stage_transition_robustness_audit(weekly_states, regime_states=None,
+                                      windows=(13, 26, 39), horizons=(13, 26, 52),
+                                      persistence_weeks=(4, 8)):
+    """阶段转移窗口敏感性与严格牛市确认门槛消融；所有门槛只用信号周及此前数据。"""
+    if not windows or any(w < 1 for w in windows):
+        raise ValueError("transition windows must be positive")
+    if any(w < 1 for w in persistence_weeks):
+        raise ValueError("persistence windows must be positive")
+    sensitivity = {}
+    for window in windows:
+        result = stage_transition_sequence_audit(
+            weekly_states, regime_states, max_gap_weeks=window, horizons=horizons)
+        sensitivity[str(window)] = {
+            "stage_episode_counts": result["stage_episode_counts"],
+            "transitions": {
+                key: {k: value for k, value in item.items() if k != "events"}
+                for key, item in result["transitions"].items()
+            },
+            "complete_four_stage_sequence_count":
+                result["exhaustion_to_full_sequence"]["complete_sequence_count"],
+            "incomplete_four_stage_sequence_count":
+                result["exhaustion_to_full_sequence"]["incomplete_sequence_count"],
+            "complete_sequence_events":
+                [x for x in result["exhaustion_to_full_sequence"]["events"]
+                 if x["complete_four_stage_sequence"]]
+        }
+
+    regime_by_date = {x["date"]: x.get("regime", "unresolved_transition")
+                      for x in (regime_states or [])}
+    closes = [float(x["close"]) for x in weekly_states]
+    index = {x["date"]: i for i, x in enumerate(weekly_states)}
+    groups, active = [], []
+    for row in weekly_states:
+        if row.get("bull_trend_confirmed"):
+            active.append(row)
+        elif active:
+            groups.append(active)
+            active = []
+    if active:
+        groups.append(active)
+
+    episodes = []
+    for group in groups:
+        first = group[0]
+        i = index[first["date"]]
+        prior26 = closes[max(0, i-26):i]
+        breakout = bool(len(prior26) == 26 and float(first["close"]) > max(prior26))
+        forward = {}
+        for horizon in horizons:
+            future = weekly_states[i+1:i+1+horizon]
+            complete = len(future) == horizon
+            future_closes = [float(x["close"]) for x in future]
+            forward[str(horizon)] = {
+                "complete": complete,
+                "return_pct": round((future_closes[-1]/float(first["close"])-1)*100, 2)
+                    if complete else None,
+                "mae_pct": round((min(future_closes)/float(first["close"])-1)*100, 2)
+                    if future_closes else None
+            }
+        episodes.append({
+            "signal_date": first["date"], "signal_close": first["close"],
+            "episode_end_date": group[-1]["date"], "episode_weeks": len(group),
+            "regime_at_signal": regime_by_date.get(first["date"], "unresolved_transition"),
+            "breakout_prior_26w_high_at_signal": breakout,
+            "forward": forward
+        })
+
+    filter_audit = {}
+    for required in persistence_weeks:
+        accepted = [x for x in episodes if x["episode_weeks"] >= required]
+        filter_audit[str(required)] = {
+            "rule": f"严格确认状态连续保持至少{required}周；确认时间相对首次信号至少延后{required-1}周",
+            "accepted_episode_count": len(accepted),
+            "rejected_episode_count": len(episodes)-len(accepted),
+            "median_added_delay_weeks": required-1 if accepted else None,
+            "accepted_events": accepted
+        }
+    breakout_events = [x for x in episodes if x["breakout_prior_26w_high_at_signal"]]
+    regime_groups = {}
+    for event in episodes:
+        regime_groups.setdefault(event["regime_at_signal"], []).append(event)
+    return {
+        "method": "13/26/39周分别重算每段阶段转移与完整四阶段链；严格确认质量审计按连续bull_trend_confirmed episode统计。附加门槛仅作离线消融，不改变实时或正式规则。",
+        "window_sensitivity": sensitivity,
+        "strict_bull_confirmation_episode_count": len(episodes),
+        "strict_bull_confirmation_episodes": episodes,
+        "by_regime": {
+            regime: {"episode_count": len(items),
+                     "episode_dates": [x["signal_date"] for x in items]}
+            for regime, items in regime_groups.items()
+        },
+        "persistence_filter_ablation": filter_audit,
+        "prior_26w_high_breakout_filter": {
+            "accepted_episode_count": len(breakout_events),
+            "rejected_episode_count": len(episodes)-len(breakout_events),
+            "events": breakout_events
+        },
+        "known_2021_case": [x for x in episodes if x["signal_date"].startswith("2021-")],
+        "causal_at_signal": True,
+        "research_only": True,
+        "limitations": [
+            "窗口敏感性统计的episode可能重叠相关，不能解释为独立周期概率。",
+            "持续性过滤的episode长度包含未来周数，只用于评估延迟与样本变化；不能回填为首次信号周已知条件。",
+            "突破此前26周最高收盘价只在信号周以前的26周数据完整时判断；不足26周标记为否。",
+            "周收盘价前瞻MAE不含盘中极值、交易成本和滑点。",
+            "本审计不修改正式策略、仓位阈值、六阶段规则或定时任务。"
+        ]
+    }
