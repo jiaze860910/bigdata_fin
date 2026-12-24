@@ -1367,6 +1367,12 @@ class BottomReversalStateMachineTests(unittest.TestCase):
         ])
         self.assertEqual(result["summary"]["retest_defended_events"], 1)
         self.assertEqual(result["summary"]["bull_confirmed_events"], 1)
+        event = result["events"][0]
+        self.assertEqual(event["weeks_base_to_rebound"], 3)
+        self.assertEqual(event["weeks_base_to_retest"], 6)
+        self.assertEqual(event["weeks_base_to_reversal_watch"], 7)
+        self.assertEqual(event["weeks_base_to_bull_confirmation"], 8)
+        self.assertIn("unresolved_transition", result["summary"]["by_regime_at_candidate"])
         self.assertTrue(result["causal_signal_generation"])
         self.assertFalse(result["retrospective_labels_used_for_signal_generation"])
 
