@@ -709,8 +709,9 @@ class StageTransitionSequenceAuditTests(unittest.TestCase):
     def test_same_week_stage_does_not_count_as_transition(self):
         from cyb_bottom_formation import stage_transition_sequence_audit
         weekly = self._weekly(10)
+        for row in weekly:
+            row["bottom_base_candidate"] = False
         weekly[0]["bottom_base_candidate"] = True
-        weekly[2]["bottom_base_candidate"] = False
         result = stage_transition_sequence_audit(weekly)
         transition = result["transitions"]["downside_exhaustion_candidate_to_bottom_base_candidate"]
         self.assertEqual(transition["event_count"], 0)
