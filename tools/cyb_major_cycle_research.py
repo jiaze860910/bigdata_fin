@@ -582,11 +582,11 @@ def walk_forward(weekly, start_date=START_DATE):
 
 
 def realtime_cycle_experiment(weekly, label_audit, start_date=START_DATE, consecutive_weeks=3):
-    """独立、因果式周线候选/确认实验；不接入正式周期、策略A或六阶段。"""
+    """独立、因果式周线候选/确认实验，并审计连续信号episode；不接入正式系统。"""
     if consecutive_weeks < 1:
         raise ValueError("consecutive_weeks必须大于0")
     closes = [float(x[1]) for x in weekly]
-    bear_watch_run = bull_watch_run = bear_confirm_run = bull_confirm_run = 0
+    observations = {key: [] for key in ("bear_candidate", "bull_candidate", "bear_confirmed", "bull_confirmed")}
     events = []
     for i, (d, close) in enumerate(weekly):
         if d < start_date:
@@ -596,24 +596,69 @@ def realtime_cycle_experiment(weekly, label_audit, start_date=START_DATE, consec
         prev20 = sma(hist[:-4], 20) if len(hist) >= 24 else None
         prev40 = sma(hist[:-4], 40) if len(hist) >= 44 else None
         ready = all(x is not None for x in (ma20, ma40, ma60, prev20, prev40))
-        bear_watch = bool(ready and close < ma20 and ma20 < prev20)
-        bull_watch = bool(ready and close > ma20 and ma20 > prev20)
-        bear_confirm = bool(ready and close < ma20 < ma40 and ma20 < prev20 and ma40 < prev40)
-        bull_confirm = bool(ready and close > ma20 > ma40 > ma60 and ma20 > prev20 and ma40 > prev40)
-        bear_watch_run = bear_watch_run + 1 if bear_watch else 0
-        bull_watch_run = bull_watch_run + 1 if bull_watch else 0
-        bear_confirm_run = bear_confirm_run + 1 if bear_confirm else 0
-        bull_confirm_run = bull_confirm_run + 1 if bull_confirm else 0
+        conditions = {
+            "bear_candidate": bool(ready and close < ma20 and ma20 < prev20),
+            "bull_candidate": bool(ready and close > ma20 and ma20 > prev20),
+            "bear_confirmed": bool(ready and close < ma20 < ma40 and ma20 < prev20 and ma40 < prev40),
+            "bull_confirmed": bool(ready and close > ma20 > ma40 > ma60 and ma20 > prev20 and ma40 > prev40)
+        }
         day = d.isoformat()
-        for condition, run, direction, stage in (
-            (bear_watch, bear_watch_run, "bear", "candidate"),
-            (bull_watch, bull_watch_run, "bull", "candidate"),
-            (bear_confirm, bear_confirm_run, "bear", "confirmed"),
-            (bull_confirm, bull_confirm_run, "bull", "confirmed")
-        ):
-            if condition and run == consecutive_weeks:
-                events.append({"date": day, "direction": direction, "stage": stage,
+        for key, active in conditions.items():
+            observations[key].append({"date": day, "active": active, "close": round(float(close), 3)})
+        for key, active in conditions.items():
+            run = 0
+            if active:
+                j = len(observations[key]) - 1
+                while j >= 0 and observations[key][j]["active"]:
+                    run += 1
+                    j -= 1
+            if active and run == consecutive_weeks:
+                direction, stage = key.split("_", 1)
+                events.append({"date": day, "direction": direction, "stage": "candidate" if stage == "candidate" else "confirmed",
                                "close": round(float(close), 3)})
+
+    def make_episodes(key):
+        direction, stage = key.split("_", 1)
+        result, current = [], None
+        for item in observations[key]:
+            if item["active"]:
+                if current is None:
+                    current = {"direction": direction, "stage": "candidate" if stage == "candidate" else "confirmed",
+                               "start_date": item["date"], "end_date": item["date"], "weeks": 0,
+                               "first_trigger_date": None}
+                current["end_date"] = item["date"]
+                current["weeks"] += 1
+                if current["weeks"] == consecutive_weeks:
+                    current["first_trigger_date"] = item["date"]
+            elif current is not None:
+                current["status"] = "triggered" if current["first_trigger_date"] else "too_short_no_trigger"
+                result.append(current)
+                current = None
+        if current is not None:
+            current["status"] = "triggered" if current["first_trigger_date"] else "open_too_short"
+            result.append(current)
+        return result
+
+    episodes = []
+    for key in observations:
+        episodes.extend(make_episodes(key))
+    candidate_episodes = [e for e in episodes if e["stage"] == "candidate"]
+    confirmed_episodes = [e for e in episodes if e["stage"] == "confirmed"]
+    for candidate in candidate_episodes:
+        linked = [e for e in confirmed_episodes if e["direction"] == candidate["direction"]
+                  and e["start_date"] <= candidate["end_date"] and e["end_date"] >= candidate["start_date"]]
+        candidate["confirmation_episode_start"] = linked[0]["start_date"] if linked else None
+        if linked:
+            candidate["outcome"] = "confirmed"
+        elif candidate["end_date"] == (weekly[-1][0].isoformat() if weekly else None):
+            candidate["outcome"] = "pending_open"
+        else:
+            candidate["outcome"] = "withdrawn_without_confirmation"
+        opposite = "bear" if candidate["direction"] == "bull" else "bull"
+        next_opposite = [e for e in candidate_episodes if e["direction"] == opposite
+                         and e["start_date"] > candidate["end_date"]
+                         and (date.fromisoformat(e["start_date"]) - date.fromisoformat(candidate["end_date"])).days <= 13 * 7]
+        candidate["reversed_within_13_weeks"] = bool(next_opposite)
 
     anchors = []
     for cycle in label_audit.get("cycles", []):
@@ -623,25 +668,68 @@ def realtime_cycle_experiment(weekly, label_audit, start_date=START_DATE, consec
             {"anchor_type": "trough", "date": cycle["start_trough_date"], "expected_direction": "bull"},
             {"anchor_type": "peak", "date": cycle["peak_date"], "expected_direction": "bear"}
         ])
-    matches = []
-    for anchor in sorted(anchors, key=lambda x: (x["date"], x["anchor_type"])):
-        relevant = [e for e in events if e["direction"] == anchor["expected_direction"]
-                    and e["date"] >= anchor["date"]]
-        candidate = next((e for e in relevant if e["stage"] == "candidate"), None)
-        confirmed = next((e for e in relevant if e["stage"] == "confirmed"), None)
-        def delay(event):
-            if not event:
-                return None
-            days = (date.fromisoformat(event["date"]) - date.fromisoformat(anchor["date"])).days
-            return {"date": event["date"], "delay_days": days, "delay_weeks": round(days / 7, 2)}
-        matches.append({
-            "anchor_type": anchor["anchor_type"], "anchor_date": anchor["date"],
-            "expected_direction": anchor["expected_direction"],
-            "candidate": delay(candidate), "confirmed": delay(confirmed),
-            "candidate_status": "detected" if candidate else "not_detected",
-            "confirmation_status": "detected" if confirmed else "not_detected"
-        })
+    anchors.sort(key=lambda x: (x["date"], x["anchor_type"]))
+
+    def match_episodes(stage, episode_list):
+        used = set()
+        matches = []
+        for anchor in anchors:
+            later_same_direction = [a["date"] for a in anchors
+                                    if a["expected_direction"] == anchor["expected_direction"] and a["date"] > anchor["date"]]
+            boundary = min(later_same_direction) if later_same_direction else None
+            candidates = [(idx, ep) for idx, ep in enumerate(episode_list)
+                          if idx not in used and ep["direction"] == anchor["expected_direction"]
+                          and ep["start_date"] >= anchor["date"]
+                          and (boundary is None or ep["start_date"] < boundary)]
+            chosen = min(candidates, key=lambda pair: pair[1]["start_date"]) if candidates else None
+            if chosen:
+                idx, ep = chosen
+                used.add(idx)
+                event_date = ep["first_trigger_date"]
+                delay_days = ((date.fromisoformat(event_date) - date.fromisoformat(anchor["date"])).days
+                              if event_date else None)
+                matches.append({"anchor_type": anchor["anchor_type"], "anchor_date": anchor["date"],
+                                "expected_direction": anchor["expected_direction"], "matched_episode_start": ep["start_date"],
+                                "matched_episode_end": ep["end_date"], "signal_date": event_date,
+                                "delay_days": delay_days, "delay_weeks": round(delay_days / 7, 2) if delay_days is not None else None,
+                                "match_status": "matched_episode_triggered" if event_date else "matched_episode_but_no_trigger"})
+            else:
+                matches.append({"anchor_type": anchor["anchor_type"], "anchor_date": anchor["date"],
+                                "expected_direction": anchor["expected_direction"], "matched_episode_start": None,
+                                "matched_episode_end": None, "signal_date": None, "delay_days": None,
+                                "delay_weeks": None, "match_status": "no_episode_in_anchor_window"})
+        return matches
+
+    candidate_matches = match_episodes("candidate", candidate_episodes)
+    confirmed_matches = match_episodes("confirmed", confirmed_episodes)
     last_confirmed = next((e for e in reversed(events) if e["stage"] == "confirmed"), None)
+    quality = {
+        "method": "将连续为真的周线条件合并为episode；episode达到连续周数门槛才产生触发日期。历史锚点按方向和相邻同方向锚点窗口一对一匹配，每个episode最多匹配一次。",
+        "candidate_episode_counts": {
+            "bull": sum(e["direction"] == "bull" for e in candidate_episodes),
+            "bear": sum(e["direction"] == "bear" for e in candidate_episodes)
+        },
+        "candidate_outcomes": {
+            "confirmed": sum(e["outcome"] == "confirmed" for e in candidate_episodes),
+            "withdrawn_without_confirmation": sum(e["outcome"] == "withdrawn_without_confirmation" for e in candidate_episodes),
+            "pending_open": sum(e["outcome"] == "pending_open" for e in candidate_episodes),
+            "reversed_within_13_weeks": sum(e["reversed_within_13_weeks"] for e in candidate_episodes)
+        },
+        "confirmation_episode_counts": {
+            "bull": sum(e["direction"] == "bull" for e in confirmed_episodes),
+            "bear": sum(e["direction"] == "bear" for e in confirmed_episodes)
+        },
+        "candidate_episodes": candidate_episodes,
+        "confirmation_episodes": confirmed_episodes,
+        "candidate_anchor_matches": candidate_matches,
+        "confirmed_anchor_matches": confirmed_matches,
+        "limitations": [
+            "episode重叠用于候选与确认的过程关联，不等于历史大周期识别成功。",
+            "历史锚点来自事后标签；锚点窗口是一种审计配对约定，不是实时预测区间。",
+            "未匹配episode不自动判定为误报；未匹配锚点也不自动判定为漏报。",
+            "13周反向仅为描述性观察窗口，不是正式规则或止损阈值。"
+        ]
+    }
     return {
         "method": (
             f"周线候选：连续{consecutive_weeks}周收盘价位于MA20同侧且MA20四周斜率同向；"
@@ -656,7 +744,7 @@ def realtime_cycle_experiment(weekly, label_audit, start_date=START_DATE, consec
             "bull_confirmed": sum(1 for e in events if e["direction"] == "bull" and e["stage"] == "confirmed"),
             "bear_confirmed": sum(1 for e in events if e["direction"] == "bear" and e["stage"] == "confirmed")
         },
-        "anchor_matches": matches,
+        "signal_quality_audit": quality,
         "events": events,
         "latest_week": weekly[-1][0].isoformat() if weekly else None,
         "latest_confirmed_direction": last_confirmed["direction"] if last_confirmed else None,
@@ -668,7 +756,6 @@ def realtime_cycle_experiment(weekly, label_audit, start_date=START_DATE, consec
             "不使用未来数据生成每周事件；不修改原walk_forward、正式六阶段或策略A。"
         ]
     }
-
 
 
 def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45)):
@@ -687,7 +774,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45)):
     wf = walk_forward(weekly)
     return {
         "model": "创业板完整大周期研究版",
-        "version": "0.5.0",
+        "version": "0.6.0",
         "data_start": rows[0][0].isoformat(),
         "analysis_start": START_DATE.isoformat(),
         "data_end": rows[-1][0].isoformat(),
