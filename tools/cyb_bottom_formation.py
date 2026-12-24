@@ -323,7 +323,6 @@ def second_retest_structure_audit(weekly_states, tolerances=(0.0, 0.02, 0.03),
                         breakout_i = k
                         event["breakout_rebound_high_date"] = row["date"]
                         event["combined_confirmation_date"] = row["date"]
-                        break
 
                 event["ma20_reclaim_after_retest_date"] = event["ma20_ma40_reclaim_date"]
                 milestone_indices = {
