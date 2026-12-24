@@ -365,7 +365,7 @@ class MajorCycleResearchTests(unittest.TestCase):
         rows = [(start + timedelta(days=i), 100 + (i % 30)) for i in range(500)]
         report = build_report(rows)
         self.assertIn("realtime_cycle_experiment", report)
-        self.assertEqual(report["version"], "1.0.5")
+        self.assertEqual(report["version"], "1.0.6")
         self.assertIn("second_retest_structure_audit", report)
         self.assertIn("bottom_formation_experiment", report)
         self.assertIn("regime_context_audit", report)
@@ -677,3 +677,61 @@ class HistoricalTroughCoverageAuditTests(unittest.TestCase):
         self.assertEqual(audit["actual_lowest_daily_close_date"],"2020-01-17")
         self.assertEqual(audit["candidate_signals_near_trough"]["bottom_base_candidate"]["nearest_signal_date"],"2020-01-10")
         self.assertTrue(audit["retrospective_benchmark_only"])
+
+
+class StageTransitionSequenceAuditTests(unittest.TestCase):
+    def _weekly(self, n=20):
+        start = date(2025, 1, 3)
+        rows = []
+        for i in range(n):
+            rows.append({
+                "date": (start + timedelta(days=7*i)).isoformat(),
+                "close": 100.0 + i,
+                "downside_exhaustion_candidate": i in (0, 1),
+                "bottom_base_candidate": i in (2, 3),
+                "trend_reversal_watch": i in (4, 5),
+                "bull_trend_confirmed": i >= 6
+            })
+        return rows
+
+    def test_four_stage_sequence_requires_strict_order(self):
+        from cyb_bottom_formation import stage_transition_sequence_audit
+        weekly = self._weekly()
+        regimes = [{"date": row["date"], "regime": "confirmed_bear_market"} for row in weekly]
+        result = stage_transition_sequence_audit(weekly, regimes)
+        self.assertEqual(result["stage_episode_counts"]["downside_exhaustion_candidate"], 1)
+        self.assertEqual(result["stage_episode_counts"]["bottom_base_candidate"], 1)
+        self.assertEqual(result["exhaustion_to_full_sequence"]["complete_sequence_count"], 1)
+        chain = result["exhaustion_to_full_sequence"]["events"][0]
+        self.assertEqual(chain["transition_delays_weeks"], [2, 2, 2])
+        self.assertTrue(result["causal_at_each_signal"])
+
+    def test_same_week_stage_does_not_count_as_transition(self):
+        from cyb_bottom_formation import stage_transition_sequence_audit
+        weekly = self._weekly(10)
+        weekly[0]["bottom_base_candidate"] = True
+        weekly[2]["bottom_base_candidate"] = False
+        result = stage_transition_sequence_audit(weekly)
+        transition = result["transitions"]["downside_exhaustion_candidate_to_bottom_base_candidate"]
+        self.assertEqual(transition["event_count"], 0)
+        self.assertEqual(transition["no_transition_within_window_count"], 1)
+
+    def test_prefix_does_not_change_past_signal_or_transition(self):
+        from cyb_bottom_formation import stage_transition_sequence_audit
+        weekly = self._weekly()
+        full = stage_transition_sequence_audit(weekly)
+        prefix = stage_transition_sequence_audit(weekly[:5])
+        full_first = full["transitions"]["downside_exhaustion_candidate_to_bottom_base_candidate"]["events"][0]
+        prefix_first = prefix["transitions"]["downside_exhaustion_candidate_to_bottom_base_candidate"]["events"][0]
+        self.assertEqual(full_first["signal_date"], prefix_first["signal_date"])
+        self.assertEqual(full_first["target_date"], prefix_first["target_date"])
+
+    def test_incomplete_forward_horizons_are_not_extrapolated(self):
+        from cyb_bottom_formation import stage_transition_sequence_audit
+        weekly = self._weekly(10)
+        result = stage_transition_sequence_audit(weekly, horizons=(13,))
+        event = result["transitions"]["downside_exhaustion_candidate_to_bottom_base_candidate"]["events"][0]
+        horizon = event["post_confirmation_forward"]["13"]
+        self.assertFalse(horizon["complete"])
+        self.assertIsNone(horizon["return_pct"])
+
