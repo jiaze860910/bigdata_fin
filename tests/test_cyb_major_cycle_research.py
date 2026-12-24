@@ -1235,9 +1235,7 @@ class BearRiskRuleComparisonAuditTests(unittest.TestCase):
         changed = list(weekly)
         changed[-1] = (changed[-1][0], changed[-1][1] * 4)
         second = bear_risk_rule_comparison_audit(changed, audit)
-        self.assertEqual(first["weekly_states"] if "weekly_states" in first else
-                         first["as_of_date"], second["weekly_states"] if "weekly_states" in second else
-                         second["as_of_date"])
+        self.assertEqual(first["weekly_states"][:-1], second["weekly_states"][:-1])
         self.assertEqual(first["summary"], second["summary"])
 
     def test_invalid_transition_windows_are_rejected(self):
