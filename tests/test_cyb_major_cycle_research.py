@@ -1171,7 +1171,8 @@ class RollingWalkForwardFullCycleAuditTests(unittest.TestCase):
                               "start_peak_date": weekly[70][0].isoformat(),
                               "end_trough_date": None}]}
         result = rolling_walk_forward_full_cycle_audit(weekly, labels, bears)
-        self.assertTrue(any(x["status"] == "revoked" for x in result["episodes"]))
+        self.assertTrue(any(x["status"] == "revoked_without_confirmation" for x in result["episodes"]))
+        self.assertTrue(all(x["status"] in ("advanced_to_confirmation", "revoked_without_confirmation", "open_at_as_of") for x in result["episodes"] if x["stage"] == "candidate"))
         open_bear = next(x for x in result["phases"] if x["type"] == "bear_market")
         self.assertFalse(open_bear["complete"])
         self.assertIsNotNone(open_bear["as_of_date"])
