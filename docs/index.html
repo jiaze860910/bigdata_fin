@@ -256,7 +256,22 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <div class="explain"><b>75%恢复</b><p>从回撤低点到反弹高点的区间，收复其中75%。这是观察标记，不单独构成正式确认。</p></div>
 <div class="explain"><b>正式确认</b><p>回撤修复后，收盘价重新高于原反弹最高收盘价，才记录为正式确认。</p></div>
 <div class="explain"><b>新周期启动</b><p>正式确认后，若收盘价较确认后的最高收盘回撤20%，系统启动下一轮深跌跟踪。</p></div>
-</div></section></div>
+</div></section>
+<section class="card section"><h2>完整大周期研究｜双路径恢复验证 V1.2.0</h2>
+<p class="section-intro">独立研究模块：将早期衰竭后的V形/直接恢复，与底部构筑后的二次回踩恢复，统一观察到同一个严格周线牛市确认终点。此研究不改变策略A、正式六阶段、仓位阈值或定时任务。</p>
+<div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr));margin:10px 0">
+ <div class="card"><div class="label">研究事件</div><div class="value" id="dualPathEpisodes">读取中…</div></div>
+ <div class="card"><div class="label">共同确认事件</div><div class="value" id="dualPathConfirmed">—</div></div>
+ <div class="card"><div class="label">质量过滤排除</div><div class="value" id="dualPathExcluded">—</div></div>
+ <div class="card"><div class="label">最新数据周</div><div class="value" style="font-size:16px" id="dualPathAsOf">—</div></div>
+</div>
+<h3 style="font-size:15px;margin:14px 0 8px">恢复路径分布</h3>
+<div id="dualPathCounts" class="muted">研究数据加载中…</div>
+<h3 style="font-size:15px;margin:16px 0 8px">三个关键历史案例｜确认后持续性</h3>
+<div id="dualPathCases" class="muted">研究数据加载中…</div>
+<div class="advice-note" id="dualPathMethod">研究口径与限制加载中…</div>
+</section>
+</div>
 </details>
 
 
@@ -632,5 +647,26 @@ fetch('./data/etf_execution.json?v='+Date.now()).then(r=>{if(!r.ok)throw Error('
 }).catch(e=>{
  ['etfMainReturn','etfMainMeta','etfMainHold','etfMainHoldMeta','etfMainMdd','etfMainMddMeta','etfCostRows','etfComponentRows','etfLiquidityRows','etfCashRows','etfCompareReturn','etfCompareRisk','etfComparePeriod','etfCapacityDecision','etfAuditNote'].forEach(id=>{const e2=document.getElementById(id);if(e2)e2.textContent='ETF审计数据暂不可用：'+e.message;});
 });
+</script>
+<script>
+fetch('data/major_cycle_research.json').then(r=>{if(!r.ok)throw new Error('研究报告尚未发布');return r.json();}).then(report=>{
+ const d=report.dual_path_cycle_audit;if(!d)throw new Error('报告缺少V1.2.0双路径研究字段');
+ const put=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+ put('dualPathEpisodes',d.episode_count);put('dualPathConfirmed',d.confirmed_episode_count);
+ put('dualPathExcluded',d.excluded_candidate_count);put('dualPathAsOf',d.as_of_date);
+ const labels={base_retest_defended:'底部构筑＋回踩守住',base_retest_failed_or_unconfirmed:'底部构筑＋回踩失败/未确认',base_candidate_without_confirmed_retest:'底部候选但未确认回踩',early_exhaustion_direct_recovery:'早期衰竭＋V形/直接恢复'};
+ const counts=Object.entries(d.path_counts||{}).map(([k,v])=>'<div class="kv"><span>'+(labels[k]||k)+'</span><b>'+v+' 个事件</b></div>').join('');
+ document.getElementById('dualPathCounts').innerHTML=counts||'暂无可归类事件';
+ const cases=d.case_comparison||{},caseLabels={2019_v_recovery:'2019｜V形恢复',2021_internal_pullback:'2021｜牛市内部调整',2024_recovery:'2024｜底部恢复'};
+ const pct=x=>x==null?'—':(Number(x)>0?'+':'')+Number(x).toFixed(2)+'%';
+ const rows=Object.entries(caseLabels).map(([k,label])=>{
+  const x=cases[k];if(!x)return '<div class="kv"><span>'+label+'</span><b>本轮未匹配到事件</b></div>';
+  const a=x.confirmation_forward_audit||{},h=n=>a[String(n)]&&a[String(n)].complete?'收益 '+pct(a[String(n)].return_pct)+'｜MAE '+pct(a[String(n)].mae_pct):'观察期未满';
+  return '<div class="kv"><span>'+label+'<br><span class="muted">'+x.path+'｜确认 '+(x.shared_strict_bull_confirmation_date||'未确认')+'</span></span><b style="text-align:right">13周 '+h(13)+'<br>26周 '+h(26)+'<br>52周 '+h(52)+'</b></div>';
+ }).join('');
+ document.getElementById('dualPathCases').innerHTML=rows;
+ const m=d.merge_window_sensitivity_episode_counts||{};
+ put('dualPathMethod','候选按当周滚动26周低点距离不超过'+d.candidate_distance_filter.max_distance_above_anchor_pct+'%纳入；超出者单列排除。事件合并窗口敏感性：13周 '+(m['13']??'—')+' 个｜26周 '+(m['26']??'—')+' 个｜39周 '+(m['39']??'—')+' 个。路径分类与确认后收益为事后审计，不是实时概率或交易信号。');
+}).catch(e=>{['dualPathEpisodes','dualPathConfirmed','dualPathExcluded','dualPathAsOf','dualPathCounts','dualPathCases','dualPathMethod'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='双路径研究数据暂不可用：'+e.message;});});
 </script>
 </body></html>
