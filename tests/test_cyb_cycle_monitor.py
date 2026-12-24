@@ -221,7 +221,7 @@ class CycleMonitorTests(unittest.TestCase):
         with self.assertRaises(NotImplementedError):
             expected_cn_trading_weekdays(date(2026, 12, 31), date(2027, 1, 4))
 
-    def test_forward_tracking_is_idempotent_and_rejects_older_dates(self):
+    def test_forward_tracking_is_idempotent_and_ignores_older_dates(self):
         import json
         import tempfile
         from update_forward_tracking import update_ledger
@@ -256,8 +256,11 @@ class CycleMonitorTests(unittest.TestCase):
             self.assertEqual([row["date"] for row in repeated_latest["snapshots"]], ["2026-12-14", "2026-12-15"])
             strategy["data_end"] = "2026-12-11"
             sp.write_text(json.dumps(strategy), encoding="utf-8")
-            with self.assertRaises(ValueError):
-                update_ledger(sp, lp)
+            before = lp.read_text(encoding="utf-8")
+            stale = update_ledger(sp, lp)
+            self.assertEqual(stale["_update_status"], "stale_snapshot_ignored")
+            self.assertEqual(stale["latest_date"], "2026-12-15")
+            self.assertEqual(lp.read_text(encoding="utf-8"), before)
 
 
     def test_position_strategy_exact_tier_boundaries(self):
