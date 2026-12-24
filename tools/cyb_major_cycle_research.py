@@ -381,6 +381,108 @@ def pivot_forward_structure_diagnostics(weekly, research, horizons=(13, 26, 52, 
     }
 
 
+
+def bear_phase_audit(weekly, research, label_audit):
+    """由相邻的大级别上涨候选反推出完整熊市区间，并单列最新未完成下跌段。"""
+    candidates = [
+        x for x in label_audit.get("cycles", [])
+        if x.get("cycle_type") == "major_bull_candidate"
+    ]
+    candidates.sort(key=lambda x: x["start_trough_date"])
+    index_by_date = {d.isoformat(): i for i, (d, _) in enumerate(weekly)}
+    close_by_date = {d.isoformat(): float(c) for d, c in weekly}
+    pivots_by_date = {}
+    for threshold, result in research.items():
+        for pivot in result.get("confirmed_pivots", []):
+            key = (pivot["type"], pivot["date"])
+            item = pivots_by_date.setdefault(key, {
+                "type": pivot["type"], "date": pivot["date"],
+                "price": pivot["price"], "thresholds": [], "confirmed_dates": []
+            })
+            item["thresholds"].append(threshold)
+            item["confirmed_dates"].append(pivot.get("confirmed_date"))
+
+    regimes = []
+    for previous, following in zip(candidates, candidates[1:]):
+        peak_date = previous["peak_date"]
+        trough_date = following["start_trough_date"]
+        if peak_date not in index_by_date or trough_date not in index_by_date:
+            continue
+        peak_price = close_by_date[peak_date]
+        trough_price = close_by_date[trough_date]
+        peak_pivot = pivots_by_date.get(("peak", peak_date), {})
+        trough_pivot = pivots_by_date.get(("trough", trough_date), {})
+        days = (date.fromisoformat(trough_date) - date.fromisoformat(peak_date)).days
+        intermediate_peaks = [
+            p for (kind, dt), p in pivots_by_date.items()
+            if kind == "peak" and peak_date < dt < trough_date
+        ]
+        regimes.append({
+            "start_peak_date": peak_date,
+            "start_peak_price": round(peak_price, 3),
+            "end_trough_date": trough_date,
+            "end_trough_price": round(trough_price, 3),
+            "drawdown_pct": round((trough_price / peak_price - 1) * 100, 2),
+            "duration_days": days,
+            "duration_weeks": round(days / 7, 2),
+            "start_peak_threshold_support_count": len(peak_pivot.get("thresholds", [])),
+            "end_trough_threshold_support_count": len(trough_pivot.get("thresholds", [])),
+            "peak_confirmation_dates": sorted({x for x in peak_pivot.get("confirmed_dates", []) if x}),
+            "trough_confirmation_dates": sorted({x for x in trough_pivot.get("confirmed_dates", []) if x}),
+            "intermediate_peak_count": len(intermediate_peaks),
+            "intermediate_peak_dates": sorted(p["date"] for p in intermediate_peaks),
+            "status": "historical_bear_phase_candidate",
+            "method_note": "相邻两段多数阈值支持的大级别上涨候选之间，以前一段顶部至后一段起始谷底定义熊市区间；中间反弹不拆成独立牛市。"
+        })
+
+    if candidates:
+        last = candidates[-1]
+        peak_date = last["peak_date"]
+        if peak_date in index_by_date:
+            peak_i = index_by_date[peak_date]
+            latest_date, latest_close = weekly[-1]
+            peak_price = close_by_date[peak_date]
+            post_peak = weekly[peak_i:]
+            low_i = min(range(len(post_peak)), key=lambda i: post_peak[i][1])
+            low_date, low_close = post_peak[low_i]
+            latest_days = (latest_date - date.fromisoformat(peak_date)).days
+            peak_pivot = pivots_by_date.get(("peak", peak_date), {})
+            regimes.append({
+                "start_peak_date": peak_date,
+                "start_peak_price": round(peak_price, 3),
+                "end_trough_date": None,
+                "end_trough_price": None,
+                "drawdown_pct": None,
+                "duration_days": latest_days,
+                "duration_weeks": round(latest_days / 7, 2),
+                "start_peak_threshold_support_count": len(peak_pivot.get("thresholds", [])),
+                "end_trough_threshold_support_count": 0,
+                "peak_confirmation_dates": sorted({x for x in peak_pivot.get("confirmed_dates", []) if x}),
+                "trough_confirmation_dates": [],
+                "intermediate_peak_count": 0,
+                "intermediate_peak_dates": [],
+                "status": "open_bear_phase_trough_unconfirmed",
+                "as_of_date": latest_date.isoformat(),
+                "latest_close": round(float(latest_close), 3),
+                "latest_drawdown_from_peak_pct": round((float(latest_close) / peak_price - 1) * 100, 2),
+                "lowest_close_since_peak": round(float(low_close), 3),
+                "lowest_close_date_since_peak": low_date.isoformat(),
+                "drawdown_to_lowest_close_pct": round((float(low_close) / peak_price - 1) * 100, 2),
+                "method_note": "最新上涨候选顶部之后尚未形成可确认的下一轮大级别底部；当前跌幅仅为进行中状态，不标记熊市结束。"
+            })
+
+    return {
+        "method": "相邻major_bull_candidate之间的顶部至下一轮底部作为完整熊市区间；最新候选顶部之后单列开放下跌段",
+        "regimes": regimes,
+        "limitations": [
+            "熊市边界依赖前后大级别上涨候选的历史标签，属于事后周期重建，不是实时信号。",
+            "若相邻大级别上涨候选标签日后被修订，对应熊市区间也会变化。",
+            "开放下跌段的当前回撤不能代替已确认熊市底部；未确认前不输出完成周期。",
+            "中间反弹被合并到同一熊市区间，避免把未获多数阈值支持的反弹误判为新牛市。"
+        ]
+    }
+
+
 def walk_forward(weekly, start_date=START_DATE):
     """完成周线上的保守趋势分类；所有指标只取当前及历史周线。"""
     closes = [x[1] for x in weekly]
@@ -439,6 +541,8 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45)):
             "duration_diagnostics": cycle_duration_diagnostics(pair_cycles(pivots)),
             "peak_regime_diagnostics": peak_regime_diagnostics(weekly, pivots)
         }
+    label_audit = historical_cycle_label_audit(research)
+    bear_audit = bear_phase_audit(weekly, research, label_audit)
     wf = walk_forward(weekly)
     return {
         "model": "创业板完整大周期研究版",
@@ -449,7 +553,8 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45)):
         "daily_observations": len(rows), "weekly_observations": len(weekly),
         "weekly_method": "ISO周内最后一个实际交易日收盘价",
         "retrospective_threshold_sensitivity": research,
-        "historical_cycle_label_audit": historical_cycle_label_audit(research),
+        "historical_cycle_label_audit": label_audit,
+        "bear_phase_audit": bear_audit,
         "pivot_forward_structure_diagnostics": pivot_forward_structure_diagnostics(weekly, research),
         "walk_forward": {
             "method": "周MA20/40/60结构、MA20/40四周斜率；熊市预警需连续3周收盘低于MA20且MA20下行；牛市确认需连续3周收盘>MA20>MA40>MA60且MA20/40均上行。",
