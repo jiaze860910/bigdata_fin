@@ -103,9 +103,3 @@ class DualPathCycleAuditTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-        with self.assertRaises(ValueError):
-            dual_path_cycle_audit(make_rows(), merge_windows=(0, 26, 39))
-
-
-if __name__ == "__main__":
-    unittest.main()
