@@ -171,7 +171,7 @@ def _non_overlapping_events(events, date_to_index, min_gap=120):
         "selected_indices": selected_indices,
     }
 
-def _recent_cycle_scope(rows, cycle_count=3):
+def _recent_cycle_scope(rows, cycle_count=4):
     """按正式周期引擎识别最近N个大周期；保留周期前252日仅作指标预热，不纳入统计。"""
     full = run(rows, include_history=True)
     history = full.get("daily_history", [])
@@ -209,7 +209,7 @@ def _recent_cycle_scope(rows, cycle_count=3):
 
 
 def validate(rows):
-    rows, cycle_scope = _recent_cycle_scope(rows, cycle_count=3)
+    rows, cycle_scope = _recent_cycle_scope(rows, cycle_count=4)
     observations = []
     stage4_rule_audit = Counter()
     stage4_context_audit = Counter()
@@ -366,7 +366,7 @@ def validate(rows):
         return [items[i] for i in indexes]
 
     return {
-        "validation_version": "walk-forward-v3-recent-3-cycles",
+        "validation_version": "walk-forward-v4-recent-4-cycles",
         "cycle_scope": cycle_scope,
         "method": "逐交易日截断历史数据；每个日期仅使用当日及之前的收盘价；原周期引擎与六阶段规则按当日重算。",
         "data_start": rows[0][0].isoformat(), "data_end": rows[-1][0].isoformat(),
@@ -438,7 +438,7 @@ def validate(rows):
                     lookback_trading_days=window)
                 for window in (500, 1000, 1500)
             },
-            "caveat": "所有匹配对照候选均限制在最近3个大周期的评估区间内；周期起点之前的预热数据不参与匹配。窗口敏感性仅用于比较这3个周期内部不同历史回看长度的匹配质量。"
+            "caveat": "所有匹配对照候选均限制在最近4个大周期的评估区间内；周期起点之前的预热数据不参与匹配。窗口敏感性仅用于比较这3个周期内部不同历史回看长度的匹配质量。"
         },
         "representative_case_samples": {
             "selection_method": "按日期顺序对完整案例序列等距抽样，最多每类12例；非随机抽样，仅用于人工核验。",
