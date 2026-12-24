@@ -108,11 +108,48 @@ class MajorCycleResearchTests(unittest.TestCase):
         audit = historical_cycle_label_audit(research)
         self.assertEqual(len(audit["cycles"]), 1)
         item = audit["cycles"][0]
-        self.assertEqual(item["cycle_type"], "bear_market_rally")
+        self.assertEqual(item["cycle_type"], "unresolved")
         self.assertEqual(item["threshold_support_count"], 2)
         self.assertEqual(item["threshold_total"], 5)
         self.assertTrue(item["retrospective_only"])
         self.assertEqual(item["label_status"], "candidate_not_frozen")
+
+
+    def test_single_threshold_long_advance_remains_unresolved(self):
+        from cyb_major_cycle_research import historical_cycle_label_audit
+        research = {
+            "20pct": {"cycles": [{"start_trough": {"date": "2019-06-06"},
+                "peak": {"date": "2021-02-10"}, "rise_pct": 141.08,
+                "end_trough": {"date": "2021-03-19"}}],
+                "duration_diagnostics": [{"start_trough_date": "2019-06-06",
+                "peak_date": "2021-02-10", "trough_to_peak_weeks": 87.86,
+                "post_peak_drawdown_pct": -21.74}]},
+            "30pct": {"cycles": [], "duration_diagnostics": []},
+            "35pct": {"cycles": [], "duration_diagnostics": []},
+            "40pct": {"cycles": [], "duration_diagnostics": []},
+            "45pct": {"cycles": [], "duration_diagnostics": []}
+        }
+        item = historical_cycle_label_audit(research)["cycles"][0]
+        self.assertEqual(item["cycle_type"], "unresolved")
+        self.assertEqual(item["threshold_support_count"], 1)
+
+    def test_major_candidate_requires_majority_and_consistent_support(self):
+        from cyb_major_cycle_research import historical_cycle_label_audit
+        research = {}
+        for threshold in ("20pct", "30pct", "35pct", "40pct", "45pct"):
+            cycles = []
+            diagnostics = []
+            if threshold != "20pct":
+                cycles = [{"start_trough": {"date": "2019-01-04"},
+                    "peak": {"date": "2021-08-06"}, "rise_pct": 180.36,
+                    "end_trough": {"date": "2024-09-13"}}]
+                diagnostics = [{"start_trough_date": "2019-01-04",
+                    "peak_date": "2021-08-06", "trough_to_peak_weeks": 135.0,
+                    "post_peak_drawdown_pct": -56.02}]
+            research[threshold] = {"cycles": cycles, "duration_diagnostics": diagnostics}
+        item = historical_cycle_label_audit(research)["cycles"][0]
+        self.assertEqual(item["cycle_type"], "major_bull_candidate")
+        self.assertEqual(item["threshold_support_count"], 4)
 
 
     def test_report_contains_two_separate_tracks(self):
