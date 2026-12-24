@@ -110,7 +110,7 @@ class DualPathCycleAuditTests(unittest.TestCase):
         result = dual_path_cycle_audit(rows, merge_windows=(13,))
         self.assertEqual(result["episode_count"], 2)
         self.assertEqual(result["confirmed_episode_count"], 1)
-\n    def test_invalid_windows_rejected(self):
+    def test_invalid_windows_rejected(self):
         with self.assertRaises(ValueError):
             dual_path_cycle_audit(make_rows(), merge_windows=(0, 26, 39))
 
