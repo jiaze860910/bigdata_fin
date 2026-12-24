@@ -264,3 +264,96 @@ def dual_path_cycle_audit(
             "不接入策略A、正式六阶段、仓位阈值或cron。",
         ],
     }
+
+
+
+def causal_dual_path_replay(weekly_states, bottom_state_machine=None, exhaustion_grace_weeks=3):
+    """V1.2.1 as-of replay: publish each path's state only on the week it becomes observable."""
+    if exhaustion_grace_weeks < 1:
+        raise ValueError("exhaustion_grace_weeks must be positive")
+    bottom_rows = {
+        row["date"]: row for row in (bottom_state_machine or {}).get("weekly_states", [])
+    }
+    path_a = "bear_trend"
+    exhaustion_age = 0
+    previous_bull = False
+    snapshots, transitions, confirmations = [], [], []
+    for row in weekly_states:
+        day = row["date"]
+        close = float(row["close"])
+        exhaustion = bool(row.get("downside_exhaustion_candidate"))
+        repair = bool(row.get("trend_reversal_watch"))
+        bull = bool(row.get("bull_trend_confirmed"))
+        bearish = bool(
+            row.get("ma20") is not None and row.get("ma40") is not None
+            and close < float(row["ma20"]) < float(row["ma40"])
+        )
+        old_a = path_a
+        if path_a == "bear_trend":
+            if exhaustion:
+                path_a, exhaustion_age = "exhaustion_watch", 0
+        elif path_a == "exhaustion_watch":
+            if repair:
+                path_a = "trend_repair_watch"
+            elif bearish:
+                path_a, exhaustion_age = "bear_trend", 0
+            elif exhaustion:
+                exhaustion_age = 0
+            else:
+                exhaustion_age += 1
+                if exhaustion_age >= exhaustion_grace_weeks:
+                    path_a = "bear_trend"
+        elif path_a == "trend_repair_watch":
+            if bull:
+                path_a = "bull_confirmed"
+            elif bearish:
+                path_a = "bear_trend"
+        elif path_a == "bull_confirmed" and bearish:
+            path_a = "bear_trend"
+        if path_a != old_a:
+            transitions.append({"date": day, "path": "A_direct_recovery",
+                                "from": old_a, "to": path_a, "close": round(close, 3)})
+
+        b_row = bottom_rows.get(day, {})
+        path_b = b_row.get("state", "not_available")
+        if path_b != "not_available" and snapshots:
+            prior_b = snapshots[-1]["path_b_state"]
+            if path_b != prior_b:
+                transitions.append({"date": day, "path": "B_base_retest",
+                                    "from": prior_b, "to": path_b, "close": round(close, 3)})
+        if bull and not previous_bull:
+            owners = []
+            if path_a == "bull_confirmed":
+                owners.append("A_direct_recovery")
+            if path_b == "bull_confirmed":
+                owners.append("B_base_retest")
+            confirmations.append({"date": day, "close": round(close, 3),
+                                  "path_owners": owners or ["unattributed"],
+                                  "counted_once": True})
+        snapshots.append({
+            "date": day, "close": round(close, 3),
+            "path_a_state": path_a, "path_b_state": path_b,
+            "exhaustion_signal": exhaustion, "trend_repair_signal": repair,
+            "strict_bull_signal": bull,
+            "information_cutoff": day,
+            "uses_future_data": False,
+        })
+        previous_bull = bull
+    return {
+        "version": "1.2.1",
+        "as_of_date": weekly_states[-1]["date"] if weekly_states else None,
+        "weekly_snapshots": snapshots,
+        "transition_count": len(transitions), "transitions": transitions,
+        "unique_confirmation_count": len(confirmations),
+        "confirmations": confirmations,
+        "causal_replay": True,
+        "future_data_used_for_live_state": False,
+        "retrospective_path_grouping_used": False,
+        "research_only": True,
+        "limitations": [
+            "路径A为衰竭观察→趋势修复→共同严格周线确认的直接恢复实验；不是正式周期规则。",
+            "路径B复用独立因果底部回踩状态机；其状态只在对应周末可见后记录。",
+            "路径A与路径B可能同周触发确认；确认按日期只记录一次，并保留路径归属。",
+            "确认后的13/26/52周收益与MAE只在独立事后审计中计算，不参与当周状态。",
+        ],
+    }
