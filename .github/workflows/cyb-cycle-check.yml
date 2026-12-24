@@ -119,6 +119,8 @@ jobs:
         run: python -m unittest discover -s tests -v
       - name: Run isolated major-cycle research
         run: python tools/cyb_major_cycle_research.py --output cyb_major_cycle_research.json
+          mkdir -p docs/data
+          cp cyb_major_cycle_research.json docs/data/major_cycle_research.json
       - name: Upload major-cycle research report
         uses: actions/upload-artifact@v4
         with:
@@ -157,7 +159,7 @@ jobs:
           mv docs/strategy_latest.json docs/data/strategy.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/data/latest.json docs/data/strategy.json docs/data/forward_tracking.json docs/data/update_status.json docs/data/drawdown_audit.json docs/data/etf_execution.json
+          git add docs/data/major_cycle_research.json docs/data/latest.json docs/data/strategy.json docs/data/forward_tracking.json docs/data/update_status.json docs/data/drawdown_audit.json docs/data/etf_execution.json
           if ! git diff --cached --quiet; then
             git commit -m "Update ChiNext cycle dashboard data"
             git fetch origin "${GITHUB_REF_NAME}"
