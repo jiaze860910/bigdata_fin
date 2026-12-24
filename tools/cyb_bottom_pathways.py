@@ -50,7 +50,8 @@ def bottom_pathway_comparison_audit(weekly_states, regime_states=None, horizons=
             if rebound_i is None and close[j] >= anchor * 1.08:
                 rebound_i = j
             if (rebound_i is not None and retest_i is None
-                    and reversal_i is None and confirm_i is None
+                    and (reversal_i is None or j < reversal_i)
+                    and (confirm_i is None or j < confirm_i)
                     and close[j] <= peak * 0.95):
                 retest_i = j
 
