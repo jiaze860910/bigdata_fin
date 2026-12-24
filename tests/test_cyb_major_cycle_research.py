@@ -365,7 +365,7 @@ class MajorCycleResearchTests(unittest.TestCase):
         rows = [(start + timedelta(days=i), 100 + (i % 30)) for i in range(500)]
         report = build_report(rows)
         self.assertIn("realtime_cycle_experiment", report)
-        self.assertEqual(report["version"], "1.0.3")
+        self.assertEqual(report["version"], "1.0.4")
         self.assertIn("second_retest_structure_audit", report)
         self.assertIn("bottom_formation_experiment", report)
         self.assertIn("regime_context_audit", report)
@@ -631,5 +631,5 @@ class RegimeContextAuditTests(unittest.TestCase):
         self.assertIn("future_13w", full["events"][0]["historical_outcome_audit"])
         self.assertIn(full["events"][0]["regime_at_signal"],
                       ("confirmed_bear_market", "bull_market_internal_pullback",
-                       "bear_transition_or_early_bear", "bear_recovery_or_transition",
+                       "bear_transition_or_early_bear", "bear_recovery_or_transition", "parabolic_advance_breakdown",
                        "unresolved_transition"))
