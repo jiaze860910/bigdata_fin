@@ -156,6 +156,7 @@ def bottom_formation_experiment(weekly, start_date, drawdown_threshold=0.20,
             "date": day.isoformat(), "close": round(close, 3),
             "drawdown_from_52w_high_pct": round(drawdown * 100, 2) if drawdown is not None else None,
             "weeks_since_26w_low": weeks_since_low,
+            "rolling_26w_low_close": round(low26, 3) if low26 is not None else None,
             "current_4w_return_pct": round(ret4 * 100, 2) if ret4 is not None else None,
             "previous_4w_return_pct": round(prev_ret4 * 100, 2) if prev_ret4 is not None else None,
             "downside_decelerating": decelerating,
@@ -164,6 +165,9 @@ def bottom_formation_experiment(weekly, start_date, drawdown_threshold=0.20,
             "volatility_ratio": round(vol_ratio, 3) if vol_ratio is not None else None,
             "volatility_compressed": compressed, "deep_drawdown_context": deep,
             "downside_exhaustion_candidate": exhaustion, "bottom_base_candidate": base,
+            "ma20": round(ma20, 3) if ma20 is not None else None,
+            "ma40": round(ma40, 3) if ma40 is not None else None,
+            "ma60": round(ma60, 3) if ma60 is not None else None,
             "ma20_rising_4w": ma20_rising, "trend_reversal_watch": reversal_watch,
             "strict_bull_structure": strict_bull, "bull_confirmation_run_weeks": bull_run,
             "bull_trend_confirmed": confirmed, "research_stage": stage
@@ -193,5 +197,141 @@ def bottom_formation_experiment(weekly, start_date, drawdown_threshold=0.20,
             "底部构筑阈值是待检验研究参数，不是已校准概率或正式交易阈值。",
             "严格周线多头结构确认通常有滞后，需与底部候选阶段分别评价。",
             "本模块不接入策略A、正式周期引擎、正式六阶段、仓位输出或定时任务。"
+        ]
+    }
+
+
+
+def second_retest_structure_audit(weekly_states, tolerances=(0.0, 0.02, 0.03),
+                                  rebound_pct=0.08, pullback_pct=0.05,
+                                  min_rebound_weeks=3, horizons=(13, 26, 52)):
+    """因果二次回踩状态机：首次底部候选→反弹→回撤→回踩低点确认。"""
+    if any(not 0 <= x < 0.2 for x in tolerances):
+        raise ValueError("tolerances must be in [0, 0.2)")
+    if not 0 < rebound_pct < 1 or not 0 < pullback_pct < 1 or min_rebound_weeks < 1:
+        raise ValueError("invalid retest parameters")
+
+    index_by_date = {row["date"]: i for i, row in enumerate(weekly_states)}
+    episodes, active = [], []
+    for row in weekly_states:
+        if row["bottom_base_candidate"]:
+            active.append(row)
+        elif active:
+            episodes.append(active)
+            active = []
+    if active:
+        episodes.append(active)
+
+    events_by_tolerance = {}
+    for tolerance in tolerances:
+        events = []
+        for episode in episodes:
+            signal = episode[0]
+            start_i = index_by_date[signal["date"]]
+            anchor = signal.get("rolling_26w_low_close")
+            event = {
+                "signal_date": signal["date"], "signal_close": signal["close"],
+                "anchor_low": anchor, "status": "retest_not_confirmed",
+                "rebound_date": None, "rebound_peak_close": None,
+                "pullback_start_date": None, "retest_confirm_date": None,
+                "retest_low_close": None, "weeks_signal_to_retest": None,
+                "max_adverse_excursion_to_retest_pct": None,
+                "anchor_tolerance_pct": round(tolerance * 100, 1),
+                "defended_prior_low": None, "formed_higher_low": None,
+                "ma20_reclaim_after_retest_date": None,
+                "strict_bull_confirmation_date": None,
+                "forward_horizons": []
+            }
+            if anchor is None or anchor <= 0:
+                event["status"] = "missing_anchor"
+                events.append(event)
+                continue
+
+            peak = float(signal["close"])
+            peak_i = start_i
+            pullback_i = None
+            retest_low = None
+            retest_i = None
+            min_seen = float(signal["close"])
+            for j in range(start_i + 1, len(weekly_states)):
+                row = weekly_states[j]
+                close = float(row["close"])
+                min_seen = min(min_seen, close)
+                if pullback_i is None:
+                    if close > peak:
+                        peak, peak_i = close, j
+                    if peak >= anchor * (1 + rebound_pct) and j - start_i >= min_rebound_weeks:
+                        if close <= peak * (1 - pullback_pct):
+                            pullback_i, retest_low, retest_i = j, close, j
+                            event["rebound_date"] = weekly_states[peak_i]["date"]
+                            event["rebound_peak_close"] = round(peak, 3)
+                            event["pullback_start_date"] = row["date"]
+                else:
+                    if close < retest_low:
+                        retest_low, retest_i = close, j
+                    # 一周收盘反弹确认回踩低点；仅依赖当前与上一周已知收盘
+                    if j > pullback_i and close > float(weekly_states[j - 1]["close"]):
+                        event["retest_confirm_date"] = row["date"]
+                        event["retest_low_close"] = round(retest_low, 3)
+                        event["weeks_signal_to_retest"] = j - start_i
+                        event["max_adverse_excursion_to_retest_pct"] = round(
+                            (min_seen / float(signal["close"]) - 1) * 100, 2)
+                        defended = retest_low >= anchor * (1 - tolerance)
+                        higher = retest_low > anchor
+                        event["defended_prior_low"] = defended
+                        event["formed_higher_low"] = higher
+                        event["status"] = "higher_low_retest_confirmed" if defended and higher else (
+                            "prior_low_defended_retest_confirmed" if defended else "prior_low_broken")
+                        retest_i = j
+                        break
+
+            if event["retest_confirm_date"]:
+                for row in weekly_states[retest_i:]:
+                    if row.get("ma20") is not None and row.get("close", 0) > row["ma20"] and row.get("ma20_rising_4w"):
+                        event["ma20_reclaim_after_retest_date"] = row["date"]
+                        break
+                    if row.get("strict_bull_structure"):
+                        event["strict_bull_confirmation_date"] = row["date"]
+                        break
+                for horizon in horizons:
+                    future = weekly_states[retest_i + 1:retest_i + horizon + 1]
+                    complete = len(future) == horizon
+                    event["forward_horizons"].append({
+                        "weeks": horizon, "complete": complete,
+                        "observed_weeks": len(future),
+                        "return_pct": round((future[-1]["close"] / float(weekly_states[retest_i]["close"]) - 1) * 100, 2) if complete else None,
+                        "mfe_pct": round((max(x["close"] for x in future) / float(weekly_states[retest_i]["close"]) - 1) * 100, 2) if future else None,
+                        "mae_pct": round((min(x["close"] for x in future) / float(weekly_states[retest_i]["close"]) - 1) * 100, 2) if future else None,
+                        "made_lower_close": min(x["close"] for x in future) < weekly_states[retest_i]["close"] if future else None
+                    })
+            events.append(event)
+
+        confirmed = [x for x in events if x["retest_confirm_date"]]
+        defended = [x for x in confirmed if x["defended_prior_low"]]
+        higher = [x for x in confirmed if x["formed_higher_low"]]
+        delays = [x["weeks_signal_to_retest"] for x in confirmed]
+        events_by_tolerance[str(round(tolerance * 100, 1))] = {
+            "episode_count": len(events), "retest_confirmed_count": len(confirmed),
+            "prior_low_defended_count": len(defended),
+            "higher_low_count": len(higher),
+            "prior_low_defended_rate_pct": round(len(defended) / len(confirmed) * 100, 2) if confirmed else None,
+            "higher_low_rate_pct": round(len(higher) / len(confirmed) * 100, 2) if confirmed else None,
+            "median_signal_to_retest_weeks": round(median(delays), 1) if delays else None,
+            "median_max_adverse_excursion_pct": round(median([x["max_adverse_excursion_to_retest_pct"] for x in confirmed]), 2) if confirmed else None,
+            "events": events
+        }
+    return {
+        "method": "以每个连续底部构筑候选episode首周的滚动26周最低收盘作为前低锚点；其后须先反弹至少8%，再从反弹峰值回撤至少5%，回踩后首次出现周收盘高于前一周即确认回踩低点。所有状态逐周推进，不读取未来最终谷底。",
+        "parameters": {"rebound_pct": rebound_pct * 100, "pullback_pct": pullback_pct * 100,
+                       "min_rebound_weeks": min_rebound_weeks,
+                       "low_tolerances_pct": [round(x * 100, 1) for x in tolerances]},
+        "sensitivity_by_low_tolerance": events_by_tolerance,
+        "research_only": True, "retrospective_only": False,
+        "limitations": [
+            "回踩确认采用收盘价较前一周上升，较简单但可能把短暂反弹误认为局部低点确认。",
+            "容差是敏感性参数，不代表可接受的真实破位幅度，也未做样本外校准。",
+            "episode可能重叠且同属一个熊市，事件数不等于独立周期样本或成功概率。",
+            "前瞻收益只统计回踩确认后的完整13/26/52周；未完成窗口不外推。",
+            "MA20重新站回与严格牛市结构是后续独立观察，不自动改变正式六阶段或策略A。"
         ]
     }
