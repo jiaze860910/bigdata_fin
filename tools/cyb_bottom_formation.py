@@ -391,12 +391,13 @@ def second_retest_structure_audit(weekly_states, tolerances=(0.0, 0.02, 0.03),
         higher = [x for x in confirmed if x["formed_higher_low"]]
         too_far_candidates = [x for x in events if x["status"] == "candidate_too_far_above_anchor"]
         too_far_retests = [x for x in events if x["status"] == "retest_too_far_above_anchor"]
-        delays = [x["weeks_signal_to_retest"] for x in confirmed]
+        retest_delays = [x["weeks_signal_to_retest"] for x in confirmed if x.get("weeks_signal_to_retest") is not None]
         milestone_summary = {}
         for milestone in ("retest", "ma20_ma40_reclaim", "breakout_rebound_high",
                           "combined_confirmation", "strict_bull_confirmation"):
             milestone_events = [x for x in events if x.get("milestone_forward_horizons", {}).get(milestone)]
             delay_field = {
+                "retest": "weeks_signal_to_retest",
                 "ma20_ma40_reclaim": "weeks_retest_to_ma20_ma40_reclaim",
                 "breakout_rebound_high": "weeks_ma20_ma40_reclaim_to_breakout",
                 "combined_confirmation": "weeks_signal_to_combined_confirmation"
@@ -437,7 +438,7 @@ def second_retest_structure_audit(weekly_states, tolerances=(0.0, 0.02, 0.03),
             "higher_low_count": len(higher),
             "prior_low_defended_rate_pct": round(len(defended) / len(confirmed) * 100, 2) if confirmed else None,
             "higher_low_rate_pct": round(len(higher) / len(confirmed) * 100, 2) if confirmed else None,
-            "median_signal_to_retest_weeks": round(median(delays), 1) if delays else None,
+            "median_signal_to_retest_weeks": round(median(retest_delays), 1) if retest_delays else None,
             "median_max_adverse_excursion_pct": round(median([x["max_adverse_excursion_to_retest_pct"] for x in confirmed]), 2) if confirmed else None,
             "events": events
         }
