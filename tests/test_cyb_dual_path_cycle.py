@@ -1,0 +1,94 @@
+import unittest
+from datetime import date, timedelta
+
+from tools.cyb_dual_path_cycle import dual_path_cycle_audit
+
+
+def make_rows(count=100):
+    rows = []
+    for i in range(count):
+        day = date(2020, 1, 3) + timedelta(days=7 * i)
+        rows.append({
+            "date": day.isoformat(), "close": 100.0 + i,
+            "downside_exhaustion_candidate": False,
+            "bottom_base_candidate": False,
+            "trend_reversal_watch": False,
+            "bull_trend_confirmed": False,
+            "strict_bull_structure": False,
+            "ma40": 90.0 + i,
+        })
+    return rows
+
+
+class DualPathCycleAuditTests(unittest.TestCase):
+    def test_direct_recovery_and_base_retest_share_confirmation_endpoint(self):
+        rows = make_rows()
+        rows[1]["downside_exhaustion_candidate"] = True
+        rows[4]["bottom_base_candidate"] = True
+        rows[6]["trend_reversal_watch"] = True
+        rows[7]["bull_trend_confirmed"] = True
+        rows[7]["strict_bull_structure"] = True
+        event = {
+            "base_candidate_date": rows[4]["date"],
+            "retest_defended": True,
+            "retest_confirm_date": rows[5]["date"],
+            "reversal_watch_date": rows[6]["date"],
+            "bull_confirmation_date": rows[7]["date"],
+            "status": "bull_confirmed",
+        }
+        result = dual_path_cycle_audit(rows, {"events": [event]})
+        self.assertEqual(result["episode_count"], 1)
+        item = result["episodes"][0]
+        self.assertEqual(item["path"], "base_retest_defended")
+        self.assertEqual(item["shared_strict_bull_confirmation_date"], rows[7]["date"])
+        self.assertTrue(item["path_classification_retrospective_only"])
+
+    def test_exhaustion_only_uses_direct_recovery_path(self):
+        rows = make_rows()
+        rows[2]["downside_exhaustion_candidate"] = True
+        rows[5]["trend_reversal_watch"] = True
+        rows[6]["bull_trend_confirmed"] = True
+        result = dual_path_cycle_audit(rows)
+        self.assertEqual(result["episode_count"], 1)
+        item = result["episodes"][0]
+        self.assertEqual(item["path"], "early_exhaustion_direct_recovery")
+        self.assertEqual(item["shared_strict_bull_confirmation_date"], rows[6]["date"])
+
+    def test_contiguous_candidate_weeks_are_one_episode(self):
+        rows = make_rows()
+        for i in (2, 3, 4):
+            rows[i]["downside_exhaustion_candidate"] = True
+        result = dual_path_cycle_audit(rows)
+        self.assertEqual(result["episode_count"], 1)
+        self.assertEqual(result["episodes"][0]["episode_start_date"], rows[2]["date"])
+
+    def test_gap_sensitivity_changes_episode_count_without_future_signal_leak(self):
+        rows = make_rows()
+        rows[1]["downside_exhaustion_candidate"] = True
+        rows[20]["bottom_base_candidate"] = True
+        result = dual_path_cycle_audit(rows, merge_windows=(13, 26, 39))
+        self.assertEqual(result["merge_window_sensitivity_episode_counts"]["13"], 2)
+        self.assertEqual(result["merge_window_sensitivity_episode_counts"]["26"], 1)
+        self.assertEqual(result["merge_window_sensitivity_episode_counts"]["39"], 1)
+        self.assertTrue(result["candidate_signal_generation_is_causal"])
+        self.assertTrue(result["path_grouping_and_path_classification_are_retrospective"])
+
+    def test_forward_horizon_is_not_extrapolated(self):
+        rows = make_rows(20)
+        rows[1]["downside_exhaustion_candidate"] = True
+        rows[3]["trend_reversal_watch"] = True
+        rows[4]["bull_trend_confirmed"] = True
+        result = dual_path_cycle_audit(rows, horizons=(13, 26, 52))
+        audit = result["episodes"][0]["confirmation_forward_audit"]
+        self.assertTrue(audit["13"]["complete"])
+        self.assertFalse(audit["26"]["complete"])
+        self.assertIsNone(audit["26"]["return_pct"])
+        self.assertFalse(audit["52"]["complete"])
+
+    def test_invalid_windows_rejected(self):
+        with self.assertRaises(ValueError):
+            dual_path_cycle_audit(make_rows(), merge_windows=(0, 26, 39))
+
+
+if __name__ == "__main__":
+    unittest.main()
