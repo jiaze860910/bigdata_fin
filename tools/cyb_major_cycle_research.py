@@ -2564,7 +2564,7 @@ def full_cycle_state_machine_audit(weekly, rolling_audit, bear_rule_audit, revok
             elif bear_candidate:
                 desired = "bear_watch" if current != "bear_confirmed" else "bear_confirmed"
             else:
-                desired = "bear_watch" if current == "bear_confirmed" else current
+                desired = current
         elif current in ("bull_watch", "bull_confirmed"):
             if bear_candidate:
                 desired = "bear_watch"
@@ -2593,7 +2593,6 @@ def full_cycle_state_machine_audit(weekly, rolling_audit, bear_rule_audit, revok
             if active_episode is not None:
                 active_episode["end_date"] = key
                 active_episode["end_state"] = desired
-                active_episode["duration_weeks"] = len([x for x in rows if x["state"] == current]) + 1
                 active_episode["status"] = "transitioned"
                 episodes.append(active_episode)
                 active_episode = None
@@ -2604,17 +2603,17 @@ def full_cycle_state_machine_audit(weekly, rolling_audit, bear_rule_audit, revok
                                           "bull_candidate_after_bear" if desired == "recovery_watch" else
                                           "bull_candidate" if desired == "bull_watch" else "candidate_revoked"})
             current = desired
-            active_episode = {"state": current, "start_date": key, "end_date": key}
+            active_episode = {"state": current, "start_date": key, "end_date": key, "duration_weeks": 0}
         elif active_episode is None:
-            active_episode = {"state": current, "start_date": key, "end_date": key}
+            active_episode = {"state": current, "start_date": key, "end_date": key, "duration_weeks": 0}
         if active_episode is not None:
             active_episode["end_date"] = key
+            active_episode["duration_weeks"] += 1
         rows.append({"date": key, "close": round(close, 3), "state": current,
                      "bear_candidate": bear_candidate, "bear_confirmed": bear_confirmed,
                      "bull_candidate": bull_candidate, "bull_confirmed": bull_confirmed,
                      "prior_13w_low_break": low_break})
     if active_episode is not None:
-        active_episode["duration_weeks"] = len([x for x in rows if x["state"] == current])
         active_episode["status"] = "open_at_as_of"
         episodes.append(active_episode)
     counts = {}
@@ -2624,6 +2623,27 @@ def full_cycle_state_machine_audit(weekly, rolling_audit, bear_rule_audit, revok
     for x in transitions:
         k = x["from"] + "->" + x["to"]
         transition_counts[k] = transition_counts.get(k, 0) + 1
+    phase_attribution = []
+    for phase in rolling_audit.get("phases", []):
+        start = date.fromisoformat(phase["start"])
+        end = date.fromisoformat(phase["end"]) if phase.get("end") else date.fromisoformat(rows[-1]["date"] if rows else rolling_audit["as_of_date"])
+        expected = "bull" if phase["type"] == "major_bull" else "bear"
+        expected_states = ("bull_watch", "bull_confirmed") if expected == "bull" else ("bear_watch", "bear_confirmed")
+        opposing_states = ("bear_watch", "bear_confirmed") if expected == "bull" else ("bull_watch", "bull_confirmed", "recovery_watch")
+        within = [x for x in rows if start <= date.fromisoformat(x["date"]) <= end]
+        aligned = [x for x in within if x["state"] in expected_states]
+        opposing = [x for x in within if x["state"] in opposing_states]
+        phase_attribution.append({
+            "phase_type": phase["type"], "start_date": phase["start"], "end_date": phase.get("end"),
+            "complete": phase.get("end") is not None,
+            "expected_direction": expected,
+            "first_aligned_state_date": aligned[0]["date"] if aligned else None,
+            "aligned_delay_weeks": round((date.fromisoformat(aligned[0]["date"])-start).days/7, 2) if aligned else None,
+            "aligned_weeks": len(aligned), "opposing_weeks": len(opposing),
+            "neutral_weeks": sum(x["state"] == "neutral" for x in within),
+            "observed_weeks": len(within),
+            "recognized": bool(aligned)
+        })
     return {
         "method": "每周基于因果周线候选/确认信号和前13周低点破坏运行状态机；候选失去触发条件后保留宽限周数，随后撤销。无历史牛熊标签参与信号生成。",
         "as_of_date": rows[-1]["date"] if rows else None,
@@ -2633,6 +2653,7 @@ def full_cycle_state_machine_audit(weekly, rolling_audit, bear_rule_audit, revok
         "state_counts": counts,
         "transition_counts": transition_counts,
         "transition_count": len(transitions),
+        "phase_attribution": phase_attribution,
         "transitions": transitions,
         "episodes": episodes,
         "weekly_states": rows,
