@@ -166,6 +166,37 @@ def peak_regime_diagnostics(weekly, pivots):
 
 
 
+def cycle_duration_diagnostics(cycles):
+    """事后诊断谷底至顶部持续时间；不得作为实时确认信号。"""
+    output = []
+    for cycle in cycles:
+        trough = cycle["start_trough"]
+        peak = cycle["peak"]
+        days = (date.fromisoformat(peak["date"]) -
+                date.fromisoformat(trough["date"])).days
+        weeks = round(days / 7, 2)
+        end_trough = cycle.get("end_trough")
+        post_peak_drawdown = (
+            round((end_trough["price"] / peak["price"] - 1) * 100, 2)
+            if end_trough else None
+        )
+        output.append({
+            "cycle_no": cycle["cycle_no"],
+            "start_trough_date": trough["date"],
+            "peak_date": peak["date"],
+            "end_trough_date": end_trough["date"] if end_trough else None,
+            "trough_to_peak_days": days,
+            "trough_to_peak_weeks": weeks,
+            "rise_pct": cycle["rise_pct"],
+            "passes_26_week_duration": weeks >= 26,
+            "passes_39_week_duration": weeks >= 39,
+            "passes_52_week_duration": weeks >= 52,
+            "post_peak_drawdown_pct": post_peak_drawdown,
+            "retrospective_only": True
+        })
+    return output
+
+
 def walk_forward(weekly, start_date=START_DATE):
     """完成周线上的保守趋势分类；所有指标只取当前及历史周线。"""
     closes = [x[1] for x in weekly]
@@ -221,12 +252,13 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45)):
         research[f"{int(threshold*100)}pct"] = {
             "confirmed_pivots": pivots,
             "cycles": pair_cycles(pivots),
+            "duration_diagnostics": cycle_duration_diagnostics(pair_cycles(pivots)),
             "peak_regime_diagnostics": peak_regime_diagnostics(weekly, pivots)
         }
     wf = walk_forward(weekly)
     return {
         "model": "创业板完整大周期研究版",
-        "version": "0.2.0",
+        "version": "0.3.0",
         "data_start": rows[0][0].isoformat(),
         "analysis_start": START_DATE.isoformat(),
         "data_end": rows[-1][0].isoformat(),
@@ -242,6 +274,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45)):
         "limitations": [
             "ZigZag阈值只用于事后拐点敏感性分析，不能作为实时信号。",
             "峰值长期均线结构诊断仅用于候选峰值事后筛查，不修改ZigZag拐点，也不是实时确认规则。",
+            "谷底至顶部持续时间诊断仅用于事后比较26/39/52周敏感性；不能直接作为实时牛市确认条件。",
             "周线均线规则为研究假设，尚未冻结、尚未完成误判/延迟验收。",
             "历史起点为2013-01-01，计算均线时允许使用2013年前前置行情。",
             "本研究脚本不导入、不修改策略A、正式周期引擎、六阶段或定时任务。"
