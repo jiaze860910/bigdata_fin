@@ -1,0 +1,71 @@
+import unittest
+
+from tools.cyb_lifecycle_audit import full_cycle_lifecycle_audit
+
+
+class FullCycleLifecycleAuditTests(unittest.TestCase):
+    def test_causal_states_are_grouped_into_lifecycle_stages(self):
+        state_machine = {
+            "latest_state": "bear_confirmed",
+            "weekly_states": [
+                {"date": "2024-01-05", "close": 100, "state": "recovery_watch"},
+                {"date": "2024-01-12", "close": 105, "state": "bull_watch"},
+                {"date": "2024-01-19", "close": 110, "state": "bull_confirmed"},
+                {"date": "2024-01-26", "close": 108, "state": "bull_confirmed"},
+                {"date": "2024-02-02", "close": 95, "state": "bear_watch"},
+                {"date": "2024-02-09", "close": 90, "state": "bear_confirmed"},
+            ],
+            "transitions": [
+                {"date": "2024-01-12", "from": "recovery_watch", "to": "bull_watch"},
+                {"date": "2024-01-19", "from": "bull_watch", "to": "bull_confirmed"},
+            ],
+        }
+        audit = full_cycle_lifecycle_audit(state_machine, {}, {}, {}, "2024-02-09")
+        causal = audit["causal_state_machine"]
+        self.assertEqual(causal["weekly_observation_count"], 6)
+        self.assertEqual(causal["state_episode_count"], 5)
+        self.assertEqual(causal["latest_lifecycle_stage"], "bear_trend_continuation")
+        self.assertFalse(causal["retrospective_labels_used_for_state_generation"])
+        self.assertEqual(causal["episodes"][0]["lifecycle_stage"], "bottom_recovery_watch")
+        self.assertEqual(causal["episodes"][2]["duration_weeks"], 2)
+
+    def test_retrospective_phase_labels_are_attribution_only(self):
+        state_machine = {
+            "weekly_states": [{"date": "2024-01-05", "close": 100, "state": "bull_confirmed"}],
+            "transitions": [],
+        }
+        phase_signal = {"phases": [{
+            "phase_type": "major_bull", "identity": "2024-01-01__2024-12-31",
+            "start_date": "2024-01-01", "end_date": "2024-12-31",
+            "complete": True, "duration_weeks": 52,
+            "candidate_delay_weeks": 2, "confirmed_delay_weeks": 5,
+            "opposing_episode_count": 1,
+            "structural_risk_trigger_dates": {"ma40_below_2w": "2024-10-01"},
+        }]}
+        labels = {"cycles": [{
+            "cycle_type": "bear_market_rally", "start_trough_date": "2024-03-01",
+            "peak_date": "2024-04-01", "rise_pct_range": [30, 35],
+            "duration_weeks_range": [4, 5], "post_peak_drawdown_pct_range": [-25, -22],
+            "threshold_support_count": 4,
+        }]}
+        audit = full_cycle_lifecycle_audit(state_machine, phase_signal, labels, {})
+        retro = audit["retrospective_phase_attribution"]
+        self.assertEqual(retro["major_bull_count"], 1)
+        self.assertEqual(len(retro["bear_market_rallies"]), 1)
+        self.assertTrue(retro["phases"][0]["retrospective_reference_only"])
+        self.assertFalse(audit["causal_state_machine"]["retrospective_labels_used_for_state_generation"])
+
+    def test_open_bear_phase_is_not_marked_complete(self):
+        bear = {"regimes": [{
+            "start_peak_date": "2026-06-18", "end_trough_date": None,
+            "status": "open_bear_phase_trough_unconfirmed", "duration_weeks": 27,
+        }]}
+        audit = full_cycle_lifecycle_audit(
+            {"weekly_states": [], "transitions": []}, {}, {}, bear, "2026-12-24"
+        )
+        self.assertEqual(audit["retrospective_phase_attribution"]["open_bear_phase_count"], 0)
+        self.assertIsNone(audit["retrospective_phase_attribution"]["bear_phase_references"][0]["end_trough_date"])
+
+
+if __name__ == "__main__":
+    unittest.main()
