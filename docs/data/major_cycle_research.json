@@ -1,6 +1,6 @@
 {
   "model": "创业板完整大周期研究版",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "data_start": "2010-06-01",
   "analysis_start": "2013-01-01",
   "data_end": "2026-12-24",
@@ -101192,6 +101192,1816 @@
       "熊市确认采用既有周线确认且前13周低点破坏的组合，需更多独立周期验收。",
       "候选撤销宽限期为实验参数，不代表交易止损。",
       "开放熊市未确认底部，不计算完整周期成功率。",
+      "本模块不修改策略A、正式六阶段、仓位阈值或cron。"
+    ],
+    "research_only": true
+  },
+  "full_cycle_lifecycle_audit": {
+    "version": "1.2.3",
+    "as_of_date": "2026-12-24",
+    "causal_state_machine": {
+      "weekly_observation_count": 717,
+      "state_episode_count": 67,
+      "state_episode_counts": {
+        "bull_watch": 7,
+        "bull_confirmed": 10,
+        "bear_watch": 22,
+        "bear_confirmed": 5,
+        "recovery_watch": 4,
+        "neutral": 19
+      },
+      "lifecycle_stage_episode_counts": {
+        "unresolved_transition": 19,
+        "early_bull_recovery_watch": 7,
+        "major_bull_trend": 10,
+        "top_stalling_or_bear_transition_watch": 22,
+        "bear_trend_continuation": 5,
+        "bottom_recovery_watch": 4
+      },
+      "transition_count": 66,
+      "transition_counts": {
+        "neutral->bull_watch": 7,
+        "bull_watch->bull_confirmed": 3,
+        "bull_confirmed->bear_watch": 10,
+        "bear_watch->neutral": 16,
+        "neutral->bull_confirmed": 5,
+        "neutral->bear_watch": 7,
+        "bull_watch->bear_watch": 2,
+        "bull_watch->neutral": 2,
+        "bear_watch->bear_confirmed": 5,
+        "bear_confirmed->recovery_watch": 4,
+        "recovery_watch->bear_watch": 3,
+        "recovery_watch->bull_confirmed": 1,
+        "bear_watch->bull_confirmed": 1
+      },
+      "latest_state": "bear_confirmed",
+      "latest_lifecycle_stage": "bear_trend_continuation",
+      "episodes": [
+        {
+          "state": "neutral",
+          "start_date": "2013-01-04",
+          "start_close": 705.342,
+          "end_date": "2013-01-25",
+          "end_close": 762.848,
+          "duration_weeks": 4,
+          "status": "transitioned",
+          "lifecycle_stage": "unresolved_transition",
+          "price_change_pct": 8.15
+        },
+        {
+          "state": "bull_watch",
+          "start_date": "2013-02-01",
+          "start_close": 782.363,
+          "end_date": "2013-03-15",
+          "end_close": 853.906,
+          "duration_weeks": 6,
+          "status": "transitioned",
+          "lifecycle_stage": "early_bull_recovery_watch",
+          "price_change_pct": 9.14
+        },
+        {
+          "state": "bull_confirmed",
+          "start_date": "2013-03-22",
+          "start_close": 882.001,
+          "end_date": "2013-11-29",
+          "end_close": 1366.834,
+          "duration_weeks": 37,
+          "status": "transitioned",
+          "lifecycle_stage": "major_bull_trend",
+          "price_change_pct": 54.97
+        },
+        {
+          "state": "bear_watch",
+          "start_date": "2013-12-06",
+          "start_close": 1206.783,
+          "end_date": "2013-12-20",
+          "end_close": 1253.714,
+          "duration_weeks": 3,
+          "status": "transitioned",
+          "lifecycle_stage": "top_stalling_or_bear_transition_watch",
+          "price_change_pct": 3.89
+        },
+        {
+          "state": "neutral",
+          "start_date": "2013-12-27",
+          "start_close": 1294.302,
+          "end_date": "2014-01-03",
+          "end_close": 1352.84,
+          "duration_weeks": 2,
+          "status": "transitioned",
+          "lifecycle_stage": "unresolved_transition",
+          "price_change_pct": 4.52
+        },
+        {
+          "state": "bull_confirmed",
+          "start_date": "2014-01-10",
+          "start_close": 1353.302,
+          "end_date": "2014-04-18",
+          "end_close": 1377.419,
+          "duration_weeks": 15,
+          "status": "transitioned",
+          "lifecycle_stage": "major_bull_trend",
+          "price_change_pct": 1.78
+        },
+        {
+          "state": "bear_watch",
+          "start_date": "2014-04-25",
+          "start_close": 1291.903,
+          "end_date": "2014-06-20",
+          "end_close": 1333.982,
+          "duration_weeks": 9,
+          "status": "transitioned",
+          "lifecycle_stage": "top_stalling_or_bear_transition_watch",
+          "price_change_pct": 3.26
+        },
+        {
+          "state": "neutral",
+          "start_date": "2014-06-27",
+          "start_close": 1388.815,
+          "end_date": "2014-07-25",
+          "end_close": 1285.768,
+          "duration_weeks": 5,
+          "status": "transitioned",
+          "lifecycle_stage": "unresolved_transition",
+          "price_change_pct": -7.42
+        },
+        {
+          "state": "bear_watch",
+          "start_date": "2014-08-01",
+          "start_close": 1325.938,
+          "end_date": "2014-08-15",
+          "end_close": 1392.451,
+          "duration_weeks": 3,
+          "status": "transitioned",
+          "lifecycle_stage": "top_stalling_or_bear_transition_watch",
+          "price_change_pct": 5.02
+        },
+        {
+          "state": "neutral",
+          "start_date": "2014-08-22",
+          "start_close": 1461.722,
+          "end_date": "2014-08-29",
+          "end_close": 1424.469,
+          "duration_weeks": 2,
+          "status": "transitioned",
+          "lifecycle_stage": "unresolved_transition",
+          "price_change_pct": -2.55
+        },
+        {
+          "state": "bull_watch",
+          "start_date": "2014-09-05",
+          "start_close": 1489.835,
+          "end_date": "2014-10-10",
+          "end_close": 1554.217,
+          "duration_weeks": 6,
+          "status": "transitioned",
+          "lifecycle_stage": "early_bull_recovery_watch",
+          "price_change_pct": 4.32
+        },
+        {
+          "state": "bull_confirmed",
+          "start_date": "2014-10-17",
+          "start_close": 1511.054,
+          "end_date": "2015-08-14",
+          "end_close": 2674.022,
+          "duration_weeks": 44,
+          "status": "transitioned",
+          "lifecycle_stage": "major_bull_trend",
+          "price_change_pct": 76.96
+        },
+        {
+          "state": "bear_watch",
+          "start_date": "2015-08-21",
+          "start_close": 2341.954,
+          "end_date": "2015-10-30",
+          "end_close": 2478.277,
+          "duration_weeks": 11,
+          "status": "transitioned",
+          "lifecycle_stage": "top_stalling_or_bear_transition_watch",
+          "price_change_pct": 5.82
+        },
+        {
+          "state": "neutral",
+          "start_date": "2015-11-06",
+          "start_close": 2661.412,
+          "end_date": "2015-12-25",
+          "end_close": 2794.73,
+          "duration_weeks": 8,
+          "status": "transitioned",
+          "lifecycle_stage": "unresolved_transition",
+          "price_change_pct": 5.01
+        },
+        {
+          "state": "bull_watch",
+          "start_date": "2015-12-31",
+          "start_close": 2714.048,
+          "end_date": "2016-01-08",
+          "end_close": 2248.99,
+          "duration_weeks": 2,
+          "status": "transitioned",
+          "lifecycle_stage": "early_bull_recovery_watch",
+          "price_change_pct": -17.14
+        },
+        {
+          "state": "bear_watch",
+          "start_date": "2016-01-15",
+          "start_close": 2112.902,
+          "end_date": "2016-02-19",
+          "end_close": 2211.006,
+          "duration_weeks": 5,
+          "status": "transitioned",
+          "lifecycle_stage": "top_stalling_or_bear_transition_watch",
+          "price_change_pct": 4.64
+        },
+        {
+          "state": "neutral",
+          "start_date": "2016-02-26",
+          "start_close": 2014.92,
+          "end_date": "2016-02-26",
+          "end_close": 2014.92,
+          "duration_weeks": 1,
+          "status": "transitioned",
+          "lifecycle_stage": "unresolved_transition",
+          "price_change_pct": 0.0
+        },
+        {
+          "state": "bear_watch",
+          "start_date": "2016-03-04",
+          "start_close": 1907.041,
+          "end_date": "2016-04-22",
+          "end_close": 2136.924,
+          "duration_weeks": 8,
+          "status": "transitioned",
+          "lifecycle_stage": "top_stalling_or_bear_transition_watch",
+          "price_change_pct": 12.05
+        },
+        {
+          "state": "neutral",
+          "start_date": "2016-04-29",
+          "start_close": 2138.738,
+          "end_date": "2016-04-29",
+          "end_close": 2138.738,
+          "duration_weeks": 1,
+          "status": "transitioned",
+          "lifecycle_stage": "unresolved_transition",
+          "price_change_pct": 0.0
+        },
+        {
+          "state": "bear_watch",
+          "start_date": "2016-05-06",
+          "start_close": 2129.194,
+          "end_date": "2016-06-08",
+          "end_close": 2186.544,
+          "duration_weeks": 6,
+          "status": "transitioned",
+          "lifecycle_stage": "top_stalling_or_bear_transition_watch",
+          "price_change_pct": 2.69
+        },
+        {
+          "state": "neutral",
+          "start_date": "2016-06-17",
+          "start_close": 2122.89,
+          "end_date": "2016-07-01",
+          "end_close": 2211.178,
+          "duration_weeks": 3,
+          "status": "transitioned",
+          "lifecycle_stage": "unresolved_transition",
+          "price_change_pct": 4.16
+        },
+        {
+          "state": "bull_watch",
+          "start_date": "2016-07-08",
+          "start_close": 2239.003,
+          "end_date": "2016-08-05",
+          "end_close": 2109.056,
+          "duration_weeks": 5,
+          "status": "transitioned",
+          "lifecycle_stage": "early_bull_recovery_watch",
+          "price_change_pct": -5.8
+        },
+        {
+          "state": "neutral",
+          "start_date": "2016-08-12",
+          "start_close": 2123.841,
+          "end_date": "2016-11-25",
+          "end_close": 2167.528,
+          "duration_weeks": 15,
+          "status": "transitioned",
+          "lifecycle_stage": "unresolved_transition",
+          "price_change_pct": 2.06
+        },
+        {
+          "state": "bear_watch",
+          "start_date": "2016-12-02",
+          "start_close": 2143.452,
+          "end_date": "2017-01-06",
+          "end_close": 1965.03,
+          "duration_weeks": 6,
+          "status": "transitioned",
+          "lifecycle_stage": "top_stalling_or_bear_transition_watch",
+          "price_change_pct": -8.32
+        },
+        {
+          "state": "bear_confirmed",
+          "start_date": "2017-01-13",
+          "start_close": 1899.943,
+          "end_date": "2017-09-29",
+          "end_close": 1866.982,
+          "duration_weeks": 38,
+          "status": "transitioned",
+          "lifecycle_stage": "bear_trend_continuation",
+          "price_change_pct": -1.73
+        },
+        {
+          "state": "recovery_watch",
+          "start_date": "2017-10-13",
+          "start_close": 1926.074,
+          "end_date": "2017-11-17",
+          "end_close": 1833.895,
+          "duration_weeks": 6,
+          "status": "transitioned",
+          "lifecycle_stage": "bottom_recovery_watch",
+          "price_change_pct": -4.79
+        },
+        {
+          "state": "bear_watch",
+          "start_date": "2017-11-24",
+          "start_close": 1782.657,
+          "end_date": "2017-12-08",
+          "end_close": 1792.155,
+          "duration_weeks": 3,
+          "status": "transitioned",
+          "lifecycle_stage": "top_stalling_or_bear_transition_watch",
+          "price_change_pct": 0.53
+        },
+        {
+          "state": "neutral",
+          "start_date": "2017-12-15",
+          "start_close": 1783.973,
+          "end_date": "2017-12-15",
+          "end_close": 1783.973,
+          "duration_weeks": 1,
+          "status": "transitioned",
+          "lifecycle_stage": "unresolved_transition",
+          "price_change_pct": 0.0
+        },
+        {
+          "state": "bear_watch",
+          "start_date": "2017-12-22",
+          "start_close": 1779.339,
+          "end_date": "2018-03-16",
+          "end_close": 1821.322,
+          "duration_weeks": 13,
+          "status": "transitioned",
+          "lifecycle_stage": "top_stalling_or_bear_transition_watch",
+          "price_change_pct": 2.36
+        },
+        {
+          "state": "neutral",
+          "start_date": "2018-03-23",
+          "start_close": 1726.021,
+          "end_date": "2018-04-27",
+          "end_close": 1805.596,
+          "duration_weeks": 6,
+          "status": "transitioned",
+          "lifecycle_stage": "unresolved_transition",
+          "price_change_pct": 4.61
+        },
+        {
+          "state": "bull_watch",
+          "start_date": "2018-05-04",
+          "start_close": 1814.855,
+          "end_date": "2018-05-25",
+          "end_close": 1804.549,
+          "duration_weeks": 4,
+          "status": "transitioned",
+          "lifecycle_stage": "early_bull_recovery_watch",
+          "price_change_pct": -0.57
+        },
+        {
+          "state": "bear_watch",
+          "start_date": "2018-06-01",
+          "start_close": 1709.548,
+          "end_date": "2018-06-15",
+          "end_close": 1641.663,
+          "duration_weeks": 3,
+          "status": "transitioned",
+          "lifecycle_stage": "top_stalling_or_bear_transition_watch",
+          "price_change_pct": -3.97
+        },
+        {
+          "state": "bear_confirmed",
+          "start_date": "2018-06-22",
+          "start_close": 1549.661,
+          "end_date": "2019-03-08",
+          "end_close": 1654.485,
+          "duration_weeks": 36,
+          "status": "transitioned",
+          "lifecycle_stage": "bear_trend_continuation",
+          "price_change_pct": 6.76
+        },
+        {
+          "state": "recovery_watch",
+          "start_date": "2019-03-15",
+          "start_close": 1662.623,
+          "end_date": "2019-05-17",
+          "end_close": 1478.748,
+          "duration_weeks": 10,
+          "status": "transitioned",
+          "lifecycle_stage": "bottom_recovery_watch",
+          "price_change_pct": -11.06
+        },
+        {
+          "state": "bear_watch",
+          "start_date": "2019-05-24",
+          "start_close": 1443.747,
+          "end_date": "2019-06-21",
+          "end_close": 1523.809,
+          "duration_weeks": 5,
+          "status": "transitioned",
+          "lifecycle_stage": "top_stalling_or_bear_transition_watch",
+          "price_change_pct": 5.55
+        },
+        {
+          "state": "neutral",
+          "start_date": "2019-06-28",
+          "start_close": 1511.507,
+          "end_date": "2019-09-27",
+          "end_close": 1647.533,
+          "duration_weeks": 14,
+          "status": "transitioned",
+          "lifecycle_stage": "unresolved_transition",
+          "price_change_pct": 9.0
+        },
+        {
+          "state": "bull_confirmed",
+          "start_date": "2019-09-30",
+          "start_close": 1627.545,
+          "end_date": "2021-03-12",
+          "end_close": 2756.813,
+          "duration_weeks": 75,
+          "status": "transitioned",
+          "lifecycle_stage": "major_bull_trend",
+          "price_change_pct": 69.38
+        },
+        {
+          "state": "bear_watch",
+          "start_date": "2021-03-19",
+          "start_close": 2671.518,
+          "end_date": "2021-04-02",
+          "end_close": 2852.229,
+          "duration_weeks": 3,
+          "status": "transitioned",
+          "lifecycle_stage": "top_stalling_or_bear_transition_watch",
+          "price_change_pct": 6.76
+        },
+        {
+          "state": "neutral",
+          "start_date": "2021-04-09",
+          "start_close": 2783.327,
+          "end_date": "2021-05-21",
+          "end_close": 3113.259,
+          "duration_weeks": 7,
+          "status": "transitioned",
+          "lifecycle_stage": "unresolved_transition",
+          "price_change_pct": 11.85
+        },
+        {
+          "state": "bull_confirmed",
+          "start_date": "2021-05-28",
+          "start_close": 3232.291,
+          "end_date": "2021-08-27",
+          "end_close": 3257.072,
+          "duration_weeks": 14,
+          "status": "transitioned",
+          "lifecycle_stage": "major_bull_trend",
+          "price_change_pct": 0.77
+        },
+        {
+          "state": "bear_watch",
+          "start_date": "2021-09-03",
+          "start_close": 3102.145,
+          "end_date": "2021-09-17",
+          "end_close": 3193.261,
+          "duration_weeks": 3,
+          "status": "transitioned",
+          "lifecycle_stage": "top_stalling_or_bear_transition_watch",
+          "price_change_pct": 2.94
+        },
+        {
+          "state": "neutral",
+          "start_date": "2021-09-24",
+          "start_close": 3207.817,
+          "end_date": "2021-11-05",
+          "end_close": 3352.754,
+          "duration_weeks": 7,
+          "status": "transitioned",
+          "lifecycle_stage": "unresolved_transition",
+          "price_change_pct": 4.52
+        },
+        {
+          "state": "bull_confirmed",
+          "start_date": "2021-11-12",
+          "start_close": 3430.141,
+          "end_date": "2021-12-31",
+          "end_close": 3322.673,
+          "duration_weeks": 8,
+          "status": "transitioned",
+          "lifecycle_stage": "major_bull_trend",
+          "price_change_pct": -3.13
+        },
+        {
+          "state": "bear_watch",
+          "start_date": "2022-01-07",
+          "start_close": 3096.881,
+          "end_date": "2022-03-04",
+          "end_close": 2748.638,
+          "duration_weeks": 8,
+          "status": "transitioned",
+          "lifecycle_stage": "top_stalling_or_bear_transition_watch",
+          "price_change_pct": -11.24
+        },
+        {
+          "state": "bear_confirmed",
+          "start_date": "2022-03-11",
+          "start_close": 2665.462,
+          "end_date": "2022-08-19",
+          "end_close": 2734.218,
+          "duration_weeks": 24,
+          "status": "transitioned",
+          "lifecycle_stage": "bear_trend_continuation",
+          "price_change_pct": 2.58
+        },
+        {
+          "state": "recovery_watch",
+          "start_date": "2022-08-26",
+          "start_close": 2640.291,
+          "end_date": "2022-09-09",
+          "end_close": 2548.216,
+          "duration_weeks": 3,
+          "status": "transitioned",
+          "lifecycle_stage": "bottom_recovery_watch",
+          "price_change_pct": -3.49
+        },
+        {
+          "state": "bear_watch",
+          "start_date": "2022-09-16",
+          "start_close": 2367.398,
+          "end_date": "2023-01-13",
+          "end_close": 2493.126,
+          "duration_weeks": 17,
+          "status": "transitioned",
+          "lifecycle_stage": "top_stalling_or_bear_transition_watch",
+          "price_change_pct": 5.31
+        },
+        {
+          "state": "neutral",
+          "start_date": "2023-01-20",
+          "start_close": 2585.963,
+          "end_date": "2023-02-24",
+          "end_close": 2428.936,
+          "duration_weeks": 5,
+          "status": "transitioned",
+          "lifecycle_stage": "unresolved_transition",
+          "price_change_pct": -6.07
+        },
+        {
+          "state": "bull_watch",
+          "start_date": "2023-03-03",
+          "start_close": 2422.437,
+          "end_date": "2023-03-17",
+          "end_close": 2293.67,
+          "duration_weeks": 3,
+          "status": "transitioned",
+          "lifecycle_stage": "early_bull_recovery_watch",
+          "price_change_pct": -5.32
+        },
+        {
+          "state": "neutral",
+          "start_date": "2023-03-24",
+          "start_close": 2370.38,
+          "end_date": "2023-04-28",
+          "end_close": 2324.715,
+          "duration_weeks": 6,
+          "status": "transitioned",
+          "lifecycle_stage": "unresolved_transition",
+          "price_change_pct": -1.93
+        },
+        {
+          "state": "bear_watch",
+          "start_date": "2023-05-05",
+          "start_close": 2267.632,
+          "end_date": "2023-05-19",
+          "end_close": 2278.585,
+          "duration_weeks": 3,
+          "status": "transitioned",
+          "lifecycle_stage": "top_stalling_or_bear_transition_watch",
+          "price_change_pct": 0.48
+        },
+        {
+          "state": "bear_confirmed",
+          "start_date": "2023-05-26",
+          "start_close": 2229.268,
+          "end_date": "2024-10-18",
+          "end_close": 2195.101,
+          "duration_weeks": 72,
+          "status": "transitioned",
+          "lifecycle_stage": "bear_trend_continuation",
+          "price_change_pct": -1.53
+        },
+        {
+          "state": "recovery_watch",
+          "start_date": "2024-10-25",
+          "start_close": 2238.897,
+          "end_date": "2024-12-13",
+          "end_close": 2235.259,
+          "duration_weeks": 8,
+          "status": "transitioned",
+          "lifecycle_stage": "bottom_recovery_watch",
+          "price_change_pct": -0.16
+        },
+        {
+          "state": "bull_confirmed",
+          "start_date": "2024-12-20",
+          "start_close": 2209.662,
+          "end_date": "2024-12-27",
+          "end_close": 2204.896,
+          "duration_weeks": 2,
+          "status": "transitioned",
+          "lifecycle_stage": "major_bull_trend",
+          "price_change_pct": -0.22
+        },
+        {
+          "state": "bear_watch",
+          "start_date": "2025-01-03",
+          "start_close": 2015.967,
+          "end_date": "2025-01-24",
+          "end_close": 2121.839,
+          "duration_weeks": 4,
+          "status": "transitioned",
+          "lifecycle_stage": "top_stalling_or_bear_transition_watch",
+          "price_change_pct": 5.25
+        },
+        {
+          "state": "neutral",
+          "start_date": "2025-01-27",
+          "start_close": 2063.82,
+          "end_date": "2025-02-14",
+          "end_close": 2215.298,
+          "duration_weeks": 3,
+          "status": "transitioned",
+          "lifecycle_stage": "unresolved_transition",
+          "price_change_pct": 7.34
+        },
+        {
+          "state": "bull_confirmed",
+          "start_date": "2025-02-21",
+          "start_close": 2281.512,
+          "end_date": "2025-04-03",
+          "end_close": 2065.403,
+          "duration_weeks": 7,
+          "status": "transitioned",
+          "lifecycle_stage": "major_bull_trend",
+          "price_change_pct": -9.47
+        },
+        {
+          "state": "bear_watch",
+          "start_date": "2025-04-11",
+          "start_close": 1926.37,
+          "end_date": "2025-07-04",
+          "end_close": 2156.234,
+          "duration_weeks": 13,
+          "status": "transitioned",
+          "lifecycle_stage": "top_stalling_or_bear_transition_watch",
+          "price_change_pct": 11.93
+        },
+        {
+          "state": "neutral",
+          "start_date": "2025-07-11",
+          "start_close": 2207.097,
+          "end_date": "2025-08-01",
+          "end_close": 2322.627,
+          "duration_weeks": 4,
+          "status": "transitioned",
+          "lifecycle_stage": "unresolved_transition",
+          "price_change_pct": 5.23
+        },
+        {
+          "state": "bull_watch",
+          "start_date": "2025-08-08",
+          "start_close": 2333.959,
+          "end_date": "2025-09-05",
+          "end_close": 2958.181,
+          "duration_weeks": 5,
+          "status": "transitioned",
+          "lifecycle_stage": "early_bull_recovery_watch",
+          "price_change_pct": 26.75
+        },
+        {
+          "state": "bull_confirmed",
+          "start_date": "2025-09-12",
+          "start_close": 3020.423,
+          "end_date": "2026-03-27",
+          "end_close": 3295.88,
+          "duration_weeks": 28,
+          "status": "transitioned",
+          "lifecycle_stage": "major_bull_trend",
+          "price_change_pct": 9.12
+        },
+        {
+          "state": "bear_watch",
+          "start_date": "2026-04-03",
+          "start_close": 3149.6,
+          "end_date": "2026-04-17",
+          "end_close": 3678.29,
+          "duration_weeks": 3,
+          "status": "transitioned",
+          "lifecycle_stage": "top_stalling_or_bear_transition_watch",
+          "price_change_pct": 16.79
+        },
+        {
+          "state": "bull_confirmed",
+          "start_date": "2026-04-24",
+          "start_close": 3667.79,
+          "end_date": "2026-07-10",
+          "end_close": 3842.73,
+          "duration_weeks": 12,
+          "status": "transitioned",
+          "lifecycle_stage": "major_bull_trend",
+          "price_change_pct": 4.77
+        },
+        {
+          "state": "bear_watch",
+          "start_date": "2026-07-17",
+          "start_close": 3428.63,
+          "end_date": "2026-08-14",
+          "end_close": 3626.3,
+          "duration_weeks": 5,
+          "status": "transitioned",
+          "lifecycle_stage": "top_stalling_or_bear_transition_watch",
+          "price_change_pct": 5.77
+        },
+        {
+          "state": "neutral",
+          "start_date": "2026-08-21",
+          "start_close": 3545.58,
+          "end_date": "2026-08-28",
+          "end_close": 3424.4,
+          "duration_weeks": 2,
+          "status": "transitioned",
+          "lifecycle_stage": "unresolved_transition",
+          "price_change_pct": -3.42
+        },
+        {
+          "state": "bear_watch",
+          "start_date": "2026-09-04",
+          "start_close": 3286.55,
+          "end_date": "2026-11-13",
+          "end_close": 2426.08,
+          "duration_weeks": 11,
+          "status": "transitioned",
+          "lifecycle_stage": "top_stalling_or_bear_transition_watch",
+          "price_change_pct": -26.18
+        },
+        {
+          "state": "bear_confirmed",
+          "start_date": "2026-11-20",
+          "start_close": 2212.13,
+          "end_date": "2026-12-24",
+          "end_close": 2238.04,
+          "duration_weeks": 6,
+          "status": "open_at_data_end",
+          "lifecycle_stage": "bear_trend_continuation",
+          "price_change_pct": 1.17
+        }
+      ],
+      "transitions": [
+        {
+          "date": "2013-02-01",
+          "from": "neutral",
+          "to": "bull_watch",
+          "reason": "bull_candidate"
+        },
+        {
+          "date": "2013-03-22",
+          "from": "bull_watch",
+          "to": "bull_confirmed",
+          "reason": "bull_confirmation"
+        },
+        {
+          "date": "2013-12-06",
+          "from": "bull_confirmed",
+          "to": "bear_watch",
+          "reason": "bear_candidate_or_low_break"
+        },
+        {
+          "date": "2013-12-27",
+          "from": "bear_watch",
+          "to": "neutral",
+          "reason": "candidate_revoked"
+        },
+        {
+          "date": "2014-01-10",
+          "from": "neutral",
+          "to": "bull_confirmed",
+          "reason": "bull_confirmation"
+        },
+        {
+          "date": "2014-04-25",
+          "from": "bull_confirmed",
+          "to": "bear_watch",
+          "reason": "bear_candidate_or_low_break"
+        },
+        {
+          "date": "2014-06-27",
+          "from": "bear_watch",
+          "to": "neutral",
+          "reason": "candidate_revoked"
+        },
+        {
+          "date": "2014-08-01",
+          "from": "neutral",
+          "to": "bear_watch",
+          "reason": "bear_candidate_or_low_break"
+        },
+        {
+          "date": "2014-08-22",
+          "from": "bear_watch",
+          "to": "neutral",
+          "reason": "candidate_revoked"
+        },
+        {
+          "date": "2014-09-05",
+          "from": "neutral",
+          "to": "bull_watch",
+          "reason": "bull_candidate"
+        },
+        {
+          "date": "2014-10-17",
+          "from": "bull_watch",
+          "to": "bull_confirmed",
+          "reason": "bull_confirmation"
+        },
+        {
+          "date": "2015-08-21",
+          "from": "bull_confirmed",
+          "to": "bear_watch",
+          "reason": "bear_candidate_or_low_break"
+        },
+        {
+          "date": "2015-11-06",
+          "from": "bear_watch",
+          "to": "neutral",
+          "reason": "candidate_revoked"
+        },
+        {
+          "date": "2015-12-31",
+          "from": "neutral",
+          "to": "bull_watch",
+          "reason": "bull_candidate"
+        },
+        {
+          "date": "2016-01-15",
+          "from": "bull_watch",
+          "to": "bear_watch",
+          "reason": "bear_candidate_or_low_break"
+        },
+        {
+          "date": "2016-02-26",
+          "from": "bear_watch",
+          "to": "neutral",
+          "reason": "candidate_revoked"
+        },
+        {
+          "date": "2016-03-04",
+          "from": "neutral",
+          "to": "bear_watch",
+          "reason": "bear_candidate_or_low_break"
+        },
+        {
+          "date": "2016-04-29",
+          "from": "bear_watch",
+          "to": "neutral",
+          "reason": "candidate_revoked"
+        },
+        {
+          "date": "2016-05-06",
+          "from": "neutral",
+          "to": "bear_watch",
+          "reason": "bear_candidate_or_low_break"
+        },
+        {
+          "date": "2016-06-17",
+          "from": "bear_watch",
+          "to": "neutral",
+          "reason": "candidate_revoked"
+        },
+        {
+          "date": "2016-07-08",
+          "from": "neutral",
+          "to": "bull_watch",
+          "reason": "bull_candidate"
+        },
+        {
+          "date": "2016-08-12",
+          "from": "bull_watch",
+          "to": "neutral",
+          "reason": "candidate_revoked"
+        },
+        {
+          "date": "2016-12-02",
+          "from": "neutral",
+          "to": "bear_watch",
+          "reason": "bear_candidate_or_low_break"
+        },
+        {
+          "date": "2017-01-13",
+          "from": "bear_watch",
+          "to": "bear_confirmed",
+          "reason": "bear_confirmation"
+        },
+        {
+          "date": "2017-10-13",
+          "from": "bear_confirmed",
+          "to": "recovery_watch",
+          "reason": "bull_candidate_after_bear"
+        },
+        {
+          "date": "2017-11-24",
+          "from": "recovery_watch",
+          "to": "bear_watch",
+          "reason": "bear_candidate_or_low_break"
+        },
+        {
+          "date": "2017-12-15",
+          "from": "bear_watch",
+          "to": "neutral",
+          "reason": "candidate_revoked"
+        },
+        {
+          "date": "2017-12-22",
+          "from": "neutral",
+          "to": "bear_watch",
+          "reason": "bear_candidate_or_low_break"
+        },
+        {
+          "date": "2018-03-23",
+          "from": "bear_watch",
+          "to": "neutral",
+          "reason": "candidate_revoked"
+        },
+        {
+          "date": "2018-05-04",
+          "from": "neutral",
+          "to": "bull_watch",
+          "reason": "bull_candidate"
+        },
+        {
+          "date": "2018-06-01",
+          "from": "bull_watch",
+          "to": "bear_watch",
+          "reason": "bear_candidate_or_low_break"
+        },
+        {
+          "date": "2018-06-22",
+          "from": "bear_watch",
+          "to": "bear_confirmed",
+          "reason": "bear_confirmation"
+        },
+        {
+          "date": "2019-03-15",
+          "from": "bear_confirmed",
+          "to": "recovery_watch",
+          "reason": "bull_candidate_after_bear"
+        },
+        {
+          "date": "2019-05-24",
+          "from": "recovery_watch",
+          "to": "bear_watch",
+          "reason": "bear_candidate_or_low_break"
+        },
+        {
+          "date": "2019-06-28",
+          "from": "bear_watch",
+          "to": "neutral",
+          "reason": "candidate_revoked"
+        },
+        {
+          "date": "2019-09-30",
+          "from": "neutral",
+          "to": "bull_confirmed",
+          "reason": "bull_confirmation"
+        },
+        {
+          "date": "2021-03-19",
+          "from": "bull_confirmed",
+          "to": "bear_watch",
+          "reason": "bear_candidate_or_low_break"
+        },
+        {
+          "date": "2021-04-09",
+          "from": "bear_watch",
+          "to": "neutral",
+          "reason": "candidate_revoked"
+        },
+        {
+          "date": "2021-05-28",
+          "from": "neutral",
+          "to": "bull_confirmed",
+          "reason": "bull_confirmation"
+        },
+        {
+          "date": "2021-09-03",
+          "from": "bull_confirmed",
+          "to": "bear_watch",
+          "reason": "bear_candidate_or_low_break"
+        },
+        {
+          "date": "2021-09-24",
+          "from": "bear_watch",
+          "to": "neutral",
+          "reason": "candidate_revoked"
+        },
+        {
+          "date": "2021-11-12",
+          "from": "neutral",
+          "to": "bull_confirmed",
+          "reason": "bull_confirmation"
+        },
+        {
+          "date": "2022-01-07",
+          "from": "bull_confirmed",
+          "to": "bear_watch",
+          "reason": "bear_candidate_or_low_break"
+        },
+        {
+          "date": "2022-03-11",
+          "from": "bear_watch",
+          "to": "bear_confirmed",
+          "reason": "bear_confirmation"
+        },
+        {
+          "date": "2022-08-26",
+          "from": "bear_confirmed",
+          "to": "recovery_watch",
+          "reason": "bull_candidate_after_bear"
+        },
+        {
+          "date": "2022-09-16",
+          "from": "recovery_watch",
+          "to": "bear_watch",
+          "reason": "bear_candidate_or_low_break"
+        },
+        {
+          "date": "2023-01-20",
+          "from": "bear_watch",
+          "to": "neutral",
+          "reason": "candidate_revoked"
+        },
+        {
+          "date": "2023-03-03",
+          "from": "neutral",
+          "to": "bull_watch",
+          "reason": "bull_candidate"
+        },
+        {
+          "date": "2023-03-24",
+          "from": "bull_watch",
+          "to": "neutral",
+          "reason": "candidate_revoked"
+        },
+        {
+          "date": "2023-05-05",
+          "from": "neutral",
+          "to": "bear_watch",
+          "reason": "bear_candidate_or_low_break"
+        },
+        {
+          "date": "2023-05-26",
+          "from": "bear_watch",
+          "to": "bear_confirmed",
+          "reason": "bear_confirmation"
+        },
+        {
+          "date": "2024-10-25",
+          "from": "bear_confirmed",
+          "to": "recovery_watch",
+          "reason": "bull_candidate_after_bear"
+        },
+        {
+          "date": "2024-12-20",
+          "from": "recovery_watch",
+          "to": "bull_confirmed",
+          "reason": "bull_confirmation"
+        },
+        {
+          "date": "2025-01-03",
+          "from": "bull_confirmed",
+          "to": "bear_watch",
+          "reason": "bear_candidate_or_low_break"
+        },
+        {
+          "date": "2025-01-27",
+          "from": "bear_watch",
+          "to": "neutral",
+          "reason": "candidate_revoked"
+        },
+        {
+          "date": "2025-02-21",
+          "from": "neutral",
+          "to": "bull_confirmed",
+          "reason": "bull_confirmation"
+        },
+        {
+          "date": "2025-04-11",
+          "from": "bull_confirmed",
+          "to": "bear_watch",
+          "reason": "bear_candidate_or_low_break"
+        },
+        {
+          "date": "2025-07-11",
+          "from": "bear_watch",
+          "to": "neutral",
+          "reason": "candidate_revoked"
+        },
+        {
+          "date": "2025-08-08",
+          "from": "neutral",
+          "to": "bull_watch",
+          "reason": "bull_candidate"
+        },
+        {
+          "date": "2025-09-12",
+          "from": "bull_watch",
+          "to": "bull_confirmed",
+          "reason": "bull_confirmation"
+        },
+        {
+          "date": "2026-04-03",
+          "from": "bull_confirmed",
+          "to": "bear_watch",
+          "reason": "bear_candidate_or_low_break"
+        },
+        {
+          "date": "2026-04-24",
+          "from": "bear_watch",
+          "to": "bull_confirmed",
+          "reason": "bull_confirmation"
+        },
+        {
+          "date": "2026-07-17",
+          "from": "bull_confirmed",
+          "to": "bear_watch",
+          "reason": "bear_candidate_or_low_break"
+        },
+        {
+          "date": "2026-08-21",
+          "from": "bear_watch",
+          "to": "neutral",
+          "reason": "candidate_revoked"
+        },
+        {
+          "date": "2026-09-04",
+          "from": "neutral",
+          "to": "bear_watch",
+          "reason": "bear_candidate_or_low_break"
+        },
+        {
+          "date": "2026-11-20",
+          "from": "bear_watch",
+          "to": "bear_confirmed",
+          "reason": "bear_confirmation"
+        }
+      ],
+      "retrospective_labels_used_for_state_generation": false
+    },
+    "retrospective_phase_attribution": {
+      "phase_count": 6,
+      "major_bull_count": 3,
+      "bear_market_count": 3,
+      "phases": [
+        {
+          "phase_type": "major_bull",
+          "identity": "2012-11-30__2015-06-12",
+          "start_date": "2012-11-30",
+          "end_date": "2015-06-12",
+          "status": "retrospective_cycle_candidate",
+          "complete": null,
+          "duration_weeks": 132.0,
+          "first_aligned_candidate": null,
+          "first_aligned_confirmed": null,
+          "candidate_delay_weeks": null,
+          "confirmed_delay_weeks": null,
+          "opposing_episode_count": 0,
+          "opposing_candidate_count": 0,
+          "opposing_confirmed_count": 0,
+          "signal_counts": {
+            "phase_interior": {
+              "total": 13,
+              "candidate_with_phase": 5,
+              "candidate_against_phase": 2,
+              "confirmed_with_phase": 6,
+              "confirmed_against_phase": 0
+            },
+            "turning_transition_window": {
+              "total": 1,
+              "candidate_with_phase": 1,
+              "candidate_against_phase": 0,
+              "confirmed_with_phase": 0,
+              "confirmed_against_phase": 0
+            }
+          },
+          "structural_risk_trigger_dates": {
+            "prior_13w_low_break": "2013-12-06",
+            "ma40_below_2w": "2014-04-30",
+            "ma40_below_3w": "2014-05-09",
+            "ma40_below_4w": "2014-05-16",
+            "strict_ma40_downtrend": "2014-08-01"
+          },
+          "structural_risk_trigger_dates_after_transition_buffer": {
+            "prior_13w_low_break": "2013-12-06",
+            "ma40_below_2w": "2014-04-30",
+            "ma40_below_3w": "2014-05-09",
+            "ma40_below_4w": "2014-05-16",
+            "strict_ma40_downtrend": "2014-08-01"
+          },
+          "first_with_phase_signal": {
+            "stage": "confirmed",
+            "direction": "bull",
+            "signal_date": "2013-03-22",
+            "episode_start": "2013-03-08",
+            "episode_end": "2013-11-01",
+            "location": "phase_interior",
+            "directional_alignment": "with_phase",
+            "weeks_from_phase_start": 16.0,
+            "weeks_to_phase_end": 116.0
+          },
+          "first_with_phase_signal_delay_weeks": 16.0,
+          "retrospective_reference_only": true
+        },
+        {
+          "phase_type": "bear_market",
+          "identity": "2015-06-12__2019-01-04",
+          "start_date": "2015-06-12",
+          "end_date": "2019-01-04",
+          "status": "historical_bear_phase_candidate",
+          "complete": null,
+          "duration_weeks": 186.0,
+          "first_aligned_candidate": null,
+          "first_aligned_confirmed": null,
+          "candidate_delay_weeks": null,
+          "confirmed_delay_weeks": null,
+          "opposing_episode_count": 0,
+          "opposing_candidate_count": 0,
+          "opposing_confirmed_count": 0,
+          "signal_counts": {
+            "phase_interior": {
+              "total": 15,
+              "candidate_with_phase": 6,
+              "candidate_against_phase": 4,
+              "confirmed_with_phase": 5,
+              "confirmed_against_phase": 0
+            },
+            "turning_transition_window": {
+              "total": 0,
+              "candidate_with_phase": 0,
+              "candidate_against_phase": 0,
+              "confirmed_with_phase": 0,
+              "confirmed_against_phase": 0
+            }
+          },
+          "structural_risk_trigger_dates": {
+            "prior_13w_low_break": "2015-08-21",
+            "ma40_below_2w": "2015-08-28",
+            "ma40_below_3w": "2015-09-02",
+            "ma40_below_4w": "2015-09-11",
+            "strict_ma40_downtrend": "2016-01-29"
+          },
+          "structural_risk_trigger_dates_after_transition_buffer": {
+            "prior_13w_low_break": "2016-01-15",
+            "ma40_below_2w": "2016-01-15",
+            "ma40_below_3w": "2016-01-22",
+            "ma40_below_4w": "2015-09-11",
+            "strict_ma40_downtrend": "2016-01-29"
+          },
+          "first_with_phase_signal": {
+            "stage": "candidate",
+            "direction": "bear",
+            "signal_date": "2015-09-18",
+            "episode_start": "2015-09-02",
+            "episode_end": "2015-10-16",
+            "location": "phase_interior",
+            "directional_alignment": "with_phase",
+            "weeks_from_phase_start": 14.0,
+            "weeks_to_phase_end": 172.0
+          },
+          "first_with_phase_signal_delay_weeks": 14.0,
+          "retrospective_reference_only": true
+        },
+        {
+          "phase_type": "major_bull",
+          "identity": "2019-01-04__2021-08-06",
+          "start_date": "2019-01-04",
+          "end_date": "2021-08-06",
+          "status": "retrospective_cycle_candidate",
+          "complete": null,
+          "duration_weeks": 135.0,
+          "first_aligned_candidate": null,
+          "first_aligned_confirmed": null,
+          "candidate_delay_weeks": null,
+          "confirmed_delay_weeks": null,
+          "opposing_episode_count": 0,
+          "opposing_candidate_count": 0,
+          "opposing_confirmed_count": 0,
+          "signal_counts": {
+            "phase_interior": {
+              "total": 6,
+              "candidate_with_phase": 3,
+              "candidate_against_phase": 0,
+              "confirmed_with_phase": 3,
+              "confirmed_against_phase": 0
+            },
+            "turning_transition_window": {
+              "total": 3,
+              "candidate_with_phase": 2,
+              "candidate_against_phase": 0,
+              "confirmed_with_phase": 1,
+              "confirmed_against_phase": 0
+            }
+          },
+          "structural_risk_trigger_dates": {
+            "prior_13w_low_break": "2019-01-04",
+            "ma40_below_2w": "2021-03-19",
+            "ma40_below_3w": "2021-03-26",
+            "ma40_below_4w": null,
+            "strict_ma40_downtrend": null
+          },
+          "structural_risk_trigger_dates_after_transition_buffer": {
+            "prior_13w_low_break": "2019-05-24",
+            "ma40_below_2w": "2021-03-19",
+            "ma40_below_3w": "2021-03-26",
+            "ma40_below_4w": null,
+            "strict_ma40_downtrend": null
+          },
+          "first_with_phase_signal": {
+            "stage": "candidate",
+            "direction": "bull",
+            "signal_date": "2019-09-30",
+            "episode_start": "2019-09-20",
+            "episode_end": "2020-10-16",
+            "location": "phase_interior",
+            "directional_alignment": "with_phase",
+            "weeks_from_phase_start": 38.43,
+            "weeks_to_phase_end": 96.57
+          },
+          "first_with_phase_signal_delay_weeks": 38.43,
+          "retrospective_reference_only": true
+        },
+        {
+          "phase_type": "bear_market",
+          "identity": "2021-08-06__2024-09-13",
+          "start_date": "2021-08-06",
+          "end_date": "2024-09-13",
+          "status": "historical_bear_phase_candidate",
+          "complete": null,
+          "duration_weeks": 162.0,
+          "first_aligned_candidate": null,
+          "first_aligned_confirmed": null,
+          "candidate_delay_weeks": null,
+          "confirmed_delay_weeks": null,
+          "opposing_episode_count": 0,
+          "opposing_candidate_count": 0,
+          "opposing_confirmed_count": 0,
+          "signal_counts": {
+            "phase_interior": {
+              "total": 10,
+              "candidate_with_phase": 3,
+              "candidate_against_phase": 3,
+              "confirmed_with_phase": 3,
+              "confirmed_against_phase": 1
+            },
+            "turning_transition_window": {
+              "total": 2,
+              "candidate_with_phase": 1,
+              "candidate_against_phase": 0,
+              "confirmed_with_phase": 1,
+              "confirmed_against_phase": 0
+            }
+          },
+          "structural_risk_trigger_dates": {
+            "prior_13w_low_break": "2021-09-03",
+            "ma40_below_2w": "2022-01-14",
+            "ma40_below_3w": "2022-01-21",
+            "ma40_below_4w": "2022-01-28",
+            "strict_ma40_downtrend": "2022-02-25"
+          },
+          "structural_risk_trigger_dates_after_transition_buffer": {
+            "prior_13w_low_break": "2022-01-07",
+            "ma40_below_2w": "2022-01-14",
+            "ma40_below_3w": "2022-01-21",
+            "ma40_below_4w": "2022-01-28",
+            "strict_ma40_downtrend": "2022-02-25"
+          },
+          "first_with_phase_signal": {
+            "stage": "candidate",
+            "direction": "bear",
+            "signal_date": "2022-01-21",
+            "episode_start": "2022-01-07",
+            "episode_end": "2022-06-10",
+            "location": "phase_interior",
+            "directional_alignment": "with_phase",
+            "weeks_from_phase_start": 24.0,
+            "weeks_to_phase_end": 138.0
+          },
+          "first_with_phase_signal_delay_weeks": 24.0,
+          "retrospective_reference_only": true
+        },
+        {
+          "phase_type": "major_bull",
+          "identity": "2024-09-13__2026-06-18",
+          "start_date": "2024-09-13",
+          "end_date": "2026-06-18",
+          "status": "retrospective_cycle_candidate",
+          "complete": null,
+          "duration_weeks": 91.86,
+          "first_aligned_candidate": null,
+          "first_aligned_confirmed": null,
+          "candidate_delay_weeks": null,
+          "confirmed_delay_weeks": null,
+          "opposing_episode_count": 0,
+          "opposing_candidate_count": 0,
+          "opposing_confirmed_count": 0,
+          "signal_counts": {
+            "phase_interior": {
+              "total": 6,
+              "candidate_with_phase": 2,
+              "candidate_against_phase": 1,
+              "confirmed_with_phase": 3,
+              "confirmed_against_phase": 0
+            },
+            "turning_transition_window": {
+              "total": 3,
+              "candidate_with_phase": 2,
+              "candidate_against_phase": 0,
+              "confirmed_with_phase": 1,
+              "confirmed_against_phase": 0
+            }
+          },
+          "structural_risk_trigger_dates": {
+            "prior_13w_low_break": "2024-09-13",
+            "ma40_below_2w": "2025-04-18",
+            "ma40_below_3w": "2025-04-25",
+            "ma40_below_4w": "2025-04-30",
+            "strict_ma40_downtrend": null
+          },
+          "structural_risk_trigger_dates_after_transition_buffer": {
+            "prior_13w_low_break": "2025-01-03",
+            "ma40_below_2w": "2025-04-18",
+            "ma40_below_3w": "2025-04-25",
+            "ma40_below_4w": "2025-04-30",
+            "strict_ma40_downtrend": null
+          },
+          "first_with_phase_signal": {
+            "stage": "confirmed",
+            "direction": "bull",
+            "signal_date": "2024-12-20",
+            "episode_start": "2024-12-06",
+            "episode_end": "2024-12-27",
+            "location": "phase_interior",
+            "directional_alignment": "with_phase",
+            "weeks_from_phase_start": 14.0,
+            "weeks_to_phase_end": 77.86
+          },
+          "first_with_phase_signal_delay_weeks": 14.0,
+          "retrospective_reference_only": true
+        },
+        {
+          "phase_type": "bear_market",
+          "identity": "2026-06-18__open",
+          "start_date": "2026-06-18",
+          "end_date": null,
+          "status": "open_bear_phase_trough_unconfirmed",
+          "complete": null,
+          "duration_weeks": 27.0,
+          "first_aligned_candidate": null,
+          "first_aligned_confirmed": null,
+          "candidate_delay_weeks": null,
+          "confirmed_delay_weeks": null,
+          "opposing_episode_count": 0,
+          "opposing_candidate_count": 0,
+          "opposing_confirmed_count": 0,
+          "signal_counts": {
+            "phase_interior": {
+              "total": 1,
+              "candidate_with_phase": 1,
+              "candidate_against_phase": 0,
+              "confirmed_with_phase": 0,
+              "confirmed_against_phase": 0
+            },
+            "turning_transition_window": {
+              "total": 1,
+              "candidate_with_phase": 0,
+              "candidate_against_phase": 0,
+              "confirmed_with_phase": 1,
+              "confirmed_against_phase": 0
+            }
+          },
+          "structural_risk_trigger_dates": {
+            "prior_13w_low_break": "2026-07-17",
+            "ma40_below_2w": "2026-09-04",
+            "ma40_below_3w": "2026-09-11",
+            "ma40_below_4w": "2026-09-18",
+            "strict_ma40_downtrend": "2026-10-23"
+          },
+          "structural_risk_trigger_dates_after_transition_buffer": {
+            "prior_13w_low_break": "2026-09-30",
+            "ma40_below_2w": null,
+            "ma40_below_3w": null,
+            "ma40_below_4w": "2026-09-18",
+            "strict_ma40_downtrend": "2026-10-23"
+          },
+          "first_with_phase_signal": {
+            "stage": "candidate",
+            "direction": "bear",
+            "signal_date": "2026-09-24",
+            "episode_start": "2026-09-11",
+            "episode_end": "2026-12-24",
+            "location": "phase_interior",
+            "directional_alignment": "with_phase",
+            "weeks_from_phase_start": 14.0,
+            "weeks_to_phase_end": null
+          },
+          "first_with_phase_signal_delay_weeks": 14.0,
+          "retrospective_reference_only": true
+        }
+      ],
+      "bear_market_rallies": [
+        {
+          "start_date": "2015-09-02",
+          "peak_date": "2015-12-18",
+          "rise_pct_range": [
+            52.57,
+            52.57
+          ],
+          "duration_weeks_range": [
+            15.29,
+            15.29
+          ],
+          "subsequent_drawdown_pct_range": [
+            -56.01,
+            -32.62
+          ],
+          "threshold_support_count": 5,
+          "retrospective_label": "bear_market_rally",
+          "retrospective_only": true
+        }
+      ],
+      "open_bear_phase_count": 3,
+      "bear_phase_references": [
+        {
+          "start_peak_date": "2015-06-12",
+          "end_trough_date": "2019-01-04",
+          "drawdown_pct": -68.07,
+          "duration_weeks": 186.0,
+          "status": "historical_bear_phase_candidate",
+          "as_of_date": null,
+          "retrospective_only": true
+        },
+        {
+          "start_peak_date": "2021-08-06",
+          "end_trough_date": "2024-09-13",
+          "drawdown_pct": -56.02,
+          "duration_weeks": 162.0,
+          "status": "historical_bear_phase_candidate",
+          "as_of_date": null,
+          "retrospective_only": true
+        },
+        {
+          "start_peak_date": "2026-06-18",
+          "end_trough_date": null,
+          "drawdown_pct": null,
+          "duration_weeks": 27.0,
+          "status": "open_bear_phase_trough_unconfirmed",
+          "as_of_date": "2026-12-24",
+          "retrospective_only": true
+        }
+      ]
+    },
+    "case_checks": {
+      "2019_recovery_confirmation": {
+        "phase_type": "major_bull",
+        "identity": "2019-01-04__2021-08-06",
+        "start_date": "2019-01-04",
+        "end_date": "2021-08-06",
+        "status": "retrospective_cycle_candidate",
+        "complete": null,
+        "duration_weeks": 135.0,
+        "first_aligned_candidate": null,
+        "first_aligned_confirmed": null,
+        "candidate_delay_weeks": null,
+        "confirmed_delay_weeks": null,
+        "opposing_episode_count": 0,
+        "opposing_candidate_count": 0,
+        "opposing_confirmed_count": 0,
+        "signal_counts": {
+          "phase_interior": {
+            "total": 6,
+            "candidate_with_phase": 3,
+            "candidate_against_phase": 0,
+            "confirmed_with_phase": 3,
+            "confirmed_against_phase": 0
+          },
+          "turning_transition_window": {
+            "total": 3,
+            "candidate_with_phase": 2,
+            "candidate_against_phase": 0,
+            "confirmed_with_phase": 1,
+            "confirmed_against_phase": 0
+          }
+        },
+        "structural_risk_trigger_dates": {
+          "prior_13w_low_break": "2019-01-04",
+          "ma40_below_2w": "2021-03-19",
+          "ma40_below_3w": "2021-03-26",
+          "ma40_below_4w": null,
+          "strict_ma40_downtrend": null
+        },
+        "structural_risk_trigger_dates_after_transition_buffer": {
+          "prior_13w_low_break": "2019-05-24",
+          "ma40_below_2w": "2021-03-19",
+          "ma40_below_3w": "2021-03-26",
+          "ma40_below_4w": null,
+          "strict_ma40_downtrend": null
+        },
+        "first_with_phase_signal": {
+          "stage": "candidate",
+          "direction": "bull",
+          "signal_date": "2019-09-30",
+          "episode_start": "2019-09-20",
+          "episode_end": "2020-10-16",
+          "location": "phase_interior",
+          "directional_alignment": "with_phase",
+          "weeks_from_phase_start": 38.43,
+          "weeks_to_phase_end": 96.57
+        },
+        "first_with_phase_signal_delay_weeks": 38.43,
+        "retrospective_reference_only": true
+      },
+      "2021_internal_bull_confirmation": {
+        "phase_type": "major_bull",
+        "identity": "2019-01-04__2021-08-06",
+        "start_date": "2019-01-04",
+        "end_date": "2021-08-06",
+        "status": "retrospective_cycle_candidate",
+        "complete": null,
+        "duration_weeks": 135.0,
+        "first_aligned_candidate": null,
+        "first_aligned_confirmed": null,
+        "candidate_delay_weeks": null,
+        "confirmed_delay_weeks": null,
+        "opposing_episode_count": 0,
+        "opposing_candidate_count": 0,
+        "opposing_confirmed_count": 0,
+        "signal_counts": {
+          "phase_interior": {
+            "total": 6,
+            "candidate_with_phase": 3,
+            "candidate_against_phase": 0,
+            "confirmed_with_phase": 3,
+            "confirmed_against_phase": 0
+          },
+          "turning_transition_window": {
+            "total": 3,
+            "candidate_with_phase": 2,
+            "candidate_against_phase": 0,
+            "confirmed_with_phase": 1,
+            "confirmed_against_phase": 0
+          }
+        },
+        "structural_risk_trigger_dates": {
+          "prior_13w_low_break": "2019-01-04",
+          "ma40_below_2w": "2021-03-19",
+          "ma40_below_3w": "2021-03-26",
+          "ma40_below_4w": null,
+          "strict_ma40_downtrend": null
+        },
+        "structural_risk_trigger_dates_after_transition_buffer": {
+          "prior_13w_low_break": "2019-05-24",
+          "ma40_below_2w": "2021-03-19",
+          "ma40_below_3w": "2021-03-26",
+          "ma40_below_4w": null,
+          "strict_ma40_downtrend": null
+        },
+        "first_with_phase_signal": {
+          "stage": "candidate",
+          "direction": "bull",
+          "signal_date": "2019-09-30",
+          "episode_start": "2019-09-20",
+          "episode_end": "2020-10-16",
+          "location": "phase_interior",
+          "directional_alignment": "with_phase",
+          "weeks_from_phase_start": 38.43,
+          "weeks_to_phase_end": 96.57
+        },
+        "first_with_phase_signal_delay_weeks": 38.43,
+        "retrospective_reference_only": true
+      },
+      "2024_recovery_confirmation": {
+        "phase_type": "major_bull",
+        "identity": "2024-09-13__2026-06-18",
+        "start_date": "2024-09-13",
+        "end_date": "2026-06-18",
+        "status": "retrospective_cycle_candidate",
+        "complete": null,
+        "duration_weeks": 91.86,
+        "first_aligned_candidate": null,
+        "first_aligned_confirmed": null,
+        "candidate_delay_weeks": null,
+        "confirmed_delay_weeks": null,
+        "opposing_episode_count": 0,
+        "opposing_candidate_count": 0,
+        "opposing_confirmed_count": 0,
+        "signal_counts": {
+          "phase_interior": {
+            "total": 6,
+            "candidate_with_phase": 2,
+            "candidate_against_phase": 1,
+            "confirmed_with_phase": 3,
+            "confirmed_against_phase": 0
+          },
+          "turning_transition_window": {
+            "total": 3,
+            "candidate_with_phase": 2,
+            "candidate_against_phase": 0,
+            "confirmed_with_phase": 1,
+            "confirmed_against_phase": 0
+          }
+        },
+        "structural_risk_trigger_dates": {
+          "prior_13w_low_break": "2024-09-13",
+          "ma40_below_2w": "2025-04-18",
+          "ma40_below_3w": "2025-04-25",
+          "ma40_below_4w": "2025-04-30",
+          "strict_ma40_downtrend": null
+        },
+        "structural_risk_trigger_dates_after_transition_buffer": {
+          "prior_13w_low_break": "2025-01-03",
+          "ma40_below_2w": "2025-04-18",
+          "ma40_below_3w": "2025-04-25",
+          "ma40_below_4w": "2025-04-30",
+          "strict_ma40_downtrend": null
+        },
+        "first_with_phase_signal": {
+          "stage": "confirmed",
+          "direction": "bull",
+          "signal_date": "2024-12-20",
+          "episode_start": "2024-12-06",
+          "episode_end": "2024-12-27",
+          "location": "phase_interior",
+          "directional_alignment": "with_phase",
+          "weeks_from_phase_start": 14.0,
+          "weeks_to_phase_end": 77.86
+        },
+        "first_with_phase_signal_delay_weeks": 14.0,
+        "retrospective_reference_only": true
+      },
+      "2026_open_bear_phase": {
+        "start_peak_date": "2026-06-18",
+        "start_peak_price": 4252.39,
+        "end_trough_date": null,
+        "end_trough_price": null,
+        "drawdown_pct": null,
+        "duration_days": 189,
+        "duration_weeks": 27.0,
+        "start_peak_threshold_support_count": 5,
+        "end_trough_threshold_support_count": 0,
+        "peak_confirmation_dates": [
+          "2026-07-31",
+          "2026-10-16",
+          "2026-10-23",
+          "2026-10-30",
+          "2026-11-20"
+        ],
+        "trough_confirmation_dates": [],
+        "intermediate_peak_count": 0,
+        "intermediate_peak_dates": [],
+        "status": "open_bear_phase_trough_unconfirmed",
+        "as_of_date": "2026-12-24",
+        "latest_close": 2238.04,
+        "latest_drawdown_from_peak_pct": -47.37,
+        "lowest_close_since_peak": 2212.13,
+        "lowest_close_date_since_peak": "2026-11-20",
+        "drawdown_to_lowest_close_pct": -47.98,
+        "method_note": "最新上涨候选顶部之后尚未形成可确认的下一轮大级别底部；当前跌幅仅为进行中状态，不标记熊市结束。"
+      }
+    },
+    "method": "生命周期实时阶段只由full_cycle_state_machine逐周状态生成：bull_watch=早期恢复观察，bull_confirmed=上涨趋势，bear_watch=顶部钝化/熊市转换观察，bear_confirmed=熊市延续，recovery_watch=底部恢复观察，neutral=未决过渡。历史牛熊阶段与熊市反弹标签仅在生成后用于归因，不反向修改实时状态。",
+    "limitations": [
+      "状态机阶段是研究版因果状态，不是正式六阶段，也不接入策略A。",
+      "顶部钝化/熊市转换观察是风险观察状态，不等于事后最高点已被实时识别。",
+      "历史牛熊周期与熊市反弹标签依赖事后拐点和跨阈值审计，仅用于归因。",
+      "同一轮行情可能出现多个候选或确认episode；事件数量不等于独立周期数。",
+      "开放熊市没有确认谷底，不得视为完整熊市周期已完成。",
       "本模块不修改策略A、正式六阶段、仓位阈值或cron。"
     ],
     "research_only": true
