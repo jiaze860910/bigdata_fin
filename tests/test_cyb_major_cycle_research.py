@@ -1418,3 +1418,36 @@ class BottomReversalStateMachineTests(unittest.TestCase):
         self.assertEqual(result["weekly_states"][-1]["state"], "bear_trend")
         self.assertEqual(result["events"][0]["status"], "failed_reversal_timeout")
 
+
+
+class BottomPathwayComparisonTests(unittest.TestCase):
+    def test_retest_path_is_classified_and_signal_features_are_causal(self):
+        from cyb_bottom_pathways import bottom_pathway_comparison_audit
+        start = date(2020, 1, 3)
+        values = [100, 104, 108, 112, 110, 106, 109, 114, 118, 122]
+        rows = []
+        for i, value in enumerate(values):
+            rows.append({
+                "date": (start + timedelta(days=7*i)).isoformat(),
+                "close": value, "bottom_base_candidate": i == 0,
+                "rolling_26w_low_close": 100.0,
+                "trend_reversal_watch": i == 7, "bull_trend_confirmed": i == 8,
+                "ma20": 105.0, "ma40": 104.0, "ma60": 103.0,
+                "ma20_rising_4w": True, "strict_bull_structure": i >= 8
+            })
+        first = bottom_pathway_comparison_audit(rows)
+        self.assertEqual(first["candidate_event_count"], 1)
+        self.assertEqual(first["events"][0]["path_classification_retrospective_only"], "retest_defended")
+        changed = [dict(x) for x in rows]
+        changed[-1]["close"] = 50.0
+        second = bottom_pathway_comparison_audit(changed)
+        self.assertEqual(first["events"][0]["signal_time_structure"],
+                         second["events"][0]["signal_time_structure"])
+        self.assertTrue(first["research_only"])
+
+    def test_report_contains_v119_pathway_audit(self):
+        start = date(2010, 1, 4)
+        rows = [(start + timedelta(days=i), 100 + (i % 30)) for i in range(500)]
+        report = build_report(rows)
+        self.assertEqual(report["version"], "1.1.9")
+        self.assertIn("bottom_pathway_comparison_audit", report)
