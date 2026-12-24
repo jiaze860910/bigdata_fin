@@ -257,8 +257,8 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <div class="explain"><b>正式确认</b><p>回撤修复后，收盘价重新高于原反弹最高收盘价，才记录为正式确认。</p></div>
 <div class="explain"><b>新周期启动</b><p>正式确认后，若收盘价较确认后的最高收盘回撤20%，系统启动下一轮深跌跟踪。</p></div>
 </div></section>
-<section class="card section"><h2>完整大周期研究｜双路径恢复验证 V1.2.0</h2>
-<p class="section-intro">独立研究模块：将早期衰竭后的V形/直接恢复，与底部构筑后的二次回踩恢复，统一观察到同一个严格周线牛市确认终点。此研究不改变策略A、正式六阶段、仓位阈值或定时任务。</p>
+<section class="card section"><h2>完整大周期研究｜实时因果双路径回放 V1.2.1</h2>
+<p class="section-intro">独立研究模块：逐周重放V形/直接恢复路径A与底部构筑/回踩路径B；每个周末只记录当时可见状态，事后绩效另行审计。此研究不改变策略A、正式六阶段、仓位阈值或定时任务。</p>
 <div class="grid" style="grid-template-columns:repeat(4,minmax(0,1fr));margin:10px 0">
  <div class="card"><div class="label">研究事件</div><div class="value" id="dualPathEpisodes">读取中…</div></div>
  <div class="card"><div class="label">共同确认事件</div><div class="value" id="dualPathConfirmed">—</div></div>
@@ -269,7 +269,7 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <div id="dualPathCounts" class="muted">研究数据加载中…</div>
 <h3 style="font-size:15px;margin:16px 0 8px">三个关键历史案例｜确认后持续性</h3>
 <div id="dualPathCases" class="muted">研究数据加载中…</div>
-<div class="advice-note" id="dualPathMethod">研究口径与限制加载中…</div>
+<div class="advice-note" id="dualPathMethod">研究口径与限制加载中…</div>\n<div class="kv"><span>因果回放｜路径A 直接恢复</span><b id="causalPathA">—</b></div>\n<div class="kv"><span>因果回放｜路径B 底部回踩</span><b id="causalPathB">—</b></div>\n<div class="kv"><span>唯一计数的严格确认</span><b id="causalConfirmCount">—</b></div>\n<div class="kv"><span>因果状态转移</span><b id="causalTransitionCount">—</b></div>\n<div class="advice-note" id="causalReplayNote">逐周状态加载中…</div>
 </section>
 </div>
 </details>
@@ -667,6 +667,13 @@ fetch('data/major_cycle_research.json').then(r=>{if(!r.ok)throw new Error('研�
  document.getElementById('dualPathCases').innerHTML=rows;
  const m=d.merge_window_sensitivity_episode_counts||{};
  put('dualPathMethod','候选按当周滚动26周低点距离不超过'+d.candidate_distance_filter.max_distance_above_anchor_pct+'%纳入；超出者单列排除。事件合并窗口敏感性：13周 '+(m['13']??'—')+' 个｜26周 '+(m['26']??'—')+' 个｜39周 '+(m['39']??'—')+' 个。路径分类与确认后收益为事后审计，不是实时概率或交易信号。');
+ const replay=report.causal_dual_path_replay||{},latest=(replay.weekly_snapshots||[]).slice(-1)[0]||{};
+ const stateNames={bear_trend:'熊市趋势',exhaustion_watch:'下跌衰竭观察',trend_repair_watch:'趋势修复观察',bull_confirmed:'严格周线确认',base_watch:'底部构筑观察',rebound_watch:'反弹观察',retest_watch:'二次回踩观察',retest_defended:'回踩守住',reversal_watch:'趋势反转观察',not_available:'无数据'};
+ put('causalPathA',stateNames[latest.path_a_state]||latest.path_a_state||'—');
+ put('causalPathB',stateNames[latest.path_b_state]||latest.path_b_state||'—');
+ put('causalConfirmCount',replay.unique_confirmation_count??'—');
+ put('causalTransitionCount',replay.transition_count??'—');
+ put('causalReplayNote','截至 '+(replay.as_of_date||'—')+'｜逐周快照 '+(replay.weekly_snapshots||[]).length+' 周｜每周信息截止日独立记录；未来数据不回填实时状态。确认按日期去重，路径A/B同周确认只计一次。当前研究状态不构成策略A仓位或正式六阶段信号。');
 }).catch(e=>{['dualPathEpisodes','dualPathConfirmed','dualPathExcluded','dualPathAsOf','dualPathCounts','dualPathCases','dualPathMethod'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='双路径研究数据暂不可用：'+e.message;});});
 </script>
 </body></html>
