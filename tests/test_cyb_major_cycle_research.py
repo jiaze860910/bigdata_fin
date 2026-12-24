@@ -219,7 +219,7 @@ class MajorCycleResearchTests(unittest.TestCase):
                 }]
             }
         item = historical_cycle_label_audit(research)["cycles"][0]
-        self.assertEqual(item["cycle_completion_status"], "completed_boundary_disagreement")
+        self.assertEqual(item["cycle_completion_status"], "completed_boundary_disagreement_among_supporting_thresholds")
         self.assertEqual(len(item["end_trough_dates"]), 5)
 
     def test_bear_phase_audit_pairs_prior_peak_to_next_major_trough(self):
