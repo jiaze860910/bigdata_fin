@@ -494,3 +494,45 @@ class MajorCycleResearchTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class SecondRetestAuditTests(unittest.TestCase):
+    def test_retest_state_machine_requires_rebound_pullback_and_bounce(self):
+        from cyb_bottom_formation import second_retest_structure_audit
+        states = []
+        closes = [100, 108, 112, 110, 105, 103, 104, 107, 111]
+        for i, close in enumerate(closes):
+            states.append({
+                "date": (date(2020, 1, 3) + timedelta(days=7*i)).isoformat(),
+                "close": close, "bottom_base_candidate": i == 0,
+                "rolling_26w_low_close": 100 if i == 0 else None,
+                "ma20": 102, "ma20_rising_4w": True,
+                "strict_bull_structure": False
+            })
+        result = second_retest_structure_audit(states, tolerances=(0.0, 0.02, 0.03))
+        exact = result["sensitivity_by_low_tolerance"]["0.0"]["events"][0]
+        self.assertEqual(exact["status"], "higher_low_retest_confirmed")
+        self.assertEqual(exact["retest_low_close"], 103)
+        self.assertEqual(exact["weeks_signal_to_retest"], 6)
+        self.assertEqual(result["sensitivity_by_low_tolerance"]["2.0"]["higher_low_count"], 1)
+
+    def test_retest_audit_is_prefix_causal(self):
+        from cyb_bottom_formation import second_retest_structure_audit
+        states = []
+        closes = [100, 108, 112, 110, 105, 103, 104, 107, 111, 120]
+        for i, close in enumerate(closes):
+            states.append({"date": (date(2020, 1, 3) + timedelta(days=7*i)).isoformat(),
+                           "close": close, "bottom_base_candidate": i == 0,
+                           "rolling_26w_low_close": 100 if i == 0 else None,
+                           "ma20": 102, "ma20_rising_4w": True,
+                           "strict_bull_structure": False})
+        full = second_retest_structure_audit(states)
+        prefix = second_retest_structure_audit(states[:8])
+        for tol in ("0.0", "2.0", "3.0"):
+            self.assertEqual(full["sensitivity_by_low_tolerance"][tol]["events"][0]["retest_confirm_date"],
+                             prefix["sensitivity_by_low_tolerance"][tol]["events"][0]["retest_confirm_date"])
+
+    def test_retest_audit_rejects_invalid_tolerance(self):
+        from cyb_bottom_formation import second_retest_structure_audit
+        with self.assertRaises(ValueError):
+            second_retest_structure_audit([], tolerances=(0.2,))
