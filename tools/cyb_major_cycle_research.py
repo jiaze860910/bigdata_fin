@@ -1397,7 +1397,7 @@ def major_bull_persistence_ablation(weekly_states, sequence_audit,
         continuation = {
             "complete": continuation_complete,
             "reached_threshold": bool(continuation_complete and
-                max(future_cont) >= breakout_close * (1 + continuation_pct / 100)),
+                max(future_cont) >= closes[ci] * (1 + continuation_pct / 100)),
             "observed_weeks": len(future_cont),
             "threshold_pct": continuation_pct
         }
@@ -1479,7 +1479,7 @@ def major_bull_persistence_ablation(weekly_states, sequence_audit,
         }
 
     return {
-        "method": "只对V1.0.8已完成突破、真实回踩、重新收复的事件做离线消融。持续性要求重新收复后连续N周收盘不低于突破位；周线结构要求确认周收盘>MA20>MA40>MA60且三条均线均高于4周前。观察窗口未完成标记pending。另报告13周内是否较突破位再上涨3%，该项是未来结果诊断，不是可用实时过滤条件。",
+        "method": "只对V1.0.8已完成突破、真实回踩、重新收复的事件做离线消融。持续性要求重新收复后连续N周收盘不低于突破位；周线结构要求确认周收盘>MA20>MA40>MA60且三条均线均高于4周前。观察窗口未完成标记pending。另报告13周内是否较重新收复确认周收盘价再上涨3%，该项是未来结果诊断，不是可用实时过滤条件。",
         "baseline_sequence_event_count": len(candidates),
         "events": candidates,
         "variant_comparison": ablation,
