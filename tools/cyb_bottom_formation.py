@@ -486,15 +486,23 @@ def regime_context_audit(weekly_states, horizons=(13, 26, 52)):
                               and prev20 is not None and prev40 is not None
                               and ma20 > prev20 and ma40 > prev40)
         drawdown = row["close"] / high52 - 1 if high52 else None
+        bull_context_correction = bool(
+            ret52 is not None and ret52 >= 0.20 and ret26 is not None and ret26 > 0
+            and ma60 is not None and row["close"] > ma60
+            and prev40 is not None and ma40 is not None and ma40 > prev40
+        )
         if confirmed_bear:
             regime = "confirmed_bear_market"
-        elif bull_structure:
+        elif bull_structure or bull_context_correction:
             regime = "bull_market_internal_pullback"
-        elif (ma20 is not None and ma40 is not None and row["close"] < ma20 < ma40):
+        elif (ma20 is not None and ma40 is not None and ma60 is not None
+              and ma20 < ma40 < ma60 and ret52 is not None and ret52 < 0):
             regime = "bear_transition_or_early_bear"
         elif (ma20 is not None and row["close"] > ma20
               and drawdown is not None and drawdown <= -0.20):
             regime = "bear_recovery_or_transition"
+        elif (ma20 is not None and ma40 is not None and row["close"] < ma20 < ma40):
+            regime = "bear_transition_or_early_bear"
         else:
             regime = "unresolved_transition"
         states.append({
@@ -523,32 +531,46 @@ def regime_context_audit(weekly_states, horizons=(13, 26, 52)):
     for ep in episodes:
         signal = ep[0]
         context = states[index[signal["date"]]]
+        signal_index = index[signal["date"]]
+        forward = {}
+        for horizon in horizons:
+            future = weekly_states[signal_index + 1:signal_index + 1 + horizon]
+            complete = len(future) == horizon
+            if complete and signal["close"]:
+                closes_fwd = [float(x["close"]) for x in future]
+                forward[f"future_{horizon}w"] = {
+                    "complete": True,
+                    "return_pct": round((closes_fwd[-1] / float(signal["close"]) - 1) * 100, 2),
+                    "close_mfe_pct": round((max(closes_fwd) / float(signal["close"]) - 1) * 100, 2),
+                    "close_mae_pct": round((min(closes_fwd) / float(signal["close"]) - 1) * 100, 2),
+                    "made_lower_close": min(closes_fwd) < float(signal["close"])
+                }
+            else:
+                forward[f"future_{horizon}w"] = {"complete": False, "return_pct": None,
+                    "close_mfe_pct": None, "close_mae_pct": None, "made_lower_close": None}
         events.append({
             "signal_date": signal["date"], "signal_close": signal["close"],
             "episode_end_date": ep[-1]["date"], "episode_weeks": len(ep),
             "regime_at_signal": context["regime"],
             "context": context,
-            "historical_outcome_audit": {
-                "future_13w_return_pct": None, "future_26w_return_pct": None,
-                "future_52w_return_pct": None
-            }
+            "historical_outcome_audit": forward
         })
     counts = {}
     for event in events:
         key = event["regime_at_signal"]
         counts[key] = counts.get(key, 0) + 1
     return {
-        "method": "每个连续底部候选episode首周分类；所有背景变量仅用信号周及此前周线数据。熊市确认要求连续3周收盘低于MA20且MA20较4周前下降；牛市内部调整要求完整周线多头排列及MA20/MA40四周上行。其他情形归入转换/未决。",
+        "method": "每个连续底部候选episode首周分类；所有背景变量仅用信号周及此前周线数据。熊市确认要求连续3周收盘低于MA20且MA20较4周前下降；牛市内部调整可由完整周线多头排列确认，或由52周收益至少20%、26周收益为正、收盘高于MA60且MA40四周上行识别。其他情形归入转换/未决。",
         "classification_counts": counts, "candidate_episode_count": len(events),
         "events": events, "weekly_regime_states": states,
         "parameters": {"bear_confirmation_weeks": 3, "slope_lookback_weeks": 4,
-                       "context_windows_weeks": [26, 52]},
+                       "context_windows_weeks": [26, 52], "bull_context_min_return_52w_pct": 20, "bull_context_min_return_26w_pct": 0},
         "research_only": True, "causal_at_signal": True,
         "limitations": [
             "该背景分类是研究分层，不是已验证的底部识别规则。",
             "熊市状态需先连续3周确认，必然存在滞后；熊市早期可能被归入转换期。",
             "周线MA结构可能无法区分牛市内部调整与熊市初段，需结合后续样本继续审计。",
             "候选episode可能相关，计数不是独立周期样本或概率。",
-            "历史未来收益与事后牛熊标签不参与信号周分类。"
+            "前瞻结果按周收盘价计算MFE/MAE，不含盘中极值；历史未来收益与事后牛熊标签不参与信号周分类。"
         ]
     }
