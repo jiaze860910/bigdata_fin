@@ -181,7 +181,7 @@ class DualPathCycleAuditTests(unittest.TestCase):
 
     def test_confirmation_quality_deduplicates_contiguous_confirmation_weeks(self):
         rows = make_rows(100)
-        for i in (10, 11, 12, 40, 41):
+        for i in (10, 11, 12, 35, 36):
             rows[i]["bull_trend_confirmed"] = True
         from tools.cyb_dual_path_cycle import confirmation_quality_audit
         audit = confirmation_quality_audit(rows, dedup_windows=(13, 26, 39))
