@@ -311,12 +311,14 @@ def second_retest_structure_audit(weekly_states, tolerances=(0.0, 0.02, 0.03),
                     row = weekly_states[k]
                     close_k = float(row["close"])
                     ma20_k, ma40_k = row.get("ma20"), row.get("ma40")
-                    if (ma20_ma40_i is None and ma20_k is not None and ma40_k is not None
+                    if (event["defended_prior_low"] is True and event["formed_higher_low"] is True
+                            and ma20_ma40_i is None and ma20_k is not None and ma40_k is not None
                             and close_k > ma20_k and close_k > ma40_k
                             and ma20_k > ma40_k and row.get("ma20_rising_4w")):
                         ma20_ma40_i = k
                         event["ma20_ma40_reclaim_date"] = row["date"]
-                    if strict_bull_i is None and row.get("bull_trend_confirmed"):
+                    if (event["defended_prior_low"] is True and event["formed_higher_low"] is True
+                            and strict_bull_i is None and row.get("bull_trend_confirmed")):
                         strict_bull_i = k
                         event["strict_bull_confirmation_date"] = row["date"]
                     if (ma20_ma40_i is not None and breakout_i is None and close_k > rebound_peak):
