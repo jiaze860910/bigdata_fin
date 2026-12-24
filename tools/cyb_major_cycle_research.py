@@ -648,14 +648,17 @@ def realtime_cycle_experiment(weekly, label_audit, start_date=START_DATE, consec
         linked = [e for e in confirmed_episodes if e["direction"] == candidate["direction"]
                   and e["start_date"] <= candidate["end_date"] and e["end_date"] >= candidate["start_date"]]
         candidate["confirmation_episode_start"] = linked[0]["start_date"] if linked else None
-        if linked:
+        if not candidate["first_trigger_date"]:
+            candidate["outcome"] = "below_trigger_threshold"
+        elif linked:
             candidate["outcome"] = "confirmed"
         elif candidate["end_date"] == (weekly[-1][0].isoformat() if weekly else None):
             candidate["outcome"] = "pending_open"
         else:
             candidate["outcome"] = "withdrawn_without_confirmation"
         opposite = "bear" if candidate["direction"] == "bull" else "bull"
-        next_opposite = [e for e in candidate_episodes if e["direction"] == opposite
+        next_opposite = [e for e in candidate_episodes if candidate["first_trigger_date"]
+                         and e["direction"] == opposite and e["first_trigger_date"]
                          and e["start_date"] > candidate["end_date"]
                          and (date.fromisoformat(e["start_date"]) - date.fromisoformat(candidate["end_date"])).days <= 13 * 7]
         candidate["reversed_within_13_weeks"] = bool(next_opposite)
@@ -678,7 +681,8 @@ def realtime_cycle_experiment(weekly, label_audit, start_date=START_DATE, consec
                                     if a["expected_direction"] == anchor["expected_direction"] and a["date"] > anchor["date"]]
             boundary = min(later_same_direction) if later_same_direction else None
             candidates = [(idx, ep) for idx, ep in enumerate(episode_list)
-                          if idx not in used and ep["direction"] == anchor["expected_direction"]
+                          if idx not in used and ep["first_trigger_date"] is not None
+                          and ep["direction"] == anchor["expected_direction"]
                           and ep["start_date"] >= anchor["date"]
                           and (boundary is None or ep["start_date"] < boundary)]
             chosen = min(candidates, key=lambda pair: pair[1]["start_date"]) if candidates else None
@@ -713,6 +717,7 @@ def realtime_cycle_experiment(weekly, label_audit, start_date=START_DATE, consec
             "confirmed": sum(e["outcome"] == "confirmed" for e in candidate_episodes),
             "withdrawn_without_confirmation": sum(e["outcome"] == "withdrawn_without_confirmation" for e in candidate_episodes),
             "pending_open": sum(e["outcome"] == "pending_open" for e in candidate_episodes),
+            "below_trigger_threshold": sum(e["outcome"] == "below_trigger_threshold" for e in candidate_episodes),
             "reversed_within_13_weeks": sum(e["reversed_within_13_weeks"] for e in candidate_episodes)
         },
         "confirmation_episode_counts": {
