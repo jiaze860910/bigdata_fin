@@ -152,6 +152,26 @@ class MajorCycleResearchTests(unittest.TestCase):
         self.assertEqual(item["threshold_support_count"], 4)
 
 
+    def test_open_major_candidate_is_not_marked_completed(self):
+        from cyb_major_cycle_research import historical_cycle_label_audit
+        research = {}
+        for threshold in ("20pct", "30pct", "35pct", "40pct", "45pct"):
+            cycles = []
+            diagnostics = []
+            if threshold != "20pct":
+                cycles = [{"start_trough": {"date": "2024-09-13"},
+                    "peak": {"date": "2026-06-18", "confirmed_date": "2026-10-01"},
+                    "rise_pct": 177.0, "end_trough": None}]
+                diagnostics = [{"start_trough_date": "2024-09-13",
+                    "peak_date": "2026-06-18", "trough_to_peak_weeks": 91.86,
+                    "post_peak_drawdown_pct": None}]
+            research[threshold] = {"cycles": cycles, "duration_diagnostics": diagnostics}
+        item = historical_cycle_label_audit(research)["cycles"][0]
+        self.assertEqual(item["cycle_type"], "major_bull_candidate")
+        self.assertEqual(item["cycle_completion_status"], "peak_confirmed_end_trough_pending")
+        self.assertEqual(item["peak_confirmed_dates"], ["2026-10-01"])
+        self.assertEqual(item["end_trough_dates"], [])
+
     def test_report_contains_two_separate_tracks(self):
         start = date(2010, 1, 4)
         rows = [(start + timedelta(days=i), 100 + (i % 30)) for i in range(500)]
