@@ -582,3 +582,29 @@ class SecondRetestAuditTests(unittest.TestCase):
         ladder = result["sensitivity_by_low_tolerance"]["0.0"]["milestone_forward_audit"]
         self.assertEqual(ladder["combined_confirmation"]["event_count"], 1)
         self.assertEqual(ladder["combined_confirmation"]["horizons"][0]["complete_count"], 1)
+
+
+    def test_breakout_after_window_is_late_not_combined_confirmation(self):
+        from cyb_bottom_formation import second_retest_structure_audit
+        closes = [100, 108, 112, 110, 105, 103, 104, 107, 109, 110, 111, 113, 114]
+        states = []
+        for i, close in enumerate(closes):
+            states.append({
+                "date": (date(2020, 1, 3) + timedelta(days=7*i)).isoformat(),
+                "close": close, "bottom_base_candidate": i == 0,
+                "rolling_26w_low_close": 100 if i == 0 else None,
+                "ma20": 102 if i >= 7 else 106,
+                "ma40": 101 if i >= 7 else 107,
+                "ma20_rising_4w": i >= 7,
+                "bull_trend_confirmed": False
+            })
+        result = second_retest_structure_audit(
+            states, tolerances=(0.0,), max_reclaim_weeks=4,
+            max_breakout_weeks=2, horizons=(2,))
+        event = result["sensitivity_by_low_tolerance"]["0.0"]["events"][0]
+        self.assertIsNotNone(event["ma20_ma40_reclaim_date"])
+        self.assertIsNone(event["combined_confirmation_date"])
+        self.assertEqual(event["late_breakout_rebound_high_date"], states[11]["date"])
+        summary = result["sensitivity_by_low_tolerance"]["0.0"]["milestone_forward_audit"]
+        self.assertEqual(summary["combined_confirmation"]["event_count"], 0)
+        self.assertEqual(summary["breakout_rebound_high"]["late_event_count"], 1)
