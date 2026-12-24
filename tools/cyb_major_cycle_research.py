@@ -1178,7 +1178,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
     regime_context = regime_context_audit(bottom_formation["weekly_states"])
     return {
         "model": "创业板完整大周期研究版",
-        "version": "1.0.3",
+        "version": "1.0.4",
         "data_start": rows[0][0].isoformat(),
         "analysis_start": START_DATE.isoformat(),
         "data_end": rows[-1][0].isoformat(),
