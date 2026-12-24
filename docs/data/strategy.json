@@ -1,72 +1,72 @@
 {
   "version": "Position Strategy V1.0",
   "data_start": "2010-06-01",
-  "data_end": "2026-12-23",
-  "trading_days": 4023,
+  "data_end": "2026-12-24",
+  "trading_days": 4024,
   "cycle_state": "深跌跟踪",
   "current_target_position_pct": 10.0,
   "current_stage_rule": "0–30%，分三档10/20/30%建仓；反弹达到20%时转入60%",
   "latest_post_confirmation_drawdown_pct": null,
   "strategy": {
-    "total_return_pct": 160.65,
+    "total_return_pct": 160.7,
     "cagr_pct": 6.19,
     "max_drawdown_pct": 45.79,
-    "average_exposure_pct": 54.67,
+    "average_exposure_pct": 54.66,
     "position_change_count": 436,
     "one_way_turnover_pct": 6590.0,
-    "ending_equity": 2.6065,
+    "ending_equity": 2.607,
     "one_way_cost_bps": 10
   },
   "headline_cost_basis": "单边10bp；主指标与成本敏感性中的10bp情景保持一致",
   "buy_and_hold_100pct": {
-    "total_return_pct": 128.86,
-    "cagr_pct": 5.32,
+    "total_return_pct": 129.31,
+    "cagr_pct": 5.34,
     "max_drawdown_pct": 69.74,
     "average_exposure_pct": 100.0,
     "position_change_count": 0,
     "one_way_turnover_pct": 0.0,
-    "ending_equity": 2.2886,
+    "ending_equity": 2.2931,
     "one_way_cost_bps": 0.0
   },
   "cost_sensitivity": [
     {
-      "total_return_pct": 174.76,
+      "total_return_pct": 174.82,
       "cagr_pct": 6.54,
       "max_drawdown_pct": 45.2,
-      "average_exposure_pct": 54.67,
+      "average_exposure_pct": 54.66,
       "position_change_count": 436,
       "one_way_turnover_pct": 6590.0,
-      "ending_equity": 2.7476,
+      "ending_equity": 2.7482,
       "one_way_cost_bps": 2
     },
     {
-      "total_return_pct": 169.38,
+      "total_return_pct": 169.44,
       "cagr_pct": 6.41,
       "max_drawdown_pct": 45.42,
-      "average_exposure_pct": 54.67,
+      "average_exposure_pct": 54.66,
       "position_change_count": 436,
       "one_way_turnover_pct": 6590.0,
-      "ending_equity": 2.6938,
+      "ending_equity": 2.6944,
       "one_way_cost_bps": 5
     },
     {
-      "total_return_pct": 160.65,
+      "total_return_pct": 160.7,
       "cagr_pct": 6.19,
       "max_drawdown_pct": 45.79,
-      "average_exposure_pct": 54.67,
+      "average_exposure_pct": 54.66,
       "position_change_count": 436,
       "one_way_turnover_pct": 6590.0,
-      "ending_equity": 2.6065,
+      "ending_equity": 2.607,
       "one_way_cost_bps": 10
     },
     {
-      "total_return_pct": 144.02,
+      "total_return_pct": 144.07,
       "cagr_pct": 5.75,
       "max_drawdown_pct": 46.51,
-      "average_exposure_pct": 54.67,
+      "average_exposure_pct": 54.66,
       "position_change_count": 436,
       "one_way_turnover_pct": 6590.0,
-      "ending_equity": 2.4402,
+      "ending_equity": 2.4407,
       "one_way_cost_bps": 20
     }
   ],
@@ -101,17 +101,17 @@
         "excess_return_pct": 37.21
       },
       "熊市": {
-        "days": 828,
-        "return_pct": -12.94,
+        "days": 829,
+        "return_pct": -12.93,
         "max_drawdown_pct": 19.62,
-        "average_exposure_pct": 45.98,
+        "average_exposure_pct": 45.93,
         "benchmark_100pct": {
-          "days": 828,
-          "return_pct": 29.69,
+          "days": 829,
+          "return_pct": 29.95,
           "max_drawdown_pct": 35.21,
           "average_exposure_pct": 100.0
         },
-        "excess_return_pct": -42.63
+        "excess_return_pct": -42.88
       }
     },
     "contiguous_regime_episodes": [
@@ -1552,10 +1552,10 @@
       },
       {
         "regime": "熊市",
-        "days": 13,
-        "return_pct": -1.24,
+        "days": 14,
+        "return_pct": -1.22,
         "max_drawdown_pct": 1.24,
-        "average_exposure_pct": 16.15
+        "average_exposure_pct": 15.71
       }
     ],
     "annual_returns": [
@@ -1641,8 +1641,8 @@
       },
       {
         "year": "2026",
-        "return_pct": 1.27,
-        "days": 236
+        "return_pct": 1.29,
+        "days": 237
       }
     ],
     "note": "牛/熊/震荡分类是可复现的机械定义，不代表官方牛熊市划分。分组收益将不连续的同类交易日合并，最大回撤仅在连续市场阶段片段内计算；请同时查看连续阶段样本。"
@@ -1722,69 +1722,69 @@
     "validation": {
       "label": "后续验证段（2020年起）",
       "start": "2020-01-02",
-      "end": "2026-12-23",
-      "trading_days": 1691,
+      "end": "2026-12-24",
+      "trading_days": 1692,
       "initial_position_pct": 100.0,
       "strategy_cost_sensitivity": [
         {
-          "total_return_pct": 35.25,
+          "total_return_pct": 35.27,
           "cagr_pct": 4.6,
           "max_drawdown_pct": 45.06,
-          "average_exposure_pct": 60.18,
+          "average_exposure_pct": 60.15,
           "position_change_count": 204,
           "one_way_turnover_pct": 3030.0,
-          "ending_equity": 1.3525,
+          "ending_equity": 1.3527,
           "one_way_cost_bps": 0
         },
         {
-          "total_return_pct": 34.43,
+          "total_return_pct": 34.46,
           "cagr_pct": 4.51,
           "max_drawdown_pct": 45.2,
-          "average_exposure_pct": 60.18,
+          "average_exposure_pct": 60.15,
           "position_change_count": 204,
           "one_way_turnover_pct": 3030.0,
-          "ending_equity": 1.3443,
+          "ending_equity": 1.3446,
           "one_way_cost_bps": 2
         },
         {
-          "total_return_pct": 33.21,
+          "total_return_pct": 33.24,
           "cagr_pct": 4.37,
           "max_drawdown_pct": 45.42,
-          "average_exposure_pct": 60.18,
+          "average_exposure_pct": 60.15,
           "position_change_count": 204,
           "one_way_turnover_pct": 3030.0,
-          "ending_equity": 1.3321,
+          "ending_equity": 1.3324,
           "one_way_cost_bps": 5
         },
         {
-          "total_return_pct": 31.21,
+          "total_return_pct": 31.23,
           "cagr_pct": 4.13,
           "max_drawdown_pct": 45.79,
-          "average_exposure_pct": 60.18,
+          "average_exposure_pct": 60.15,
           "position_change_count": 204,
           "one_way_turnover_pct": 3030.0,
-          "ending_equity": 1.3121,
+          "ending_equity": 1.3123,
           "one_way_cost_bps": 10
         },
         {
-          "total_return_pct": 27.29,
+          "total_return_pct": 27.32,
           "cagr_pct": 3.66,
           "max_drawdown_pct": 46.51,
-          "average_exposure_pct": 60.18,
+          "average_exposure_pct": 60.15,
           "position_change_count": 204,
           "one_way_turnover_pct": 3030.0,
-          "ending_equity": 1.2729,
+          "ending_equity": 1.2732,
           "one_way_cost_bps": 20
         }
       ],
       "buy_and_hold_100pct": {
-        "total_return_pct": 23.87,
-        "cagr_pct": 3.24,
+        "total_return_pct": 24.11,
+        "cagr_pct": 3.27,
         "max_drawdown_pct": 57.05,
         "average_exposure_pct": 100.0,
         "position_change_count": 0,
         "one_way_turnover_pct": 0.0,
-        "ending_equity": 1.2387,
+        "ending_equity": 1.2411,
         "one_way_cost_bps": 0
       }
     },
@@ -2006,12 +2006,12 @@
       {
         "year": 2026,
         "start": "2026-01-05",
-        "end": "2026-12-23",
-        "trading_days": 236,
-        "total_return_pct": 1.27,
-        "cagr_pct": 1.35,
+        "end": "2026-12-24",
+        "trading_days": 237,
+        "total_return_pct": 1.29,
+        "cagr_pct": 1.37,
         "max_drawdown_pct": 22.3,
-        "average_exposure_pct": 56.75,
+        "average_exposure_pct": 56.55,
         "position_change_count": 67,
         "one_way_turnover_pct": 890.0,
         "cost_bps": 10
@@ -2203,12 +2203,12 @@
       {
         "window": "2024-2026",
         "start": "2024-01-02",
-        "end": "2026-12-23",
-        "trading_days": 721,
-        "total_return_pct": 34.95,
-        "cagr_pct": 11.04,
+        "end": "2026-12-24",
+        "trading_days": 722,
+        "total_return_pct": 34.97,
+        "cagr_pct": 11.03,
         "max_drawdown_pct": 22.3,
-        "average_exposure_pct": 65.5,
+        "average_exposure_pct": 65.42,
         "position_change_count": 115,
         "one_way_turnover_pct": 1700.0,
         "cost_bps": 10
@@ -2219,112 +2219,112 @@
   "return_concentration": {
     "method": "逐日按前一日收盘后仓位计算收益，并按单边成交额扣除成本；以自然年复合收益分解全样本对数增长贡献。单年归零情景仅将该年收益因子替换为1，其他年份保持不变，不代表真实可交易反事实。",
     "cost_bps": 10,
-    "full_period_return_pct": 160.65,
+    "full_period_return_pct": 160.7,
     "strongest_year": 2015,
     "strongest_year_return_pct": 117.61,
-    "strongest_year_log_growth_contribution_pct": 81.16,
-    "full_period_return_if_strongest_year_flat_pct": 19.78,
+    "strongest_year_log_growth_contribution_pct": 81.14,
+    "full_period_return_if_strongest_year_flat_pct": 19.8,
     "annual_contributions": [
       {
         "year": 2010,
         "return_pct": 0.0,
         "log_growth_contribution_pct": 0.0,
-        "full_period_return_if_year_flat_pct": 160.65
+        "full_period_return_if_year_flat_pct": 160.7
       },
       {
         "year": 2011,
         "return_pct": -18.69,
-        "log_growth_contribution_pct": -21.6,
-        "full_period_return_if_year_flat_pct": 220.57
+        "log_growth_contribution_pct": -21.59,
+        "full_period_return_if_year_flat_pct": 220.63
       },
       {
         "year": 2012,
         "return_pct": -9.14,
         "log_growth_contribution_pct": -10.01,
-        "full_period_return_if_year_flat_pct": 186.88
+        "full_period_return_if_year_flat_pct": 186.94
       },
       {
         "year": 2013,
         "return_pct": 48.34,
         "log_growth_contribution_pct": 41.16,
-        "full_period_return_if_year_flat_pct": 75.71
+        "full_period_return_if_year_flat_pct": 75.74
       },
       {
         "year": 2014,
         "return_pct": 2.14,
         "log_growth_contribution_pct": 2.21,
-        "full_period_return_if_year_flat_pct": 155.2
+        "full_period_return_if_year_flat_pct": 155.25
       },
       {
         "year": 2015,
         "return_pct": 117.61,
-        "log_growth_contribution_pct": 81.16,
-        "full_period_return_if_year_flat_pct": 19.78
+        "log_growth_contribution_pct": 81.14,
+        "full_period_return_if_year_flat_pct": 19.8
       },
       {
         "year": 2016,
         "return_pct": -20.79,
         "log_growth_contribution_pct": -24.33,
-        "full_period_return_if_year_flat_pct": 229.08
+        "full_period_return_if_year_flat_pct": 229.15
       },
       {
         "year": 2017,
         "return_pct": -8.92,
         "log_growth_contribution_pct": -9.76,
-        "full_period_return_if_year_flat_pct": 186.19
+        "full_period_return_if_year_flat_pct": 186.25
       },
       {
         "year": 2018,
         "return_pct": -7.34,
         "log_growth_contribution_pct": -7.96,
-        "full_period_return_if_year_flat_pct": 181.3
+        "full_period_return_if_year_flat_pct": 181.36
       },
       {
         "year": 2019,
         "return_pct": 22.02,
         "log_growth_contribution_pct": 20.77,
-        "full_period_return_if_year_flat_pct": 113.62
+        "full_period_return_if_year_flat_pct": 113.66
       },
       {
         "year": 2020,
         "return_pct": 33.3,
-        "log_growth_contribution_pct": 30.01,
-        "full_period_return_if_year_flat_pct": 95.53
+        "log_growth_contribution_pct": 30.0,
+        "full_period_return_if_year_flat_pct": 95.57
       },
       {
         "year": 2021,
         "return_pct": 3.2,
         "log_growth_contribution_pct": 3.29,
-        "full_period_return_if_year_flat_pct": 152.57
+        "full_period_return_if_year_flat_pct": 152.62
       },
       {
         "year": 2022,
         "return_pct": -22.24,
         "log_growth_contribution_pct": -26.25,
-        "full_period_return_if_year_flat_pct": 235.19
+        "full_period_return_if_year_flat_pct": 235.25
       },
       {
         "year": 2023,
         "return_pct": -9.11,
         "log_growth_contribution_pct": -9.97,
-        "full_period_return_if_year_flat_pct": 186.78
+        "full_period_return_if_year_flat_pct": 186.84
       },
       {
         "year": 2024,
         "return_pct": -2.72,
         "log_growth_contribution_pct": -2.88,
-        "full_period_return_if_year_flat_pct": 167.94
+        "full_period_return_if_year_flat_pct": 167.99
       },
       {
         "year": 2025,
         "return_pct": 36.98,
-        "log_growth_contribution_pct": 32.85,
-        "full_period_return_if_year_flat_pct": 90.28
+        "log_growth_contribution_pct": 32.84,
+        "full_period_return_if_year_flat_pct": 90.32
       },
       {
         "year": 2026,
-        "return_pct": 1.27,
-        "log_growth_contribution_pct": 1.31,
+        "return_pct": 1.29,
+        "log_growth_contribution_pct": 1.33,
         "full_period_return_if_year_flat_pct": 157.39
       }
     ],
@@ -2348,12 +2348,12 @@
       },
       {
         "state": "深跌跟踪",
-        "days": 1158,
-        "return_pct": 8.84,
+        "days": 1159,
+        "return_pct": 8.86,
         "max_drawdown_pct": 10.32,
         "average_exposure_pct": 15.11,
-        "benchmark_100pct_return_pct": 39.33,
-        "excess_return_pct": -30.49,
+        "benchmark_100pct_return_pct": 39.6,
+        "excess_return_pct": -30.74,
         "position_change_days": 305,
         "one_way_turnover_pct": 3330.0,
         "estimated_cost_drag_pct": 3.33
@@ -2510,13 +2510,13 @@
       {
         "state": "深跌跟踪",
         "start": "2026-07-17",
-        "end": "2026-12-23",
-        "days": 107,
-        "strategy_return_pct": -7.74,
-        "benchmark_return_pct": -35.04,
-        "excess_return_pct": 27.3,
+        "end": "2026-12-24",
+        "days": 108,
+        "strategy_return_pct": -7.72,
+        "benchmark_return_pct": -34.91,
+        "excess_return_pct": 27.19,
         "max_drawdown_pct": 8.43,
-        "average_exposure_pct": 11.12,
+        "average_exposure_pct": 11.11,
         "one_way_turnover_pct": 470.0,
         "estimated_cost_drag_pct": 0.47
       },
@@ -2634,26 +2634,26 @@
     "scenarios": [
       {
         "scenario": "原策略：回撤修复80%",
-        "total_return_pct": 160.65,
+        "total_return_pct": 160.7,
         "cagr_pct": 6.19,
         "max_drawdown_pct": 45.79,
-        "average_exposure_pct": 54.67,
+        "average_exposure_pct": 54.66,
         "position_change_count": 436,
         "one_way_turnover_pct": 6590.0,
-        "ending_equity": 2.6065,
+        "ending_equity": 2.607,
         "one_way_cost_bps": 10,
         "cagr_change_pp": 0.0,
         "max_drawdown_change_pp": 0.0
       },
       {
         "scenario": "回撤修复仓位上限60%",
-        "total_return_pct": 190.91,
+        "total_return_pct": 190.96,
         "cagr_pct": 6.92,
         "max_drawdown_pct": 38.25,
-        "average_exposure_pct": 47.97,
+        "average_exposure_pct": 47.96,
         "position_change_count": 423,
         "one_way_turnover_pct": 6270.0,
-        "ending_equity": 2.9091,
+        "ending_equity": 2.9096,
         "one_way_cost_bps": 10,
         "cagr_change_pp": 0.73,
         "max_drawdown_change_pp": -7.54,
@@ -2680,33 +2680,33 @@
           {
             "period": "验证段",
             "start": "2020-01-02",
-            "end": "2026-12-23",
-            "trading_days": 1691,
-            "total_return_pct": 38.53,
+            "end": "2026-12-24",
+            "trading_days": 1692,
+            "total_return_pct": 38.56,
             "cagr_pct": 4.98,
             "max_drawdown_pct": 38.25,
-            "average_exposure_pct": 52.46,
+            "average_exposure_pct": 52.43,
             "position_change_count": 199,
             "one_way_turnover_pct": 2910.0,
             "cost_bps": 10,
             "benchmark_100pct": {
-              "total_return_pct": 23.87,
-              "cagr_pct": 3.24,
+              "total_return_pct": 24.11,
+              "cagr_pct": 3.27,
               "max_drawdown_pct": 57.05
             },
-            "excess_return_pct": 14.66
+            "excess_return_pct": 14.45
           }
         ]
       },
       {
         "scenario": "回撤修复仓位上限50%",
-        "total_return_pct": 204.74,
+        "total_return_pct": 204.8,
         "cagr_pct": 7.23,
         "max_drawdown_pct": 35.42,
-        "average_exposure_pct": 44.62,
+        "average_exposure_pct": 44.61,
         "position_change_count": 436,
         "one_way_turnover_pct": 6370.0,
-        "ending_equity": 3.0474,
+        "ending_equity": 3.048,
         "one_way_cost_bps": 10,
         "cagr_change_pp": 1.04,
         "max_drawdown_change_pp": -10.37,
@@ -2733,33 +2733,33 @@
           {
             "period": "验证段",
             "start": "2020-01-02",
-            "end": "2026-12-23",
-            "trading_days": 1691,
-            "total_return_pct": 41.85,
+            "end": "2026-12-24",
+            "trading_days": 1692,
+            "total_return_pct": 41.88,
             "cagr_pct": 5.35,
             "max_drawdown_pct": 35.19,
-            "average_exposure_pct": 48.6,
+            "average_exposure_pct": 48.58,
             "position_change_count": 204,
             "one_way_turnover_pct": 2950.0,
             "cost_bps": 10,
             "benchmark_100pct": {
-              "total_return_pct": 23.87,
-              "cagr_pct": 3.24,
+              "total_return_pct": 24.11,
+              "cagr_pct": 3.27,
               "max_drawdown_pct": 57.05
             },
-            "excess_return_pct": 17.98
+            "excess_return_pct": 17.77
           }
         ]
       },
       {
         "scenario": "回撤修复仓位上限40%",
-        "total_return_pct": 218.0,
+        "total_return_pct": 218.07,
         "cagr_pct": 7.52,
         "max_drawdown_pct": 32.64,
-        "average_exposure_pct": 41.27,
+        "average_exposure_pct": 41.26,
         "position_change_count": 436,
         "one_way_turnover_pct": 6470.0,
-        "ending_equity": 3.18,
+        "ending_equity": 3.1807,
         "one_way_cost_bps": 10,
         "cagr_change_pp": 1.33,
         "max_drawdown_change_pp": -13.15,
@@ -2786,21 +2786,21 @@
           {
             "period": "验证段",
             "start": "2020-01-02",
-            "end": "2026-12-23",
-            "trading_days": 1691,
-            "total_return_pct": 45.01,
+            "end": "2026-12-24",
+            "trading_days": 1692,
+            "total_return_pct": 45.04,
             "cagr_pct": 5.69,
             "max_drawdown_pct": 32.02,
-            "average_exposure_pct": 44.74,
+            "average_exposure_pct": 44.72,
             "position_change_count": 204,
             "one_way_turnover_pct": 2990.0,
             "cost_bps": 10,
             "benchmark_100pct": {
-              "total_return_pct": 23.87,
-              "cagr_pct": 3.24,
+              "total_return_pct": 24.11,
+              "cagr_pct": 3.27,
               "max_drawdown_pct": 57.05
             },
-            "excess_return_pct": 21.14
+            "excess_return_pct": 20.93
           }
         ]
       }
@@ -2894,13 +2894,13 @@
     "scenarios": [
       {
         "scenario": "现行方案：10/20/30%",
-        "total_return_pct": 160.65,
+        "total_return_pct": 160.7,
         "cagr_pct": 6.19,
         "max_drawdown_pct": 45.79,
-        "average_exposure_pct": 54.67,
+        "average_exposure_pct": 54.66,
         "position_change_count": 436,
         "one_way_turnover_pct": 6590.0,
-        "ending_equity": 2.6065,
+        "ending_equity": 2.607,
         "one_way_cost_bps": 10,
         "period_breakdown": [
           {
@@ -2925,33 +2925,33 @@
           {
             "period": "验证段（2020年至最新）",
             "start": "2020-01-02",
-            "end": "2026-12-23",
-            "trading_days": 1691,
-            "total_return_pct": 31.21,
+            "end": "2026-12-24",
+            "trading_days": 1692,
+            "total_return_pct": 31.23,
             "cagr_pct": 4.13,
             "max_drawdown_pct": 45.79,
-            "average_exposure_pct": 60.18,
+            "average_exposure_pct": 60.15,
             "position_change_count": 204,
             "one_way_turnover_pct": 3030.0,
             "cost_bps": 10,
             "benchmark_100pct": {
-              "total_return_pct": 23.87,
-              "cagr_pct": 3.24,
+              "total_return_pct": 24.11,
+              "cagr_pct": 3.27,
               "max_drawdown_pct": 57.05
             },
-            "excess_return_pct": 7.34
+            "excess_return_pct": 7.12
           }
         ]
       },
       {
         "scenario": "提前建仓：20/20/30%",
-        "total_return_pct": 152.39,
+        "total_return_pct": 152.49,
         "cagr_pct": 5.97,
         "max_drawdown_pct": 46.54,
-        "average_exposure_pct": 55.91,
+        "average_exposure_pct": 55.9,
         "position_change_count": 352,
         "one_way_turnover_pct": 7080.0,
-        "ending_equity": 2.5239,
+        "ending_equity": 2.5249,
         "one_way_cost_bps": 10,
         "period_breakdown": [
           {
@@ -2976,33 +2976,33 @@
           {
             "period": "验证段（2020年至最新）",
             "start": "2020-01-02",
-            "end": "2026-12-23",
-            "trading_days": 1691,
-            "total_return_pct": 27.75,
+            "end": "2026-12-24",
+            "trading_days": 1692,
+            "total_return_pct": 27.8,
             "cagr_pct": 3.72,
             "max_drawdown_pct": 46.54,
-            "average_exposure_pct": 61.65,
+            "average_exposure_pct": 61.63,
             "position_change_count": 161,
             "one_way_turnover_pct": 3300.0,
             "cost_bps": 10,
             "benchmark_100pct": {
-              "total_return_pct": 23.87,
-              "cagr_pct": 3.24,
+              "total_return_pct": 24.11,
+              "cagr_pct": 3.27,
               "max_drawdown_pct": 57.05
             },
-            "excess_return_pct": 3.88
+            "excess_return_pct": 3.69
           }
         ]
       },
       {
         "scenario": "均衡建仓：15/20/25%",
-        "total_return_pct": 158.43,
+        "total_return_pct": 158.51,
         "cagr_pct": 6.13,
         "max_drawdown_pct": 46.4,
-        "average_exposure_pct": 55.04,
+        "average_exposure_pct": 55.03,
         "position_change_count": 436,
         "one_way_turnover_pct": 6525.0,
-        "ending_equity": 2.5843,
+        "ending_equity": 2.5851,
         "one_way_cost_bps": 10,
         "period_breakdown": [
           {
@@ -3027,33 +3027,33 @@
           {
             "period": "验证段（2020年至最新）",
             "start": "2020-01-02",
-            "end": "2026-12-23",
-            "trading_days": 1691,
-            "total_return_pct": 29.71,
-            "cagr_pct": 3.95,
+            "end": "2026-12-24",
+            "trading_days": 1692,
+            "total_return_pct": 29.75,
+            "cagr_pct": 3.96,
             "max_drawdown_pct": 46.4,
-            "average_exposure_pct": 60.74,
+            "average_exposure_pct": 60.72,
             "position_change_count": 204,
             "one_way_turnover_pct": 3075.0,
             "cost_bps": 10,
             "benchmark_100pct": {
-              "total_return_pct": 23.87,
-              "cagr_pct": 3.24,
+              "total_return_pct": 24.11,
+              "cagr_pct": 3.27,
               "max_drawdown_pct": 57.05
             },
-            "excess_return_pct": 5.84
+            "excess_return_pct": 5.64
           }
         ]
       }
     ],
     "buy_and_hold_100pct_full_sample": {
-      "total_return_pct": 128.86,
-      "cagr_pct": 5.32,
+      "total_return_pct": 129.31,
+      "cagr_pct": 5.34,
       "max_drawdown_pct": 69.74,
       "average_exposure_pct": 100.0,
       "position_change_count": 0,
       "one_way_turnover_pct": 0.0,
-      "ending_equity": 2.2886,
+      "ending_equity": 2.2931,
       "one_way_cost_bps": 0
     },
     "caveat": "这是固定规则下的历史敏感性研究，不是独立前瞻样本外验证。开发段与验证段都曾被用于策略讨论；候选梯度不应仅凭历史结果直接替换正式规则。现金收益、税费、ETF跟踪误差未单独建模。"
@@ -3065,47 +3065,47 @@
     "scenarios": [
       {
         "scenario": "A 现行单日切换",
-        "total_return_pct": 160.65,
+        "total_return_pct": 160.7,
         "cagr_pct": 6.19,
         "max_drawdown_pct": 45.79,
-        "average_exposure_pct": 54.67,
+        "average_exposure_pct": 54.66,
         "position_change_count": 436,
         "one_way_turnover_pct": 6590.0,
-        "ending_equity": 2.6065,
+        "ending_equity": 2.607,
         "one_way_cost_bps": 10,
         "deep_tracking_position_change_count": 292,
         "deep_tracking_one_way_turnover_pct": 2930.0,
-        "deep_tracking_sessions": 1145,
+        "deep_tracking_sessions": 1146,
         "latest_target_position_pct": 10.0
       },
       {
         "scenario": "B 连续2日确认",
-        "total_return_pct": 166.23,
+        "total_return_pct": 166.28,
         "cagr_pct": 6.33,
         "max_drawdown_pct": 45.77,
-        "average_exposure_pct": 54.56,
+        "average_exposure_pct": 54.55,
         "position_change_count": 271,
         "one_way_turnover_pct": 4990.0,
-        "ending_equity": 2.6623,
+        "ending_equity": 2.6628,
         "one_way_cost_bps": 10,
         "deep_tracking_position_change_count": 127,
         "deep_tracking_one_way_turnover_pct": 1320.0,
-        "deep_tracking_sessions": 1145,
+        "deep_tracking_sessions": 1146,
         "latest_target_position_pct": 10.0
       },
       {
         "scenario": "C ±0.5个百分点缓冲",
-        "total_return_pct": 159.13,
+        "total_return_pct": 159.18,
         "cagr_pct": 6.15,
         "max_drawdown_pct": 45.8,
-        "average_exposure_pct": 54.66,
+        "average_exposure_pct": 54.64,
         "position_change_count": 425,
         "one_way_turnover_pct": 6470.0,
-        "ending_equity": 2.5913,
+        "ending_equity": 2.5918,
         "one_way_cost_bps": 10,
         "deep_tracking_position_change_count": 281,
         "deep_tracking_one_way_turnover_pct": 2810.0,
-        "deep_tracking_sessions": 1145,
+        "deep_tracking_sessions": 1146,
         "latest_target_position_pct": 10.0
       }
     ],
