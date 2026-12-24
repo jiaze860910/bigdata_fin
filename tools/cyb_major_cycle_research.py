@@ -15,6 +15,7 @@ from pathlib import Path
 from statistics import mean, median
 from cyb_bottom_formation import bottom_formation_experiment, second_retest_structure_audit, regime_context_audit, stage_transition_sequence_audit, stage_transition_robustness_audit
 from cyb_bottom_reversal import bottom_reversal_state_machine_audit
+from cyb_bottom_pathways import bottom_pathway_comparison_audit
 
 DEFAULT_CSV = Path("real_data/01_指数数据/cyb_index_daily.csv")
 DEFAULT_OUTPUT = Path("research/cyb_major_cycle_research.json")
@@ -2713,10 +2714,10 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         bottom_formation["weekly_states"], regime_context["weekly_regime_states"],
         rebound_pct=0.08, pullback_pct=0.05, anchor_tolerance_pct=0.02,
         min_rebound_weeks=3, max_retest_weeks=26, candidate_grace_weeks=3)
-    trough_coverage = historical_trough_coverage_audit(bottom_formation["weekly_states"], daily_ohlc if daily_ohlc is not None else [(d, close, close, close) for d, close in rows], bear_audit)
+    bottom_pathways = bottom_pathway_comparison_audit(\n        bottom_formation["weekly_states"], regime_context["weekly_regime_states"])\n    trough_coverage = historical_trough_coverage_audit(bottom_formation["weekly_states"], daily_ohlc if daily_ohlc is not None else [(d, close, close, close) for d, close in rows], bear_audit)
     return {
         "model": "创业板完整大周期研究版",
-        "version": "1.1.8",
+        "version": "1.1.9",
         "data_start": rows[0][0].isoformat(),
         "analysis_start": START_DATE.isoformat(),
         "data_end": rows[-1][0].isoformat(),
@@ -2746,7 +2747,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         "rolling_walk_forward_full_cycle_audit": rolling_full_cycle,
         "bear_risk_rule_comparison_audit": bear_risk_rule_comparison,
         "full_cycle_state_machine_audit": full_cycle_state_machine,
-        "bottom_reversal_state_machine_audit": bottom_reversal_state_machine,
+        "bottom_reversal_state_machine_audit": bottom_reversal_state_machine,\n        "bottom_pathway_comparison_audit": bottom_pathways,
         "historical_trough_coverage_audit": trough_coverage,
         "walk_forward": {
             "method": "周MA20/40/60结构、MA20/40四周斜率；熊市预警需连续3周收盘低于MA20且MA20下行；牛市确认需连续3周收盘>MA20>MA40>MA60且MA20/40均上行。",
