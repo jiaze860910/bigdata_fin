@@ -1175,9 +1175,10 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         bear_audit, forward_event_study)
     bottom_formation = bottom_formation_experiment(weekly, START_DATE)
     second_retest = second_retest_structure_audit(bottom_formation["weekly_states"])
+    regime_context = regime_context_audit(bottom_formation["weekly_states"])
     return {
         "model": "创业板完整大周期研究版",
-        "version": "1.0.2",
+        "version": "1.0.3",
         "data_start": rows[0][0].isoformat(),
         "analysis_start": START_DATE.isoformat(),
         "data_end": rows[-1][0].isoformat(),
@@ -1193,7 +1194,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         "bull_signal_forward_event_study": forward_event_study,
         "bear_bull_signal_trough_proximity_audit": trough_proximity_audit,
         "bottom_formation_experiment": bottom_formation,
-        "second_retest_structure_audit": second_retest,
+        "second_retest_structure_audit": second_retest,\n        "regime_context_audit": regime_context,
         "walk_forward": {
             "method": "周MA20/40/60结构、MA20/40四周斜率；熊市预警需连续3周收盘低于MA20且MA20下行；牛市确认需连续3周收盘>MA20>MA40>MA60且MA20/40均上行。",
             "first_bear_warning_date": wf["first_bear_warning_date"],
