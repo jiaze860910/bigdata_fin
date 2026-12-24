@@ -794,3 +794,47 @@ class MajorBullConfirmationSequenceAuditTests(unittest.TestCase):
         result = major_bull_confirmation_sequence_audit(rows, breakout_window=5)
         self.assertEqual(result["breakout_count"], 0)
         self.assertEqual(result["events"][0]["sequence_status"], "no_breakout_within_window")
+
+    def test_rising_without_pullback_is_not_retest_confirmation(self):
+        from cyb_major_cycle_research import major_bull_confirmation_sequence_audit
+        start = date(2020, 1, 3)
+        closes = [100.0 + i * 0.1 for i in range(26)] + [105.0, 106.0, 107.0, 108.0, 109.0, 110.0]
+        rows = [{"date": (start + timedelta(days=7*i)).isoformat(), "close": close,
+                 "trend_reversal_watch": i == 25} for i, close in enumerate(closes)]
+        result = major_bull_confirmation_sequence_audit(rows, breakout_window=5, retest_window=5)
+        self.assertEqual(result["events"][0]["sequence_status"], "breakout_without_retest_confirmation")
+        self.assertIsNone(result["events"][0]["pullback_date"])
+
+    def test_incomplete_retest_window_is_pending(self):
+        from cyb_major_cycle_research import major_bull_confirmation_sequence_audit
+        start = date(2020, 1, 3)
+        closes = [100.0 + i * 0.1 for i in range(26)] + [105.0, 104.0, 104.5]
+        rows = [{"date": (start + timedelta(days=7*i)).isoformat(), "close": close,
+                 "trend_reversal_watch": i == 25} for i, close in enumerate(closes)]
+        result = major_bull_confirmation_sequence_audit(rows, breakout_window=5, retest_window=5)
+        self.assertEqual(result["events"][0]["sequence_status"], "pending_retest_window")
+        self.assertEqual(result["pending_count"], 1)
+
+    def test_pullback_below_floor_invalidates_sequence(self):
+        from cyb_major_cycle_research import major_bull_confirmation_sequence_audit
+        start = date(2020, 1, 3)
+        closes = [100.0 + i * 0.1 for i in range(26)] + [105.0, 99.0, 105.5, 106.0, 107.0, 108.0]
+        rows = [{"date": (start + timedelta(days=7*i)).isoformat(), "close": close,
+                 "trend_reversal_watch": i == 25} for i, close in enumerate(closes)]
+        result = major_bull_confirmation_sequence_audit(rows, breakout_window=5, retest_window=5)
+        self.assertEqual(result["events"][0]["sequence_status"], "breakout_failed_pullback")
+        self.assertEqual(result["failed_pullback_count"], 1)
+
+    def test_confirmation_forward_returns_require_complete_horizon(self):
+        from cyb_major_cycle_research import major_bull_confirmation_sequence_audit
+        start = date(2020, 1, 3)
+        closes = [100.0 + i * 0.1 for i in range(26)] + [105.0, 104.0, 105.2, 106.0, 107.0]
+        rows = [{"date": (start + timedelta(days=7*i)).isoformat(), "close": close,
+                 "trend_reversal_watch": i == 25} for i, close in enumerate(closes)]
+        result = major_bull_confirmation_sequence_audit(rows, breakout_window=5, retest_window=5,
+                                                         forward_horizons=(2, 4))
+        audit = result["events"][0]["confirmation_forward_audit"]
+        self.assertTrue(audit["2"]["complete"])
+        self.assertAlmostEqual(audit["2"]["return_pct"], round((107.0 / 105.2 - 1) * 100, 2))
+        self.assertFalse(audit["4"]["complete"])
+        self.assertIsNone(audit["4"]["return_pct"])
