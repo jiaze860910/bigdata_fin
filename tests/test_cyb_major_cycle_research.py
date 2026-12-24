@@ -608,3 +608,24 @@ class SecondRetestAuditTests(unittest.TestCase):
         summary = result["sensitivity_by_low_tolerance"]["0.0"]["milestone_forward_audit"]
         self.assertEqual(summary["combined_confirmation"]["event_count"], 0)
         self.assertEqual(summary["breakout_rebound_high"]["late_event_count"], 1)
+
+ 
+class RegimeContextAuditTests(unittest.TestCase):
+    def test_regime_context_audit_is_causal_and_classifies_candidates(self):
+        from cyb_bottom_formation import regime_context_audit
+        start = date(2020, 1, 3)
+        closes = [200 - i * 1.5 for i in range(70)] + [95 + i * 2 for i in range(70)]
+        weekly = []
+        for i, close in enumerate(closes):
+            weekly.append({"date": (start + timedelta(days=7*i)).isoformat(),
+                           "close": close, "bottom_base_candidate": i in (75, 76),
+                           "ma20": close - 2, "ma40": close - 4, "ma60": close - 6})
+        full = regime_context_audit(weekly)
+        prefix = regime_context_audit(weekly[:90])
+        self.assertEqual(full["events"], prefix["events"])
+        self.assertEqual(full["candidate_episode_count"], 1)
+        self.assertTrue(full["causal_at_signal"])
+        self.assertIn(full["events"][0]["regime_at_signal"],
+                      ("confirmed_bear_market", "bull_market_internal_pullback",
+                       "bear_transition_or_early_bear", "bear_recovery_or_transition",
+                       "unresolved_transition"))
