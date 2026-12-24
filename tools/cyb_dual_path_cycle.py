@@ -151,6 +151,8 @@ def dual_path_cycle_audit(
         if base_event and base_event.get("retest_defended") is True:
             path = "base_retest_defended"
         elif base_event and base_event.get("retest_start_date"):
+        elif base_event and base_event.get("bull_confirmation_date"):
+            path = "early_exhaustion_direct_recovery"
             path = "base_retest_failed_or_unconfirmed"
         elif base_first:
             path = "base_candidate_without_confirmed_retest"
@@ -195,7 +197,7 @@ def dual_path_cycle_audit(
         "2024_recovery": "2023-12-15",
     }
     comparisons = {
-        label: next((x for x in episodes if x["episode_start_date"] == day), None)
+        label: next((x for x in episodes if x["episode_start_date"] <= day <= x["candidate_window_end_date"]), None)
         for label, day in case_dates.items()
     }
     path_counts = {
