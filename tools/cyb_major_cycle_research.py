@@ -245,9 +245,9 @@ def historical_cycle_label_audit(research):
         elif closed_count < len(obs):
             completion_status = "thresholds_disagree_on_completion"
         elif len(end_dates) == 1:
-            completion_status = "completed_boundary_consensus"
+            completion_status = "completed_boundary_consensus_among_supporting_thresholds"
         else:
-            completion_status = "completed_boundary_disagreement"
+            completion_status = "completed_boundary_disagreement_among_supporting_thresholds"
 
         # 不用不同阈值的最大值/最小值拼接出一个从未真实出现过的周期。
         # 必须达到多数阈值支持，且所有支持观察都满足同一类条件。
@@ -284,6 +284,8 @@ def historical_cycle_label_audit(research):
             "end_trough_dates": end_dates,
             "threshold_support_count": support,
             "threshold_total": total,
+            "completion_support_count": closed_count,
+            "completion_support_ratio_pct": round(closed_count / total * 100, 1),
             "threshold_support_ratio_pct": round(support / total * 100, 1),
             "thresholds_supporting": sorted(item["thresholds_supporting"]),
             "duration_weeks_range": [min(durations), max(durations)] if durations else None,
@@ -304,7 +306,7 @@ def historical_cycle_label_audit(research):
             "阈值支持度是算法敏感性统计，不代表独立样本或统计置信概率。",
             "26周、50%涨幅、20%后续回撤仅为本轮历史标签审计规则，不是实时信号或正式周期规则。",
             "分类不再跨阈值取最大持续时间、最大涨幅或最大回撤拼接条件；冲突或少数阈值支持时保留未定。",
-            "周期标签、是否存在后续谷底及结束日期是否跨阈值一致，分别输出；未确认后续谷底的开放周期不能视为已完成牛熊周期。",
+            "周期标签、是否存在后续谷底及结束日期是否跨阈值一致，分别输出；完成状态的日期一致性仅在识别出该周期的阈值子集中判断，并同时报告其占全部阈值比例；未确认后续谷底的开放周期不能视为已完成牛熊周期。",
             "周期起点和顶部日期为事后拐点；实时识别必须另行使用当时可得数据验收。"
         ]
     }
