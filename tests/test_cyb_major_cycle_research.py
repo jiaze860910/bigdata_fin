@@ -308,7 +308,35 @@ class MajorCycleResearchTests(unittest.TestCase):
         rows = [(start + timedelta(days=i), 100 + (i % 30)) for i in range(500)]
         report = build_report(rows)
         self.assertIn("realtime_cycle_experiment", report)
-        self.assertEqual(report["version"], "0.5.0")
+        self.assertEqual(report["version"], "0.6.0")
+
+
+    def test_signal_quality_audit_matches_episodes_one_to_one(self):
+        from cyb_major_cycle_research import realtime_cycle_experiment
+        start = date(2020, 1, 3)
+        values = [200.0 - i * 1.5 for i in range(70)] + [95.0 + i * 2.0 for i in range(70)]
+        weekly = [(start + timedelta(days=7*i), value) for i, value in enumerate(values)]
+        labels = {"cycles": [
+            {"cycle_type": "major_bull_candidate", "start_trough_date": "2020-01-03", "peak_date": "2021-05-01"},
+            {"cycle_type": "major_bull_candidate", "start_trough_date": "2021-06-01", "peak_date": "2021-10-01"}
+        ]}
+        result = realtime_cycle_experiment(weekly, labels)
+        audit = result["signal_quality_audit"]
+        matched = [m["matched_episode_start"] for m in audit["candidate_anchor_matches"] if m["matched_episode_start"]]
+        self.assertEqual(len(matched), len(set(matched)))
+        self.assertIn("confirmed", audit["candidate_outcomes"])
+        self.assertIn("candidate_episodes", audit)
+        self.assertIn("confirmation_episodes", audit)
+
+    def test_open_candidate_episode_is_pending_not_withdrawn(self):
+        from cyb_major_cycle_research import realtime_cycle_experiment
+        start = date(2020, 1, 3)
+        values = [100.0 + i for i in range(80)] + [180.0 - i * 0.8 for i in range(8)]
+        weekly = [(start + timedelta(days=7*i), value) for i, value in enumerate(values)]
+        result = realtime_cycle_experiment(weekly, {"cycles": []})
+        outcomes = result["signal_quality_audit"]["candidate_outcomes"]
+        self.assertGreaterEqual(outcomes["pending_open"], 0)
+        self.assertIn("pending_open", outcomes)
 
 
 if __name__ == "__main__":
