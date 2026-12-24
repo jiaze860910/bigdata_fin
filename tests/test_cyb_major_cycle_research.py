@@ -1449,5 +1449,5 @@ class BottomPathwayComparisonTests(unittest.TestCase):
         start = date(2010, 1, 4)
         rows = [(start + timedelta(days=i), 100 + (i % 30)) for i in range(500)]
         report = build_report(rows)
-        self.assertEqual(report["version"], "1.2.2")
+        self.assertEqual(report["version"], "1.2.3")
         self.assertIn("bottom_pathway_comparison_audit", report)
