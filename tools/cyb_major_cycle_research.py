@@ -2525,6 +2525,126 @@ def bear_risk_rule_comparison_audit(weekly, rolling_audit, transition_windows=(8
 
 
 
+
+def full_cycle_state_machine_audit(weekly, rolling_audit, bear_rule_audit, revoke_grace_weeks=3):
+    """研究型状态机：仅使用每周当时可见数据，带候选撤销宽限期。"""
+    if revoke_grace_weeks < 1:
+        raise ValueError("revoke_grace_weeks must be positive")
+    base_by_date = {x["date"]: x for x in rolling_audit.get("weekly_states", [])}
+    bear_by_date = {x["date"]: x for x in bear_rule_audit.get("weekly_states", [])}
+    closes = [float(c) for _, c in weekly]
+    rows = []
+    current = "neutral"
+    pending = None
+    pending_start = None
+    inactive_run = 0
+    episodes = []
+    transitions = []
+    active_episode = None
+    for i, (d, close) in enumerate(weekly):
+        key = d.isoformat()
+        base = base_by_date.get(key)
+        risk = bear_by_date.get(key)
+        if base is None or risk is None:
+            continue
+        low_break = bool(risk.get("prior_13w_low_break"))
+        bear_candidate = bool(base.get("bear_candidate") or low_break)
+        bear_confirmed = bool(base.get("bear_confirmed") and low_break)
+        bull_candidate = bool(base.get("bull_candidate"))
+        bull_confirmed = bool(base.get("bull_confirmed"))
+        # 优先级：结构确认 > 反向恢复观察 > 单边候选。
+        desired = current
+        if bear_confirmed:
+            desired = "bear_confirmed"
+        elif bull_confirmed:
+            desired = "bull_confirmed"
+        elif current in ("bear_watch", "bear_confirmed", "recovery_watch"):
+            if bull_candidate:
+                desired = "recovery_watch"
+            elif bear_candidate:
+                desired = "bear_watch" if current != "bear_confirmed" else "bear_confirmed"
+            else:
+                desired = "bear_watch" if current == "bear_confirmed" else current
+        elif current in ("bull_watch", "bull_confirmed"):
+            if bear_candidate:
+                desired = "bear_watch"
+            elif bull_candidate:
+                desired = "bull_watch" if current != "bull_confirmed" else "bull_confirmed"
+        else:
+            if bear_candidate:
+                desired = "bear_watch"
+            elif bull_candidate:
+                desired = "bull_watch"
+        # 候选态采用宽限撤销；确认态不因单周候选消失立即撤销。
+        candidate_states = ("bear_watch", "bull_watch", "recovery_watch")
+        active_condition = {
+            "bear_watch": bear_candidate,
+            "bull_watch": bull_candidate,
+            "recovery_watch": bull_candidate
+        }
+        if desired in candidate_states and desired == current:
+            inactive_run = 0 if active_condition[desired] else inactive_run + 1
+            if inactive_run >= revoke_grace_weeks:
+                desired = "neutral" if desired != "recovery_watch" else "bear_watch"
+                inactive_run = 0
+        else:
+            inactive_run = 0
+        if desired != current:
+            if active_episode is not None:
+                active_episode["end_date"] = key
+                active_episode["end_state"] = desired
+                active_episode["duration_weeks"] = len([x for x in rows if x["state"] == current]) + 1
+                active_episode["status"] = "transitioned"
+                episodes.append(active_episode)
+                active_episode = None
+            transitions.append({"date": key, "from": current, "to": desired,
+                                "reason": "bear_confirmation" if desired == "bear_confirmed" else
+                                          "bull_confirmation" if desired == "bull_confirmed" else
+                                          "bear_candidate_or_low_break" if desired == "bear_watch" else
+                                          "bull_candidate_after_bear" if desired == "recovery_watch" else
+                                          "bull_candidate" if desired == "bull_watch" else "candidate_revoked"})
+            current = desired
+            active_episode = {"state": current, "start_date": key, "end_date": key}
+        elif active_episode is None:
+            active_episode = {"state": current, "start_date": key, "end_date": key}
+        if active_episode is not None:
+            active_episode["end_date"] = key
+        rows.append({"date": key, "close": round(close, 3), "state": current,
+                     "bear_candidate": bear_candidate, "bear_confirmed": bear_confirmed,
+                     "bull_candidate": bull_candidate, "bull_confirmed": bull_confirmed,
+                     "prior_13w_low_break": low_break})
+    if active_episode is not None:
+        active_episode["duration_weeks"] = len([x for x in rows if x["state"] == current])
+        active_episode["status"] = "open_at_as_of"
+        episodes.append(active_episode)
+    counts = {}
+    for state in ("neutral", "bear_watch", "bear_confirmed", "recovery_watch", "bull_watch", "bull_confirmed"):
+        counts[state] = sum(x["state"] == state for x in rows)
+    transition_counts = {}
+    for x in transitions:
+        k = x["from"] + "->" + x["to"]
+        transition_counts[k] = transition_counts.get(k, 0) + 1
+    return {
+        "method": "每周基于因果周线候选/确认信号和前13周低点破坏运行状态机；候选失去触发条件后保留宽限周数，随后撤销。无历史牛熊标签参与信号生成。",
+        "as_of_date": rows[-1]["date"] if rows else None,
+        "revoke_grace_weeks": revoke_grace_weeks,
+        "causal_signal_generation": True,
+        "retrospective_labels_used_for_signal_generation": False,
+        "state_counts": counts,
+        "transition_counts": transition_counts,
+        "transition_count": len(transitions),
+        "transitions": transitions,
+        "episodes": episodes,
+        "weekly_states": rows,
+        "latest_state": rows[-1]["state"] if rows else None,
+        "limitations": ["状态机为研究假设，不是正式周期引擎。","熊市确认采用既有周线确认且前13周低点破坏的组合，需更多独立周期验收。",
+                        "候选撤销宽限期为实验参数，不代表交易止损。","开放熊市未确认底部，不计算完整周期成功率。",
+                        "本模块不修改策略A、正式六阶段、仓位阈值或cron。"],
+        "research_only": True
+    }
+
+
+
 def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=None):
     weekly = weekly_bars(rows)
     research = {}
@@ -2565,10 +2685,12 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         consecutive_weeks=3, start_date=START_DATE)
     bear_risk_rule_comparison = bear_risk_rule_comparison_audit(
         weekly, rolling_full_cycle, transition_windows=(8, 13, 20))
+    full_cycle_state_machine = full_cycle_state_machine_audit(
+        weekly, rolling_full_cycle, bear_risk_rule_comparison, revoke_grace_weeks=3)
     trough_coverage = historical_trough_coverage_audit(bottom_formation["weekly_states"], daily_ohlc if daily_ohlc is not None else [(d, close, close, close) for d, close in rows], bear_audit)
     return {
         "model": "创业板完整大周期研究版",
-        "version": "1.1.6",
+        "version": "1.1.7",
         "data_start": rows[0][0].isoformat(),
         "analysis_start": START_DATE.isoformat(),
         "data_end": rows[-1][0].isoformat(),
@@ -2597,6 +2719,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         "full_cycle_phase_signal_audit": full_cycle_phase_signals,
         "rolling_walk_forward_full_cycle_audit": rolling_full_cycle,
         "bear_risk_rule_comparison_audit": bear_risk_rule_comparison,
+        "full_cycle_state_machine_audit": full_cycle_state_machine,
         "historical_trough_coverage_audit": trough_coverage,
         "walk_forward": {
             "method": "周MA20/40/60结构、MA20/40四周斜率；熊市预警需连续3周收盘低于MA20且MA20下行；牛市确认需连续3周收盘>MA20>MA40>MA60且MA20/40均上行。",
