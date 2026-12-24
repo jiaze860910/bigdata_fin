@@ -16,7 +16,7 @@ from statistics import mean, median
 from cyb_bottom_formation import bottom_formation_experiment, second_retest_structure_audit, regime_context_audit, stage_transition_sequence_audit, stage_transition_robustness_audit
 from cyb_bottom_reversal import bottom_reversal_state_machine_audit
 from cyb_bottom_pathways import bottom_pathway_comparison_audit
-from cyb_dual_path_cycle import dual_path_cycle_audit
+from cyb_dual_path_cycle import dual_path_cycle_audit, causal_dual_path_replay
 
 DEFAULT_CSV = Path("real_data/01_指数数据/cyb_index_daily.csv")
 DEFAULT_OUTPUT = Path("research/cyb_major_cycle_research.json")
@@ -2718,13 +2718,15 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
     bottom_pathways = bottom_pathway_comparison_audit(
         bottom_formation["weekly_states"], regime_context["weekly_regime_states"],
         state_machine_events=bottom_reversal_state_machine["events"])
+    causal_dual_path = causal_dual_path_replay(
+        bottom_formation["weekly_states"], bottom_reversal_state_machine)
     dual_path_cycle = dual_path_cycle_audit(
         bottom_formation["weekly_states"], bottom_reversal_state_machine,
         regime_context["weekly_regime_states"], merge_windows=(13, 26, 39), horizons=(13, 26, 52))
     trough_coverage = historical_trough_coverage_audit(bottom_formation["weekly_states"], daily_ohlc if daily_ohlc is not None else [(d, close, close, close) for d, close in rows], bear_audit)
     return {
         "model": "创业板完整大周期研究版",
-        "version": "1.1.9",
+        "version": "1.2.1",
         "data_start": rows[0][0].isoformat(),
         "analysis_start": START_DATE.isoformat(),
         "data_end": rows[-1][0].isoformat(),
@@ -2757,6 +2759,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         "bottom_reversal_state_machine_audit": bottom_reversal_state_machine,
         "bottom_pathway_comparison_audit": bottom_pathways,
         "dual_path_cycle_audit": dual_path_cycle,
+        "causal_dual_path_replay": causal_dual_path,
         "historical_trough_coverage_audit": trough_coverage,
         "walk_forward": {
             "method": "周MA20/40/60结构、MA20/40四周斜率；熊市预警需连续3周收盘低于MA20且MA20下行；牛市确认需连续3周收盘>MA20>MA40>MA60且MA20/40均上行。",
