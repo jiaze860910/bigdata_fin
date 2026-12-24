@@ -97,7 +97,12 @@ class DualPathCycleAuditTests(unittest.TestCase):
         self.assertEqual(result["excluded_candidate_count"], 1)
         self.assertEqual(result["excluded_candidates"][0]["reason"],
                          "candidate_too_far_above_rolling_26w_low")
-\n    def test_invalid_windows_rejected(self):
+    def test_invalid_windows_rejected(self):
+        with self.assertRaises(ValueError):
+            dual_path_cycle_audit(make_rows(), merge_windows=(0, 26, 39))
+
+if __name__ == "__main__":
+    unittest.main()
         with self.assertRaises(ValueError):
             dual_path_cycle_audit(make_rows(), merge_windows=(0, 26, 39))
 
