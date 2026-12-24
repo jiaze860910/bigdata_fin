@@ -654,7 +654,7 @@ fetch('data/major_cycle_research.json').then(r=>{if(!r.ok)throw new Error('研�
  const put=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
  put('dualPathEpisodes',d.episode_count);put('dualPathConfirmed',d.confirmed_episode_count);
  put('dualPathExcluded',d.excluded_candidate_count);put('dualPathAsOf',d.as_of_date);
- const labels={base_retest_defended:'底部构筑＋回踩守住',base_retest_failed_or_unconfirmed:'底部构筑＋回踩失败/未确认',base_candidate_without_confirmed_retest:'底部候选但未确认回踩',early_exhaustion_direct_recovery:'早期衰竭＋V形/直接恢复'};
+ const labels={base_retest_defended:'底部构筑＋回踩守住并确认',base_retest_defended_then_failed:'底部构筑＋回踩守住后失败',base_retest_defended_unresolved:'底部构筑＋回踩守住待观察',base_retest_not_defended:'底部构筑＋回踩未守住',base_candidate_without_confirmed_retest:'底部候选但未确认回踩',early_exhaustion_direct_recovery:'早期衰竭＋V形/直接恢复'};
  const counts=Object.entries(d.path_counts||{}).map(([k,v])=>'<div class="kv"><span>'+(labels[k]||k)+'</span><b>'+v+' 个事件</b></div>').join('');
  document.getElementById('dualPathCounts').innerHTML=counts||'暂无可归类事件';
  const cases=d.case_comparison||{},caseLabels={2019_v_recovery:'2019｜V形恢复',2021_internal_pullback:'2021｜牛市内部调整',2024_recovery:'2024｜底部恢复'};
