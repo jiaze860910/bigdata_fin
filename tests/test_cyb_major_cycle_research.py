@@ -1043,7 +1043,7 @@ class TrendReversalRiskCohortAuditTests(unittest.TestCase):
         self.assertEqual(audit["by_window"]["13"]["cluster_count"], 1)
         self.assertIn("most_severe_52w_path", audit["by_window"]["26"]["rules"])
         self.assertIn("25", audit["by_window"]["39"]["rules"]["earliest_signal"]["drawdown_thresholds"])
-        self.assertIn("unresolved_transition", audit["by_regime"]["13"])
+        self.assertIn("bull_market_internal_pullback", audit["by_regime"]["13"])
         self.assertTrue(audit["limitations"])
 
     def test_deduplication_separates_overlapping_episodes(self):
