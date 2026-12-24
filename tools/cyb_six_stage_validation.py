@@ -146,6 +146,30 @@ def _matched_control_audit(rows, observations, events, all_event_indices, contro
         "summary_signal_minus_control": summary, "cases": results,
         "caveat": "严格时间方向的探索性匹配；控制日期和其120日结果均早于信号日，控制样本全局去重且窗口不重叠。事件自身可能密集并共享未来窗口，因此事件组统计仍非独立样本，不能作因果推断。"}
 
+
+def _non_overlapping_events(events, date_to_index, min_gap=120):
+    """按日期顺序贪心保留事件；相邻保留信号至少间隔min_gap个交易日。"""
+    ordered = sorted(events, key=lambda x: x["date"])
+    selected = []
+    selected_indices = []
+    last_idx = None
+    for event in ordered:
+        idx = date_to_index.get(event["date"])
+        if idx is None:
+            continue
+        if last_idx is None or idx - last_idx >= min_gap:
+            selected.append(event)
+            selected_indices.append(idx)
+            last_idx = idx
+    return {
+        "method": f"按日期从早到晚贪心保留；相邻信号至少间隔{min_gap}个交易日。该方法确定性、非随机，不按收益挑选。",
+        "original_event_count": len(events),
+        "selected_event_count": len(selected),
+        "dropped_overlapping_event_count": len(events) - len(selected),
+        "selected_events": selected,
+        "selected_indices": selected_indices,
+    }
+
 def validate(rows):
     observations = []
     stage4_rule_audit = Counter()
@@ -334,6 +358,26 @@ def validate(rows):
                 [date_to_index[x["date"]] for x in stage4_mismatch_cases]),
             "stage6_jump": _matched_control_audit(rows, observations, stage6_jump_cases,
                 [date_to_index[x["date"]] for x in stage6_jump_cases]),
+        },
+        "non_overlapping_event_audit": {
+            "minimum_signal_gap_trading_days": 120,
+            "stage4_mismatch": (lambda x: {
+                "selection_method": x["method"],
+                "original_event_count": x["original_event_count"],
+                "selected_event_count": x["selected_event_count"],
+                "dropped_overlapping_event_count": x["dropped_overlapping_event_count"],
+                "strict_matched_control": _matched_control_audit(
+                    rows, observations, x["selected_events"], x["selected_indices"])
+            })(_non_overlapping_events(stage4_mismatch_cases, date_to_index)),
+            "stage6_jump": (lambda x: {
+                "selection_method": x["method"],
+                "original_event_count": x["original_event_count"],
+                "selected_event_count": x["selected_event_count"],
+                "dropped_overlapping_event_count": x["dropped_overlapping_event_count"],
+                "strict_matched_control": _matched_control_audit(
+                    rows, observations, x["selected_events"], x["selected_indices"])
+            })(_non_overlapping_events(stage6_jump_cases, date_to_index)),
+            "caveat": "非重叠事件筛选降低信号自身窗口重叠，但会减少样本；贪心选择受最早事件顺序影响。仍属探索性匹配，不能作因果推断。"
         },
         "representative_case_samples": {
             "selection_method": "按日期顺序对完整案例序列等距抽样，最多每类12例；非随机抽样，仅用于人工核验。",
