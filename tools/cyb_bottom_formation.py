@@ -204,12 +204,13 @@ def bottom_formation_experiment(weekly, start_date, drawdown_threshold=0.20,
 
 def second_retest_structure_audit(weekly_states, tolerances=(0.0, 0.02, 0.03),
                                   rebound_pct=0.08, pullback_pct=0.05, max_anchor_distance_pct=15.0,
-                                  min_rebound_weeks=3, horizons=(13, 26, 52)):
+                                  min_rebound_weeks=3, max_reclaim_weeks=26, max_breakout_weeks=26, horizons=(13, 26, 52)):
     """因果二次回踩状态机：首次底部候选→反弹→回撤→回踩低点确认。"""
     if any(not 0 <= x < 0.2 for x in tolerances):
         raise ValueError("tolerances must be in [0, 0.2)")
     if (not 0 < rebound_pct < 1 or not 0 < pullback_pct < 1
-            or not 0 < max_anchor_distance_pct < 100 or min_rebound_weeks < 1):
+            or not 0 < max_anchor_distance_pct < 100 or min_rebound_weeks < 1
+            or max_reclaim_weeks < 1 or max_breakout_weeks < 1):
         raise ValueError("invalid retest parameters")
 
     index_by_date = {row["date"]: i for i, row in enumerate(weekly_states)}
@@ -245,6 +246,12 @@ def second_retest_structure_audit(weekly_states, tolerances=(0.0, 0.02, 0.03),
                 "breakout_rebound_high_date": None,
                 "combined_confirmation_date": None,
                 "strict_bull_confirmation_date": None,
+                "late_ma20_ma40_reclaim_date": None,
+                "late_breakout_rebound_high_date": None,
+                "late_strict_bull_confirmation_date": None,
+                "weeks_retest_to_ma20_ma40_reclaim": None,
+                "weeks_ma20_ma40_reclaim_to_breakout": None,
+                "weeks_signal_to_combined_confirmation": None,
                 "forward_horizons": [],
                 "milestone_forward_horizons": {}
             }
@@ -315,17 +322,29 @@ def second_retest_structure_audit(weekly_states, tolerances=(0.0, 0.02, 0.03),
                             and ma20_ma40_i is None and ma20_k is not None and ma40_k is not None
                             and close_k > ma20_k and close_k > ma40_k
                             and ma20_k > ma40_k and row.get("ma20_rising_4w")):
-                        ma20_ma40_i = k
-                        event["ma20_ma40_reclaim_date"] = row["date"]
+                        if k - retest_i <= max_reclaim_weeks:
+                            ma20_ma40_i = k
+                            event["ma20_ma40_reclaim_date"] = row["date"]
+                            event["weeks_retest_to_ma20_ma40_reclaim"] = k - retest_i
+                        elif event["late_ma20_ma40_reclaim_date"] is None:
+                            event["late_ma20_ma40_reclaim_date"] = row["date"]
                     if (event["defended_prior_low"] is True and event["formed_higher_low"] is True
                             and strict_bull_i is None and row.get("bull_trend_confirmed")):
-                        strict_bull_i = k
-                        event["strict_bull_confirmation_date"] = row["date"]
+                        if k - retest_i <= max_reclaim_weeks:
+                            strict_bull_i = k
+                            event["strict_bull_confirmation_date"] = row["date"]
+                        elif event["late_strict_bull_confirmation_date"] is None:
+                            event["late_strict_bull_confirmation_date"] = row["date"]
                     if (ma20_ma40_i is not None and k > ma20_ma40_i
                             and breakout_i is None and close_k > rebound_peak):
-                        breakout_i = k
-                        event["breakout_rebound_high_date"] = row["date"]
-                        event["combined_confirmation_date"] = row["date"]
+                        if k - ma20_ma40_i <= max_breakout_weeks:
+                            breakout_i = k
+                            event["breakout_rebound_high_date"] = row["date"]
+                            event["combined_confirmation_date"] = row["date"]
+                            event["weeks_ma20_ma40_reclaim_to_breakout"] = k - ma20_ma40_i
+                            event["weeks_signal_to_combined_confirmation"] = k - start_i
+                        elif event["late_breakout_rebound_high_date"] is None:
+                            event["late_breakout_rebound_high_date"] = row["date"]
 
                 event["ma20_reclaim_after_retest_date"] = event["ma20_ma40_reclaim_date"]
                 milestone_indices = {
@@ -411,6 +430,8 @@ def second_retest_structure_audit(weekly_states, tolerances=(0.0, 0.02, 0.03),
         "parameters": {"rebound_pct": rebound_pct * 100, "pullback_pct": pullback_pct * 100,
                        "max_anchor_distance_pct": max_anchor_distance_pct,
                        "min_rebound_weeks": min_rebound_weeks,
+                       "max_reclaim_weeks": max_reclaim_weeks,
+                       "max_breakout_weeks": max_breakout_weeks,
                        "low_tolerances_pct": [round(x * 100, 1) for x in tolerances]},
         "sensitivity_by_low_tolerance": events_by_tolerance,
         "research_only": True, "retrospective_only": False,
@@ -419,7 +440,7 @@ def second_retest_structure_audit(weekly_states, tolerances=(0.0, 0.02, 0.03),
             "容差是敏感性参数，不代表可接受的真实破位幅度，也未做样本外校准。",
             "episode可能重叠且同属一个熊市，事件数不等于独立周期样本或成功概率。",
             "前瞻收益只统计回踩确认后的完整13/26/52周；未完成窗口不外推。",
-            "MA20/MA40修复、突破反弹高点及严格牛市结构是分层研究里程碑；不自动改变正式六阶段或策略A。",
+            "MA20/MA40修复必须在回踩确认后指定周数窗口内出现；反弹高点突破必须在均线修复后指定窗口内出现，逾期只记迟到事件，不追认原候选。",
             "组合确认要求先回踩确认，再收盘站上MA20/MA40且MA20高于MA40并抬升，随后收盘突破此前反弹峰值；严格牛市确认单独统计。",
             "突破里程碑前瞻结果从突破后的下一周开始计算，不能与回踩确认后的收益窗口混为一谈。"
         ]
