@@ -13,6 +13,7 @@ import json
 from datetime import date
 from pathlib import Path
 from statistics import mean, median
+from cyb_bottom_formation import bottom_formation_experiment
 
 DEFAULT_CSV = Path("real_data/01_指数数据/cyb_index_daily.csv")
 DEFAULT_OUTPUT = Path("research/cyb_major_cycle_research.json")
@@ -1172,9 +1173,10 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
     trough_proximity_audit = bear_bull_signal_trough_proximity_audit(
         daily_ohlc if daily_ohlc is not None else [(d, close, close, close) for d, close in rows],
         bear_audit, forward_event_study)
+    bottom_formation = bottom_formation_experiment(weekly, START_DATE)
     return {
         "model": "创业板完整大周期研究版",
-        "version": "0.9.0",
+        "version": "1.0.0",
         "data_start": rows[0][0].isoformat(),
         "analysis_start": START_DATE.isoformat(),
         "data_end": rows[-1][0].isoformat(),
@@ -1189,6 +1191,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         "cycle_transition_quality_audit": transition_audit,
         "bull_signal_forward_event_study": forward_event_study,
         "bear_bull_signal_trough_proximity_audit": trough_proximity_audit,
+        "bottom_formation_experiment": bottom_formation,
         "walk_forward": {
             "method": "周MA20/40/60结构、MA20/40四周斜率；熊市预警需连续3周收盘低于MA20且MA20下行；牛市确认需连续3周收盘>MA20>MA40>MA60且MA20/40均上行。",
             "first_bear_warning_date": wf["first_bear_warning_date"],
@@ -1223,6 +1226,8 @@ def main():
         "threshold_cycle_counts": {k: len(v["cycles"]) for k,v in report["retrospective_threshold_sensitivity"].items()},
         "first_bear_warning_date": report["walk_forward"]["first_bear_warning_date"],
         "first_bull_confirmation_date": report["walk_forward"]["first_bull_confirmation_date"],
+        "bottom_formation_latest_stage": (report["bottom_formation_experiment"]["latest_state"] or {}).get("research_stage"),
+        "bottom_formation_stage_counts": report["bottom_formation_experiment"]["stage_week_counts"],
         "output": str(args.output)
     }, ensure_ascii=False, indent=2))
 
