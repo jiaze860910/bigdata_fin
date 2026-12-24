@@ -194,6 +194,34 @@ class MajorCycleResearchTests(unittest.TestCase):
         self.assertFalse(pivot["horizons"][1]["complete"])
         self.assertEqual(pivot["horizons"][1]["observed_weeks"], 4)
 
+    def test_completed_cycle_can_have_disputed_end_boundary(self):
+        from cyb_major_cycle_research import historical_cycle_label_audit
+        research = {}
+        for threshold, end_date in (
+            ("20pct", "2022-04-22"),
+            ("30pct", "2022-05-06"),
+            ("35pct", "2023-08-25"),
+            ("40pct", "2023-10-20"),
+            ("45pct", "2024-09-13")
+        ):
+            research[threshold] = {
+                "cycles": [{
+                    "start_trough": {"date": "2019-01-04"},
+                    "peak": {"date": "2021-08-06", "confirmed_date": "2021-09-10"},
+                    "rise_pct": 180.36,
+                    "end_trough": {"date": end_date, "confirmed_date": "2024-10-01"}
+                }],
+                "duration_diagnostics": [{
+                    "start_trough_date": "2019-01-04",
+                    "peak_date": "2021-08-06",
+                    "trough_to_peak_weeks": 135.0,
+                    "post_peak_drawdown_pct": -56.02
+                }]
+            }
+        item = historical_cycle_label_audit(research)["cycles"][0]
+        self.assertEqual(item["cycle_completion_status"], "completed_boundary_disagreement")
+        self.assertEqual(len(item["end_trough_dates"]), 5)
+
     def test_report_contains_two_separate_tracks(self):
         start = date(2010, 1, 4)
         rows = [(start + timedelta(days=i), 100 + (i % 30)) for i in range(500)]
