@@ -50,7 +50,7 @@ def _candidate_episodes(rows, max_anchor_distance_pct):
 def _merge_candidates(rows, candidates, max_gap_weeks):
     merged = []
     for candidate in candidates:
-        if not merged or candidate["start_index"] - merged[-1]["last_index"] > max_gap_weeks:
+        if not merged or candidate["start_index"] - merged[-1]["start_index"] > max_gap_weeks:
             merged.append({
                 "start_index": candidate["start_index"],
                 "last_index": candidate["end_index"],
