@@ -1,6 +1,6 @@
 {
   "model": "创业板完整大周期研究版",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "data_start": "2010-06-01",
   "analysis_start": "2013-01-01",
   "data_end": "2026-12-24",
@@ -121383,6 +121383,1151 @@
       "路径B复用独立因果底部回踩状态机；其状态只在对应周末可见后记录。",
       "路径A与路径B可能同周触发确认；确认按日期只记录一次，并保留路径归属。",
       "确认后的13/26/52周收益与MAE只在独立事后审计中计算，不参与当周状态。"
+    ]
+  },
+  "confirmation_quality_audit": {
+    "version": "1.2.2",
+    "as_of_date": "2026-12-24",
+    "confirmation_event_count": 15,
+    "dedup_sensitivity": {
+      "13": 11,
+      "26": 9,
+      "39": 8
+    },
+    "outcome_counts_52w": {
+      "durable_advance": 11,
+      "non_durable_or_deep_drawdown": 3,
+      "mixed": 0,
+      "pending_52w": 1
+    },
+    "complete_52w_outcome_sample_count": 14,
+    "cohort_feature_comparison": {
+      "durable_advance": {
+        "count": 11,
+        "feature_means": {
+          "drawdown_from_52w_high_pct": -2.344,
+          "close_to_ma60_pct": 23.086,
+          "ma40_to_ma60_spread_pct": 4.917,
+          "ma40_4w_slope_pct": 2.54,
+          "ma60_4w_slope_pct": 1.748,
+          "weeks_since_26w_low": 20.909,
+          "current_4w_return_pct": 5.828,
+          "previous_4w_return_pct": 1.877,
+          "volatility_ratio": 1.011
+        },
+        "feature_medians": {
+          "drawdown_from_52w_high_pct": -1.73,
+          "close_to_ma60_pct": 20.84,
+          "ma40_to_ma60_spread_pct": 2.81,
+          "ma40_4w_slope_pct": 2.335,
+          "ma60_4w_slope_pct": 1.325,
+          "weeks_since_26w_low": 22.0,
+          "current_4w_return_pct": 5.88,
+          "previous_4w_return_pct": 1.84,
+          "volatility_ratio": 1.116
+        }
+      },
+      "non_durable_or_deep_drawdown": {
+        "count": 3,
+        "feature_means": {
+          "drawdown_from_52w_high_pct": -2.353,
+          "close_to_ma60_pct": 22.78,
+          "ma40_to_ma60_spread_pct": 6.44,
+          "ma40_4w_slope_pct": 1.963,
+          "ma60_4w_slope_pct": 2.727,
+          "weeks_since_26w_low": 12.333,
+          "current_4w_return_pct": 8.827,
+          "previous_4w_return_pct": 3.43,
+          "volatility_ratio": 0.707
+        },
+        "feature_medians": {
+          "drawdown_from_52w_high_pct": -1.74,
+          "close_to_ma60_pct": 20.18,
+          "ma40_to_ma60_spread_pct": 6.43,
+          "ma40_4w_slope_pct": 1.28,
+          "ma60_4w_slope_pct": 2.89,
+          "weeks_since_26w_low": 10.0,
+          "current_4w_return_pct": 4.69,
+          "previous_4w_return_pct": 2.6,
+          "volatility_ratio": 0.744
+        }
+      }
+    },
+    "case_comparison": {
+      "2021-01-08": {
+        "confirmation_date": "2021-01-08",
+        "as_of_features": {
+          "close": 3150.78,
+          "drawdown_from_52w_high_pct": 0.0,
+          "close_to_ma60_pct": 35.88,
+          "ma40_to_ma60_spread_pct": 9.06,
+          "ma40_4w_slope_pct": 4.1,
+          "ma60_4w_slope_pct": 3.74,
+          "weeks_since_26w_low": 17,
+          "current_4w_return_pct": 17.23,
+          "previous_4w_return_pct": -0.7,
+          "volatility_ratio": 1.114,
+          "ma20_rising_4w": true,
+          "downside_decelerating": true,
+          "trend_reversal_watch": true,
+          "strict_bull_structure": true
+        },
+        "forward_outcomes": {
+          "13": {
+            "complete": true,
+            "observed_weeks": 13,
+            "return_pct": -11.66,
+            "mfe_pct": 8.35,
+            "mae_pct": -15.21,
+            "weeks_below_ma40": 4,
+            "longest_consecutive_weeks_below_ma40": 3,
+            "first_ma40_break_date": "2021-03-12"
+          },
+          "26": {
+            "complete": true,
+            "observed_weeks": 26,
+            "return_pct": 8.21,
+            "mfe_pct": 8.35,
+            "mae_pct": -15.21,
+            "weeks_below_ma40": 5,
+            "longest_consecutive_weeks_below_ma40": 3,
+            "first_ma40_break_date": "2021-03-12"
+          },
+          "52": {
+            "complete": true,
+            "observed_weeks": 52,
+            "return_pct": -1.71,
+            "mfe_pct": 10.79,
+            "mae_pct": -15.21,
+            "weeks_below_ma40": 6,
+            "longest_consecutive_weeks_below_ma40": 3,
+            "first_ma40_break_date": "2021-03-12"
+          }
+        },
+        "52w_outcome_label_retrospective_only": "non_durable_or_deep_drawdown",
+        "feature_snapshot_uses_only_confirmation_week_and_prior": true
+      },
+      "2021-05-28": {
+        "confirmation_date": "2021-05-28",
+        "as_of_features": {
+          "close": 3232.291,
+          "drawdown_from_52w_high_pct": -5.32,
+          "close_to_ma60_pct": 20.18,
+          "ma40_to_ma60_spread_pct": 6.43,
+          "ma40_4w_slope_pct": 1.28,
+          "ma60_4w_slope_pct": 2.89,
+          "weeks_since_26w_low": 10,
+          "current_4w_return_pct": 4.56,
+          "previous_4w_return_pct": 8.39,
+          "volatility_ratio": 0.744,
+          "ma20_rising_4w": true,
+          "downside_decelerating": false,
+          "trend_reversal_watch": true,
+          "strict_bull_structure": true
+        },
+        "forward_outcomes": {
+          "13": {
+            "complete": true,
+            "observed_weeks": 13,
+            "return_pct": 0.77,
+            "mfe_pct": 8.0,
+            "mae_pct": -1.22,
+            "weeks_below_ma40": 0,
+            "longest_consecutive_weeks_below_ma40": 0,
+            "first_ma40_break_date": null
+          },
+          "26": {
+            "complete": true,
+            "observed_weeks": 26,
+            "return_pct": 7.32,
+            "mfe_pct": 8.0,
+            "mae_pct": -4.03,
+            "weeks_below_ma40": 0,
+            "longest_consecutive_weeks_below_ma40": 0,
+            "first_ma40_break_date": null
+          },
+          "52": {
+            "complete": true,
+            "observed_weeks": 52,
+            "return_pct": -23.95,
+            "mfe_pct": 8.0,
+            "mae_pct": -30.55,
+            "weeks_below_ma40": 21,
+            "longest_consecutive_weeks_below_ma40": 21,
+            "first_ma40_break_date": "2022-01-07"
+          }
+        },
+        "52w_outcome_label_retrospective_only": "non_durable_or_deep_drawdown",
+        "feature_snapshot_uses_only_confirmation_week_and_prior": true
+      },
+      "2021-11-12": {
+        "confirmation_date": "2021-11-12",
+        "as_of_features": {
+          "close": 3430.141,
+          "drawdown_from_52w_high_pct": -1.74,
+          "close_to_ma60_pct": 12.28,
+          "ma40_to_ma60_spread_pct": 3.83,
+          "ma40_4w_slope_pct": 0.51,
+          "ma60_4w_slope_pct": 1.55,
+          "weeks_since_26w_low": 10,
+          "current_4w_return_pct": 4.69,
+          "previous_4w_return_pct": 2.6,
+          "volatility_ratio": 0.263,
+          "ma20_rising_4w": true,
+          "downside_decelerating": false,
+          "trend_reversal_watch": true,
+          "strict_bull_structure": true
+        },
+        "forward_outcomes": {
+          "13": {
+            "complete": true,
+            "observed_weeks": 13,
+            "return_pct": -17.59,
+            "mfe_pct": 1.41,
+            "mae_pct": -19.93,
+            "weeks_below_ma40": 6,
+            "longest_consecutive_weeks_below_ma40": 6,
+            "first_ma40_break_date": "2022-01-07"
+          },
+          "26": {
+            "complete": true,
+            "observed_weeks": 26,
+            "return_pct": -29.53,
+            "mfe_pct": 1.41,
+            "mae_pct": -34.55,
+            "weeks_below_ma40": 19,
+            "longest_consecutive_weeks_below_ma40": 19,
+            "first_ma40_break_date": "2022-01-07"
+          },
+          "52": {
+            "complete": true,
+            "observed_weeks": 52,
+            "return_pct": -32.67,
+            "mfe_pct": 1.41,
+            "mae_pct": -34.55,
+            "weeks_below_ma40": 45,
+            "longest_consecutive_weeks_below_ma40": 45,
+            "first_ma40_break_date": "2022-01-07"
+          }
+        },
+        "52w_outcome_label_retrospective_only": "non_durable_or_deep_drawdown",
+        "feature_snapshot_uses_only_confirmation_week_and_prior": true
+      },
+      "2024-12-20": {
+        "confirmation_date": "2024-12-20",
+        "as_of_features": {
+          "close": 2209.662,
+          "drawdown_from_52w_high_pct": -4.82,
+          "close_to_ma60_pct": 18.92,
+          "ma40_to_ma60_spread_pct": 0.63,
+          "ma40_4w_slope_pct": 2.27,
+          "ma60_4w_slope_pct": 0.93,
+          "weeks_since_26w_low": 14,
+          "current_4w_return_pct": 1.57,
+          "previous_4w_return_pct": -2.83,
+          "volatility_ratio": 0.488,
+          "ma20_rising_4w": true,
+          "downside_decelerating": true,
+          "trend_reversal_watch": true,
+          "strict_bull_structure": true
+        },
+        "forward_outcomes": {
+          "13": {
+            "complete": true,
+            "observed_weeks": 13,
+            "return_pct": -2.6,
+            "mfe_pct": 3.25,
+            "mae_pct": -10.61,
+            "weeks_below_ma40": 0,
+            "longest_consecutive_weeks_below_ma40": 0,
+            "first_ma40_break_date": null
+          },
+          "26": {
+            "complete": true,
+            "observed_weeks": 26,
+            "return_pct": -9.04,
+            "mfe_pct": 3.25,
+            "mae_pct": -13.38,
+            "weeks_below_ma40": 11,
+            "longest_consecutive_weeks_below_ma40": 11,
+            "first_ma40_break_date": "2025-04-11"
+          },
+          "52": {
+            "complete": true,
+            "observed_weeks": 52,
+            "return_pct": 41.3,
+            "mfe_pct": 46.55,
+            "mae_pct": -13.38,
+            "weeks_below_ma40": 11,
+            "longest_consecutive_weeks_below_ma40": 11,
+            "first_ma40_break_date": "2025-04-11"
+          }
+        },
+        "52w_outcome_label_retrospective_only": "durable_advance",
+        "feature_snapshot_uses_only_confirmation_week_and_prior": true
+      },
+      "2026-04-24": {
+        "confirmation_date": "2026-04-24",
+        "as_of_features": {
+          "close": 3667.79,
+          "drawdown_from_52w_high_pct": -0.29,
+          "close_to_ma60_pct": 33.31,
+          "ma40_to_ma60_spread_pct": 12.45,
+          "ma40_4w_slope_pct": 4.6,
+          "ma60_4w_slope_pct": 3.26,
+          "weeks_since_26w_low": 21,
+          "current_4w_return_pct": 11.28,
+          "previous_4w_return_pct": -0.44,
+          "volatility_ratio": 2.255,
+          "ma20_rising_4w": true,
+          "downside_decelerating": true,
+          "trend_reversal_watch": true,
+          "strict_bull_structure": true
+        },
+        "forward_outcomes": {
+          "13": {
+            "complete": true,
+            "observed_weeks": 13,
+            "return_pct": -5.1,
+            "mfe_pct": 15.94,
+            "mae_pct": -6.52,
+            "weeks_below_ma40": 1,
+            "longest_consecutive_weeks_below_ma40": 1,
+            "first_ma40_break_date": "2026-07-17"
+          },
+          "26": {
+            "complete": true,
+            "observed_weeks": 26,
+            "return_pct": -26.82,
+            "mfe_pct": 15.94,
+            "mae_pct": -26.82,
+            "weeks_below_ma40": 11,
+            "longest_consecutive_weeks_below_ma40": 9,
+            "first_ma40_break_date": "2026-07-17"
+          },
+          "52": {
+            "complete": false,
+            "observed_weeks": 35,
+            "return_pct": null,
+            "mfe_pct": 15.94,
+            "mae_pct": -39.69,
+            "weeks_below_ma40": 20,
+            "longest_consecutive_weeks_below_ma40": 18,
+            "first_ma40_break_date": "2026-07-17"
+          }
+        },
+        "52w_outcome_label_retrospective_only": "pending_52w",
+        "feature_snapshot_uses_only_confirmation_week_and_prior": true
+      }
+    },
+    "events": [
+      {
+        "confirmation_date": "2013-03-22",
+        "as_of_features": {
+          "close": 882.001,
+          "drawdown_from_52w_high_pct": -0.33,
+          "close_to_ma60_pct": 21.42,
+          "ma40_to_ma60_spread_pct": 0.78,
+          "ma40_4w_slope_pct": null,
+          "ma60_4w_slope_pct": null,
+          "weeks_since_26w_low": 15,
+          "current_4w_return_pct": 5.15,
+          "previous_4w_return_pct": 6.53,
+          "volatility_ratio": 0.737,
+          "ma20_rising_4w": true,
+          "downside_decelerating": false,
+          "trend_reversal_watch": true,
+          "strict_bull_structure": true
+        },
+        "forward_outcomes": {
+          "13": {
+            "complete": true,
+            "observed_weeks": 13,
+            "return_pct": 16.27,
+            "mfe_pct": 21.74,
+            "mae_pct": -5.31,
+            "weeks_below_ma40": 0,
+            "longest_consecutive_weeks_below_ma40": 0,
+            "first_ma40_break_date": null
+          },
+          "26": {
+            "complete": true,
+            "observed_weeks": 26,
+            "return_pct": 46.22,
+            "mfe_pct": 46.22,
+            "mae_pct": -5.31,
+            "weeks_below_ma40": 0,
+            "longest_consecutive_weeks_below_ma40": 0,
+            "first_ma40_break_date": null
+          },
+          "52": {
+            "complete": true,
+            "observed_weeks": 52,
+            "return_pct": 60.98,
+            "mfe_pct": 73.77,
+            "mae_pct": -5.31,
+            "weeks_below_ma40": 0,
+            "longest_consecutive_weeks_below_ma40": 0,
+            "first_ma40_break_date": null
+          }
+        },
+        "52w_outcome_label_retrospective_only": "durable_advance",
+        "feature_snapshot_uses_only_confirmation_week_and_prior": true
+      },
+      {
+        "confirmation_date": "2013-11-29",
+        "as_of_features": {
+          "close": 1366.834,
+          "drawdown_from_52w_high_pct": -0.95,
+          "close_to_ma60_pct": 40.31,
+          "ma40_to_ma60_spread_pct": 13.58,
+          "ma40_4w_slope_pct": 4.57,
+          "ma60_4w_slope_pct": null,
+          "weeks_since_26w_low": 22,
+          "current_4w_return_pct": 11.86,
+          "previous_4w_return_pct": -10.67,
+          "volatility_ratio": 0.881,
+          "ma20_rising_4w": true,
+          "downside_decelerating": true,
+          "trend_reversal_watch": true,
+          "strict_bull_structure": true
+        },
+        "forward_outcomes": {
+          "13": {
+            "complete": true,
+            "observed_weeks": 13,
+            "return_pct": 4.98,
+            "mfe_pct": 12.13,
+            "mae_pct": -11.71,
+            "weeks_below_ma40": 0,
+            "longest_consecutive_weeks_below_ma40": 0,
+            "first_ma40_break_date": null
+          },
+          "26": {
+            "complete": true,
+            "observed_weeks": 26,
+            "return_pct": -3.56,
+            "mfe_pct": 12.13,
+            "mae_pct": -11.71,
+            "weeks_below_ma40": 6,
+            "longest_consecutive_weeks_below_ma40": 6,
+            "first_ma40_break_date": "2014-04-25"
+          },
+          "52": {
+            "complete": true,
+            "observed_weeks": 52,
+            "return_pct": 14.93,
+            "mfe_pct": 14.93,
+            "mae_pct": -11.71,
+            "weeks_below_ma40": 10,
+            "longest_consecutive_weeks_below_ma40": 6,
+            "first_ma40_break_date": "2014-04-25"
+          }
+        },
+        "52w_outcome_label_retrospective_only": "durable_advance",
+        "feature_snapshot_uses_only_confirmation_week_and_prior": true
+      },
+      {
+        "confirmation_date": "2014-01-10",
+        "as_of_features": {
+          "close": 1353.302,
+          "drawdown_from_52w_high_pct": -1.93,
+          "close_to_ma60_pct": 30.94,
+          "ma40_to_ma60_spread_pct": 13.23,
+          "ma40_4w_slope_pct": 4.04,
+          "ma60_4w_slope_pct": null,
+          "weeks_since_26w_low": 25,
+          "current_4w_return_pct": 5.88,
+          "previous_4w_return_pct": 0.72,
+          "volatility_ratio": 1.556,
+          "ma20_rising_4w": true,
+          "downside_decelerating": false,
+          "trend_reversal_watch": true,
+          "strict_bull_structure": true
+        },
+        "forward_outcomes": {
+          "13": {
+            "complete": true,
+            "observed_weeks": 13,
+            "return_pct": 0.78,
+            "mfe_pct": 13.26,
+            "mae_pct": -1.68,
+            "weeks_below_ma40": 0,
+            "longest_consecutive_weeks_below_ma40": 0,
+            "first_ma40_break_date": null
+          },
+          "26": {
+            "complete": true,
+            "observed_weeks": 26,
+            "return_pct": 0.45,
+            "mfe_pct": 13.26,
+            "mae_pct": -9.37,
+            "weeks_below_ma40": 7,
+            "longest_consecutive_weeks_below_ma40": 6,
+            "first_ma40_break_date": "2014-04-25"
+          },
+          "52": {
+            "complete": true,
+            "observed_weeks": 52,
+            "return_pct": 14.77,
+            "mfe_pct": 19.97,
+            "mae_pct": -9.37,
+            "weeks_below_ma40": 10,
+            "longest_consecutive_weeks_below_ma40": 6,
+            "first_ma40_break_date": "2014-04-25"
+          }
+        },
+        "52w_outcome_label_retrospective_only": "durable_advance",
+        "feature_snapshot_uses_only_confirmation_week_and_prior": true
+      },
+      {
+        "confirmation_date": "2014-10-17",
+        "as_of_features": {
+          "close": 1511.054,
+          "drawdown_from_52w_high_pct": -2.78,
+          "close_to_ma60_pct": 10.53,
+          "ma40_to_ma60_spread_pct": 2.81,
+          "ma40_4w_slope_pct": 1.56,
+          "ma60_4w_slope_pct": 1.74,
+          "weeks_since_26w_low": 22,
+          "current_4w_return_pct": 0.8,
+          "previous_4w_return_pct": 2.56,
+          "volatility_ratio": 0.76,
+          "ma20_rising_4w": true,
+          "downside_decelerating": false,
+          "trend_reversal_watch": true,
+          "strict_bull_structure": true
+        },
+        "forward_outcomes": {
+          "13": {
+            "complete": true,
+            "observed_weeks": 13,
+            "return_pct": 8.5,
+            "mfe_pct": 8.5,
+            "mae_pct": -4.62,
+            "weeks_below_ma40": 0,
+            "longest_consecutive_weeks_below_ma40": 0,
+            "first_ma40_break_date": null
+          },
+          "26": {
+            "complete": true,
+            "observed_weeks": 26,
+            "return_pct": 63.06,
+            "mfe_pct": 68.94,
+            "mae_pct": -4.62,
+            "weeks_below_ma40": 0,
+            "longest_consecutive_weeks_below_ma40": 0,
+            "first_ma40_break_date": null
+          },
+          "52": {
+            "complete": true,
+            "observed_weeks": 52,
+            "return_pct": 62.07,
+            "mfe_pct": 158.08,
+            "mae_pct": -4.62,
+            "weeks_below_ma40": 9,
+            "longest_consecutive_weeks_below_ma40": 9,
+            "first_ma40_break_date": "2015-08-21"
+          }
+        },
+        "52w_outcome_label_retrospective_only": "durable_advance",
+        "feature_snapshot_uses_only_confirmation_week_and_prior": true
+      },
+      {
+        "confirmation_date": "2014-12-19",
+        "as_of_features": {
+          "close": 1596.811,
+          "drawdown_from_52w_high_pct": -1.65,
+          "close_to_ma60_pct": 13.85,
+          "ma40_to_ma60_spread_pct": 1.2,
+          "ma40_4w_slope_pct": 0.93,
+          "ma60_4w_slope_pct": 1.21,
+          "weeks_since_26w_low": 21,
+          "current_4w_return_pct": 6.11,
+          "previous_4w_return_pct": 1.84,
+          "volatility_ratio": 1.294,
+          "ma20_rising_4w": true,
+          "downside_decelerating": false,
+          "trend_reversal_watch": true,
+          "strict_bull_structure": true
+        },
+        "forward_outcomes": {
+          "13": {
+            "complete": true,
+            "observed_weeks": 13,
+            "return_pct": 38.64,
+            "mfe_pct": 38.64,
+            "mae_pct": -7.83,
+            "weeks_below_ma40": 0,
+            "longest_consecutive_weeks_below_ma40": 0,
+            "first_ma40_break_date": null
+          },
+          "26": {
+            "complete": true,
+            "observed_weeks": 26,
+            "return_pct": 107.6,
+            "mfe_pct": 144.22,
+            "mae_pct": -7.83,
+            "weeks_below_ma40": 0,
+            "longest_consecutive_weeks_below_ma40": 0,
+            "first_ma40_break_date": null
+          },
+          "52": {
+            "complete": true,
+            "observed_weeks": 52,
+            "return_pct": 77.24,
+            "mfe_pct": 144.22,
+            "mae_pct": -7.83,
+            "weeks_below_ma40": 10,
+            "longest_consecutive_weeks_below_ma40": 9,
+            "first_ma40_break_date": "2015-08-21"
+          }
+        },
+        "52w_outcome_label_retrospective_only": "durable_advance",
+        "feature_snapshot_uses_only_confirmation_week_and_prior": true
+      },
+      {
+        "confirmation_date": "2015-01-23",
+        "as_of_features": {
+          "close": 1697.288,
+          "drawdown_from_52w_high_pct": 0.0,
+          "close_to_ma60_pct": 18.85,
+          "ma40_to_ma60_spread_pct": 1.25,
+          "ma40_4w_slope_pct": 1.66,
+          "ma60_4w_slope_pct": 1.44,
+          "weeks_since_26w_low": 25,
+          "current_4w_return_pct": 10.49,
+          "previous_4w_return_pct": -2.21,
+          "volatility_ratio": 1.116,
+          "ma20_rising_4w": true,
+          "downside_decelerating": true,
+          "trend_reversal_watch": true,
+          "strict_bull_structure": true
+        },
+        "forward_outcomes": {
+          "13": {
+            "complete": true,
+            "observed_weeks": 13,
+            "return_pct": 61.12,
+            "mfe_pct": 61.12,
+            "mae_pct": -0.98,
+            "weeks_below_ma40": 0,
+            "longest_consecutive_weeks_below_ma40": 0,
+            "first_ma40_break_date": null
+          },
+          "26": {
+            "complete": true,
+            "observed_weeks": 26,
+            "return_pct": 70.73,
+            "mfe_pct": 129.76,
+            "mae_pct": -0.98,
+            "weeks_below_ma40": 0,
+            "longest_consecutive_weeks_below_ma40": 0,
+            "first_ma40_break_date": null
+          },
+          "52": {
+            "complete": true,
+            "observed_weeks": 52,
+            "return_pct": 26.65,
+            "mfe_pct": 129.76,
+            "mae_pct": -0.98,
+            "weeks_below_ma40": 13,
+            "longest_consecutive_weeks_below_ma40": 9,
+            "first_ma40_break_date": "2015-08-21"
+          }
+        },
+        "52w_outcome_label_retrospective_only": "durable_advance",
+        "feature_snapshot_uses_only_confirmation_week_and_prior": true
+      },
+      {
+        "confirmation_date": "2019-09-30",
+        "as_of_features": {
+          "close": 1627.545,
+          "drawdown_from_52w_high_pct": -8.42,
+          "close_to_ma60_pct": 10.07,
+          "ma40_to_ma60_spread_pct": 3.77,
+          "ma40_4w_slope_pct": 2.4,
+          "ma60_4w_slope_pct": 0.37,
+          "weeks_since_26w_low": 17,
+          "current_4w_return_pct": -3.82,
+          "previous_4w_return_pct": 12.24,
+          "volatility_ratio": 1.119,
+          "ma20_rising_4w": true,
+          "downside_decelerating": false,
+          "trend_reversal_watch": true,
+          "strict_bull_structure": true
+        },
+        "forward_outcomes": {
+          "13": {
+            "complete": true,
+            "observed_weeks": 13,
+            "return_pct": 12.81,
+            "mfe_pct": 12.81,
+            "mae_pct": 1.3,
+            "weeks_below_ma40": 0,
+            "longest_consecutive_weeks_below_ma40": 0,
+            "first_ma40_break_date": null
+          },
+          "26": {
+            "complete": true,
+            "observed_weeks": 26,
+            "return_pct": 19.81,
+            "mfe_pct": 36.81,
+            "mae_pct": 1.3,
+            "weeks_below_ma40": 0,
+            "longest_consecutive_weeks_below_ma40": 0,
+            "first_ma40_break_date": null
+          },
+          "52": {
+            "complete": true,
+            "observed_weeks": 52,
+            "return_pct": 64.23,
+            "mfe_pct": 71.76,
+            "mae_pct": 1.3,
+            "weeks_below_ma40": 0,
+            "longest_consecutive_weeks_below_ma40": 0,
+            "first_ma40_break_date": null
+          }
+        },
+        "52w_outcome_label_retrospective_only": "durable_advance",
+        "feature_snapshot_uses_only_confirmation_week_and_prior": true
+      },
+      {
+        "confirmation_date": "2020-11-13",
+        "as_of_features": {
+          "close": 2706.813,
+          "drawdown_from_52w_high_pct": -3.17,
+          "close_to_ma60_pct": 24.88,
+          "ma40_to_ma60_spread_pct": 9.6,
+          "ma40_4w_slope_pct": 3.17,
+          "ma60_4w_slope_pct": 3.23,
+          "weeks_since_26w_low": 25,
+          "current_4w_return_pct": -0.65,
+          "previous_4w_return_pct": 4.95,
+          "volatility_ratio": 0.65,
+          "ma20_rising_4w": true,
+          "downside_decelerating": false,
+          "trend_reversal_watch": true,
+          "strict_bull_structure": true
+        },
+        "forward_outcomes": {
+          "13": {
+            "complete": true,
+            "observed_weeks": 13,
+            "return_pct": 26.12,
+            "mfe_pct": 26.12,
+            "mae_pct": -3.24,
+            "weeks_below_ma40": 0,
+            "longest_consecutive_weeks_below_ma40": 0,
+            "first_ma40_break_date": null
+          },
+          "26": {
+            "complete": true,
+            "observed_weeks": 26,
+            "return_pct": 12.08,
+            "mfe_pct": 26.12,
+            "mae_pct": -3.24,
+            "weeks_below_ma40": 5,
+            "longest_consecutive_weeks_below_ma40": 3,
+            "first_ma40_break_date": "2021-03-12"
+          },
+          "52": {
+            "complete": true,
+            "observed_weeks": 52,
+            "return_pct": 26.72,
+            "mfe_pct": 28.97,
+            "mae_pct": -3.24,
+            "weeks_below_ma40": 5,
+            "longest_consecutive_weeks_below_ma40": 3,
+            "first_ma40_break_date": "2021-03-12"
+          }
+        },
+        "52w_outcome_label_retrospective_only": "durable_advance",
+        "feature_snapshot_uses_only_confirmation_week_and_prior": true
+      },
+      {
+        "confirmation_date": "2021-01-08",
+        "as_of_features": {
+          "close": 3150.78,
+          "drawdown_from_52w_high_pct": 0.0,
+          "close_to_ma60_pct": 35.88,
+          "ma40_to_ma60_spread_pct": 9.06,
+          "ma40_4w_slope_pct": 4.1,
+          "ma60_4w_slope_pct": 3.74,
+          "weeks_since_26w_low": 17,
+          "current_4w_return_pct": 17.23,
+          "previous_4w_return_pct": -0.7,
+          "volatility_ratio": 1.114,
+          "ma20_rising_4w": true,
+          "downside_decelerating": true,
+          "trend_reversal_watch": true,
+          "strict_bull_structure": true
+        },
+        "forward_outcomes": {
+          "13": {
+            "complete": true,
+            "observed_weeks": 13,
+            "return_pct": -11.66,
+            "mfe_pct": 8.35,
+            "mae_pct": -15.21,
+            "weeks_below_ma40": 4,
+            "longest_consecutive_weeks_below_ma40": 3,
+            "first_ma40_break_date": "2021-03-12"
+          },
+          "26": {
+            "complete": true,
+            "observed_weeks": 26,
+            "return_pct": 8.21,
+            "mfe_pct": 8.35,
+            "mae_pct": -15.21,
+            "weeks_below_ma40": 5,
+            "longest_consecutive_weeks_below_ma40": 3,
+            "first_ma40_break_date": "2021-03-12"
+          },
+          "52": {
+            "complete": true,
+            "observed_weeks": 52,
+            "return_pct": -1.71,
+            "mfe_pct": 10.79,
+            "mae_pct": -15.21,
+            "weeks_below_ma40": 6,
+            "longest_consecutive_weeks_below_ma40": 3,
+            "first_ma40_break_date": "2021-03-12"
+          }
+        },
+        "52w_outcome_label_retrospective_only": "non_durable_or_deep_drawdown",
+        "feature_snapshot_uses_only_confirmation_week_and_prior": true
+      },
+      {
+        "confirmation_date": "2021-05-28",
+        "as_of_features": {
+          "close": 3232.291,
+          "drawdown_from_52w_high_pct": -5.32,
+          "close_to_ma60_pct": 20.18,
+          "ma40_to_ma60_spread_pct": 6.43,
+          "ma40_4w_slope_pct": 1.28,
+          "ma60_4w_slope_pct": 2.89,
+          "weeks_since_26w_low": 10,
+          "current_4w_return_pct": 4.56,
+          "previous_4w_return_pct": 8.39,
+          "volatility_ratio": 0.744,
+          "ma20_rising_4w": true,
+          "downside_decelerating": false,
+          "trend_reversal_watch": true,
+          "strict_bull_structure": true
+        },
+        "forward_outcomes": {
+          "13": {
+            "complete": true,
+            "observed_weeks": 13,
+            "return_pct": 0.77,
+            "mfe_pct": 8.0,
+            "mae_pct": -1.22,
+            "weeks_below_ma40": 0,
+            "longest_consecutive_weeks_below_ma40": 0,
+            "first_ma40_break_date": null
+          },
+          "26": {
+            "complete": true,
+            "observed_weeks": 26,
+            "return_pct": 7.32,
+            "mfe_pct": 8.0,
+            "mae_pct": -4.03,
+            "weeks_below_ma40": 0,
+            "longest_consecutive_weeks_below_ma40": 0,
+            "first_ma40_break_date": null
+          },
+          "52": {
+            "complete": true,
+            "observed_weeks": 52,
+            "return_pct": -23.95,
+            "mfe_pct": 8.0,
+            "mae_pct": -30.55,
+            "weeks_below_ma40": 21,
+            "longest_consecutive_weeks_below_ma40": 21,
+            "first_ma40_break_date": "2022-01-07"
+          }
+        },
+        "52w_outcome_label_retrospective_only": "non_durable_or_deep_drawdown",
+        "feature_snapshot_uses_only_confirmation_week_and_prior": true
+      },
+      {
+        "confirmation_date": "2021-11-12",
+        "as_of_features": {
+          "close": 3430.141,
+          "drawdown_from_52w_high_pct": -1.74,
+          "close_to_ma60_pct": 12.28,
+          "ma40_to_ma60_spread_pct": 3.83,
+          "ma40_4w_slope_pct": 0.51,
+          "ma60_4w_slope_pct": 1.55,
+          "weeks_since_26w_low": 10,
+          "current_4w_return_pct": 4.69,
+          "previous_4w_return_pct": 2.6,
+          "volatility_ratio": 0.263,
+          "ma20_rising_4w": true,
+          "downside_decelerating": false,
+          "trend_reversal_watch": true,
+          "strict_bull_structure": true
+        },
+        "forward_outcomes": {
+          "13": {
+            "complete": true,
+            "observed_weeks": 13,
+            "return_pct": -17.59,
+            "mfe_pct": 1.41,
+            "mae_pct": -19.93,
+            "weeks_below_ma40": 6,
+            "longest_consecutive_weeks_below_ma40": 6,
+            "first_ma40_break_date": "2022-01-07"
+          },
+          "26": {
+            "complete": true,
+            "observed_weeks": 26,
+            "return_pct": -29.53,
+            "mfe_pct": 1.41,
+            "mae_pct": -34.55,
+            "weeks_below_ma40": 19,
+            "longest_consecutive_weeks_below_ma40": 19,
+            "first_ma40_break_date": "2022-01-07"
+          },
+          "52": {
+            "complete": true,
+            "observed_weeks": 52,
+            "return_pct": -32.67,
+            "mfe_pct": 1.41,
+            "mae_pct": -34.55,
+            "weeks_below_ma40": 45,
+            "longest_consecutive_weeks_below_ma40": 45,
+            "first_ma40_break_date": "2022-01-07"
+          }
+        },
+        "52w_outcome_label_retrospective_only": "non_durable_or_deep_drawdown",
+        "feature_snapshot_uses_only_confirmation_week_and_prior": true
+      },
+      {
+        "confirmation_date": "2024-12-20",
+        "as_of_features": {
+          "close": 2209.662,
+          "drawdown_from_52w_high_pct": -4.82,
+          "close_to_ma60_pct": 18.92,
+          "ma40_to_ma60_spread_pct": 0.63,
+          "ma40_4w_slope_pct": 2.27,
+          "ma60_4w_slope_pct": 0.93,
+          "weeks_since_26w_low": 14,
+          "current_4w_return_pct": 1.57,
+          "previous_4w_return_pct": -2.83,
+          "volatility_ratio": 0.488,
+          "ma20_rising_4w": true,
+          "downside_decelerating": true,
+          "trend_reversal_watch": true,
+          "strict_bull_structure": true
+        },
+        "forward_outcomes": {
+          "13": {
+            "complete": true,
+            "observed_weeks": 13,
+            "return_pct": -2.6,
+            "mfe_pct": 3.25,
+            "mae_pct": -10.61,
+            "weeks_below_ma40": 0,
+            "longest_consecutive_weeks_below_ma40": 0,
+            "first_ma40_break_date": null
+          },
+          "26": {
+            "complete": true,
+            "observed_weeks": 26,
+            "return_pct": -9.04,
+            "mfe_pct": 3.25,
+            "mae_pct": -13.38,
+            "weeks_below_ma40": 11,
+            "longest_consecutive_weeks_below_ma40": 11,
+            "first_ma40_break_date": "2025-04-11"
+          },
+          "52": {
+            "complete": true,
+            "observed_weeks": 52,
+            "return_pct": 41.3,
+            "mfe_pct": 46.55,
+            "mae_pct": -13.38,
+            "weeks_below_ma40": 11,
+            "longest_consecutive_weeks_below_ma40": 11,
+            "first_ma40_break_date": "2025-04-11"
+          }
+        },
+        "52w_outcome_label_retrospective_only": "durable_advance",
+        "feature_snapshot_uses_only_confirmation_week_and_prior": true
+      },
+      {
+        "confirmation_date": "2025-02-21",
+        "as_of_features": {
+          "close": 2281.512,
+          "drawdown_from_52w_high_pct": -1.73,
+          "close_to_ma60_pct": 20.84,
+          "ma40_to_ma60_spread_pct": 2.53,
+          "ma40_4w_slope_pct": 1.72,
+          "ma60_4w_slope_pct": 1.11,
+          "weeks_since_26w_low": 23,
+          "current_4w_return_pct": 7.53,
+          "previous_4w_return_pct": -3.77,
+          "volatility_ratio": 1.142,
+          "ma20_rising_4w": true,
+          "downside_decelerating": true,
+          "trend_reversal_watch": true,
+          "strict_bull_structure": true
+        },
+        "forward_outcomes": {
+          "13": {
+            "complete": true,
+            "observed_weeks": 13,
+            "return_pct": -11.4,
+            "mfe_pct": -2.4,
+            "mae_pct": -16.11,
+            "weeks_below_ma40": 7,
+            "longest_consecutive_weeks_below_ma40": 7,
+            "first_ma40_break_date": "2025-04-11"
+          },
+          "26": {
+            "complete": true,
+            "observed_weeks": 26,
+            "return_pct": 17.58,
+            "mfe_pct": 17.58,
+            "mae_pct": -16.11,
+            "weeks_below_ma40": 11,
+            "longest_consecutive_weeks_below_ma40": 11,
+            "first_ma40_break_date": "2025-04-11"
+          },
+          "52": {
+            "complete": true,
+            "observed_weeks": 52,
+            "return_pct": 45.09,
+            "mfe_pct": 47.32,
+            "mae_pct": -16.11,
+            "weeks_below_ma40": 11,
+            "longest_consecutive_weeks_below_ma40": 11,
+            "first_ma40_break_date": "2025-04-11"
+          }
+        },
+        "52w_outcome_label_retrospective_only": "durable_advance",
+        "feature_snapshot_uses_only_confirmation_week_and_prior": true
+      },
+      {
+        "confirmation_date": "2025-09-12",
+        "as_of_features": {
+          "close": 3020.423,
+          "drawdown_from_52w_high_pct": 0.0,
+          "close_to_ma60_pct": 43.34,
+          "ma40_to_ma60_spread_pct": 4.71,
+          "ma40_4w_slope_pct": 3.08,
+          "ma60_4w_slope_pct": 3.95,
+          "weeks_since_26w_low": 21,
+          "current_4w_return_pct": 19.19,
+          "previous_4w_return_pct": 11.29,
+          "volatility_ratio": 1.383,
+          "ma20_rising_4w": true,
+          "downside_decelerating": false,
+          "trend_reversal_watch": true,
+          "strict_bull_structure": true
+        },
+        "forward_outcomes": {
+          "13": {
+            "complete": true,
+            "observed_weeks": 13,
+            "return_pct": 5.76,
+            "mfe_pct": 7.21,
+            "mae_pct": -3.32,
+            "weeks_below_ma40": 0,
+            "longest_consecutive_weeks_below_ma40": 0,
+            "first_ma40_break_date": null
+          },
+          "26": {
+            "complete": true,
+            "observed_weeks": 26,
+            "return_pct": 10.98,
+            "mfe_pct": 11.28,
+            "mae_pct": -3.32,
+            "weeks_below_ma40": 0,
+            "longest_consecutive_weeks_below_ma40": 0,
+            "first_ma40_break_date": null
+          },
+          "52": {
+            "complete": true,
+            "observed_weeks": 52,
+            "return_pct": 11.66,
+            "mfe_pct": 40.79,
+            "mae_pct": -3.32,
+            "weeks_below_ma40": 6,
+            "longest_consecutive_weeks_below_ma40": 4,
+            "first_ma40_break_date": "2026-07-17"
+          }
+        },
+        "52w_outcome_label_retrospective_only": "durable_advance",
+        "feature_snapshot_uses_only_confirmation_week_and_prior": true
+      },
+      {
+        "confirmation_date": "2026-04-24",
+        "as_of_features": {
+          "close": 3667.79,
+          "drawdown_from_52w_high_pct": -0.29,
+          "close_to_ma60_pct": 33.31,
+          "ma40_to_ma60_spread_pct": 12.45,
+          "ma40_4w_slope_pct": 4.6,
+          "ma60_4w_slope_pct": 3.26,
+          "weeks_since_26w_low": 21,
+          "current_4w_return_pct": 11.28,
+          "previous_4w_return_pct": -0.44,
+          "volatility_ratio": 2.255,
+          "ma20_rising_4w": true,
+          "downside_decelerating": true,
+          "trend_reversal_watch": true,
+          "strict_bull_structure": true
+        },
+        "forward_outcomes": {
+          "13": {
+            "complete": true,
+            "observed_weeks": 13,
+            "return_pct": -5.1,
+            "mfe_pct": 15.94,
+            "mae_pct": -6.52,
+            "weeks_below_ma40": 1,
+            "longest_consecutive_weeks_below_ma40": 1,
+            "first_ma40_break_date": "2026-07-17"
+          },
+          "26": {
+            "complete": true,
+            "observed_weeks": 26,
+            "return_pct": -26.82,
+            "mfe_pct": 15.94,
+            "mae_pct": -26.82,
+            "weeks_below_ma40": 11,
+            "longest_consecutive_weeks_below_ma40": 9,
+            "first_ma40_break_date": "2026-07-17"
+          },
+          "52": {
+            "complete": false,
+            "observed_weeks": 35,
+            "return_pct": null,
+            "mfe_pct": 15.94,
+            "mae_pct": -39.69,
+            "weeks_below_ma40": 20,
+            "longest_consecutive_weeks_below_ma40": 18,
+            "first_ma40_break_date": "2026-07-17"
+          }
+        },
+        "52w_outcome_label_retrospective_only": "pending_52w",
+        "feature_snapshot_uses_only_confirmation_week_and_prior": true
+      }
+    ],
+    "method": "以连续严格周线牛市确认区间的首周作为一个确认事件；确认周特征只读取当周及此前周线。确认后13/26/52周收益、MAE、MA40失守仅作事后结果。52周耐久标签：52周收益为正且MAE高于-20%记为持续推进；收益非正或MAE不高于-20%记为未持续/深回撤；未满52周保持待观察。",
+    "candidate_discrimination_conclusion": "本审计只做小样本特征对照，不训练或发布预测阈值。若耐久与未持续样本的特征范围明显重叠，则不据此修改确认规则。",
+    "future_data_used_for_features": false,
+    "future_data_used_for_outcome_labels_only": true,
+    "research_only": true,
+    "limitations": [
+      "历史确认事件存在行情阶段聚集，去重窗口会改变事件数；敏感性计数不等于独立周期数。",
+      "52周耐久标签依赖事后收益与MAE，只用于分组比较，绝不能作为确认当周条件。",
+      "样本数量有限，均值/中位数差异不能证明预测能力，也不能称准确率或成功概率。",
+      "2026-04-24确认后的52周观察期尚未结束，保持待观察。",
+      "不修改策略A、正式六阶段、仓位阈值或cron。"
     ]
   },
   "historical_trough_coverage_audit": {
