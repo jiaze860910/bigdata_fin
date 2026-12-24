@@ -1,51 +1,64 @@
 """V1.1.9 causal bottom-path comparison and post-confirmation persistence audit."""
-from statistics import mean
 
 
 def bottom_pathway_comparison_audit(weekly_states, regime_states=None, horizons=(13, 26, 52), state_machine_events=None):
-    """Compare V-shaped recovery and retest paths; future data is used only for retrospective outcomes."""
+    """Compare V-shaped recovery and retest paths; future data is retrospective only."""
     regimes = {x["date"]: x.get("regime", "unresolved_transition")
                for x in (regime_states or [])}
     rows = list(weekly_states)
     dates = [x["date"] for x in rows]
     close = [float(x["close"]) for x in rows]
+
+    # Prefer the state machine's unique candidate episodes to avoid repeated weekly flags.
+    if state_machine_events is not None:
+        event_by_date = {x["base_candidate_date"]: x for x in state_machine_events}
+        candidate_indices = [dates.index(day) for day in event_by_date if day in dates]
+    else:
+        event_by_date = {}
+        candidate_indices = []
+        last_index = -10_000
+        for i, row in enumerate(rows):
+            if row.get("bottom_base_candidate") and i - last_index > 26:
+                candidate_indices.append(i)
+                last_index = i
+
     candidates = []
-    last_candidate_index = -10_000
-    for i, row in enumerate(rows):
-        if not row.get("bottom_base_candidate"):
-            continue
-        # Collapse adjacent candidate weeks into one episode.
-        if i - last_candidate_index <= 8:
-            continue
-        last_candidate_index = i
+    for i in candidate_indices:
+        row = rows[i]
+        state_event = event_by_date.get(dates[i], {})
         anchor = float(row.get("rolling_26w_low_close") or close[i])
         peak = close[i]
         rebound_i = retest_i = reversal_i = confirm_i = None
-        first_retest_low = None
         for j in range(i + 1, min(len(rows), i + 53)):
             peak = max(peak, close[j])
             if rebound_i is None and close[j] >= anchor * 1.08:
                 rebound_i = j
             if rebound_i is not None and retest_i is None and close[j] <= peak * 0.95:
                 retest_i = j
-                first_retest_low = close[j]
             if reversal_i is None and rows[j].get("trend_reversal_watch"):
                 reversal_i = j
             if confirm_i is None and rows[j].get("bull_trend_confirmed"):
                 confirm_i = j
+
         if rebound_i is None:
             path = "no_8pct_rebound"
         elif retest_i is None and (reversal_i is not None or confirm_i is not None):
             path = "v_shaped_or_direct_recovery"
+        elif retest_i is not None and state_event.get("retest_defended") is True:
+            path = "retest_defended"
+        elif retest_i is not None and str(state_event.get("status", "")).startswith("failed"):
+            path = "retest_failed_or_revoked"
         elif retest_i is not None:
-            defended = first_retest_low >= anchor * 0.98
-            path = "retest_defended" if defended else "retest_failed"
+            path = "retest_structure_unconfirmed"
         else:
             path = "rebound_without_confirmation"
+
         signal = rows[i]
         event = {
-            "candidate_date": dates[i], "candidate_close": round(close[i], 3),
-            "anchor_low": round(anchor, 3), "regime_at_candidate_for_attribution_only": regimes.get(dates[i], "unresolved_transition"),
+            "candidate_date": dates[i],
+            "candidate_close": round(close[i], 3),
+            "anchor_low": round(anchor, 3),
+            "regime_at_candidate_for_attribution_only": regimes.get(dates[i], "unresolved_transition"),
             "path_classification_retrospective_only": path,
             "state_machine_status": state_event.get("status"),
             "state_machine_failure_reason": state_event.get("failure_reason"),
@@ -71,7 +84,8 @@ def bottom_pathway_comparison_audit(weekly_states, regime_states=None, horizons=
                 sample = future[:h]
                 complete = len(sample) == h
                 event["forward_after_confirmation"][str(h)] = {
-                    "complete": complete, "observed_weeks": len(sample),
+                    "complete": complete,
+                    "observed_weeks": len(sample),
                     "return_pct": round((sample[-1] / base - 1) * 100, 2) if complete else None,
                     "mfe_pct": round((max(sample) / base - 1) * 100, 2) if sample else None,
                     "mae_pct": round((min(sample) / base - 1) * 100, 2) if sample else None,
@@ -82,21 +96,15 @@ def bottom_pathway_comparison_audit(weekly_states, regime_states=None, horizons=
                 }
         candidates.append(event)
 
-    def named_case(target):
-        exact = [x for x in candidates if x["candidate_date"] == target]
-        if exact:
-            return exact[0]
-        return None
-
-    case_2021 = named_case("2021-03-19")
-    case_2024 = named_case("2024-04-03")
+    case_2021 = next((x for x in candidates if x["candidate_date"] == "2021-03-19"), None)
+    case_2024 = next((x for x in candidates if x["candidate_date"] == "2024-04-03"), None)
     path_counts = {}
     for event in candidates:
         key = event["path_classification_retrospective_only"]
         path_counts[key] = path_counts.get(key, 0) + 1
     return {
         "version": "1.1.9",
-        "method": "逐周候选事件对照。优先使用V1.1.8状态机的唯一候选事件，避免重复计数；V形/回踩路径分类使用候选日之后的价格，仅作事后路径归因；回踩守住必须同时满足状态机确认；信号时结构字段只取候选当周可见数据。",
+        "method": "逐周候选事件对照。优先使用V1.1.8状态机的唯一候选事件，避免重复计数；路径分类使用候选日之后的价格，仅作事后归因；回踩守住必须同时满足状态机确认；信号时结构字段只取候选当周可见数据。",
         "candidate_event_count": len(candidates),
         "path_counts_retrospective_only": path_counts,
         "events": candidates,
@@ -110,7 +118,7 @@ def bottom_pathway_comparison_audit(weekly_states, regime_states=None, horizons=
         "research_only": True,
         "limitations": [
             "路径分类是事后诊断，不可当作实时信号或成功率。",
-            "底部候选仍继承V1.1.8研究候选定义，未修改正式六阶段。",
+            "底部候选继承V1.1.8研究候选定义，未修改正式六阶段。",
             "13/26/52周未满期限标记为不完整，不外推。",
             "事件之间可能属于同一宏观周期，不是独立统计样本。",
             "不接入策略A、正式六阶段、仓位阈值或cron。"
