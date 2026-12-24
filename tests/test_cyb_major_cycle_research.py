@@ -930,3 +930,51 @@ class MajorBullPostConfirmationStructureAuditTests(unittest.TestCase):
         self.assertFalse(audit["complete"])
         self.assertIsNone(audit["return_pct"])
         self.assertEqual(audit["observed_weeks"], 2)
+
+
+
+class MajorBullBreakdownSensitivityAuditTests(unittest.TestCase):
+    def _fixture(self):
+        from datetime import date, timedelta
+        start = date(2020, 1, 3)
+        rows = []
+        for i in range(13):
+            rows.append({"date": (start + timedelta(days=7*i)).isoformat(),
+                         "close": 100.0, "ma40": 99.0, "ma20": 100.0})
+        rows.append({"date": (start + timedelta(days=7*13)).isoformat(),
+                     "close": 110.0, "ma40": 100.0, "ma20": 105.0})
+        # 两周低于MA40，但MA40横向；随后重新收复MA40。
+        for i, close in enumerate([98.0, 97.0, 101.0, 102.0, 103.0], 14):
+            rows.append({"date": (start + timedelta(days=7*i)).isoformat(),
+                         "close": close, "ma40": 100.0, "ma20": 100.0})
+        sequence = {"events": [{
+            "sequence_status": "breakout_and_retest_held",
+            "signal_date": rows[12]["date"], "breakout_date": rows[13]["date"],
+            "retest_hold_date": rows[13]["date"]
+        }]}
+        return rows, sequence
+
+    def test_simple_ma40_streak_detects_flat_ma_while_strict_does_not(self):
+        from cyb_major_cycle_research import major_bull_breakdown_sensitivity_audit
+        rows, sequence = self._fixture()
+        result = major_bull_breakdown_sensitivity_audit(rows, sequence, horizons=(2, 5))
+        event = result["events"][0]
+        self.assertIsNotNone(event["ma40_below_streak_trigger_dates"]["2"])
+        self.assertIsNone(event["strict_ma40_downtrend_trigger_date"])
+        self.assertTrue(event["horizons"]["2"]["triggered"]["ma40_below_2w"])
+        self.assertFalse(event["horizons"]["2"]["triggered"]["strict_ma40_downtrend"])
+        self.assertTrue(result["research_only"])
+
+    def test_recovery_is_reported_separately_from_trigger(self):
+        from cyb_major_cycle_research import major_bull_breakdown_sensitivity_audit
+        rows, sequence = self._fixture()
+        result = major_bull_breakdown_sensitivity_audit(rows, sequence, horizons=(5,))
+        event = result["events"][0]
+        self.assertTrue(event["recovery_within_8w"]["ma40_below_2w"])
+
+    def test_incomplete_horizon_is_not_counted_as_complete(self):
+        from cyb_major_cycle_research import major_bull_breakdown_sensitivity_audit
+        rows, sequence = self._fixture()
+        result = major_bull_breakdown_sensitivity_audit(rows[:16], sequence, horizons=(13,))
+        self.assertFalse(result["events"][0]["horizons"]["13"]["complete"])
+        self.assertEqual(result["horizon_summary"]["13"]["complete_event_count"], 0)
