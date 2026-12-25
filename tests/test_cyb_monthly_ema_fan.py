@@ -1,7 +1,7 @@
 import unittest
 from datetime import date
 
-from cyb_monthly_ema_fan import monthly_closes, monthly_ema_fan_audit, monthly_ema_fan_states, monthly_fan_weekly_gate_audit
+from cyb_monthly_ema_fan import monthly_closes, monthly_ema_fan_audit, monthly_ema_fan_states, monthly_fan_weekly_gate_audit, monthly_fan_three_path_audit
 
 
 class MonthlyEmaFanTests(unittest.TestCase):
@@ -51,7 +51,7 @@ class MonthlyEmaFanTests(unittest.TestCase):
         )
         self.assertTrue(audit["research_only"])
         self.assertTrue(audit["historical_phase_comparison"][0]["retrospective_label_only"])
-        self.assertEqual(audit["version"], "1.3.3")
+        self.assertEqual(audit["version"], "1.3.5")
 
 
     def test_fan_width_records_sharp_convergence(self):
@@ -314,3 +314,52 @@ class MonthlyEmaFanTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+    def test_three_path_states_are_causal_and_have_separate_labels(self):
+        rows = []
+        value = 3000.0
+        for month in range(1, 97):
+            if month <= 48:
+                value *= 0.965
+            elif month <= 60:
+                value *= 1.005
+            else:
+                value *= 1.035
+            rows.append((date(2019 + (month - 1) // 12, (month - 1) % 12 + 1, 28), value))
+        full = monthly_fan_three_path_audit(rows)
+        prefix = monthly_fan_three_path_audit(rows[:72])
+        self.assertEqual(full["monthly_path_states"][71], prefix["monthly_path_states"][-1])
+        self.assertEqual(full["version"], "1.3.5")
+        latest = full["latest_paths"]
+        self.assertEqual(set(latest), {"v_shape_recovery", "slow_base_formation", "bull_continuation"})
+        self.assertNotIn("bottom", str(latest["bull_continuation"]).lower())
+
+    def test_three_path_does_not_require_ema50_for_slow_base_candidate(self):
+        rows = []
+        value = 3000.0
+        for month in range(1, 85):
+            if month <= 50:
+                value *= 0.97
+            elif month <= 64:
+                value *= 1.008
+            else:
+                value *= 1.025
+            rows.append((date(2018 + (month - 1) // 12, (month - 1) % 12 + 1, 28), value))
+        audit = monthly_fan_three_path_audit(rows)
+        for month in audit["monthly_path_states"]:
+            slow = month["paths"]["slow_base_formation"]
+            if slow["candidate"] or slow["status"] == "confirmed":
+                self.assertTrue(month["ema20_slope_3m_pct"] is not None)
+                self.assertIn("EMA50非门槛", slow["reason"])
+
+    def test_three_path_keeps_v_shape_independent_of_compression(self):
+        rows = []
+        value = 2500.0
+        for month in range(1, 85):
+            value *= 0.96 if month <= 48 else 1.04
+            rows.append((date(2019 + (month - 1) // 12, (month - 1) % 12 + 1, 28), value))
+        audit = monthly_fan_three_path_audit(rows)
+        self.assertTrue(all("watch" in x["paths"]["v_shape_recovery"] for x in audit["monthly_path_states"]))
+        self.assertTrue(all("compression" not in x["paths"]["v_shape_recovery"]["reason"]
+                            for x in audit["monthly_path_states"]))
