@@ -51,7 +51,7 @@ class MonthlyEmaFanTests(unittest.TestCase):
         )
         self.assertTrue(audit["research_only"])
         self.assertTrue(audit["historical_phase_comparison"][0]["retrospective_label_only"])
-        self.assertEqual(audit["version"], "1.2.7")
+        self.assertEqual(audit["version"], "1.2.8")
 
 
     def test_fan_width_records_sharp_convergence(self):
@@ -174,6 +174,29 @@ class MonthlyEmaFanTests(unittest.TestCase):
                          prefix["signal_records"][0]["strict_monthly_gate_pass"])
         self.assertEqual(full["signal_records"][0]["fan_width_pct"],
                          prefix["signal_records"][0]["fan_width_pct"])
+
+
+    def test_monthly_lifecycle_is_causal_and_pending_horizons_stay_unclassified(self):
+        rows = []
+        value = 1800.0
+        for month in range(1, 97):
+            if month < 50:
+                value *= 0.975
+            elif month < 70:
+                value *= 1.035
+            else:
+                value *= 0.99
+            rows.append((date(2018 + (month - 1) // 12, (month - 1) % 12 + 1, 28), value))
+        full = monthly_ema_fan_audit(rows, {"cycles": []}, "2026-12-28")
+        prefix = monthly_ema_fan_audit(rows[:72], {"cycles": []}, "2024-12-28")
+        life = full["lifecycle_audit"]
+        self.assertEqual(life["monthly_states"][71], prefix["lifecycle_audit"]["monthly_states"][-1])
+        self.assertTrue(life["episodes"])
+        self.assertTrue(all("forward_outcomes" in x for x in life["episodes"]))
+        self.assertIn(life["episodes"][-1]["forward_outcomes"]["12"]["status"], ("pending", "complete"))
+        self.assertTrue(all(x["fan_width_36m_percentile"] is None or 0 <= x["fan_width_36m_percentile"] <= 100
+                            for x in life["monthly_states"]))
+        self.assertIn("lifecycle_audit", full)
 
 
 if __name__ == "__main__":
