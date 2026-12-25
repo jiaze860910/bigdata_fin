@@ -735,3 +735,110 @@ def monthly_fan_combined_structure_audit(signal_records):
                 "同一行情可能包含多个周线信号，事件并非独立样本。",
                 "历史阶段标签只用于事后分组，不参与当时信号生成。",
                 "缺失特征按不通过处理，不代表永久否决。"],"research_only":True}
+
+
+def monthly_fan_walk_forward_audit(signal_records, monthly_states, dedup_days=182):
+    """Expanding-window, chronological threshold selection with held-out evaluation."""
+    from datetime import date as _date
+    records = sorted(list(signal_records or []), key=lambda x: x.get("signal_date") or "")
+    states = sorted(list(monthly_states or []), key=lambda x: x.get("date") or "")
+    state_dates = [_date.fromisoformat(x["date"]) for x in states]
+    def outcome(day, horizon):
+        d = _date.fromisoformat(day)
+        idx = next((i for i, sd in enumerate(state_dates) if sd >= d), None)
+        if idx is None or idx + horizon >= len(states):
+            return {"status":"pending","return_pct":None,"max_drawdown_pct":None}
+        base = float(states[idx]["close"])
+        peak = base
+        max_dd = 0.0
+        for row in states[idx:idx+horizon+1]:
+            close = float(row["close"])
+            peak = max(peak, close)
+            max_dd = min(max_dd, (close/peak-1)*100)
+        return {"status":"complete","return_pct":round((float(states[idx+horizon]["close"])/base-1)*100,2),
+                "max_drawdown_pct":round(max_dd,2)}
+    # Greedy non-overlapping event selection; report multiple windows to expose dependence.
+    def dedup(window):
+        kept=[]; last=None
+        for x in records:
+            d=_date.fromisoformat(x["signal_date"])
+            if last is None or (d-last).days >= window:
+                kept.append(x); last=d
+        return kept
+    configs=[]
+    for width in (8,10,12,15):
+        for compression in (20,30,40):
+            for positive in (3,5):
+                for core20 in (False,True):
+                    configs.append({"width":width,"compression":compression,"positive":positive,"core20":core20})
+    def passes(x,c):
+        slopes=x.get("ema_slopes_3m_pct") or {}
+        count=sum(v is not None and float(v)>0 for v in slopes.values())
+        core=slopes.get("20")
+        return (x.get("fan_width_pct") is not None and float(x["fan_width_pct"])<=c["width"]
+            and x.get("fan_width_vs_6m_high_pct") is not None and float(x["fan_width_vs_6m_high_pct"])<=-c["compression"]
+            and count>=c["positive"] and (not c["core20"] or (core is not None and float(core)>0)))
+    def score(sample,c):
+        bull=[x for x in sample if x.get("retrospective_phase")=="major_bull_candidate"]
+        rally=[x for x in sample if x.get("retrospective_phase")=="bear_market_rally"]
+        if not bull or not rally: return None
+        bp=sum(passes(x,c) for x in bull)/len(bull)
+        rp=sum(passes(x,c) for x in rally)/len(rally)
+        # Preserve major-bull candidates while penalizing bear-rally false passes twice as heavily.
+        return round(bp-2.0*rp,6)
+    primary=dedup(dedup_days)
+    years=sorted({int(x["signal_date"][:4]) for x in primary})
+    folds=[]
+    for year in years:
+        train=[x for x in primary if int(x["signal_date"][:4])<year]
+        test=[x for x in primary if int(x["signal_date"][:4])==year]
+        candidates=[(score(train,c),c) for c in configs]
+        candidates=[x for x in candidates if x[0] is not None]
+        if not candidates:
+            folds.append({"test_year":year,"train_events":len(train),"test_events":len(test),
+                "status":"insufficient_training_classes","selected_config":None,"test":None})
+            continue
+        # Deterministic tie-break: stricter width/compression/EMA breadth, then EMA20 required.
+        best_score=max(x[0] for x in candidates)
+        tied=[c for sc,c in candidates if sc==best_score]
+        chosen=sorted(tied,key=lambda c:(c["width"],-c["compression"],-c["positive"],not c["core20"]))[0]
+        evaluated=[]
+        for x in test:
+            evaluated.append({"date":x["signal_date"],"phase":x.get("retrospective_phase"),
+                "pass":passes(x,chosen),"features":{"width":x.get("fan_width_pct"),
+                "compression":x.get("fan_width_vs_6m_high_pct"),
+                "positive_ema_count":x.get("ema_positive_slope_count"),
+                "ema20_slope":(x.get("ema_slopes_3m_pct") or {}).get("20")},
+                "forward_6m":outcome(x["signal_date"],6),"forward_12m":outcome(x["signal_date"],12)})
+        folds.append({"test_year":year,"train_events":len(train),"test_events":len(test),
+            "status":"evaluated","selected_config":chosen,"train_score":best_score,"test":evaluated})
+    # Fixed candidate benchmarks are reported alongside genuinely held-out folds.
+    benchmark={"width":10,"compression":30,"positive":5,"core20":True}
+    benchmarks=[]
+    for window in (91,182,273):
+        sample=dedup(window)
+        phases={}
+        for phase in ("major_bull_candidate","bear_market_rally","unclassified"):
+            group=[x for x in sample if x.get("retrospective_phase")==phase]
+            phases[phase]={"events":len(group),"pass":sum(passes(x,benchmark) for x in group),
+                "blocked":len(group)-sum(passes(x,benchmark) for x in group)}
+        benchmarks.append({"dedup_days":window,"events":len(sample),"phases":phases,
+            "events_detail":[{"date":x["signal_date"],"phase":x.get("retrospective_phase"),
+                "pass":passes(x,benchmark),"forward_6m":outcome(x["signal_date"],6),
+                "forward_12m":outcome(x["signal_date"],12)} for x in sample]})
+    evaluated=[x for x in folds if x["status"]=="evaluated"]
+    heldout=[z for f in evaluated for z in (f.get("test") or [])]
+    return {"version":"1.3.4","method":"扩展窗口滚动验收：每个测试年份只使用更早年份的事件选择阈值；训练样本必须同时包含大级别上涨候选和熊市反弹。标签仅用于历史训练/事后评估，不参与实时信号生成。事件按91/182/273天去重敏感性报告；未来6/12个月收益只用于事后评价，未满期标记pending。",
+        "raw_signal_count":len(records),"dedup_182d_event_count":len(primary),
+        "dedup_sensitivity":benchmarks,"walk_forward_folds":folds,
+        "evaluated_fold_count":len(evaluated),"insufficient_fold_count":len(folds)-len(evaluated),
+        "heldout_event_count":len(heldout),
+        "heldout_phase_summary":{phase:{"events":sum(x.get("phase")==phase for x in heldout),
+            "passed":sum(x.get("phase")==phase and x["pass"] for x in heldout),
+            "blocked":sum(x.get("phase")==phase and not x["pass"] for x in heldout)}
+            for phase in ("major_bull_candidate","bear_market_rally","unclassified")},
+        "limitations":["样本量很小，逐年测试折数有限；不构成准确率或概率。",
+            "若训练期没有同时出现两类历史标签，该测试年份不进行阈值拟合。",
+            "贪心去重依赖信号日期顺序；不同去重窗口结果必须并列查看。",
+            "前瞻收益以月末收盘为基准，未计交易成本、滑点和分红。",
+            "研究版，不连接策略A、正式六阶段或仓位输出。"],"research_only":True}
