@@ -1389,6 +1389,130 @@ def monthly_fan_v_shape_background_audit(monthly_features, path_states, analysis
         "研究结果不接入策略A、正式六阶段、仓位阈值或cron。"]}
 
 
+
+def monthly_fan_joint_error_audit(monthly_path_states, weekly_signals, historical_cycles,
+                                   weekly_confirmations=None, analysis_start="2013-01-01"):
+    """Joint false-alarm / missed-window audit for V, slow-base and continuation paths.
+
+    Path triggers are generated causally. Retrospective cycle labels are attached
+    only afterward for descriptive outcome grouping and never feed path states.
+    """
+    from datetime import date as _date
+    cycles = [x for x in (historical_cycles or {}).get("cycles", [])
+              if x.get("start_trough_date") and x.get("peak_date")]
+    cycles.sort(key=lambda x: x["start_trough_date"])
+
+    def phase_at(day):
+        matches = [x for x in cycles if x["start_trough_date"] <= day <= x["peak_date"]]
+        if not matches:
+            aftermath = [x for x in cycles if x.get("cycle_type") == "bear_market_rally"
+                         and x.get("peak_date") and x["peak_date"] < day
+                         and any(t >= day for t in (x.get("end_trough_dates") or []))]
+            aftermath.sort(key=lambda x: (min((t for t in (x.get("end_trough_dates") or [])
+                if t >= day), default="9999-12-31"), -(x.get("threshold_support_count") or 0)))
+            if aftermath:
+                return "bear_market_rally"
+        matches.sort(key=lambda x: (0 if x.get("cycle_type") in
+            ("major_bull_candidate", "bear_market_rally") else 1,
+            -(x.get("threshold_support_count") or 0)))
+        return matches[0].get("cycle_type", "unresolved") if matches else "unresolved"
+
+    path_keys = ("v_shape_recovery", "slow_base_formation", "bull_continuation")
+    labels = {
+        "major_bull_candidate": "事后大级别上涨候选区间",
+        "bear_market_rally": "事后熊市反弹区间",
+        "unresolved": "事后周期未分类"
+    }
+    onset_by_path = {k: [] for k in path_keys}
+    seen = {k: set() for k in path_keys}
+    for row in monthly_path_states or []:
+        if row["date"] < analysis_start:
+            continue
+        for key in path_keys:
+            path = (row.get("paths") or {}).get(key) or {}
+            start = path.get("candidate_start_date")
+            if start and start == row["date"] and start not in seen[key]:
+                seen[key].add(start)
+                onset_by_path[key].append({
+                    "date": start, "phase": phase_at(start),
+                    "status": path.get("status"),
+                    "other_paths": {other: (row.get("paths") or {}).get(other, {}).get("status", "inactive")
+                                    for other in path_keys if other != key}
+                })
+
+    per_path = {}
+    for key, items in onset_by_path.items():
+        counts = {phase: sum(x["phase"] == phase for x in items)
+                  for phase in ("major_bull_candidate", "bear_market_rally", "unresolved")}
+        per_path[key] = {
+            "candidate_onsets": len(items), "by_retrospective_phase": counts,
+            "cases": [{**x, "phase_label": labels.get(x["phase"], x["phase"])} for x in items]
+        }
+
+    bottom_onsets = sorted(set(x["date"] for k in ("v_shape_recovery", "slow_base_formation")
+                               for x in onset_by_path[k]))
+    bull_cycles = [x for x in cycles if x.get("cycle_type") == "major_bull_candidate"]
+    trough_coverage = []
+    for cyc in bull_cycles:
+        trough = cyc["start_trough_date"]
+        row = {"cycle_start_trough": trough, "cycle_peak": cyc["peak_date"]}
+        for months in (3, 6, 12):
+            limit = (_date.fromisoformat(trough).toordinal() + int(months * 30.4375))
+            matched = [d for d in bottom_onsets
+                       if trough <= d and _date.fromisoformat(d).toordinal() <= limit]
+            row[f"bottom_path_onset_within_{months}m"] = bool(matched)
+            row[f"matched_onsets_within_{months}m"] = matched
+        trough_coverage.append(row)
+
+    signal_rows = []
+    for signal in weekly_signals or []:
+        if signal.get("date", "") < analysis_start:
+            continue
+        statuses = signal.get("path_status") or {}
+        active_bottom = [k for k in ("v_shape_recovery", "slow_base_formation")
+                         if statuses.get(k) in ("candidate", "confirmed")]
+        signal_rows.append({
+            "date": signal["date"], "phase": signal.get("phase", "unresolved"),
+            "monthly_context_date": signal.get("monthly_context_date"),
+            "bottom_paths_active": active_bottom,
+            "bottom_path_coverage": bool(active_bottom),
+            "continuation_active": statuses.get("bull_continuation") in ("candidate", "confirmed")
+        })
+    signal_summary = {}
+    for phase in ("major_bull_candidate", "bear_market_rally", "unclassified"):
+        group = [x for x in signal_rows if x["phase"] == phase]
+        signal_summary[phase] = {
+            "weekly_signals": len(group),
+            "covered_by_any_bottom_path": sum(x["bottom_path_coverage"] for x in group),
+            "not_covered_by_bottom_paths": sum(not x["bottom_path_coverage"] for x in group),
+            "continuation_active": sum(x["continuation_active"] for x in group)
+        }
+
+    return {
+        "version": "1.4.0", "research_only": True,
+        "path_candidate_onset_audit": per_path,
+        "bottom_path_union_candidate_onsets": len(bottom_onsets),
+        "major_bull_trough_coverage": {
+            "cycle_count": len(trough_coverage), "cycles": trough_coverage,
+            "within_3m": sum(x["bottom_path_onset_within_3m"] for x in trough_coverage),
+            "within_6m": sum(x["bottom_path_onset_within_6m"] for x in trough_coverage),
+            "within_12m": sum(x["bottom_path_onset_within_12m"] for x in trough_coverage)
+        },
+        "weekly_signal_bottom_path_coverage": {
+            "total_signals": len(signal_rows), "by_retrospective_phase": signal_summary,
+            "uncovered_major_bull_signals": signal_summary.get("major_bull_candidate", {}).get("not_covered_by_bottom_paths", 0)
+        },
+        "method": "先独立生成每条月线候选启动日期，再事后附加多数阈值周期标签；候选落入熊市反弹区间作为潜在误报压力，落入未分类区间保持未知。以事后大级别上涨候选谷底为参照，统计3/6/12个月内是否出现V形或慢底候选；另统计因果周线bull_watch/bull_confirmed信号当月是否被任一底部路径覆盖。多头延续单列，不算底部覆盖。",
+        "limitations": [
+            "历史周期标签由事后拐点和阈值共识重建，仅用于结果分组；不参与任何路径触发。",
+            "熊市反弹区间候选是潜在误报压力，不等于确定误报；未分类事件不能强行判定。",
+            "谷底覆盖窗口是历史事后检验，不代表实时识别时可提前知道谷底日期。",
+            "周线信号快照高度相关，数量不是独立样本、准确率或概率。",
+            "不据此调整原始路径参数；不接入策略A、正式六阶段、仓位阈值或cron。"
+        ]
+    }
+
+
 def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cycles=None):
     """Three independent causal monthly EMA-fan pathways; research-only.
 
@@ -1589,8 +1713,11 @@ def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cy
         months, enriched, analysis_start="2013-01-01")
     v_background = monthly_fan_v_shape_background_audit(
         months, enriched, analysis_start="2013-01-01")
+    joint_error = monthly_fan_joint_error_audit(
+        enriched, weekly_signals, historical_cycles,
+        weekly_confirmations, analysis_start="2013-01-01")
     return {
-        "version": "1.3.9", "research_only": True,
+        "version": "1.4.0", "research_only": True,
         "latest_completed_month": latest["date"] if latest else None,
         "latest_paths": latest["paths"] if latest else {},
         "monthly_path_states": enriched,
@@ -1600,11 +1727,11 @@ def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cy
         "joint_stress_audit": joint_stress,
         "path_attribution_audit": path_attribution,
         "path_structure_differential_audit": structure_differential,
-        "v_shape_background_audit": v_background,
+        "v_shape_background_audit": v_background,\n        "joint_error_audit": joint_error,
         "dedup_sensitivity": sensitivity,
         "method": "三条路径分别逐完整自然月因果回放：V形恢复不要求先压缩，但EMA20三月斜率超过5%暂缓为后段反弹；慢速底部要求空头背景与扇收敛/压缩后保留12个月观察窗口，EMA20三月斜率0—5%，不要求EMA50转正；多头延续要求EMA50三月斜率为正、价格距EMA50不超过30%，超出仅标记过度延伸且不认作新底部。共同终点为既有严格周线bull_confirmed，并报告月线候选到周线确认的时间差。历史标签只作事后分组。",
         "limitations": ["状态门槛为研究参数，尚未校准或冻结。", "月线样本和周线信号高度相关；去重窗口会改变事件数。",
-            "V形与慢底路径存在共振重叠，不能将同时触发的两条路径重复视为独立证据；V1.3.7新增唯一归属研究层；V1.3.8新增候选触发前结构指纹比较；V1.3.9新增V形候选前置熊市/牛市背景归类审计。",
+            "V形与慢底路径存在共振重叠，不能将同时触发的两条路径重复视为独立证据；V1.3.7新增唯一归属研究层；V1.3.8新增候选触发前结构指纹比较；V1.3.9新增V形候选前置熊市/牛市背景归类审计；V1.4.0新增三路径误报压力与漏报覆盖联合验收。",
             "多头延续不是底部路径，不参与底部确认链接。", "候选/确认状态不等于真实底部或未来上涨概率。",
             "研究模块不连接策略A、正式六阶段、仓位阈值或cron。"]
     }
