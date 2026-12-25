@@ -7,7 +7,7 @@ from cyb_midcycle_reacceleration import midcycle_reacceleration_audit
 def make_month(day,close,bull,width,contract):
     return {"date":day,"close":close,"bull_order":bull,"fan_width_pct":width,
       "fan_contraction_streak_months":contract,"fan_expansion_streak_months":0,
-      "ema":{"20":close*0.95}}
+      "state":"bull_fan_divergence","ema":{"20":close*0.95}}
 
 
 def make_path(day,s20=2,s50=1,price50=10):
@@ -32,7 +32,7 @@ class MidcycleReaccelerationTests(unittest.TestCase):
             paths.append(make_path(day))
         fan[-2]["bull_order"]=prior_bull
         fan[-1]["bull_order"]=True
-        fan[-1]["fan_expansion_streak_months"]=2\n        fan[-1]["state"]="bull_fan_divergence"
+        fan[-1]["fan_expansion_streak_months"]=2
         if bottom_current:
             paths[-1]["paths"]["slow_base_formation"]["status"]="candidate"
         return fan,paths
@@ -47,6 +47,7 @@ class MidcycleReaccelerationTests(unittest.TestCase):
         fan,paths=self.fixture(prior_contraction=1)
         out=midcycle_reacceleration_audit(fan,paths)
         self.assertEqual(out["early_restart"]["signal_months"],0)
+        self.assertEqual(out["confirmed_reexpansion"]["signal_months"],0)
 
     def test_requires_previous_month_bull_order(self):
         fan,paths=self.fixture(prior_bull=False)
@@ -57,6 +58,7 @@ class MidcycleReaccelerationTests(unittest.TestCase):
         fan,paths=self.fixture(bottom_current=True)
         out=midcycle_reacceleration_audit(fan,paths)
         self.assertEqual(out["early_restart"]["signal_months"],0)
+        self.assertEqual(out["confirmed_reexpansion"]["signal_months"],0)
 
     def test_overextension_is_flagged_not_silently_discarded(self):
         fan,paths=self.fixture()
