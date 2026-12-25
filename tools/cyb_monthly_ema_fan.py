@@ -322,6 +322,26 @@ def monthly_fan_weekly_gate_audit(daily_rows, lifecycle_audit, historical_cycles
                     "strict_gate_block_or_delay": sum(x["gate_would_delay_or_block"] for x in group),
                 }
 
+    width_threshold_sensitivity = []
+    for threshold in (6, 8, 10, 12, 15, 18):
+        row = {"max_fan_width_pct": threshold}
+        for signal_state in ("bull_watch", "bull_confirmed"):
+            group = [x for x in records if x["signal_state"] == signal_state]
+            row[signal_state] = {
+                "signals": len(group),
+                "pass": sum(x.get("fan_width_pct") is not None and x["fan_width_pct"] <= threshold for x in group),
+                "blocked": sum(x.get("fan_width_pct") is None or x["fan_width_pct"] > threshold for x in group),
+            }
+        for phase in ("major_bull_candidate", "bear_market_rally", "unclassified"):
+            group = [x for x in records if x["retrospective_phase"] == phase and x["signal_state"] == "bull_confirmed"]
+            if group:
+                row[phase + "_confirmed"] = {
+                    "signals": len(group),
+                    "pass": sum(x.get("fan_width_pct") is not None and x["fan_width_pct"] <= threshold for x in group),
+                    "blocked": sum(x.get("fan_width_pct") is None or x["fan_width_pct"] > threshold for x in group),
+                }
+        width_threshold_sensitivity.append(row)
+
     # Explicit anchor cases show the fan context available at their actual causal dates.
     anchors = []
     for day in ("2015-12-31", "2019-03-15", "2019-09-30", "2021-05-28", "2024-10-25", "2024-12-20"):
@@ -336,6 +356,7 @@ def monthly_fan_weekly_gate_audit(daily_rows, lifecycle_audit, historical_cycles
         "strict_gate_pass_count": sum(x["strict_monthly_gate_pass"] for x in records),
         "strict_gate_block_or_delay_count": sum(x["gate_would_delay_or_block"] for x in records),
         "cohort_summary": summary,
+        "fan_width_threshold_sensitivity": width_threshold_sensitivity,
         "anchor_cases": anchors,
         "signal_records": records,
         "limitations": [
@@ -344,7 +365,7 @@ def monthly_fan_weekly_gate_audit(daily_rows, lifecycle_audit, historical_cycles
             "过滤未通过表示延迟或暂缓，不等于永久否决；本版尚未定义重新放行规则。",
             "历史阶段标签仅用于事后分组，禁止参与月线状态或周线信号生成。",
             "研究结果不修改策略A、正式六阶段、仓位阈值或cron。",
-            "扇宽收敛月数和斜率广度为描述性特征，尚未设定过滤阈值。",
+            "扇宽收敛月数和斜率广度为描述性特征；扇宽阈值敏感性仅作样本内对照，不得直接选为正式过滤阈值。",
         ],
         "research_only": True,
     }
