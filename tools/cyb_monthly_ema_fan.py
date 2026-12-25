@@ -854,7 +854,8 @@ def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cy
 
     months = monthly_ema_fan_states(daily_rows)
     enriched = []
-    streaks = {"v_shape": 0, "slow_base": 0, "continuation": 0}\n    slow_watch_age = 0
+    streaks = {"v_shape": 0, "slow_base": 0, "continuation": 0}
+    slow_watch_age = 0
 
     def slope(row, period):
         value = (row.get("ema_slopes_3m_pct") or {}).get(str(period))
