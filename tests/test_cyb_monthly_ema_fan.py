@@ -221,8 +221,7 @@ class MonthlyEmaFanTests(unittest.TestCase):
             self.assertLessEqual(ctx["prior_6m_bear_expansion_months"], 6)
         self.assertEqual(life["compression_context_comparison"]["high"]["episodes"] +
                          life["compression_context_comparison"]["low"]["episodes"],
-                         life["compression_context_comparison"]["high"]["episodes"] +
-                         life["compression_context_comparison"]["low"]["episodes"])
+                         sum(x["state"] == "fan_compression" for x in life["episodes"]))
 
 
 if __name__ == "__main__":
