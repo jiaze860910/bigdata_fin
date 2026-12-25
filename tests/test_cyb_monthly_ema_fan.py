@@ -492,5 +492,27 @@ class MonthlyEmaFanTests(unittest.TestCase):
         self.assertEqual(full["raw_path_activation_matrix"]["continuation_context_months"], 1)
 
 
+    def test_attribution_excludes_pre_analysis_months_from_event_counts(self):
+        rows = [
+            {"date": "2012-12-31", "paths": {
+                "v_shape_recovery": {"status": "candidate"},
+                "slow_base_formation": {"status": "inactive"},
+                "bull_continuation": {"status": "inactive"}}},
+            {"date": "2013-01-31", "paths": {
+                "v_shape_recovery": {"status": "candidate"},
+                "slow_base_formation": {"status": "inactive"},
+                "bull_continuation": {"status": "inactive"}}},
+            {"date": "2013-02-28", "paths": {
+                "v_shape_recovery": {"status": "inactive"},
+                "slow_base_formation": {"status": "inactive"},
+                "bull_continuation": {"status": "inactive"}}},
+        ]
+        audit = monthly_fan_path_attribution_audit(rows, analysis_start="2013-01-01")
+        self.assertEqual(audit["analysis_start"], "2013-01-01")
+        self.assertEqual(audit["event_count"], 1)
+        self.assertEqual(audit["events"][0]["start_date"], "2013-01-31")
+        self.assertEqual(audit["raw_path_activation_matrix"]["v_only_months"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()
