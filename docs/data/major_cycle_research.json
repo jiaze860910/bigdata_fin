@@ -125304,19 +125304,20 @@
         "watch": false,
         "candidate": false,
         "streak_months": 0,
-        "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+        "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
       },
       "slow_base_formation": {
         "status": "watch",
         "watch": true,
         "candidate": false,
         "streak_months": 0,
-        "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+        "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
       },
       "bull_continuation": {
         "status": "inactive",
         "watch": false,
         "candidate": false,
+        "candidate_start_date": null,
         "streak_months": 0,
         "reason": "既有多头排列与扇扩张；不归类为新底部"
       }
@@ -125336,19 +125337,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -125368,19 +125370,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -125400,19 +125403,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -125432,19 +125436,20 @@
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -125464,19 +125469,20 @@
             "watch": true,
             "candidate": true,
             "streak_months": 1,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -125496,19 +125502,20 @@
             "watch": true,
             "candidate": true,
             "streak_months": 2,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "candidate",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2010-11-30",
             "streak_months": 1,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -125524,23 +125531,24 @@
         "price_vs_ema50_pct": null,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 3,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "candidate",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2010-11-30",
             "streak_months": 2,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -125560,19 +125568,20 @@
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -125592,19 +125601,20 @@
             "watch": true,
             "candidate": true,
             "streak_months": 1,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -125624,19 +125634,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -125656,19 +125667,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -125688,19 +125700,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -125720,19 +125733,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -125752,19 +125766,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -125784,19 +125799,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -125816,19 +125832,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -125848,19 +125865,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -125880,19 +125898,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -125912,19 +125931,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -125944,19 +125964,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -125976,19 +125997,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -126008,19 +126030,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -126040,19 +126063,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -126072,19 +126096,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -126104,19 +126129,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -126136,19 +126162,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -126168,19 +126195,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -126200,19 +126228,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -126232,19 +126261,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -126264,19 +126294,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -126296,19 +126327,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -126328,19 +126360,20 @@
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -126360,19 +126393,20 @@
             "watch": true,
             "candidate": true,
             "streak_months": 1,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "candidate",
             "watch": false,
             "candidate": true,
             "streak_months": 1,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -126392,19 +126426,20 @@
             "watch": true,
             "candidate": true,
             "streak_months": 2,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "confirmed",
             "watch": false,
             "candidate": true,
             "streak_months": 2,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -126424,19 +126459,20 @@
             "watch": true,
             "candidate": true,
             "streak_months": 3,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "confirmed",
             "watch": false,
             "candidate": true,
             "streak_months": 3,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -126452,23 +126488,24 @@
         "price_vs_ema50_pct": null,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 4,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
-            "status": "confirmed",
+            "status": "inactive",
             "watch": false,
-            "candidate": true,
-            "streak_months": 4,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "candidate",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2013-05-31",
             "streak_months": 1,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -126484,23 +126521,24 @@
         "price_vs_ema50_pct": null,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 5,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
-            "status": "confirmed",
+            "status": "inactive",
             "watch": false,
-            "candidate": true,
-            "streak_months": 5,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "candidate",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2013-05-31",
             "streak_months": 2,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -126516,23 +126554,24 @@
         "price_vs_ema50_pct": null,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 6,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
-            "status": "confirmed",
+            "status": "inactive",
             "watch": false,
-            "candidate": true,
-            "streak_months": 6,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "confirmed",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2013-05-31",
             "streak_months": 3,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -126548,23 +126587,24 @@
         "price_vs_ema50_pct": null,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 7,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
-            "status": "confirmed",
+            "status": "inactive",
             "watch": false,
-            "candidate": true,
-            "streak_months": 7,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "confirmed",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2013-05-31",
             "streak_months": 4,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -126580,23 +126620,24 @@
         "price_vs_ema50_pct": null,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 8,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
-            "status": "confirmed",
+            "status": "inactive",
             "watch": false,
-            "candidate": true,
-            "streak_months": 8,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "confirmed",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2013-05-31",
             "streak_months": 5,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -126612,23 +126653,24 @@
         "price_vs_ema50_pct": null,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 9,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
-            "status": "confirmed",
+            "status": "inactive",
             "watch": false,
-            "candidate": true,
-            "streak_months": 9,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -126644,23 +126686,24 @@
         "price_vs_ema50_pct": null,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 10,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
-            "status": "confirmed",
+            "status": "inactive",
             "watch": false,
-            "candidate": true,
-            "streak_months": 10,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -126676,23 +126719,24 @@
         "price_vs_ema50_pct": null,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 11,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
-            "status": "confirmed",
+            "status": "inactive",
             "watch": false,
-            "candidate": true,
-            "streak_months": 11,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -126708,23 +126752,24 @@
         "price_vs_ema50_pct": null,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 12,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -126740,23 +126785,24 @@
         "price_vs_ema50_pct": null,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 13,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -126772,23 +126818,24 @@
         "price_vs_ema50_pct": null,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 14,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -126804,23 +126851,24 @@
         "price_vs_ema50_pct": null,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "inactive",
             "watch": false,
-            "candidate": true,
-            "streak_months": 15,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -126836,23 +126884,24 @@
         "price_vs_ema50_pct": null,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "candidate",
             "watch": false,
             "candidate": true,
-            "streak_months": 16,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "streak_months": 1,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -126871,20 +126920,21 @@
             "status": "confirmed",
             "watch": false,
             "candidate": true,
-            "streak_months": 17,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "streak_months": 2,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -126903,20 +126953,21 @@
             "status": "confirmed",
             "watch": true,
             "candidate": true,
-            "streak_months": 18,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "streak_months": 3,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -126932,23 +126983,24 @@
         "price_vs_ema50_pct": 34.177,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 19,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -126964,23 +127016,24 @@
         "price_vs_ema50_pct": 42.617,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 20,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "candidate",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2014-09-30",
             "streak_months": 1,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -126996,23 +127049,24 @@
         "price_vs_ema50_pct": 37.896,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 21,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "candidate",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2014-09-30",
             "streak_months": 2,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -127028,23 +127082,24 @@
         "price_vs_ema50_pct": 40.762,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 22,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "confirmed",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2014-09-30",
             "streak_months": 3,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -127060,23 +127115,24 @@
         "price_vs_ema50_pct": 30.254,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 23,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -127092,23 +127148,24 @@
         "price_vs_ema50_pct": 45.945,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 24,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -127124,23 +127181,24 @@
         "price_vs_ema50_pct": 63.122,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 25,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "candidate",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2015-02-27",
             "streak_months": 1,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -127156,23 +127214,24 @@
         "price_vs_ema50_pct": 90.286,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 26,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "candidate",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2015-02-27",
             "streak_months": 2,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -127188,23 +127247,24 @@
         "price_vs_ema50_pct": 121.347,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 27,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "confirmed",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2015-02-27",
             "streak_months": 3,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -127220,23 +127280,24 @@
         "price_vs_ema50_pct": 156.832,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 28,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "confirmed",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2015-02-27",
             "streak_months": 4,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -127252,23 +127313,24 @@
         "price_vs_ema50_pct": 98.867,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 29,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "confirmed",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2015-02-27",
             "streak_months": 5,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -127284,23 +127346,24 @@
         "price_vs_ema50_pct": 71.533,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 30,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -127320,19 +127383,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -127352,19 +127416,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -127384,19 +127449,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -127412,23 +127478,24 @@
         "price_vs_ema50_pct": 66.542,
         "paths": {
           "v_shape_recovery": {
-            "status": "candidate",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 1,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
-            "status": "candidate",
+            "status": "inactive",
             "watch": false,
-            "candidate": true,
-            "streak_months": 1,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -127444,23 +127511,24 @@
         "price_vs_ema50_pct": 64.662,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 2,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
-            "status": "confirmed",
+            "status": "inactive",
             "watch": false,
-            "candidate": true,
-            "streak_months": 2,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "candidate",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2015-12-31",
             "streak_months": 1,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -127480,19 +127548,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
-            "status": "confirmed",
+            "status": "inactive",
             "watch": false,
-            "candidate": true,
-            "streak_months": 3,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -127512,19 +127581,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -127544,19 +127614,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -127576,19 +127647,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -127608,19 +127680,20 @@
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -127640,19 +127713,20 @@
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -127672,19 +127746,20 @@
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -127704,19 +127779,20 @@
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -127736,19 +127812,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -127768,19 +127845,20 @@
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -127800,19 +127878,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -127832,19 +127911,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -127864,19 +127944,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -127896,19 +127977,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -127928,19 +128010,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -127960,19 +128043,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -127992,19 +128076,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -128024,19 +128109,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -128056,19 +128142,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -128088,19 +128175,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -128120,19 +128208,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -128152,19 +128241,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -128184,19 +128274,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -128216,19 +128307,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -128248,19 +128340,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -128280,19 +128373,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -128312,19 +128406,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -128344,19 +128439,20 @@
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -128376,19 +128472,20 @@
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -128408,19 +128505,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -128440,19 +128538,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -128472,19 +128571,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -128504,19 +128604,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -128536,19 +128637,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -128568,19 +128670,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -128600,19 +128703,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -128632,19 +128736,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -128664,19 +128769,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -128696,19 +128802,20 @@
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -128728,19 +128835,20 @@
             "watch": true,
             "candidate": true,
             "streak_months": 1,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "candidate",
             "watch": false,
             "candidate": true,
             "streak_months": 1,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -128760,19 +128868,20 @@
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "confirmed",
             "watch": false,
             "candidate": true,
             "streak_months": 2,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -128792,19 +128901,20 @@
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -128824,19 +128934,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -128856,19 +128967,20 @@
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -128888,19 +129000,20 @@
             "watch": true,
             "candidate": true,
             "streak_months": 1,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "candidate",
             "watch": false,
             "candidate": true,
             "streak_months": 1,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -128920,19 +129033,20 @@
             "watch": true,
             "candidate": true,
             "streak_months": 2,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "confirmed",
             "watch": false,
             "candidate": true,
             "streak_months": 2,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -128952,19 +129066,20 @@
             "watch": true,
             "candidate": true,
             "streak_months": 3,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "confirmed",
             "watch": false,
             "candidate": true,
             "streak_months": 3,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -128984,19 +129099,20 @@
             "watch": true,
             "candidate": true,
             "streak_months": 4,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "confirmed",
             "watch": false,
             "candidate": true,
             "streak_months": 4,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -129016,19 +129132,20 @@
             "watch": true,
             "candidate": true,
             "streak_months": 5,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "confirmed",
             "watch": false,
             "candidate": true,
             "streak_months": 5,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "candidate",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2020-01-23",
             "streak_months": 1,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -129044,23 +129161,24 @@
         "price_vs_ema50_pct": 22.03,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 6,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
-            "status": "confirmed",
+            "status": "inactive",
             "watch": false,
-            "candidate": true,
-            "streak_months": 6,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "candidate",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2020-01-23",
             "streak_months": 2,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -129076,23 +129194,24 @@
         "price_vs_ema50_pct": 9.827,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 7,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
-            "status": "confirmed",
+            "status": "inactive",
             "watch": false,
-            "candidate": true,
-            "streak_months": 7,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -129108,23 +129227,24 @@
         "price_vs_ema50_pct": 20.404,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 8,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
-            "status": "confirmed",
+            "status": "inactive",
             "watch": false,
-            "candidate": true,
-            "streak_months": 8,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -129140,23 +129260,24 @@
         "price_vs_ema50_pct": 20.396,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 9,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
-            "status": "confirmed",
+            "status": "inactive",
             "watch": false,
-            "candidate": true,
-            "streak_months": 9,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "candidate",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2020-05-29",
             "streak_months": 1,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -129172,23 +129293,24 @@
         "price_vs_ema50_pct": 38.47,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 10,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
-            "status": "confirmed",
+            "status": "inactive",
             "watch": false,
-            "candidate": true,
-            "streak_months": 10,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "candidate",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2020-05-29",
             "streak_months": 2,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -129204,23 +129326,24 @@
         "price_vs_ema50_pct": 55.181,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 11,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "confirmed",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2020-05-29",
             "streak_months": 3,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -129236,23 +129359,24 @@
         "price_vs_ema50_pct": 48.461,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 12,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "confirmed",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2020-05-29",
             "streak_months": 4,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -129268,23 +129392,24 @@
         "price_vs_ema50_pct": 37.936,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 13,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -129300,23 +129425,24 @@
         "price_vs_ema50_pct": 39.96,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 14,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -129332,23 +129458,24 @@
         "price_vs_ema50_pct": 36.623,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 15,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -129364,23 +129491,24 @@
         "price_vs_ema50_pct": 50.788,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 16,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -129396,23 +129524,24 @@
         "price_vs_ema50_pct": 55.454,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 17,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "candidate",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2021-01-29",
             "streak_months": 1,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -129428,23 +129557,24 @@
         "price_vs_ema50_pct": 42.286,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 18,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -129460,23 +129590,24 @@
         "price_vs_ema50_pct": 32.88,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 19,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -129492,23 +129623,24 @@
         "price_vs_ema50_pct": 46.113,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 20,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -129524,23 +129656,24 @@
         "price_vs_ema50_pct": 53.017,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 21,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "candidate",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2021-05-31",
             "streak_months": 1,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -129556,23 +129689,24 @@
         "price_vs_ema50_pct": 57.047,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 22,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "candidate",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2021-05-31",
             "streak_months": 2,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -129588,23 +129722,24 @@
         "price_vs_ema50_pct": 52.073,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 23,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -129620,23 +129755,24 @@
         "price_vs_ema50_pct": 39.774,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 24,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -129652,23 +129788,24 @@
         "price_vs_ema50_pct": 38.863,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 25,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -129684,23 +129821,24 @@
         "price_vs_ema50_pct": 41.001,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 26,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -129716,23 +129854,24 @@
         "price_vs_ema50_pct": 44.432,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 27,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -129748,23 +129887,24 @@
         "price_vs_ema50_pct": 35.308,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 28,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -129784,19 +129924,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -129816,19 +129957,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -129848,19 +129990,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -129880,19 +130023,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -129912,19 +130056,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -129944,19 +130089,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -129976,19 +130122,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -130008,19 +130155,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -130040,19 +130188,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -130072,19 +130221,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -130104,19 +130254,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -130136,19 +130287,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -130168,19 +130320,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -130200,19 +130353,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -130232,19 +130386,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -130264,19 +130419,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -130296,19 +130452,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -130328,19 +130485,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -130360,19 +130518,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -130392,19 +130551,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -130424,19 +130584,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -130456,19 +130617,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -130488,19 +130650,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -130520,19 +130683,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -130552,19 +130716,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -130584,19 +130749,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -130616,19 +130782,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -130648,19 +130815,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -130680,19 +130848,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -130712,19 +130881,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -130744,19 +130914,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -130776,19 +130947,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -130808,19 +130980,20 @@
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -130840,19 +131013,20 @@
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -130872,19 +131046,20 @@
             "watch": true,
             "candidate": true,
             "streak_months": 1,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "candidate",
             "watch": false,
             "candidate": true,
             "streak_months": 1,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -130904,19 +131079,20 @@
             "watch": true,
             "candidate": true,
             "streak_months": 2,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "confirmed",
             "watch": false,
             "candidate": true,
             "streak_months": 2,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -130936,19 +131112,20 @@
             "watch": true,
             "candidate": true,
             "streak_months": 3,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "confirmed",
             "watch": false,
             "candidate": true,
             "streak_months": 3,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -130968,19 +131145,20 @@
             "watch": true,
             "candidate": true,
             "streak_months": 4,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "confirmed",
             "watch": false,
             "candidate": true,
             "streak_months": 4,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -131000,19 +131178,20 @@
             "watch": true,
             "candidate": true,
             "streak_months": 5,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "confirmed",
             "watch": false,
             "candidate": true,
             "streak_months": 5,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -131032,19 +131211,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "confirmed",
             "watch": false,
             "candidate": true,
             "streak_months": 6,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -131064,19 +131244,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -131096,19 +131277,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -131128,19 +131310,20 @@
             "watch": true,
             "candidate": true,
             "streak_months": 1,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "candidate",
             "watch": false,
             "candidate": true,
             "streak_months": 1,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -131156,23 +131339,24 @@
         "price_vs_ema50_pct": 31.719,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 2,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
-            "status": "confirmed",
+            "status": "inactive",
             "watch": false,
-            "candidate": true,
-            "streak_months": 2,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "candidate",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2025-08-29",
             "streak_months": 1,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -131188,23 +131372,24 @@
         "price_vs_ema50_pct": 44.878,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 3,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
-            "status": "confirmed",
+            "status": "inactive",
             "watch": false,
-            "candidate": true,
-            "streak_months": 3,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "candidate",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2025-08-29",
             "streak_months": 2,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -131220,23 +131405,24 @@
         "price_vs_ema50_pct": 40.269,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 4,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
-            "status": "confirmed",
+            "status": "inactive",
             "watch": false,
-            "candidate": true,
-            "streak_months": 4,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "confirmed",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2025-08-29",
             "streak_months": 3,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -131252,23 +131438,24 @@
         "price_vs_ema50_pct": 32.546,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 5,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
-            "status": "confirmed",
+            "status": "inactive",
             "watch": false,
-            "candidate": true,
-            "streak_months": 5,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -131284,23 +131471,24 @@
         "price_vs_ema50_pct": 36.985,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 6,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
-            "status": "confirmed",
+            "status": "inactive",
             "watch": false,
-            "candidate": true,
-            "streak_months": 6,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -131316,23 +131504,24 @@
         "price_vs_ema50_pct": 40.729,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 7,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
-            "status": "confirmed",
+            "status": "inactive",
             "watch": false,
-            "candidate": true,
-            "streak_months": 7,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -131348,23 +131537,24 @@
         "price_vs_ema50_pct": 37.105,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 8,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
-            "status": "confirmed",
+            "status": "inactive",
             "watch": false,
-            "candidate": true,
-            "streak_months": 8,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -131380,23 +131570,24 @@
         "price_vs_ema50_pct": 30.282,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 9,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
-            "status": "confirmed",
+            "status": "inactive",
             "watch": false,
-            "candidate": true,
-            "streak_months": 9,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -131412,23 +131603,24 @@
         "price_vs_ema50_pct": 47.5,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 10,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
-            "status": "confirmed",
+            "status": "inactive",
             "watch": false,
-            "candidate": true,
-            "streak_months": 10,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -131444,23 +131636,24 @@
         "price_vs_ema50_pct": 58.129,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 11,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
-            "status": "confirmed",
+            "status": "inactive",
             "watch": false,
-            "candidate": true,
-            "streak_months": 11,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "candidate",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2026-05-29",
             "streak_months": 1,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -131476,23 +131669,24 @@
         "price_vs_ema50_pct": 65.516,
         "paths": {
           "v_shape_recovery": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "streak_months": 12,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "candidate": false,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "candidate",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2026-05-29",
             "streak_months": 2,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -131512,19 +131706,20 @@
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -131544,19 +131739,20 @@
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -131576,19 +131772,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -131608,19 +131805,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -131640,19 +131838,20 @@
             "watch": false,
             "candidate": false,
             "streak_months": 0,
-            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
           "slow_base_formation": {
             "status": "watch",
             "watch": true,
             "candidate": false,
             "streak_months": 0,
-            "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "既有多头排列与扇扩张；不归类为新底部"
           }
@@ -131689,8 +131888,8 @@
         "phase": "major_bull_candidate",
         "monthly_context_date": "2013-12-31",
         "path_status": {
-          "v_shape_recovery": "confirmed",
-          "slow_base_formation": "confirmed",
+          "v_shape_recovery": "watch",
+          "slow_base_formation": "inactive",
           "bull_continuation": "watch"
         }
       },
@@ -131700,7 +131899,7 @@
         "phase": "major_bull_candidate",
         "monthly_context_date": "2014-08-29",
         "path_status": {
-          "v_shape_recovery": "confirmed",
+          "v_shape_recovery": "watch",
           "slow_base_formation": "inactive",
           "bull_continuation": "watch"
         }
@@ -131711,7 +131910,7 @@
         "phase": "major_bull_candidate",
         "monthly_context_date": "2014-09-30",
         "path_status": {
-          "v_shape_recovery": "confirmed",
+          "v_shape_recovery": "watch",
           "slow_base_formation": "inactive",
           "bull_continuation": "candidate"
         }
@@ -131722,8 +131921,8 @@
         "phase": "bear_market_rally",
         "monthly_context_date": "2015-12-31",
         "path_status": {
-          "v_shape_recovery": "confirmed",
-          "slow_base_formation": "confirmed",
+          "v_shape_recovery": "watch",
+          "slow_base_formation": "inactive",
           "bull_continuation": "candidate"
         }
       },
@@ -131766,7 +131965,7 @@
         "phase": "major_bull_candidate",
         "monthly_context_date": "2021-04-30",
         "path_status": {
-          "v_shape_recovery": "confirmed",
+          "v_shape_recovery": "watch",
           "slow_base_formation": "inactive",
           "bull_continuation": "watch"
         }
@@ -131777,7 +131976,7 @@
         "phase": "unclassified",
         "monthly_context_date": "2021-10-29",
         "path_status": {
-          "v_shape_recovery": "confirmed",
+          "v_shape_recovery": "watch",
           "slow_base_formation": "inactive",
           "bull_continuation": "watch"
         }
@@ -131832,8 +132031,8 @@
         "phase": "major_bull_candidate",
         "monthly_context_date": "2025-08-29",
         "path_status": {
-          "v_shape_recovery": "confirmed",
-          "slow_base_formation": "confirmed",
+          "v_shape_recovery": "watch",
+          "slow_base_formation": "inactive",
           "bull_continuation": "candidate"
         }
       },
@@ -131843,8 +132042,8 @@
         "phase": "major_bull_candidate",
         "monthly_context_date": "2026-03-31",
         "path_status": {
-          "v_shape_recovery": "confirmed",
-          "slow_base_formation": "confirmed",
+          "v_shape_recovery": "watch",
+          "slow_base_formation": "inactive",
           "bull_continuation": "watch"
         }
       }
@@ -131854,100 +132053,220 @@
         "date": "2013-03-22",
         "monthly_context_date": "2013-02-28",
         "phase": "major_bull_candidate",
-        "path_status": {
-          "v_shape_recovery": "candidate",
-          "slow_base_formation": "candidate",
-          "bull_continuation": "inactive"
+        "paths": {
+          "v_shape_recovery": {
+            "status": "candidate",
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
+          },
+          "slow_base_formation": {
+            "status": "candidate",
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
+          },
+          "bull_continuation": {
+            "status": "inactive",
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
+          }
         }
       },
       {
         "date": "2014-01-10",
         "monthly_context_date": "2013-12-31",
         "phase": "major_bull_candidate",
-        "path_status": {
-          "v_shape_recovery": "confirmed",
-          "slow_base_formation": "confirmed",
-          "bull_continuation": "watch"
+        "paths": {
+          "v_shape_recovery": {
+            "status": "watch",
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
+          },
+          "slow_base_formation": {
+            "status": "inactive",
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
+          },
+          "bull_continuation": {
+            "status": "watch",
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
+          }
         }
       },
       {
         "date": "2014-10-17",
         "monthly_context_date": "2014-09-30",
         "phase": "major_bull_candidate",
-        "path_status": {
-          "v_shape_recovery": "confirmed",
-          "slow_base_formation": "inactive",
-          "bull_continuation": "candidate"
+        "paths": {
+          "v_shape_recovery": {
+            "status": "watch",
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
+          },
+          "slow_base_formation": {
+            "status": "inactive",
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
+          },
+          "bull_continuation": {
+            "status": "candidate",
+            "candidate_start_date": "2014-09-30",
+            "lead_days_to_weekly_confirmation": 17
+          }
         }
       },
       {
         "date": "2019-09-30",
         "monthly_context_date": "2019-09-30",
         "phase": "major_bull_candidate",
-        "path_status": {
-          "v_shape_recovery": "candidate",
-          "slow_base_formation": "candidate",
-          "bull_continuation": "inactive"
+        "paths": {
+          "v_shape_recovery": {
+            "status": "candidate",
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
+          },
+          "slow_base_formation": {
+            "status": "candidate",
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
+          },
+          "bull_continuation": {
+            "status": "inactive",
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
+          }
         }
       },
       {
         "date": "2021-05-28",
         "monthly_context_date": "2021-04-30",
         "phase": "major_bull_candidate",
-        "path_status": {
-          "v_shape_recovery": "confirmed",
-          "slow_base_formation": "inactive",
-          "bull_continuation": "watch"
+        "paths": {
+          "v_shape_recovery": {
+            "status": "watch",
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
+          },
+          "slow_base_formation": {
+            "status": "inactive",
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
+          },
+          "bull_continuation": {
+            "status": "watch",
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
+          }
         }
       },
       {
         "date": "2021-11-12",
         "monthly_context_date": "2021-10-29",
         "phase": "unclassified",
-        "path_status": {
-          "v_shape_recovery": "confirmed",
-          "slow_base_formation": "inactive",
-          "bull_continuation": "watch"
+        "paths": {
+          "v_shape_recovery": {
+            "status": "watch",
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
+          },
+          "slow_base_formation": {
+            "status": "inactive",
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
+          },
+          "bull_continuation": {
+            "status": "watch",
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
+          }
         }
       },
       {
         "date": "2024-12-20",
         "monthly_context_date": "2024-11-29",
         "phase": "major_bull_candidate",
-        "path_status": {
-          "v_shape_recovery": "candidate",
-          "slow_base_formation": "candidate",
-          "bull_continuation": "inactive"
+        "paths": {
+          "v_shape_recovery": {
+            "status": "candidate",
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
+          },
+          "slow_base_formation": {
+            "status": "candidate",
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
+          },
+          "bull_continuation": {
+            "status": "inactive",
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
+          }
         }
       },
       {
         "date": "2025-02-21",
         "monthly_context_date": "2025-01-27",
         "phase": "major_bull_candidate",
-        "path_status": {
-          "v_shape_recovery": "confirmed",
-          "slow_base_formation": "confirmed",
-          "bull_continuation": "inactive"
+        "paths": {
+          "v_shape_recovery": {
+            "status": "confirmed",
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
+          },
+          "slow_base_formation": {
+            "status": "confirmed",
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
+          },
+          "bull_continuation": {
+            "status": "inactive",
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
+          }
         }
       },
       {
         "date": "2025-09-12",
         "monthly_context_date": "2025-08-29",
         "phase": "major_bull_candidate",
-        "path_status": {
-          "v_shape_recovery": "confirmed",
-          "slow_base_formation": "confirmed",
-          "bull_continuation": "candidate"
+        "paths": {
+          "v_shape_recovery": {
+            "status": "watch",
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
+          },
+          "slow_base_formation": {
+            "status": "inactive",
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
+          },
+          "bull_continuation": {
+            "status": "candidate",
+            "candidate_start_date": "2025-08-29",
+            "lead_days_to_weekly_confirmation": 14
+          }
         }
       },
       {
         "date": "2026-04-24",
         "monthly_context_date": "2026-03-31",
         "phase": "major_bull_candidate",
-        "path_status": {
-          "v_shape_recovery": "confirmed",
-          "slow_base_formation": "confirmed",
-          "bull_continuation": "watch"
+        "paths": {
+          "v_shape_recovery": {
+            "status": "watch",
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
+          },
+          "slow_base_formation": {
+            "status": "inactive",
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
+          },
+          "bull_continuation": {
+            "status": "watch",
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
+          }
         }
       }
     ],
@@ -131959,25 +132278,25 @@
           "v_shape_recovery": {
             "major_bull_candidate": {
               "events": 8,
-              "candidate_or_confirmed": 7
+              "candidate_or_confirmed": 3
             },
             "bear_market_rally": {
               "events": 3,
-              "candidate_or_confirmed": 1
+              "candidate_or_confirmed": 0
             },
             "unclassified": {
               "events": 2,
-              "candidate_or_confirmed": 1
+              "candidate_or_confirmed": 0
             }
           },
           "slow_base_formation": {
             "major_bull_candidate": {
               "events": 8,
-              "candidate_or_confirmed": 5
+              "candidate_or_confirmed": 3
             },
             "bear_market_rally": {
               "events": 3,
-              "candidate_or_confirmed": 1
+              "candidate_or_confirmed": 0
             },
             "unclassified": {
               "events": 2,
@@ -132007,11 +132326,11 @@
           "v_shape_recovery": {
             "major_bull_candidate": {
               "events": 8,
-              "candidate_or_confirmed": 7
+              "candidate_or_confirmed": 3
             },
             "bear_market_rally": {
               "events": 3,
-              "candidate_or_confirmed": 1
+              "candidate_or_confirmed": 0
             },
             "unclassified": {
               "events": 1,
@@ -132021,11 +132340,11 @@
           "slow_base_formation": {
             "major_bull_candidate": {
               "events": 8,
-              "candidate_or_confirmed": 5
+              "candidate_or_confirmed": 3
             },
             "bear_market_rally": {
               "events": 3,
-              "candidate_or_confirmed": 1
+              "candidate_or_confirmed": 0
             },
             "unclassified": {
               "events": 1,
@@ -132055,11 +132374,11 @@
           "v_shape_recovery": {
             "major_bull_candidate": {
               "events": 7,
-              "candidate_or_confirmed": 6
+              "candidate_or_confirmed": 2
             },
             "bear_market_rally": {
               "events": 2,
-              "candidate_or_confirmed": 1
+              "candidate_or_confirmed": 0
             },
             "unclassified": {
               "events": 1,
@@ -132069,11 +132388,11 @@
           "slow_base_formation": {
             "major_bull_candidate": {
               "events": 7,
-              "candidate_or_confirmed": 4
+              "candidate_or_confirmed": 2
             },
             "bear_market_rally": {
               "events": 2,
-              "candidate_or_confirmed": 1
+              "candidate_or_confirmed": 0
             },
             "unclassified": {
               "events": 1,
@@ -132097,7 +132416,7 @@
         }
       }
     ],
-    "method": "三条路径分别逐完整自然月因果回放：V形恢复不要求先压缩；慢速底部要求空头背景与扇收敛/压缩但不要求EMA50转正；多头延续单独标记且不认作新底部。共同终点为既有严格周线bull_confirmed。历史标签只作事后分组。",
+    "method": "三条路径分别逐完整自然月因果回放：V形恢复不要求先压缩，但EMA20三月斜率超过5%暂缓为后段反弹；慢速底部要求空头背景与扇收敛/压缩后保留12个月观察窗口，EMA20三月斜率0—5%，不要求EMA50转正；多头延续单独标记且不认作新底部。共同终点为既有严格周线bull_confirmed，并报告月线候选到周线确认的时间差。历史标签只作事后分组。",
     "limitations": [
       "状态门槛为研究参数，尚未校准或冻结。",
       "月线样本和周线信号高度相关；去重窗口会改变事件数。",
