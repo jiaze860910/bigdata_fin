@@ -1499,7 +1499,7 @@ def monthly_fan_joint_error_audit(monthly_path_states, weekly_signals, historica
             "within_12m": sum(x["bottom_path_onset_within_12m"] for x in trough_coverage)
         },
         "weekly_signal_bottom_path_coverage": {
-            "total_signals": len(signal_rows), "by_retrospective_phase": signal_summary,
+            "total_signals": len(signal_rows), "by_retrospective_phase": signal_summary, "events": signal_rows,
             "uncovered_major_bull_signals": signal_summary.get("major_bull_candidate", {}).get("not_covered_by_bottom_paths", 0)
         },
         "method": "先独立生成每条月线候选启动日期，再事后附加多数阈值周期标签；候选落入熊市反弹区间作为潜在误报压力，落入未分类区间保持未知。以事后大级别上涨候选谷底为参照，统计3/6/12个月内是否出现V形或慢底候选；另统计因果周线bull_watch/bull_confirmed信号当月是否被任一底部路径覆盖。多头延续单列，不算底部覆盖。",
