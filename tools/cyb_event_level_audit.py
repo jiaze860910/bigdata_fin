@@ -348,7 +348,7 @@ def bottom_candidate_lifecycle_audit(monthly_path_states, weekly_signals,
             row = months[i]
             ema20 = row.get("ema20_slope_3m_pct")
             price50 = row.get("price_vs_ema50_pct")
-            bad = (int(row.get("ema_negative_slope_count") or 0) >= int(min_negative_slope_count) and
+            bad = (int(row.get("ema_negative_slope_count") or 0) >= 5 and
                    ema20 is not None and float(ema20) < 0 and
                    price50 is not None and float(price50) < 0)
             run = run + 1 if bad else 0
