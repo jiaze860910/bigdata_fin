@@ -138201,6 +138201,159 @@
             "continuation_active": 1
           }
         },
+        "events": [
+          {
+            "date": "2013-02-01",
+            "phase": "major_bull_candidate",
+            "monthly_context_date": "2013-01-31",
+            "bottom_paths_active": [],
+            "bottom_path_coverage": false,
+            "continuation_active": false
+          },
+          {
+            "date": "2013-03-22",
+            "phase": "major_bull_candidate",
+            "monthly_context_date": "2013-02-28",
+            "bottom_paths_active": [
+              "v_shape_recovery",
+              "slow_base_formation"
+            ],
+            "bottom_path_coverage": true,
+            "continuation_active": false
+          },
+          {
+            "date": "2014-01-10",
+            "phase": "major_bull_candidate",
+            "monthly_context_date": "2013-12-31",
+            "bottom_paths_active": [],
+            "bottom_path_coverage": false,
+            "continuation_active": true
+          },
+          {
+            "date": "2014-09-05",
+            "phase": "major_bull_candidate",
+            "monthly_context_date": "2014-08-29",
+            "bottom_paths_active": [],
+            "bottom_path_coverage": false,
+            "continuation_active": true
+          },
+          {
+            "date": "2014-10-17",
+            "phase": "major_bull_candidate",
+            "monthly_context_date": "2014-09-30",
+            "bottom_paths_active": [],
+            "bottom_path_coverage": false,
+            "continuation_active": true
+          },
+          {
+            "date": "2015-12-31",
+            "phase": "bear_market_rally",
+            "monthly_context_date": "2015-12-31",
+            "bottom_paths_active": [],
+            "bottom_path_coverage": false,
+            "continuation_active": true
+          },
+          {
+            "date": "2016-07-08",
+            "phase": "bear_market_rally",
+            "monthly_context_date": "2016-06-30",
+            "bottom_paths_active": [],
+            "bottom_path_coverage": false,
+            "continuation_active": false
+          },
+          {
+            "date": "2018-05-04",
+            "phase": "bear_market_rally",
+            "monthly_context_date": "2018-04-27",
+            "bottom_paths_active": [],
+            "bottom_path_coverage": false,
+            "continuation_active": false
+          },
+          {
+            "date": "2019-09-30",
+            "phase": "major_bull_candidate",
+            "monthly_context_date": "2019-09-30",
+            "bottom_paths_active": [
+              "v_shape_recovery",
+              "slow_base_formation"
+            ],
+            "bottom_path_coverage": true,
+            "continuation_active": false
+          },
+          {
+            "date": "2021-05-28",
+            "phase": "major_bull_candidate",
+            "monthly_context_date": "2021-04-30",
+            "bottom_paths_active": [],
+            "bottom_path_coverage": false,
+            "continuation_active": true
+          },
+          {
+            "date": "2021-11-12",
+            "phase": "unclassified",
+            "monthly_context_date": "2021-10-29",
+            "bottom_paths_active": [],
+            "bottom_path_coverage": false,
+            "continuation_active": true
+          },
+          {
+            "date": "2023-03-03",
+            "phase": "unclassified",
+            "monthly_context_date": "2023-02-28",
+            "bottom_paths_active": [],
+            "bottom_path_coverage": false,
+            "continuation_active": false
+          },
+          {
+            "date": "2024-12-20",
+            "phase": "major_bull_candidate",
+            "monthly_context_date": "2024-11-29",
+            "bottom_paths_active": [
+              "v_shape_recovery",
+              "slow_base_formation"
+            ],
+            "bottom_path_coverage": true,
+            "continuation_active": false
+          },
+          {
+            "date": "2025-02-21",
+            "phase": "major_bull_candidate",
+            "monthly_context_date": "2025-01-27",
+            "bottom_paths_active": [
+              "v_shape_recovery",
+              "slow_base_formation"
+            ],
+            "bottom_path_coverage": true,
+            "continuation_active": false
+          },
+          {
+            "date": "2025-08-08",
+            "phase": "major_bull_candidate",
+            "monthly_context_date": "2025-07-31",
+            "bottom_paths_active": [
+              "v_shape_recovery",
+              "slow_base_formation"
+            ],
+            "bottom_path_coverage": true,
+            "continuation_active": false
+          },
+          {
+            "date": "2025-09-12",
+            "phase": "major_bull_candidate",
+            "monthly_context_date": "2025-08-29",
+            "bottom_paths_active": [],
+            "bottom_path_coverage": false,
+            "continuation_active": true
+          },
+          {
+            "date": "2026-04-24",
+            "phase": "major_bull_candidate",
+            "monthly_context_date": "2026-03-31",
+            "bottom_paths_active": [],
+            "bottom_path_coverage": false,
+            "continuation_active": true
+          }
+        ],
         "uncovered_major_bull_signals": 7
       },
       "method": "先独立生成每条月线候选启动日期，再事后附加多数阈值周期标签；候选落入熊市反弹区间作为潜在误报压力，落入未分类区间保持未知。以事后大级别上涨候选谷底为参照，统计3/6/12个月内是否出现V形或慢底候选；另统计因果周线bull_watch/bull_confirmed信号当月是否被任一底部路径覆盖。多头延续单列，不算底部覆盖。",
