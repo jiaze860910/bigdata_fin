@@ -292,7 +292,7 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <div id="lifePhaseRows" class="muted">读取中…</div>
 <div class="advice-note" id="lifeAuditMethod">生命周期审计口径加载中…</div>
 <h3 style="font-size:15px;margin:20px 0 8px">月线EMA均线扇｜空头发散 → 空头收敛 → 均线压缩 → 多头转向</h3>
-<p class="section-intro">V1.2.4研究实验。使用EMA3/5/8/10/12/15/20作为短中期均线扇，EMA50作长期背景；只使用完整月线，未收盘自然月不进入状态判断。</p>
+<p class="section-intro">V1.2.5研究实验。使用EMA3/5/8/10/12/15/20作为短中期均线扇，EMA50作长期背景；只使用完整月线，未收盘自然月不进入状态判断。</p>
 <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0">
  <div class="card"><div class="label">最新完整月线</div><div class="value" id="fanLatestMonth">—</div></div>
  <div class="card"><div class="label">月线EMA扇状态</div><div class="value" id="fanLatestState">—</div></div>
@@ -777,5 +777,15 @@ fetch('data/major_cycle_research.json').then(r=>{if(!r.ok)throw new Error('研�
  const pe=document.getElementById('fanPhaseRows');
  if(pe)pe.innerHTML=phases.map(p=>'<div class="kv"><span><b>'+(p.cycle_type==='major_bull_candidate'?'大级别上涨候选':(p.cycle_type==='bear_market_rally'?'熊市反弹候选':'未决波段'))+'</b><br><span class="muted">'+p.start_date+' → '+p.peak_date+'｜涨幅区间 '+(p.rise_pct_range||[]).join('～')+'%</span><br><span class="muted">首次空头收敛：'+(p.first_bear_contraction_date||'无')+'｜首次均线压缩：'+(p.first_fan_compression_date||'无')+'｜扇宽骤缩：'+(p.first_fan_convergence_date||'无')+'｜首次多头扇：'+(p.first_bull_fan_date||'无')+'</span></span><b>'+p.monthly_observations+'个月</b></div>').join('')||'暂无可比历史阶段';
  put('fanMethod','计算口径：'+a.method+'。状态不是交易信号。特别注意：熊市反弹也可能触发短期均线收敛，只有历史对照与因果回放通过后才考虑加入周期过滤。');
+ const g=report.monthly_fan_weekly_gate_audit||{};
+ const sum=g.cohort_summary||{};
+ const ge=document.getElementById('fanPhaseRows');
+ if(ge){
+  const rows=Object.entries(sum).map(([k,v])=>'<div class="kv"><span>'+k.replace(':','｜')+'</span><b>'+v.strict_gate_pass+'/'+v.signals+'通过</b></div>').join('');
+  ge.innerHTML=(ge.innerHTML||'')+'<h4>周线信号 × 月线背景过滤</h4><div class="kv"><span>因果周线候选/确认信号</span><b>'+ (g.weekly_bull_signal_count??'—') +'</b></div><div class="kv"><span>严格月线门槛通过</span><b>'+ (g.strict_gate_pass_count??'—') +'</b></div><div class="kv"><span>暂缓/延迟</span><b>'+ (g.strict_gate_block_or_delay_count??'—') +'</b></div>'+rows;
+ }
+ const anchorEl=document.getElementById('fanMethod');
+ if(anchorEl)anchorEl.textContent+=' 联合验收：'+(g.method||'月线过滤数据待更新')+'；该门槛仅作研究对照，不是正式交易规则。';
+
 }).catch(e=>['fanLatestMonth','fanLatestState','fanMonthCount','fanSpread','fanSlope','fanVs50','fanStateCounts','fanPhaseRows','fanMethod'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='月线EMA扇数据暂不可用：'+e.message;}));
 </script></body></html>
