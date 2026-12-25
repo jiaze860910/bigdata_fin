@@ -101,5 +101,23 @@ class MonthlyEmaFanTests(unittest.TestCase):
         self.assertNotEqual(a["signal_records"][0]["retrospective_phase"], b["signal_records"][0]["retrospective_phase"])
 
 
+    def test_bear_rally_aftermath_is_grouped_until_next_trough(self):
+        rows = []
+        value = 1000.0
+        for month in range(1, 85):
+            value *= 1.01
+            rows.append((date(2020 + (month - 1) // 12, (month - 1) % 12 + 1, 28), value))
+        lifecycle = {"causal_state_machine": {"episodes": [
+            {"state": "bull_watch", "start_date": "2023-04-07", "lifecycle_stage": "early_bull_recovery_watch"}
+        ]}}
+        labels = {"cycles": [{
+            "cycle_type": "bear_market_rally", "start_trough_date": "2022-01-28",
+            "peak_date": "2023-03-31", "end_trough_dates": ["2023-12-29"],
+            "threshold_support_count": 5, "duration_weeks_range": [20, 20]
+        }]}
+        audit = monthly_fan_weekly_gate_audit(rows, lifecycle, labels)
+        self.assertEqual(audit["signal_records"][0]["retrospective_phase"], "bear_market_rally")
+
+
 if __name__ == "__main__":
     unittest.main()
