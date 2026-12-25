@@ -22,6 +22,7 @@ from cyb_monthly_ema_fan import monthly_ema_fan_audit, monthly_fan_weekly_gate_a
 from cyb_event_level_audit import event_level_recovery_audit, bottom_candidate_precondition_audit, bottom_candidate_lifecycle_audit, bottom_candidate_exit_classification_audit, bottom_candidate_exit_robustness_audit
 from cyb_weekly_monthly_cross_layer import weekly_monthly_cross_layer_audit
 from cyb_cross_layer_oos import chronological_cross_layer_validation
+from cyb_leave_one_cycle_out import leave_one_cycle_out_validation
 
 DEFAULT_CSV = Path("real_data/01_指数数据/cyb_index_daily.csv")
 DEFAULT_OUTPUT = Path("research/cyb_major_cycle_research.json")
@@ -2765,10 +2766,11 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         confirmation_quality, horizons=(13, 26, 52), dedup_windows=(13, 26, 39),
         analysis_start=START_DATE.isoformat())
     cross_layer_oos = chronological_cross_layer_validation(weekly_monthly_cross_layer, confirmation_quality)
+    leave_one_cycle_out = leave_one_cycle_out_validation(cross_layer_oos, label_audit)
     trough_coverage = historical_trough_coverage_audit(bottom_formation["weekly_states"], daily_ohlc if daily_ohlc is not None else [(d, close, close, close) for d, close in rows], bear_audit)
     return {
         "model": "创业板完整大周期研究版",
-        "version": "1.4.7",
+        "version": "1.4.8",
         "data_start": rows[0][0].isoformat(),
         "analysis_start": START_DATE.isoformat(),
         "data_end": rows[-1][0].isoformat(),
@@ -2816,6 +2818,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         "confirmation_quality_audit": confirmation_quality,
         "weekly_monthly_cross_layer_audit": weekly_monthly_cross_layer,
         "cross_layer_chronological_oos_audit": cross_layer_oos,
+        "cross_layer_leave_one_cycle_out_audit": leave_one_cycle_out,
         "historical_trough_coverage_audit": trough_coverage,
         "walk_forward": {
             "method": "周MA20/40/60结构、MA20/40四周斜率；熊市预警需连续3周收盘低于MA20且MA20下行；牛市确认需连续3周收盘>MA20>MA40>MA60且MA20/40均上行。",
@@ -2832,7 +2835,8 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
             "历史起点为2013-01-01，计算均线时允许使用2013年前前置行情。",
             "本研究脚本不导入、不修改策略A、正式周期引擎、六阶段或定时任务。",
             "V1.4.6周线×月线跨层审计为研究对照，不改变任何正式状态、仓位或定时规则。",
-            "V1.4.7时间顺序样本外审计只使用确认日前已成熟的历史52周结果形成比较线；过度延伸阈值仅为研究探针。"
+            "V1.4.7时间顺序样本外审计只使用确认日前已成熟的历史52周结果形成比较线；过度延伸阈值仅为研究探针。",
+            "V1.4.8留一周期验证按事后大周期锚点整组留出；周期标签仅用于分组，不作为实时特征或正式规则。"
         ]
     }
 
