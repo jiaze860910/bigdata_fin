@@ -2722,6 +2722,8 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         rows, lifecycle_audit, label_audit)
     monthly_fan_combined = monthly_fan_combined_structure_audit(
         monthly_fan_gate.get("signal_records", []))
+    monthly_fan_walk_forward = monthly_fan_walk_forward_audit(
+        monthly_fan_gate.get("signal_records", []), monthly_ema_fan.get("monthly_states", []))
     bottom_reversal_state_machine = bottom_reversal_state_machine_audit(
         bottom_formation["weekly_states"], regime_context["weekly_regime_states"],
         rebound_pct=0.08, pullback_pct=0.05, anchor_tolerance_pct=0.02,
@@ -2773,6 +2775,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         "monthly_ema_fan_audit": monthly_ema_fan,
         "monthly_fan_weekly_gate_audit": monthly_fan_gate,
         "monthly_fan_combined_structure_audit": monthly_fan_combined,
+        "monthly_fan_walk_forward_audit": monthly_fan_walk_forward,
         "bottom_reversal_state_machine_audit": bottom_reversal_state_machine,
         "bottom_pathway_comparison_audit": bottom_pathways,
         "dual_path_cycle_audit": dual_path_cycle,
