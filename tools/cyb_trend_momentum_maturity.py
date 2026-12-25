@@ -36,8 +36,12 @@ def _corr(a, b):
 
 def _outcome(e):
     o = (e.get("forward_outcomes") or {}).get("52", {})
+    mae = o.get("mae_pct")
+    # MAE is a maximum adverse excursion and therefore cannot be positive.
+    mae = min(0.0, float(mae)) if mae is not None else None
     return {"complete": bool(o.get("complete")), "return_52w_pct": o.get("return_pct"),
-            "mae_52w_pct": o.get("mae_pct"), "mfe_52w_pct": o.get("mfe_pct")}
+            "mae_52w_pct": round(mae, 3) if mae is not None else None,
+            "mfe_52w_pct": o.get("mfe_pct")}
 
 def _summary(rows):
     valid = [x for x in rows if x.get("outcome", {}).get("complete")]
