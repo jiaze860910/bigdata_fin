@@ -31,6 +31,7 @@ class LeaveOneCycleOutTests(unittest.TestCase):
     def test_special_cases_are_explicitly_matched(self):
         cross,labels=self.fixture(); result=leave_one_cycle_out_validation(cross,labels)
         self.assertEqual(result["special_cases"]["2021-05-28"]["match_status"],"matched")
+        self.assertEqual(result["special_cases"]["2021-05-28"]["cycle_anchor"],"2019-01-04")
         self.assertEqual(result["special_cases"]["2020-11-13"]["match_status"],"matched")
     def test_fixed_grid_has_27_combinations_and_no_future_threshold_fit(self):
         cross,labels=self.fixture(); result=leave_one_cycle_out_validation(cross,labels)
