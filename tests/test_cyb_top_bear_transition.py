@@ -65,6 +65,7 @@ class TopBearTransitionTests(unittest.TestCase):
         ev=next(x for x in out["events"] if x["peak_date"]=="2020-06-15")
         self.assertFalse(ev["forward_outcomes"]["12"]["complete"])
         self.assertIsNone(ev["forward_outcomes"]["12"]["return_pct"])
+        self.assertLessEqual(ev["forward_outcomes"]["3"]["monthly_close_mae_pct"],0)
 
 if __name__=="__main__":
     unittest.main()
