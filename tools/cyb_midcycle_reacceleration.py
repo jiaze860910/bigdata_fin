@@ -179,7 +179,8 @@ def midcycle_reacceleration_audit(monthly_fan_states, monthly_path_states,
     labels=(historical_cycle_labels or {}).get("cycles",[])
     early_groups=_cycle_groups(early,labels)
     strict_groups=_cycle_groups(strict,labels)
-    long_term_health=_long_term_health_followup(strict,fan,path_by_date)\n    return {"version":"1.5.4",
+    long_term_health=_long_term_health_followup(strict,fan,path_by_date)
+    return {"version":"1.5.4",
         "path_definition":{
             "early_restart":"此前6个月至少3个月处于多头排列且EMA20/EMA50三月斜率为正；前一个月多头排列且扇收敛连续至少2个月；当前月多头排列、收盘高于EMA20、EMA20/EMA50三月斜率均为正、扇宽较前月扩大；当前月V形/慢底候选未激活。",
             "confirmed_reexpansion":"此前6个月至少出现过连续2个月扇收敛，且至少3个月处于成熟多头；当前月多头排列、收盘高于EMA20、EMA20/EMA50斜率均为正，月线状态已进入bull_fan_divergence且扇扩张连续至少2个月；当前月V形/慢底候选未激活。该口径要求真正的多月扇扩张，不把第一个月的微弱反弹当成再启动。"},
