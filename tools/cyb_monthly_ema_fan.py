@@ -65,6 +65,28 @@ def monthly_ema_fan_states(daily_rows, include_latest_partial=False):
             (values[10] / ema_values[10][i - 3] - 1) * 100
             if i >= 3 and ema_values[10][i - 3] else None
         )
+        slope_by_period = {
+            str(p): round((values[p] / ema_values[p][i - 3] - 1) * 100, 3)
+            if i >= 3 and ema_values[p][i - 3] else None
+            for p in FAST_PERIODS
+        }
+        positive_slope_count = sum(v is not None and v > 0 for v in slope_by_period.values())
+        negative_slope_count = sum(v is not None and v < 0 for v in slope_by_period.values())
+        prior_width_6m = [x["fan_width_pct"] for x in rows[max(0, i - 5):i + 1]]
+        width_vs_6m_high = (
+            (fan_width / max(prior_width_6m) - 1) * 100
+            if prior_width_6m and max(prior_width_6m) > 0 else None
+        )
+        contraction_streak = 0
+        k = i
+        while k >= 1 and rows[k]["fan_width_pct"] < rows[k - 1]["fan_width_pct"]:
+            contraction_streak += 1
+            k -= 1
+        expansion_streak = 0
+        k = i
+        while k >= 1 and rows[k]["fan_width_pct"] > rows[k - 1]["fan_width_pct"]:
+            expansion_streak += 1
+            k -= 1
         price_vs_ema50 = (
             (month["close"] / values[50] - 1) * 100 if i >= 49 else None
         )
@@ -97,6 +119,12 @@ def monthly_ema_fan_states(daily_rows, include_latest_partial=False):
             "bear_order": bear_order, "bull_order": bull_order,
             "bear_fan_spread_pct": round(spread, 3),
             "fan_width_pct": round(fan_width, 3),
+            "fan_width_vs_6m_high_pct": round(width_vs_6m_high, 2) if width_vs_6m_high is not None else None,
+            "fan_contraction_streak_months": contraction_streak,
+            "fan_expansion_streak_months": expansion_streak,
+            "ema_slopes_3m_pct": slope_by_period,
+            "ema_positive_slope_count": positive_slope_count,
+            "ema_negative_slope_count": negative_slope_count,
             "fan_width_change_3m_pct_point": round(width_change, 3) if width_change is not None else None,
             "fan_convergence_1m_pct": round(convergence_1m, 2) if convergence_1m is not None else None,
             "fan_convergence_event": bool(convergence_1m is not None and convergence_1m <= -25),
@@ -173,7 +201,7 @@ def monthly_ema_fan_audit(daily_rows, historical_cycles=None, as_of_date=None):
 
     latest = states[-1] if states else None
     return {
-        "version": "1.2.5",
+        "version": "1.2.6",
         "method": (
             "日线收盘价聚合为完整自然月最后交易日收盘；EMA3/5/8/10/12/15/20构成主均线扇，"
             "EMA50作长期背景；用扇形排序、3个月EMA10斜率和3个月扇形间距变化识别发散/收敛。"
@@ -255,6 +283,7 @@ def monthly_fan_weekly_gate_audit(daily_rows, lifecycle_audit, historical_cycles
         bull_fan = fan_state in ("bull_fan_contraction", "bull_fan_divergence", "bull_fan_flat")
         above_long = month.get("price_vs_ema50_pct") is not None and month["price_vs_ema50_pct"] > 0
         aligned = bool(bull_fan and above_long)
+        # Structural descriptors use only the completed monthly observations through signal month.
         records.append({
             "signal_state": episode["state"],
             "signal_date": day,
@@ -265,6 +294,13 @@ def monthly_fan_weekly_gate_audit(daily_rows, lifecycle_audit, historical_cycles
             "monthly_bull_order": month["bull_order"],
             "monthly_price_vs_ema50_pct": month.get("price_vs_ema50_pct"),
             "monthly_ema10_slope_3m_pct": month.get("ema10_slope_3m_pct"),
+            "fan_width_pct": month.get("fan_width_pct"),
+            "fan_width_vs_6m_high_pct": month.get("fan_width_vs_6m_high_pct"),
+            "fan_contraction_streak_months": month.get("fan_contraction_streak_months"),
+            "fan_expansion_streak_months": month.get("fan_expansion_streak_months"),
+            "ema_positive_slope_count": month.get("ema_positive_slope_count"),
+            "ema_negative_slope_count": month.get("ema_negative_slope_count"),
+            "ema_slopes_3m_pct": month.get("ema_slopes_3m_pct"),
             "bull_fan_state": bull_fan,
             "above_ema50": above_long,
             "strict_monthly_gate_pass": aligned,
@@ -290,7 +326,7 @@ def monthly_fan_weekly_gate_audit(daily_rows, lifecycle_audit, historical_cycles
             anchors.append(match)
 
     return {
-        "version": "1.2.5",
+        "version": "1.2.6",
         "method": "把每个因果周线bull_watch/bull_confirmed区间首周，与该日期之前最近一个已完成月线EMA扇状态对齐。严格实验门槛=月线处于bull_fan_contraction/divergence/flat，且月收盘高于EMA50。历史周期标签只用于事后分组，不参与信号生成。",
         "weekly_bull_signal_count": len(records),
         "strict_gate_pass_count": sum(x["strict_monthly_gate_pass"] for x in records),
@@ -304,6 +340,7 @@ def monthly_fan_weekly_gate_audit(daily_rows, lifecycle_audit, historical_cycles
             "过滤未通过表示延迟或暂缓，不等于永久否决；本版尚未定义重新放行规则。",
             "历史阶段标签仅用于事后分组，禁止参与月线状态或周线信号生成。",
             "研究结果不修改策略A、正式六阶段、仓位阈值或cron。",
+            "扇宽收敛月数和斜率广度为描述性特征，尚未设定过滤阈值。",
         ],
         "research_only": True,
     }
