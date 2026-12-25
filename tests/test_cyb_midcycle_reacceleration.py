@@ -32,14 +32,14 @@ class MidcycleReaccelerationTests(unittest.TestCase):
             paths.append(make_path(day,2,1,10))
         fan[-2]["bull_order"]=prior_bull
         fan[-1]["bull_order"]=True
-        if bottom_current: paths[-1]["paths"]["slow_base_formation"]["status"]="candidate"
+        fan[-1]["fan_expansion_streak_months"]=2\n        if bottom_current: paths[-1]["paths"]["slow_base_formation"]["status"]="candidate"
         return fan,paths
 
     def test_detects_midcycle_restart_after_contraction(self):
         fan,paths=self.fixture()
         out=midcycle_reacceleration_audit(fan,paths)
-        self.assertEqual(out["signal_months"],1)
-        self.assertEqual(out["candidate_events"][0]["date"],"2020-08-31")
+        self.assertEqual(out["early_restart"]["signal_months"],1)
+        self.assertEqual(out["early_restart"]["candidate_events"][0]["date"],"2020-08-31")
 
     def test_requires_prior_contraction_streak(self):
         fan,paths=self.fixture(prior_contraction=1)
@@ -63,7 +63,7 @@ class MidcycleReaccelerationTests(unittest.TestCase):
         self.assertEqual(out["signal_months"],1)
         self.assertTrue(out["candidate_events"][0]["overextended_above_ema50_gt30pct"])
 
-    def test_outcomes_only_use_future_months_and_mark_incomplete(self):
+    def test_confirmed_reexpansion_requires_two_month_expansion_and_divergence_state(self):\n        fan,paths=self.fixture()\n        out=midcycle_reacceleration_audit(fan,paths)\n        self.assertEqual(out["confirmed_reexpansion"]["signal_months"],1)\n        fan[-1]["fan_expansion_streak_months"]=1\n        out=midcycle_reacceleration_audit(fan,paths)\n        self.assertEqual(out["confirmed_reexpansion"]["signal_months"],0)\n\n    def test_outcomes_only_use_future_months_and_mark_incomplete(self):
         fan,paths=self.fixture()
         out=midcycle_reacceleration_audit(fan,paths)
         ev=out["candidate_events"][0]
