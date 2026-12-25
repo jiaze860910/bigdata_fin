@@ -15,6 +15,7 @@ on:
       - 'tools/cyb_dual_path_cycle.py'
       - 'tests/test_cyb_dual_path_cycle.py'
       - 'tests/test_cyb_major_cycle_research.py'
+      - 'tests/test_cyb_candidate_lifecycle.py'
       - 'tools/update_cyb_data.py'
       - 'tests/test_update_cyb_data.py'
       - '.github/workflows/cyb-research-validation.yml'
