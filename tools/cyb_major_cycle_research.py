@@ -2738,7 +2738,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
     bottom_candidate_lifecycle = bottom_candidate_lifecycle_audit(
         monthly_fan_three_path.get("monthly_path_states", []),
         monthly_fan_three_path.get("weekly_signal_path_audit", []),
-        dedup_days=91, expiry_months=(3, 6, 9, 12, 18), deterioration_streaks=(2, 3))
+        dedup_days=91, expiry_months=(3, 6, 9, 12, 18))
     bottom_reversal_state_machine = bottom_reversal_state_machine_audit(
         bottom_formation["weekly_states"], regime_context["weekly_regime_states"],
         rebound_pct=0.08, pullback_pct=0.05, anchor_tolerance_pct=0.02,
