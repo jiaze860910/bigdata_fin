@@ -1,6 +1,6 @@
 {
   "model": "创业板完整大周期研究版",
-  "version": "1.2.6",
+  "version": "1.2.7",
   "data_start": "2010-06-01",
   "analysis_start": "2013-01-01",
   "data_end": "2026-12-24",
@@ -102995,8 +102995,8 @@
     "research_only": true
   },
   "monthly_ema_fan_audit": {
-    "version": "1.2.6",
-    "method": "日线收盘价聚合为完整自然月最后交易日收盘；EMA3/5/8/10/12/15/20构成主均线扇，EMA50作长期背景；用扇形排序、3个月EMA10斜率和3个月扇形间距变化识别发散/收敛。最后一个自然月若最后数据日早于28日则排除。所有月度状态仅使用该月及以前数据。",
+    "version": "1.2.7",
+    "method": "日线收盘价聚合为完整自然月最后交易日收盘；EMA3/5/8/10/12/15/20构成主均线扇，EMA50作长期背景；用扇形排序、3个月EMA10斜率和3个月扇形间距变化识别发散/收敛。最后一个自然月若最后数据日早于28日则排除。所有月度状态仅使用该月及以前数据；增加收敛幅度/持续时间联合敏感性和信号后扇宽重新扩张审计。",
     "as_of_date": "2026-12-24",
     "latest_completed_month": "2026-11-30",
     "monthly_observation_count": 198,
@@ -111893,7 +111893,7 @@
     "research_only": true
   },
   "monthly_fan_weekly_gate_audit": {
-    "version": "1.2.6",
+    "version": "1.2.7",
     "method": "把每个因果周线bull_watch/bull_confirmed区间首周，与该日期之前最近一个已完成月线EMA扇状态对齐。严格实验门槛=月线处于bull_fan_contraction/divergence/flat，且月收盘高于EMA50。历史周期标签只用于事后分组，不参与信号生成。",
     "weekly_bull_signal_count": 17,
     "strict_gate_pass_count": 9,
@@ -112065,6 +112065,2077 @@
         }
       }
     ],
+    "structural_sensitivity": [
+      {
+        "max_fan_width_pct": 6,
+        "min_6m_compression_pct": 20,
+        "min_contraction_streak_months": 0,
+        "all": {
+          "signals": 17,
+          "pass": 5,
+          "blocked": 12
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 3,
+          "blocked": 9
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 0,
+          "blocked": 2
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 3,
+          "blocked": 4
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 2,
+          "blocked": 8
+        }
+      },
+      {
+        "max_fan_width_pct": 6,
+        "min_6m_compression_pct": 20,
+        "min_contraction_streak_months": 1,
+        "all": {
+          "signals": 17,
+          "pass": 4,
+          "blocked": 13
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 2,
+          "blocked": 10
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 0,
+          "blocked": 2
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 3,
+          "blocked": 4
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 1,
+          "blocked": 9
+        }
+      },
+      {
+        "max_fan_width_pct": 6,
+        "min_6m_compression_pct": 20,
+        "min_contraction_streak_months": 2,
+        "all": {
+          "signals": 17,
+          "pass": 4,
+          "blocked": 13
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 2,
+          "blocked": 10
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 0,
+          "blocked": 2
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 3,
+          "blocked": 4
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 1,
+          "blocked": 9
+        }
+      },
+      {
+        "max_fan_width_pct": 6,
+        "min_6m_compression_pct": 30,
+        "min_contraction_streak_months": 0,
+        "all": {
+          "signals": 17,
+          "pass": 5,
+          "blocked": 12
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 3,
+          "blocked": 9
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 0,
+          "blocked": 2
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 3,
+          "blocked": 4
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 2,
+          "blocked": 8
+        }
+      },
+      {
+        "max_fan_width_pct": 6,
+        "min_6m_compression_pct": 30,
+        "min_contraction_streak_months": 1,
+        "all": {
+          "signals": 17,
+          "pass": 4,
+          "blocked": 13
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 2,
+          "blocked": 10
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 0,
+          "blocked": 2
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 3,
+          "blocked": 4
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 1,
+          "blocked": 9
+        }
+      },
+      {
+        "max_fan_width_pct": 6,
+        "min_6m_compression_pct": 30,
+        "min_contraction_streak_months": 2,
+        "all": {
+          "signals": 17,
+          "pass": 4,
+          "blocked": 13
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 2,
+          "blocked": 10
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 0,
+          "blocked": 2
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 3,
+          "blocked": 4
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 1,
+          "blocked": 9
+        }
+      },
+      {
+        "max_fan_width_pct": 6,
+        "min_6m_compression_pct": 40,
+        "min_contraction_streak_months": 0,
+        "all": {
+          "signals": 17,
+          "pass": 5,
+          "blocked": 12
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 3,
+          "blocked": 9
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 0,
+          "blocked": 2
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 3,
+          "blocked": 4
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 2,
+          "blocked": 8
+        }
+      },
+      {
+        "max_fan_width_pct": 6,
+        "min_6m_compression_pct": 40,
+        "min_contraction_streak_months": 1,
+        "all": {
+          "signals": 17,
+          "pass": 4,
+          "blocked": 13
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 2,
+          "blocked": 10
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 0,
+          "blocked": 2
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 3,
+          "blocked": 4
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 1,
+          "blocked": 9
+        }
+      },
+      {
+        "max_fan_width_pct": 6,
+        "min_6m_compression_pct": 40,
+        "min_contraction_streak_months": 2,
+        "all": {
+          "signals": 17,
+          "pass": 4,
+          "blocked": 13
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 2,
+          "blocked": 10
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 0,
+          "blocked": 2
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 3,
+          "blocked": 4
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 1,
+          "blocked": 9
+        }
+      },
+      {
+        "max_fan_width_pct": 8,
+        "min_6m_compression_pct": 20,
+        "min_contraction_streak_months": 0,
+        "all": {
+          "signals": 17,
+          "pass": 8,
+          "blocked": 9
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 5,
+          "blocked": 7
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 1,
+          "blocked": 1
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 4,
+          "blocked": 6
+        }
+      },
+      {
+        "max_fan_width_pct": 8,
+        "min_6m_compression_pct": 20,
+        "min_contraction_streak_months": 1,
+        "all": {
+          "signals": 17,
+          "pass": 5,
+          "blocked": 12
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 2,
+          "blocked": 10
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 1,
+          "blocked": 1
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 1,
+          "blocked": 9
+        }
+      },
+      {
+        "max_fan_width_pct": 8,
+        "min_6m_compression_pct": 20,
+        "min_contraction_streak_months": 2,
+        "all": {
+          "signals": 17,
+          "pass": 5,
+          "blocked": 12
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 2,
+          "blocked": 10
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 1,
+          "blocked": 1
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 1,
+          "blocked": 9
+        }
+      },
+      {
+        "max_fan_width_pct": 8,
+        "min_6m_compression_pct": 30,
+        "min_contraction_streak_months": 0,
+        "all": {
+          "signals": 17,
+          "pass": 8,
+          "blocked": 9
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 5,
+          "blocked": 7
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 1,
+          "blocked": 1
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 4,
+          "blocked": 6
+        }
+      },
+      {
+        "max_fan_width_pct": 8,
+        "min_6m_compression_pct": 30,
+        "min_contraction_streak_months": 1,
+        "all": {
+          "signals": 17,
+          "pass": 5,
+          "blocked": 12
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 2,
+          "blocked": 10
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 1,
+          "blocked": 1
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 1,
+          "blocked": 9
+        }
+      },
+      {
+        "max_fan_width_pct": 8,
+        "min_6m_compression_pct": 30,
+        "min_contraction_streak_months": 2,
+        "all": {
+          "signals": 17,
+          "pass": 5,
+          "blocked": 12
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 2,
+          "blocked": 10
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 1,
+          "blocked": 1
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 1,
+          "blocked": 9
+        }
+      },
+      {
+        "max_fan_width_pct": 8,
+        "min_6m_compression_pct": 40,
+        "min_contraction_streak_months": 0,
+        "all": {
+          "signals": 17,
+          "pass": 8,
+          "blocked": 9
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 5,
+          "blocked": 7
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 1,
+          "blocked": 1
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 4,
+          "blocked": 6
+        }
+      },
+      {
+        "max_fan_width_pct": 8,
+        "min_6m_compression_pct": 40,
+        "min_contraction_streak_months": 1,
+        "all": {
+          "signals": 17,
+          "pass": 5,
+          "blocked": 12
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 2,
+          "blocked": 10
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 1,
+          "blocked": 1
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 1,
+          "blocked": 9
+        }
+      },
+      {
+        "max_fan_width_pct": 8,
+        "min_6m_compression_pct": 40,
+        "min_contraction_streak_months": 2,
+        "all": {
+          "signals": 17,
+          "pass": 5,
+          "blocked": 12
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 2,
+          "blocked": 10
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 1,
+          "blocked": 1
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 1,
+          "blocked": 9
+        }
+      },
+      {
+        "max_fan_width_pct": 10,
+        "min_6m_compression_pct": 20,
+        "min_contraction_streak_months": 0,
+        "all": {
+          "signals": 17,
+          "pass": 8,
+          "blocked": 9
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 5,
+          "blocked": 7
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 1,
+          "blocked": 1
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 4,
+          "blocked": 6
+        }
+      },
+      {
+        "max_fan_width_pct": 10,
+        "min_6m_compression_pct": 20,
+        "min_contraction_streak_months": 1,
+        "all": {
+          "signals": 17,
+          "pass": 5,
+          "blocked": 12
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 2,
+          "blocked": 10
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 1,
+          "blocked": 1
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 1,
+          "blocked": 9
+        }
+      },
+      {
+        "max_fan_width_pct": 10,
+        "min_6m_compression_pct": 20,
+        "min_contraction_streak_months": 2,
+        "all": {
+          "signals": 17,
+          "pass": 5,
+          "blocked": 12
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 2,
+          "blocked": 10
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 1,
+          "blocked": 1
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 1,
+          "blocked": 9
+        }
+      },
+      {
+        "max_fan_width_pct": 10,
+        "min_6m_compression_pct": 30,
+        "min_contraction_streak_months": 0,
+        "all": {
+          "signals": 17,
+          "pass": 8,
+          "blocked": 9
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 5,
+          "blocked": 7
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 1,
+          "blocked": 1
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 4,
+          "blocked": 6
+        }
+      },
+      {
+        "max_fan_width_pct": 10,
+        "min_6m_compression_pct": 30,
+        "min_contraction_streak_months": 1,
+        "all": {
+          "signals": 17,
+          "pass": 5,
+          "blocked": 12
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 2,
+          "blocked": 10
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 1,
+          "blocked": 1
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 1,
+          "blocked": 9
+        }
+      },
+      {
+        "max_fan_width_pct": 10,
+        "min_6m_compression_pct": 30,
+        "min_contraction_streak_months": 2,
+        "all": {
+          "signals": 17,
+          "pass": 5,
+          "blocked": 12
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 2,
+          "blocked": 10
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 1,
+          "blocked": 1
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 1,
+          "blocked": 9
+        }
+      },
+      {
+        "max_fan_width_pct": 10,
+        "min_6m_compression_pct": 40,
+        "min_contraction_streak_months": 0,
+        "all": {
+          "signals": 17,
+          "pass": 8,
+          "blocked": 9
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 5,
+          "blocked": 7
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 1,
+          "blocked": 1
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 4,
+          "blocked": 6
+        }
+      },
+      {
+        "max_fan_width_pct": 10,
+        "min_6m_compression_pct": 40,
+        "min_contraction_streak_months": 1,
+        "all": {
+          "signals": 17,
+          "pass": 5,
+          "blocked": 12
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 2,
+          "blocked": 10
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 1,
+          "blocked": 1
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 1,
+          "blocked": 9
+        }
+      },
+      {
+        "max_fan_width_pct": 10,
+        "min_6m_compression_pct": 40,
+        "min_contraction_streak_months": 2,
+        "all": {
+          "signals": 17,
+          "pass": 5,
+          "blocked": 12
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 2,
+          "blocked": 10
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 1,
+          "blocked": 1
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 1,
+          "blocked": 9
+        }
+      },
+      {
+        "max_fan_width_pct": 12,
+        "min_6m_compression_pct": 20,
+        "min_contraction_streak_months": 0,
+        "all": {
+          "signals": 17,
+          "pass": 9,
+          "blocked": 8
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 6,
+          "blocked": 6
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 1,
+          "blocked": 1
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 5,
+          "blocked": 2
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 4,
+          "blocked": 6
+        }
+      },
+      {
+        "max_fan_width_pct": 12,
+        "min_6m_compression_pct": 20,
+        "min_contraction_streak_months": 1,
+        "all": {
+          "signals": 17,
+          "pass": 5,
+          "blocked": 12
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 2,
+          "blocked": 10
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 1,
+          "blocked": 1
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 1,
+          "blocked": 9
+        }
+      },
+      {
+        "max_fan_width_pct": 12,
+        "min_6m_compression_pct": 20,
+        "min_contraction_streak_months": 2,
+        "all": {
+          "signals": 17,
+          "pass": 5,
+          "blocked": 12
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 2,
+          "blocked": 10
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 1,
+          "blocked": 1
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 1,
+          "blocked": 9
+        }
+      },
+      {
+        "max_fan_width_pct": 12,
+        "min_6m_compression_pct": 30,
+        "min_contraction_streak_months": 0,
+        "all": {
+          "signals": 17,
+          "pass": 9,
+          "blocked": 8
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 6,
+          "blocked": 6
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 1,
+          "blocked": 1
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 5,
+          "blocked": 2
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 4,
+          "blocked": 6
+        }
+      },
+      {
+        "max_fan_width_pct": 12,
+        "min_6m_compression_pct": 30,
+        "min_contraction_streak_months": 1,
+        "all": {
+          "signals": 17,
+          "pass": 5,
+          "blocked": 12
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 2,
+          "blocked": 10
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 1,
+          "blocked": 1
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 1,
+          "blocked": 9
+        }
+      },
+      {
+        "max_fan_width_pct": 12,
+        "min_6m_compression_pct": 30,
+        "min_contraction_streak_months": 2,
+        "all": {
+          "signals": 17,
+          "pass": 5,
+          "blocked": 12
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 2,
+          "blocked": 10
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 1,
+          "blocked": 1
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 1,
+          "blocked": 9
+        }
+      },
+      {
+        "max_fan_width_pct": 12,
+        "min_6m_compression_pct": 40,
+        "min_contraction_streak_months": 0,
+        "all": {
+          "signals": 17,
+          "pass": 8,
+          "blocked": 9
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 5,
+          "blocked": 7
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 1,
+          "blocked": 1
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 4,
+          "blocked": 6
+        }
+      },
+      {
+        "max_fan_width_pct": 12,
+        "min_6m_compression_pct": 40,
+        "min_contraction_streak_months": 1,
+        "all": {
+          "signals": 17,
+          "pass": 5,
+          "blocked": 12
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 2,
+          "blocked": 10
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 1,
+          "blocked": 1
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 1,
+          "blocked": 9
+        }
+      },
+      {
+        "max_fan_width_pct": 12,
+        "min_6m_compression_pct": 40,
+        "min_contraction_streak_months": 2,
+        "all": {
+          "signals": 17,
+          "pass": 5,
+          "blocked": 12
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 2,
+          "blocked": 10
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 1,
+          "blocked": 1
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 1,
+          "blocked": 9
+        }
+      },
+      {
+        "max_fan_width_pct": 15,
+        "min_6m_compression_pct": 20,
+        "min_contraction_streak_months": 0,
+        "all": {
+          "signals": 17,
+          "pass": 10,
+          "blocked": 7
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 6,
+          "blocked": 6
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 2,
+          "blocked": 0
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 5,
+          "blocked": 2
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 5,
+          "blocked": 5
+        }
+      },
+      {
+        "max_fan_width_pct": 15,
+        "min_6m_compression_pct": 20,
+        "min_contraction_streak_months": 1,
+        "all": {
+          "signals": 17,
+          "pass": 6,
+          "blocked": 11
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 2,
+          "blocked": 10
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 2,
+          "blocked": 0
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 2,
+          "blocked": 8
+        }
+      },
+      {
+        "max_fan_width_pct": 15,
+        "min_6m_compression_pct": 20,
+        "min_contraction_streak_months": 2,
+        "all": {
+          "signals": 17,
+          "pass": 6,
+          "blocked": 11
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 2,
+          "blocked": 10
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 2,
+          "blocked": 0
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 2,
+          "blocked": 8
+        }
+      },
+      {
+        "max_fan_width_pct": 15,
+        "min_6m_compression_pct": 30,
+        "min_contraction_streak_months": 0,
+        "all": {
+          "signals": 17,
+          "pass": 10,
+          "blocked": 7
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 6,
+          "blocked": 6
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 2,
+          "blocked": 0
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 5,
+          "blocked": 2
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 5,
+          "blocked": 5
+        }
+      },
+      {
+        "max_fan_width_pct": 15,
+        "min_6m_compression_pct": 30,
+        "min_contraction_streak_months": 1,
+        "all": {
+          "signals": 17,
+          "pass": 6,
+          "blocked": 11
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 2,
+          "blocked": 10
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 2,
+          "blocked": 0
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 2,
+          "blocked": 8
+        }
+      },
+      {
+        "max_fan_width_pct": 15,
+        "min_6m_compression_pct": 30,
+        "min_contraction_streak_months": 2,
+        "all": {
+          "signals": 17,
+          "pass": 6,
+          "blocked": 11
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 2,
+          "blocked": 10
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 2,
+          "blocked": 0
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 2,
+          "blocked": 8
+        }
+      },
+      {
+        "max_fan_width_pct": 15,
+        "min_6m_compression_pct": 40,
+        "min_contraction_streak_months": 0,
+        "all": {
+          "signals": 17,
+          "pass": 8,
+          "blocked": 9
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 5,
+          "blocked": 7
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 1,
+          "blocked": 1
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 4,
+          "blocked": 6
+        }
+      },
+      {
+        "max_fan_width_pct": 15,
+        "min_6m_compression_pct": 40,
+        "min_contraction_streak_months": 1,
+        "all": {
+          "signals": 17,
+          "pass": 5,
+          "blocked": 12
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 2,
+          "blocked": 10
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 1,
+          "blocked": 1
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 1,
+          "blocked": 9
+        }
+      },
+      {
+        "max_fan_width_pct": 15,
+        "min_6m_compression_pct": 40,
+        "min_contraction_streak_months": 2,
+        "all": {
+          "signals": 17,
+          "pass": 5,
+          "blocked": 12
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 2,
+          "blocked": 10
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 1,
+          "blocked": 1
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 1,
+          "blocked": 9
+        }
+      },
+      {
+        "max_fan_width_pct": 18,
+        "min_6m_compression_pct": 20,
+        "min_contraction_streak_months": 0,
+        "all": {
+          "signals": 17,
+          "pass": 13,
+          "blocked": 4
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 8,
+          "blocked": 4
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 3,
+          "blocked": 0
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 2,
+          "blocked": 0
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 6,
+          "blocked": 1
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 7,
+          "blocked": 3
+        }
+      },
+      {
+        "max_fan_width_pct": 18,
+        "min_6m_compression_pct": 20,
+        "min_contraction_streak_months": 1,
+        "all": {
+          "signals": 17,
+          "pass": 7,
+          "blocked": 10
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 3,
+          "blocked": 9
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 2,
+          "blocked": 0
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 3,
+          "blocked": 7
+        }
+      },
+      {
+        "max_fan_width_pct": 18,
+        "min_6m_compression_pct": 20,
+        "min_contraction_streak_months": 2,
+        "all": {
+          "signals": 17,
+          "pass": 7,
+          "blocked": 10
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 3,
+          "blocked": 9
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 2,
+          "blocked": 0
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 3,
+          "blocked": 7
+        }
+      },
+      {
+        "max_fan_width_pct": 18,
+        "min_6m_compression_pct": 30,
+        "min_contraction_streak_months": 0,
+        "all": {
+          "signals": 17,
+          "pass": 11,
+          "blocked": 6
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 6,
+          "blocked": 6
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 3,
+          "blocked": 0
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 2,
+          "blocked": 0
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 6,
+          "blocked": 1
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 5,
+          "blocked": 5
+        }
+      },
+      {
+        "max_fan_width_pct": 18,
+        "min_6m_compression_pct": 30,
+        "min_contraction_streak_months": 1,
+        "all": {
+          "signals": 17,
+          "pass": 6,
+          "blocked": 11
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 2,
+          "blocked": 10
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 2,
+          "blocked": 0
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 2,
+          "blocked": 8
+        }
+      },
+      {
+        "max_fan_width_pct": 18,
+        "min_6m_compression_pct": 30,
+        "min_contraction_streak_months": 2,
+        "all": {
+          "signals": 17,
+          "pass": 6,
+          "blocked": 11
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 2,
+          "blocked": 10
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 2,
+          "blocked": 0
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 2,
+          "blocked": 8
+        }
+      },
+      {
+        "max_fan_width_pct": 18,
+        "min_6m_compression_pct": 40,
+        "min_contraction_streak_months": 0,
+        "all": {
+          "signals": 17,
+          "pass": 9,
+          "blocked": 8
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 5,
+          "blocked": 7
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 3,
+          "blocked": 0
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 1,
+          "blocked": 1
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 5,
+          "blocked": 2
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 4,
+          "blocked": 6
+        }
+      },
+      {
+        "max_fan_width_pct": 18,
+        "min_6m_compression_pct": 40,
+        "min_contraction_streak_months": 1,
+        "all": {
+          "signals": 17,
+          "pass": 5,
+          "blocked": 12
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 2,
+          "blocked": 10
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 1,
+          "blocked": 1
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 1,
+          "blocked": 9
+        }
+      },
+      {
+        "max_fan_width_pct": 18,
+        "min_6m_compression_pct": 40,
+        "min_contraction_streak_months": 2,
+        "all": {
+          "signals": 17,
+          "pass": 5,
+          "blocked": 12
+        },
+        "major_bull_candidate": {
+          "signals": 12,
+          "pass": 2,
+          "blocked": 10
+        },
+        "bear_market_rally": {
+          "signals": 3,
+          "pass": 2,
+          "blocked": 1
+        },
+        "unclassified": {
+          "signals": 2,
+          "pass": 1,
+          "blocked": 1
+        },
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 1,
+          "blocked": 9
+        }
+      }
+    ],
+    "forward_expansion_summary": {
+      "major_bull_candidate": {
+        "signals": 12,
+        "expansion_20pct_within_1m": 4,
+        "expansion_20pct_within_2m": 7,
+        "expansion_20pct_within_3m": 8,
+        "records": [
+          {
+            "date": "2013-02-01",
+            "width": 5.782,
+            "forward_expansion_pct": {
+              "1": 6.8,
+              "2": 36.3,
+              "3": 54.79
+            }
+          },
+          {
+            "date": "2013-03-22",
+            "width": 6.175,
+            "forward_expansion_pct": {
+              "1": 27.63,
+              "2": 44.94,
+              "3": 130.62
+            }
+          },
+          {
+            "date": "2014-01-10",
+            "width": 20.809,
+            "forward_expansion_pct": {
+              "1": 3.84,
+              "2": 2.68,
+              "3": -12.74
+            }
+          },
+          {
+            "date": "2014-09-05",
+            "width": 11.752,
+            "forward_expansion_pct": {
+              "1": 17.52,
+              "2": 19.22,
+              "3": 21.83
+            }
+          },
+          {
+            "date": "2014-10-17",
+            "width": 13.811,
+            "forward_expansion_pct": {
+              "1": 1.45,
+              "2": 3.66,
+              "3": -11.5
+            }
+          },
+          {
+            "date": "2019-09-30",
+            "width": 3.027,
+            "forward_expansion_pct": {
+              "1": 29.04,
+              "2": 28.58,
+              "3": 105.45
+            }
+          },
+          {
+            "date": "2021-05-28",
+            "width": 15.796,
+            "forward_expansion_pct": {
+              "1": 10.78,
+              "2": 20.26,
+              "3": 19.8
+            }
+          },
+          {
+            "date": "2024-12-20",
+            "width": 7.292,
+            "forward_expansion_pct": {
+              "1": -9.83,
+              "2": -37.52,
+              "3": -33.93
+            }
+          },
+          {
+            "date": "2025-02-21",
+            "width": 4.556,
+            "forward_expansion_pct": {
+              "1": 5.75,
+              "2": -16.88,
+              "3": -72.17
+            }
+          },
+          {
+            "date": "2025-08-08",
+            "width": 5.569,
+            "forward_expansion_pct": {
+              "1": 143.89,
+              "2": 251.86,
+              "3": 290.55
+            }
+          },
+          {
+            "date": "2025-09-12",
+            "width": 13.582,
+            "forward_expansion_pct": {
+              "1": 44.27,
+              "2": 60.14,
+              "3": 52.49
+            }
+          },
+          {
+            "date": "2026-04-24",
+            "width": 16.823,
+            "forward_expansion_pct": {
+              "1": 7.69,
+              "2": 23.58,
+              "3": 37.05
+            }
+          }
+        ]
+      },
+      "bear_market_rally": {
+        "signals": 3,
+        "expansion_20pct_within_1m": 1,
+        "expansion_20pct_within_2m": 1,
+        "expansion_20pct_within_3m": 1,
+        "records": [
+          {
+            "date": "2015-12-31",
+            "width": 17.038,
+            "forward_expansion_pct": {
+              "1": -29.51,
+              "2": -45.92,
+              "3": -64.07
+            }
+          },
+          {
+            "date": "2016-07-08",
+            "width": 3.906,
+            "forward_expansion_pct": {
+              "1": -15.72,
+              "2": -27.6,
+              "3": -37.25
+            }
+          },
+          {
+            "date": "2018-05-04",
+            "width": 3.706,
+            "forward_expansion_pct": {
+              "1": 31.0,
+              "2": 146.68,
+              "3": 222.23
+            }
+          }
+        ]
+      },
+      "unclassified": {
+        "signals": 2,
+        "expansion_20pct_within_1m": 0,
+        "expansion_20pct_within_2m": 1,
+        "expansion_20pct_within_3m": 1,
+        "records": [
+          {
+            "date": "2021-11-12",
+            "width": 13.246,
+            "forward_expansion_pct": {
+              "1": 2.94,
+              "2": -9.38,
+              "3": -36.42
+            }
+          },
+          {
+            "date": "2023-03-03",
+            "width": 6.657,
+            "forward_expansion_pct": {
+              "1": 2.09,
+              "2": 21.12,
+              "3": 66.22
+            }
+          }
+        ]
+      }
+    },
     "anchor_cases": [
       {
         "signal_state": "bull_watch",
@@ -112091,6 +114162,19 @@
           "15": 8.051,
           "20": 8.457
         },
+        "forward_fan_width_pct": {
+          "1": 12.01,
+          "2": 9.215,
+          "3": 6.121
+        },
+        "forward_fan_expansion_pct": {
+          "1": -29.51,
+          "2": -45.92,
+          "3": -64.07
+        },
+        "forward_expansion_20pct_within_1m": false,
+        "forward_expansion_20pct_within_2m": false,
+        "forward_expansion_20pct_within_3m": false,
         "bull_fan_state": true,
         "above_ema50": true,
         "strict_monthly_gate_pass": true,
@@ -112121,6 +114205,19 @@
           "15": 1.413,
           "20": 0.449
         },
+        "forward_fan_width_pct": {
+          "1": 3.906,
+          "2": 3.892,
+          "3": 6.219
+        },
+        "forward_fan_expansion_pct": {
+          "1": 29.04,
+          "2": 28.58,
+          "3": 105.45
+        },
+        "forward_expansion_20pct_within_1m": true,
+        "forward_expansion_20pct_within_2m": true,
+        "forward_expansion_20pct_within_3m": true,
         "bull_fan_state": true,
         "above_ema50": false,
         "strict_monthly_gate_pass": false,
@@ -112151,6 +114248,19 @@
           "15": 6.443,
           "20": 6.713
         },
+        "forward_fan_width_pct": {
+          "1": 17.499,
+          "2": 18.997,
+          "3": 18.924
+        },
+        "forward_fan_expansion_pct": {
+          "1": 10.78,
+          "2": 20.26,
+          "3": 19.8
+        },
+        "forward_expansion_20pct_within_1m": false,
+        "forward_expansion_20pct_within_2m": true,
+        "forward_expansion_20pct_within_3m": true,
         "bull_fan_state": true,
         "above_ema50": true,
         "strict_monthly_gate_pass": true,
@@ -112181,6 +114291,19 @@
           "15": 5.413,
           "20": 2.923
         },
+        "forward_fan_width_pct": {
+          "1": 6.575,
+          "2": 4.556,
+          "3": 4.818
+        },
+        "forward_fan_expansion_pct": {
+          "1": -9.83,
+          "2": -37.52,
+          "3": -33.93
+        },
+        "forward_expansion_20pct_within_1m": false,
+        "forward_expansion_20pct_within_2m": false,
+        "forward_expansion_20pct_within_3m": false,
         "bull_fan_state": true,
         "above_ema50": true,
         "strict_monthly_gate_pass": true,
@@ -112213,6 +114336,19 @@
           "15": -1.859,
           "20": -2.332
         },
+        "forward_fan_width_pct": {
+          "1": 6.175,
+          "2": 7.881,
+          "3": 8.95
+        },
+        "forward_fan_expansion_pct": {
+          "1": 6.8,
+          "2": 36.3,
+          "3": 54.79
+        },
+        "forward_expansion_20pct_within_1m": false,
+        "forward_expansion_20pct_within_2m": true,
+        "forward_expansion_20pct_within_3m": true,
         "bull_fan_state": false,
         "above_ema50": false,
         "strict_monthly_gate_pass": false,
@@ -112243,6 +114379,19 @@
           "15": 2.684,
           "20": 1.04
         },
+        "forward_fan_width_pct": {
+          "1": 7.881,
+          "2": 8.95,
+          "3": 14.241
+        },
+        "forward_fan_expansion_pct": {
+          "1": 27.63,
+          "2": 44.94,
+          "3": 130.62
+        },
+        "forward_expansion_20pct_within_1m": true,
+        "forward_expansion_20pct_within_2m": true,
+        "forward_expansion_20pct_within_3m": true,
         "bull_fan_state": true,
         "above_ema50": false,
         "strict_monthly_gate_pass": false,
@@ -112273,6 +114422,19 @@
           "15": 11.277,
           "20": 10.154
         },
+        "forward_fan_width_pct": {
+          "1": 21.609,
+          "2": 21.366,
+          "3": 18.157
+        },
+        "forward_fan_expansion_pct": {
+          "1": 3.84,
+          "2": 2.68,
+          "3": -12.74
+        },
+        "forward_expansion_20pct_within_1m": false,
+        "forward_expansion_20pct_within_2m": false,
+        "forward_expansion_20pct_within_3m": false,
         "bull_fan_state": true,
         "above_ema50": false,
         "strict_monthly_gate_pass": false,
@@ -112303,6 +114465,19 @@
           "15": 4.748,
           "20": 5.123
         },
+        "forward_fan_width_pct": {
+          "1": 13.811,
+          "2": 14.011,
+          "3": 14.317
+        },
+        "forward_fan_expansion_pct": {
+          "1": 17.52,
+          "2": 19.22,
+          "3": 21.83
+        },
+        "forward_expansion_20pct_within_1m": false,
+        "forward_expansion_20pct_within_2m": false,
+        "forward_expansion_20pct_within_3m": true,
         "bull_fan_state": true,
         "above_ema50": true,
         "strict_monthly_gate_pass": true,
@@ -112333,6 +114508,19 @@
           "15": 5.448,
           "20": 5.639
         },
+        "forward_fan_width_pct": {
+          "1": 14.011,
+          "2": 14.317,
+          "3": 12.223
+        },
+        "forward_fan_expansion_pct": {
+          "1": 1.45,
+          "2": 3.66,
+          "3": -11.5
+        },
+        "forward_expansion_20pct_within_1m": false,
+        "forward_expansion_20pct_within_2m": false,
+        "forward_expansion_20pct_within_3m": false,
         "bull_fan_state": true,
         "above_ema50": true,
         "strict_monthly_gate_pass": true,
@@ -112363,6 +114551,19 @@
           "15": 8.051,
           "20": 8.457
         },
+        "forward_fan_width_pct": {
+          "1": 12.01,
+          "2": 9.215,
+          "3": 6.121
+        },
+        "forward_fan_expansion_pct": {
+          "1": -29.51,
+          "2": -45.92,
+          "3": -64.07
+        },
+        "forward_expansion_20pct_within_1m": false,
+        "forward_expansion_20pct_within_2m": false,
+        "forward_expansion_20pct_within_3m": false,
         "bull_fan_state": true,
         "above_ema50": true,
         "strict_monthly_gate_pass": true,
@@ -112393,6 +114594,19 @@
           "15": -0.425,
           "20": 0.672
         },
+        "forward_fan_width_pct": {
+          "1": 3.292,
+          "2": 2.828,
+          "3": 2.451
+        },
+        "forward_fan_expansion_pct": {
+          "1": -15.72,
+          "2": -27.6,
+          "3": -37.25
+        },
+        "forward_expansion_20pct_within_1m": false,
+        "forward_expansion_20pct_within_2m": false,
+        "forward_expansion_20pct_within_3m": false,
         "bull_fan_state": false,
         "above_ema50": true,
         "strict_monthly_gate_pass": false,
@@ -112423,6 +114637,19 @@
           "15": -0.8,
           "20": -1.039
         },
+        "forward_fan_width_pct": {
+          "1": 4.855,
+          "2": 9.142,
+          "3": 11.942
+        },
+        "forward_fan_expansion_pct": {
+          "1": 31.0,
+          "2": 146.68,
+          "3": 222.23
+        },
+        "forward_expansion_20pct_within_1m": true,
+        "forward_expansion_20pct_within_2m": true,
+        "forward_expansion_20pct_within_3m": true,
         "bull_fan_state": false,
         "above_ema50": false,
         "strict_monthly_gate_pass": false,
@@ -112453,6 +114680,19 @@
           "15": 1.413,
           "20": 0.449
         },
+        "forward_fan_width_pct": {
+          "1": 3.906,
+          "2": 3.892,
+          "3": 6.219
+        },
+        "forward_fan_expansion_pct": {
+          "1": 29.04,
+          "2": 28.58,
+          "3": 105.45
+        },
+        "forward_expansion_20pct_within_1m": true,
+        "forward_expansion_20pct_within_2m": true,
+        "forward_expansion_20pct_within_3m": true,
         "bull_fan_state": true,
         "above_ema50": false,
         "strict_monthly_gate_pass": false,
@@ -112483,6 +114723,19 @@
           "15": 6.443,
           "20": 6.713
         },
+        "forward_fan_width_pct": {
+          "1": 17.499,
+          "2": 18.997,
+          "3": 18.924
+        },
+        "forward_fan_expansion_pct": {
+          "1": 10.78,
+          "2": 20.26,
+          "3": 19.8
+        },
+        "forward_expansion_20pct_within_1m": false,
+        "forward_expansion_20pct_within_2m": true,
+        "forward_expansion_20pct_within_3m": true,
         "bull_fan_state": true,
         "above_ema50": true,
         "strict_monthly_gate_pass": true,
@@ -112513,6 +114766,19 @@
           "15": 4.604,
           "20": 5.249
         },
+        "forward_fan_width_pct": {
+          "1": 13.636,
+          "2": 12.003,
+          "3": 8.422
+        },
+        "forward_fan_expansion_pct": {
+          "1": 2.94,
+          "2": -9.38,
+          "3": -36.42
+        },
+        "forward_expansion_20pct_within_1m": false,
+        "forward_expansion_20pct_within_2m": false,
+        "forward_expansion_20pct_within_3m": false,
         "bull_fan_state": true,
         "above_ema50": true,
         "strict_monthly_gate_pass": true,
@@ -112543,6 +114809,19 @@
           "15": -2.21,
           "20": -1.993
         },
+        "forward_fan_width_pct": {
+          "1": 6.796,
+          "2": 8.063,
+          "3": 11.065
+        },
+        "forward_fan_expansion_pct": {
+          "1": 2.09,
+          "2": 21.12,
+          "3": 66.22
+        },
+        "forward_expansion_20pct_within_1m": false,
+        "forward_expansion_20pct_within_2m": true,
+        "forward_expansion_20pct_within_3m": true,
         "bull_fan_state": false,
         "above_ema50": false,
         "strict_monthly_gate_pass": false,
@@ -112573,6 +114852,19 @@
           "15": 5.413,
           "20": 2.923
         },
+        "forward_fan_width_pct": {
+          "1": 6.575,
+          "2": 4.556,
+          "3": 4.818
+        },
+        "forward_fan_expansion_pct": {
+          "1": -9.83,
+          "2": -37.52,
+          "3": -33.93
+        },
+        "forward_expansion_20pct_within_1m": false,
+        "forward_expansion_20pct_within_2m": false,
+        "forward_expansion_20pct_within_3m": false,
         "bull_fan_state": true,
         "above_ema50": true,
         "strict_monthly_gate_pass": true,
@@ -112603,6 +114895,19 @@
           "15": 3.168,
           "20": 1.727
         },
+        "forward_fan_width_pct": {
+          "1": 4.818,
+          "2": 3.787,
+          "3": 1.268
+        },
+        "forward_fan_expansion_pct": {
+          "1": 5.75,
+          "2": -16.88,
+          "3": -72.17
+        },
+        "forward_expansion_20pct_within_1m": false,
+        "forward_expansion_20pct_within_2m": false,
+        "forward_expansion_20pct_within_3m": false,
         "bull_fan_state": true,
         "above_ema50": false,
         "strict_monthly_gate_pass": false,
@@ -112633,6 +114938,19 @@
           "15": 2.355,
           "20": 1.562
         },
+        "forward_fan_width_pct": {
+          "1": 13.582,
+          "2": 19.595,
+          "3": 21.75
+        },
+        "forward_fan_expansion_pct": {
+          "1": 143.89,
+          "2": 251.86,
+          "3": 290.55
+        },
+        "forward_expansion_20pct_within_1m": true,
+        "forward_expansion_20pct_within_2m": true,
+        "forward_expansion_20pct_within_3m": true,
         "bull_fan_state": true,
         "above_ema50": true,
         "strict_monthly_gate_pass": true,
@@ -112663,6 +114981,19 @@
           "15": 7.605,
           "20": 5.602
         },
+        "forward_fan_width_pct": {
+          "1": 19.595,
+          "2": 21.75,
+          "3": 20.711
+        },
+        "forward_fan_expansion_pct": {
+          "1": 44.27,
+          "2": 60.14,
+          "3": 52.49
+        },
+        "forward_expansion_20pct_within_1m": true,
+        "forward_expansion_20pct_within_2m": true,
+        "forward_expansion_20pct_within_3m": true,
         "bull_fan_state": true,
         "above_ema50": true,
         "strict_monthly_gate_pass": true,
@@ -112693,6 +115024,19 @@
           "15": 8.755,
           "20": 8.187
         },
+        "forward_fan_width_pct": {
+          "1": 18.117,
+          "2": 20.79,
+          "3": 23.056
+        },
+        "forward_fan_expansion_pct": {
+          "1": 7.69,
+          "2": 23.58,
+          "3": 37.05
+        },
+        "forward_expansion_20pct_within_1m": false,
+        "forward_expansion_20pct_within_2m": true,
+        "forward_expansion_20pct_within_3m": true,
         "bull_fan_state": true,
         "above_ema50": true,
         "strict_monthly_gate_pass": true,
@@ -112705,7 +115049,9 @@
       "过滤未通过表示延迟或暂缓，不等于永久否决；本版尚未定义重新放行规则。",
       "历史阶段标签仅用于事后分组，禁止参与月线状态或周线信号生成。",
       "研究结果不修改策略A、正式六阶段、仓位阈值或cron。",
-      "扇宽收敛月数和斜率广度为描述性特征；扇宽阈值敏感性仅作样本内对照，不得直接选为正式过滤阈值。"
+      "扇宽绝对值、六个月压缩幅度和连续收敛月数的联合敏感性仅作样本内描述，不得直接选为正式过滤阈值。",
+      "信号后的1至3个月扇宽扩张属于事后诊断，只能评价信号质量，绝不参与信号当时的过滤判断。",
+      "连续收敛月数为零并不等于底部失败；有效恢复也可能在扇宽已压缩后开始重新扩张。"
     ],
     "research_only": true
   },
