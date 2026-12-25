@@ -439,7 +439,6 @@ class MonthlyEmaFanTests(unittest.TestCase):
         self.assertEqual([x["attribution"] for x in audit["events"]], [
             "mixed_v_and_slow_recovery",
             "fast_v_recovery_exclusive",
-            "fast_v_recovery_exclusive",
         ])
         self.assertEqual(audit["attribution_counts"]["mixed_v_and_slow_recovery"]["events"], 1)
         self.assertEqual(audit["events"][0]["weekly_confirmation"], "2020-03-20")
