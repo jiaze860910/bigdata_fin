@@ -18,7 +18,7 @@ from cyb_bottom_reversal import bottom_reversal_state_machine_audit
 from cyb_bottom_pathways import bottom_pathway_comparison_audit
 from cyb_dual_path_cycle import dual_path_cycle_audit, causal_dual_path_replay, confirmation_quality_audit
 from cyb_lifecycle_audit import full_cycle_lifecycle_audit
-from cyb_monthly_ema_fan import monthly_ema_fan_audit, monthly_fan_weekly_gate_audit, monthly_fan_combined_structure_audit
+from cyb_monthly_ema_fan import monthly_ema_fan_audit, monthly_fan_weekly_gate_audit, monthly_fan_combined_structure_audit, monthly_fan_walk_forward_audit
 
 DEFAULT_CSV = Path("real_data/01_指数数据/cyb_index_daily.csv")
 DEFAULT_OUTPUT = Path("research/cyb_major_cycle_research.json")
