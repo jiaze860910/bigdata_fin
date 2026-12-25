@@ -14,6 +14,8 @@ on:
       - 'tools/cyb_bottom_pathways.py'
       - 'tools/cyb_dual_path_cycle.py'
       - 'tools/cyb_weekly_monthly_cross_layer.py'
+      - 'tools/cyb_cross_layer_oos.py'
+      - 'tests/test_cyb_cross_layer_oos.py'
       - 'tests/test_cyb_weekly_monthly_cross_layer.py'
       - 'tests/test_cyb_dual_path_cycle.py'
       - 'tests/test_cyb_major_cycle_research.py'
