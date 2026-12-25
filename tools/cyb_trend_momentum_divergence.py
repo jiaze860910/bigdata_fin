@@ -64,14 +64,18 @@ def trend_momentum_divergence_audit(maturity_audit, min_matured_training_events=
     no_rule_rows = [x for x in oos if not x["rule_trigger"]]
     dedup = {}
     for weeks in (13, 26, 39):
-        selected = _deduplicate(rule_rows, weeks)
+        # Deduplicate the entire event stream first, before assigning rule/control cohorts.
+        selected_all = _deduplicate(oos, weeks)
+        selected_rule = [x for x in selected_all if x["rule_trigger"]]
+        selected_control = [x for x in selected_all if not x["rule_trigger"]]
         dedup[str(weeks)] = {
-            "window_weeks": weeks, "retained_rule_events": len(selected),
-            "removed_as_nearby_duplicates": len(rule_rows) - len(selected),
-            "rule_cohort": _summary(selected),
-            "non_rule_cohort": _summary(_deduplicate(no_rule_rows, weeks)),
-            "retained_event_dates": [x["confirmation_date"] for x in selected],
-            "method": "只按确认日期贪心去重，保留每簇最早事件；不按未来收益挑选。",
+            "window_weeks": weeks, "retained_events": len(selected_all),
+            "removed_as_nearby_duplicates": len(oos) - len(selected_all),
+            "retained_rule_events": len(selected_rule),
+            "rule_cohort": _summary(selected_rule),
+            "non_rule_cohort": _summary(selected_control),
+            "retained_event_dates": [x["confirmation_date"] for x in selected_all],
+            "method": "先对全体事件按确认日期贪心去重，再划分规则/对照组；保留每簇最早事件，不按未来收益挑选。",
         }
 
     # Strict chronological leave-one-cycle-out: exclude the held-out cycle entirely,
