@@ -292,7 +292,7 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <div id="lifePhaseRows" class="muted">读取中…</div>
 <div class="advice-note" id="lifeAuditMethod">生命周期审计口径加载中…</div>
 <h3 style="font-size:15px;margin:20px 0 8px">月线EMA均线扇｜空头发散 → 空头收敛 → 均线压缩 → 多头转向 → 多头发散</h3>
-<p class="section-intro">V1.2.9研究实验。使用EMA3/5/8/10/12/15/20作为短中期均线扇，EMA50作长期背景；只使用完整月线，未收盘自然月不进入状态判断。本版新增六个月扇宽压缩程度、连续收敛/发散月份、七组EMA斜率广度，以及收敛条件联合敏感性和信号后重新发散审计。</p>
+<p class="section-intro">V1.3.0研究实验。使用EMA3/5/8/10/12/15/20作为短中期均线扇，EMA50作长期背景；只使用完整月线，未收盘自然月不进入状态判断。本版新增六个月扇宽压缩程度、连续收敛/发散月份、七组EMA斜率广度，以及收敛条件联合敏感性和信号后重新发散审计。</p>
 <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0">
  <div class="card"><div class="label">最新完整月线</div><div class="value" id="fanLatestMonth">—</div></div>
  <div class="card"><div class="label">月线EMA扇状态</div><div class="value" id="fanLatestState">—</div></div>
@@ -305,7 +305,7 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <div id="fanStateCounts" class="muted">读取中…</div>
 <h3 style="font-size:14px;margin:14px 0 8px">历史大牛与熊市反弹对照</h3>
 <div id="fanPhaseRows" class="muted">读取中…</div>
-<div class="advice-note" id="fanMethod">V1.2.9月线扇完整生命周期审计加载中…</div>
+<div class="advice-note" id="fanMethod">V1.3.0月线扇完整生命周期审计加载中…</div>
 </section>
 </div>
 </details>
@@ -784,6 +784,12 @@ fetch('data/major_cycle_research.json').then(r=>{if(!r.ok)throw new Error('研�
  put('fanLifeLatestState',stageLabels[lastLife.state]||lastLife.state||'—');
  const stageEl=document.getElementById('fanLifeStageCounts');
  if(stageEl)stageEl.innerHTML=Object.entries(life.state_counts||{}).map(([k,v])=>'<div class="kv"><span>'+(stageLabels[k]||k)+'</span><b>'+v+'个月</b></div>').join('');
+ const seqEl=document.getElementById('fanTransitionSequences');
+ if(seqEl)seqEl.innerHTML=(life.compression_transition_sequences||[]).map(s=>{
+  const m=s.milestones_within_12m||{};
+  const items=Object.entries(m).sort((a,b)=>a[1].localeCompare(b[1])).map(([k,d])=>d+' '+k.replaceAll('_',' ')).join(' → ');
+  return '<div class="kv"><span><b>'+s.compression_start+'</b>｜压缩 '+s.compression_duration_months+'个月<br><span class="muted">'+(items||'12个月内无均线斜率/价格上穿事件')+'</span><br><span class="muted">12个月收益：'+(s.forward_12m_status==='complete'?s.forward_12m_return_pct+'%':'待观察')+'</span></span></div>';
+ }).join('')||'暂无压缩事件';
  const cc=life.compression_context_comparison||{};
  const ccEl=document.getElementById('fanCompressionContext');
  if(ccEl)ccEl.innerHTML=['high','low'].map(k=>{const v=cc[k]||{};return '<div class="kv"><span>'+(k==='high'?'此前6个月空头发散≥3个月':'此前6个月空头发散不足3个月')+'｜压缩事件 '+v.episodes+'</span><b>6个月正收益 '+v.forward_6m_positive+'/'+v.forward_6m_complete+'</b></div>'+(v.examples||[]).map(e=>'<div class="muted">'+e.start+'｜此前空头发散 '+e.pre_context.prior_6m_bear_expansion_months+'个月｜价格/EMA50 '+e.pre_context.start_price_vs_ema50_pct+'%｜EMA50斜率 '+e.pre_context.start_ema50_slope_3m_pct+'%｜6月收益 '+(e.forward_6m.status==='complete'?e.forward_6m.return_pct+'%':'待观察')+'</div>').join('')}).join('');
