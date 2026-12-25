@@ -17,7 +17,7 @@ class BottomCandidateLifecycleAuditTests(unittest.TestCase):
             start = "2020-01-31"
             if i >= 5:
                 status, start = "watch", None
-            bad = i in (3, 4)
+            bad = i in (2, 3, 4)
             months.append({
                 "date": day, "ema_negative_slope_count": 6 if bad else 0,
                 "ema20_slope_3m_pct": -1.0 if bad else 1.0,
