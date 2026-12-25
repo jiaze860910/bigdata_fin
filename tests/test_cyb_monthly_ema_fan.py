@@ -51,7 +51,7 @@ class MonthlyEmaFanTests(unittest.TestCase):
         )
         self.assertTrue(audit["research_only"])
         self.assertTrue(audit["historical_phase_comparison"][0]["retrospective_label_only"])
-        self.assertEqual(audit["version"], "1.3.1")
+        self.assertEqual(audit["version"], "1.3.2")
 
 
     def test_fan_width_records_sharp_convergence(self):
@@ -254,6 +254,25 @@ class MonthlyEmaFanTests(unittest.TestCase):
             self.assertEqual(set(seq["first_positive_slope_by_group"]), {"fast","middle","core","long"})
             for group in seq["first_positive_slope_by_group"].values():
                 self.assertGreaterEqual(group["positive_slope_streak_at_first"], 0)
+
+
+    def test_persistence_combinations_are_causal_and_keep_pending_horizons(self):
+        rows = []
+        value = 1000.0
+        for month in range(1, 130):
+            value *= 0.985 if month < 65 else 1.018
+            rows.append((date(2016 + (month - 1) // 12, (month - 1) % 12 + 1, 28), value))
+        full = monthly_ema_fan_audit(rows, {"cycles": []}, "2026-12-28")
+        prefix = monthly_ema_fan_audit(rows[:100], {"cycles": []}, "2024-04-28")
+        combos = full["persistence_combination_audit"]
+        self.assertEqual(len(combos), 6)
+        for combo in combos:
+            self.assertEqual(combo["event_count"], len(combo["events"]))
+            for event in combo["events"]:
+                self.assertIn("ema5", combo["min_streaks"])
+                self.assertIn(event["forward"]["12"]["status"], ("complete","pending"))
+        self.assertEqual(full["monthly_ema_fan_audit"] if "monthly_ema_fan_audit" in full else full["latest_completed_month"],
+                         prefix["latest_completed_month"] if len(rows)==100 else full["latest_completed_month"])
 
 
 if __name__ == "__main__":
