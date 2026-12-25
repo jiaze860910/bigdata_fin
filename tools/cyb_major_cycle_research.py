@@ -27,6 +27,7 @@ from cyb_targeted_confirmation_contrast import targeted_confirmation_contrast
 from cyb_trend_momentum_maturity import trend_momentum_maturity_audit
 from cyb_trend_momentum_divergence import trend_momentum_divergence_audit
 from cyb_dual_recovery_paths import dual_recovery_path_audit
+from cyb_midcycle_reacceleration import midcycle_reacceleration_audit
 
 DEFAULT_CSV = Path("real_data/01_指数数据/cyb_index_daily.csv")
 DEFAULT_OUTPUT = Path("research/cyb_major_cycle_research.json")
@@ -2775,10 +2776,11 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
     trend_momentum_maturity_audit_result = trend_momentum_maturity_audit(confirmation_quality, weekly_monthly_cross_layer, label_audit)
     trend_momentum_divergence_audit_result = trend_momentum_divergence_audit(trend_momentum_maturity_audit_result)
     dual_recovery_path_audit_result = dual_recovery_path_audit(trend_momentum_maturity_audit_result, weekly_monthly_cross_layer)
+    midcycle_reacceleration_audit_result = midcycle_reacceleration_audit(monthly_fan.get("monthly_states", []), monthly_fan_three_path.get("monthly_path_states", []), label_audit, analysis_start=START_DATE.isoformat())
     trough_coverage = historical_trough_coverage_audit(bottom_formation["weekly_states"], daily_ohlc if daily_ohlc is not None else [(d, close, close, close) for d, close in rows], bear_audit)
     return {
         "model": "创业板完整大周期研究版",
-        "version": "1.5.2",
+        "version": "1.5.3",
         "data_start": rows[0][0].isoformat(),
         "analysis_start": START_DATE.isoformat(),
         "data_end": rows[-1][0].isoformat(),
@@ -2831,6 +2833,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         "trend_momentum_maturity_audit": trend_momentum_maturity_audit_result,
         "trend_momentum_divergence_audit": trend_momentum_divergence_audit_result,
         "dual_recovery_path_audit": dual_recovery_path_audit_result,
+        "midcycle_reacceleration_audit": midcycle_reacceleration_audit_result,
         "historical_trough_coverage_audit": trough_coverage,
         "walk_forward": {
             "method": "周MA20/40/60结构、MA20/40四周斜率；熊市预警需连续3周收盘低于MA20且MA20下行；牛市确认需连续3周收盘>MA20>MA40>MA60且MA20/40均上行。",
