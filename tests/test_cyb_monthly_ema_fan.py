@@ -340,6 +340,7 @@ if __name__ == "__main__":
                 # Trend continuation cannot activate without a positive long EMA50 slope.
                 base = next(x for x in monthly_ema_fan_states(rows) if x["date"] == month["date"])
                 self.assertGreater(base["ema50_slope_3m_pct"], 0)
+                self.assertLessEqual(base["price_vs_ema50_pct"], 30)
 
     def test_three_path_does_not_require_ema50_for_slow_base_candidate(self):
         rows = []
