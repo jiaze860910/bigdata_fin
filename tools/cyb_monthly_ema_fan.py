@@ -276,6 +276,41 @@ def _monthly_fan_lifecycle(rows):
                 "return_pct": round((future["close"] / episode["start_close"] - 1) * 100, 2),
                 "max_drawdown_pct": round((trough / episode["start_close"] - 1) * 100, 2),
             }
+    transition_events = []
+    for i, row in enumerate(rows):
+        slopes = row.get("ema_slopes_3m_pct") or {}
+        prev_slopes = rows[i - 1].get("ema_slopes_3m_pct") or {} if i else {}
+        turns = []
+        for period in ("3", "5", "8", "10", "12", "15", "20"):
+            now, prev = slopes.get(period), prev_slopes.get(period)
+            if now is not None and prev is not None:
+                if prev <= 0 < now: turns.append("ema" + period + "_slope_up")
+                elif prev >= 0 > now: turns.append("ema" + period + "_slope_down")
+        ema, prev_ema = row.get("ema") or {}, (rows[i - 1].get("ema") or {}) if i else {}
+        for period in ("20", "50"):
+            now_line, old_line = ema.get(period), prev_ema.get(period)
+            if now_line and old_line:
+                if rows[i - 1]["close"] <= old_line and row["close"] > now_line:
+                    turns.append("price_cross_above_ema" + period)
+                elif rows[i - 1]["close"] >= old_line and row["close"] < now_line:
+                    turns.append("price_cross_below_ema" + period)
+        if turns: transition_events.append({"date": row["date"], "events": turns})
+    transition_sequences = []
+    for episode in [x for x in episodes if x["state"] == "fan_compression"]:
+        start_index = next(i for i, x in enumerate(staged) if x["date"] == episode["start_date"])
+        end_index = min(len(rows), start_index + 13)
+        milestones = {}
+        for event in transition_events:
+            if rows[start_index]["date"] <= event["date"] <= rows[end_index - 1]["date"]:
+                for name in event["events"]: milestones.setdefault(name, event["date"])
+        transition_sequences.append({
+            "compression_start": episode["start_date"],
+            "compression_duration_months": episode["duration_months"],
+            "milestones_within_12m": milestones,
+            "forward_12m_status": episode["forward_outcomes"]["12"]["status"],
+            "forward_12m_return_pct": episode["forward_outcomes"]["12"]["return_pct"],
+        })
+
     compression_groups = [x for x in episodes if x["state"] == "fan_compression"]
     compression_context = {
         "episode_count": len(compression_groups),
@@ -296,6 +331,8 @@ def _monthly_fan_lifecycle(rows):
         }
     return {"monthly_states": staged, "episodes": episodes,
             "compression_context_comparison": compression_comparison,
+            "transition_events": transition_events,
+            "compression_transition_sequences": transition_sequences,
             "state_episode_count": len(episodes),
             "state_counts": {k: sum(x["state"] == k for x in staged)
                              for k in sorted({x["state"] for x in staged})},
@@ -340,7 +377,7 @@ def monthly_ema_fan_audit(daily_rows, historical_cycles=None, as_of_date=None):
     latest = states[-1] if states else None
     lifecycle = _monthly_fan_lifecycle(states)
     return {
-        "version": "1.2.9",
+        "version": "1.3.0",
         "method": (
             "日线收盘价聚合为完整自然月最后交易日收盘；EMA3/5/8/10/12/15/20构成主均线扇，"
             "EMA50作长期背景；用扇形排序、3个月EMA10斜率和3个月扇形间距变化识别发散/收敛。"
@@ -551,7 +588,7 @@ def monthly_fan_weekly_gate_audit(daily_rows, lifecycle_audit, historical_cycles
             anchors.append(match)
 
     return {
-        "version": "1.2.9",
+        "version": "1.3.0",
         "method": "把每个因果周线bull_watch/bull_confirmed区间首周，与该日期之前最近一个已完成月线EMA扇状态对齐。严格实验门槛=月线处于bull_fan_contraction/divergence/flat，且月收盘高于EMA50。历史周期标签只用于事后分组，不参与信号生成。",
         "weekly_bull_signal_count": len(records),
         "strict_gate_pass_count": sum(x["strict_monthly_gate_pass"] for x in records),
