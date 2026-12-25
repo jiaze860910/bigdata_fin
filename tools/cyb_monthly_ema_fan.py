@@ -1037,7 +1037,7 @@ def monthly_fan_path_attribution_audit(monthly_path_states, weekly_confirmations
         trailing = rows[max(0, i - 11):i + 1]
         prior_bear_expansion = sum(
             1 for x in trailing[:-1]
-            if x.get("state") == "bear_fan_expansion"
+            if x.get("monthly_state") == "bear_fan_expansion"
         )
         if v and slow:
             attribution = "mixed_v_and_slow_recovery"
