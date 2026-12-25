@@ -143000,11 +143000,23 @@
           "signal_date": "2013-02-01",
           "monthly_context_date": "2013-01-31",
           "paths": {},
-          "ever_candidate_seen": true,
+          "latest_episodes": {
+            "v_shape_recovery": {
+              "candidate_start_date": "2011-02-28",
+              "age_months": 23,
+              "current_status": "watch",
+              "state_active": false,
+              "last_active_month": "2011-02-28",
+              "state_end_status": "inactive",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
           "expiry": {
             "3": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143013,6 +143025,7 @@
             "6": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143021,6 +143034,7 @@
             "9": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143029,6 +143043,7 @@
             "12": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143037,6 +143052,7 @@
             "18": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143049,25 +143065,56 @@
           "monthly_context_date": "2013-02-28",
           "paths": {
             "v_shape_recovery": {
-              "status": "candidate",
               "candidate_start_date": "2013-02-28",
               "age_months": 0,
+              "current_status": "candidate",
+              "state_active": true,
+              "last_active_month": "2013-02-28",
+              "state_end_status": "confirmed",
               "deterioration_2m_date": null,
               "deterioration_3m_date": null
             },
             "slow_base_formation": {
-              "status": "candidate",
               "candidate_start_date": "2013-02-28",
               "age_months": 0,
+              "current_status": "candidate",
+              "state_active": true,
+              "last_active_month": "2013-02-28",
+              "state_end_status": "confirmed",
               "deterioration_2m_date": null,
               "deterioration_3m_date": null
             }
           },
-          "ever_candidate_seen": true,
+          "latest_episodes": {
+            "v_shape_recovery": {
+              "candidate_start_date": "2013-02-28",
+              "age_months": 0,
+              "current_status": "candidate",
+              "state_active": true,
+              "last_active_month": "2013-02-28",
+              "state_end_status": "confirmed",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "candidate_start_date": "2013-02-28",
+              "age_months": 0,
+              "current_status": "candidate",
+              "state_active": true,
+              "last_active_month": "2013-02-28",
+              "state_end_status": "confirmed",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
           "expiry": {
             "3": {
               "active_path_count": 2,
               "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
@@ -143088,6 +143135,10 @@
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
+              "state_active_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
               "pass_with_2m_invalidation": [
                 "slow_base_formation",
                 "v_shape_recovery"
@@ -143102,6 +143153,10 @@
             "9": {
               "active_path_count": 2,
               "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
@@ -143122,6 +143177,10 @@
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
+              "state_active_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
               "pass_with_2m_invalidation": [
                 "slow_base_formation",
                 "v_shape_recovery"
@@ -143136,6 +143195,10 @@
             "18": {
               "active_path_count": 2,
               "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
@@ -143162,11 +143225,33 @@
           "signal_date": "2014-01-10",
           "monthly_context_date": "2013-12-31",
           "paths": {},
-          "ever_candidate_seen": true,
+          "latest_episodes": {
+            "v_shape_recovery": {
+              "candidate_start_date": "2013-02-28",
+              "age_months": 10,
+              "current_status": "watch",
+              "state_active": false,
+              "last_active_month": "2013-04-26",
+              "state_end_status": "watch",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "candidate_start_date": "2013-02-28",
+              "age_months": 10,
+              "current_status": "inactive",
+              "state_active": false,
+              "last_active_month": "2013-04-26",
+              "state_end_status": "inactive",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
           "expiry": {
             "3": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143175,6 +143260,7 @@
             "6": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143183,6 +143269,7 @@
             "9": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143190,7 +143277,11 @@
             },
             "12": {
               "active_path_count": 0,
-              "age_valid_paths": [],
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143198,7 +143289,11 @@
             },
             "18": {
               "active_path_count": 0,
-              "age_valid_paths": [],
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143210,11 +143305,33 @@
           "signal_date": "2014-01-10",
           "monthly_context_date": "2013-12-31",
           "paths": {},
-          "ever_candidate_seen": true,
+          "latest_episodes": {
+            "v_shape_recovery": {
+              "candidate_start_date": "2013-02-28",
+              "age_months": 10,
+              "current_status": "watch",
+              "state_active": false,
+              "last_active_month": "2013-04-26",
+              "state_end_status": "watch",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "candidate_start_date": "2013-02-28",
+              "age_months": 10,
+              "current_status": "inactive",
+              "state_active": false,
+              "last_active_month": "2013-04-26",
+              "state_end_status": "inactive",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
           "expiry": {
             "3": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143223,6 +143340,7 @@
             "6": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143231,6 +143349,7 @@
             "9": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143238,7 +143357,11 @@
             },
             "12": {
               "active_path_count": 0,
-              "age_valid_paths": [],
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143246,7 +143369,11 @@
             },
             "18": {
               "active_path_count": 0,
-              "age_valid_paths": [],
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143264,11 +143391,35 @@
           "signal_date": "2014-09-05",
           "monthly_context_date": "2014-08-29",
           "paths": {},
-          "ever_candidate_seen": true,
+          "latest_episodes": {
+            "v_shape_recovery": {
+              "candidate_start_date": "2014-05-30",
+              "age_months": 3,
+              "current_status": "watch",
+              "state_active": false,
+              "last_active_month": "2014-07-31",
+              "state_end_status": "watch",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "candidate_start_date": "2013-02-28",
+              "age_months": 18,
+              "current_status": "inactive",
+              "state_active": false,
+              "last_active_month": "2013-04-26",
+              "state_end_status": "inactive",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
           "expiry": {
             "3": {
               "active_path_count": 0,
-              "age_valid_paths": [],
+              "age_valid_paths": [
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143276,7 +143427,10 @@
             },
             "6": {
               "active_path_count": 0,
-              "age_valid_paths": [],
+              "age_valid_paths": [
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143284,7 +143438,10 @@
             },
             "9": {
               "active_path_count": 0,
-              "age_valid_paths": [],
+              "age_valid_paths": [
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143292,7 +143449,10 @@
             },
             "12": {
               "active_path_count": 0,
-              "age_valid_paths": [],
+              "age_valid_paths": [
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143300,7 +143460,11 @@
             },
             "18": {
               "active_path_count": 0,
-              "age_valid_paths": [],
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143312,11 +143476,33 @@
           "signal_date": "2014-10-17",
           "monthly_context_date": "2014-09-30",
           "paths": {},
-          "ever_candidate_seen": true,
+          "latest_episodes": {
+            "v_shape_recovery": {
+              "candidate_start_date": "2014-05-30",
+              "age_months": 4,
+              "current_status": "watch",
+              "state_active": false,
+              "last_active_month": "2014-07-31",
+              "state_end_status": "watch",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "candidate_start_date": "2013-02-28",
+              "age_months": 19,
+              "current_status": "inactive",
+              "state_active": false,
+              "last_active_month": "2013-04-26",
+              "state_end_status": "inactive",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
           "expiry": {
             "3": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143324,7 +143510,10 @@
             },
             "6": {
               "active_path_count": 0,
-              "age_valid_paths": [],
+              "age_valid_paths": [
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143332,7 +143521,10 @@
             },
             "9": {
               "active_path_count": 0,
-              "age_valid_paths": [],
+              "age_valid_paths": [
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143340,7 +143532,10 @@
             },
             "12": {
               "active_path_count": 0,
-              "age_valid_paths": [],
+              "age_valid_paths": [
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143348,7 +143543,10 @@
             },
             "18": {
               "active_path_count": 0,
-              "age_valid_paths": [],
+              "age_valid_paths": [
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143366,11 +143564,33 @@
           "signal_date": "2015-12-31",
           "monthly_context_date": "2015-12-31",
           "paths": {},
-          "ever_candidate_seen": true,
+          "latest_episodes": {
+            "v_shape_recovery": {
+              "candidate_start_date": "2014-05-30",
+              "age_months": 19,
+              "current_status": "watch",
+              "state_active": false,
+              "last_active_month": "2014-07-31",
+              "state_end_status": "watch",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "candidate_start_date": "2013-02-28",
+              "age_months": 34,
+              "current_status": "inactive",
+              "state_active": false,
+              "last_active_month": "2013-04-26",
+              "state_end_status": "inactive",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
           "expiry": {
             "3": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143379,6 +143599,7 @@
             "6": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143387,6 +143608,7 @@
             "9": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143395,6 +143617,7 @@
             "12": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143403,6 +143626,7 @@
             "18": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143414,11 +143638,33 @@
           "signal_date": "2015-12-31",
           "monthly_context_date": "2015-12-31",
           "paths": {},
-          "ever_candidate_seen": true,
+          "latest_episodes": {
+            "v_shape_recovery": {
+              "candidate_start_date": "2014-05-30",
+              "age_months": 19,
+              "current_status": "watch",
+              "state_active": false,
+              "last_active_month": "2014-07-31",
+              "state_end_status": "watch",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "candidate_start_date": "2013-02-28",
+              "age_months": 34,
+              "current_status": "inactive",
+              "state_active": false,
+              "last_active_month": "2013-04-26",
+              "state_end_status": "inactive",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
           "expiry": {
             "3": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143427,6 +143673,7 @@
             "6": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143435,6 +143682,7 @@
             "9": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143443,6 +143691,7 @@
             "12": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143451,6 +143700,7 @@
             "18": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143468,11 +143718,33 @@
           "signal_date": "2016-07-08",
           "monthly_context_date": "2016-06-30",
           "paths": {},
-          "ever_candidate_seen": true,
+          "latest_episodes": {
+            "v_shape_recovery": {
+              "candidate_start_date": "2014-05-30",
+              "age_months": 25,
+              "current_status": "watch",
+              "state_active": false,
+              "last_active_month": "2014-07-31",
+              "state_end_status": "watch",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "candidate_start_date": "2013-02-28",
+              "age_months": 40,
+              "current_status": "watch",
+              "state_active": false,
+              "last_active_month": "2013-04-26",
+              "state_end_status": "inactive",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
           "expiry": {
             "3": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143481,6 +143753,7 @@
             "6": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143489,6 +143762,7 @@
             "9": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143497,6 +143771,7 @@
             "12": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143505,6 +143780,7 @@
             "18": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143516,11 +143792,33 @@
           "signal_date": "2016-07-08",
           "monthly_context_date": "2016-06-30",
           "paths": {},
-          "ever_candidate_seen": true,
+          "latest_episodes": {
+            "v_shape_recovery": {
+              "candidate_start_date": "2014-05-30",
+              "age_months": 25,
+              "current_status": "watch",
+              "state_active": false,
+              "last_active_month": "2014-07-31",
+              "state_end_status": "watch",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "candidate_start_date": "2013-02-28",
+              "age_months": 40,
+              "current_status": "watch",
+              "state_active": false,
+              "last_active_month": "2013-04-26",
+              "state_end_status": "inactive",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
           "expiry": {
             "3": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143529,6 +143827,7 @@
             "6": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143537,6 +143836,7 @@
             "9": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143545,6 +143845,7 @@
             "12": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143553,6 +143854,7 @@
             "18": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143570,11 +143872,33 @@
           "signal_date": "2018-05-04",
           "monthly_context_date": "2018-04-27",
           "paths": {},
-          "ever_candidate_seen": true,
+          "latest_episodes": {
+            "v_shape_recovery": {
+              "candidate_start_date": "2014-05-30",
+              "age_months": 47,
+              "current_status": "watch",
+              "state_active": false,
+              "last_active_month": "2014-07-31",
+              "state_end_status": "watch",
+              "deterioration_2m_date": "2017-06-30",
+              "deterioration_3m_date": "2017-07-31"
+            },
+            "slow_base_formation": {
+              "candidate_start_date": "2013-02-28",
+              "age_months": 62,
+              "current_status": "inactive",
+              "state_active": false,
+              "last_active_month": "2013-04-26",
+              "state_end_status": "inactive",
+              "deterioration_2m_date": "2017-06-30",
+              "deterioration_3m_date": "2017-07-31"
+            }
+          },
           "expiry": {
             "3": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143583,6 +143907,7 @@
             "6": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143591,6 +143916,7 @@
             "9": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143599,6 +143925,7 @@
             "12": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143607,6 +143934,7 @@
             "18": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143618,11 +143946,33 @@
           "signal_date": "2018-05-04",
           "monthly_context_date": "2018-04-27",
           "paths": {},
-          "ever_candidate_seen": true,
+          "latest_episodes": {
+            "v_shape_recovery": {
+              "candidate_start_date": "2014-05-30",
+              "age_months": 47,
+              "current_status": "watch",
+              "state_active": false,
+              "last_active_month": "2014-07-31",
+              "state_end_status": "watch",
+              "deterioration_2m_date": "2017-06-30",
+              "deterioration_3m_date": "2017-07-31"
+            },
+            "slow_base_formation": {
+              "candidate_start_date": "2013-02-28",
+              "age_months": 62,
+              "current_status": "inactive",
+              "state_active": false,
+              "last_active_month": "2013-04-26",
+              "state_end_status": "inactive",
+              "deterioration_2m_date": "2017-06-30",
+              "deterioration_3m_date": "2017-07-31"
+            }
+          },
           "expiry": {
             "3": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143631,6 +143981,7 @@
             "6": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143639,6 +143990,7 @@
             "9": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143647,6 +143999,7 @@
             "12": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143655,6 +144008,7 @@
             "18": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143673,25 +144027,56 @@
           "monthly_context_date": "2019-09-30",
           "paths": {
             "v_shape_recovery": {
-              "status": "candidate",
               "candidate_start_date": "2019-09-30",
               "age_months": 0,
+              "current_status": "candidate",
+              "state_active": true,
+              "last_active_month": "2019-09-30",
+              "state_end_status": "confirmed",
               "deterioration_2m_date": null,
               "deterioration_3m_date": null
             },
             "slow_base_formation": {
-              "status": "candidate",
               "candidate_start_date": "2019-09-30",
               "age_months": 0,
+              "current_status": "candidate",
+              "state_active": true,
+              "last_active_month": "2019-09-30",
+              "state_end_status": "confirmed",
               "deterioration_2m_date": null,
               "deterioration_3m_date": null
             }
           },
-          "ever_candidate_seen": true,
+          "latest_episodes": {
+            "v_shape_recovery": {
+              "candidate_start_date": "2019-09-30",
+              "age_months": 0,
+              "current_status": "candidate",
+              "state_active": true,
+              "last_active_month": "2019-09-30",
+              "state_end_status": "confirmed",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "candidate_start_date": "2019-09-30",
+              "age_months": 0,
+              "current_status": "candidate",
+              "state_active": true,
+              "last_active_month": "2019-09-30",
+              "state_end_status": "confirmed",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
           "expiry": {
             "3": {
               "active_path_count": 2,
               "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
@@ -143712,6 +144097,10 @@
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
+              "state_active_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
               "pass_with_2m_invalidation": [
                 "slow_base_formation",
                 "v_shape_recovery"
@@ -143726,6 +144115,10 @@
             "9": {
               "active_path_count": 2,
               "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
@@ -143746,6 +144139,10 @@
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
+              "state_active_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
               "pass_with_2m_invalidation": [
                 "slow_base_formation",
                 "v_shape_recovery"
@@ -143760,6 +144157,10 @@
             "18": {
               "active_path_count": 2,
               "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
@@ -143781,25 +144182,56 @@
           "monthly_context_date": "2019-09-30",
           "paths": {
             "v_shape_recovery": {
-              "status": "candidate",
               "candidate_start_date": "2019-09-30",
               "age_months": 0,
+              "current_status": "candidate",
+              "state_active": true,
+              "last_active_month": "2019-09-30",
+              "state_end_status": "confirmed",
               "deterioration_2m_date": null,
               "deterioration_3m_date": null
             },
             "slow_base_formation": {
-              "status": "candidate",
               "candidate_start_date": "2019-09-30",
               "age_months": 0,
+              "current_status": "candidate",
+              "state_active": true,
+              "last_active_month": "2019-09-30",
+              "state_end_status": "confirmed",
               "deterioration_2m_date": null,
               "deterioration_3m_date": null
             }
           },
-          "ever_candidate_seen": true,
+          "latest_episodes": {
+            "v_shape_recovery": {
+              "candidate_start_date": "2019-09-30",
+              "age_months": 0,
+              "current_status": "candidate",
+              "state_active": true,
+              "last_active_month": "2019-09-30",
+              "state_end_status": "confirmed",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "candidate_start_date": "2019-09-30",
+              "age_months": 0,
+              "current_status": "candidate",
+              "state_active": true,
+              "last_active_month": "2019-09-30",
+              "state_end_status": "confirmed",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
           "expiry": {
             "3": {
               "active_path_count": 2,
               "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
@@ -143820,6 +144252,10 @@
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
+              "state_active_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
               "pass_with_2m_invalidation": [
                 "slow_base_formation",
                 "v_shape_recovery"
@@ -143834,6 +144270,10 @@
             "9": {
               "active_path_count": 2,
               "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
@@ -143854,6 +144294,10 @@
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
+              "state_active_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
               "pass_with_2m_invalidation": [
                 "slow_base_formation",
                 "v_shape_recovery"
@@ -143868,6 +144312,10 @@
             "18": {
               "active_path_count": 2,
               "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
@@ -143894,11 +144342,33 @@
           "signal_date": "2021-05-28",
           "monthly_context_date": "2021-04-30",
           "paths": {},
-          "ever_candidate_seen": true,
+          "latest_episodes": {
+            "v_shape_recovery": {
+              "candidate_start_date": "2019-09-30",
+              "age_months": 19,
+              "current_status": "watch",
+              "state_active": false,
+              "last_active_month": "2020-01-23",
+              "state_end_status": "watch",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "candidate_start_date": "2019-09-30",
+              "age_months": 19,
+              "current_status": "inactive",
+              "state_active": false,
+              "last_active_month": "2020-01-23",
+              "state_end_status": "inactive",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
           "expiry": {
             "3": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143907,6 +144377,7 @@
             "6": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143915,6 +144386,7 @@
             "9": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143923,6 +144395,7 @@
             "12": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143931,6 +144404,7 @@
             "18": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143942,11 +144416,33 @@
           "signal_date": "2021-05-28",
           "monthly_context_date": "2021-04-30",
           "paths": {},
-          "ever_candidate_seen": true,
+          "latest_episodes": {
+            "v_shape_recovery": {
+              "candidate_start_date": "2019-09-30",
+              "age_months": 19,
+              "current_status": "watch",
+              "state_active": false,
+              "last_active_month": "2020-01-23",
+              "state_end_status": "watch",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "candidate_start_date": "2019-09-30",
+              "age_months": 19,
+              "current_status": "inactive",
+              "state_active": false,
+              "last_active_month": "2020-01-23",
+              "state_end_status": "inactive",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
           "expiry": {
             "3": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143955,6 +144451,7 @@
             "6": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143963,6 +144460,7 @@
             "9": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143971,6 +144469,7 @@
             "12": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143979,6 +144478,7 @@
             "18": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -143996,11 +144496,33 @@
           "signal_date": "2021-11-12",
           "monthly_context_date": "2021-10-29",
           "paths": {},
-          "ever_candidate_seen": true,
+          "latest_episodes": {
+            "v_shape_recovery": {
+              "candidate_start_date": "2019-09-30",
+              "age_months": 25,
+              "current_status": "watch",
+              "state_active": false,
+              "last_active_month": "2020-01-23",
+              "state_end_status": "watch",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "candidate_start_date": "2019-09-30",
+              "age_months": 25,
+              "current_status": "inactive",
+              "state_active": false,
+              "last_active_month": "2020-01-23",
+              "state_end_status": "inactive",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
           "expiry": {
             "3": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -144009,6 +144531,7 @@
             "6": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -144017,6 +144540,7 @@
             "9": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -144025,6 +144549,7 @@
             "12": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -144033,6 +144558,7 @@
             "18": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -144044,11 +144570,33 @@
           "signal_date": "2021-11-12",
           "monthly_context_date": "2021-10-29",
           "paths": {},
-          "ever_candidate_seen": true,
+          "latest_episodes": {
+            "v_shape_recovery": {
+              "candidate_start_date": "2019-09-30",
+              "age_months": 25,
+              "current_status": "watch",
+              "state_active": false,
+              "last_active_month": "2020-01-23",
+              "state_end_status": "watch",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "candidate_start_date": "2019-09-30",
+              "age_months": 25,
+              "current_status": "inactive",
+              "state_active": false,
+              "last_active_month": "2020-01-23",
+              "state_end_status": "inactive",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
           "expiry": {
             "3": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -144057,6 +144605,7 @@
             "6": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -144065,6 +144614,7 @@
             "9": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -144073,6 +144623,7 @@
             "12": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -144081,6 +144632,7 @@
             "18": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -144098,11 +144650,33 @@
           "signal_date": "2023-03-03",
           "monthly_context_date": "2023-02-28",
           "paths": {},
-          "ever_candidate_seen": true,
+          "latest_episodes": {
+            "v_shape_recovery": {
+              "candidate_start_date": "2019-09-30",
+              "age_months": 41,
+              "current_status": "inactive",
+              "state_active": false,
+              "last_active_month": "2020-01-23",
+              "state_end_status": "watch",
+              "deterioration_2m_date": "2022-05-31",
+              "deterioration_3m_date": "2022-11-30"
+            },
+            "slow_base_formation": {
+              "candidate_start_date": "2019-09-30",
+              "age_months": 41,
+              "current_status": "watch",
+              "state_active": false,
+              "last_active_month": "2020-01-23",
+              "state_end_status": "inactive",
+              "deterioration_2m_date": "2022-05-31",
+              "deterioration_3m_date": "2022-11-30"
+            }
+          },
           "expiry": {
             "3": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -144111,6 +144685,7 @@
             "6": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -144119,6 +144694,7 @@
             "9": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -144127,6 +144703,7 @@
             "12": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -144135,6 +144712,7 @@
             "18": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -144146,11 +144724,33 @@
           "signal_date": "2023-03-03",
           "monthly_context_date": "2023-02-28",
           "paths": {},
-          "ever_candidate_seen": true,
+          "latest_episodes": {
+            "v_shape_recovery": {
+              "candidate_start_date": "2019-09-30",
+              "age_months": 41,
+              "current_status": "inactive",
+              "state_active": false,
+              "last_active_month": "2020-01-23",
+              "state_end_status": "watch",
+              "deterioration_2m_date": "2022-05-31",
+              "deterioration_3m_date": "2022-11-30"
+            },
+            "slow_base_formation": {
+              "candidate_start_date": "2019-09-30",
+              "age_months": 41,
+              "current_status": "watch",
+              "state_active": false,
+              "last_active_month": "2020-01-23",
+              "state_end_status": "inactive",
+              "deterioration_2m_date": "2022-05-31",
+              "deterioration_3m_date": "2022-11-30"
+            }
+          },
           "expiry": {
             "3": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -144159,6 +144759,7 @@
             "6": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -144167,6 +144768,7 @@
             "9": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -144175,6 +144777,7 @@
             "12": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -144183,6 +144786,7 @@
             "18": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -144201,25 +144805,56 @@
           "monthly_context_date": "2024-11-29",
           "paths": {
             "v_shape_recovery": {
-              "status": "candidate",
               "candidate_start_date": "2024-11-29",
               "age_months": 0,
+              "current_status": "candidate",
+              "state_active": true,
+              "last_active_month": "2024-11-29",
+              "state_end_status": "confirmed",
               "deterioration_2m_date": null,
               "deterioration_3m_date": null
             },
             "slow_base_formation": {
-              "status": "candidate",
               "candidate_start_date": "2024-11-29",
               "age_months": 0,
+              "current_status": "candidate",
+              "state_active": true,
+              "last_active_month": "2024-11-29",
+              "state_end_status": "confirmed",
               "deterioration_2m_date": null,
               "deterioration_3m_date": null
             }
           },
-          "ever_candidate_seen": true,
+          "latest_episodes": {
+            "v_shape_recovery": {
+              "candidate_start_date": "2024-11-29",
+              "age_months": 0,
+              "current_status": "candidate",
+              "state_active": true,
+              "last_active_month": "2024-11-29",
+              "state_end_status": "confirmed",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "candidate_start_date": "2024-11-29",
+              "age_months": 0,
+              "current_status": "candidate",
+              "state_active": true,
+              "last_active_month": "2024-11-29",
+              "state_end_status": "confirmed",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
           "expiry": {
             "3": {
               "active_path_count": 2,
               "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
@@ -144240,6 +144875,10 @@
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
+              "state_active_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
               "pass_with_2m_invalidation": [
                 "slow_base_formation",
                 "v_shape_recovery"
@@ -144254,6 +144893,10 @@
             "9": {
               "active_path_count": 2,
               "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
@@ -144274,6 +144917,10 @@
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
+              "state_active_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
               "pass_with_2m_invalidation": [
                 "slow_base_formation",
                 "v_shape_recovery"
@@ -144288,6 +144935,10 @@
             "18": {
               "active_path_count": 2,
               "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
@@ -144309,25 +144960,56 @@
           "monthly_context_date": "2025-01-27",
           "paths": {
             "v_shape_recovery": {
-              "status": "confirmed",
               "candidate_start_date": "2024-11-29",
               "age_months": 2,
+              "current_status": "confirmed",
+              "state_active": true,
+              "last_active_month": "2025-01-27",
+              "state_end_status": "confirmed",
               "deterioration_2m_date": null,
               "deterioration_3m_date": null
             },
             "slow_base_formation": {
-              "status": "confirmed",
               "candidate_start_date": "2024-11-29",
               "age_months": 2,
+              "current_status": "confirmed",
+              "state_active": true,
+              "last_active_month": "2025-01-27",
+              "state_end_status": "confirmed",
               "deterioration_2m_date": null,
               "deterioration_3m_date": null
             }
           },
-          "ever_candidate_seen": true,
+          "latest_episodes": {
+            "v_shape_recovery": {
+              "candidate_start_date": "2024-11-29",
+              "age_months": 2,
+              "current_status": "confirmed",
+              "state_active": true,
+              "last_active_month": "2025-01-27",
+              "state_end_status": "confirmed",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "candidate_start_date": "2024-11-29",
+              "age_months": 2,
+              "current_status": "confirmed",
+              "state_active": true,
+              "last_active_month": "2025-01-27",
+              "state_end_status": "confirmed",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
           "expiry": {
             "3": {
               "active_path_count": 2,
               "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
@@ -144348,6 +145030,10 @@
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
+              "state_active_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
               "pass_with_2m_invalidation": [
                 "slow_base_formation",
                 "v_shape_recovery"
@@ -144362,6 +145048,10 @@
             "9": {
               "active_path_count": 2,
               "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
@@ -144382,6 +145072,10 @@
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
+              "state_active_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
               "pass_with_2m_invalidation": [
                 "slow_base_formation",
                 "v_shape_recovery"
@@ -144396,6 +145090,10 @@
             "18": {
               "active_path_count": 2,
               "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
@@ -144423,25 +145121,56 @@
           "monthly_context_date": "2025-07-31",
           "paths": {
             "v_shape_recovery": {
-              "status": "candidate",
               "candidate_start_date": "2025-07-31",
               "age_months": 0,
+              "current_status": "candidate",
+              "state_active": true,
+              "last_active_month": "2025-07-31",
+              "state_end_status": "watch",
               "deterioration_2m_date": null,
               "deterioration_3m_date": null
             },
             "slow_base_formation": {
-              "status": "candidate",
               "candidate_start_date": "2025-07-31",
               "age_months": 0,
+              "current_status": "candidate",
+              "state_active": true,
+              "last_active_month": "2025-07-31",
+              "state_end_status": "inactive",
               "deterioration_2m_date": null,
               "deterioration_3m_date": null
             }
           },
-          "ever_candidate_seen": true,
+          "latest_episodes": {
+            "v_shape_recovery": {
+              "candidate_start_date": "2025-07-31",
+              "age_months": 0,
+              "current_status": "candidate",
+              "state_active": true,
+              "last_active_month": "2025-07-31",
+              "state_end_status": "watch",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "candidate_start_date": "2025-07-31",
+              "age_months": 0,
+              "current_status": "candidate",
+              "state_active": true,
+              "last_active_month": "2025-07-31",
+              "state_end_status": "inactive",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
           "expiry": {
             "3": {
               "active_path_count": 2,
               "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
@@ -144462,6 +145191,10 @@
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
+              "state_active_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
               "pass_with_2m_invalidation": [
                 "slow_base_formation",
                 "v_shape_recovery"
@@ -144476,6 +145209,10 @@
             "9": {
               "active_path_count": 2,
               "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
@@ -144496,6 +145233,10 @@
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
+              "state_active_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
               "pass_with_2m_invalidation": [
                 "slow_base_formation",
                 "v_shape_recovery"
@@ -144510,6 +145251,10 @@
             "18": {
               "active_path_count": 2,
               "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
@@ -144530,11 +145275,36 @@
           "signal_date": "2025-09-12",
           "monthly_context_date": "2025-08-29",
           "paths": {},
-          "ever_candidate_seen": true,
+          "latest_episodes": {
+            "v_shape_recovery": {
+              "candidate_start_date": "2025-07-31",
+              "age_months": 1,
+              "current_status": "watch",
+              "state_active": false,
+              "last_active_month": "2025-07-31",
+              "state_end_status": "watch",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "candidate_start_date": "2025-07-31",
+              "age_months": 1,
+              "current_status": "inactive",
+              "state_active": false,
+              "last_active_month": "2025-07-31",
+              "state_end_status": "inactive",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
           "expiry": {
             "3": {
               "active_path_count": 0,
-              "age_valid_paths": [],
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -144542,7 +145312,11 @@
             },
             "6": {
               "active_path_count": 0,
-              "age_valid_paths": [],
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -144550,7 +145324,11 @@
             },
             "9": {
               "active_path_count": 0,
-              "age_valid_paths": [],
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -144558,7 +145336,11 @@
             },
             "12": {
               "active_path_count": 0,
-              "age_valid_paths": [],
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -144566,7 +145348,11 @@
             },
             "18": {
               "active_path_count": 0,
-              "age_valid_paths": [],
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -144584,11 +145370,33 @@
           "signal_date": "2026-04-24",
           "monthly_context_date": "2026-03-31",
           "paths": {},
-          "ever_candidate_seen": true,
+          "latest_episodes": {
+            "v_shape_recovery": {
+              "candidate_start_date": "2025-07-31",
+              "age_months": 8,
+              "current_status": "watch",
+              "state_active": false,
+              "last_active_month": "2025-07-31",
+              "state_end_status": "watch",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "candidate_start_date": "2025-07-31",
+              "age_months": 8,
+              "current_status": "inactive",
+              "state_active": false,
+              "last_active_month": "2025-07-31",
+              "state_end_status": "inactive",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
           "expiry": {
             "3": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -144597,6 +145405,7 @@
             "6": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -144604,7 +145413,11 @@
             },
             "9": {
               "active_path_count": 0,
-              "age_valid_paths": [],
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -144612,7 +145425,11 @@
             },
             "12": {
               "active_path_count": 0,
-              "age_valid_paths": [],
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -144620,7 +145437,11 @@
             },
             "18": {
               "active_path_count": 0,
-              "age_valid_paths": [],
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -144632,11 +145453,33 @@
           "signal_date": "2026-04-24",
           "monthly_context_date": "2026-03-31",
           "paths": {},
-          "ever_candidate_seen": true,
+          "latest_episodes": {
+            "v_shape_recovery": {
+              "candidate_start_date": "2025-07-31",
+              "age_months": 8,
+              "current_status": "watch",
+              "state_active": false,
+              "last_active_month": "2025-07-31",
+              "state_end_status": "watch",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "candidate_start_date": "2025-07-31",
+              "age_months": 8,
+              "current_status": "inactive",
+              "state_active": false,
+              "last_active_month": "2025-07-31",
+              "state_end_status": "inactive",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
           "expiry": {
             "3": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -144645,6 +145488,7 @@
             "6": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -144652,7 +145496,11 @@
             },
             "9": {
               "active_path_count": 0,
-              "age_valid_paths": [],
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -144660,7 +145508,11 @@
             },
             "12": {
               "active_path_count": 0,
-              "age_valid_paths": [],
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -144668,7 +145520,11 @@
             },
             "18": {
               "active_path_count": 0,
-              "age_valid_paths": [],
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -144681,8 +145537,9 @@
     "expiry_sensitivity": {
       "3": {
         "events": 13,
+        "historical_episode_paths": 4,
         "active_paths": 3,
-        "age_valid": 3,
+        "age_valid": 4,
         "pass_2m_invalidation": 3,
         "pass_3m_invalidation": 3,
         "reject_2m_invalidation": 10,
@@ -144690,8 +145547,9 @@
       },
       "6": {
         "events": 13,
+        "historical_episode_paths": 5,
         "active_paths": 3,
-        "age_valid": 3,
+        "age_valid": 5,
         "pass_2m_invalidation": 3,
         "pass_3m_invalidation": 3,
         "reject_2m_invalidation": 10,
@@ -144699,8 +145557,9 @@
       },
       "9": {
         "events": 13,
+        "historical_episode_paths": 6,
         "active_paths": 3,
-        "age_valid": 3,
+        "age_valid": 6,
         "pass_2m_invalidation": 3,
         "pass_3m_invalidation": 3,
         "reject_2m_invalidation": 10,
@@ -144708,8 +145567,9 @@
       },
       "12": {
         "events": 13,
+        "historical_episode_paths": 7,
         "active_paths": 3,
-        "age_valid": 3,
+        "age_valid": 7,
         "pass_2m_invalidation": 3,
         "pass_3m_invalidation": 3,
         "reject_2m_invalidation": 10,
@@ -144717,8 +145577,9 @@
       },
       "18": {
         "events": 13,
+        "historical_episode_paths": 7,
         "active_paths": 3,
-        "age_valid": 3,
+        "age_valid": 7,
         "pass_2m_invalidation": 3,
         "pass_3m_invalidation": 3,
         "reject_2m_invalidation": 10,
@@ -144734,8 +145595,8 @@
         "active_months": 2,
         "next_month_status": "watch",
         "ended_by_state_machine": true,
-        "deterioration_2m_date": null,
-        "deterioration_3m_date": null
+        "first_deterioration_2m_date": "2017-06-30",
+        "first_deterioration_3m_date": "2017-07-31"
       },
       {
         "path": "v_shape_recovery",
@@ -144745,8 +145606,8 @@
         "active_months": 1,
         "next_month_status": "inactive",
         "ended_by_state_machine": true,
-        "deterioration_2m_date": null,
-        "deterioration_3m_date": null
+        "first_deterioration_2m_date": "2017-06-30",
+        "first_deterioration_3m_date": "2017-07-31"
       },
       {
         "path": "slow_base_formation",
@@ -144756,8 +145617,8 @@
         "active_months": 3,
         "next_month_status": "inactive",
         "ended_by_state_machine": true,
-        "deterioration_2m_date": null,
-        "deterioration_3m_date": null
+        "first_deterioration_2m_date": "2017-06-30",
+        "first_deterioration_3m_date": "2017-07-31"
       },
       {
         "path": "v_shape_recovery",
@@ -144767,8 +145628,8 @@
         "active_months": 3,
         "next_month_status": "watch",
         "ended_by_state_machine": true,
-        "deterioration_2m_date": null,
-        "deterioration_3m_date": null
+        "first_deterioration_2m_date": "2017-06-30",
+        "first_deterioration_3m_date": "2017-07-31"
       },
       {
         "path": "v_shape_recovery",
@@ -144778,8 +145639,8 @@
         "active_months": 3,
         "next_month_status": "watch",
         "ended_by_state_machine": true,
-        "deterioration_2m_date": null,
-        "deterioration_3m_date": null
+        "first_deterioration_2m_date": "2017-06-30",
+        "first_deterioration_3m_date": "2017-07-31"
       },
       {
         "path": "slow_base_formation",
@@ -144789,8 +145650,8 @@
         "active_months": 2,
         "next_month_status": "inactive",
         "ended_by_state_machine": true,
-        "deterioration_2m_date": null,
-        "deterioration_3m_date": null
+        "first_deterioration_2m_date": "2022-05-31",
+        "first_deterioration_3m_date": "2022-11-30"
       },
       {
         "path": "v_shape_recovery",
@@ -144800,8 +145661,8 @@
         "active_months": 1,
         "next_month_status": "watch",
         "ended_by_state_machine": true,
-        "deterioration_2m_date": null,
-        "deterioration_3m_date": null
+        "first_deterioration_2m_date": "2022-05-31",
+        "first_deterioration_3m_date": "2022-11-30"
       },
       {
         "path": "slow_base_formation",
@@ -144811,8 +145672,8 @@
         "active_months": 5,
         "next_month_status": "inactive",
         "ended_by_state_machine": true,
-        "deterioration_2m_date": null,
-        "deterioration_3m_date": null
+        "first_deterioration_2m_date": "2022-05-31",
+        "first_deterioration_3m_date": "2022-11-30"
       },
       {
         "path": "v_shape_recovery",
@@ -144822,8 +145683,8 @@
         "active_months": 5,
         "next_month_status": "watch",
         "ended_by_state_machine": true,
-        "deterioration_2m_date": null,
-        "deterioration_3m_date": null
+        "first_deterioration_2m_date": "2022-05-31",
+        "first_deterioration_3m_date": "2022-11-30"
       },
       {
         "path": "slow_base_formation",
@@ -144833,8 +145694,8 @@
         "active_months": 6,
         "next_month_status": "watch",
         "ended_by_state_machine": true,
-        "deterioration_2m_date": null,
-        "deterioration_3m_date": null
+        "first_deterioration_2m_date": "2025-06-30",
+        "first_deterioration_3m_date": null
       },
       {
         "path": "v_shape_recovery",
@@ -144844,8 +145705,8 @@
         "active_months": 5,
         "next_month_status": "inactive",
         "ended_by_state_machine": true,
-        "deterioration_2m_date": null,
-        "deterioration_3m_date": null
+        "first_deterioration_2m_date": "2025-06-30",
+        "first_deterioration_3m_date": null
       },
       {
         "path": "slow_base_formation",
@@ -144855,8 +145716,8 @@
         "active_months": 1,
         "next_month_status": "inactive",
         "ended_by_state_machine": true,
-        "deterioration_2m_date": null,
-        "deterioration_3m_date": null
+        "first_deterioration_2m_date": "2026-11-30",
+        "first_deterioration_3m_date": null
       },
       {
         "path": "v_shape_recovery",
@@ -144866,8 +145727,8 @@
         "active_months": 1,
         "next_month_status": "watch",
         "ended_by_state_machine": true,
-        "deterioration_2m_date": null,
-        "deterioration_3m_date": null
+        "first_deterioration_2m_date": "2026-11-30",
+        "first_deterioration_3m_date": null
       }
     ],
     "diagnostic_cases": {
@@ -144881,25 +145742,56 @@
           "monthly_context_date": "2019-09-30",
           "paths": {
             "v_shape_recovery": {
-              "status": "candidate",
               "candidate_start_date": "2019-09-30",
               "age_months": 0,
+              "current_status": "candidate",
+              "state_active": true,
+              "last_active_month": "2019-09-30",
+              "state_end_status": "confirmed",
               "deterioration_2m_date": null,
               "deterioration_3m_date": null
             },
             "slow_base_formation": {
-              "status": "candidate",
               "candidate_start_date": "2019-09-30",
               "age_months": 0,
+              "current_status": "candidate",
+              "state_active": true,
+              "last_active_month": "2019-09-30",
+              "state_end_status": "confirmed",
               "deterioration_2m_date": null,
               "deterioration_3m_date": null
             }
           },
-          "ever_candidate_seen": true,
+          "latest_episodes": {
+            "v_shape_recovery": {
+              "candidate_start_date": "2019-09-30",
+              "age_months": 0,
+              "current_status": "candidate",
+              "state_active": true,
+              "last_active_month": "2019-09-30",
+              "state_end_status": "confirmed",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "candidate_start_date": "2019-09-30",
+              "age_months": 0,
+              "current_status": "candidate",
+              "state_active": true,
+              "last_active_month": "2019-09-30",
+              "state_end_status": "confirmed",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
           "expiry": {
             "3": {
               "active_path_count": 2,
               "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
@@ -144920,6 +145812,10 @@
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
+              "state_active_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
               "pass_with_2m_invalidation": [
                 "slow_base_formation",
                 "v_shape_recovery"
@@ -144934,6 +145830,10 @@
             "9": {
               "active_path_count": 2,
               "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
@@ -144954,6 +145854,10 @@
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
+              "state_active_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
               "pass_with_2m_invalidation": [
                 "slow_base_formation",
                 "v_shape_recovery"
@@ -144968,6 +145872,10 @@
             "18": {
               "active_path_count": 2,
               "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
@@ -144989,25 +145897,56 @@
           "monthly_context_date": "2019-09-30",
           "paths": {
             "v_shape_recovery": {
-              "status": "candidate",
               "candidate_start_date": "2019-09-30",
               "age_months": 0,
+              "current_status": "candidate",
+              "state_active": true,
+              "last_active_month": "2019-09-30",
+              "state_end_status": "confirmed",
               "deterioration_2m_date": null,
               "deterioration_3m_date": null
             },
             "slow_base_formation": {
-              "status": "candidate",
               "candidate_start_date": "2019-09-30",
               "age_months": 0,
+              "current_status": "candidate",
+              "state_active": true,
+              "last_active_month": "2019-09-30",
+              "state_end_status": "confirmed",
               "deterioration_2m_date": null,
               "deterioration_3m_date": null
             }
           },
-          "ever_candidate_seen": true,
+          "latest_episodes": {
+            "v_shape_recovery": {
+              "candidate_start_date": "2019-09-30",
+              "age_months": 0,
+              "current_status": "candidate",
+              "state_active": true,
+              "last_active_month": "2019-09-30",
+              "state_end_status": "confirmed",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "candidate_start_date": "2019-09-30",
+              "age_months": 0,
+              "current_status": "candidate",
+              "state_active": true,
+              "last_active_month": "2019-09-30",
+              "state_end_status": "confirmed",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
           "expiry": {
             "3": {
               "active_path_count": 2,
               "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
@@ -145028,6 +145967,10 @@
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
+              "state_active_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
               "pass_with_2m_invalidation": [
                 "slow_base_formation",
                 "v_shape_recovery"
@@ -145042,6 +145985,10 @@
             "9": {
               "active_path_count": 2,
               "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
@@ -145062,6 +146009,10 @@
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
+              "state_active_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
               "pass_with_2m_invalidation": [
                 "slow_base_formation",
                 "v_shape_recovery"
@@ -145076,6 +146027,10 @@
             "18": {
               "active_path_count": 2,
               "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
@@ -145102,11 +146057,33 @@
           "signal_date": "2021-05-28",
           "monthly_context_date": "2021-04-30",
           "paths": {},
-          "ever_candidate_seen": true,
+          "latest_episodes": {
+            "v_shape_recovery": {
+              "candidate_start_date": "2019-09-30",
+              "age_months": 19,
+              "current_status": "watch",
+              "state_active": false,
+              "last_active_month": "2020-01-23",
+              "state_end_status": "watch",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "candidate_start_date": "2019-09-30",
+              "age_months": 19,
+              "current_status": "inactive",
+              "state_active": false,
+              "last_active_month": "2020-01-23",
+              "state_end_status": "inactive",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
           "expiry": {
             "3": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -145115,6 +146092,7 @@
             "6": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -145123,6 +146101,7 @@
             "9": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -145131,6 +146110,7 @@
             "12": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -145139,6 +146119,7 @@
             "18": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -145150,11 +146131,33 @@
           "signal_date": "2021-05-28",
           "monthly_context_date": "2021-04-30",
           "paths": {},
-          "ever_candidate_seen": true,
+          "latest_episodes": {
+            "v_shape_recovery": {
+              "candidate_start_date": "2019-09-30",
+              "age_months": 19,
+              "current_status": "watch",
+              "state_active": false,
+              "last_active_month": "2020-01-23",
+              "state_end_status": "watch",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "candidate_start_date": "2019-09-30",
+              "age_months": 19,
+              "current_status": "inactive",
+              "state_active": false,
+              "last_active_month": "2020-01-23",
+              "state_end_status": "inactive",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
           "expiry": {
             "3": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -145163,6 +146166,7 @@
             "6": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -145171,6 +146175,7 @@
             "9": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -145179,6 +146184,7 @@
             "12": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -145187,6 +146193,7 @@
             "18": {
               "active_path_count": 0,
               "age_valid_paths": [],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -145205,25 +146212,56 @@
           "monthly_context_date": "2024-11-29",
           "paths": {
             "v_shape_recovery": {
-              "status": "candidate",
               "candidate_start_date": "2024-11-29",
               "age_months": 0,
+              "current_status": "candidate",
+              "state_active": true,
+              "last_active_month": "2024-11-29",
+              "state_end_status": "confirmed",
               "deterioration_2m_date": null,
               "deterioration_3m_date": null
             },
             "slow_base_formation": {
-              "status": "candidate",
               "candidate_start_date": "2024-11-29",
               "age_months": 0,
+              "current_status": "candidate",
+              "state_active": true,
+              "last_active_month": "2024-11-29",
+              "state_end_status": "confirmed",
               "deterioration_2m_date": null,
               "deterioration_3m_date": null
             }
           },
-          "ever_candidate_seen": true,
+          "latest_episodes": {
+            "v_shape_recovery": {
+              "candidate_start_date": "2024-11-29",
+              "age_months": 0,
+              "current_status": "candidate",
+              "state_active": true,
+              "last_active_month": "2024-11-29",
+              "state_end_status": "confirmed",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "candidate_start_date": "2024-11-29",
+              "age_months": 0,
+              "current_status": "candidate",
+              "state_active": true,
+              "last_active_month": "2024-11-29",
+              "state_end_status": "confirmed",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
           "expiry": {
             "3": {
               "active_path_count": 2,
               "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
@@ -145244,6 +146282,10 @@
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
+              "state_active_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
               "pass_with_2m_invalidation": [
                 "slow_base_formation",
                 "v_shape_recovery"
@@ -145258,6 +146300,10 @@
             "9": {
               "active_path_count": 2,
               "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
@@ -145278,6 +146324,10 @@
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
+              "state_active_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
               "pass_with_2m_invalidation": [
                 "slow_base_formation",
                 "v_shape_recovery"
@@ -145292,6 +146342,10 @@
             "18": {
               "active_path_count": 2,
               "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
@@ -145313,25 +146367,56 @@
           "monthly_context_date": "2025-01-27",
           "paths": {
             "v_shape_recovery": {
-              "status": "confirmed",
               "candidate_start_date": "2024-11-29",
               "age_months": 2,
+              "current_status": "confirmed",
+              "state_active": true,
+              "last_active_month": "2025-01-27",
+              "state_end_status": "confirmed",
               "deterioration_2m_date": null,
               "deterioration_3m_date": null
             },
             "slow_base_formation": {
-              "status": "confirmed",
               "candidate_start_date": "2024-11-29",
               "age_months": 2,
+              "current_status": "confirmed",
+              "state_active": true,
+              "last_active_month": "2025-01-27",
+              "state_end_status": "confirmed",
               "deterioration_2m_date": null,
               "deterioration_3m_date": null
             }
           },
-          "ever_candidate_seen": true,
+          "latest_episodes": {
+            "v_shape_recovery": {
+              "candidate_start_date": "2024-11-29",
+              "age_months": 2,
+              "current_status": "confirmed",
+              "state_active": true,
+              "last_active_month": "2025-01-27",
+              "state_end_status": "confirmed",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "candidate_start_date": "2024-11-29",
+              "age_months": 2,
+              "current_status": "confirmed",
+              "state_active": true,
+              "last_active_month": "2025-01-27",
+              "state_end_status": "confirmed",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
           "expiry": {
             "3": {
               "active_path_count": 2,
               "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
@@ -145352,6 +146437,10 @@
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
+              "state_active_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
               "pass_with_2m_invalidation": [
                 "slow_base_formation",
                 "v_shape_recovery"
@@ -145366,6 +146455,10 @@
             "9": {
               "active_path_count": 2,
               "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
@@ -145386,6 +146479,10 @@
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
+              "state_active_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
               "pass_with_2m_invalidation": [
                 "slow_base_formation",
                 "v_shape_recovery"
@@ -145400,6 +146497,10 @@
             "18": {
               "active_path_count": 2,
               "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
@@ -145427,25 +146528,56 @@
           "monthly_context_date": "2025-07-31",
           "paths": {
             "v_shape_recovery": {
-              "status": "candidate",
               "candidate_start_date": "2025-07-31",
               "age_months": 0,
+              "current_status": "candidate",
+              "state_active": true,
+              "last_active_month": "2025-07-31",
+              "state_end_status": "watch",
               "deterioration_2m_date": null,
               "deterioration_3m_date": null
             },
             "slow_base_formation": {
-              "status": "candidate",
               "candidate_start_date": "2025-07-31",
               "age_months": 0,
+              "current_status": "candidate",
+              "state_active": true,
+              "last_active_month": "2025-07-31",
+              "state_end_status": "inactive",
               "deterioration_2m_date": null,
               "deterioration_3m_date": null
             }
           },
-          "ever_candidate_seen": true,
+          "latest_episodes": {
+            "v_shape_recovery": {
+              "candidate_start_date": "2025-07-31",
+              "age_months": 0,
+              "current_status": "candidate",
+              "state_active": true,
+              "last_active_month": "2025-07-31",
+              "state_end_status": "watch",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "candidate_start_date": "2025-07-31",
+              "age_months": 0,
+              "current_status": "candidate",
+              "state_active": true,
+              "last_active_month": "2025-07-31",
+              "state_end_status": "inactive",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
           "expiry": {
             "3": {
               "active_path_count": 2,
               "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
@@ -145466,6 +146598,10 @@
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
+              "state_active_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
               "pass_with_2m_invalidation": [
                 "slow_base_formation",
                 "v_shape_recovery"
@@ -145480,6 +146616,10 @@
             "9": {
               "active_path_count": 2,
               "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
@@ -145500,6 +146640,10 @@
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
+              "state_active_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
               "pass_with_2m_invalidation": [
                 "slow_base_formation",
                 "v_shape_recovery"
@@ -145514,6 +146658,10 @@
             "18": {
               "active_path_count": 2,
               "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [
                 "slow_base_formation",
                 "v_shape_recovery"
               ],
@@ -145534,11 +146682,36 @@
           "signal_date": "2025-09-12",
           "monthly_context_date": "2025-08-29",
           "paths": {},
-          "ever_candidate_seen": true,
+          "latest_episodes": {
+            "v_shape_recovery": {
+              "candidate_start_date": "2025-07-31",
+              "age_months": 1,
+              "current_status": "watch",
+              "state_active": false,
+              "last_active_month": "2025-07-31",
+              "state_end_status": "watch",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "candidate_start_date": "2025-07-31",
+              "age_months": 1,
+              "current_status": "inactive",
+              "state_active": false,
+              "last_active_month": "2025-07-31",
+              "state_end_status": "inactive",
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
           "expiry": {
             "3": {
               "active_path_count": 0,
-              "age_valid_paths": [],
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -145546,7 +146719,11 @@
             },
             "6": {
               "active_path_count": 0,
-              "age_valid_paths": [],
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -145554,7 +146731,11 @@
             },
             "9": {
               "active_path_count": 0,
-              "age_valid_paths": [],
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -145562,7 +146743,11 @@
             },
             "12": {
               "active_path_count": 0,
-              "age_valid_paths": [],
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -145570,7 +146755,11 @@
             },
             "18": {
               "active_path_count": 0,
-              "age_valid_paths": [],
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "state_active_paths": [],
               "pass_with_2m_invalidation": [],
               "pass_with_3m_invalidation": [],
               "pass_2m": false,
@@ -145580,11 +146769,11 @@
         }
       }
     },
-    "method": "候选有效性仅查看信号日之前最近一个已完成自然月。路径当前状态必须为candidate/confirmed且candidate_start_date存在；随后分别测试3/6/9/12/18个月年龄上限，以及连续2/3个完整月同时满足EMA负斜率数≥5、EMA20三月斜率<0、价格低于EMA50的结构恶化失效条件。每个91天事件簇同时展示最早预警与最后信号时点，避免把候选出现前的预警误作候选已成立。历史候选生命周期按路径状态重建。事后周期标签只作分组。",
+    "method": "候选生命周期先追踪每条路径最近一次candidate/confirmed启动日期；只使用信号日前最近一个已完成自然月。有效条件要求该候选仍处于candidate/confirmed、年龄未超过3/6/9/12/18个月，并且没有连续2/3个完整月同时出现EMA负斜率数≥5、EMA20三月斜率<0、价格低于EMA50。另行记录路径状态机何时转为watch/inactive，以区分自然过期/阶段推进与结构性恶化。每个91天事件簇分别展示最早预警和最后信号时点。事后标签不参与信号生成。",
     "limitations": [
       "有效期窗口和结构恶化组合均为敏感性实验，不是冻结门槛。",
-      "候选路径状态由既有研究状态机产生；其失效不等于大级别牛市必然结束。",
-      "结构恶化需要EMA50价格偏离数据可用；历史早期缺失时不把缺失当作恶化或通过证据。",
+      "候选状态机转为watch可能代表阶段推进或条件消失，不等同于熊市确认。",
+      "结构恶化要求EMA50价格偏离数据可用；缺失不视为恶化或通过证据。",
       "样本量小、事件聚类相关；计数不是准确率、成功率或概率。",
       "不修改正式策略A、正式六阶段、仓位阈值或cron。"
     ]
