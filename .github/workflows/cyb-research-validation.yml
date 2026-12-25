@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'tools/cyb_major_cycle_research.py'
+      - 'tools/cyb_monthly_ema_fan.py'
+      - 'tests/test_cyb_monthly_ema_fan.py'
       - 'tools/cyb_bottom_formation.py'
       - 'tools/cyb_bottom_reversal.py'
       - 'tools/cyb_bottom_pathways.py'
