@@ -291,8 +291,8 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <h3 style="font-size:14px;margin:14px 0 8px">历史阶段：启动、转换、熊市延续与恢复</h3>
 <div id="lifePhaseRows" class="muted">读取中…</div>
 <div class="advice-note" id="lifeAuditMethod">生命周期审计口径加载中…</div>
-<h3 style="font-size:15px;margin:20px 0 8px">月线EMA均线扇｜空头发散 → 空头收敛 → 均线压缩 → 多头转向</h3>
-<p class="section-intro">V1.2.5研究实验。使用EMA3/5/8/10/12/15/20作为短中期均线扇，EMA50作长期背景；只使用完整月线，未收盘自然月不进入状态判断。</p>
+<h3 style="font-size:15px;margin:20px 0 8px">月线EMA均线扇｜空头发散 → 空头收敛 → 均线压缩 → 多头转向 → 多头发散</h3>
+<p class="section-intro">V1.2.6研究实验。使用EMA3/5/8/10/12/15/20作为短中期均线扇，EMA50作长期背景；只使用完整月线，未收盘自然月不进入状态判断。本版新增六个月扇宽压缩程度、连续收敛/发散月份及七组EMA斜率广度。</p>
 <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0">
  <div class="card"><div class="label">最新完整月线</div><div class="value" id="fanLatestMonth">—</div></div>
  <div class="card"><div class="label">月线EMA扇状态</div><div class="value" id="fanLatestState">—</div></div>
@@ -305,7 +305,7 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <div id="fanStateCounts" class="muted">读取中…</div>
 <h3 style="font-size:14px;margin:14px 0 8px">历史大牛与熊市反弹对照</h3>
 <div id="fanPhaseRows" class="muted">读取中…</div>
-<div class="advice-note" id="fanMethod">月线EMA扇审计口径加载中…</div>
+<div class="advice-note" id="fanMethod">V1.2.6月线扇宽深度、收敛持续时间与EMA斜率广度审计加载中…</div>
 </section>
 </div>
 </details>
@@ -782,7 +782,9 @@ fetch('data/major_cycle_research.json').then(r=>{if(!r.ok)throw new Error('研�
  const ge=document.getElementById('fanPhaseRows');
  if(ge){
   const rows=Object.entries(sum).map(([k,v])=>'<div class="kv"><span>'+k.replace(':','｜')+'</span><b>'+v.strict_gate_pass+'/'+v.signals+'通过</b></div>').join('');
-  ge.innerHTML=(ge.innerHTML||'')+'<h4>周线信号 × 月线背景过滤</h4><div class="kv"><span>因果周线候选/确认信号</span><b>'+ (g.weekly_bull_signal_count??'—') +'</b></div><div class="kv"><span>严格月线门槛通过</span><b>'+ (g.strict_gate_pass_count??'—') +'</b></div><div class="kv"><span>暂缓/延迟</span><b>'+ (g.strict_gate_block_or_delay_count??'—') +'</b></div>'+rows;
+  const anchors=g.anchor_cases||[];
+  const detail=anchors.map(x=>'<div class="kv"><span>'+x.signal_date+'｜'+x.retrospective_phase+'</span><b>收敛'+x.fan_contraction_streak_months+'月｜EMA斜率向上'+x.ema_positive_slope_count+'/7｜扇宽距6月高点'+x.fan_width_vs_6m_high_pct+'%</b></div>').join('');
+  ge.innerHTML=(ge.innerHTML||'')+'<h4>周线信号 × 月线背景过滤</h4><div class="kv"><span>因果周线候选/确认信号</span><b>'+ (g.weekly_bull_signal_count??'—') +'</b></div><div class="kv"><span>严格月线门槛通过</span><b>'+ (g.strict_gate_pass_count??'—') +'</b></div><div class="kv"><span>暂缓/延迟</span><b>'+ (g.strict_gate_block_or_delay_count??'—') +'</b></div>'+rows+'<h4>关键案例：收敛持续与均线转向</h4>'+detail;
  }
  const anchorEl=document.getElementById('fanMethod');
  if(anchorEl)anchorEl.textContent+=' 联合验收：'+(g.method||'月线过滤数据待更新')+'；该门槛仅作研究对照，不是正式交易规则。';
