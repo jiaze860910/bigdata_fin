@@ -167,6 +167,93 @@ def _episodes(rows):
     return episodes
 
 
+def _monthly_fan_lifecycle(rows):
+    """Causal monthly fan lifecycle states plus separately labelled forward outcomes."""
+    staged = []
+    for i, row in enumerate(rows):
+        width = row.get("fan_width_pct")
+        history = [x["fan_width_pct"] for x in rows[max(0, i - 35):i + 1]
+                   if x.get("fan_width_pct") is not None]
+        percentile = None
+        if width is not None and history:
+            percentile = round(sum(x <= width for x in history) / len(history) * 100, 1)
+        ema = row.get("ema") or {}
+        ema10 = ema.get("10")
+        close = row.get("close")
+        slope = row.get("ema10_slope_3m_pct")
+        change = row.get("fan_width_change_3m_pct_point")
+        threshold = max(0.15, abs(width or 0) * 0.08)
+        state = "mixed_transition"
+        if row.get("bear_order") and slope is not None and slope < -0.5:
+            if change is not None and change > threshold:
+                state = "bear_fan_expansion"
+            elif change is not None and change < -threshold:
+                state = "bear_fan_contraction"
+            else:
+                state = "bear_fan_flat"
+            if close is not None and ema10 is not None and close > ema10:
+                state = "bear_bottom_transition"
+        elif row.get("bull_order") and slope is not None and slope > 0.5:
+            if close is not None and ema10 is not None and close < ema10:
+                state = "bull_top_transition"
+            elif change is not None and change > threshold:
+                state = "bull_fan_expansion"
+            elif change is not None and change < -threshold:
+                state = "bull_fan_contraction"
+            else:
+                state = "bull_fan_flat"
+        elif percentile is not None and percentile <= 20:
+            state = "fan_compression"
+        staged.append({
+            "date": row["date"], "close": close, "state": state,
+            "fan_width_pct": width, "fan_width_36m_percentile": percentile,
+            "ema10_slope_3m_pct": slope,
+            "fan_width_change_3m_pct_point": change,
+            "bear_order": row.get("bear_order"), "bull_order": row.get("bull_order"),
+        })
+
+    episodes = []
+    active = None
+    for row in staged:
+        if active is None or active["state"] != row["state"]:
+            if active:
+                active["end_date"] = active["last_date"]
+                active["duration_months"] = active["count"]
+                episodes.append(active)
+            active = {"state": row["state"], "start_date": row["date"],
+                      "last_date": row["date"], "start_close": row["close"],
+                      "end_close": row["close"], "count": 0}
+        active["last_date"] = row["date"]
+        active["end_close"] = row["close"]
+        active["count"] += 1
+    if active:
+        active["end_date"] = active["last_date"]
+        active["duration_months"] = active["count"]
+        episodes.append(active)
+
+    # Forward returns and drawdowns are outcomes only; never feed the causal state.
+    for episode in episodes:
+        start_index = next(i for i, x in enumerate(staged) if x["date"] == episode["start_date"])
+        episode["price_change_pct"] = round((episode["end_close"] / episode["start_close"] - 1) * 100, 2)
+        episode["forward_outcomes"] = {}
+        for horizon in (3, 6, 12):
+            future = staged[start_index + horizon] if start_index + horizon < len(staged) else None
+            window = staged[start_index + 1:start_index + horizon + 1]
+            if future is None:
+                episode["forward_outcomes"][str(horizon)] = {"status": "pending", "return_pct": None, "max_drawdown_pct": None}
+                continue
+            trough = min((x["close"] for x in window), default=episode["start_close"])
+            episode["forward_outcomes"][str(horizon)] = {
+                "status": "complete",
+                "return_pct": round((future["close"] / episode["start_close"] - 1) * 100, 2),
+                "max_drawdown_pct": round((trough / episode["start_close"] - 1) * 100, 2),
+            }
+    return {"monthly_states": staged, "episodes": episodes,
+            "state_episode_count": len(episodes),
+            "state_counts": {k: sum(x["state"] == k for x in staged)
+                             for k in sorted({x["state"] for x in staged})},
+            "method": "每月仅使用当月及之前数据；扇宽分位数采用截至当月的滚动36个月窗口。未来3/6/12个月收益与最大回撤仅为事后结果审计。"}
+
 def monthly_ema_fan_audit(daily_rows, historical_cycles=None, as_of_date=None):
     states = monthly_ema_fan_states(daily_rows)
     episodes = _episodes(states)
@@ -204,8 +291,9 @@ def monthly_ema_fan_audit(daily_rows, historical_cycles=None, as_of_date=None):
         })
 
     latest = states[-1] if states else None
+    lifecycle = _monthly_fan_lifecycle(states)
     return {
-        "version": "1.2.7",
+        "version": "1.2.8",
         "method": (
             "日线收盘价聚合为完整自然月最后交易日收盘；EMA3/5/8/10/12/15/20构成主均线扇，"
             "EMA50作长期背景；用扇形排序、3个月EMA10斜率和3个月扇形间距变化识别发散/收敛。"
@@ -219,12 +307,15 @@ def monthly_ema_fan_audit(daily_rows, historical_cycles=None, as_of_date=None):
         "latest_state": latest,
         "episodes": episodes,
         "monthly_states": states,
+        "lifecycle_audit": lifecycle,
         "historical_phase_comparison": phase_results,
         "limitations": [
             "月线状态为研究特征，不是已验证的底部/顶部预测规则。",
             "EMA初值采用首月收盘递推；EMA50之前的长期背景字段为空。",
             "熊市中期反弹可能引发短期均线收敛，必须通过历史对照检验误报。",
             "历史阶段标签仅用于事后对照，不参与月线状态生成。",
+            "月线生命周期状态仅使用截至当月的数据；滚动36个月扇宽分位数不读取未来月份。",
+            "生命周期episode的未来3/6/12个月收益和最大回撤是事后结果，未完成观察期标记pending，不提前分类。",
             "研究版不修改策略A、正式六阶段、仓位阈值或cron。",
         ],
         "research_only": True,
@@ -413,7 +504,7 @@ def monthly_fan_weekly_gate_audit(daily_rows, lifecycle_audit, historical_cycles
             anchors.append(match)
 
     return {
-        "version": "1.2.7",
+        "version": "1.2.8",
         "method": "把每个因果周线bull_watch/bull_confirmed区间首周，与该日期之前最近一个已完成月线EMA扇状态对齐。严格实验门槛=月线处于bull_fan_contraction/divergence/flat，且月收盘高于EMA50。历史周期标签只用于事后分组，不参与信号生成。",
         "weekly_bull_signal_count": len(records),
         "strict_gate_pass_count": sum(x["strict_monthly_gate_pass"] for x in records),
