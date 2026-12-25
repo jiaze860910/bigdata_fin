@@ -1,6 +1,6 @@
 {
   "model": "创业板完整大周期研究版",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "data_start": "2010-06-01",
   "analysis_start": "2013-01-01",
   "data_end": "2026-12-25",
@@ -142972,6 +142972,2621 @@
       "前瞻收益和最大不利回撤仅使用周收盘价，不包含周内波动、成本与可交易性。",
       "历史事件数量少且彼此相关，计数不是准确率、成功率或概率。",
       "本研究不修改正式策略A、六阶段、仓位阈值或cron。"
+    ]
+  },
+  "bottom_candidate_lifecycle_audit": {
+    "version": "1.4.3",
+    "research_only": true,
+    "dedup_days": 91,
+    "expiry_months": [
+      3,
+      6,
+      9,
+      12,
+      18
+    ],
+    "deterioration_streaks": [
+      2,
+      3
+    ],
+    "event_count": 13,
+    "events": [
+      {
+        "event_start_date": "2013-02-01",
+        "event_end_date": "2013-03-22",
+        "raw_signal_count": 2,
+        "phase": "major_bull_candidate",
+        "early_warning_snapshot": {
+          "signal_date": "2013-02-01",
+          "monthly_context_date": "2013-01-31",
+          "paths": {},
+          "ever_candidate_seen": true,
+          "expiry": {
+            "3": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "6": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "9": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "12": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "18": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            }
+          }
+        },
+        "latest_signal_snapshot": {
+          "signal_date": "2013-03-22",
+          "monthly_context_date": "2013-02-28",
+          "paths": {
+            "v_shape_recovery": {
+              "status": "candidate",
+              "candidate_start_date": "2013-02-28",
+              "age_months": 0,
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "status": "candidate",
+              "candidate_start_date": "2013-02-28",
+              "age_months": 0,
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
+          "ever_candidate_seen": true,
+          "expiry": {
+            "3": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "6": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "9": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "12": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "18": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            }
+          }
+        }
+      },
+      {
+        "event_start_date": "2014-01-10",
+        "event_end_date": "2014-01-10",
+        "raw_signal_count": 1,
+        "phase": "major_bull_candidate",
+        "early_warning_snapshot": {
+          "signal_date": "2014-01-10",
+          "monthly_context_date": "2013-12-31",
+          "paths": {},
+          "ever_candidate_seen": true,
+          "expiry": {
+            "3": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "6": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "9": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "12": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "18": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            }
+          }
+        },
+        "latest_signal_snapshot": {
+          "signal_date": "2014-01-10",
+          "monthly_context_date": "2013-12-31",
+          "paths": {},
+          "ever_candidate_seen": true,
+          "expiry": {
+            "3": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "6": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "9": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "12": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "18": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            }
+          }
+        }
+      },
+      {
+        "event_start_date": "2014-09-05",
+        "event_end_date": "2014-10-17",
+        "raw_signal_count": 2,
+        "phase": "major_bull_candidate",
+        "early_warning_snapshot": {
+          "signal_date": "2014-09-05",
+          "monthly_context_date": "2014-08-29",
+          "paths": {},
+          "ever_candidate_seen": true,
+          "expiry": {
+            "3": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "6": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "9": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "12": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "18": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            }
+          }
+        },
+        "latest_signal_snapshot": {
+          "signal_date": "2014-10-17",
+          "monthly_context_date": "2014-09-30",
+          "paths": {},
+          "ever_candidate_seen": true,
+          "expiry": {
+            "3": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "6": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "9": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "12": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "18": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            }
+          }
+        }
+      },
+      {
+        "event_start_date": "2015-12-31",
+        "event_end_date": "2015-12-31",
+        "raw_signal_count": 1,
+        "phase": "bear_market_rally",
+        "early_warning_snapshot": {
+          "signal_date": "2015-12-31",
+          "monthly_context_date": "2015-12-31",
+          "paths": {},
+          "ever_candidate_seen": true,
+          "expiry": {
+            "3": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "6": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "9": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "12": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "18": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            }
+          }
+        },
+        "latest_signal_snapshot": {
+          "signal_date": "2015-12-31",
+          "monthly_context_date": "2015-12-31",
+          "paths": {},
+          "ever_candidate_seen": true,
+          "expiry": {
+            "3": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "6": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "9": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "12": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "18": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            }
+          }
+        }
+      },
+      {
+        "event_start_date": "2016-07-08",
+        "event_end_date": "2016-07-08",
+        "raw_signal_count": 1,
+        "phase": "bear_market_rally",
+        "early_warning_snapshot": {
+          "signal_date": "2016-07-08",
+          "monthly_context_date": "2016-06-30",
+          "paths": {},
+          "ever_candidate_seen": true,
+          "expiry": {
+            "3": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "6": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "9": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "12": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "18": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            }
+          }
+        },
+        "latest_signal_snapshot": {
+          "signal_date": "2016-07-08",
+          "monthly_context_date": "2016-06-30",
+          "paths": {},
+          "ever_candidate_seen": true,
+          "expiry": {
+            "3": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "6": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "9": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "12": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "18": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            }
+          }
+        }
+      },
+      {
+        "event_start_date": "2018-05-04",
+        "event_end_date": "2018-05-04",
+        "raw_signal_count": 1,
+        "phase": "bear_market_rally",
+        "early_warning_snapshot": {
+          "signal_date": "2018-05-04",
+          "monthly_context_date": "2018-04-27",
+          "paths": {},
+          "ever_candidate_seen": true,
+          "expiry": {
+            "3": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "6": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "9": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "12": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "18": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            }
+          }
+        },
+        "latest_signal_snapshot": {
+          "signal_date": "2018-05-04",
+          "monthly_context_date": "2018-04-27",
+          "paths": {},
+          "ever_candidate_seen": true,
+          "expiry": {
+            "3": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "6": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "9": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "12": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "18": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            }
+          }
+        }
+      },
+      {
+        "event_start_date": "2019-09-30",
+        "event_end_date": "2019-09-30",
+        "raw_signal_count": 1,
+        "phase": "major_bull_candidate",
+        "early_warning_snapshot": {
+          "signal_date": "2019-09-30",
+          "monthly_context_date": "2019-09-30",
+          "paths": {
+            "v_shape_recovery": {
+              "status": "candidate",
+              "candidate_start_date": "2019-09-30",
+              "age_months": 0,
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "status": "candidate",
+              "candidate_start_date": "2019-09-30",
+              "age_months": 0,
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
+          "ever_candidate_seen": true,
+          "expiry": {
+            "3": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "6": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "9": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "12": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "18": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            }
+          }
+        },
+        "latest_signal_snapshot": {
+          "signal_date": "2019-09-30",
+          "monthly_context_date": "2019-09-30",
+          "paths": {
+            "v_shape_recovery": {
+              "status": "candidate",
+              "candidate_start_date": "2019-09-30",
+              "age_months": 0,
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "status": "candidate",
+              "candidate_start_date": "2019-09-30",
+              "age_months": 0,
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
+          "ever_candidate_seen": true,
+          "expiry": {
+            "3": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "6": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "9": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "12": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "18": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            }
+          }
+        }
+      },
+      {
+        "event_start_date": "2021-05-28",
+        "event_end_date": "2021-05-28",
+        "raw_signal_count": 1,
+        "phase": "major_bull_candidate",
+        "early_warning_snapshot": {
+          "signal_date": "2021-05-28",
+          "monthly_context_date": "2021-04-30",
+          "paths": {},
+          "ever_candidate_seen": true,
+          "expiry": {
+            "3": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "6": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "9": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "12": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "18": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            }
+          }
+        },
+        "latest_signal_snapshot": {
+          "signal_date": "2021-05-28",
+          "monthly_context_date": "2021-04-30",
+          "paths": {},
+          "ever_candidate_seen": true,
+          "expiry": {
+            "3": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "6": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "9": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "12": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "18": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            }
+          }
+        }
+      },
+      {
+        "event_start_date": "2021-11-12",
+        "event_end_date": "2021-11-12",
+        "raw_signal_count": 1,
+        "phase": "unclassified",
+        "early_warning_snapshot": {
+          "signal_date": "2021-11-12",
+          "monthly_context_date": "2021-10-29",
+          "paths": {},
+          "ever_candidate_seen": true,
+          "expiry": {
+            "3": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "6": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "9": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "12": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "18": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            }
+          }
+        },
+        "latest_signal_snapshot": {
+          "signal_date": "2021-11-12",
+          "monthly_context_date": "2021-10-29",
+          "paths": {},
+          "ever_candidate_seen": true,
+          "expiry": {
+            "3": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "6": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "9": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "12": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "18": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            }
+          }
+        }
+      },
+      {
+        "event_start_date": "2023-03-03",
+        "event_end_date": "2023-03-03",
+        "raw_signal_count": 1,
+        "phase": "unclassified",
+        "early_warning_snapshot": {
+          "signal_date": "2023-03-03",
+          "monthly_context_date": "2023-02-28",
+          "paths": {},
+          "ever_candidate_seen": true,
+          "expiry": {
+            "3": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "6": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "9": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "12": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "18": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            }
+          }
+        },
+        "latest_signal_snapshot": {
+          "signal_date": "2023-03-03",
+          "monthly_context_date": "2023-02-28",
+          "paths": {},
+          "ever_candidate_seen": true,
+          "expiry": {
+            "3": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "6": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "9": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "12": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "18": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            }
+          }
+        }
+      },
+      {
+        "event_start_date": "2024-12-20",
+        "event_end_date": "2025-02-21",
+        "raw_signal_count": 2,
+        "phase": "major_bull_candidate",
+        "early_warning_snapshot": {
+          "signal_date": "2024-12-20",
+          "monthly_context_date": "2024-11-29",
+          "paths": {
+            "v_shape_recovery": {
+              "status": "candidate",
+              "candidate_start_date": "2024-11-29",
+              "age_months": 0,
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "status": "candidate",
+              "candidate_start_date": "2024-11-29",
+              "age_months": 0,
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
+          "ever_candidate_seen": true,
+          "expiry": {
+            "3": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "6": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "9": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "12": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "18": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            }
+          }
+        },
+        "latest_signal_snapshot": {
+          "signal_date": "2025-02-21",
+          "monthly_context_date": "2025-01-27",
+          "paths": {
+            "v_shape_recovery": {
+              "status": "confirmed",
+              "candidate_start_date": "2024-11-29",
+              "age_months": 2,
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "status": "confirmed",
+              "candidate_start_date": "2024-11-29",
+              "age_months": 2,
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
+          "ever_candidate_seen": true,
+          "expiry": {
+            "3": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "6": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "9": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "12": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "18": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            }
+          }
+        }
+      },
+      {
+        "event_start_date": "2025-08-08",
+        "event_end_date": "2025-09-12",
+        "raw_signal_count": 2,
+        "phase": "major_bull_candidate",
+        "early_warning_snapshot": {
+          "signal_date": "2025-08-08",
+          "monthly_context_date": "2025-07-31",
+          "paths": {
+            "v_shape_recovery": {
+              "status": "candidate",
+              "candidate_start_date": "2025-07-31",
+              "age_months": 0,
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "status": "candidate",
+              "candidate_start_date": "2025-07-31",
+              "age_months": 0,
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
+          "ever_candidate_seen": true,
+          "expiry": {
+            "3": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "6": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "9": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "12": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "18": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            }
+          }
+        },
+        "latest_signal_snapshot": {
+          "signal_date": "2025-09-12",
+          "monthly_context_date": "2025-08-29",
+          "paths": {},
+          "ever_candidate_seen": true,
+          "expiry": {
+            "3": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "6": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "9": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "12": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "18": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            }
+          }
+        }
+      },
+      {
+        "event_start_date": "2026-04-24",
+        "event_end_date": "2026-04-24",
+        "raw_signal_count": 1,
+        "phase": "major_bull_candidate",
+        "early_warning_snapshot": {
+          "signal_date": "2026-04-24",
+          "monthly_context_date": "2026-03-31",
+          "paths": {},
+          "ever_candidate_seen": true,
+          "expiry": {
+            "3": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "6": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "9": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "12": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "18": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            }
+          }
+        },
+        "latest_signal_snapshot": {
+          "signal_date": "2026-04-24",
+          "monthly_context_date": "2026-03-31",
+          "paths": {},
+          "ever_candidate_seen": true,
+          "expiry": {
+            "3": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "6": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "9": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "12": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "18": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            }
+          }
+        }
+      }
+    ],
+    "expiry_sensitivity": {
+      "3": {
+        "events": 13,
+        "active_paths": 3,
+        "age_valid": 3,
+        "pass_2m_invalidation": 3,
+        "pass_3m_invalidation": 3,
+        "reject_2m_invalidation": 10,
+        "reject_3m_invalidation": 10
+      },
+      "6": {
+        "events": 13,
+        "active_paths": 3,
+        "age_valid": 3,
+        "pass_2m_invalidation": 3,
+        "pass_3m_invalidation": 3,
+        "reject_2m_invalidation": 10,
+        "reject_3m_invalidation": 10
+      },
+      "9": {
+        "events": 13,
+        "active_paths": 3,
+        "age_valid": 3,
+        "pass_2m_invalidation": 3,
+        "pass_3m_invalidation": 3,
+        "reject_2m_invalidation": 10,
+        "reject_3m_invalidation": 10
+      },
+      "12": {
+        "events": 13,
+        "active_paths": 3,
+        "age_valid": 3,
+        "pass_2m_invalidation": 3,
+        "pass_3m_invalidation": 3,
+        "reject_2m_invalidation": 10,
+        "reject_3m_invalidation": 10
+      },
+      "18": {
+        "events": 13,
+        "active_paths": 3,
+        "age_valid": 3,
+        "pass_2m_invalidation": 3,
+        "pass_3m_invalidation": 3,
+        "reject_2m_invalidation": 10,
+        "reject_3m_invalidation": 10
+      }
+    },
+    "candidate_lifecycle": [
+      {
+        "path": "v_shape_recovery",
+        "candidate_start_date": "2010-10-29",
+        "first_active_month": "2010-10-29",
+        "last_active_month": "2010-11-30",
+        "active_months": 2,
+        "next_month_status": "watch",
+        "ended_by_state_machine": true,
+        "deterioration_2m_date": null,
+        "deterioration_3m_date": null
+      },
+      {
+        "path": "v_shape_recovery",
+        "candidate_start_date": "2011-02-28",
+        "first_active_month": "2011-02-28",
+        "last_active_month": "2011-02-28",
+        "active_months": 1,
+        "next_month_status": "inactive",
+        "ended_by_state_machine": true,
+        "deterioration_2m_date": null,
+        "deterioration_3m_date": null
+      },
+      {
+        "path": "slow_base_formation",
+        "candidate_start_date": "2013-02-28",
+        "first_active_month": "2013-02-28",
+        "last_active_month": "2013-04-26",
+        "active_months": 3,
+        "next_month_status": "inactive",
+        "ended_by_state_machine": true,
+        "deterioration_2m_date": null,
+        "deterioration_3m_date": null
+      },
+      {
+        "path": "v_shape_recovery",
+        "candidate_start_date": "2013-02-28",
+        "first_active_month": "2013-02-28",
+        "last_active_month": "2013-04-26",
+        "active_months": 3,
+        "next_month_status": "watch",
+        "ended_by_state_machine": true,
+        "deterioration_2m_date": null,
+        "deterioration_3m_date": null
+      },
+      {
+        "path": "v_shape_recovery",
+        "candidate_start_date": "2014-05-30",
+        "first_active_month": "2014-05-30",
+        "last_active_month": "2014-07-31",
+        "active_months": 3,
+        "next_month_status": "watch",
+        "ended_by_state_machine": true,
+        "deterioration_2m_date": null,
+        "deterioration_3m_date": null
+      },
+      {
+        "path": "slow_base_formation",
+        "candidate_start_date": "2019-04-30",
+        "first_active_month": "2019-04-30",
+        "last_active_month": "2019-05-31",
+        "active_months": 2,
+        "next_month_status": "inactive",
+        "ended_by_state_machine": true,
+        "deterioration_2m_date": null,
+        "deterioration_3m_date": null
+      },
+      {
+        "path": "v_shape_recovery",
+        "candidate_start_date": "2019-04-30",
+        "first_active_month": "2019-04-30",
+        "last_active_month": "2019-04-30",
+        "active_months": 1,
+        "next_month_status": "watch",
+        "ended_by_state_machine": true,
+        "deterioration_2m_date": null,
+        "deterioration_3m_date": null
+      },
+      {
+        "path": "slow_base_formation",
+        "candidate_start_date": "2019-09-30",
+        "first_active_month": "2019-09-30",
+        "last_active_month": "2020-01-23",
+        "active_months": 5,
+        "next_month_status": "inactive",
+        "ended_by_state_machine": true,
+        "deterioration_2m_date": null,
+        "deterioration_3m_date": null
+      },
+      {
+        "path": "v_shape_recovery",
+        "candidate_start_date": "2019-09-30",
+        "first_active_month": "2019-09-30",
+        "last_active_month": "2020-01-23",
+        "active_months": 5,
+        "next_month_status": "watch",
+        "ended_by_state_machine": true,
+        "deterioration_2m_date": null,
+        "deterioration_3m_date": null
+      },
+      {
+        "path": "slow_base_formation",
+        "candidate_start_date": "2024-11-29",
+        "first_active_month": "2024-11-29",
+        "last_active_month": "2025-04-30",
+        "active_months": 6,
+        "next_month_status": "watch",
+        "ended_by_state_machine": true,
+        "deterioration_2m_date": null,
+        "deterioration_3m_date": null
+      },
+      {
+        "path": "v_shape_recovery",
+        "candidate_start_date": "2024-11-29",
+        "first_active_month": "2024-11-29",
+        "last_active_month": "2025-03-31",
+        "active_months": 5,
+        "next_month_status": "inactive",
+        "ended_by_state_machine": true,
+        "deterioration_2m_date": null,
+        "deterioration_3m_date": null
+      },
+      {
+        "path": "slow_base_formation",
+        "candidate_start_date": "2025-07-31",
+        "first_active_month": "2025-07-31",
+        "last_active_month": "2025-07-31",
+        "active_months": 1,
+        "next_month_status": "inactive",
+        "ended_by_state_machine": true,
+        "deterioration_2m_date": null,
+        "deterioration_3m_date": null
+      },
+      {
+        "path": "v_shape_recovery",
+        "candidate_start_date": "2025-07-31",
+        "first_active_month": "2025-07-31",
+        "last_active_month": "2025-07-31",
+        "active_months": 1,
+        "next_month_status": "watch",
+        "ended_by_state_machine": true,
+        "deterioration_2m_date": null,
+        "deterioration_3m_date": null
+      }
+    ],
+    "diagnostic_cases": {
+      "2019-09-30": {
+        "event_start_date": "2019-09-30",
+        "event_end_date": "2019-09-30",
+        "raw_signal_count": 1,
+        "phase": "major_bull_candidate",
+        "early_warning_snapshot": {
+          "signal_date": "2019-09-30",
+          "monthly_context_date": "2019-09-30",
+          "paths": {
+            "v_shape_recovery": {
+              "status": "candidate",
+              "candidate_start_date": "2019-09-30",
+              "age_months": 0,
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "status": "candidate",
+              "candidate_start_date": "2019-09-30",
+              "age_months": 0,
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
+          "ever_candidate_seen": true,
+          "expiry": {
+            "3": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "6": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "9": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "12": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "18": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            }
+          }
+        },
+        "latest_signal_snapshot": {
+          "signal_date": "2019-09-30",
+          "monthly_context_date": "2019-09-30",
+          "paths": {
+            "v_shape_recovery": {
+              "status": "candidate",
+              "candidate_start_date": "2019-09-30",
+              "age_months": 0,
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "status": "candidate",
+              "candidate_start_date": "2019-09-30",
+              "age_months": 0,
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
+          "ever_candidate_seen": true,
+          "expiry": {
+            "3": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "6": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "9": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "12": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "18": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            }
+          }
+        }
+      },
+      "2021-05-28": {
+        "event_start_date": "2021-05-28",
+        "event_end_date": "2021-05-28",
+        "raw_signal_count": 1,
+        "phase": "major_bull_candidate",
+        "early_warning_snapshot": {
+          "signal_date": "2021-05-28",
+          "monthly_context_date": "2021-04-30",
+          "paths": {},
+          "ever_candidate_seen": true,
+          "expiry": {
+            "3": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "6": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "9": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "12": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "18": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            }
+          }
+        },
+        "latest_signal_snapshot": {
+          "signal_date": "2021-05-28",
+          "monthly_context_date": "2021-04-30",
+          "paths": {},
+          "ever_candidate_seen": true,
+          "expiry": {
+            "3": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "6": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "9": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "12": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "18": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            }
+          }
+        }
+      },
+      "2024-12-20": {
+        "event_start_date": "2024-12-20",
+        "event_end_date": "2025-02-21",
+        "raw_signal_count": 2,
+        "phase": "major_bull_candidate",
+        "early_warning_snapshot": {
+          "signal_date": "2024-12-20",
+          "monthly_context_date": "2024-11-29",
+          "paths": {
+            "v_shape_recovery": {
+              "status": "candidate",
+              "candidate_start_date": "2024-11-29",
+              "age_months": 0,
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "status": "candidate",
+              "candidate_start_date": "2024-11-29",
+              "age_months": 0,
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
+          "ever_candidate_seen": true,
+          "expiry": {
+            "3": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "6": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "9": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "12": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "18": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            }
+          }
+        },
+        "latest_signal_snapshot": {
+          "signal_date": "2025-02-21",
+          "monthly_context_date": "2025-01-27",
+          "paths": {
+            "v_shape_recovery": {
+              "status": "confirmed",
+              "candidate_start_date": "2024-11-29",
+              "age_months": 2,
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "status": "confirmed",
+              "candidate_start_date": "2024-11-29",
+              "age_months": 2,
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
+          "ever_candidate_seen": true,
+          "expiry": {
+            "3": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "6": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "9": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "12": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "18": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            }
+          }
+        }
+      },
+      "2025-08-08": {
+        "event_start_date": "2025-08-08",
+        "event_end_date": "2025-09-12",
+        "raw_signal_count": 2,
+        "phase": "major_bull_candidate",
+        "early_warning_snapshot": {
+          "signal_date": "2025-08-08",
+          "monthly_context_date": "2025-07-31",
+          "paths": {
+            "v_shape_recovery": {
+              "status": "candidate",
+              "candidate_start_date": "2025-07-31",
+              "age_months": 0,
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            },
+            "slow_base_formation": {
+              "status": "candidate",
+              "candidate_start_date": "2025-07-31",
+              "age_months": 0,
+              "deterioration_2m_date": null,
+              "deterioration_3m_date": null
+            }
+          },
+          "ever_candidate_seen": true,
+          "expiry": {
+            "3": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "6": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "9": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "12": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            },
+            "18": {
+              "active_path_count": 2,
+              "age_valid_paths": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_2m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_with_3m_invalidation": [
+                "slow_base_formation",
+                "v_shape_recovery"
+              ],
+              "pass_2m": true,
+              "pass_3m": true
+            }
+          }
+        },
+        "latest_signal_snapshot": {
+          "signal_date": "2025-09-12",
+          "monthly_context_date": "2025-08-29",
+          "paths": {},
+          "ever_candidate_seen": true,
+          "expiry": {
+            "3": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "6": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "9": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "12": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            },
+            "18": {
+              "active_path_count": 0,
+              "age_valid_paths": [],
+              "pass_with_2m_invalidation": [],
+              "pass_with_3m_invalidation": [],
+              "pass_2m": false,
+              "pass_3m": false
+            }
+          }
+        }
+      }
+    },
+    "method": "候选有效性仅查看信号日之前最近一个已完成自然月。路径当前状态必须为candidate/confirmed且candidate_start_date存在；随后分别测试3/6/9/12/18个月年龄上限，以及连续2/3个完整月同时满足EMA负斜率数≥5、EMA20三月斜率<0、价格低于EMA50的结构恶化失效条件。每个91天事件簇同时展示最早预警与最后信号时点，避免把候选出现前的预警误作候选已成立。历史候选生命周期按路径状态重建。事后周期标签只作分组。",
+    "limitations": [
+      "有效期窗口和结构恶化组合均为敏感性实验，不是冻结门槛。",
+      "候选路径状态由既有研究状态机产生；其失效不等于大级别牛市必然结束。",
+      "结构恶化需要EMA50价格偏离数据可用；历史早期缺失时不把缺失当作恶化或通过证据。",
+      "样本量小、事件聚类相关；计数不是准确率、成功率或概率。",
+      "不修改正式策略A、正式六阶段、仓位阈值或cron。"
     ]
   },
   "bottom_reversal_state_machine_audit": {
