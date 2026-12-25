@@ -94,6 +94,10 @@ def monthly_ema_fan_states(daily_rows, include_latest_partial=False):
         price_vs_ema50 = (
             (month["close"] / values[50] - 1) * 100 if i >= 49 else None
         )
+        ema50_slope_3m = (
+            (values[50] / ema_values[50][i - 3] - 1) * 100
+            if i >= 3 and ema_values[50][i - 3] else None
+        )
         state = "insufficient_history"
         if prior is not None:
             bearish_bias = month["close"] < values[20] and mid_slope is not None and mid_slope < -0.5
@@ -135,6 +139,7 @@ def monthly_ema_fan_states(daily_rows, include_latest_partial=False):
             "fan_spread_change_3m_pct_point": round(spread_change, 3) if spread_change is not None else None,
             "ema10_slope_3m_pct": round(mid_slope, 3) if mid_slope is not None else None,
             "price_vs_ema50_pct": round(price_vs_ema50, 3) if price_vs_ema50 is not None else None,
+            "ema50_slope_3m_pct": round(ema50_slope_3m, 3) if ema50_slope_3m is not None else None,
             "state": state,
         })
     return rows
@@ -916,8 +921,10 @@ def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cy
             "candidate" if slow_candidate else "watch" if slow_watch else "inactive")
 
         # Continuation is explicitly not a bottom signal.
+        ema50_slope = row.get("ema50_slope_3m_pct")
         continuation_candidate = (bool(row.get("bull_order")) and ema20 is not None and
-                                  close > float(ema20) and positive >= 5 and expansion >= 2)
+                                  close > float(ema20) and positive >= 5 and expansion >= 2 and
+                                  ema50_slope is not None and float(ema50_slope) > 0)
         if continuation_candidate and streaks["continuation"] == 0:
             path_starts["continuation"] = row["date"]
         elif not continuation_candidate:
@@ -942,7 +949,7 @@ def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cy
                 "bull_continuation": {"status": continuation_status,
                     "watch": continuation_status in ("watch", "candidate", "confirmed"),
                     "candidate": bool(continuation_candidate), "candidate_start_date": path_starts["continuation"], "streak_months": streaks["continuation"],
-                    "reason": "既有多头排列与扇扩张；不归类为新底部"}
+                    "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"}
             }
         })
 
