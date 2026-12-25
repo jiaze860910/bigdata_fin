@@ -51,7 +51,7 @@ class MonthlyEmaFanTests(unittest.TestCase):
         )
         self.assertTrue(audit["research_only"])
         self.assertTrue(audit["historical_phase_comparison"][0]["retrospective_label_only"])
-        self.assertEqual(audit["version"], "1.2.5")
+        self.assertEqual(audit["version"], "1.2.6")
 
 
     def test_fan_width_records_sharp_convergence(self):
@@ -117,6 +117,24 @@ class MonthlyEmaFanTests(unittest.TestCase):
         }]}
         audit = monthly_fan_weekly_gate_audit(rows, lifecycle, labels)
         self.assertEqual(audit["signal_records"][0]["retrospective_phase"], "bear_market_rally")
+
+
+    def test_fan_structure_features_are_causal_and_bounded(self):
+        rows = []
+        value = 1200.0
+        for month in range(1, 97):
+            value *= 0.975 if month < 55 else 1.018
+            rows.append((date(2018 + (month - 1) // 12, (month - 1) % 12 + 1, 28), value))
+        full = monthly_ema_fan_states(rows)
+        prefix = monthly_ema_fan_states(rows[:72])
+        self.assertEqual(full[71], prefix[-1])
+        for row in full[50:]:
+            self.assertGreaterEqual(row["fan_contraction_streak_months"], 0)
+            self.assertGreaterEqual(row["fan_expansion_streak_months"], 0)
+            self.assertLessEqual(row["ema_positive_slope_count"], 7)
+            self.assertLessEqual(row["ema_negative_slope_count"], 7)
+            self.assertEqual(len(row["ema_slopes_3m_pct"]), 7)
+            self.assertIn("fan_width_vs_6m_high_pct", row)
 
 
 if __name__ == "__main__":
