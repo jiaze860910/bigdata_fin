@@ -103078,6 +103078,7 @@
       "fan_spread_change_3m_pct_point": 24.509,
       "ema10_slope_3m_pct": -10.342,
       "price_vs_ema50_pct": -5.268,
+      "ema50_slope_3m_pct": 0.027,
       "state": "bear_fan_flat"
     },
     "episodes": [
@@ -103867,6 +103868,7 @@
         "fan_spread_change_3m_pct_point": null,
         "ema10_slope_3m_pct": null,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": null,
         "state": "insufficient_history"
       },
       {
@@ -103906,6 +103908,7 @@
         "fan_spread_change_3m_pct_point": null,
         "ema10_slope_3m_pct": null,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": null,
         "state": "insufficient_history"
       },
       {
@@ -103945,6 +103948,7 @@
         "fan_spread_change_3m_pct_point": null,
         "ema10_slope_3m_pct": null,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": null,
         "state": "insufficient_history"
       },
       {
@@ -103984,6 +103988,7 @@
         "fan_spread_change_3m_pct_point": -3.089,
         "ema10_slope_3m_pct": 2.829,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": 0.728,
         "state": "bull_fan_divergence"
       },
       {
@@ -104023,6 +104028,7 @@
         "fan_spread_change_3m_pct_point": -4.258,
         "ema10_slope_3m_pct": 4.175,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": 1.107,
         "state": "bull_fan_divergence"
       },
       {
@@ -104062,6 +104068,7 @@
         "fan_spread_change_3m_pct_point": -5.902,
         "ema10_slope_3m_pct": 6.349,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": 1.72,
         "state": "bull_fan_divergence"
       },
       {
@@ -104101,6 +104108,7 @@
         "fan_spread_change_3m_pct_point": -8.553,
         "ema10_slope_3m_pct": 8.951,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": 2.477,
         "state": "bull_fan_divergence"
       },
       {
@@ -104140,6 +104148,7 @@
         "fan_spread_change_3m_pct_point": -1.848,
         "ema10_slope_3m_pct": 6.494,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": 2.217,
         "state": "bull_fan_divergence"
       },
       {
@@ -104179,6 +104188,7 @@
         "fan_spread_change_3m_pct_point": 3.002,
         "ema10_slope_3m_pct": 3.63,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": 1.768,
         "state": "bull_fan_contraction"
       },
       {
@@ -104218,6 +104228,7 @@
         "fan_spread_change_3m_pct_point": 7.011,
         "ema10_slope_3m_pct": 0.617,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": 1.15,
         "state": "bull_fan_contraction"
       },
       {
@@ -104257,6 +104268,7 @@
         "fan_spread_change_3m_pct_point": 9.505,
         "ema10_slope_3m_pct": -1.55,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": 0.622,
         "state": "bear_fan_contraction"
       },
       {
@@ -104296,6 +104308,7 @@
         "fan_spread_change_3m_pct_point": 15.589,
         "ema10_slope_3m_pct": -5.673,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": -0.444,
         "state": "bear_fan_flat"
       },
       {
@@ -104335,6 +104348,7 @@
         "fan_spread_change_3m_pct_point": 14.83,
         "ema10_slope_3m_pct": -7.519,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": -1.089,
         "state": "bear_fan_divergence"
       },
       {
@@ -104374,6 +104388,7 @@
         "fan_spread_change_3m_pct_point": 5.707,
         "ema10_slope_3m_pct": -6.278,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": -1.046,
         "state": "bear_fan_divergence"
       },
       {
@@ -104413,6 +104428,7 @@
         "fan_spread_change_3m_pct_point": -2.488,
         "ema10_slope_3m_pct": -3.905,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": -0.7,
         "state": "bear_fan_contraction"
       },
       {
@@ -104452,6 +104468,7 @@
         "fan_spread_change_3m_pct_point": 1.333,
         "ema10_slope_3m_pct": -4.318,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": -0.902,
         "state": "bear_fan_divergence"
       },
       {
@@ -104491,6 +104508,7 @@
         "fan_spread_change_3m_pct_point": 2.496,
         "ema10_slope_3m_pct": -4.721,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": -1.118,
         "state": "bear_fan_divergence"
       },
       {
@@ -104530,6 +104548,7 @@
         "fan_spread_change_3m_pct_point": 4.211,
         "ema10_slope_3m_pct": -5.488,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": -1.421,
         "state": "bear_fan_divergence"
       },
       {
@@ -104569,6 +104588,7 @@
         "fan_spread_change_3m_pct_point": 4.669,
         "ema10_slope_3m_pct": -5.849,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": -1.631,
         "state": "bear_fan_divergence"
       },
       {
@@ -104608,6 +104628,7 @@
         "fan_spread_change_3m_pct_point": 15.575,
         "ema10_slope_3m_pct": -8.947,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": -2.427,
         "state": "bear_fan_divergence"
       },
       {
@@ -104647,6 +104668,7 @@
         "fan_spread_change_3m_pct_point": 9.659,
         "ema10_slope_3m_pct": -9.513,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": -2.773,
         "state": "bear_fan_divergence"
       },
       {
@@ -104686,6 +104708,7 @@
         "fan_spread_change_3m_pct_point": 5.39,
         "ema10_slope_3m_pct": -9.125,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": -2.903,
         "state": "bear_fan_divergence"
       },
       {
@@ -104725,6 +104748,7 @@
         "fan_spread_change_3m_pct_point": -4.748,
         "ema10_slope_3m_pct": -7.015,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": -2.666,
         "state": "bear_fan_contraction"
       },
       {
@@ -104764,6 +104788,7 @@
         "fan_spread_change_3m_pct_point": -4.133,
         "ema10_slope_3m_pct": -5.875,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": -2.585,
         "state": "bear_fan_contraction"
       },
       {
@@ -104803,6 +104828,7 @@
         "fan_spread_change_3m_pct_point": -8.609,
         "ema10_slope_3m_pct": -3.835,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": -2.299,
         "state": "bear_fan_contraction"
       },
       {
@@ -104842,6 +104868,7 @@
         "fan_spread_change_3m_pct_point": -5.169,
         "ema10_slope_3m_pct": -3.405,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": -2.265,
         "state": "bear_fan_contraction"
       },
       {
@@ -104881,6 +104908,7 @@
         "fan_spread_change_3m_pct_point": -2.234,
         "ema10_slope_3m_pct": -3.473,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": -2.315,
         "state": "bear_fan_contraction"
       },
       {
@@ -104920,6 +104948,7 @@
         "fan_spread_change_3m_pct_point": -0.42,
         "ema10_slope_3m_pct": -3.757,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": -2.405,
         "state": "bear_fan_flat"
       },
       {
@@ -104959,6 +104988,7 @@
         "fan_spread_change_3m_pct_point": -3.612,
         "ema10_slope_3m_pct": -2.772,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": -2.266,
         "state": "bear_fan_contraction"
       },
       {
@@ -104998,6 +105028,7 @@
         "fan_spread_change_3m_pct_point": 5.045,
         "ema10_slope_3m_pct": -4.76,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": -2.646,
         "state": "bear_fan_divergence"
       },
       {
@@ -105037,6 +105068,7 @@
         "fan_spread_change_3m_pct_point": -2.498,
         "ema10_slope_3m_pct": -3.331,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": -2.452,
         "state": "bear_fan_contraction"
       },
       {
@@ -105076,6 +105108,7 @@
         "fan_spread_change_3m_pct_point": -8.116,
         "ema10_slope_3m_pct": -0.619,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": -1.985,
         "state": "mixed_or_transition"
       },
       {
@@ -105115,6 +105148,7 @@
         "fan_spread_change_3m_pct_point": -21.141,
         "ema10_slope_3m_pct": 6.091,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": -0.742,
         "state": "bull_fan_contraction"
       },
       {
@@ -105154,6 +105188,7 @@
         "fan_spread_change_3m_pct_point": -16.429,
         "ema10_slope_3m_pct": 8.917,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": -0.002,
         "state": "bull_fan_contraction"
       },
       {
@@ -105193,6 +105228,7 @@
         "fan_spread_change_3m_pct_point": -11.757,
         "ema10_slope_3m_pct": 10.04,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": 0.532,
         "state": "bull_fan_divergence"
       },
       {
@@ -105232,6 +105268,7 @@
         "fan_spread_change_3m_pct_point": -10.871,
         "ema10_slope_3m_pct": 13.115,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": 1.506,
         "state": "bull_fan_divergence"
       },
       {
@@ -105271,6 +105308,7 @@
         "fan_spread_change_3m_pct_point": -9.106,
         "ema10_slope_3m_pct": 13.866,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": 2.126,
         "state": "bull_fan_divergence"
       },
       {
@@ -105310,6 +105348,7 @@
         "fan_spread_change_3m_pct_point": -9.382,
         "ema10_slope_3m_pct": 16.668,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": 3.183,
         "state": "bull_fan_divergence"
       },
       {
@@ -105349,6 +105388,7 @@
         "fan_spread_change_3m_pct_point": -5.268,
         "ema10_slope_3m_pct": 15.222,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": 3.544,
         "state": "bull_fan_divergence"
       },
       {
@@ -105388,6 +105428,7 @@
         "fan_spread_change_3m_pct_point": -7.058,
         "ema10_slope_3m_pct": 19.446,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": 5.016,
         "state": "bull_fan_divergence"
       },
       {
@@ -105427,6 +105468,7 @@
         "fan_spread_change_3m_pct_point": -4.577,
         "ema10_slope_3m_pct": 17.091,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": 5.218,
         "state": "bull_fan_divergence"
       },
       {
@@ -105466,6 +105508,7 @@
         "fan_spread_change_3m_pct_point": -2.416,
         "ema10_slope_3m_pct": 16.699,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": 5.754,
         "state": "bull_fan_divergence"
       },
       {
@@ -105505,6 +105548,7 @@
         "fan_spread_change_3m_pct_point": 1.72,
         "ema10_slope_3m_pct": 11.595,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": 5.132,
         "state": "bull_fan_flat"
       },
       {
@@ -105544,6 +105588,7 @@
         "fan_spread_change_3m_pct_point": 0.628,
         "ema10_slope_3m_pct": 13.576,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": 5.981,
         "state": "bull_fan_flat"
       },
       {
@@ -105583,6 +105628,7 @@
         "fan_spread_change_3m_pct_point": 0.559,
         "ema10_slope_3m_pct": 11.682,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": 5.923,
         "state": "bull_fan_flat"
       },
       {
@@ -105622,6 +105668,7 @@
         "fan_spread_change_3m_pct_point": 2.652,
         "ema10_slope_3m_pct": 9.661,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": 5.699,
         "state": "bull_fan_contraction"
       },
       {
@@ -105661,6 +105708,7 @@
         "fan_spread_change_3m_pct_point": 7.431,
         "ema10_slope_3m_pct": 4.342,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": 4.487,
         "state": "bull_fan_contraction"
       },
       {
@@ -105700,6 +105748,7 @@
         "fan_spread_change_3m_pct_point": 9.178,
         "ema10_slope_3m_pct": 1.759,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": 3.764,
         "state": "bull_fan_contraction"
       },
       {
@@ -105739,6 +105788,7 @@
         "fan_spread_change_3m_pct_point": 5.456,
         "ema10_slope_3m_pct": 2.524,
         "price_vs_ema50_pct": null,
+        "ema50_slope_3m_pct": 3.87,
         "state": "bull_fan_contraction"
       },
       {
@@ -105778,6 +105828,7 @@
         "fan_spread_change_3m_pct_point": 2.754,
         "ema10_slope_3m_pct": 2.937,
         "price_vs_ema50_pct": 28.441,
+        "ema50_slope_3m_pct": 3.915,
         "state": "bull_fan_contraction"
       },
       {
@@ -105817,6 +105868,7 @@
         "fan_spread_change_3m_pct_point": 0.436,
         "ema10_slope_3m_pct": 3.896,
         "price_vs_ema50_pct": 34.177,
+        "ema50_slope_3m_pct": 4.126,
         "state": "bull_fan_flat"
       },
       {
@@ -105856,6 +105908,7 @@
         "fan_spread_change_3m_pct_point": -1.11,
         "ema10_slope_3m_pct": 5.031,
         "price_vs_ema50_pct": 42.617,
+        "ema50_slope_3m_pct": 4.422,
         "state": "bull_fan_divergence"
       },
       {
@@ -105895,6 +105948,7 @@
         "fan_spread_change_3m_pct_point": -2.587,
         "ema10_slope_3m_pct": 6.432,
         "price_vs_ema50_pct": 37.896,
+        "ema50_slope_3m_pct": 4.832,
         "state": "bull_fan_divergence"
       },
       {
@@ -105934,6 +105988,7 @@
         "fan_spread_change_3m_pct_point": -2.565,
         "ema10_slope_3m_pct": 7.179,
         "price_vs_ema50_pct": 40.762,
+        "ema50_slope_3m_pct": 5.118,
         "state": "bull_fan_divergence"
       },
       {
@@ -105973,6 +106028,7 @@
         "fan_spread_change_3m_pct_point": 1.588,
         "ema10_slope_3m_pct": 4.794,
         "price_vs_ema50_pct": 30.254,
+        "ema50_slope_3m_pct": 4.581,
         "state": "bull_fan_contraction"
       },
       {
@@ -106012,6 +106068,7 @@
         "fan_spread_change_3m_pct_point": -0.002,
         "ema10_slope_3m_pct": 6.028,
         "price_vs_ema50_pct": 45.945,
+        "ema50_slope_3m_pct": 4.931,
         "state": "bull_fan_flat"
       },
       {
@@ -106051,6 +106108,7 @@
         "fan_spread_change_3m_pct_point": -3.815,
         "ema10_slope_3m_pct": 9.37,
         "price_vs_ema50_pct": 63.122,
+        "ema50_slope_3m_pct": 5.914,
         "state": "bull_fan_divergence"
       },
       {
@@ -106090,6 +106148,7 @@
         "fan_spread_change_3m_pct_point": -11.302,
         "ema10_slope_3m_pct": 18.556,
         "price_vs_ema50_pct": 90.286,
+        "ema50_slope_3m_pct": 8.609,
         "state": "bull_fan_divergence"
       },
       {
@@ -106129,6 +106188,7 @@
         "fan_spread_change_3m_pct_point": -14.859,
         "ema10_slope_3m_pct": 29.185,
         "price_vs_ema50_pct": 121.347,
+        "ema50_slope_3m_pct": 12.125,
         "state": "bull_fan_divergence"
       },
       {
@@ -106168,6 +106228,7 @@
         "fan_spread_change_3m_pct_point": -15.396,
         "ema10_slope_3m_pct": 41.433,
         "price_vs_ema50_pct": 156.832,
+        "ema50_slope_3m_pct": 16.707,
         "state": "bull_fan_divergence"
       },
       {
@@ -106207,6 +106268,7 @@
         "fan_spread_change_3m_pct_point": -12.101,
         "ema10_slope_3m_pct": 36.69,
         "price_vs_ema50_pct": 98.867,
+        "ema50_slope_3m_pct": 17.133,
         "state": "bull_fan_divergence"
       },
       {
@@ -106246,6 +106308,7 @@
         "fan_spread_change_3m_pct_point": -1.218,
         "ema10_slope_3m_pct": 23.698,
         "price_vs_ema50_pct": 71.533,
+        "ema50_slope_3m_pct": 14.68,
         "state": "bull_fan_flat"
       },
       {
@@ -106285,6 +106348,7 @@
         "fan_spread_change_3m_pct_point": 13.842,
         "ema10_slope_3m_pct": 4.063,
         "price_vs_ema50_pct": 33.043,
+        "ema50_slope_3m_pct": 8.807,
         "state": "bull_fan_contraction"
       },
       {
@@ -106324,6 +106388,7 @@
         "fan_spread_change_3m_pct_point": 24.044,
         "ema10_slope_3m_pct": -2.907,
         "price_vs_ema50_pct": 36.682,
+        "ema50_slope_3m_pct": 6.003,
         "state": "mixed_or_transition"
       },
       {
@@ -106363,6 +106428,7 @@
         "fan_spread_change_3m_pct_point": 17.132,
         "ema10_slope_3m_pct": -2.813,
         "price_vs_ema50_pct": 58.745,
+        "ema50_slope_3m_pct": 5.436,
         "state": "mixed_or_transition"
       },
       {
@@ -106402,6 +106468,7 @@
         "fan_spread_change_3m_pct_point": 3.947,
         "ema10_slope_3m_pct": 2.976,
         "price_vs_ema50_pct": 66.542,
+        "ema50_slope_3m_pct": 6.918,
         "state": "bull_fan_contraction"
       },
       {
@@ -106441,6 +106508,7 @@
         "fan_spread_change_3m_pct_point": -5.456,
         "ema10_slope_3m_pct": 7.558,
         "price_vs_ema50_pct": 64.662,
+        "ema50_slope_3m_pct": 8.172,
         "state": "bull_fan_flat"
       },
       {
@@ -106480,6 +106548,7 @@
         "fan_spread_change_3m_pct_point": 4.539,
         "ema10_slope_3m_pct": 2.248,
         "price_vs_ema50_pct": 19.993,
+        "ema50_slope_3m_pct": 6.447,
         "state": "mixed_or_transition"
       },
       {
@@ -106519,6 +106588,7 @@
         "fan_spread_change_3m_pct_point": 16.764,
         "ema10_slope_3m_pct": -4.297,
         "price_vs_ema50_pct": 12.588,
+        "ema50_slope_3m_pct": 4.091,
         "state": "bear_fan_contraction"
       },
       {
@@ -106558,6 +106628,7 @@
         "fan_spread_change_3m_pct_point": 15.173,
         "ema10_slope_3m_pct": -6.984,
         "price_vs_ema50_pct": 32.234,
+        "ema50_slope_3m_pct": 2.695,
         "state": "mixed_or_transition"
       },
       {
@@ -106597,6 +106668,7 @@
         "fan_spread_change_3m_pct_point": 7.154,
         "ema10_slope_3m_pct": -4.788,
         "price_vs_ema50_pct": 25.061,
+        "ema50_slope_3m_pct": 2.909,
         "state": "mixed_or_transition"
       },
       {
@@ -106636,6 +106708,7 @@
         "fan_spread_change_3m_pct_point": -2.306,
         "ema10_slope_3m_pct": -1.825,
         "price_vs_ema50_pct": 25.003,
+        "ema50_slope_3m_pct": 3.436,
         "state": "mixed_or_transition"
       },
       {
@@ -106675,6 +106748,7 @@
         "fan_spread_change_3m_pct_point": -0.565,
         "ema10_slope_3m_pct": -1.581,
         "price_vs_ema50_pct": 27.492,
+        "ema50_slope_3m_pct": 3.234,
         "state": "mixed_or_transition"
       },
       {
@@ -106714,6 +106788,7 @@
         "fan_spread_change_3m_pct_point": 0.281,
         "ema10_slope_3m_pct": -1.439,
         "price_vs_ema50_pct": 20.447,
+        "ema50_slope_3m_pct": 3.038,
         "state": "bear_fan_contraction"
       },
       {
@@ -106753,6 +106828,7 @@
         "fan_spread_change_3m_pct_point": -0.22,
         "ema10_slope_3m_pct": -0.923,
         "price_vs_ema50_pct": 23.205,
+        "ema50_slope_3m_pct": 2.961,
         "state": "mixed_or_transition"
       },
       {
@@ -106792,6 +106868,7 @@
         "fan_spread_change_3m_pct_point": 1.507,
         "ema10_slope_3m_pct": -1.392,
         "price_vs_ema50_pct": 19.872,
+        "ema50_slope_3m_pct": 2.638,
         "state": "mixed_or_transition"
       },
       {
@@ -106831,6 +106908,7 @@
         "fan_spread_change_3m_pct_point": 0.198,
         "ema10_slope_3m_pct": -0.841,
         "price_vs_ema50_pct": 19.465,
+        "ema50_slope_3m_pct": 2.597,
         "state": "mixed_or_transition"
       },
       {
@@ -106870,6 +106948,7 @@
         "fan_spread_change_3m_pct_point": 0.388,
         "ema10_slope_3m_pct": -0.76,
         "price_vs_ema50_pct": 19.778,
+        "ema50_slope_3m_pct": 2.452,
         "state": "mixed_or_transition"
       },
       {
@@ -106909,6 +106988,7 @@
         "fan_spread_change_3m_pct_point": 4.134,
         "ema10_slope_3m_pct": -2.182,
         "price_vs_ema50_pct": 7.331,
+        "ema50_slope_3m_pct": 1.926,
         "state": "bear_fan_divergence"
       },
       {
@@ -106948,6 +107028,7 @@
         "fan_spread_change_3m_pct_point": 7.688,
         "ema10_slope_3m_pct": -4.063,
         "price_vs_ema50_pct": 3.054,
+        "ema50_slope_3m_pct": 1.243,
         "state": "bear_fan_divergence"
       },
       {
@@ -106987,6 +107068,7 @@
         "fan_spread_change_3m_pct_point": 8.264,
         "ema10_slope_3m_pct": -5.454,
         "price_vs_ema50_pct": 5.072,
+        "ema50_slope_3m_pct": 0.634,
         "state": "bear_fan_divergence"
       },
       {
@@ -107026,6 +107108,7 @@
         "fan_spread_change_3m_pct_point": 4.272,
         "ema10_slope_3m_pct": -5.011,
         "price_vs_ema50_pct": 3.829,
+        "ema50_slope_3m_pct": 0.49,
         "state": "bear_fan_divergence"
       },
       {
@@ -107065,6 +107148,7 @@
         "fan_spread_change_3m_pct_point": 1.8,
         "ema10_slope_3m_pct": -4.499,
         "price_vs_ema50_pct": 0.718,
+        "ema50_slope_3m_pct": 0.394,
         "state": "bear_fan_divergence"
       },
       {
@@ -107104,6 +107188,7 @@
         "fan_spread_change_3m_pct_point": 4.013,
         "ema10_slope_3m_pct": -5.174,
         "price_vs_ema50_pct": -3.865,
+        "ema50_slope_3m_pct": 0.028,
         "state": "bear_fan_divergence"
       },
       {
@@ -107143,6 +107228,7 @@
         "fan_spread_change_3m_pct_point": 2.513,
         "ema10_slope_3m_pct": -5.09,
         "price_vs_ema50_pct": -0.868,
+        "ema50_slope_3m_pct": -0.164,
         "state": "bear_fan_divergence"
       },
       {
@@ -107182,6 +107268,7 @@
         "fan_spread_change_3m_pct_point": 2.778,
         "ema10_slope_3m_pct": -5.274,
         "price_vs_ema50_pct": -5.129,
+        "ema50_slope_3m_pct": -0.401,
         "state": "bear_fan_divergence"
       },
       {
@@ -107221,6 +107308,7 @@
         "fan_spread_change_3m_pct_point": -2.944,
         "ema10_slope_3m_pct": -3.617,
         "price_vs_ema50_pct": 1.008,
+        "ema50_slope_3m_pct": -0.203,
         "state": "bear_fan_contraction"
       },
       {
@@ -107260,6 +107348,7 @@
         "fan_spread_change_3m_pct_point": -3.769,
         "ema10_slope_3m_pct": -2.539,
         "price_vs_ema50_pct": 1.891,
+        "ema50_slope_3m_pct": -0.091,
         "state": "bear_fan_contraction"
       },
       {
@@ -107299,6 +107388,7 @@
         "fan_spread_change_3m_pct_point": -6.485,
         "ema10_slope_3m_pct": -0.838,
         "price_vs_ema50_pct": 1.962,
+        "ema50_slope_3m_pct": 0.199,
         "state": "bear_fan_contraction"
       },
       {
@@ -107338,6 +107428,7 @@
         "fan_spread_change_3m_pct_point": -1.504,
         "ema10_slope_3m_pct": -1.45,
         "price_vs_ema50_pct": -3.331,
+        "ema50_slope_3m_pct": 0.021,
         "state": "bear_fan_contraction"
       },
       {
@@ -107377,6 +107468,7 @@
         "fan_spread_change_3m_pct_point": 1.299,
         "ema10_slope_3m_pct": -2.292,
         "price_vs_ema50_pct": -4.134,
+        "ema50_slope_3m_pct": -0.224,
         "state": "bear_fan_divergence"
       },
       {
@@ -107416,6 +107508,7 @@
         "fan_spread_change_3m_pct_point": 2.995,
         "ema10_slope_3m_pct": -3.179,
         "price_vs_ema50_pct": -4.906,
+        "ema50_slope_3m_pct": -0.503,
         "state": "bear_fan_divergence"
       },
       {
@@ -107455,6 +107548,7 @@
         "fan_spread_change_3m_pct_point": 0.558,
         "ema10_slope_3m_pct": -2.792,
         "price_vs_ema50_pct": -3.741,
+        "ema50_slope_3m_pct": -0.52,
         "state": "bear_fan_divergence"
       },
       {
@@ -107494,6 +107588,7 @@
         "fan_spread_change_3m_pct_point": -4.525,
         "ema10_slope_3m_pct": -0.85,
         "price_vs_ema50_pct": 4.143,
+        "ema50_slope_3m_pct": -0.183,
         "state": "mixed_or_transition"
       },
       {
@@ -107533,6 +107628,7 @@
         "fan_spread_change_3m_pct_point": -4.622,
         "ema10_slope_3m_pct": 0.0,
         "price_vs_ema50_pct": -1.015,
+        "ema50_slope_3m_pct": -0.025,
         "state": "mixed_or_transition"
       },
       {
@@ -107572,6 +107668,7 @@
         "fan_spread_change_3m_pct_point": -2.419,
         "ema10_slope_3m_pct": -0.099,
         "price_vs_ema50_pct": -4.241,
+        "ema50_slope_3m_pct": -0.045,
         "state": "mixed_or_transition"
       },
       {
@@ -107611,6 +107708,7 @@
         "fan_spread_change_3m_pct_point": 6.141,
         "ema10_slope_3m_pct": -3.004,
         "price_vs_ema50_pct": -11.357,
+        "ema50_slope_3m_pct": -0.675,
         "state": "bear_fan_divergence"
       },
       {
@@ -107650,6 +107748,7 @@
         "fan_spread_change_3m_pct_point": 8.574,
         "ema10_slope_3m_pct": -4.9,
         "price_vs_ema50_pct": -13.394,
+        "ema50_slope_3m_pct": -1.174,
         "state": "bear_fan_divergence"
       },
       {
@@ -107689,6 +107788,7 @@
         "fan_spread_change_3m_pct_point": 12.319,
         "ema10_slope_3m_pct": -7.143,
         "price_vs_ema50_pct": -19.745,
+        "ema50_slope_3m_pct": -1.794,
         "state": "bear_fan_divergence"
       },
       {
@@ -107728,6 +107828,7 @@
         "fan_spread_change_3m_pct_point": 10.099,
         "ema10_slope_3m_pct": -7.97,
         "price_vs_ema50_pct": -20.421,
+        "ema50_slope_3m_pct": -2.154,
         "state": "bear_fan_divergence"
       },
       {
@@ -107767,6 +107868,7 @@
         "fan_spread_change_3m_pct_point": 13.531,
         "ema10_slope_3m_pct": -9.662,
         "price_vs_ema50_pct": -27.276,
+        "ema50_slope_3m_pct": -2.703,
         "state": "bear_fan_divergence"
       },
       {
@@ -107806,6 +107908,7 @@
         "fan_spread_change_3m_pct_point": 6.281,
         "ema10_slope_3m_pct": -9.306,
         "price_vs_ema50_pct": -23.481,
+        "ema50_slope_3m_pct": -2.85,
         "state": "bear_fan_divergence"
       },
       {
@@ -107845,6 +107948,7 @@
         "fan_spread_change_3m_pct_point": 6.585,
         "ema10_slope_3m_pct": -9.635,
         "price_vs_ema50_pct": -27.221,
+        "ema50_slope_3m_pct": -3.116,
         "state": "bear_fan_divergence"
       },
       {
@@ -107884,6 +107988,7 @@
         "fan_spread_change_3m_pct_point": 0.727,
         "ema10_slope_3m_pct": -8.76,
         "price_vs_ema50_pct": -27.724,
+        "ema50_slope_3m_pct": -3.134,
         "state": "bear_fan_flat"
       },
       {
@@ -107923,6 +108028,7 @@
         "fan_spread_change_3m_pct_point": -11.647,
         "ema10_slope_3m_pct": -4.907,
         "price_vs_ema50_pct": -9.272,
+        "ema50_slope_3m_pct": -2.574,
         "state": "bear_fan_contraction"
       },
       {
@@ -107962,6 +108068,7 @@
         "fan_spread_change_3m_pct_point": -23.153,
         "ema10_slope_3m_pct": 1.317,
         "price_vs_ema50_pct": 0.053,
+        "ema50_slope_3m_pct": -1.49,
         "state": "bull_fan_contraction"
       },
       {
@@ -108001,6 +108108,7 @@
         "fan_spread_change_3m_pct_point": -25.596,
         "ema10_slope_3m_pct": 6.148,
         "price_vs_ema50_pct": -3.915,
+        "ema50_slope_3m_pct": -0.534,
         "state": "bull_fan_contraction"
       },
       {
@@ -108040,6 +108148,7 @@
         "fan_spread_change_3m_pct_point": -8.437,
         "ema10_slope_3m_pct": 4.309,
         "price_vs_ema50_pct": -11.785,
+        "ema50_slope_3m_pct": -0.635,
         "state": "mixed_or_transition"
       },
       {
@@ -108079,6 +108188,7 @@
         "fan_spread_change_3m_pct_point": 0.936,
         "ema10_slope_3m_pct": 1.203,
         "price_vs_ema50_pct": -9.77,
+        "ema50_slope_3m_pct": -1.032,
         "state": "mixed_or_transition"
       },
       {
@@ -108118,6 +108228,7 @@
         "fan_spread_change_3m_pct_point": 1.317,
         "ema10_slope_3m_pct": 0.329,
         "price_vs_ema50_pct": -6.025,
+        "ema50_slope_3m_pct": -1.117,
         "state": "mixed_or_transition"
       },
       {
@@ -108157,6 +108268,7 @@
         "fan_spread_change_3m_pct_point": -3.29,
         "ema10_slope_3m_pct": 1.802,
         "price_vs_ema50_pct": -3.465,
+        "ema50_slope_3m_pct": -0.782,
         "state": "bull_fan_contraction"
       },
       {
@@ -108196,6 +108308,7 @@
         "fan_spread_change_3m_pct_point": -4.749,
         "ema10_slope_3m_pct": 2.87,
         "price_vs_ema50_pct": -2.372,
+        "ema50_slope_3m_pct": -0.483,
         "state": "bull_fan_contraction"
       },
       {
@@ -108235,6 +108348,7 @@
         "fan_spread_change_3m_pct_point": -4.576,
         "ema10_slope_3m_pct": 3.538,
         "price_vs_ema50_pct": 0.243,
+        "ema50_slope_3m_pct": -0.228,
         "state": "bull_fan_divergence"
       },
       {
@@ -108274,6 +108388,7 @@
         "fan_spread_change_3m_pct_point": -3.164,
         "ema10_slope_3m_pct": 3.502,
         "price_vs_ema50_pct": -0.136,
+        "ema50_slope_3m_pct": -0.092,
         "state": "bull_fan_divergence"
       },
       {
@@ -108313,6 +108428,7 @@
         "fan_spread_change_3m_pct_point": -4.753,
         "ema10_slope_3m_pct": 4.831,
         "price_vs_ema50_pct": 7.523,
+        "ema50_slope_3m_pct": 0.312,
         "state": "bull_fan_divergence"
       },
       {
@@ -108352,6 +108468,7 @@
         "fan_spread_change_3m_pct_point": -6.584,
         "ema10_slope_3m_pct": 6.859,
         "price_vs_ema50_pct": 14.588,
+        "ema50_slope_3m_pct": 0.903,
         "state": "bull_fan_divergence"
       },
       {
@@ -108391,6 +108508,7 @@
         "fan_spread_change_3m_pct_point": -9.49,
         "ema10_slope_3m_pct": 10.199,
         "price_vs_ema50_pct": 22.03,
+        "ema50_slope_3m_pct": 1.824,
         "state": "bull_fan_divergence"
       },
       {
@@ -108430,6 +108548,7 @@
         "fan_spread_change_3m_pct_point": -5.032,
         "ema10_slope_3m_pct": 8.976,
         "price_vs_ema50_pct": 9.827,
+        "ema50_slope_3m_pct": 1.921,
         "state": "bull_fan_divergence"
       },
       {
@@ -108469,6 +108588,7 @@
         "fan_spread_change_3m_pct_point": -2.813,
         "ema10_slope_3m_pct": 8.638,
         "price_vs_ema50_pct": 20.404,
+        "ema50_slope_3m_pct": 2.165,
         "state": "bull_fan_divergence"
       },
       {
@@ -108508,6 +108628,7 @@
         "fan_spread_change_3m_pct_point": -0.118,
         "ema10_slope_3m_pct": 6.94,
         "price_vs_ema50_pct": 20.396,
+        "ema50_slope_3m_pct": 2.096,
         "state": "bull_fan_flat"
       },
       {
@@ -108547,6 +108668,7 @@
         "fan_spread_change_3m_pct_point": -5.541,
         "ema10_slope_3m_pct": 11.408,
         "price_vs_ema50_pct": 38.47,
+        "ema50_slope_3m_pct": 3.309,
         "state": "bull_fan_divergence"
       },
       {
@@ -108586,6 +108708,7 @@
         "fan_spread_change_3m_pct_point": -9.009,
         "ema10_slope_3m_pct": 16.278,
         "price_vs_ema50_pct": 55.181,
+        "ema50_slope_3m_pct": 4.809,
         "state": "bull_fan_divergence"
       },
       {
@@ -108625,6 +108748,7 @@
         "fan_spread_change_3m_pct_point": -9.971,
         "ema10_slope_3m_pct": 19.205,
         "price_vs_ema50_pct": 48.461,
+        "ema50_slope_3m_pct": 6.033,
         "state": "bull_fan_divergence"
       },
       {
@@ -108664,6 +108788,7 @@
         "fan_spread_change_3m_pct_point": -4.509,
         "ema10_slope_3m_pct": 16.156,
         "price_vs_ema50_pct": 37.936,
+        "ema50_slope_3m_pct": 6.01,
         "state": "bull_fan_divergence"
       },
       {
@@ -108703,6 +108828,7 @@
         "fan_spread_change_3m_pct_point": 1.792,
         "ema10_slope_3m_pct": 11.102,
         "price_vs_ema50_pct": 39.96,
+        "ema50_slope_3m_pct": 5.34,
         "state": "bull_fan_contraction"
       },
       {
@@ -108742,6 +108868,7 @@
         "fan_spread_change_3m_pct_point": 4.998,
         "ema10_slope_3m_pct": 7.855,
         "price_vs_ema50_pct": 36.623,
+        "ema50_slope_3m_pct": 4.824,
         "state": "bull_fan_contraction"
       },
       {
@@ -108781,6 +108908,7 @@
         "fan_spread_change_3m_pct_point": 2.201,
         "ema10_slope_3m_pct": 9.353,
         "price_vs_ema50_pct": 50.788,
+        "ema50_slope_3m_pct": 5.385,
         "state": "bull_fan_contraction"
       },
       {
@@ -108820,6 +108948,7 @@
         "fan_spread_change_3m_pct_point": -1.116,
         "ema10_slope_3m_pct": 11.081,
         "price_vs_ema50_pct": 55.454,
+        "ema50_slope_3m_pct": 6.067,
         "state": "bull_fan_flat"
       },
       {
@@ -108859,6 +108988,7 @@
         "fan_spread_change_3m_pct_point": -1.454,
         "ema10_slope_3m_pct": 11.01,
         "price_vs_ema50_pct": 42.286,
+        "ema50_slope_3m_pct": 6.317,
         "state": "bull_fan_divergence"
       },
       {
@@ -108898,6 +109028,7 @@
         "fan_spread_change_3m_pct_point": 3.146,
         "ema10_slope_3m_pct": 7.143,
         "price_vs_ema50_pct": 32.88,
+        "ema50_slope_3m_pct": 5.529,
         "state": "bull_fan_contraction"
       },
       {
@@ -108937,6 +109068,7 @@
         "fan_spread_change_3m_pct_point": 4.589,
         "ema10_slope_3m_pct": 5.335,
         "price_vs_ema50_pct": 46.113,
+        "ema50_slope_3m_pct": 5.119,
         "state": "bull_fan_contraction"
       },
       {
@@ -108976,6 +109108,7 @@
         "fan_spread_change_3m_pct_point": 1.619,
         "ema10_slope_3m_pct": 6.962,
         "price_vs_ema50_pct": 53.017,
+        "ema50_slope_3m_pct": 5.59,
         "state": "bull_fan_contraction"
       },
       {
@@ -109015,6 +109148,7 @@
         "fan_spread_change_3m_pct_point": -3.369,
         "ema10_slope_3m_pct": 10.519,
         "price_vs_ema50_pct": 57.047,
+        "ema50_slope_3m_pct": 6.656,
         "state": "bull_fan_divergence"
       },
       {
@@ -109054,6 +109188,7 @@
         "fan_spread_change_3m_pct_point": -3.128,
         "ema10_slope_3m_pct": 10.674,
         "price_vs_ema50_pct": 52.073,
+        "ema50_slope_3m_pct": 6.921,
         "state": "bull_fan_divergence"
       },
       {
@@ -109093,6 +109228,7 @@
         "fan_spread_change_3m_pct_point": 1.19,
         "ema10_slope_3m_pct": 7.828,
         "price_vs_ema50_pct": 39.774,
+        "ema50_slope_3m_pct": 6.334,
         "state": "bull_fan_flat"
       },
       {
@@ -109132,6 +109268,7 @@
         "fan_spread_change_3m_pct_point": 4.998,
         "ema10_slope_3m_pct": 4.744,
         "price_vs_ema50_pct": 38.863,
+        "ema50_slope_3m_pct": 5.532,
         "state": "bull_fan_contraction"
       },
       {
@@ -109171,6 +109308,7 @@
         "fan_spread_change_3m_pct_point": 5.678,
         "ema10_slope_3m_pct": 3.242,
         "price_vs_ema50_pct": 41.001,
+        "ema50_slope_3m_pct": 5.047,
         "state": "bull_fan_contraction"
       },
       {
@@ -109210,6 +109348,7 @@
         "fan_spread_change_3m_pct_point": 2.673,
         "ema10_slope_3m_pct": 4.286,
         "price_vs_ema50_pct": 44.432,
+        "ema50_slope_3m_pct": 5.25,
         "state": "bull_fan_contraction"
       },
       {
@@ -109249,6 +109388,7 @@
         "fan_spread_change_3m_pct_point": 1.996,
         "ema10_slope_3m_pct": 3.93,
         "price_vs_ema50_pct": 35.308,
+        "ema50_slope_3m_pct": 5.095,
         "state": "bull_fan_contraction"
       },
       {
@@ -109288,6 +109428,7 @@
         "fan_spread_change_3m_pct_point": 7.156,
         "ema10_slope_3m_pct": 0.63,
         "price_vs_ema50_pct": 17.609,
+        "ema50_slope_3m_pct": 4.084,
         "state": "mixed_or_transition"
       },
       {
@@ -109327,6 +109468,7 @@
         "fan_spread_change_3m_pct_point": 11.649,
         "ema10_slope_3m_pct": -2.963,
         "price_vs_ema50_pct": 15.743,
+        "ema50_slope_3m_pct": 2.858,
         "state": "bear_fan_contraction"
       },
       {
@@ -109366,6 +109508,7 @@
         "fan_spread_change_3m_pct_point": 15.368,
         "ema10_slope_3m_pct": -6.133,
         "price_vs_ema50_pct": 6.547,
+        "ema50_slope_3m_pct": 1.647,
         "state": "bear_fan_contraction"
       },
       {
@@ -109405,6 +109548,7 @@
         "fan_spread_change_3m_pct_point": 18.568,
         "ema10_slope_3m_pct": -8.486,
         "price_vs_ema50_pct": -6.83,
+        "ema50_slope_3m_pct": 0.636,
         "state": "bear_fan_divergence"
       },
       {
@@ -109444,6 +109588,7 @@
         "fan_spread_change_3m_pct_point": 15.759,
         "ema10_slope_3m_pct": -9.835,
         "price_vs_ema50_pct": -3.248,
+        "ema50_slope_3m_pct": -0.143,
         "state": "bear_fan_divergence"
       },
       {
@@ -109483,6 +109628,7 @@
         "fan_spread_change_3m_pct_point": 2.693,
         "ema10_slope_3m_pct": -7.367,
         "price_vs_ema50_pct": 12.488,
+        "ema50_slope_3m_pct": 0.1,
         "state": "bear_fan_contraction"
       },
       {
@@ -109522,6 +109668,7 @@
         "fan_spread_change_3m_pct_point": -7.009,
         "ema10_slope_3m_pct": -4.103,
         "price_vs_ema50_pct": 6.591,
+        "ema50_slope_3m_pct": 0.65,
         "state": "bear_fan_contraction"
       },
       {
@@ -109561,6 +109708,7 @@
         "fan_spread_change_3m_pct_point": -7.211,
         "ema10_slope_3m_pct": -2.399,
         "price_vs_ema50_pct": 2.494,
+        "ema50_slope_3m_pct": 0.886,
         "state": "bear_fan_contraction"
       },
       {
@@ -109600,6 +109748,7 @@
         "fan_spread_change_3m_pct_point": 6.382,
         "ema10_slope_3m_pct": -5.332,
         "price_vs_ema50_pct": -8.415,
+        "ema50_slope_3m_pct": 0.028,
         "state": "bear_fan_divergence"
       },
       {
@@ -109639,6 +109788,7 @@
         "fan_spread_change_3m_pct_point": 9.249,
         "ema10_slope_3m_pct": -7.046,
         "price_vs_ema50_pct": -9.037,
+        "ema50_slope_3m_pct": -0.607,
         "state": "bear_fan_divergence"
       },
       {
@@ -109678,6 +109828,7 @@
         "fan_spread_change_3m_pct_point": 6.53,
         "ema10_slope_3m_pct": -7.337,
         "price_vs_ema50_pct": -5.599,
+        "ema50_slope_3m_pct": -0.935,
         "state": "bear_fan_divergence"
       },
       {
@@ -109717,6 +109868,7 @@
         "fan_spread_change_3m_pct_point": -0.513,
         "ema10_slope_3m_pct": -5.797,
         "price_vs_ema50_pct": -5.335,
+        "ema50_slope_3m_pct": -0.811,
         "state": "bear_fan_flat"
       },
       {
@@ -109756,6 +109908,7 @@
         "fan_spread_change_3m_pct_point": -8.536,
         "ema10_slope_3m_pct": -2.663,
         "price_vs_ema50_pct": 3.94,
+        "ema50_slope_3m_pct": -0.284,
         "state": "bear_fan_contraction"
       },
       {
@@ -109795,6 +109948,7 @@
         "fan_spread_change_3m_pct_point": -6.547,
         "ema10_slope_3m_pct": -1.62,
         "price_vs_ema50_pct": -2.091,
+        "ema50_slope_3m_pct": -0.142,
         "state": "bear_fan_contraction"
       },
       {
@@ -109834,6 +109988,7 @@
         "fan_spread_change_3m_pct_point": -5.131,
         "ema10_slope_3m_pct": -0.963,
         "price_vs_ema50_pct": -3.156,
+        "ema50_slope_3m_pct": -0.053,
         "state": "bear_fan_contraction"
       },
       {
@@ -109873,6 +110028,7 @@
         "fan_spread_change_3m_pct_point": 1.881,
         "ema10_slope_3m_pct": -2.629,
         "price_vs_ema50_pct": -5.947,
+        "ema50_slope_3m_pct": -0.455,
         "state": "bear_fan_divergence"
       },
       {
@@ -109912,6 +110068,7 @@
         "fan_spread_change_3m_pct_point": 4.521,
         "ema10_slope_3m_pct": -3.875,
         "price_vs_ema50_pct": -10.866,
+        "ema50_slope_3m_pct": -0.81,
         "state": "bear_fan_divergence"
       },
       {
@@ -109951,6 +110108,7 @@
         "fan_spread_change_3m_pct_point": 4.373,
         "ema10_slope_3m_pct": -4.544,
         "price_vs_ema50_pct": -9.634,
+        "ema50_slope_3m_pct": -1.072,
         "state": "bear_fan_divergence"
       },
       {
@@ -109990,6 +110148,7 @@
         "fan_spread_change_3m_pct_point": 2.173,
         "ema10_slope_3m_pct": -4.414,
         "price_vs_ema50_pct": -8.436,
+        "ema50_slope_3m_pct": -1.172,
         "state": "bear_fan_divergence"
       },
       {
@@ -110029,6 +110188,7 @@
         "fan_spread_change_3m_pct_point": 1.491,
         "ema10_slope_3m_pct": -4.368,
         "price_vs_ema50_pct": -13.453,
+        "ema50_slope_3m_pct": -1.276,
         "state": "bear_fan_divergence"
       },
       {
@@ -110068,6 +110228,7 @@
         "fan_spread_change_3m_pct_point": 4.162,
         "ema10_slope_3m_pct": -5.244,
         "price_vs_ema50_pct": -16.944,
+        "ema50_slope_3m_pct": -1.568,
         "state": "bear_fan_divergence"
       },
       {
@@ -110107,6 +110268,7 @@
         "fan_spread_change_3m_pct_point": 6.356,
         "ema10_slope_3m_pct": -6.414,
         "price_vs_ema50_pct": -17.829,
+        "ema50_slope_3m_pct": -1.943,
         "state": "bear_fan_divergence"
       },
       {
@@ -110146,6 +110308,7 @@
         "fan_spread_change_3m_pct_point": 5.038,
         "ema10_slope_3m_pct": -6.77,
         "price_vs_ema50_pct": -19.108,
+        "ema50_slope_3m_pct": -2.167,
         "state": "bear_fan_divergence"
       },
       {
@@ -110185,6 +110348,7 @@
         "fan_spread_change_3m_pct_point": 2.649,
         "ema10_slope_3m_pct": -6.583,
         "price_vs_ema50_pct": -19.78,
+        "ema50_slope_3m_pct": -2.28,
         "state": "bear_fan_divergence"
       },
       {
@@ -110224,6 +110388,7 @@
         "fan_spread_change_3m_pct_point": 12.226,
         "ema10_slope_3m_pct": -8.777,
         "price_vs_ema50_pct": -32.385,
+        "ema50_slope_3m_pct": -2.853,
         "state": "bear_fan_divergence"
       },
       {
@@ -110263,6 +110428,7 @@
         "fan_spread_change_3m_pct_point": 3.906,
         "ema10_slope_3m_pct": -8.327,
         "price_vs_ema50_pct": -21.657,
+        "ema50_slope_3m_pct": -2.953,
         "state": "bear_fan_divergence"
       },
       {
@@ -110302,6 +110468,7 @@
         "fan_spread_change_3m_pct_point": 0.507,
         "ema10_slope_3m_pct": -7.597,
         "price_vs_ema50_pct": -20.513,
+        "ema50_slope_3m_pct": -2.982,
         "state": "bear_fan_flat"
       },
       {
@@ -110341,6 +110508,7 @@
         "fan_spread_change_3m_pct_point": -13.742,
         "ema10_slope_3m_pct": -3.93,
         "price_vs_ema50_pct": -18.154,
+        "ema50_slope_3m_pct": -2.422,
         "state": "bear_fan_contraction"
       },
       {
@@ -110380,6 +110548,7 @@
         "fan_spread_change_3m_pct_point": -6.926,
         "ema10_slope_3m_pct": -3.292,
         "price_vs_ema50_pct": -19.856,
+        "ema50_slope_3m_pct": -2.351,
         "state": "bear_fan_contraction"
       },
       {
@@ -110419,6 +110588,7 @@
         "fan_spread_change_3m_pct_point": -1.138,
         "ema10_slope_3m_pct": -3.993,
         "price_vs_ema50_pct": -24.511,
+        "ema50_slope_3m_pct": -2.509,
         "state": "bear_fan_flat"
       },
       {
@@ -110458,6 +110628,7 @@
         "fan_spread_change_3m_pct_point": 2.065,
         "ema10_slope_3m_pct": -4.9,
         "price_vs_ema50_pct": -23.571,
+        "ema50_slope_3m_pct": -2.722,
         "state": "bear_fan_divergence"
       },
       {
@@ -110497,6 +110668,7 @@
         "fan_spread_change_3m_pct_point": 5.543,
         "ema10_slope_3m_pct": -6.2,
         "price_vs_ema50_pct": -27.639,
+        "ema50_slope_3m_pct": -3.028,
         "state": "bear_fan_divergence"
       },
       {
@@ -110536,6 +110708,7 @@
         "fan_spread_change_3m_pct_point": -13.898,
         "ema10_slope_3m_pct": -0.387,
         "price_vs_ema50_pct": -0.398,
+        "ema50_slope_3m_pct": -2.074,
         "state": "mixed_or_transition"
       },
       {
@@ -110575,6 +110748,7 @@
         "fan_spread_change_3m_pct_point": -18.716,
         "ema10_slope_3m_pct": 4.404,
         "price_vs_ema50_pct": -0.85,
+        "ema50_slope_3m_pct": -1.166,
         "state": "bull_fan_contraction"
       },
       {
@@ -110614,6 +110788,7 @@
         "fan_spread_change_3m_pct_point": -24.881,
         "ema10_slope_3m_pct": 10.245,
         "price_vs_ema50_pct": 1.802,
+        "ema50_slope_3m_pct": 0.023,
         "state": "bull_fan_contraction"
       },
       {
@@ -110653,6 +110828,7 @@
         "fan_spread_change_3m_pct_point": -8.123,
         "ema10_slope_3m_pct": 7.735,
         "price_vs_ema50_pct": -1.894,
+        "ema50_slope_3m_pct": -0.038,
         "state": "bull_fan_flat"
       },
       {
@@ -110692,6 +110868,7 @@
         "fan_spread_change_3m_pct_point": -1.388,
         "ema10_slope_3m_pct": 5.188,
         "price_vs_ema50_pct": -5.254,
+        "ema50_slope_3m_pct": -0.218,
         "state": "bull_fan_contraction"
       },
       {
@@ -110731,6 +110908,7 @@
         "fan_spread_change_3m_pct_point": 0.904,
         "ema10_slope_3m_pct": 3.628,
         "price_vs_ema50_pct": -0.348,
+        "ema50_slope_3m_pct": -0.305,
         "state": "bull_fan_contraction"
       },
       {
@@ -110770,6 +110948,7 @@
         "fan_spread_change_3m_pct_point": 1.676,
         "ema10_slope_3m_pct": 2.577,
         "price_vs_ema50_pct": -3.28,
+        "ema50_slope_3m_pct": -0.362,
         "state": "bull_fan_contraction"
       },
       {
@@ -110809,6 +110988,7 @@
         "fan_spread_change_3m_pct_point": 3.599,
         "ema10_slope_3m_pct": 1.051,
         "price_vs_ema50_pct": -10.069,
+        "ema50_slope_3m_pct": -0.557,
         "state": "mixed_or_transition"
       },
       {
@@ -110848,6 +111028,7 @@
         "fan_spread_change_3m_pct_point": 5.246,
         "ema10_slope_3m_pct": -0.731,
         "price_vs_ema50_pct": -7.696,
+        "ema50_slope_3m_pct": -0.854,
         "state": "bear_fan_contraction"
       },
       {
@@ -110887,6 +111068,7 @@
         "fan_spread_change_3m_pct_point": 1.533,
         "ema10_slope_3m_pct": -0.158,
         "price_vs_ema50_pct": -0.283,
+        "ema50_slope_3m_pct": -0.733,
         "state": "mixed_or_transition"
       },
       {
@@ -110926,6 +111108,7 @@
         "fan_spread_change_3m_pct_point": -6.12,
         "ema10_slope_3m_pct": 3.27,
         "price_vs_ema50_pct": 7.506,
+        "ema50_slope_3m_pct": -0.018,
         "state": "bull_fan_divergence"
       },
       {
@@ -110965,6 +111148,7 @@
         "fan_spread_change_3m_pct_point": -14.968,
         "ema10_slope_3m_pct": 10.734,
         "price_vs_ema50_pct": 31.719,
+        "ema50_slope_3m_pct": 1.611,
         "state": "bull_fan_divergence"
       },
       {
@@ -111004,6 +111188,7 @@
         "fan_spread_change_3m_pct_point": -18.132,
         "ema10_slope_3m_pct": 18.311,
         "price_vs_ema50_pct": 44.878,
+        "ema50_slope_3m_pct": 3.519,
         "state": "bull_fan_divergence"
       },
       {
@@ -111043,6 +111228,7 @@
         "fan_spread_change_3m_pct_point": -16.266,
         "ema10_slope_3m_pct": 22.059,
         "price_vs_ema50_pct": 40.269,
+        "ema50_slope_3m_pct": 4.927,
         "state": "bull_fan_divergence"
       },
       {
@@ -111082,6 +111268,7 @@
         "fan_spread_change_3m_pct_point": -7.129,
         "ema10_slope_3m_pct": 18.209,
         "price_vs_ema50_pct": 32.546,
+        "ema50_slope_3m_pct": 4.963,
         "state": "bull_fan_divergence"
       },
       {
@@ -111121,6 +111308,7 @@
         "fan_spread_change_3m_pct_point": -0.243,
         "ema10_slope_3m_pct": 13.525,
         "price_vs_ema50_pct": 36.985,
+        "ema50_slope_3m_pct": 4.619,
         "state": "bull_fan_flat"
       },
       {
@@ -111160,6 +111348,7 @@
         "fan_spread_change_3m_pct_point": 1.889,
         "ema10_slope_3m_pct": 11.593,
         "price_vs_ema50_pct": 40.729,
+        "ema50_slope_3m_pct": 4.639,
         "state": "bull_fan_contraction"
       },
       {
@@ -111199,6 +111388,7 @@
         "fan_spread_change_3m_pct_point": 1.632,
         "ema10_slope_3m_pct": 10.934,
         "price_vs_ema50_pct": 37.105,
+        "ema50_slope_3m_pct": 4.837,
         "state": "bull_fan_flat"
       },
       {
@@ -111238,6 +111428,7 @@
         "fan_spread_change_3m_pct_point": 3.015,
         "ema10_slope_3m_pct": 8.5,
         "price_vs_ema50_pct": 30.282,
+        "ema50_slope_3m_pct": 4.546,
         "state": "bull_fan_contraction"
       },
       {
@@ -111277,6 +111468,7 @@
         "fan_spread_change_3m_pct_point": 1.744,
         "ema10_slope_3m_pct": 8.795,
         "price_vs_ema50_pct": 47.5,
+        "ema50_slope_3m_pct": 4.841,
         "state": "bull_fan_contraction"
       },
       {
@@ -111316,6 +111508,7 @@
         "fan_spread_change_3m_pct_point": -1.711,
         "ema10_slope_3m_pct": 11.492,
         "price_vs_ema50_pct": 58.129,
+        "ema50_slope_3m_pct": 5.763,
         "state": "bull_fan_divergence"
       },
       {
@@ -111355,6 +111548,7 @@
         "fan_spread_change_3m_pct_point": -6.233,
         "ema10_slope_3m_pct": 16.313,
         "price_vs_ema50_pct": 65.516,
+        "ema50_slope_3m_pct": 7.325,
         "state": "bull_fan_divergence"
       },
       {
@@ -111394,6 +111588,7 @@
         "fan_spread_change_3m_pct_point": -0.499,
         "ema10_slope_3m_pct": 10.861,
         "price_vs_ema50_pct": 26.093,
+        "ema50_slope_3m_pct": 6.378,
         "state": "bull_fan_flat"
       },
       {
@@ -111433,6 +111628,7 @@
         "fan_spread_change_3m_pct_point": 7.417,
         "ema10_slope_3m_pct": 5.109,
         "price_vs_ema50_pct": 28.174,
+        "ema50_slope_3m_pct": 5.062,
         "state": "bull_fan_contraction"
       },
       {
@@ -111472,6 +111668,7 @@
         "fan_spread_change_3m_pct_point": 15.351,
         "ema10_slope_3m_pct": -2.373,
         "price_vs_ema50_pct": 16.097,
+        "ema50_slope_3m_pct": 2.929,
         "state": "mixed_or_transition"
       },
       {
@@ -111511,6 +111708,7 @@
         "fan_spread_change_3m_pct_point": 25.277,
         "ema10_slope_3m_pct": -6.858,
         "price_vs_ema50_pct": -10.251,
+        "ema50_slope_3m_pct": 1.408,
         "state": "bear_fan_contraction"
       },
       {
@@ -111550,6 +111748,7 @@
         "fan_spread_change_3m_pct_point": 24.509,
         "ema10_slope_3m_pct": -10.342,
         "price_vs_ema50_pct": -5.268,
+        "ema50_slope_3m_pct": 0.027,
         "state": "bear_fan_flat"
       }
     ],
@@ -125321,7 +125520,7 @@
         "candidate": false,
         "candidate_start_date": null,
         "streak_months": 0,
-        "reason": "既有多头排列与扇扩张；不归类为新底部"
+        "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
       }
     },
     "monthly_path_states": [
@@ -125356,7 +125555,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -125391,7 +125590,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -125426,7 +125625,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -125461,7 +125660,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -125496,7 +125695,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -125531,7 +125730,7 @@
             "candidate": true,
             "candidate_start_date": "2010-11-30",
             "streak_months": 1,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -125566,7 +125765,7 @@
             "candidate": true,
             "candidate_start_date": "2010-11-30",
             "streak_months": 2,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -125601,7 +125800,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -125636,7 +125835,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -125671,7 +125870,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -125706,7 +125905,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -125741,7 +125940,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -125776,7 +125975,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -125811,7 +126010,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -125846,7 +126045,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -125881,7 +126080,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -125916,7 +126115,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -125951,7 +126150,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -125986,7 +126185,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -126021,7 +126220,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -126056,7 +126255,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -126091,7 +126290,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -126126,7 +126325,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -126161,7 +126360,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -126196,7 +126395,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -126231,7 +126430,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -126266,7 +126465,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -126301,7 +126500,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -126336,7 +126535,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -126371,7 +126570,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -126406,7 +126605,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -126441,7 +126640,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -126476,7 +126675,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -126511,7 +126710,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -126546,7 +126745,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -126581,7 +126780,7 @@
             "candidate": true,
             "candidate_start_date": "2013-05-31",
             "streak_months": 1,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -126616,7 +126815,7 @@
             "candidate": true,
             "candidate_start_date": "2013-05-31",
             "streak_months": 2,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -126651,7 +126850,7 @@
             "candidate": true,
             "candidate_start_date": "2013-05-31",
             "streak_months": 3,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -126686,7 +126885,7 @@
             "candidate": true,
             "candidate_start_date": "2013-05-31",
             "streak_months": 4,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -126721,7 +126920,7 @@
             "candidate": true,
             "candidate_start_date": "2013-05-31",
             "streak_months": 5,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -126756,7 +126955,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -126791,7 +126990,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -126826,7 +127025,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -126861,7 +127060,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -126896,7 +127095,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -126931,7 +127130,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -126966,7 +127165,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -127001,7 +127200,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -127036,7 +127235,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -127071,7 +127270,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -127106,7 +127305,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -127141,7 +127340,7 @@
             "candidate": true,
             "candidate_start_date": "2014-09-30",
             "streak_months": 1,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -127176,7 +127375,7 @@
             "candidate": true,
             "candidate_start_date": "2014-09-30",
             "streak_months": 2,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -127211,7 +127410,7 @@
             "candidate": true,
             "candidate_start_date": "2014-09-30",
             "streak_months": 3,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -127246,7 +127445,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -127281,7 +127480,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -127316,7 +127515,7 @@
             "candidate": true,
             "candidate_start_date": "2015-02-27",
             "streak_months": 1,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -127351,7 +127550,7 @@
             "candidate": true,
             "candidate_start_date": "2015-02-27",
             "streak_months": 2,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -127386,7 +127585,7 @@
             "candidate": true,
             "candidate_start_date": "2015-02-27",
             "streak_months": 3,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -127421,7 +127620,7 @@
             "candidate": true,
             "candidate_start_date": "2015-02-27",
             "streak_months": 4,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -127456,7 +127655,7 @@
             "candidate": true,
             "candidate_start_date": "2015-02-27",
             "streak_months": 5,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -127491,7 +127690,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -127526,7 +127725,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -127561,7 +127760,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -127596,7 +127795,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -127631,7 +127830,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -127666,7 +127865,7 @@
             "candidate": true,
             "candidate_start_date": "2015-12-31",
             "streak_months": 1,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -127701,7 +127900,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -127736,7 +127935,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -127771,7 +127970,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -127806,7 +128005,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -127841,7 +128040,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -127876,7 +128075,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -127911,7 +128110,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -127946,7 +128145,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -127981,7 +128180,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -128016,7 +128215,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -128051,7 +128250,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -128086,7 +128285,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -128121,7 +128320,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -128156,7 +128355,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -128191,7 +128390,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -128226,7 +128425,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -128261,7 +128460,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -128296,7 +128495,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -128331,7 +128530,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -128366,7 +128565,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -128401,7 +128600,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -128436,7 +128635,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -128471,7 +128670,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -128506,7 +128705,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -128541,7 +128740,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -128576,7 +128775,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -128611,7 +128810,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -128646,7 +128845,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -128681,7 +128880,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -128716,7 +128915,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -128751,7 +128950,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -128786,7 +128985,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -128821,7 +129020,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -128856,7 +129055,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -128891,7 +129090,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -128926,7 +129125,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -128961,7 +129160,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -128996,7 +129195,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -129031,7 +129230,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -129066,7 +129265,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -129101,7 +129300,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -129136,7 +129335,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -129171,7 +129370,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -129206,7 +129405,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -129241,7 +129440,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -129276,7 +129475,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -129311,7 +129510,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -129346,7 +129545,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -129381,7 +129580,7 @@
             "candidate": true,
             "candidate_start_date": "2020-01-23",
             "streak_months": 1,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -129416,7 +129615,7 @@
             "candidate": true,
             "candidate_start_date": "2020-01-23",
             "streak_months": 2,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -129451,7 +129650,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -129486,7 +129685,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -129521,7 +129720,7 @@
             "candidate": true,
             "candidate_start_date": "2020-05-29",
             "streak_months": 1,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -129556,7 +129755,7 @@
             "candidate": true,
             "candidate_start_date": "2020-05-29",
             "streak_months": 2,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -129591,7 +129790,7 @@
             "candidate": true,
             "candidate_start_date": "2020-05-29",
             "streak_months": 3,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -129626,7 +129825,7 @@
             "candidate": true,
             "candidate_start_date": "2020-05-29",
             "streak_months": 4,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -129661,7 +129860,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -129696,7 +129895,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -129731,7 +129930,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -129766,7 +129965,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -129801,7 +130000,7 @@
             "candidate": true,
             "candidate_start_date": "2021-01-29",
             "streak_months": 1,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -129836,7 +130035,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -129871,7 +130070,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -129906,7 +130105,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -129941,7 +130140,7 @@
             "candidate": true,
             "candidate_start_date": "2021-05-31",
             "streak_months": 1,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -129976,7 +130175,7 @@
             "candidate": true,
             "candidate_start_date": "2021-05-31",
             "streak_months": 2,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -130011,7 +130210,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -130046,7 +130245,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -130081,7 +130280,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -130116,7 +130315,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -130151,7 +130350,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -130186,7 +130385,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -130221,7 +130420,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -130256,7 +130455,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -130291,7 +130490,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -130326,7 +130525,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -130361,7 +130560,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -130396,7 +130595,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -130431,7 +130630,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -130466,7 +130665,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -130501,7 +130700,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -130536,7 +130735,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -130571,7 +130770,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -130606,7 +130805,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -130641,7 +130840,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -130676,7 +130875,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -130711,7 +130910,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -130746,7 +130945,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -130781,7 +130980,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -130816,7 +131015,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -130851,7 +131050,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -130886,7 +131085,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -130921,7 +131120,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -130956,7 +131155,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -130991,7 +131190,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -131026,7 +131225,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -131061,7 +131260,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -131096,7 +131295,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -131131,7 +131330,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -131166,7 +131365,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -131201,7 +131400,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -131236,7 +131435,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -131271,7 +131470,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -131306,7 +131505,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -131341,7 +131540,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -131376,7 +131575,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -131411,7 +131610,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -131446,7 +131645,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -131481,7 +131680,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -131516,7 +131715,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -131551,7 +131750,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -131586,7 +131785,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -131621,7 +131820,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -131656,7 +131855,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -131691,7 +131890,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -131726,7 +131925,7 @@
             "candidate": true,
             "candidate_start_date": "2025-08-29",
             "streak_months": 1,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -131761,7 +131960,7 @@
             "candidate": true,
             "candidate_start_date": "2025-08-29",
             "streak_months": 2,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -131796,7 +131995,7 @@
             "candidate": true,
             "candidate_start_date": "2025-08-29",
             "streak_months": 3,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -131831,7 +132030,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -131866,7 +132065,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -131901,7 +132100,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -131936,7 +132135,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -131971,7 +132170,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -132006,7 +132205,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -132041,7 +132240,7 @@
             "candidate": true,
             "candidate_start_date": "2026-05-29",
             "streak_months": 1,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -132076,7 +132275,7 @@
             "candidate": true,
             "candidate_start_date": "2026-05-29",
             "streak_months": 2,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -132111,7 +132310,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -132146,7 +132345,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -132181,7 +132380,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -132216,7 +132415,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       },
@@ -132251,7 +132450,7 @@
             "candidate": false,
             "candidate_start_date": null,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
           }
         }
       }
