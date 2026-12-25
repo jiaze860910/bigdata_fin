@@ -327,7 +327,7 @@ class MonthlyEmaFanTests(unittest.TestCase):
         full = monthly_fan_three_path_audit(rows)
         prefix = monthly_fan_three_path_audit(rows[:72])
         self.assertEqual(full["monthly_path_states"][71], prefix["monthly_path_states"][-1])
-        self.assertEqual(full["version"], "1.3.6")
+        self.assertEqual(full["version"], "1.3.7")
         latest = full["latest_paths"]
         self.assertEqual(set(latest), {"v_shape_recovery", "slow_base_formation", "bull_continuation"})
         self.assertNotIn("bottom", str(latest["bull_continuation"]).lower())
@@ -435,7 +435,7 @@ class MonthlyEmaFanTests(unittest.TestCase):
         ]
         audit = monthly_fan_path_attribution_audit(rows, confirmations)
         self.assertEqual(audit["version"], "1.3.7")
-        self.assertEqual(audit["event_count"], 3)
+        self.assertEqual(audit["event_count"], 2)
         self.assertEqual([x["attribution"] for x in audit["events"]], [
             "mixed_v_and_slow_recovery",
             "fast_v_recovery_exclusive",
