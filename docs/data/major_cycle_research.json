@@ -1,6 +1,6 @@
 {
   "model": "创业板完整大周期研究版",
-  "version": "1.5.4",
+  "version": "1.6.0",
   "data_start": "2010-06-01",
   "analysis_start": "2013-01-01",
   "data_end": "2026-12-25",
@@ -177335,6 +177335,320 @@
       "历史周期标签仅用于事后分组，不参与信号生成；分组不代表独立样本。",
       "小样本不报告准确率、成功率或概率；不搜索最优阈值、不拟合分类器。",
       "本模块仅研究既有牛市中途再启动，不接入策略A、正式六阶段、仓位阈值或cron。"
+    ]
+  },
+  "top_bear_transition_audit": {
+    "version": "1.6.0",
+    "research_only": true,
+    "method": "Retrospective peak dates align event windows only; monthly features use completed months. Trigger dates are post-peak observations, not real-time predictions.",
+    "event_count": 5,
+    "events": [
+      {
+        "peak_date": "2015-06-12",
+        "group": "major_bull_peak_candidate",
+        "start_trough_date": "2012-11-30",
+        "retrospective_label_only": true,
+        "anchor_month": "2015-06-30",
+        "anchor_month_close": 2858.606,
+        "anchor_month_is_after_peak": true,
+        "pre_peak_6m": {
+          "observations": 6,
+          "bull_order_months": 6,
+          "fan_contraction_months": 1,
+          "median_price_vs_ema50_pct": 76.7,
+          "median_ema50_slope_3m_pct": 7.26
+        },
+        "anchor_features": {
+          "state": "bull_fan_divergence",
+          "bull_order": true,
+          "fan_width_pct": 35.626,
+          "price_vs_ema50_pct": 98.867,
+          "ema50_slope_3m_pct": 17.133,
+          "negative_ema_slope_count": 0
+        },
+        "first_post_peak_deterioration": {
+          "fast_close_below_ema3_and_slope_nonpositive": "2015-08-31",
+          "medium_close_below_ema10_and_slope_nonpositive": "2015-09-30",
+          "slow_close_below_ema20_and_slope_nonpositive": null,
+          "price_below_ema50": null,
+          "ema50_slope_nonpositive": null,
+          "bear_ema_fan_order": null
+        },
+        "forward_outcomes": {
+          "3": {
+            "complete": true,
+            "observed_months": 3,
+            "return_pct": -27.14,
+            "monthly_close_mae_pct": -30.15,
+            "mae_measure": "未来月末收盘价最大不利偏离，不含月内盘中极值"
+          },
+          "6": {
+            "complete": true,
+            "observed_months": 6,
+            "return_pct": -5.06,
+            "monthly_close_mae_pct": -30.15,
+            "mae_measure": "未来月末收盘价最大不利偏离，不含月内盘中极值"
+          },
+          "12": {
+            "complete": true,
+            "observed_months": 12,
+            "return_pct": -22.07,
+            "monthly_close_mae_pct": -34.21,
+            "mae_measure": "未来月末收盘价最大不利偏离，不含月内盘中极值"
+          }
+        }
+      },
+      {
+        "peak_date": "2019-04-04",
+        "group": "control_internal_or_short_peak",
+        "start_trough_date": "2019-01-04",
+        "retrospective_label_only": true,
+        "anchor_month": "2019-04-30",
+        "anchor_month_close": 1623.782,
+        "anchor_month_is_after_peak": true,
+        "pre_peak_6m": {
+          "observations": 6,
+          "bull_order_months": 0,
+          "fan_contraction_months": 1,
+          "median_price_vs_ema50_pct": -25.35,
+          "median_ema50_slope_3m_pct": -2.78
+        },
+        "anchor_features": {
+          "state": "bull_fan_contraction",
+          "bull_order": false,
+          "fan_width_pct": 5.116,
+          "price_vs_ema50_pct": -3.915,
+          "ema50_slope_3m_pct": -0.534,
+          "negative_ema_slope_count": 0
+        },
+        "first_post_peak_deterioration": {
+          "fast_close_below_ema3_and_slope_nonpositive": "2019-06-28",
+          "medium_close_below_ema10_and_slope_nonpositive": null,
+          "slow_close_below_ema20_and_slope_nonpositive": "2019-06-28",
+          "price_below_ema50": "2019-05-31",
+          "ema50_slope_nonpositive": "2019-05-31",
+          "bear_ema_fan_order": null
+        },
+        "forward_outcomes": {
+          "3": {
+            "complete": true,
+            "observed_months": 3,
+            "return_pct": -3.29,
+            "monthly_close_mae_pct": -8.63,
+            "mae_measure": "未来月末收盘价最大不利偏离，不含月内盘中极值"
+          },
+          "6": {
+            "complete": true,
+            "observed_months": 6,
+            "return_pct": 2.93,
+            "monthly_close_mae_pct": -8.63,
+            "mae_measure": "未来月末收盘价最大不利偏离，不含月内盘中极值"
+          },
+          "12": {
+            "complete": true,
+            "observed_months": 12,
+            "return_pct": 27.45,
+            "monthly_close_mae_pct": -8.63,
+            "mae_measure": "未来月末收盘价最大不利偏离，不含月内盘中极值"
+          }
+        }
+      },
+      {
+        "peak_date": "2021-02-10",
+        "group": "control_internal_or_short_peak",
+        "start_trough_date": "2019-06-06",
+        "retrospective_label_only": true,
+        "anchor_month": "2021-02-26",
+        "anchor_month_close": 2914.113,
+        "anchor_month_is_after_peak": true,
+        "pre_peak_6m": {
+          "observations": 6,
+          "bull_order_months": 6,
+          "fan_contraction_months": 3,
+          "median_price_vs_ema50_pct": 44.21,
+          "median_ema50_slope_3m_pct": 5.7
+        },
+        "anchor_features": {
+          "state": "bull_fan_divergence",
+          "bull_order": true,
+          "fan_width_pct": 19.118,
+          "price_vs_ema50_pct": 42.286,
+          "ema50_slope_3m_pct": 6.317,
+          "negative_ema_slope_count": 0
+        },
+        "first_post_peak_deterioration": {
+          "fast_close_below_ema3_and_slope_nonpositive": "2021-09-30",
+          "medium_close_below_ema10_and_slope_nonpositive": "2022-02-28",
+          "slow_close_below_ema20_and_slope_nonpositive": null,
+          "price_below_ema50": null,
+          "ema50_slope_nonpositive": null,
+          "bear_ema_fan_order": null
+        },
+        "forward_outcomes": {
+          "3": {
+            "complete": true,
+            "observed_months": 3,
+            "return_pct": 13.55,
+            "monthly_close_mae_pct": -5.34,
+            "mae_measure": "未来月末收盘价最大不利偏离，不含月内盘中极值"
+          },
+          "6": {
+            "complete": true,
+            "observed_months": 6,
+            "return_pct": 10.29,
+            "monthly_close_mae_pct": -5.34,
+            "mae_measure": "未来月末收盘价最大不利偏离，不含月内盘中极值"
+          },
+          "12": {
+            "complete": true,
+            "observed_months": 12,
+            "return_pct": -1.13,
+            "monthly_close_mae_pct": -5.34,
+            "mae_measure": "未来月末收盘价最大不利偏离，不含月内盘中极值"
+          }
+        }
+      },
+      {
+        "peak_date": "2021-08-06",
+        "group": "major_bull_peak_candidate",
+        "start_trough_date": "2019-01-04",
+        "retrospective_label_only": true,
+        "anchor_month": "2021-08-31",
+        "anchor_month_close": 3214.117,
+        "anchor_month_is_after_peak": true,
+        "pre_peak_6m": {
+          "observations": 6,
+          "bull_order_months": 6,
+          "fan_contraction_months": 3,
+          "median_price_vs_ema50_pct": 49.09,
+          "median_ema50_slope_3m_pct": 5.95
+        },
+        "anchor_features": {
+          "state": "bull_fan_flat",
+          "bull_order": true,
+          "fan_width_pct": 16.309,
+          "price_vs_ema50_pct": 39.774,
+          "ema50_slope_3m_pct": 6.334,
+          "negative_ema_slope_count": 0
+        },
+        "first_post_peak_deterioration": {
+          "fast_close_below_ema3_and_slope_nonpositive": "2021-09-30",
+          "medium_close_below_ema10_and_slope_nonpositive": "2022-02-28",
+          "slow_close_below_ema20_and_slope_nonpositive": "2022-03-31",
+          "price_below_ema50": "2022-04-29",
+          "ema50_slope_nonpositive": "2022-05-31",
+          "bear_ema_fan_order": null
+        },
+        "forward_outcomes": {
+          "3": {
+            "complete": true,
+            "observed_months": 3,
+            "return_pct": 8.76,
+            "monthly_close_mae_pct": 0.95,
+            "mae_measure": "未来月末收盘价最大不利偏离，不含月内盘中极值"
+          },
+          "6": {
+            "complete": true,
+            "observed_months": 6,
+            "return_pct": -10.35,
+            "monthly_close_mae_pct": -10.35,
+            "mae_measure": "未来月末收盘价最大不利偏离，不含月内盘中极值"
+          },
+          "12": {
+            "complete": true,
+            "observed_months": 12,
+            "return_pct": -20.03,
+            "monthly_close_mae_pct": -27.85,
+            "mae_measure": "未来月末收盘价最大不利偏离，不含月内盘中极值"
+          }
+        }
+      },
+      {
+        "peak_date": "2026-06-18",
+        "group": "major_bull_peak_candidate",
+        "start_trough_date": "2024-09-13",
+        "retrospective_label_only": true,
+        "anchor_month": "2026-06-30",
+        "anchor_month_close": 4342.71,
+        "anchor_month_is_after_peak": true,
+        "pre_peak_6m": {
+          "observations": 6,
+          "bull_order_months": 6,
+          "fan_contraction_months": 3,
+          "median_price_vs_ema50_pct": 38.92,
+          "median_ema50_slope_3m_pct": 4.74
+        },
+        "anchor_features": {
+          "state": "bull_fan_divergence",
+          "bull_order": true,
+          "fan_width_pct": 23.056,
+          "price_vs_ema50_pct": 65.516,
+          "ema50_slope_3m_pct": 7.325,
+          "negative_ema_slope_count": 0
+        },
+        "first_post_peak_deterioration": {
+          "fast_close_below_ema3_and_slope_nonpositive": "2026-08-31",
+          "medium_close_below_ema10_and_slope_nonpositive": "2026-09-30",
+          "slow_close_below_ema20_and_slope_nonpositive": "2026-10-30",
+          "price_below_ema50": "2026-10-30",
+          "ema50_slope_nonpositive": null,
+          "bear_ema_fan_order": null
+        },
+        "forward_outcomes": {
+          "3": {
+            "complete": true,
+            "observed_months": 3,
+            "return_pct": -27.8,
+            "monthly_close_mae_pct": -27.8,
+            "mae_measure": "未来月末收盘价最大不利偏离，不含月内盘中极值"
+          },
+          "6": {
+            "complete": false,
+            "observed_months": 5,
+            "return_pct": null,
+            "monthly_close_mae_pct": -44.42,
+            "mae_measure": "未来月末收盘价最大不利偏离，不含月内盘中极值"
+          },
+          "12": {
+            "complete": false,
+            "observed_months": 5,
+            "return_pct": null,
+            "monthly_close_mae_pct": -44.42,
+            "mae_measure": "未来月末收盘价最大不利偏离，不含月内盘中极值"
+          }
+        }
+      }
+    ],
+    "group_counts": {
+      "major_bull_peak_candidate": {
+        "events": 3,
+        "dates": [
+          "2015-06-12",
+          "2021-08-06",
+          "2026-06-18"
+        ],
+        "median_months_to_fast_deterioration": null
+      },
+      "control_internal_or_short_peak": {
+        "events": 2,
+        "dates": [
+          "2019-04-04",
+          "2021-02-10"
+        ],
+        "median_months_to_fast_deterioration": null
+      }
+    },
+    "trigger_definitions": {
+      "fast": "收盘低于EMA3且EMA3三月斜率非正",
+      "medium": "收盘低于EMA10且EMA10三月斜率非正",
+      "slow": "收盘低于EMA20且EMA20三月斜率非正",
+      "long_term": "收盘低于EMA50或EMA50三月斜率非正"
+    },
+    "limitations": [
+      "顶部日期为事后标签，不能视为实时可知",
+      "月末收盘MAE不含月内盘中极值",
+      "大级别顶部和内部调整事件样本很少，不报告准确率或概率",
+      "未满观察期的事件不纳入完整期限比较"
     ]
   },
   "historical_trough_coverage_audit": {
