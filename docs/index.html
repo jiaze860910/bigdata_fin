@@ -913,6 +913,13 @@ fetch('data/major_cycle_research.json').then(r=>{if(!r.ok)throw new Error('研�
   const expansionHtml=Object.entries(expansion).map(([k,v])=>'<div class="kv"><span>'+k+'｜1/2/3个月内扩张≥20%</span><b>'+v.expansion_20pct_within_1m+'/'+v.expansion_20pct_within_2m+'/'+v.expansion_20pct_within_3m+'</b></div>').join('');
   ge.innerHTML=(ge.innerHTML||'')+'<h4>周线信号 × 月线背景过滤</h4><div class="kv"><span>因果周线候选/确认信号</span><b>'+ (g.weekly_bull_signal_count??'—') +'</b></div><div class="kv"><span>严格月线门槛通过</span><b>'+ (g.strict_gate_pass_count??'—') +'</b></div><div class="kv"><span>暂缓/延迟</span><b>'+ (g.strict_gate_block_or_delay_count??'—') +'</b></div>'+rows+'<h4>关键案例：收敛持续与均线转向</h4>'+detail+'<h4>扇宽阈值敏感性（样本内，不选正式阈值）</h4>'+sensHtml+'<h4>收敛条件联合敏感性（扇宽≤10%、半年压缩≥30%）</h4>'+structuralHtml+'<h4>信号后扇宽重新扩张（仅事后诊断）</h4>'+expansionHtml;
  }
+
+ const exitAudit=report.bottom_candidate_exit_classification_audit||{};
+ const exitLabels={trend_progression:'趋势推进型',structural_break:'结构破坏型',mixed_conflicting_evidence:'证据冲突',neutral_unresolved:'中性/未决',pending:'待观察'};
+ const exitCounts=exitAudit.classification_counts||{};
+ const exitRows=(exitAudit.events||[]).slice(-20).map(x=>'<div class="kv"><span>'+(x.path==='v_shape_recovery'?'V形':'慢底')+'｜启动 '+x.candidate_start_date+'｜退出 '+(x.exit_month||'待观察')+'｜'+(exitLabels[x.classification]||x.classification)+'</span><b>3/6/12月 '+[3,6,12].map(h=>x.forward_outcomes?.[String(h)]?.status==='complete'?x.forward_outcomes[String(h)].return_pct+'%':'待观察').join(' / ')+'</b></div>').join('');
+ const exitEl=document.getElementById('fanThreePathRows');
+ if(exitEl){exitEl.innerHTML+='<h4>V1.4.4 候选退出原因分类</h4><div class="muted">退出后趋势推进、结构破坏、证据冲突与中性未决分开统计；后续月线用于事后分类，不是退出当时的实时信号。</div>'+Object.entries(exitCounts).map(([k,v])=>'<div class="kv"><span>'+(exitLabels[k]||k)+'</span><b>'+v+'</b></div>').join('')+exitRows;}
  const anchorEl=document.getElementById('fanMethod');
  if(anchorEl)anchorEl.textContent+=' 联合验收：'+(g.method||'月线过滤数据待更新')+'；该门槛仅作研究对照，不是正式交易规则。';
 
