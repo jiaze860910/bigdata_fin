@@ -146781,79 +146781,17 @@
   "bottom_candidate_exit_classification_audit": {
     "version": "1.4.4",
     "research_only": true,
-    "candidate_exit_count": 13,
+    "analysis_start": "2013-01-01",
+    "classification_window_months": 12,
+    "candidate_exit_count": 11,
     "classification_counts": {
-      "trend_progression": 0,
-      "structural_break": 4,
-      "mixed_conflicting_evidence": 9,
-      "neutral_unresolved": 0,
+      "trend_progression": 4,
+      "structural_break": 2,
+      "mixed_conflicting_evidence": 0,
+      "neutral_unresolved": 5,
       "pending": 0
     },
     "events": [
-      {
-        "path": "v_shape_recovery",
-        "candidate_start_date": "2010-10-29",
-        "active_months": 2,
-        "last_active_month": "2010-11-30",
-        "exit_month": "2010-12-31",
-        "exit_status": "watch",
-        "classification": "mixed_conflicting_evidence",
-        "progression_evidence_date": "2020-01-23",
-        "structural_break_date": "2017-06-30",
-        "evidence": [
-          "出现趋势推进证据",
-          "也出现连续两个月结构恶化"
-        ],
-        "forward_outcomes": {
-          "3": {
-            "status": "complete",
-            "return_pct": -11.37,
-            "max_drawdown_pct": -11.37
-          },
-          "6": {
-            "status": "complete",
-            "return_pct": -25.64,
-            "max_drawdown_pct": -25.64
-          },
-          "12": {
-            "status": "complete",
-            "return_pct": -35.88,
-            "max_drawdown_pct": -35.88
-          }
-        }
-      },
-      {
-        "path": "v_shape_recovery",
-        "candidate_start_date": "2011-02-28",
-        "active_months": 1,
-        "last_active_month": "2011-02-28",
-        "exit_month": "2011-03-31",
-        "exit_status": "inactive",
-        "classification": "mixed_conflicting_evidence",
-        "progression_evidence_date": "2020-01-23",
-        "structural_break_date": "2017-06-30",
-        "evidence": [
-          "出现趋势推进证据",
-          "也出现连续两个月结构恶化"
-        ],
-        "forward_outcomes": {
-          "3": {
-            "status": "complete",
-            "return_pct": -16.1,
-            "max_drawdown_pct": -16.1
-          },
-          "6": {
-            "status": "complete",
-            "return_pct": -21.54,
-            "max_drawdown_pct": -21.54
-          },
-          "12": {
-            "status": "complete",
-            "return_pct": -32.71,
-            "max_drawdown_pct": -35.67
-          }
-        }
-      },
       {
         "path": "slow_base_formation",
         "candidate_start_date": "2013-02-28",
@@ -146861,12 +146799,12 @@
         "last_active_month": "2013-04-26",
         "exit_month": "2013-05-31",
         "exit_status": "inactive",
-        "classification": "mixed_conflicting_evidence",
-        "progression_evidence_date": "2020-01-23",
-        "structural_break_date": "2017-06-30",
+        "classification": "neutral_unresolved",
+        "classification_window_months": 12,
+        "progression_evidence_date": null,
+        "structural_break_date": null,
         "evidence": [
-          "出现趋势推进证据",
-          "也出现连续两个月结构恶化"
+          "观察窗口内尚无足够趋势推进或结构破坏证据"
         ],
         "forward_outcomes": {
           "3": {
@@ -146893,12 +146831,12 @@
         "last_active_month": "2013-04-26",
         "exit_month": "2013-05-31",
         "exit_status": "watch",
-        "classification": "mixed_conflicting_evidence",
-        "progression_evidence_date": "2020-01-23",
-        "structural_break_date": "2017-06-30",
+        "classification": "neutral_unresolved",
+        "classification_window_months": 12,
+        "progression_evidence_date": null,
+        "structural_break_date": null,
         "evidence": [
-          "出现趋势推进证据",
-          "也出现连续两个月结构恶化"
+          "观察窗口内尚无足够趋势推进或结构破坏证据"
         ],
         "forward_outcomes": {
           "3": {
@@ -146925,12 +146863,12 @@
         "last_active_month": "2014-07-31",
         "exit_month": "2014-08-29",
         "exit_status": "watch",
-        "classification": "mixed_conflicting_evidence",
-        "progression_evidence_date": "2020-01-23",
-        "structural_break_date": "2017-06-30",
+        "classification": "neutral_unresolved",
+        "classification_window_months": 12,
+        "progression_evidence_date": null,
+        "structural_break_date": null,
         "evidence": [
-          "出现趋势推进证据",
-          "也出现连续两个月结构恶化"
+          "观察窗口内尚无足够趋势推进或结构破坏证据"
         ],
         "forward_outcomes": {
           "3": {
@@ -146957,12 +146895,12 @@
         "last_active_month": "2019-05-31",
         "exit_month": "2019-06-28",
         "exit_status": "inactive",
-        "classification": "mixed_conflicting_evidence",
+        "classification": "trend_progression",
+        "classification_window_months": 12,
         "progression_evidence_date": "2020-01-23",
-        "structural_break_date": "2022-05-31",
+        "structural_break_date": null,
         "evidence": [
-          "出现趋势推进证据",
-          "也出现连续两个月结构恶化"
+          "退出前后12个月内出现多头延续候选/确认，或价格站上EMA20且EMA20斜率转正"
         ],
         "forward_outcomes": {
           "3": {
@@ -146989,12 +146927,12 @@
         "last_active_month": "2019-04-30",
         "exit_month": "2019-05-31",
         "exit_status": "watch",
-        "classification": "mixed_conflicting_evidence",
+        "classification": "trend_progression",
+        "classification_window_months": 12,
         "progression_evidence_date": "2020-01-23",
-        "structural_break_date": "2022-05-31",
+        "structural_break_date": null,
         "evidence": [
-          "出现趋势推进证据",
-          "也出现连续两个月结构恶化"
+          "退出前后12个月内出现多头延续候选/确认，或价格站上EMA20且EMA20斜率转正"
         ],
         "forward_outcomes": {
           "3": {
@@ -147021,12 +146959,12 @@
         "last_active_month": "2020-01-23",
         "exit_month": "2020-02-28",
         "exit_status": "inactive",
-        "classification": "mixed_conflicting_evidence",
-        "progression_evidence_date": "2020-02-28",
-        "structural_break_date": "2022-05-31",
+        "classification": "trend_progression",
+        "classification_window_months": 12,
+        "progression_evidence_date": "2020-01-23",
+        "structural_break_date": null,
         "evidence": [
-          "出现趋势推进证据",
-          "也出现连续两个月结构恶化"
+          "退出前后12个月内出现多头延续候选/确认，或价格站上EMA20且EMA20斜率转正"
         ],
         "forward_outcomes": {
           "3": {
@@ -147053,12 +146991,12 @@
         "last_active_month": "2020-01-23",
         "exit_month": "2020-02-28",
         "exit_status": "watch",
-        "classification": "mixed_conflicting_evidence",
-        "progression_evidence_date": "2020-02-28",
-        "structural_break_date": "2022-05-31",
+        "classification": "trend_progression",
+        "classification_window_months": 12,
+        "progression_evidence_date": "2020-01-23",
+        "structural_break_date": null,
         "evidence": [
-          "出现趋势推进证据",
-          "也出现连续两个月结构恶化"
+          "退出前后12个月内出现多头延续候选/确认，或价格站上EMA20且EMA20斜率转正"
         ],
         "forward_outcomes": {
           "3": {
@@ -147086,10 +147024,11 @@
         "exit_month": "2025-05-30",
         "exit_status": "watch",
         "classification": "structural_break",
+        "classification_window_months": 12,
         "progression_evidence_date": null,
         "structural_break_date": "2025-06-30",
         "evidence": [
-          "连续两个月满足EMA负斜率广度、EMA20下行且价格低于EMA50"
+          "退出前后12个月内连续两个月满足EMA负斜率广度、EMA20下行且价格低于EMA50"
         ],
         "forward_outcomes": {
           "3": {
@@ -147117,10 +147056,11 @@
         "exit_month": "2025-04-30",
         "exit_status": "inactive",
         "classification": "structural_break",
+        "classification_window_months": 12,
         "progression_evidence_date": null,
         "structural_break_date": "2025-06-30",
         "evidence": [
-          "连续两个月满足EMA负斜率广度、EMA20下行且价格低于EMA50"
+          "退出前后12个月内连续两个月满足EMA负斜率广度、EMA20下行且价格低于EMA50"
         ],
         "forward_outcomes": {
           "3": {
@@ -147147,11 +147087,12 @@
         "last_active_month": "2025-07-31",
         "exit_month": "2025-08-29",
         "exit_status": "inactive",
-        "classification": "structural_break",
+        "classification": "neutral_unresolved",
+        "classification_window_months": 12,
         "progression_evidence_date": null,
-        "structural_break_date": "2026-11-30",
+        "structural_break_date": null,
         "evidence": [
-          "连续两个月满足EMA负斜率广度、EMA20下行且价格低于EMA50"
+          "观察窗口内尚无足够趋势推进或结构破坏证据"
         ],
         "forward_outcomes": {
           "3": {
@@ -147178,11 +147119,12 @@
         "last_active_month": "2025-07-31",
         "exit_month": "2025-08-29",
         "exit_status": "watch",
-        "classification": "structural_break",
+        "classification": "neutral_unresolved",
+        "classification_window_months": 12,
         "progression_evidence_date": null,
-        "structural_break_date": "2026-11-30",
+        "structural_break_date": null,
         "evidence": [
-          "连续两个月满足EMA负斜率广度、EMA20下行且价格低于EMA50"
+          "观察窗口内尚无足够趋势推进或结构破坏证据"
         ],
         "forward_outcomes": {
           "3": {
@@ -147203,13 +147145,13 @@
         }
       }
     ],
-    "method": "按每条路径最后一个candidate/confirmed完整月确定退出点；退出后只用随后完整月线分类。趋势推进证据为多头延续candidate/confirmed，或多头排列、EMA20正斜率且价格站上EMA20；结构破坏要求连续两个月EMA负斜率数≥5、EMA20三月斜率<0且价格低于EMA50。冲突证据单独归类；无证据则中性未决。",
+    "method": "按每条路径最后一个candidate/confirmed完整月确定退出点；只观察退出前后至多12个月的局部窗口，防止多年后的行情反转污染退出原因。趋势推进证据为多头延续candidate/confirmed，或价格站上EMA20且EMA20三月斜率转正；结构破坏要求连续两个月EMA负斜率数≥5、EMA20三月斜率<0且价格低于EMA50。两类证据同窗出现归为冲突；无证据则中性未决。仅统计2013-01-01之后启动的候选。",
     "limitations": [
-      "退出分类为事后研究审计，不是退出当时即可获得的实时判断。",
-      "多头延续状态与月线结构证据并非独立证据，不能重复计权。",
-      "分类门槛尚未样本外校准，不冻结为正式规则。",
+      "退出分类为研究版回溯审计，不是退出当时即可获得的实时判断。",
+      "多头延续状态与价格/均线结构证据并非独立证据，不能重复计权。",
+      "12个月局部观察窗和结构门槛尚未样本外校准，不冻结为正式规则。",
       "前瞻收益和回撤使用月收盘价，不含月内极值、成本或可交易性。",
-      "样本少且路径可能重叠，计数不是准确率、成功率或概率。",
+      "V形与慢底可能属于同一恢复过程，路径计数不是独立事件数。",
       "不修改策略A、正式六阶段、仓位阈值或cron。"
     ]
   },
