@@ -366,7 +366,7 @@ class MajorCycleResearchTests(unittest.TestCase):
         report = build_report(rows)
         self.assertIn("realtime_cycle_experiment", report)
         self.assertIn("bottom_reversal_state_machine_audit", report)
-        self.assertEqual(report["version"], "1.4.0")
+        self.assertEqual(report["version"], "1.4.1")
         self.assertIn("second_retest_structure_audit", report)
         self.assertIn("bottom_formation_experiment", report)
         self.assertIn("regime_context_audit", report)
