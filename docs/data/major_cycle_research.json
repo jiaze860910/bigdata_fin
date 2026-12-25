@@ -109123,10 +109123,15 @@
         "strict_gate_pass": 5,
         "strict_gate_block_or_delay": 4
       },
-      "unclassified:bull_watch": {
-        "signals": 4,
+      "bear_market_rally:bull_watch": {
+        "signals": 3,
         "strict_gate_pass": 1,
-        "strict_gate_block_or_delay": 3
+        "strict_gate_block_or_delay": 2
+      },
+      "unclassified:bull_watch": {
+        "signals": 1,
+        "strict_gate_pass": 0,
+        "strict_gate_block_or_delay": 1
       },
       "unclassified:bull_confirmed": {
         "signals": 1,
@@ -109139,7 +109144,7 @@
         "signal_state": "bull_watch",
         "signal_date": "2015-12-31",
         "lifecycle_stage": "early_bull_recovery_watch",
-        "retrospective_phase": "unclassified",
+        "retrospective_phase": "bear_market_rally",
         "monthly_context_date": "2015-12-31",
         "monthly_fan_state": "bull_fan_flat",
         "monthly_bull_order": true,
@@ -109276,7 +109281,7 @@
         "signal_state": "bull_watch",
         "signal_date": "2015-12-31",
         "lifecycle_stage": "early_bull_recovery_watch",
-        "retrospective_phase": "unclassified",
+        "retrospective_phase": "bear_market_rally",
         "monthly_context_date": "2015-12-31",
         "monthly_fan_state": "bull_fan_flat",
         "monthly_bull_order": true,
@@ -109291,7 +109296,7 @@
         "signal_state": "bull_watch",
         "signal_date": "2016-07-08",
         "lifecycle_stage": "early_bull_recovery_watch",
-        "retrospective_phase": "unclassified",
+        "retrospective_phase": "bear_market_rally",
         "monthly_context_date": "2016-06-30",
         "monthly_fan_state": "mixed_or_transition",
         "monthly_bull_order": false,
@@ -109306,7 +109311,7 @@
         "signal_state": "bull_watch",
         "signal_date": "2018-05-04",
         "lifecycle_stage": "early_bull_recovery_watch",
-        "retrospective_phase": "unclassified",
+        "retrospective_phase": "bear_market_rally",
         "monthly_context_date": "2018-04-27",
         "monthly_fan_state": "mixed_or_transition",
         "monthly_bull_order": false,
