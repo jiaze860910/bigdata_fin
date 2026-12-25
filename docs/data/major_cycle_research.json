@@ -169079,21 +169079,21 @@
             "observed_weeks": 13,
             "return_pct": 12.81,
             "mfe_pct": 12.81,
-            "mae_pct": 1.3
+            "mae_pct": 0.0
           },
           "26": {
             "complete": true,
             "observed_weeks": 26,
             "return_pct": 19.81,
             "mfe_pct": 36.81,
-            "mae_pct": 1.3
+            "mae_pct": 0.0
           },
           "52": {
             "complete": true,
             "observed_weeks": 52,
             "return_pct": 64.23,
             "mfe_pct": 71.76,
-            "mae_pct": 1.3
+            "mae_pct": 0.0
           }
         }
       },
@@ -170285,21 +170285,21 @@
             "observed_weeks": 13,
             "return_pct": 12.81,
             "mfe_pct": 12.81,
-            "mae_pct": 1.3
+            "mae_pct": 0.0
           },
           "26": {
             "complete": true,
             "observed_weeks": 26,
             "return_pct": 19.81,
             "mfe_pct": 36.81,
-            "mae_pct": 1.3
+            "mae_pct": 0.0
           },
           "52": {
             "complete": true,
             "observed_weeks": 52,
             "return_pct": 64.23,
             "mfe_pct": 71.76,
-            "mae_pct": 1.3
+            "mae_pct": 0.0
           }
         }
       },
