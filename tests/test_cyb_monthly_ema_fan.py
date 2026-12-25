@@ -51,7 +51,7 @@ class MonthlyEmaFanTests(unittest.TestCase):
         )
         self.assertTrue(audit["research_only"])
         self.assertTrue(audit["historical_phase_comparison"][0]["retrospective_label_only"])
-        self.assertEqual(audit["version"], "1.3.0")
+        self.assertEqual(audit["version"], "1.3.1")
 
 
     def test_fan_width_records_sharp_convergence(self):
@@ -237,6 +237,23 @@ class MonthlyEmaFanTests(unittest.TestCase):
         for seq in lf["compression_transition_sequences"]:
             self.assertIn("milestones_within_12m", seq)
             self.assertIn("forward_12m_status", seq)
+
+
+    def test_ordered_turn_audit_contains_persistence_and_is_causal(self):
+        rows = []
+        value = 1800.0
+        for month in range(1, 121):
+            value *= 0.98 if month < 65 else 1.02
+            rows.append((date(2017 + (month - 1) // 12, (month - 1) % 12 + 1, 28), value))
+        full = monthly_ema_fan_audit(rows, {"cycles": []}, "2026-12-28")
+        prefix = monthly_ema_fan_audit(rows[:84], {"cycles": []}, "2024-12-28")
+        lf, lp = full["lifecycle_audit"], prefix["lifecycle_audit"]
+        self.assertEqual(lf["transition_events"][:len(lp["transition_events"])], lp["transition_events"])
+        for seq in lf["compression_transition_sequences"]:
+            self.assertIn("strictly_ordered_turns", seq)
+            self.assertEqual(set(seq["first_positive_slope_by_group"]), {"fast","middle","core","long"})
+            for group in seq["first_positive_slope_by_group"].values():
+                self.assertGreaterEqual(group["positive_slope_streak_at_first"], 1)
 
 
 if __name__ == "__main__":
