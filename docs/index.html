@@ -784,7 +784,9 @@ fetch('data/major_cycle_research.json').then(r=>{if(!r.ok)throw new Error('研�
   const rows=Object.entries(sum).map(([k,v])=>'<div class="kv"><span>'+k.replace(':','｜')+'</span><b>'+v.strict_gate_pass+'/'+v.signals+'通过</b></div>').join('');
   const anchors=g.anchor_cases||[];
   const detail=anchors.map(x=>'<div class="kv"><span>'+x.signal_date+'｜'+x.retrospective_phase+'</span><b>收敛'+x.fan_contraction_streak_months+'月｜EMA斜率向上'+x.ema_positive_slope_count+'/7｜扇宽距6月高点'+x.fan_width_vs_6m_high_pct+'%</b></div>').join('');
-  ge.innerHTML=(ge.innerHTML||'')+'<h4>周线信号 × 月线背景过滤</h4><div class="kv"><span>因果周线候选/确认信号</span><b>'+ (g.weekly_bull_signal_count??'—') +'</b></div><div class="kv"><span>严格月线门槛通过</span><b>'+ (g.strict_gate_pass_count??'—') +'</b></div><div class="kv"><span>暂缓/延迟</span><b>'+ (g.strict_gate_block_or_delay_count??'—') +'</b></div>'+rows+'<h4>关键案例：收敛持续与均线转向</h4>'+detail;
+  const sens=g.fan_width_threshold_sensitivity||[];
+  const sensHtml=sens.map(x=>'<div class="kv"><span>扇宽≤'+x.max_fan_width_pct+'%</span><b>候选 '+x.bull_watch.pass+'/'+x.bull_watch.signals+'｜确认 '+x.bull_confirmed.pass+'/'+x.bull_confirmed.signals+'</b></div>').join('');
+  ge.innerHTML=(ge.innerHTML||'')+'<h4>周线信号 × 月线背景过滤</h4><div class="kv"><span>因果周线候选/确认信号</span><b>'+ (g.weekly_bull_signal_count??'—') +'</b></div><div class="kv"><span>严格月线门槛通过</span><b>'+ (g.strict_gate_pass_count??'—') +'</b></div><div class="kv"><span>暂缓/延迟</span><b>'+ (g.strict_gate_block_or_delay_count??'—') +'</b></div>'+rows+'<h4>关键案例：收敛持续与均线转向</h4>'+detail+'<h4>扇宽阈值敏感性（样本内，不选正式阈值）</h4>'+sensHtml;
  }
  const anchorEl=document.getElementById('fanMethod');
  if(anchorEl)anchorEl.textContent+=' 联合验收：'+(g.method||'月线过滤数据待更新')+'；该门槛仅作研究对照，不是正式交易规则。';
