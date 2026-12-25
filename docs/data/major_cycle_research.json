@@ -132476,18 +132476,18 @@
         "paths": {
           "v_shape_recovery": {
             "status": "watch",
-            "candidate_start_date": "2013-02-28",
-            "lead_days_to_weekly_confirmation": 316
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
           },
           "slow_base_formation": {
             "status": "inactive",
-            "candidate_start_date": "2013-02-28",
-            "lead_days_to_weekly_confirmation": 316
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
           },
           "bull_continuation": {
             "status": "watch",
-            "candidate_start_date": "2013-05-31",
-            "lead_days_to_weekly_confirmation": 224
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
           }
         }
       },
@@ -132498,8 +132498,8 @@
         "paths": {
           "v_shape_recovery": {
             "status": "watch",
-            "candidate_start_date": "2014-05-30",
-            "lead_days_to_weekly_confirmation": 140
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
           },
           "slow_base_formation": {
             "status": "inactive",
@@ -132552,8 +132552,8 @@
           },
           "bull_continuation": {
             "status": "watch",
-            "candidate_start_date": "2021-01-29",
-            "lead_days_to_weekly_confirmation": 119
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
           }
         }
       },
@@ -132574,8 +132574,8 @@
           },
           "bull_continuation": {
             "status": "watch",
-            "candidate_start_date": "2021-05-31",
-            "lead_days_to_weekly_confirmation": 165
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
           }
         }
       },
@@ -132630,13 +132630,13 @@
         "paths": {
           "v_shape_recovery": {
             "status": "watch",
-            "candidate_start_date": "2025-07-31",
-            "lead_days_to_weekly_confirmation": 43
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
           },
           "slow_base_formation": {
             "status": "inactive",
-            "candidate_start_date": "2025-07-31",
-            "lead_days_to_weekly_confirmation": 43
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
           },
           "bull_continuation": {
             "status": "candidate",
@@ -132652,18 +132652,18 @@
         "paths": {
           "v_shape_recovery": {
             "status": "watch",
-            "candidate_start_date": "2025-07-31",
-            "lead_days_to_weekly_confirmation": 267
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
           },
           "slow_base_formation": {
             "status": "inactive",
-            "candidate_start_date": "2025-07-31",
-            "lead_days_to_weekly_confirmation": 267
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
           },
           "bull_continuation": {
             "status": "watch",
-            "candidate_start_date": "2025-08-29",
-            "lead_days_to_weekly_confirmation": 238
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
           }
         }
       }
