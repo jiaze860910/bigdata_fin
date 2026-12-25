@@ -292,7 +292,7 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <div id="lifePhaseRows" class="muted">读取中…</div>
 <div class="advice-note" id="lifeAuditMethod">生命周期审计口径加载中…</div>
 <h3 style="font-size:15px;margin:20px 0 8px">月线EMA均线扇｜空头发散 → 空头收敛 → 均线压缩 → 多头转向 → 多头发散</h3>
-<p class="section-intro">V1.3.5研究实验。使用EMA3/5/8/10/12/15/20作为短中期均线扇，EMA50作长期背景；只使用完整月线，未收盘自然月不进入状态判断。本版新增六个月扇宽压缩程度、连续收敛/发散月份、七组EMA斜率广度，以及收敛条件联合敏感性和信号后重新发散审计。</p>
+<p class="section-intro">V1.3.7研究实验。使用EMA3/5/8/10/12/15/20作为短中期均线扇，EMA50作长期背景；只使用完整月线，未收盘自然月不进入状态判断。本版新增六个月扇宽压缩程度、连续收敛/发散月份、七组EMA斜率广度，以及收敛条件联合敏感性和信号后重新发散审计。</p>
 <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0">
  <div class="card"><div class="label">最新完整月线</div><div class="value" id="fanLatestMonth">—</div></div>
  <div class="card"><div class="label">月线EMA扇状态</div><div class="value" id="fanLatestState">—</div></div>
@@ -305,7 +305,7 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <div id="fanStateCounts" class="muted">读取中…</div>
 <h3 style="font-size:14px;margin:14px 0 8px">历史大牛与熊市反弹对照</h3>
 <div id="fanPhaseRows" class="muted">读取中…</div>
-<h3 style="font-size:14px;margin:14px 0 8px">V1.3.5 三路径月线状态</h3>
+<h3 style="font-size:14px;margin:14px 0 8px">V1.3.7 三路径归属与唯一事件</h3>
 <div class="muted" id="fanThreePathRows">三路径状态加载中…</div>
 <div class="advice-note" id="fanMethod">V1.3.2月线扇完整生命周期审计加载中…</div>
 </section>
@@ -858,7 +858,14 @@ fetch('data/major_cycle_research.json').then(r=>{if(!r.ok)throw new Error('研�
   const joint=stress.weekly_signal_joint_distribution||{};
   const jointRows=Object.entries(joint.by_active_path_count||{}).map(([k,v])=>'<div class="kv"><span>同时激活 '+k+' 条路径</span><b>'+v+' 个周线信号</b></div>').join('');
   const misses=Object.entries(stress.major_bull_candidate_not_flagged_by_path||{}).map(([k,v])=>'<div class="kv"><span>'+names[k]+'｜大级别上涨候选未命中</span><b>'+v+'</b></div>').join('');
-  threeEl.innerHTML='<div class="muted">最新完整月：'+(three.latest_completed_month||'—')+'；周线候选/确认事件：'+(three.weekly_signal_count??'—')+'。三条路径并行，延续路径不计为新底部。</div>'+current+'<h4>去重敏感性｜大级别上涨候选中的路径命中数</h4>'+sens+'<h4>联合事件与路径重叠</h4><div class="kv"><span>三路径合并后的联合事件</span><b>'+ (stress.combined_union_event_count??'—') +'</b></div>'+episodeRows+exclusivityRows+overlapRows+'<h4>周线确认与漏识别压力（原始周线信号未去重）</h4>'+jointRows+misses+'<div class="advice-note">'+(stress.method||'')+'</div><div class="advice-note">'+(three.method||'')+'</div>';
+  const attribution=three.path_attribution_audit||{};
+  const attributionNames={fast_v_recovery_exclusive:'V形独占',slow_base_recovery_exclusive:'慢底独占',mixed_v_and_slow_recovery:'混合恢复',unclassified_transition:'未分类'};
+  const attributionRows=Object.entries(attribution.attribution_counts||{}).map(([k,v])=>'<div class="kv"><span>'+attributionNames[k]+'｜唯一事件 '+v.events+'</span><b>关联周线确认 '+v.linked_to_weekly_confirmation+'｜待观察 '+v.pending_confirmation+'</b></div>').join('');
+  const attributionSensitivity=(attribution.dedup_sensitivity||[]).map(x=>'<div class="kv"><span>唯一事件去重 '+x.dedup_days+'天｜总事件 '+x.events+'</span><b>V形 '+x.by_attribution.fast_v_recovery_exclusive+'｜慢底 '+x.by_attribution.slow_base_recovery_exclusive+'｜混合 '+x.by_attribution.mixed_v_and_slow_recovery+'｜未分类 '+x.by_attribution.unclassified_transition+'</b></div>').join('');
+  const raw=attribution.raw_path_activation_matrix||{};
+  const rawMatrix='<div class="kv"><span>原始激活矩阵｜V形独占月份</span><b>'+(raw.v_only_months??'—')+'</b></div><div class="kv"><span>原始激活矩阵｜慢底独占月份</span><b>'+(raw.slow_only_months??'—')+'</b></div><div class="kv"><span>V形×慢底同月共振</span><b>'+(raw.simultaneous_v_slow_months??'—')+'</b></div><div class="kv"><span>多头延续背景月份（不计底部）</span><b>'+(raw.continuation_context_months??'—')+'</b></div>';
+  const eventSamples=(attribution.events||[]).slice(0,12).map(x=>'<div class="kv"><span>'+x.start_date+'—'+x.end_date+'｜'+(attributionNames[x.attribution]||x.attribution)+'</span><b>V形 '+x.v_months+'月｜慢底 '+x.slow_months+'月｜周线 '+(x.weekly_confirmation||'待确认')+'</b></div>').join('');
+  threeEl.innerHTML='<div class="muted">最新完整月：'+(three.latest_completed_month||'—')+'；周线候选/确认事件：'+(three.weekly_signal_count??'—')+'。三条原始路径并行，以下新增唯一归属层，不改变原始激活状态。</div>'+current+'<h4>原始路径激活矩阵</h4>'+rawMatrix+'<h4>V1.3.7 唯一事件归属（底部路径并集只计一次）</h4><div class="kv"><span>底部路径唯一事件总数</span><b>'+(attribution.event_count??'—')+'</b></div>'+attributionRows+'<h4>唯一事件去重敏感性</h4>'+attributionSensitivity+'<h4>唯一事件明细（最近12项）</h4>'+eventSamples+'<h4>旧版联合压力审计｜路径区间重叠</h4><div class="kv"><span>三路径合并后的联合事件</span><b>'+ (stress.combined_union_event_count??'—') +'</b></div>'+episodeRows+exclusivityRows+overlapRows+'<h4>周线确认与漏识别压力（原始周线信号未去重）</h4>'+jointRows+misses+'<div class="advice-note">'+(attribution.method||'')+'</div><div class="advice-note">'+(stress.method||'')+'</div><div class="advice-note">'+(three.method||'')+'</div>';
  }
  const expansion=g.forward_expansion_summary||{};
   const expansionHtml=Object.entries(expansion).map(([k,v])=>'<div class="kv"><span>'+k+'｜1/2/3个月内扩张≥20%</span><b>'+v.expansion_20pct_within_1m+'/'+v.expansion_20pct_within_2m+'/'+v.expansion_20pct_within_3m+'</b></div>').join('');
