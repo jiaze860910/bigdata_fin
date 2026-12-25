@@ -32,6 +32,11 @@ class TrendMomentumMaturityTests(unittest.TestCase):
         self.assertEqual(row["weekly_features"]["momentum_change_4w_pct"],-5.6)
         self.assertFalse(row["uses_future_data_for_features"])
         self.assertFalse(r["future_data_used_for_features"])
+    def test_mae_is_never_positive(self):
+        q,m=self.fixtures()
+        q["events"][0]["forward_outcomes"]["52"]["mae_pct"]=1.3
+        r=trend_momentum_maturity_audit(q,m)
+        self.assertEqual(r["events"][0]["outcome"]["mae_52w_pct"],0.0)
     def test_missing_cases_not_fabricated(self):
         q,m=self.fixtures()
         q["events"]=[x for x in q["events"] if x["confirmation_date"]!="2021-05-28"]
