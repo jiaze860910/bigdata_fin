@@ -32,7 +32,7 @@ class MidcycleReaccelerationTests(unittest.TestCase):
             paths.append(make_path(day))
         fan[-2]["bull_order"]=prior_bull
         fan[-1]["bull_order"]=True
-        fan[-1]["fan_expansion_streak_months"]=2
+        fan[-1]["fan_expansion_streak_months"]=2\n        fan[-1]["state"]="bull_fan_divergence"
         if bottom_current:
             paths[-1]["paths"]["slow_base_formation"]["status"]="candidate"
         return fan,paths
