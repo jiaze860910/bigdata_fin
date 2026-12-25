@@ -44,6 +44,7 @@ class WeeklyMonthlyCrossLayerTests(unittest.TestCase):
         result=weekly_monthly_cross_layer_audit(weekly,self.make_months(),
             strict_confirmation_path_audit=[{"date":day}],horizons=(13,26))
         self.assertTrue(result["events"][0]["forward_outcomes"]["13"]["complete"])
+        self.assertEqual(result["events"][0]["forward_outcomes"]["13"]["mae_pct"], 0.0)
         self.assertFalse(result["events"][0]["forward_outcomes"]["26"]["complete"])
         self.assertIsNone(result["events"][0]["forward_outcomes"]["26"]["return_pct"])
     def test_dedup_sensitivity_uses_weekly_index_distance(self):
