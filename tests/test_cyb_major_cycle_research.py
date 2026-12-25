@@ -367,7 +367,8 @@ class MajorCycleResearchTests(unittest.TestCase):
         self.assertIn("realtime_cycle_experiment", report)
         self.assertIn("bottom_reversal_state_machine_audit", report)
         self.assertIn("bottom_candidate_precondition_audit", report)
-        self.assertEqual(report["version"], "1.4.2")
+        self.assertIn("bottom_candidate_lifecycle_audit", report)
+        self.assertEqual(report["version"], "1.4.3")
         self.assertIn("second_retest_structure_audit", report)
         self.assertIn("bottom_formation_experiment", report)
         self.assertIn("regime_context_audit", report)
@@ -1450,6 +1451,6 @@ class BottomPathwayComparisonTests(unittest.TestCase):
         start = date(2010, 1, 4)
         rows = [(start + timedelta(days=i), 100 + (i % 30)) for i in range(500)]
         report = build_report(rows)
-        self.assertEqual(report["version"], "1.4.2")
+        self.assertEqual(report["version"], "1.4.3")
         self.assertIn("bottom_pathway_comparison_audit", report)
         self.assertIn("bottom_candidate_precondition_audit", report)
