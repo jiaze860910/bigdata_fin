@@ -1,6 +1,6 @@
 {
   "model": "创业板完整大周期研究版",
-  "version": "1.2.7",
+  "version": "1.2.8",
   "data_start": "2010-06-01",
   "analysis_start": "2013-01-01",
   "data_end": "2026-12-24",
@@ -102995,7 +102995,7 @@
     "research_only": true
   },
   "monthly_ema_fan_audit": {
-    "version": "1.2.7",
+    "version": "1.2.8",
     "method": "日线收盘价聚合为完整自然月最后交易日收盘；EMA3/5/8/10/12/15/20构成主均线扇，EMA50作长期背景；用扇形排序、3个月EMA10斜率和3个月扇形间距变化识别发散/收敛。最后一个自然月若最后数据日早于28日则排除。所有月度状态仅使用该月及以前数据；增加收敛幅度/持续时间联合敏感性和信号后扇宽重新扩张审计。",
     "as_of_date": "2026-12-24",
     "latest_completed_month": "2026-11-30",
@@ -111523,6 +111523,4276 @@
         "state": "bear_fan_flat"
       }
     ],
+    "lifecycle_audit": {
+      "monthly_states": [
+        {
+          "date": "2010-06-30",
+          "close": 919.314,
+          "state": "mixed_transition",
+          "fan_width_pct": 0.0,
+          "fan_width_36m_percentile": 100.0,
+          "ema10_slope_3m_pct": null,
+          "fan_width_change_3m_pct_point": null,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2010-07-30",
+          "close": 968.431,
+          "state": "mixed_transition",
+          "fan_width_pct": 2.053,
+          "fan_width_36m_percentile": 100.0,
+          "ema10_slope_3m_pct": null,
+          "fan_width_change_3m_pct_point": null,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2010-08-31",
+          "close": 1025.57,
+          "state": "mixed_transition",
+          "fan_width_pct": 4.978,
+          "fan_width_36m_percentile": 100.0,
+          "ema10_slope_3m_pct": null,
+          "fan_width_change_3m_pct_point": null,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2010-09-30",
+          "close": 942.539,
+          "state": "bull_top_transition",
+          "fan_width_pct": 3.089,
+          "fan_width_36m_percentile": 75.0,
+          "ema10_slope_3m_pct": 2.829,
+          "fan_width_change_3m_pct_point": 3.089,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2010-10-29",
+          "close": 1064.522,
+          "state": "bull_fan_expansion",
+          "fan_width_pct": 6.311,
+          "fan_width_36m_percentile": 100.0,
+          "ema10_slope_3m_pct": 4.175,
+          "fan_width_change_3m_pct_point": 4.258,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2010-11-30",
+          "close": 1181.504,
+          "state": "bull_fan_expansion",
+          "fan_width_pct": 10.88,
+          "fan_width_36m_percentile": 100.0,
+          "ema10_slope_3m_pct": 6.349,
+          "fan_width_change_3m_pct_point": 5.902,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2010-12-31",
+          "close": 1137.662,
+          "state": "bull_fan_expansion",
+          "fan_width_pct": 11.642,
+          "fan_width_36m_percentile": 100.0,
+          "ema10_slope_3m_pct": 8.951,
+          "fan_width_change_3m_pct_point": 8.553,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2011-01-31",
+          "close": 1029.12,
+          "state": "bull_top_transition",
+          "fan_width_pct": 8.159,
+          "fan_width_36m_percentile": 75.0,
+          "ema10_slope_3m_pct": 6.494,
+          "fan_width_change_3m_pct_point": 1.848,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2011-02-28",
+          "close": 1099.776,
+          "state": "bull_fan_contraction",
+          "fan_width_pct": 7.878,
+          "fan_width_36m_percentile": 66.7,
+          "ema10_slope_3m_pct": 3.63,
+          "fan_width_change_3m_pct_point": -3.002,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2011-03-31",
+          "close": 1008.296,
+          "state": "mixed_transition",
+          "fan_width_pct": 5.275,
+          "fan_width_36m_percentile": 50.0,
+          "ema10_slope_3m_pct": 0.617,
+          "fan_width_change_3m_pct_point": -6.367,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2011-04-29",
+          "close": 912.715,
+          "state": "mixed_transition",
+          "fan_width_pct": 3.896,
+          "fan_width_36m_percentile": 36.4,
+          "ema10_slope_3m_pct": -1.55,
+          "fan_width_change_3m_pct_point": -4.263,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2011-05-31",
+          "close": 846.315,
+          "state": "mixed_transition",
+          "fan_width_pct": 8.462,
+          "fan_width_36m_percentile": 83.3,
+          "ema10_slope_3m_pct": -5.673,
+          "fan_width_change_3m_pct_point": 0.584,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2011-06-30",
+          "close": 845.919,
+          "state": "mixed_transition",
+          "fan_width_pct": 10.263,
+          "fan_width_36m_percentile": 84.6,
+          "ema10_slope_3m_pct": -7.519,
+          "fan_width_change_3m_pct_point": 4.988,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2011-07-29",
+          "close": 913.278,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 7.053,
+          "fan_width_36m_percentile": 57.1,
+          "ema10_slope_3m_pct": -6.278,
+          "fan_width_change_3m_pct_point": 3.157,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2011-08-31",
+          "close": 921.495,
+          "state": "bear_fan_contraction",
+          "fan_width_pct": 5.223,
+          "fan_width_36m_percentile": 40.0,
+          "ema10_slope_3m_pct": -3.905,
+          "fan_width_change_3m_pct_point": -3.239,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2011-09-30",
+          "close": 791.134,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 11.532,
+          "fan_width_36m_percentile": 93.8,
+          "ema10_slope_3m_pct": -4.318,
+          "fan_width_change_3m_pct_point": 1.269,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2011-10-31",
+          "close": 852.798,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 9.549,
+          "fan_width_36m_percentile": 76.5,
+          "ema10_slope_3m_pct": -4.721,
+          "fan_width_change_3m_pct_point": 2.496,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2011-11-30",
+          "close": 838.108,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 9.434,
+          "fan_width_36m_percentile": 72.2,
+          "ema10_slope_3m_pct": -5.488,
+          "fan_width_change_3m_pct_point": 4.211,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2011-12-30",
+          "close": 729.504,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 16.201,
+          "fan_width_36m_percentile": 100.0,
+          "ema10_slope_3m_pct": -5.849,
+          "fan_width_change_3m_pct_point": 4.669,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2012-01-31",
+          "close": 648.681,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 25.124,
+          "fan_width_36m_percentile": 100.0,
+          "ema10_slope_3m_pct": -8.947,
+          "fan_width_change_3m_pct_point": 15.575,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2012-02-29",
+          "close": 735.336,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 19.093,
+          "fan_width_36m_percentile": 95.2,
+          "ema10_slope_3m_pct": -9.513,
+          "fan_width_change_3m_pct_point": 9.659,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2012-03-30",
+          "close": 678.519,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 21.591,
+          "fan_width_36m_percentile": 95.5,
+          "ema10_slope_3m_pct": -9.125,
+          "fan_width_change_3m_pct_point": 5.39,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2012-04-27",
+          "close": 685.131,
+          "state": "bear_fan_contraction",
+          "fan_width_pct": 20.376,
+          "fan_width_36m_percentile": 91.3,
+          "ema10_slope_3m_pct": -7.015,
+          "fan_width_change_3m_pct_point": -4.748,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2012-05-31",
+          "close": 734.454,
+          "state": "bear_fan_contraction",
+          "fan_width_pct": 14.96,
+          "fan_width_36m_percentile": 79.2,
+          "ema10_slope_3m_pct": -5.875,
+          "fan_width_change_3m_pct_point": -4.133,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2012-06-29",
+          "close": 726.684,
+          "state": "bear_fan_contraction",
+          "fan_width_pct": 12.982,
+          "fan_width_36m_percentile": 76.0,
+          "ema10_slope_3m_pct": -3.835,
+          "fan_width_change_3m_pct_point": -8.609,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2012-07-31",
+          "close": 676.96,
+          "state": "bear_fan_contraction",
+          "fan_width_pct": 15.207,
+          "fan_width_36m_percentile": 80.8,
+          "ema10_slope_3m_pct": -3.405,
+          "fan_width_change_3m_pct_point": -5.169,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2012-08-31",
+          "close": 706.625,
+          "state": "bear_fan_contraction",
+          "fan_width_pct": 12.726,
+          "fan_width_36m_percentile": 70.4,
+          "ema10_slope_3m_pct": -3.473,
+          "fan_width_change_3m_pct_point": -2.234,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2012-09-28",
+          "close": 689.64,
+          "state": "bear_fan_flat",
+          "fan_width_pct": 12.562,
+          "fan_width_36m_percentile": 67.9,
+          "ema10_slope_3m_pct": -3.757,
+          "fan_width_change_3m_pct_point": -0.42,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2012-10-31",
+          "close": 691.653,
+          "state": "bear_fan_contraction",
+          "fan_width_pct": 11.595,
+          "fan_width_36m_percentile": 62.1,
+          "ema10_slope_3m_pct": -2.772,
+          "fan_width_change_3m_pct_point": -3.612,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2012-11-30",
+          "close": 606.766,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 17.771,
+          "fan_width_36m_percentile": 86.7,
+          "ema10_slope_3m_pct": -4.76,
+          "fan_width_change_3m_pct_point": 5.045,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2012-12-31",
+          "close": 713.863,
+          "state": "bear_bottom_transition",
+          "fan_width_pct": 10.064,
+          "fan_width_36m_percentile": 48.4,
+          "ema10_slope_3m_pct": -3.331,
+          "fan_width_change_3m_pct_point": -2.498,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2013-01-31",
+          "close": 776.005,
+          "state": "mixed_transition",
+          "fan_width_pct": 5.782,
+          "fan_width_36m_percentile": 25.0,
+          "ema10_slope_3m_pct": -0.619,
+          "fan_width_change_3m_pct_point": -5.813,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2013-02-28",
+          "close": 861.095,
+          "state": "mixed_transition",
+          "fan_width_pct": 6.175,
+          "fan_width_36m_percentile": 27.3,
+          "ema10_slope_3m_pct": 6.091,
+          "fan_width_change_3m_pct_point": -11.596,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2013-03-29",
+          "close": 866.455,
+          "state": "mixed_transition",
+          "fan_width_pct": 7.881,
+          "fan_width_36m_percentile": 38.2,
+          "ema10_slope_3m_pct": 8.917,
+          "fan_width_change_3m_pct_point": -2.183,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2013-04-26",
+          "close": 889.381,
+          "state": "mixed_transition",
+          "fan_width_pct": 8.95,
+          "fan_width_36m_percentile": 45.7,
+          "ema10_slope_3m_pct": 10.04,
+          "fan_width_change_3m_pct_point": 3.168,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2013-05-31",
+          "close": 1073.023,
+          "state": "bull_fan_expansion",
+          "fan_width_pct": 14.241,
+          "fan_width_36m_percentile": 77.8,
+          "ema10_slope_3m_pct": 13.115,
+          "fan_width_change_3m_pct_point": 8.066,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2013-06-28",
+          "close": 1011.658,
+          "state": "bull_fan_expansion",
+          "fan_width_pct": 15.471,
+          "fan_width_36m_percentile": 83.3,
+          "ema10_slope_3m_pct": 13.866,
+          "fan_width_change_3m_pct_point": 7.59,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2013-07-31",
+          "close": 1134.015,
+          "state": "bull_fan_expansion",
+          "fan_width_pct": 17.66,
+          "fan_width_36m_percentile": 86.1,
+          "ema10_slope_3m_pct": 16.668,
+          "fan_width_change_3m_pct_point": 8.71,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2013-08-30",
+          "close": 1185.145,
+          "state": "bull_fan_expansion",
+          "fan_width_pct": 19.509,
+          "fan_width_36m_percentile": 91.7,
+          "ema10_slope_3m_pct": 15.222,
+          "fan_width_change_3m_pct_point": 5.268,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2013-09-30",
+          "close": 1367.912,
+          "state": "bull_fan_expansion",
+          "fan_width_pct": 22.529,
+          "fan_width_36m_percentile": 97.2,
+          "ema10_slope_3m_pct": 19.446,
+          "fan_width_change_3m_pct_point": 7.058,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2013-10-31",
+          "close": 1235.555,
+          "state": "bull_fan_expansion",
+          "fan_width_pct": 22.237,
+          "fan_width_36m_percentile": 94.4,
+          "ema10_slope_3m_pct": 17.091,
+          "fan_width_change_3m_pct_point": 4.577,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2013-11-29",
+          "close": 1366.834,
+          "state": "bull_fan_expansion",
+          "fan_width_pct": 21.925,
+          "fan_width_36m_percentile": 91.7,
+          "ema10_slope_3m_pct": 16.699,
+          "fan_width_change_3m_pct_point": 2.416,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2013-12-31",
+          "close": 1304.444,
+          "state": "bull_fan_contraction",
+          "fan_width_pct": 20.809,
+          "fan_width_36m_percentile": 86.1,
+          "ema10_slope_3m_pct": 11.595,
+          "fan_width_change_3m_pct_point": -1.72,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2014-01-30",
+          "close": 1495.978,
+          "state": "bull_fan_flat",
+          "fan_width_pct": 21.609,
+          "fan_width_36m_percentile": 88.9,
+          "ema10_slope_3m_pct": 13.576,
+          "fan_width_change_3m_pct_point": -0.628,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2014-02-28",
+          "close": 1434.894,
+          "state": "bull_fan_flat",
+          "fan_width_pct": 21.366,
+          "fan_width_36m_percentile": 83.3,
+          "ema10_slope_3m_pct": 11.682,
+          "fan_width_change_3m_pct_point": -0.559,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2014-03-31",
+          "close": 1327.8,
+          "state": "bull_fan_contraction",
+          "fan_width_pct": 18.157,
+          "fan_width_36m_percentile": 69.4,
+          "ema10_slope_3m_pct": 9.661,
+          "fan_width_change_3m_pct_point": -2.652,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2014-04-30",
+          "close": 1283.209,
+          "state": "mixed_transition",
+          "fan_width_pct": 14.611,
+          "fan_width_36m_percentile": 50.0,
+          "ema10_slope_3m_pct": 4.342,
+          "fan_width_change_3m_pct_point": -6.998,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2014-05-30",
+          "close": 1318.127,
+          "state": "mixed_transition",
+          "fan_width_pct": 12.592,
+          "fan_width_36m_percentile": 38.9,
+          "ema10_slope_3m_pct": 1.759,
+          "fan_width_change_3m_pct_point": -8.774,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2014-06-30",
+          "close": 1404.71,
+          "state": "bull_fan_contraction",
+          "fan_width_pct": 12.701,
+          "fan_width_36m_percentile": 38.9,
+          "ema10_slope_3m_pct": 2.524,
+          "fan_width_change_3m_pct_point": -5.456,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2014-07-31",
+          "close": 1344.544,
+          "state": "bull_fan_contraction",
+          "fan_width_pct": 11.424,
+          "fan_width_36m_percentile": 25.0,
+          "ema10_slope_3m_pct": 2.937,
+          "fan_width_change_3m_pct_point": -3.187,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2014-08-29",
+          "close": 1424.469,
+          "state": "bull_fan_flat",
+          "fan_width_pct": 11.752,
+          "fan_width_36m_percentile": 30.6,
+          "ema10_slope_3m_pct": 3.896,
+          "fan_width_change_3m_pct_point": -0.84,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2014-09-30",
+          "close": 1540.874,
+          "state": "bull_fan_expansion",
+          "fan_width_pct": 13.811,
+          "fan_width_36m_percentile": 44.4,
+          "ema10_slope_3m_pct": 5.031,
+          "fan_width_change_3m_pct_point": 1.11,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2014-10-31",
+          "close": 1513.267,
+          "state": "bull_fan_expansion",
+          "fan_width_pct": 14.011,
+          "fan_width_36m_percentile": 44.4,
+          "ema10_slope_3m_pct": 6.432,
+          "fan_width_change_3m_pct_point": 2.587,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2014-11-28",
+          "close": 1570.851,
+          "state": "bull_fan_expansion",
+          "fan_width_pct": 14.317,
+          "fan_width_36m_percentile": 47.2,
+          "ema10_slope_3m_pct": 7.179,
+          "fan_width_change_3m_pct_point": 2.565,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2014-12-31",
+          "close": 1471.764,
+          "state": "bull_fan_contraction",
+          "fan_width_pct": 12.223,
+          "fan_width_36m_percentile": 25.0,
+          "ema10_slope_3m_pct": 4.794,
+          "fan_width_change_3m_pct_point": -1.588,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2015-01-30",
+          "close": 1680.58,
+          "state": "bull_fan_flat",
+          "fan_width_pct": 14.013,
+          "fan_width_36m_percentile": 47.2,
+          "ema10_slope_3m_pct": 6.028,
+          "fan_width_change_3m_pct_point": 0.002,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2015-02-27",
+          "close": 1928.044,
+          "state": "bull_fan_expansion",
+          "fan_width_pct": 18.132,
+          "fan_width_36m_percentile": 72.2,
+          "ema10_slope_3m_pct": 9.37,
+          "fan_width_change_3m_pct_point": 3.815,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2015-03-31",
+          "close": 2335.171,
+          "state": "bull_fan_expansion",
+          "fan_width_pct": 23.525,
+          "fan_width_36m_percentile": 100.0,
+          "ema10_slope_3m_pct": 18.556,
+          "fan_width_change_3m_pct_point": 11.302,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2015-04-30",
+          "close": 2857.89,
+          "state": "bull_fan_expansion",
+          "fan_width_pct": 28.872,
+          "fan_width_36m_percentile": 100.0,
+          "ema10_slope_3m_pct": 29.185,
+          "fan_width_change_3m_pct_point": 14.859,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2015-05-29",
+          "close": 3542.844,
+          "state": "bull_fan_expansion",
+          "fan_width_pct": 33.528,
+          "fan_width_36m_percentile": 100.0,
+          "ema10_slope_3m_pct": 41.433,
+          "fan_width_change_3m_pct_point": 15.396,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2015-06-30",
+          "close": 2858.606,
+          "state": "bull_fan_expansion",
+          "fan_width_pct": 35.626,
+          "fan_width_36m_percentile": 100.0,
+          "ema10_slope_3m_pct": 36.69,
+          "fan_width_change_3m_pct_point": 12.101,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2015-07-31",
+          "close": 2539.844,
+          "state": "bull_fan_flat",
+          "fan_width_pct": 30.09,
+          "fan_width_36m_percentile": 94.4,
+          "ema10_slope_3m_pct": 23.698,
+          "fan_width_change_3m_pct_point": 1.218,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2015-08-31",
+          "close": 1996.865,
+          "state": "mixed_transition",
+          "fan_width_pct": 23.489,
+          "fan_width_36m_percentile": 86.1,
+          "ema10_slope_3m_pct": 4.063,
+          "fan_width_change_3m_pct_point": -10.039,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2015-09-30",
+          "close": 2082.673,
+          "state": "mixed_transition",
+          "fan_width_pct": 16.275,
+          "fan_width_36m_percentile": 52.8,
+          "ema10_slope_3m_pct": -2.907,
+          "fan_width_change_3m_pct_point": -19.351,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2015-10-30",
+          "close": 2478.277,
+          "state": "mixed_transition",
+          "fan_width_pct": 13.878,
+          "fan_width_36m_percentile": 33.3,
+          "ema10_slope_3m_pct": -2.813,
+          "fan_width_change_3m_pct_point": -16.212,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2015-11-30",
+          "close": 2672.581,
+          "state": "bull_fan_contraction",
+          "fan_width_pct": 15.739,
+          "fan_width_36m_percentile": 52.8,
+          "ema10_slope_3m_pct": 2.976,
+          "fan_width_change_3m_pct_point": -7.75,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2015-12-31",
+          "close": 2714.048,
+          "state": "bull_fan_flat",
+          "fan_width_pct": 17.038,
+          "fan_width_36m_percentile": 55.6,
+          "ema10_slope_3m_pct": 7.558,
+          "fan_width_change_3m_pct_point": 0.763,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2016-01-29",
+          "close": 1994.065,
+          "state": "fan_compression",
+          "fan_width_pct": 12.01,
+          "fan_width_36m_percentile": 16.7,
+          "ema10_slope_3m_pct": 2.248,
+          "fan_width_change_3m_pct_point": -1.868,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2016-02-29",
+          "close": 1880.66,
+          "state": "fan_compression",
+          "fan_width_pct": 9.215,
+          "fan_width_36m_percentile": 8.3,
+          "ema10_slope_3m_pct": -4.297,
+          "fan_width_change_3m_pct_point": -6.524,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2016-03-31",
+          "close": 2238.286,
+          "state": "fan_compression",
+          "fan_width_pct": 6.121,
+          "fan_width_36m_percentile": 2.8,
+          "ema10_slope_3m_pct": -6.984,
+          "fan_width_change_3m_pct_point": -10.917,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2016-04-29",
+          "close": 2138.738,
+          "state": "fan_compression",
+          "fan_width_pct": 5.303,
+          "fan_width_36m_percentile": 2.8,
+          "ema10_slope_3m_pct": -4.788,
+          "fan_width_change_3m_pct_point": -6.707,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2016-05-31",
+          "close": 2159.801,
+          "state": "fan_compression",
+          "fan_width_pct": 4.437,
+          "fan_width_36m_percentile": 2.8,
+          "ema10_slope_3m_pct": -1.825,
+          "fan_width_change_3m_pct_point": -4.778,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2016-06-30",
+          "close": 2227.791,
+          "state": "fan_compression",
+          "fan_width_pct": 3.906,
+          "fan_width_36m_percentile": 2.8,
+          "ema10_slope_3m_pct": -1.581,
+          "fan_width_change_3m_pct_point": -2.215,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2016-07-29",
+          "close": 2122.412,
+          "state": "fan_compression",
+          "fan_width_pct": 3.292,
+          "fan_width_36m_percentile": 2.8,
+          "ema10_slope_3m_pct": -1.439,
+          "fan_width_change_3m_pct_point": -2.011,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2016-08-31",
+          "close": 2191.758,
+          "state": "fan_compression",
+          "fan_width_pct": 2.828,
+          "fan_width_36m_percentile": 2.8,
+          "ema10_slope_3m_pct": -0.923,
+          "fan_width_change_3m_pct_point": -1.609,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2016-09-30",
+          "close": 2149.901,
+          "state": "fan_compression",
+          "fan_width_pct": 2.451,
+          "fan_width_36m_percentile": 2.8,
+          "ema10_slope_3m_pct": -1.392,
+          "fan_width_change_3m_pct_point": -1.455,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2016-10-31",
+          "close": 2159.76,
+          "state": "fan_compression",
+          "fan_width_pct": 2.112,
+          "fan_width_36m_percentile": 2.8,
+          "ema10_slope_3m_pct": -0.841,
+          "fan_width_change_3m_pct_point": -1.18,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2016-11-30",
+          "close": 2183.049,
+          "state": "fan_compression",
+          "fan_width_pct": 1.873,
+          "fan_width_36m_percentile": 2.8,
+          "ema10_slope_3m_pct": -0.76,
+          "fan_width_change_3m_pct_point": -0.955,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2016-12-30",
+          "close": 1962.059,
+          "state": "mixed_transition",
+          "fan_width_pct": 4.438,
+          "fan_width_36m_percentile": 22.2,
+          "ema10_slope_3m_pct": -2.182,
+          "fan_width_change_3m_pct_point": 1.987,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2017-01-26",
+          "close": 1886.232,
+          "state": "mixed_transition",
+          "fan_width_pct": 7.634,
+          "fan_width_36m_percentile": 30.6,
+          "ema10_slope_3m_pct": -4.063,
+          "fan_width_change_3m_pct_point": 5.522,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2017-02-28",
+          "close": 1927.16,
+          "state": "mixed_transition",
+          "fan_width_pct": 7.5,
+          "fan_width_36m_percentile": 30.6,
+          "ema10_slope_3m_pct": -5.454,
+          "fan_width_change_3m_pct_point": 5.627,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2017-03-31",
+          "close": 1907.338,
+          "state": "mixed_transition",
+          "fan_width_pct": 7.507,
+          "fan_width_36m_percentile": 33.3,
+          "ema10_slope_3m_pct": -5.011,
+          "fan_width_change_3m_pct_point": 3.069,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2017-04-28",
+          "close": 1850.734,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 8.702,
+          "fan_width_36m_percentile": 38.9,
+          "ema10_slope_3m_pct": -4.499,
+          "fan_width_change_3m_pct_point": 1.068,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2017-05-31",
+          "close": 1763.729,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 11.164,
+          "fan_width_36m_percentile": 44.4,
+          "ema10_slope_3m_pct": -5.174,
+          "fan_width_change_3m_pct_point": 3.664,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2017-06-30",
+          "close": 1818.067,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 9.996,
+          "fan_width_36m_percentile": 44.4,
+          "ema10_slope_3m_pct": -5.09,
+          "fan_width_change_3m_pct_point": 2.489,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2017-07-31",
+          "close": 1736.3,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 11.48,
+          "fan_width_36m_percentile": 50.0,
+          "ema10_slope_3m_pct": -5.274,
+          "fan_width_change_3m_pct_point": 2.778,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2017-08-31",
+          "close": 1849.379,
+          "state": "bear_fan_contraction",
+          "fan_width_pct": 8.22,
+          "fan_width_36m_percentile": 38.9,
+          "ema10_slope_3m_pct": -3.617,
+          "fan_width_change_3m_pct_point": -2.944,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2017-09-29",
+          "close": 1866.982,
+          "state": "mixed_transition",
+          "fan_width_pct": 6.26,
+          "fan_width_36m_percentile": 30.6,
+          "ema10_slope_3m_pct": -2.539,
+          "fan_width_change_3m_pct_point": -3.736,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2017-10-31",
+          "close": 1869.787,
+          "state": "mixed_transition",
+          "fan_width_pct": 5.277,
+          "fan_width_36m_percentile": 25.0,
+          "ema10_slope_3m_pct": -0.838,
+          "fan_width_change_3m_pct_point": -6.203,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2017-11-30",
+          "close": 1770.302,
+          "state": "bear_fan_contraction",
+          "fan_width_pct": 6.716,
+          "fan_width_36m_percentile": 36.1,
+          "ema10_slope_3m_pct": -1.45,
+          "fan_width_change_3m_pct_point": -1.504,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2017-12-29",
+          "close": 1752.652,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 7.526,
+          "fan_width_36m_percentile": 44.4,
+          "ema10_slope_3m_pct": -2.292,
+          "fan_width_change_3m_pct_point": 1.266,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2018-01-31",
+          "close": 1735.057,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 7.99,
+          "fan_width_36m_percentile": 50.0,
+          "ema10_slope_3m_pct": -3.179,
+          "fan_width_change_3m_pct_point": 2.713,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2018-02-28",
+          "close": 1753.627,
+          "state": "bear_fan_flat",
+          "fan_width_pct": 7.274,
+          "fan_width_36m_percentile": 38.9,
+          "ema10_slope_3m_pct": -2.792,
+          "fan_width_change_3m_pct_point": 0.558,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2018-03-30",
+          "close": 1900.482,
+          "state": "fan_compression",
+          "fan_width_pct": 3.782,
+          "fan_width_36m_percentile": 16.7,
+          "ema10_slope_3m_pct": -0.85,
+          "fan_width_change_3m_pct_point": -3.744,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2018-04-27",
+          "close": 1805.596,
+          "state": "fan_compression",
+          "fan_width_pct": 3.706,
+          "fan_width_36m_percentile": 16.7,
+          "ema10_slope_3m_pct": 0.0,
+          "fan_width_change_3m_pct_point": -4.284,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2018-05-31",
+          "close": 1743.743,
+          "state": "mixed_transition",
+          "fan_width_pct": 4.855,
+          "fan_width_36m_percentile": 30.6,
+          "ema10_slope_3m_pct": -0.099,
+          "fan_width_change_3m_pct_point": -2.419,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2018-06-29",
+          "close": 1606.715,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 9.142,
+          "fan_width_36m_percentile": 69.4,
+          "ema10_slope_3m_pct": -3.004,
+          "fan_width_change_3m_pct_point": 5.36,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2018-07-31",
+          "close": 1561.258,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 11.942,
+          "fan_width_36m_percentile": 83.3,
+          "ema10_slope_3m_pct": -4.9,
+          "fan_width_change_3m_pct_point": 8.236,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2018-08-31",
+          "close": 1435.2,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 17.174,
+          "fan_width_36m_percentile": 100.0,
+          "ema10_slope_3m_pct": -7.143,
+          "fan_width_change_3m_pct_point": 12.319,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2018-09-28",
+          "close": 1411.34,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 19.241,
+          "fan_width_36m_percentile": 100.0,
+          "ema10_slope_3m_pct": -7.97,
+          "fan_width_change_3m_pct_point": 10.099,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2018-10-31",
+          "close": 1275.574,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 25.473,
+          "fan_width_36m_percentile": 100.0,
+          "ema10_slope_3m_pct": -9.662,
+          "fan_width_change_3m_pct_point": 13.531,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2018-11-30",
+          "close": 1329.389,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 23.455,
+          "fan_width_36m_percentile": 97.2,
+          "ema10_slope_3m_pct": -9.306,
+          "fan_width_change_3m_pct_point": 6.281,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2018-12-28",
+          "close": 1250.525,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 25.826,
+          "fan_width_36m_percentile": 100.0,
+          "ema10_slope_3m_pct": -9.635,
+          "fan_width_change_3m_pct_point": 6.585,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2019-01-31",
+          "close": 1227.988,
+          "state": "bear_fan_flat",
+          "fan_width_pct": 26.2,
+          "fan_width_36m_percentile": 100.0,
+          "ema10_slope_3m_pct": -8.76,
+          "fan_width_change_3m_pct_point": 0.727,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2019-02-28",
+          "close": 1535.68,
+          "state": "mixed_transition",
+          "fan_width_pct": 12.649,
+          "fan_width_36m_percentile": 83.3,
+          "ema10_slope_3m_pct": -4.907,
+          "fan_width_change_3m_pct_point": -10.806,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2019-03-29",
+          "close": 1693.547,
+          "state": "mixed_transition",
+          "fan_width_pct": 6.612,
+          "fan_width_36m_percentile": 41.7,
+          "ema10_slope_3m_pct": 1.317,
+          "fan_width_change_3m_pct_point": -19.214,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2019-04-30",
+          "close": 1623.782,
+          "state": "mixed_transition",
+          "fan_width_pct": 5.116,
+          "fan_width_36m_percentile": 33.3,
+          "ema10_slope_3m_pct": 6.148,
+          "fan_width_change_3m_pct_point": -21.084,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2019-05-31",
+          "close": 1483.658,
+          "state": "mixed_transition",
+          "fan_width_pct": 5.309,
+          "fan_width_36m_percentile": 36.1,
+          "ema10_slope_3m_pct": 4.309,
+          "fan_width_change_3m_pct_point": -7.34,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2019-06-28",
+          "close": 1511.507,
+          "state": "mixed_transition",
+          "fan_width_pct": 4.666,
+          "fan_width_36m_percentile": 25.0,
+          "ema10_slope_3m_pct": 1.203,
+          "fan_width_change_3m_pct_point": -1.946,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2019-07-31",
+          "close": 1570.393,
+          "state": "fan_compression",
+          "fan_width_pct": 3.551,
+          "fan_width_36m_percentile": 13.9,
+          "ema10_slope_3m_pct": 0.329,
+          "fan_width_change_3m_pct_point": -1.565,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2019-08-30",
+          "close": 1610.898,
+          "state": "fan_compression",
+          "fan_width_pct": 2.622,
+          "fan_width_36m_percentile": 11.1,
+          "ema10_slope_3m_pct": 1.802,
+          "fan_width_change_3m_pct_point": -2.687,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2019-09-30",
+          "close": 1627.545,
+          "state": "fan_compression",
+          "fan_width_pct": 3.027,
+          "fan_width_36m_percentile": 11.1,
+          "ema10_slope_3m_pct": 2.87,
+          "fan_width_change_3m_pct_point": -1.639,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2019-10-31",
+          "close": 1671.312,
+          "state": "fan_compression",
+          "fan_width_pct": 3.906,
+          "fan_width_36m_percentile": 19.4,
+          "ema10_slope_3m_pct": 3.538,
+          "fan_width_change_3m_pct_point": 0.355,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2019-11-29",
+          "close": 1664.896,
+          "state": "fan_compression",
+          "fan_width_pct": 3.892,
+          "fan_width_36m_percentile": 16.7,
+          "ema10_slope_3m_pct": 3.502,
+          "fan_width_change_3m_pct_point": 1.27,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2019-12-31",
+          "close": 1798.118,
+          "state": "mixed_transition",
+          "fan_width_pct": 6.219,
+          "fan_width_36m_percentile": 36.1,
+          "ema10_slope_3m_pct": 4.831,
+          "fan_width_change_3m_pct_point": 3.192,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2020-01-23",
+          "close": 1927.742,
+          "state": "bull_fan_expansion",
+          "fan_width_pct": 9.239,
+          "fan_width_36m_percentile": 69.4,
+          "ema10_slope_3m_pct": 6.859,
+          "fan_width_change_3m_pct_point": 5.333,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2020-02-28",
+          "close": 2071.566,
+          "state": "bull_fan_expansion",
+          "fan_width_pct": 12.573,
+          "fan_width_36m_percentile": 80.6,
+          "ema10_slope_3m_pct": 10.199,
+          "fan_width_change_3m_pct_point": 8.681,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2020-03-31",
+          "close": 1871.917,
+          "state": "bull_fan_expansion",
+          "fan_width_pct": 10.925,
+          "fan_width_36m_percentile": 69.4,
+          "ema10_slope_3m_pct": 8.976,
+          "fan_width_change_3m_pct_point": 4.706,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2020-04-30",
+          "close": 2069.432,
+          "state": "bull_fan_expansion",
+          "fan_width_pct": 12.052,
+          "fan_width_36m_percentile": 77.8,
+          "ema10_slope_3m_pct": 8.638,
+          "fan_width_change_3m_pct_point": 2.813,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2020-05-29",
+          "close": 2086.666,
+          "state": "bull_fan_flat",
+          "fan_width_pct": 12.691,
+          "fan_width_36m_percentile": 83.3,
+          "ema10_slope_3m_pct": 6.94,
+          "fan_width_change_3m_pct_point": 0.118,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2020-06-30",
+          "close": 2438.197,
+          "state": "bull_fan_expansion",
+          "fan_width_pct": 16.466,
+          "fan_width_36m_percentile": 83.3,
+          "ema10_slope_3m_pct": 11.408,
+          "fan_width_change_3m_pct_point": 5.541,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2020-07-31",
+          "close": 2795.4,
+          "state": "bull_fan_expansion",
+          "fan_width_pct": 21.061,
+          "fan_width_36m_percentile": 88.9,
+          "ema10_slope_3m_pct": 16.278,
+          "fan_width_change_3m_pct_point": 9.009,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2020-08-31",
+          "close": 2728.313,
+          "state": "bull_fan_expansion",
+          "fan_width_pct": 22.662,
+          "fan_width_36m_percentile": 88.9,
+          "ema10_slope_3m_pct": 19.205,
+          "fan_width_change_3m_pct_point": 9.971,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2020-09-30",
+          "close": 2574.758,
+          "state": "bull_fan_expansion",
+          "fan_width_pct": 20.975,
+          "fan_width_36m_percentile": 83.3,
+          "ema10_slope_3m_pct": 16.156,
+          "fan_width_change_3m_pct_point": 4.509,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2020-10-30",
+          "close": 2655.865,
+          "state": "bull_fan_contraction",
+          "fan_width_pct": 19.269,
+          "fan_width_36m_percentile": 80.6,
+          "ema10_slope_3m_pct": 11.102,
+          "fan_width_change_3m_pct_point": -1.792,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2020-11-30",
+          "close": 2631.889,
+          "state": "bull_fan_contraction",
+          "fan_width_pct": 17.664,
+          "fan_width_36m_percentile": 75.0,
+          "ema10_slope_3m_pct": 7.855,
+          "fan_width_change_3m_pct_point": -4.998,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2020-12-31",
+          "close": 2966.256,
+          "state": "bull_fan_contraction",
+          "fan_width_pct": 18.774,
+          "fan_width_36m_percentile": 75.0,
+          "ema10_slope_3m_pct": 9.353,
+          "fan_width_change_3m_pct_point": -2.201,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2021-01-29",
+          "close": 3128.865,
+          "state": "bull_fan_flat",
+          "fan_width_pct": 20.385,
+          "fan_width_36m_percentile": 80.6,
+          "ema10_slope_3m_pct": 11.081,
+          "fan_width_change_3m_pct_point": 1.116,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2021-02-26",
+          "close": 2914.113,
+          "state": "bull_fan_flat",
+          "fan_width_pct": 19.118,
+          "fan_width_36m_percentile": 72.2,
+          "ema10_slope_3m_pct": 11.01,
+          "fan_width_change_3m_pct_point": 1.454,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2021-03-31",
+          "close": 2758.501,
+          "state": "bull_fan_contraction",
+          "fan_width_pct": 15.628,
+          "fan_width_36m_percentile": 58.3,
+          "ema10_slope_3m_pct": 7.143,
+          "fan_width_change_3m_pct_point": -3.146,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2021-04-30",
+          "close": 3091.395,
+          "state": "bull_fan_contraction",
+          "fan_width_pct": 15.796,
+          "fan_width_36m_percentile": 58.3,
+          "ema10_slope_3m_pct": 5.335,
+          "fan_width_change_3m_pct_point": -4.589,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2021-05-31",
+          "close": 3309.069,
+          "state": "bull_fan_contraction",
+          "fan_width_pct": 17.499,
+          "fan_width_36m_percentile": 63.9,
+          "ema10_slope_3m_pct": 6.962,
+          "fan_width_change_3m_pct_point": -1.619,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2021-06-30",
+          "close": 3477.178,
+          "state": "bull_fan_expansion",
+          "fan_width_pct": 18.997,
+          "fan_width_36m_percentile": 69.4,
+          "ema10_slope_3m_pct": 10.519,
+          "fan_width_change_3m_pct_point": 3.369,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2021-07-30",
+          "close": 3440.182,
+          "state": "bull_fan_expansion",
+          "fan_width_pct": 18.924,
+          "fan_width_36m_percentile": 66.7,
+          "ema10_slope_3m_pct": 10.674,
+          "fan_width_change_3m_pct_point": 3.128,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2021-08-31",
+          "close": 3214.117,
+          "state": "bull_fan_flat",
+          "fan_width_pct": 16.309,
+          "fan_width_36m_percentile": 52.8,
+          "ema10_slope_3m_pct": 7.828,
+          "fan_width_change_3m_pct_point": -1.19,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2021-09-30",
+          "close": 3244.646,
+          "state": "bull_fan_contraction",
+          "fan_width_pct": 13.999,
+          "fan_width_36m_percentile": 47.2,
+          "ema10_slope_3m_pct": 4.744,
+          "fan_width_change_3m_pct_point": -4.998,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2021-10-29",
+          "close": 3350.665,
+          "state": "bull_fan_contraction",
+          "fan_width_pct": 13.246,
+          "fan_width_36m_percentile": 47.2,
+          "ema10_slope_3m_pct": 3.242,
+          "fan_width_change_3m_pct_point": -5.678,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2021-11-30",
+          "close": 3495.593,
+          "state": "bull_fan_contraction",
+          "fan_width_pct": 13.636,
+          "fan_width_36m_percentile": 50.0,
+          "ema10_slope_3m_pct": 4.286,
+          "fan_width_change_3m_pct_point": -2.673,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2021-12-31",
+          "close": 3322.673,
+          "state": "bull_fan_contraction",
+          "fan_width_pct": 12.003,
+          "fan_width_36m_percentile": 36.1,
+          "ema10_slope_3m_pct": 3.93,
+          "fan_width_change_3m_pct_point": -1.996,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2022-01-28",
+          "close": 2908.945,
+          "state": "mixed_transition",
+          "fan_width_pct": 8.422,
+          "fan_width_36m_percentile": 30.6,
+          "ema10_slope_3m_pct": 0.63,
+          "fan_width_change_3m_pct_point": -4.824,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2022-02-28",
+          "close": 2881.306,
+          "state": "mixed_transition",
+          "fan_width_pct": 6.272,
+          "fan_width_36m_percentile": 27.8,
+          "ema10_slope_3m_pct": -2.963,
+          "fan_width_change_3m_pct_point": -7.364,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2022-03-31",
+          "close": 2659.492,
+          "state": "mixed_transition",
+          "fan_width_pct": 7.749,
+          "fan_width_36m_percentile": 30.6,
+          "ema10_slope_3m_pct": -6.133,
+          "fan_width_change_3m_pct_point": -4.254,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2022-04-29",
+          "close": 2319.137,
+          "state": "mixed_transition",
+          "fan_width_pct": 14.982,
+          "fan_width_36m_percentile": 58.3,
+          "ema10_slope_3m_pct": -8.486,
+          "fan_width_change_3m_pct_point": 6.56,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2022-05-31",
+          "close": 2405.085,
+          "state": "mixed_transition",
+          "fan_width_pct": 15.072,
+          "fan_width_36m_percentile": 58.3,
+          "ema10_slope_3m_pct": -9.835,
+          "fan_width_change_3m_pct_point": 8.8,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2022-06-30",
+          "close": 2810.601,
+          "state": "mixed_transition",
+          "fan_width_pct": 7.019,
+          "fan_width_36m_percentile": 22.2,
+          "ema10_slope_3m_pct": -7.367,
+          "fan_width_change_3m_pct_point": -0.73,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2022-07-29",
+          "close": 2670.451,
+          "state": "fan_compression",
+          "fan_width_pct": 6.187,
+          "fan_width_36m_percentile": 13.9,
+          "ema10_slope_3m_pct": -4.103,
+          "fan_width_change_3m_pct_point": -8.795,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2022-08-31",
+          "close": 2570.415,
+          "state": "fan_compression",
+          "fan_width_pct": 6.94,
+          "fan_width_36m_percentile": 19.4,
+          "ema10_slope_3m_pct": -2.399,
+          "fan_width_change_3m_pct_point": -8.132,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2022-09-30",
+          "close": 2288.969,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 12.44,
+          "fan_width_36m_percentile": 38.9,
+          "ema10_slope_3m_pct": -5.332,
+          "fan_width_change_3m_pct_point": 5.421,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2022-10-31",
+          "close": 2265.078,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 14.718,
+          "fan_width_36m_percentile": 52.8,
+          "ema10_slope_3m_pct": -7.046,
+          "fan_width_change_3m_pct_point": 8.531,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2022-11-30",
+          "close": 2345.313,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 13.091,
+          "fan_width_36m_percentile": 41.7,
+          "ema10_slope_3m_pct": -7.337,
+          "fan_width_change_3m_pct_point": 6.151,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2022-12-30",
+          "close": 2346.767,
+          "state": "bear_fan_flat",
+          "fan_width_pct": 11.927,
+          "fan_width_36m_percentile": 25.0,
+          "ema10_slope_3m_pct": -5.797,
+          "fan_width_change_3m_pct_point": -0.513,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2023-01-31",
+          "close": 2580.839,
+          "state": "fan_compression",
+          "fan_width_pct": 6.69,
+          "fan_width_36m_percentile": 8.3,
+          "ema10_slope_3m_pct": -2.663,
+          "fan_width_change_3m_pct_point": -8.028,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2023-02-28",
+          "close": 2429.027,
+          "state": "fan_compression",
+          "fan_width_pct": 6.657,
+          "fan_width_36m_percentile": 8.3,
+          "ema10_slope_3m_pct": -1.62,
+          "fan_width_change_3m_pct_point": -6.434,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2023-03-31",
+          "close": 2399.502,
+          "state": "bear_fan_contraction",
+          "fan_width_pct": 6.796,
+          "fan_width_36m_percentile": 13.9,
+          "ema10_slope_3m_pct": -0.963,
+          "fan_width_change_3m_pct_point": -5.131,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2023-04-28",
+          "close": 2324.715,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 8.063,
+          "fan_width_36m_percentile": 25.0,
+          "ema10_slope_3m_pct": -2.629,
+          "fan_width_change_3m_pct_point": 1.373,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2023-05-31",
+          "close": 2193.408,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 11.065,
+          "fan_width_36m_percentile": 30.6,
+          "ema10_slope_3m_pct": -3.875,
+          "fan_width_change_3m_pct_point": 4.408,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2023-06-30",
+          "close": 2215.001,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 11.169,
+          "fan_width_36m_percentile": 33.3,
+          "ema10_slope_3m_pct": -4.544,
+          "fan_width_change_3m_pct_point": 4.373,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2023-07-31",
+          "close": 2236.673,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 10.236,
+          "fan_width_36m_percentile": 30.6,
+          "ema10_slope_3m_pct": -4.414,
+          "fan_width_change_3m_pct_point": 2.173,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2023-08-31",
+          "close": 2102.575,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 12.556,
+          "fan_width_36m_percentile": 47.2,
+          "ema10_slope_3m_pct": -4.368,
+          "fan_width_change_3m_pct_point": 1.491,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2023-09-28",
+          "close": 2003.908,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 15.331,
+          "fan_width_36m_percentile": 69.4,
+          "ema10_slope_3m_pct": -5.244,
+          "fan_width_change_3m_pct_point": 4.162,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2023-10-31",
+          "close": 1968.226,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 16.592,
+          "fan_width_36m_percentile": 80.6,
+          "ema10_slope_3m_pct": -6.414,
+          "fan_width_change_3m_pct_point": 6.356,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2023-11-30",
+          "close": 1922.591,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 17.594,
+          "fan_width_36m_percentile": 86.1,
+          "ema10_slope_3m_pct": -6.77,
+          "fan_width_change_3m_pct_point": 5.038,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2023-12-29",
+          "close": 1891.366,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 17.98,
+          "fan_width_36m_percentile": 88.9,
+          "ema10_slope_3m_pct": -6.583,
+          "fan_width_change_3m_pct_point": 2.649,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2024-01-31",
+          "close": 1573.372,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 28.818,
+          "fan_width_36m_percentile": 100.0,
+          "ema10_slope_3m_pct": -8.777,
+          "fan_width_change_3m_pct_point": 12.226,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2024-02-29",
+          "close": 1807.034,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 21.5,
+          "fan_width_36m_percentile": 97.2,
+          "ema10_slope_3m_pct": -8.327,
+          "fan_width_change_3m_pct_point": 3.906,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2024-03-29",
+          "close": 1818.203,
+          "state": "bear_fan_flat",
+          "fan_width_pct": 18.487,
+          "fan_width_36m_percentile": 88.9,
+          "ema10_slope_3m_pct": -7.597,
+          "fan_width_change_3m_pct_point": 0.507,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2024-04-30",
+          "close": 1858.393,
+          "state": "bear_fan_contraction",
+          "fan_width_pct": 15.076,
+          "fan_width_36m_percentile": 69.4,
+          "ema10_slope_3m_pct": -3.93,
+          "fan_width_change_3m_pct_point": -13.742,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2024-05-31",
+          "close": 1805.109,
+          "state": "bear_fan_contraction",
+          "fan_width_pct": 14.574,
+          "fan_width_36m_percentile": 61.1,
+          "ema10_slope_3m_pct": -3.292,
+          "fan_width_change_3m_pct_point": -6.926,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2024-06-28",
+          "close": 1683.43,
+          "state": "bear_fan_flat",
+          "fan_width_pct": 17.349,
+          "fan_width_36m_percentile": 83.3,
+          "ema10_slope_3m_pct": -3.993,
+          "fan_width_change_3m_pct_point": -1.138,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2024-07-31",
+          "close": 1688.142,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 17.141,
+          "fan_width_36m_percentile": 83.3,
+          "ema10_slope_3m_pct": -4.9,
+          "fan_width_change_3m_pct_point": 2.065,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2024-08-30",
+          "close": 1580.459,
+          "state": "bear_fan_expansion",
+          "fan_width_pct": 20.117,
+          "fan_width_36m_percentile": 94.4,
+          "ema10_slope_3m_pct": -6.2,
+          "fan_width_change_3m_pct_point": 5.543,
+          "bear_order": true,
+          "bull_order": false
+        },
+        {
+          "date": "2024-09-30",
+          "close": 2175.086,
+          "state": "fan_compression",
+          "fan_width_pct": 6.62,
+          "fan_width_36m_percentile": 8.3,
+          "ema10_slope_3m_pct": -0.387,
+          "fan_width_change_3m_pct_point": -10.729,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2024-10-31",
+          "close": 2164.462,
+          "state": "fan_compression",
+          "fan_width_pct": 5.792,
+          "fan_width_36m_percentile": 2.8,
+          "ema10_slope_3m_pct": 4.404,
+          "fan_width_change_3m_pct_point": -11.349,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2024-11-29",
+          "close": 2224.003,
+          "state": "mixed_transition",
+          "fan_width_pct": 7.292,
+          "fan_width_36m_percentile": 27.8,
+          "ema10_slope_3m_pct": 10.245,
+          "fan_width_change_3m_pct_point": -12.825,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2024-12-31",
+          "close": 2141.596,
+          "state": "fan_compression",
+          "fan_width_pct": 6.575,
+          "fan_width_36m_percentile": 11.1,
+          "ema10_slope_3m_pct": 7.735,
+          "fan_width_change_3m_pct_point": -0.045,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2025-01-27",
+          "close": 2063.82,
+          "state": "fan_compression",
+          "fan_width_pct": 4.556,
+          "fan_width_36m_percentile": 2.8,
+          "ema10_slope_3m_pct": 5.188,
+          "fan_width_change_3m_pct_point": -1.236,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2025-02-28",
+          "close": 2170.392,
+          "state": "fan_compression",
+          "fan_width_pct": 4.818,
+          "fan_width_36m_percentile": 5.6,
+          "ema10_slope_3m_pct": 3.628,
+          "fan_width_change_3m_pct_point": -2.474,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2025-03-31",
+          "close": 2103.699,
+          "state": "fan_compression",
+          "fan_width_pct": 3.787,
+          "fan_width_36m_percentile": 2.8,
+          "ema10_slope_3m_pct": 2.577,
+          "fan_width_change_3m_pct_point": -2.788,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2025-04-30",
+          "close": 1948.03,
+          "state": "fan_compression",
+          "fan_width_pct": 1.268,
+          "fan_width_36m_percentile": 2.8,
+          "ema10_slope_3m_pct": 1.051,
+          "fan_width_change_3m_pct_point": -3.288,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2025-05-30",
+          "close": 1993.188,
+          "state": "fan_compression",
+          "fan_width_pct": 1.386,
+          "fan_width_36m_percentile": 5.6,
+          "ema10_slope_3m_pct": -0.731,
+          "fan_width_change_3m_pct_point": -3.432,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2025-06-30",
+          "close": 2153.014,
+          "state": "fan_compression",
+          "fan_width_pct": 2.005,
+          "fan_width_36m_percentile": 8.3,
+          "ema10_slope_3m_pct": -0.158,
+          "fan_width_change_3m_pct_point": -1.782,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2025-07-31",
+          "close": 2328.313,
+          "state": "fan_compression",
+          "fan_width_pct": 5.569,
+          "fan_width_36m_percentile": 19.4,
+          "ema10_slope_3m_pct": 3.27,
+          "fan_width_change_3m_pct_point": 4.301,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2025-08-29",
+          "close": 2890.125,
+          "state": "bull_fan_expansion",
+          "fan_width_pct": 13.582,
+          "fan_width_36m_percentile": 63.9,
+          "ema10_slope_3m_pct": 10.734,
+          "fan_width_change_3m_pct_point": 12.196,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2025-09-30",
+          "close": 3238.16,
+          "state": "bull_fan_expansion",
+          "fan_width_pct": 19.595,
+          "fan_width_36m_percentile": 91.7,
+          "ema10_slope_3m_pct": 18.311,
+          "fan_width_change_3m_pct_point": 17.59,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2025-10-31",
+          "close": 3187.533,
+          "state": "bull_fan_expansion",
+          "fan_width_pct": 21.75,
+          "fan_width_36m_percentile": 97.2,
+          "ema10_slope_3m_pct": 22.059,
+          "fan_width_change_3m_pct_point": 16.181,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2025-11-28",
+          "close": 3052.587,
+          "state": "bull_fan_expansion",
+          "fan_width_pct": 20.711,
+          "fan_width_36m_percentile": 91.7,
+          "ema10_slope_3m_pct": 18.209,
+          "fan_width_change_3m_pct_point": 7.129,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2025-12-31",
+          "close": 3203.172,
+          "state": "bull_fan_flat",
+          "fan_width_pct": 19.838,
+          "fan_width_36m_percentile": 86.1,
+          "ema10_slope_3m_pct": 13.525,
+          "fan_width_change_3m_pct_point": 0.243,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2026-01-30",
+          "close": 3346.355,
+          "state": "bull_fan_contraction",
+          "fan_width_pct": 19.861,
+          "fan_width_36m_percentile": 86.1,
+          "ema10_slope_3m_pct": 11.593,
+          "fan_width_change_3m_pct_point": -1.889,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2026-02-27",
+          "close": 3310.305,
+          "state": "bull_fan_contraction",
+          "fan_width_pct": 19.079,
+          "fan_width_36m_percentile": 77.8,
+          "ema10_slope_3m_pct": 10.934,
+          "fan_width_change_3m_pct_point": -1.632,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2026-03-31",
+          "close": 3184.952,
+          "state": "bull_fan_contraction",
+          "fan_width_pct": 16.823,
+          "fan_width_36m_percentile": 61.1,
+          "ema10_slope_3m_pct": 8.5,
+          "fan_width_change_3m_pct_point": -3.015,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2026-04-30",
+          "close": 3677.15,
+          "state": "bull_fan_contraction",
+          "fan_width_pct": 18.117,
+          "fan_width_36m_percentile": 72.2,
+          "ema10_slope_3m_pct": 8.795,
+          "fan_width_change_3m_pct_point": -1.744,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2026-05-29",
+          "close": 4037.95,
+          "state": "bull_fan_expansion",
+          "fan_width_pct": 20.79,
+          "fan_width_36m_percentile": 91.7,
+          "ema10_slope_3m_pct": 11.492,
+          "fan_width_change_3m_pct_point": 1.711,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2026-06-30",
+          "close": 4342.71,
+          "state": "bull_fan_expansion",
+          "fan_width_pct": 23.056,
+          "fan_width_36m_percentile": 97.2,
+          "ema10_slope_3m_pct": 16.313,
+          "fan_width_change_3m_pct_point": 6.233,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2026-07-31",
+          "close": 3343.96,
+          "state": "bull_top_transition",
+          "fan_width_pct": 18.616,
+          "fan_width_36m_percentile": 69.4,
+          "ema10_slope_3m_pct": 10.861,
+          "fan_width_change_3m_pct_point": 0.499,
+          "bear_order": false,
+          "bull_order": true
+        },
+        {
+          "date": "2026-08-31",
+          "close": 3438.68,
+          "state": "mixed_transition",
+          "fan_width_pct": 14.152,
+          "fan_width_36m_percentile": 36.1,
+          "ema10_slope_3m_pct": 5.109,
+          "fan_width_change_3m_pct_point": -6.638,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2026-09-30",
+          "close": 3135.28,
+          "state": "mixed_transition",
+          "fan_width_pct": 10.566,
+          "fan_width_36m_percentile": 33.3,
+          "ema10_slope_3m_pct": -2.373,
+          "fan_width_change_3m_pct_point": -12.49,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2026-10-30",
+          "close": 2413.63,
+          "state": "mixed_transition",
+          "fan_width_pct": 13.718,
+          "fan_width_36m_percentile": 38.9,
+          "ema10_slope_3m_pct": -6.858,
+          "fan_width_change_3m_pct_point": -4.898,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2026-11-30",
+          "close": 2542.18,
+          "state": "mixed_transition",
+          "fan_width_pct": 14.99,
+          "fan_width_36m_percentile": 47.2,
+          "ema10_slope_3m_pct": -10.342,
+          "fan_width_change_3m_pct_point": 0.838,
+          "bear_order": false,
+          "bull_order": false
+        }
+      ],
+      "episodes": [
+        {
+          "state": "mixed_transition",
+          "start_date": "2010-06-30",
+          "last_date": "2010-08-31",
+          "start_close": 919.314,
+          "end_close": 1025.57,
+          "count": 3,
+          "end_date": "2010-08-31",
+          "duration_months": 3,
+          "price_change_pct": 11.56,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": 2.53,
+              "max_drawdown_pct": 2.53
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 23.75,
+              "max_drawdown_pct": 2.53
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": -7.98,
+              "max_drawdown_pct": -7.98
+            }
+          }
+        },
+        {
+          "state": "bull_top_transition",
+          "start_date": "2010-09-30",
+          "last_date": "2010-09-30",
+          "start_close": 942.539,
+          "end_close": 942.539,
+          "count": 1,
+          "end_date": "2010-09-30",
+          "duration_months": 1,
+          "price_change_pct": 0.0,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": 20.7,
+              "max_drawdown_pct": 12.94
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 6.98,
+              "max_drawdown_pct": 6.98
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": -16.06,
+              "max_drawdown_pct": -16.06
+            }
+          }
+        },
+        {
+          "state": "bull_fan_expansion",
+          "start_date": "2010-10-29",
+          "last_date": "2010-12-31",
+          "start_close": 1064.522,
+          "end_close": 1137.662,
+          "count": 3,
+          "end_date": "2010-12-31",
+          "duration_months": 3,
+          "price_change_pct": 6.87,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -3.33,
+              "max_drawdown_pct": -3.33
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": -14.26,
+              "max_drawdown_pct": -14.26
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": -19.89,
+              "max_drawdown_pct": -25.68
+            }
+          }
+        },
+        {
+          "state": "bull_top_transition",
+          "start_date": "2011-01-31",
+          "last_date": "2011-01-31",
+          "start_close": 1029.12,
+          "end_close": 1029.12,
+          "count": 1,
+          "end_date": "2011-01-31",
+          "duration_months": 1,
+          "price_change_pct": 0.0,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -11.31,
+              "max_drawdown_pct": -11.31
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": -11.26,
+              "max_drawdown_pct": -17.8
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": -36.97,
+              "max_drawdown_pct": -36.97
+            }
+          }
+        },
+        {
+          "state": "bull_fan_contraction",
+          "start_date": "2011-02-28",
+          "last_date": "2011-02-28",
+          "start_close": 1099.776,
+          "end_close": 1099.776,
+          "count": 1,
+          "end_date": "2011-02-28",
+          "duration_months": 1,
+          "price_change_pct": 0.0,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -23.05,
+              "max_drawdown_pct": -23.05
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": -16.21,
+              "max_drawdown_pct": -23.08
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": -33.14,
+              "max_drawdown_pct": -41.02
+            }
+          }
+        },
+        {
+          "state": "mixed_transition",
+          "start_date": "2011-03-31",
+          "last_date": "2011-06-30",
+          "start_close": 1008.296,
+          "end_close": 845.919,
+          "count": 4,
+          "end_date": "2011-06-30",
+          "duration_months": 4,
+          "price_change_pct": -16.1,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -16.1,
+              "max_drawdown_pct": -16.1
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": -21.54,
+              "max_drawdown_pct": -21.54
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": -32.71,
+              "max_drawdown_pct": -35.67
+            }
+          }
+        },
+        {
+          "state": "bear_fan_expansion",
+          "start_date": "2011-07-29",
+          "last_date": "2011-07-29",
+          "start_close": 913.278,
+          "end_close": 913.278,
+          "count": 1,
+          "end_date": "2011-07-29",
+          "duration_months": 1,
+          "price_change_pct": 0.0,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -6.62,
+              "max_drawdown_pct": -13.37
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": -28.97,
+              "max_drawdown_pct": -28.97
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": -25.88,
+              "max_drawdown_pct": -28.97
+            }
+          }
+        },
+        {
+          "state": "bear_fan_contraction",
+          "start_date": "2011-08-31",
+          "last_date": "2011-08-31",
+          "start_close": 921.495,
+          "end_close": 921.495,
+          "count": 1,
+          "end_date": "2011-08-31",
+          "duration_months": 1,
+          "price_change_pct": 0.0,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -9.05,
+              "max_drawdown_pct": -14.15
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": -20.2,
+              "max_drawdown_pct": -29.61
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": -23.32,
+              "max_drawdown_pct": -29.61
+            }
+          }
+        },
+        {
+          "state": "bear_fan_expansion",
+          "start_date": "2011-09-30",
+          "last_date": "2012-03-30",
+          "start_close": 791.134,
+          "end_close": 678.519,
+          "count": 7,
+          "end_date": "2012-03-30",
+          "duration_months": 7,
+          "price_change_pct": -14.23,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -7.79,
+              "max_drawdown_pct": -7.79
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": -14.23,
+              "max_drawdown_pct": -18.01
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": -12.83,
+              "max_drawdown_pct": -18.01
+            }
+          }
+        },
+        {
+          "state": "bear_fan_contraction",
+          "start_date": "2012-04-27",
+          "last_date": "2012-08-31",
+          "start_close": 685.131,
+          "end_close": 706.625,
+          "count": 5,
+          "end_date": "2012-08-31",
+          "duration_months": 5,
+          "price_change_pct": 3.14,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -1.19,
+              "max_drawdown_pct": -1.19
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 0.95,
+              "max_drawdown_pct": -1.19
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": 29.81,
+              "max_drawdown_pct": -11.44
+            }
+          }
+        },
+        {
+          "state": "bear_fan_flat",
+          "start_date": "2012-09-28",
+          "last_date": "2012-09-28",
+          "start_close": 689.64,
+          "end_close": 689.64,
+          "count": 1,
+          "end_date": "2012-09-28",
+          "duration_months": 1,
+          "price_change_pct": 0.0,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": 3.51,
+              "max_drawdown_pct": -12.02
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 25.64,
+              "max_drawdown_pct": -12.02
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": 98.35,
+              "max_drawdown_pct": -12.02
+            }
+          }
+        },
+        {
+          "state": "bear_fan_contraction",
+          "start_date": "2012-10-31",
+          "last_date": "2012-10-31",
+          "start_close": 691.653,
+          "end_close": 691.653,
+          "count": 1,
+          "end_date": "2012-10-31",
+          "duration_months": 1,
+          "price_change_pct": 0.0,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": 12.2,
+              "max_drawdown_pct": -12.27
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 28.59,
+              "max_drawdown_pct": -12.27
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": 78.64,
+              "max_drawdown_pct": -12.27
+            }
+          }
+        },
+        {
+          "state": "bear_fan_expansion",
+          "start_date": "2012-11-30",
+          "last_date": "2012-11-30",
+          "start_close": 606.766,
+          "end_close": 606.766,
+          "count": 1,
+          "end_date": "2012-11-30",
+          "duration_months": 1,
+          "price_change_pct": 0.0,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": 41.92,
+              "max_drawdown_pct": 17.65
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 76.84,
+              "max_drawdown_pct": 17.65
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": 125.27,
+              "max_drawdown_pct": 17.65
+            }
+          }
+        },
+        {
+          "state": "bear_bottom_transition",
+          "start_date": "2012-12-31",
+          "last_date": "2012-12-31",
+          "start_close": 713.863,
+          "end_close": 713.863,
+          "count": 1,
+          "end_date": "2012-12-31",
+          "duration_months": 1,
+          "price_change_pct": 0.0,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": 21.38,
+              "max_drawdown_pct": 8.71
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 41.72,
+              "max_drawdown_pct": 8.71
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": 82.73,
+              "max_drawdown_pct": 8.71
+            }
+          }
+        },
+        {
+          "state": "mixed_transition",
+          "start_date": "2013-01-31",
+          "last_date": "2013-04-26",
+          "start_close": 776.005,
+          "end_close": 889.381,
+          "count": 4,
+          "end_date": "2013-04-26",
+          "duration_months": 4,
+          "price_change_pct": 14.61,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": 14.61,
+              "max_drawdown_pct": 10.97
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 46.14,
+              "max_drawdown_pct": 10.97
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": 92.78,
+              "max_drawdown_pct": 10.97
+            }
+          }
+        },
+        {
+          "state": "bull_fan_expansion",
+          "start_date": "2013-05-31",
+          "last_date": "2013-11-29",
+          "start_close": 1073.023,
+          "end_close": 1366.834,
+          "count": 7,
+          "end_date": "2013-11-29",
+          "duration_months": 7,
+          "price_change_pct": 27.38,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": 10.45,
+              "max_drawdown_pct": -5.72
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 27.38,
+              "max_drawdown_pct": -5.72
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": 22.84,
+              "max_drawdown_pct": -5.72
+            }
+          }
+        },
+        {
+          "state": "bull_fan_contraction",
+          "start_date": "2013-12-31",
+          "last_date": "2013-12-31",
+          "start_close": 1304.444,
+          "end_close": 1304.444,
+          "count": 1,
+          "end_date": "2013-12-31",
+          "duration_months": 1,
+          "price_change_pct": 0.0,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": 1.79,
+              "max_drawdown_pct": 1.79
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 7.69,
+              "max_drawdown_pct": -1.63
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": 12.83,
+              "max_drawdown_pct": -1.63
+            }
+          }
+        },
+        {
+          "state": "bull_fan_flat",
+          "start_date": "2014-01-30",
+          "last_date": "2014-02-28",
+          "start_close": 1495.978,
+          "end_close": 1434.894,
+          "count": 2,
+          "end_date": "2014-02-28",
+          "duration_months": 2,
+          "price_change_pct": -4.08,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -14.22,
+              "max_drawdown_pct": -14.22
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": -10.12,
+              "max_drawdown_pct": -14.22
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": 12.34,
+              "max_drawdown_pct": -14.22
+            }
+          }
+        },
+        {
+          "state": "bull_fan_contraction",
+          "start_date": "2014-03-31",
+          "last_date": "2014-03-31",
+          "start_close": 1327.8,
+          "end_close": 1327.8,
+          "count": 1,
+          "end_date": "2014-03-31",
+          "duration_months": 1,
+          "price_change_pct": 0.0,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": 5.79,
+              "max_drawdown_pct": -3.36
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 16.05,
+              "max_drawdown_pct": -3.36
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": 75.87,
+              "max_drawdown_pct": -3.36
+            }
+          }
+        },
+        {
+          "state": "mixed_transition",
+          "start_date": "2014-04-30",
+          "last_date": "2014-05-30",
+          "start_close": 1283.209,
+          "end_close": 1318.127,
+          "count": 2,
+          "end_date": "2014-05-30",
+          "duration_months": 2,
+          "price_change_pct": 2.72,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": 4.78,
+              "max_drawdown_pct": 2.72
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 17.93,
+              "max_drawdown_pct": 2.72
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": 122.71,
+              "max_drawdown_pct": 2.72
+            }
+          }
+        },
+        {
+          "state": "bull_fan_contraction",
+          "start_date": "2014-06-30",
+          "last_date": "2014-07-31",
+          "start_close": 1404.71,
+          "end_close": 1344.544,
+          "count": 2,
+          "end_date": "2014-07-31",
+          "duration_months": 2,
+          "price_change_pct": -4.28,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": 9.69,
+              "max_drawdown_pct": -4.28
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 4.77,
+              "max_drawdown_pct": -4.28
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": 103.5,
+              "max_drawdown_pct": -4.28
+            }
+          }
+        },
+        {
+          "state": "bull_fan_flat",
+          "start_date": "2014-08-29",
+          "last_date": "2014-08-29",
+          "start_close": 1424.469,
+          "end_close": 1424.469,
+          "count": 1,
+          "end_date": "2014-08-29",
+          "duration_months": 1,
+          "price_change_pct": 0.0,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": 10.28,
+              "max_drawdown_pct": 6.23
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 35.35,
+              "max_drawdown_pct": 3.32
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": 40.18,
+              "max_drawdown_pct": 3.32
+            }
+          }
+        },
+        {
+          "state": "bull_fan_expansion",
+          "start_date": "2014-09-30",
+          "last_date": "2014-11-28",
+          "start_close": 1540.874,
+          "end_close": 1570.851,
+          "count": 3,
+          "end_date": "2014-11-28",
+          "duration_months": 3,
+          "price_change_pct": 1.95,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -4.49,
+              "max_drawdown_pct": -4.49
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 51.55,
+              "max_drawdown_pct": -4.49
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": 35.16,
+              "max_drawdown_pct": -4.49
+            }
+          }
+        },
+        {
+          "state": "bull_fan_contraction",
+          "start_date": "2014-12-31",
+          "last_date": "2014-12-31",
+          "start_close": 1471.764,
+          "end_close": 1471.764,
+          "count": 1,
+          "end_date": "2014-12-31",
+          "duration_months": 1,
+          "price_change_pct": 0.0,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": 58.66,
+              "max_drawdown_pct": 14.19
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 94.23,
+              "max_drawdown_pct": 14.19
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": 84.41,
+              "max_drawdown_pct": 14.19
+            }
+          }
+        },
+        {
+          "state": "bull_fan_flat",
+          "start_date": "2015-01-30",
+          "last_date": "2015-01-30",
+          "start_close": 1680.58,
+          "end_close": 1680.58,
+          "count": 1,
+          "end_date": "2015-01-30",
+          "duration_months": 1,
+          "price_change_pct": 0.0,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": 70.05,
+              "max_drawdown_pct": 14.72
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 51.13,
+              "max_drawdown_pct": 14.72
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": 18.65,
+              "max_drawdown_pct": 14.72
+            }
+          }
+        },
+        {
+          "state": "bull_fan_expansion",
+          "start_date": "2015-02-27",
+          "last_date": "2015-06-30",
+          "start_close": 1928.044,
+          "end_close": 2858.606,
+          "count": 5,
+          "end_date": "2015-06-30",
+          "duration_months": 5,
+          "price_change_pct": 48.26,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": 83.75,
+              "max_drawdown_pct": 21.12
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 3.57,
+              "max_drawdown_pct": 3.57
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": -2.46,
+              "max_drawdown_pct": -2.46
+            }
+          }
+        },
+        {
+          "state": "bull_fan_flat",
+          "start_date": "2015-07-31",
+          "last_date": "2015-07-31",
+          "start_close": 2539.844,
+          "end_close": 2539.844,
+          "count": 1,
+          "end_date": "2015-07-31",
+          "duration_months": 1,
+          "price_change_pct": 0.0,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -2.42,
+              "max_drawdown_pct": -21.38
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": -21.49,
+              "max_drawdown_pct": -21.49
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": -16.44,
+              "max_drawdown_pct": -25.95
+            }
+          }
+        },
+        {
+          "state": "mixed_transition",
+          "start_date": "2015-08-31",
+          "last_date": "2015-10-30",
+          "start_close": 1996.865,
+          "end_close": 2478.277,
+          "count": 3,
+          "end_date": "2015-10-30",
+          "duration_months": 3,
+          "price_change_pct": 24.11,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": 33.84,
+              "max_drawdown_pct": 4.3
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": -5.82,
+              "max_drawdown_pct": -5.82
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": 9.76,
+              "max_drawdown_pct": -5.82
+            }
+          }
+        },
+        {
+          "state": "bull_fan_contraction",
+          "start_date": "2015-11-30",
+          "last_date": "2015-11-30",
+          "start_close": 2672.581,
+          "end_close": 2672.581,
+          "count": 1,
+          "end_date": "2015-11-30",
+          "duration_months": 1,
+          "price_change_pct": 0.0,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -29.63,
+              "max_drawdown_pct": -29.63
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": -19.19,
+              "max_drawdown_pct": -29.63
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": -18.32,
+              "max_drawdown_pct": -29.63
+            }
+          }
+        },
+        {
+          "state": "bull_fan_flat",
+          "start_date": "2015-12-31",
+          "last_date": "2015-12-31",
+          "start_close": 2714.048,
+          "end_close": 2714.048,
+          "count": 1,
+          "end_date": "2015-12-31",
+          "duration_months": 1,
+          "price_change_pct": 0.0,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -17.53,
+              "max_drawdown_pct": -30.71
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": -17.92,
+              "max_drawdown_pct": -30.71
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": -27.71,
+              "max_drawdown_pct": -30.71
+            }
+          }
+        },
+        {
+          "state": "fan_compression",
+          "start_date": "2016-01-29",
+          "last_date": "2016-11-30",
+          "start_close": 1994.065,
+          "end_close": 2183.049,
+          "count": 11,
+          "end_date": "2016-11-30",
+          "duration_months": 11,
+          "price_change_pct": 9.48,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": 7.26,
+              "max_drawdown_pct": -5.69
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 6.44,
+              "max_drawdown_pct": -5.69
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": -5.41,
+              "max_drawdown_pct": -5.69
+            }
+          }
+        },
+        {
+          "state": "mixed_transition",
+          "start_date": "2016-12-30",
+          "last_date": "2017-03-31",
+          "start_close": 1962.059,
+          "end_close": 1907.338,
+          "count": 4,
+          "end_date": "2017-03-31",
+          "duration_months": 4,
+          "price_change_pct": -2.79,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -2.79,
+              "max_drawdown_pct": -3.86
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": -7.34,
+              "max_drawdown_pct": -10.11
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": -10.67,
+              "max_drawdown_pct": -11.51
+            }
+          }
+        },
+        {
+          "state": "bear_fan_expansion",
+          "start_date": "2017-04-28",
+          "last_date": "2017-07-31",
+          "start_close": 1850.734,
+          "end_close": 1736.3,
+          "count": 4,
+          "end_date": "2017-07-31",
+          "duration_months": 4,
+          "price_change_pct": -6.18,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -6.18,
+              "max_drawdown_pct": -6.18
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 1.03,
+              "max_drawdown_pct": -6.18
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": -2.44,
+              "max_drawdown_pct": -6.25
+            }
+          }
+        },
+        {
+          "state": "bear_fan_contraction",
+          "start_date": "2017-08-31",
+          "last_date": "2017-08-31",
+          "start_close": 1849.379,
+          "end_close": 1849.379,
+          "count": 1,
+          "end_date": "2017-08-31",
+          "duration_months": 1,
+          "price_change_pct": 0.0,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -4.28,
+              "max_drawdown_pct": -4.28
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": -5.18,
+              "max_drawdown_pct": -6.18
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": -22.4,
+              "max_drawdown_pct": -22.4
+            }
+          }
+        },
+        {
+          "state": "mixed_transition",
+          "start_date": "2017-09-29",
+          "last_date": "2017-10-31",
+          "start_close": 1866.982,
+          "end_close": 1869.787,
+          "count": 2,
+          "end_date": "2017-10-31",
+          "duration_months": 2,
+          "price_change_pct": 0.15,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -6.12,
+              "max_drawdown_pct": -6.12
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 1.79,
+              "max_drawdown_pct": -7.07
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": -24.41,
+              "max_drawdown_pct": -24.41
+            }
+          }
+        },
+        {
+          "state": "bear_fan_contraction",
+          "start_date": "2017-11-30",
+          "last_date": "2017-11-30",
+          "start_close": 1770.302,
+          "end_close": 1770.302,
+          "count": 1,
+          "end_date": "2017-11-30",
+          "duration_months": 1,
+          "price_change_pct": 0.0,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -0.94,
+              "max_drawdown_pct": -1.99
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": -1.5,
+              "max_drawdown_pct": -1.99
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": -24.91,
+              "max_drawdown_pct": -27.95
+            }
+          }
+        },
+        {
+          "state": "bear_fan_expansion",
+          "start_date": "2017-12-29",
+          "last_date": "2018-01-31",
+          "start_close": 1752.652,
+          "end_close": 1735.057,
+          "count": 2,
+          "end_date": "2018-01-31",
+          "duration_months": 2,
+          "price_change_pct": -1.0,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": 8.43,
+              "max_drawdown_pct": -1.0
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": -8.33,
+              "max_drawdown_pct": -8.33
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": -28.65,
+              "max_drawdown_pct": -28.65
+            }
+          }
+        },
+        {
+          "state": "bear_fan_flat",
+          "start_date": "2018-02-28",
+          "last_date": "2018-02-28",
+          "start_close": 1753.627,
+          "end_close": 1753.627,
+          "count": 1,
+          "end_date": "2018-02-28",
+          "duration_months": 1,
+          "price_change_pct": 0.0,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -0.56,
+              "max_drawdown_pct": -0.56
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": -18.16,
+              "max_drawdown_pct": -18.16
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": -12.43,
+              "max_drawdown_pct": -29.97
+            }
+          }
+        },
+        {
+          "state": "fan_compression",
+          "start_date": "2018-03-30",
+          "last_date": "2018-04-27",
+          "start_close": 1900.482,
+          "end_close": 1805.596,
+          "count": 2,
+          "end_date": "2018-04-27",
+          "duration_months": 2,
+          "price_change_pct": -4.99,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -15.46,
+              "max_drawdown_pct": -15.46
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": -25.74,
+              "max_drawdown_pct": -25.74
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": -10.89,
+              "max_drawdown_pct": -35.39
+            }
+          }
+        },
+        {
+          "state": "mixed_transition",
+          "start_date": "2018-05-31",
+          "last_date": "2018-05-31",
+          "start_close": 1743.743,
+          "end_close": 1743.743,
+          "count": 1,
+          "end_date": "2018-05-31",
+          "duration_months": 1,
+          "price_change_pct": 0.0,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -17.69,
+              "max_drawdown_pct": -17.69
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": -23.76,
+              "max_drawdown_pct": -26.85
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": -14.92,
+              "max_drawdown_pct": -29.58
+            }
+          }
+        },
+        {
+          "state": "bear_fan_expansion",
+          "start_date": "2018-06-29",
+          "last_date": "2018-12-28",
+          "start_close": 1606.715,
+          "end_close": 1250.525,
+          "count": 7,
+          "end_date": "2018-12-28",
+          "duration_months": 7,
+          "price_change_pct": -22.17,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -12.16,
+              "max_drawdown_pct": -12.16
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": -22.17,
+              "max_drawdown_pct": -22.17
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": -5.93,
+              "max_drawdown_pct": -23.57
+            }
+          }
+        },
+        {
+          "state": "bear_fan_flat",
+          "start_date": "2019-01-31",
+          "last_date": "2019-01-31",
+          "start_close": 1227.988,
+          "end_close": 1227.988,
+          "count": 1,
+          "end_date": "2019-01-31",
+          "duration_months": 1,
+          "price_change_pct": 0.0,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": 32.23,
+              "max_drawdown_pct": 25.06
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 27.88,
+              "max_drawdown_pct": 20.82
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": 56.98,
+              "max_drawdown_pct": 20.82
+            }
+          }
+        },
+        {
+          "state": "mixed_transition",
+          "start_date": "2019-02-28",
+          "last_date": "2019-06-28",
+          "start_close": 1535.68,
+          "end_close": 1511.507,
+          "count": 5,
+          "end_date": "2019-06-28",
+          "duration_months": 5,
+          "price_change_pct": -1.57,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -3.39,
+              "max_drawdown_pct": -3.39
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 4.9,
+              "max_drawdown_pct": -3.39
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": 34.9,
+              "max_drawdown_pct": -3.39
+            }
+          }
+        },
+        {
+          "state": "fan_compression",
+          "start_date": "2019-07-31",
+          "last_date": "2019-11-29",
+          "start_close": 1570.393,
+          "end_close": 1664.896,
+          "count": 5,
+          "end_date": "2019-11-29",
+          "duration_months": 5,
+          "price_change_pct": 6.02,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": 6.43,
+              "max_drawdown_pct": 2.58
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 22.76,
+              "max_drawdown_pct": 2.58
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": 78.01,
+              "max_drawdown_pct": 2.58
+            }
+          }
+        },
+        {
+          "state": "mixed_transition",
+          "start_date": "2019-12-31",
+          "last_date": "2019-12-31",
+          "start_close": 1798.118,
+          "end_close": 1798.118,
+          "count": 1,
+          "end_date": "2019-12-31",
+          "duration_months": 1,
+          "price_change_pct": 0.0,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": 4.1,
+              "max_drawdown_pct": 4.1
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 35.6,
+              "max_drawdown_pct": 4.1
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": 64.96,
+              "max_drawdown_pct": 4.1
+            }
+          }
+        },
+        {
+          "state": "bull_fan_expansion",
+          "start_date": "2020-01-23",
+          "last_date": "2020-04-30",
+          "start_close": 1927.742,
+          "end_close": 2069.432,
+          "count": 4,
+          "end_date": "2020-04-30",
+          "duration_months": 4,
+          "price_change_pct": 7.35,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": 7.35,
+              "max_drawdown_pct": -2.9
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 45.01,
+              "max_drawdown_pct": -2.9
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": 62.31,
+              "max_drawdown_pct": -2.9
+            }
+          }
+        },
+        {
+          "state": "bull_fan_flat",
+          "start_date": "2020-05-29",
+          "last_date": "2020-05-29",
+          "start_close": 2086.666,
+          "end_close": 2086.666,
+          "count": 1,
+          "end_date": "2020-05-29",
+          "duration_months": 1,
+          "price_change_pct": 0.0,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": 30.75,
+              "max_drawdown_pct": 16.85
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 26.13,
+              "max_drawdown_pct": 16.85
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": 58.58,
+              "max_drawdown_pct": 16.85
+            }
+          }
+        },
+        {
+          "state": "bull_fan_expansion",
+          "start_date": "2020-06-30",
+          "last_date": "2020-09-30",
+          "start_close": 2438.197,
+          "end_close": 2574.758,
+          "count": 4,
+          "end_date": "2020-09-30",
+          "duration_months": 4,
+          "price_change_pct": 5.6,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": 5.6,
+              "max_drawdown_pct": 5.6
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 21.66,
+              "max_drawdown_pct": 5.6
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": 42.61,
+              "max_drawdown_pct": 5.6
+            }
+          }
+        },
+        {
+          "state": "bull_fan_contraction",
+          "start_date": "2020-10-30",
+          "last_date": "2020-12-31",
+          "start_close": 2655.865,
+          "end_close": 2966.256,
+          "count": 3,
+          "end_date": "2020-12-31",
+          "duration_months": 3,
+          "price_change_pct": 11.69,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": 17.81,
+              "max_drawdown_pct": -0.9
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 16.4,
+              "max_drawdown_pct": -0.9
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": 26.16,
+              "max_drawdown_pct": -0.9
+            }
+          }
+        },
+        {
+          "state": "bull_fan_flat",
+          "start_date": "2021-01-29",
+          "last_date": "2021-02-26",
+          "start_close": 3128.865,
+          "end_close": 2914.113,
+          "count": 2,
+          "end_date": "2021-02-26",
+          "duration_months": 2,
+          "price_change_pct": -6.86,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -1.2,
+              "max_drawdown_pct": -11.84
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 9.95,
+              "max_drawdown_pct": -11.84
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": -7.03,
+              "max_drawdown_pct": -11.84
+            }
+          }
+        },
+        {
+          "state": "bull_fan_contraction",
+          "start_date": "2021-03-31",
+          "last_date": "2021-05-31",
+          "start_close": 2758.501,
+          "end_close": 3309.069,
+          "count": 3,
+          "end_date": "2021-05-31",
+          "duration_months": 3,
+          "price_change_pct": 19.96,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": 26.05,
+              "max_drawdown_pct": 12.07
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 17.62,
+              "max_drawdown_pct": 12.07
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": -3.59,
+              "max_drawdown_pct": -3.59
+            }
+          }
+        },
+        {
+          "state": "bull_fan_expansion",
+          "start_date": "2021-06-30",
+          "last_date": "2021-07-30",
+          "start_close": 3477.178,
+          "end_close": 3440.182,
+          "count": 2,
+          "end_date": "2021-07-30",
+          "duration_months": 2,
+          "price_change_pct": -1.06,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -6.69,
+              "max_drawdown_pct": -7.57
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": -4.44,
+              "max_drawdown_pct": -7.57
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": -19.17,
+              "max_drawdown_pct": -33.3
+            }
+          }
+        },
+        {
+          "state": "bull_fan_flat",
+          "start_date": "2021-08-31",
+          "last_date": "2021-08-31",
+          "start_close": 3214.117,
+          "end_close": 3214.117,
+          "count": 1,
+          "end_date": "2021-08-31",
+          "duration_months": 1,
+          "price_change_pct": 0.0,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": 8.76,
+              "max_drawdown_pct": 0.95
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": -10.35,
+              "max_drawdown_pct": -10.35
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": -20.03,
+              "max_drawdown_pct": -27.85
+            }
+          }
+        },
+        {
+          "state": "bull_fan_contraction",
+          "start_date": "2021-09-30",
+          "last_date": "2021-12-31",
+          "start_close": 3244.646,
+          "end_close": 3322.673,
+          "count": 4,
+          "end_date": "2021-12-31",
+          "duration_months": 4,
+          "price_change_pct": 2.4,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": 2.4,
+              "max_drawdown_pct": 2.4
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": -18.03,
+              "max_drawdown_pct": -18.03
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": -29.45,
+              "max_drawdown_pct": -29.45
+            }
+          }
+        },
+        {
+          "state": "mixed_transition",
+          "start_date": "2022-01-28",
+          "last_date": "2022-06-30",
+          "start_close": 2908.945,
+          "end_close": 2810.601,
+          "count": 6,
+          "end_date": "2022-06-30",
+          "duration_months": 6,
+          "price_change_pct": -3.38,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -20.28,
+              "max_drawdown_pct": -20.28
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": -8.2,
+              "max_drawdown_pct": -20.28
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": -11.28,
+              "max_drawdown_pct": -22.13
+            }
+          }
+        },
+        {
+          "state": "fan_compression",
+          "start_date": "2022-07-29",
+          "last_date": "2022-08-31",
+          "start_close": 2670.451,
+          "end_close": 2570.415,
+          "count": 2,
+          "end_date": "2022-08-31",
+          "duration_months": 2,
+          "price_change_pct": -3.75,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -15.18,
+              "max_drawdown_pct": -15.18
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": -3.36,
+              "max_drawdown_pct": -15.18
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": -16.24,
+              "max_drawdown_pct": -17.86
+            }
+          }
+        },
+        {
+          "state": "bear_fan_expansion",
+          "start_date": "2022-09-30",
+          "last_date": "2022-11-30",
+          "start_close": 2288.969,
+          "end_close": 2345.313,
+          "count": 3,
+          "end_date": "2022-11-30",
+          "duration_months": 3,
+          "price_change_pct": 2.46,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": 2.53,
+              "max_drawdown_pct": -1.04
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 4.83,
+              "max_drawdown_pct": -1.04
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": -12.45,
+              "max_drawdown_pct": -12.45
+            }
+          }
+        },
+        {
+          "state": "bear_fan_flat",
+          "start_date": "2022-12-30",
+          "last_date": "2022-12-30",
+          "start_close": 2346.767,
+          "end_close": 2346.767,
+          "count": 1,
+          "end_date": "2022-12-30",
+          "duration_months": 1,
+          "price_change_pct": 0.0,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": 2.25,
+              "max_drawdown_pct": 2.25
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": -5.61,
+              "max_drawdown_pct": -6.53
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": -19.41,
+              "max_drawdown_pct": -19.41
+            }
+          }
+        },
+        {
+          "state": "fan_compression",
+          "start_date": "2023-01-31",
+          "last_date": "2023-02-28",
+          "start_close": 2580.839,
+          "end_close": 2429.027,
+          "count": 2,
+          "end_date": "2023-02-28",
+          "duration_months": 2,
+          "price_change_pct": -5.88,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -9.92,
+              "max_drawdown_pct": -9.92
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": -13.34,
+              "max_drawdown_pct": -15.01
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": -39.04,
+              "max_drawdown_pct": -39.04
+            }
+          }
+        },
+        {
+          "state": "bear_fan_contraction",
+          "start_date": "2023-03-31",
+          "last_date": "2023-03-31",
+          "start_close": 2399.502,
+          "end_close": 2399.502,
+          "count": 1,
+          "end_date": "2023-03-31",
+          "duration_months": 1,
+          "price_change_pct": 0.0,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -7.69,
+              "max_drawdown_pct": -8.59
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": -16.49,
+              "max_drawdown_pct": -16.49
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": -24.23,
+              "max_drawdown_pct": -34.43
+            }
+          }
+        },
+        {
+          "state": "bear_fan_expansion",
+          "start_date": "2023-04-28",
+          "last_date": "2024-02-29",
+          "start_close": 2324.715,
+          "end_close": 1807.034,
+          "count": 11,
+          "end_date": "2024-02-29",
+          "duration_months": 11,
+          "price_change_pct": -22.27,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -3.79,
+              "max_drawdown_pct": -5.65
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": -15.33,
+              "max_drawdown_pct": -15.33
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": -20.06,
+              "max_drawdown_pct": -32.32
+            }
+          }
+        },
+        {
+          "state": "bear_fan_flat",
+          "start_date": "2024-03-29",
+          "last_date": "2024-03-29",
+          "start_close": 1818.203,
+          "end_close": 1818.203,
+          "count": 1,
+          "end_date": "2024-03-29",
+          "duration_months": 1,
+          "price_change_pct": 0.0,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -7.41,
+              "max_drawdown_pct": -7.41
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 19.63,
+              "max_drawdown_pct": -13.08
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": 15.7,
+              "max_drawdown_pct": -13.08
+            }
+          }
+        },
+        {
+          "state": "bear_fan_contraction",
+          "start_date": "2024-04-30",
+          "last_date": "2024-05-31",
+          "start_close": 1858.393,
+          "end_close": 1805.109,
+          "count": 2,
+          "end_date": "2024-05-31",
+          "duration_months": 2,
+          "price_change_pct": -2.87,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -9.16,
+              "max_drawdown_pct": -9.41
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 16.47,
+              "max_drawdown_pct": -14.96
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": 4.82,
+              "max_drawdown_pct": -14.96
+            }
+          }
+        },
+        {
+          "state": "bear_fan_flat",
+          "start_date": "2024-06-28",
+          "last_date": "2024-06-28",
+          "start_close": 1683.43,
+          "end_close": 1683.43,
+          "count": 1,
+          "end_date": "2024-06-28",
+          "duration_months": 1,
+          "price_change_pct": 0.0,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": 29.21,
+              "max_drawdown_pct": -6.12
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 27.22,
+              "max_drawdown_pct": -6.12
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": 27.89,
+              "max_drawdown_pct": -6.12
+            }
+          }
+        },
+        {
+          "state": "bear_fan_expansion",
+          "start_date": "2024-07-31",
+          "last_date": "2024-08-30",
+          "start_close": 1688.142,
+          "end_close": 1580.459,
+          "count": 2,
+          "end_date": "2024-08-30",
+          "duration_months": 2,
+          "price_change_pct": -6.38,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": 28.22,
+              "max_drawdown_pct": -6.38
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 22.25,
+              "max_drawdown_pct": -6.38
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": 37.92,
+              "max_drawdown_pct": -6.38
+            }
+          }
+        },
+        {
+          "state": "fan_compression",
+          "start_date": "2024-09-30",
+          "last_date": "2024-10-31",
+          "start_close": 2175.086,
+          "end_close": 2164.462,
+          "count": 2,
+          "end_date": "2024-10-31",
+          "duration_months": 2,
+          "price_change_pct": -0.49,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -1.54,
+              "max_drawdown_pct": -1.54
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": -3.28,
+              "max_drawdown_pct": -5.12
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": 48.88,
+              "max_drawdown_pct": -10.44
+            }
+          }
+        },
+        {
+          "state": "mixed_transition",
+          "start_date": "2024-11-29",
+          "last_date": "2024-11-29",
+          "start_close": 2224.003,
+          "end_close": 2224.003,
+          "count": 1,
+          "end_date": "2024-11-29",
+          "duration_months": 1,
+          "price_change_pct": 0.0,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -2.41,
+              "max_drawdown_pct": -7.2
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": -10.38,
+              "max_drawdown_pct": -12.41
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": 37.26,
+              "max_drawdown_pct": -12.41
+            }
+          }
+        },
+        {
+          "state": "fan_compression",
+          "start_date": "2024-12-31",
+          "last_date": "2025-07-31",
+          "start_close": 2141.596,
+          "end_close": 2328.313,
+          "count": 8,
+          "end_date": "2025-07-31",
+          "duration_months": 8,
+          "price_change_pct": 8.72,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -1.77,
+              "max_drawdown_pct": -3.63
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 0.53,
+              "max_drawdown_pct": -9.04
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": 49.57,
+              "max_drawdown_pct": -9.04
+            }
+          }
+        },
+        {
+          "state": "bull_fan_expansion",
+          "start_date": "2025-08-29",
+          "last_date": "2025-11-28",
+          "start_close": 2890.125,
+          "end_close": 3052.587,
+          "count": 4,
+          "end_date": "2025-11-28",
+          "duration_months": 4,
+          "price_change_pct": 5.62,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": 5.62,
+              "max_drawdown_pct": 5.62
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 14.54,
+              "max_drawdown_pct": 5.62
+            },
+            "12": {
+              "status": "complete",
+              "return_pct": 18.98,
+              "max_drawdown_pct": 5.62
+            }
+          }
+        },
+        {
+          "state": "bull_fan_flat",
+          "start_date": "2025-12-31",
+          "last_date": "2025-12-31",
+          "start_close": 3203.172,
+          "end_close": 3203.172,
+          "count": 1,
+          "end_date": "2025-12-31",
+          "duration_months": 1,
+          "price_change_pct": 0.0,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -0.57,
+              "max_drawdown_pct": -0.57
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": 35.58,
+              "max_drawdown_pct": -0.57
+            },
+            "12": {
+              "status": "pending",
+              "return_pct": null,
+              "max_drawdown_pct": null
+            }
+          }
+        },
+        {
+          "state": "bull_fan_contraction",
+          "start_date": "2026-01-30",
+          "last_date": "2026-04-30",
+          "start_close": 3346.355,
+          "end_close": 3677.15,
+          "count": 4,
+          "end_date": "2026-04-30",
+          "duration_months": 4,
+          "price_change_pct": 9.89,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": 9.89,
+              "max_drawdown_pct": -4.82
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": -0.07,
+              "max_drawdown_pct": -4.82
+            },
+            "12": {
+              "status": "pending",
+              "return_pct": null,
+              "max_drawdown_pct": null
+            }
+          }
+        },
+        {
+          "state": "bull_fan_expansion",
+          "start_date": "2026-05-29",
+          "last_date": "2026-06-30",
+          "start_close": 4037.95,
+          "end_close": 4342.71,
+          "count": 2,
+          "end_date": "2026-06-30",
+          "duration_months": 2,
+          "price_change_pct": 7.55,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -14.84,
+              "max_drawdown_pct": -17.19
+            },
+            "6": {
+              "status": "complete",
+              "return_pct": -37.04,
+              "max_drawdown_pct": -40.23
+            },
+            "12": {
+              "status": "pending",
+              "return_pct": null,
+              "max_drawdown_pct": null
+            }
+          }
+        },
+        {
+          "state": "bull_top_transition",
+          "start_date": "2026-07-31",
+          "last_date": "2026-07-31",
+          "start_close": 3343.96,
+          "end_close": 3343.96,
+          "count": 1,
+          "end_date": "2026-07-31",
+          "duration_months": 1,
+          "price_change_pct": 0.0,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -27.82,
+              "max_drawdown_pct": -27.82
+            },
+            "6": {
+              "status": "pending",
+              "return_pct": null,
+              "max_drawdown_pct": null
+            },
+            "12": {
+              "status": "pending",
+              "return_pct": null,
+              "max_drawdown_pct": null
+            }
+          }
+        },
+        {
+          "state": "mixed_transition",
+          "start_date": "2026-08-31",
+          "last_date": "2026-11-30",
+          "start_close": 3438.68,
+          "end_close": 2542.18,
+          "count": 4,
+          "end_date": "2026-11-30",
+          "duration_months": 4,
+          "price_change_pct": -26.07,
+          "forward_outcomes": {
+            "3": {
+              "status": "complete",
+              "return_pct": -26.07,
+              "max_drawdown_pct": -29.81
+            },
+            "6": {
+              "status": "pending",
+              "return_pct": null,
+              "max_drawdown_pct": null
+            },
+            "12": {
+              "status": "pending",
+              "return_pct": null,
+              "max_drawdown_pct": null
+            }
+          }
+        }
+      ],
+      "state_episode_count": 74,
+      "state_counts": {
+        "bear_bottom_transition": 1,
+        "bear_fan_contraction": 12,
+        "bear_fan_expansion": 38,
+        "bear_fan_flat": 6,
+        "bull_fan_contraction": 21,
+        "bull_fan_expansion": 34,
+        "bull_fan_flat": 11,
+        "bull_top_transition": 3,
+        "fan_compression": 32,
+        "mixed_transition": 40
+      },
+      "method": "每月仅使用当月及之前数据；扇宽分位数采用截至当月的滚动36个月窗口。未来3/6/12个月收益与最大回撤仅为事后结果审计。"
+    },
     "historical_phase_comparison": [
       {
         "cycle_type": "major_bull_candidate",
@@ -111888,12 +116158,14 @@
       "EMA初值采用首月收盘递推；EMA50之前的长期背景字段为空。",
       "熊市中期反弹可能引发短期均线收敛，必须通过历史对照检验误报。",
       "历史阶段标签仅用于事后对照，不参与月线状态生成。",
+      "月线生命周期状态仅使用截至当月的数据；滚动36个月扇宽分位数不读取未来月份。",
+      "生命周期episode的未来3/6/12个月收益和最大回撤是事后结果，未完成观察期标记pending，不提前分类。",
       "研究版不修改策略A、正式六阶段、仓位阈值或cron。"
     ],
     "research_only": true
   },
   "monthly_fan_weekly_gate_audit": {
-    "version": "1.2.7",
+    "version": "1.2.8",
     "method": "把每个因果周线bull_watch/bull_confirmed区间首周，与该日期之前最近一个已完成月线EMA扇状态对齐。严格实验门槛=月线处于bull_fan_contraction/divergence/flat，且月收盘高于EMA50。历史周期标签只用于事后分组，不参与信号生成。",
     "weekly_bull_signal_count": 17,
     "strict_gate_pass_count": 9,
