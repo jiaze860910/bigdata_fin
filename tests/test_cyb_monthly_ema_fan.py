@@ -224,5 +224,20 @@ class MonthlyEmaFanTests(unittest.TestCase):
                          sum(x["state"] == "fan_compression" for x in life["episodes"]))
 
 
+    def test_transition_events_are_causal(self):
+        rows = []
+        value = 1000.0
+        for month in range(1, 100):
+            value *= 0.985 if month < 55 else 1.025
+            rows.append((date(2018 + (month - 1) // 12, (month - 1) % 12 + 1, 28), value))
+        full = monthly_ema_fan_audit(rows, {"cycles": []}, "2026-12-28")
+        prefix = monthly_ema_fan_audit(rows[:72], {"cycles": []}, "2024-12-28")
+        lf, lp = full["lifecycle_audit"], prefix["lifecycle_audit"]
+        self.assertEqual(lf["transition_events"][:len(lp["transition_events"])], lp["transition_events"])
+        for seq in lf["compression_transition_sequences"]:
+            self.assertIn("milestones_within_12m", seq)
+            self.assertIn("forward_12m_status", seq)
+
+
 if __name__ == "__main__":
     unittest.main()
