@@ -78,15 +78,19 @@ def monthly_ema_fan_states(daily_rows, include_latest_partial=False):
             if prior_width_6m and max(prior_width_6m) > 0 else None
         )
         contraction_streak = 0
-        k = i
-        while k >= 1 and rows[k]["fan_width_pct"] < rows[k - 1]["fan_width_pct"]:
-            contraction_streak += 1
-            k -= 1
+        if i >= 1 and fan_width < rows[i - 1]["fan_width_pct"]:
+            contraction_streak = 1
+            k = i - 1
+            while k >= 1 and rows[k]["fan_width_pct"] < rows[k - 1]["fan_width_pct"]:
+                contraction_streak += 1
+                k -= 1
         expansion_streak = 0
-        k = i
-        while k >= 1 and rows[k]["fan_width_pct"] > rows[k - 1]["fan_width_pct"]:
-            expansion_streak += 1
-            k -= 1
+        if i >= 1 and fan_width > rows[i - 1]["fan_width_pct"]:
+            expansion_streak = 1
+            k = i - 1
+            while k >= 1 and rows[k]["fan_width_pct"] > rows[k - 1]["fan_width_pct"]:
+                expansion_streak += 1
+                k -= 1
         price_vs_ema50 = (
             (month["close"] / values[50] - 1) * 100 if i >= 49 else None
         )
