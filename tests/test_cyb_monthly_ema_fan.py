@@ -51,7 +51,7 @@ class MonthlyEmaFanTests(unittest.TestCase):
         )
         self.assertTrue(audit["research_only"])
         self.assertTrue(audit["historical_phase_comparison"][0]["retrospective_label_only"])
-        self.assertEqual(audit["version"], "1.3.2")
+        self.assertEqual(audit["version"], "1.3.3")
 
 
     def test_fan_width_records_sharp_convergence(self):
@@ -280,10 +280,10 @@ class MonthlyEmaFanTests(unittest.TestCase):
         records = [
             {"signal_date":"2020-01-31","retrospective_phase":"major_bull_candidate",
              "fan_width_pct":7.0,"fan_width_vs_6m_high_pct":-35.0,
-             "ema_positive_slope_count":5,"ema_slopes_3m_pct":{"20":0.5},"monthly_fan_state":"bull_fan_contraction"},
+             "ema_positive_slope_count":5,"ema_slopes_3m_pct":{"3":0.4,"5":0.4,"8":0.3,"10":0.2,"12":0.2,"15":0.1,"20":0.5},"monthly_fan_state":"bull_fan_contraction"},
             {"signal_date":"2020-02-28","retrospective_phase":"bear_market_rally",
              "fan_width_pct":16.0,"fan_width_vs_6m_high_pct":-10.0,
-             "ema_positive_slope_count":6,"ema_slopes_3m_pct":{"20":1.2},"monthly_fan_state":"bull_fan_expansion"},
+             "ema_positive_slope_count":6,"ema_slopes_3m_pct":{"3":0.4,"5":0.4,"8":0.3,"10":0.2,"12":0.2,"15":0.1,"20":1.2},"monthly_fan_state":"bull_fan_expansion"},
         ]
         audit = monthly_fan_combined_structure_audit(records)
         self.assertEqual(audit["version"], "1.3.3")
