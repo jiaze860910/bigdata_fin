@@ -1,6 +1,6 @@
 {
   "model": "创业板完整大周期研究版",
-  "version": "1.3.5",
+  "version": "1.3.6",
   "data_start": "2010-06-01",
   "analysis_start": "2013-01-01",
   "data_end": "2026-12-25",
@@ -133271,7 +133271,7 @@
           "linked_to_weekly_confirmation": 5,
           "pending_52w": 0,
           "no_confirmation_within_52w": 3,
-          "median_lead_days": 140,
+          "median_lead_days": 22,
           "events": [
             {
               "path": "v_shape_recovery",
@@ -133302,8 +133302,8 @@
               "months": 3,
               "confirmed_months": 2,
               "max_streak_months": 3,
-              "confirmation_date": "2014-01-10",
-              "lead_days": 316,
+              "confirmation_date": "2013-03-22",
+              "lead_days": 22,
               "followup_status": "linked_to_strict_weekly_confirmation"
             },
             {
@@ -133346,8 +133346,8 @@
               "months": 5,
               "confirmed_months": 4,
               "max_streak_months": 5,
-              "confirmation_date": "2025-02-21",
-              "lead_days": 84,
+              "confirmation_date": "2024-12-20",
+              "lead_days": 21,
               "followup_status": "linked_to_strict_weekly_confirmation"
             },
             {
@@ -133357,8 +133357,8 @@
               "months": 1,
               "confirmed_months": 0,
               "max_streak_months": 1,
-              "confirmation_date": "2026-04-24",
-              "lead_days": 267,
+              "confirmation_date": "2025-09-12",
+              "lead_days": 43,
               "followup_status": "linked_to_strict_weekly_confirmation"
             }
           ]
@@ -133368,7 +133368,7 @@
           "linked_to_weekly_confirmation": 4,
           "pending_52w": 0,
           "no_confirmation_within_52w": 1,
-          "median_lead_days": 84,
+          "median_lead_days": 21.5,
           "events": [
             {
               "path": "slow_base_formation",
@@ -133377,8 +133377,8 @@
               "months": 3,
               "confirmed_months": 2,
               "max_streak_months": 3,
-              "confirmation_date": "2014-01-10",
-              "lead_days": 316,
+              "confirmation_date": "2013-03-22",
+              "lead_days": 22,
               "followup_status": "linked_to_strict_weekly_confirmation"
             },
             {
@@ -133410,8 +133410,8 @@
               "months": 6,
               "confirmed_months": 5,
               "max_streak_months": 6,
-              "confirmation_date": "2025-02-21",
-              "lead_days": 84,
+              "confirmation_date": "2024-12-20",
+              "lead_days": 21,
               "followup_status": "linked_to_strict_weekly_confirmation"
             },
             {
@@ -133421,8 +133421,8 @@
               "months": 1,
               "confirmed_months": 0,
               "max_streak_months": 1,
-              "confirmation_date": "2026-04-24",
-              "lead_days": 267,
+              "confirmation_date": "2025-09-12",
+              "lead_days": 43,
               "followup_status": "linked_to_strict_weekly_confirmation"
             }
           ]
