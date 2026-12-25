@@ -1014,6 +1014,174 @@ def monthly_fan_three_path_stress_audit(monthly_states, weekly_confirmations, we
     }
 
 
+
+
+def monthly_fan_path_attribution_audit(monthly_path_states, weekly_confirmations=None):
+    """Causal, mutually exclusive attribution of bottom-path episodes (research-only).
+
+    Raw path statuses remain untouched. A month is labelled from that month's
+    completed data only. An event is mixed only when V and slow-base are active
+    in the same month; sequential, non-overlapping activations are left
+    unclassified rather than forced into a false exclusive bucket.
+    """
+    from datetime import date as _date
+
+    rows = list(monthly_path_states or [])
+    monthly = []
+    for i, row in enumerate(rows):
+        paths = row.get("paths") or {}
+        v = (paths.get("v_shape_recovery") or {}).get("status") in ("candidate", "confirmed")
+        slow = (paths.get("slow_base_formation") or {}).get("status") in ("candidate", "confirmed")
+        cont_status = (paths.get("bull_continuation") or {}).get("status", "inactive")
+        cont = cont_status in ("watch", "candidate", "confirmed")
+        trailing = rows[max(0, i - 11):i + 1]
+        prior_bear_expansion = sum(
+            1 for x in trailing[:-1]
+            if x.get("state") == "bear_fan_expansion"
+        )
+        if v and slow:
+            attribution = "mixed_v_and_slow_recovery"
+        elif v:
+            attribution = "fast_v_recovery_exclusive"
+        elif slow:
+            attribution = "slow_base_recovery_exclusive"
+        elif cont:
+            attribution = "bull_continuation_context"
+        else:
+            attribution = "unclassified_transition"
+        monthly.append({
+            "date": row["date"], "v_active": v, "slow_active": slow,
+            "continuation_context": cont, "attribution": attribution,
+            "prior_11m_bear_expansion_months": prior_bear_expansion,
+            "raw_v_status": (paths.get("v_shape_recovery") or {}).get("status", "inactive"),
+            "raw_slow_status": (paths.get("slow_base_formation") or {}).get("status", "inactive"),
+            "raw_continuation_status": cont_status,
+        })
+
+    # Build one event for each contiguous union of bottom-path activations.
+    events = []
+    active = None
+    for month in monthly:
+        bottom_active = month["v_active"] or month["slow_active"]
+        if bottom_active:
+            if active is None:
+                active = {
+                    "start_date": month["date"], "end_date": month["date"],
+                    "months": 0, "v_months": 0, "slow_months": 0,
+                    "simultaneous_months": 0, "attribution": None,
+                    "raw_path_months": [],
+                }
+            active["end_date"] = month["date"]
+            active["months"] += 1
+            active["v_months"] += int(month["v_active"])
+            active["slow_months"] += int(month["slow_active"])
+            active["simultaneous_months"] += int(month["v_active"] and month["slow_active"])
+            active["raw_path_months"].append(month["date"])
+        elif active is not None:
+            events.append(active)
+            active = None
+    if active is not None:
+        events.append(active)
+
+    for event in events:
+        if event["simultaneous_months"]:
+            event["attribution"] = "mixed_v_and_slow_recovery"
+        elif event["v_months"] and not event["slow_months"]:
+            event["attribution"] = "fast_v_recovery_exclusive"
+        elif event["slow_months"] and not event["v_months"]:
+            event["attribution"] = "slow_base_recovery_exclusive"
+        else:
+            event["attribution"] = "unclassified_transition"
+        event["event_id"] = event["start_date"]
+        event["weekly_confirmation"] = None
+        event["confirmation_lead_days"] = None
+        event["confirmation_status"] = "pending"
+
+    confirmations = sorted(
+        [x for x in (weekly_confirmations or []) if x.get("date")],
+        key=lambda x: x["date"]
+    )
+    linked_events = set()
+    for confirmation in confirmations:
+        context_date = confirmation.get("monthly_context_date") or confirmation["date"]
+        eligible = [
+            (i, event) for i, event in enumerate(events)
+            if event["start_date"] <= context_date
+            and (_date.fromisoformat(context_date) - _date.fromisoformat(event["end_date"])).days <= 365
+        ]
+        if not eligible:
+            continue
+        idx, event = eligible[-1]
+        if idx in linked_events:
+            continue
+        linked_events.add(idx)
+        event["weekly_confirmation"] = confirmation["date"]
+        event["confirmation_lead_days"] = (
+            _date.fromisoformat(confirmation["date"]) -
+            _date.fromisoformat(event["start_date"])
+        ).days
+        event["confirmation_status"] = "linked"
+
+    counts = {}
+    for key in (
+        "fast_v_recovery_exclusive", "slow_base_recovery_exclusive",
+        "mixed_v_and_slow_recovery", "unclassified_transition"
+    ):
+        group = [x for x in events if x["attribution"] == key]
+        counts[key] = {
+            "events": len(group),
+            "linked_to_weekly_confirmation": sum(x["confirmation_status"] == "linked" for x in group),
+            "pending_confirmation": sum(x["confirmation_status"] == "pending" for x in group),
+            "median_lead_days": (
+                sorted(x["confirmation_lead_days"] for x in group
+                       if x["confirmation_lead_days"] is not None)[
+                    len([x for x in group if x["confirmation_lead_days"] is not None]) // 2
+                ] if any(x["confirmation_lead_days"] is not None for x in group) else None
+            ),
+        }
+
+    dedup_sensitivity = []
+    for window in (91, 182, 273):
+        kept = []
+        last = None
+        for event in events:
+            day = _date.fromisoformat(event["start_date"])
+            if last is None or (day - last).days >= window:
+                kept.append(event)
+                last = day
+        dedup_sensitivity.append({
+            "dedup_days": window, "events": len(kept),
+            "by_attribution": {
+                key: sum(x["attribution"] == key for x in kept)
+                for key in counts
+            },
+        })
+
+    return {
+        "version": "1.3.7",
+        "research_only": True,
+        "monthly_attribution": monthly,
+        "events": events,
+        "event_count": len(events),
+        "attribution_counts": counts,
+        "dedup_sensitivity": dedup_sensitivity,
+        "raw_path_activation_matrix": {
+            "v_only_months": sum(x["v_active"] and not x["slow_active"] for x in monthly),
+            "slow_only_months": sum(x["slow_active"] and not x["v_active"] for x in monthly),
+            "simultaneous_v_slow_months": sum(x["v_active"] and x["slow_active"] for x in monthly),
+            "continuation_context_months": sum(x["continuation_context"] for x in monthly),
+        },
+        "method": "保留原始路径激活；每个完整月仅按当月及此前数据归属。V形与慢底同月激活才归为混合；单一路径激活归为独占；同一事件内先后切换但从未同月重叠则归为未分类，避免强行归属。多头延续只作背景。事件按底部路径激活并集连续区间合并，周线严格确认只链接一次。",
+        "limitations": [
+            "事件归属是研究性分类层，不改变原始路径状态、严格周线确认或正式周期规则。",
+            "混合分类要求同月同时激活；相邻月份先后切换不被误当成独立双重证据。",
+            "关联周线确认只表示时间上的因果先后匹配，不代表确认后上涨成功率或概率。",
+            "去重窗口改变事件数量；小样本下不得将计数解释为准确率。",
+            "不使用历史事后周期标签参与实时归属，不使用未来数据。",
+        ],
+    }
+
+
 def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cycles=None):
     """Three independent causal monthly EMA-fan pathways; research-only.
 
@@ -1208,8 +1376,9 @@ def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cy
     joint_stress = monthly_fan_three_path_stress_audit(
         enriched, weekly_confirmations, weekly_signals,
         as_of_date=(daily_rows[-1][0].isoformat() if daily_rows else None))
+    path_attribution = monthly_fan_path_attribution_audit(enriched, weekly_confirmations)
     return {
-        "version": "1.3.6", "research_only": True,
+        "version": "1.3.7", "research_only": True,
         "latest_completed_month": latest["date"] if latest else None,
         "latest_paths": latest["paths"] if latest else {},
         "monthly_path_states": enriched,
@@ -1217,10 +1386,11 @@ def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cy
         "weekly_signal_path_audit": weekly_signals,
         "strict_weekly_confirmation_path_audit": weekly_confirmations,
         "joint_stress_audit": joint_stress,
+        "path_attribution_audit": path_attribution,
         "dedup_sensitivity": sensitivity,
         "method": "三条路径分别逐完整自然月因果回放：V形恢复不要求先压缩，但EMA20三月斜率超过5%暂缓为后段反弹；慢速底部要求空头背景与扇收敛/压缩后保留12个月观察窗口，EMA20三月斜率0—5%，不要求EMA50转正；多头延续要求EMA50三月斜率为正、价格距EMA50不超过30%，超出仅标记过度延伸且不认作新底部。共同终点为既有严格周线bull_confirmed，并报告月线候选到周线确认的时间差。历史标签只作事后分组。",
         "limitations": ["状态门槛为研究参数，尚未校准或冻结。", "月线样本和周线信号高度相关；去重窗口会改变事件数。",
-            "V形与慢底路径存在共振重叠，不能将同时触发的两条路径重复视为独立证据。",
+            "V形与慢底路径存在共振重叠，不能将同时触发的两条路径重复视为独立证据；V1.3.7新增唯一归属研究层。",
             "多头延续不是底部路径，不参与底部确认链接。", "候选/确认状态不等于真实底部或未来上涨概率。",
             "研究模块不连接策略A、正式六阶段、仓位阈值或cron。"]
     }
