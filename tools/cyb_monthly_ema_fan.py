@@ -303,10 +303,37 @@ def _monthly_fan_lifecycle(rows):
         for event in transition_events:
             if rows[start_index]["date"] <= event["date"] <= rows[end_index - 1]["date"]:
                 for name in event["events"]: milestones.setdefault(name, event["date"])
+        # Persistence checks are evaluated at each month using only current and prior rows.
+        def streak_at(index, predicate, limit=3):
+            n = 0
+            for k in range(index, max(-1, index - limit), -1):
+                if k < 0 or not predicate(rows[k]):
+                    break
+                n += 1
+            return n
+        start_to_confirmation = {}
+        for key, period in (("fast", "5"), ("middle", "10"), ("core", "20"), ("long", "50")):
+            first = next((k for k in range(start_index, end_index)
+                          if (rows[k].get("ema_slopes_3m_pct") or {}).get(period) is not None
+                          and (rows[k].get("ema_slopes_3m_pct") or {}).get(period) > 0), None)
+            start_to_confirmation[key] = {
+                "first_positive_slope_date": rows[first]["date"] if first is not None else None,
+                "positive_slope_streak_at_first": streak_at(first, lambda z: (z.get("ema_slopes_3m_pct") or {}).get(period, 0) > 0) if first is not None else 0,
+            }
         transition_sequences.append({
             "compression_start": episode["start_date"],
             "compression_duration_months": episode["duration_months"],
             "milestones_within_12m": milestones,
+            "first_positive_slope_by_group": start_to_confirmation,
+            "order_fast_middle_core_long": [
+                start_to_confirmation[k]["first_positive_slope_date"] for k in ("fast","middle","core","long")
+            ],
+            "strictly_ordered_turns": all(
+                start_to_confirmation[a]["first_positive_slope_date"] is not None
+                and start_to_confirmation[b]["first_positive_slope_date"] is not None
+                and start_to_confirmation[a]["first_positive_slope_date"] <= start_to_confirmation[b]["first_positive_slope_date"]
+                for a,b in (("fast","middle"),("middle","core"),("core","long"))
+            ),
             "forward_12m_status": episode["forward_outcomes"]["12"]["status"],
             "forward_12m_return_pct": episode["forward_outcomes"]["12"]["return_pct"],
         })
@@ -377,7 +404,7 @@ def monthly_ema_fan_audit(daily_rows, historical_cycles=None, as_of_date=None):
     latest = states[-1] if states else None
     lifecycle = _monthly_fan_lifecycle(states)
     return {
-        "version": "1.3.0",
+        "version": "1.3.1",
         "method": (
             "日线收盘价聚合为完整自然月最后交易日收盘；EMA3/5/8/10/12/15/20构成主均线扇，"
             "EMA50作长期背景；用扇形排序、3个月EMA10斜率和3个月扇形间距变化识别发散/收敛。"
@@ -588,7 +615,7 @@ def monthly_fan_weekly_gate_audit(daily_rows, lifecycle_audit, historical_cycles
             anchors.append(match)
 
     return {
-        "version": "1.3.0",
+        "version": "1.3.1",
         "method": "把每个因果周线bull_watch/bull_confirmed区间首周，与该日期之前最近一个已完成月线EMA扇状态对齐。严格实验门槛=月线处于bull_fan_contraction/divergence/flat，且月收盘高于EMA50。历史周期标签只用于事后分组，不参与信号生成。",
         "weekly_bull_signal_count": len(records),
         "strict_gate_pass_count": sum(x["strict_monthly_gate_pass"] for x in records),
