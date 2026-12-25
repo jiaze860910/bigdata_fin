@@ -1,7 +1,7 @@
 import unittest
 from datetime import date, timedelta
 
-from cyb_event_level_audit import event_level_recovery_audit, bottom_candidate_exit_classification_audit
+from cyb_event_level_audit import event_level_recovery_audit, bottom_candidate_exit_classification_audit, bottom_candidate_exit_robustness_audit
 
 
 class EventLevelRecoveryAuditTests(unittest.TestCase):
@@ -64,7 +64,7 @@ class EventLevelRecoveryAuditTests(unittest.TestCase):
                 }
             })
         audit = bottom_candidate_exit_classification_audit(months, horizons=(2, 3))
-        self.assertEqual(audit["version"], "1.4.4")
+        self.assertEqual(audit["version"], "1.4.5")
         self.assertEqual(audit["candidate_exit_count"], 1)
         self.assertEqual(audit["events"][0]["classification"], "trend_progression")
         self.assertEqual(audit["events"][0]["exit_month"], months[2]["date"])
@@ -75,6 +75,50 @@ class EventLevelRecoveryAuditTests(unittest.TestCase):
                                                    "candidate_start_date": "2020-01-28"}}}]
         audit = bottom_candidate_exit_classification_audit(months)
         self.assertEqual(audit["classification_counts"]["pending"], 1)
+
+
+    def test_exit_classification_window_starts_after_exit_and_is_bounded(self):
+        months = []
+        for i in range(8):
+            months.append({
+                "date": date(2020, i + 1, 28).isoformat(), "close": 100.0 + i,
+                "ema": {"20": 99.0 + i}, "ema20_slope_3m_pct": 1.0,
+                "ema_positive_slope_count": 6, "ema_negative_slope_count": 0,
+                "price_vs_ema50_pct": 2.0,
+                "paths": {
+                    "v_shape_recovery": {"status": "candidate" if i == 0 else "watch",
+                                         "candidate_start_date": "2020-01-28"},
+                    "slow_base_formation": {"status": "inactive"},
+                    "bull_continuation": {"status": "inactive"}
+                }
+            })
+        audit = bottom_candidate_exit_classification_audit(
+            months, horizons=(2,), classification_window_months=3)
+        event = audit["events"][0]
+        self.assertEqual(event["exit_month"], months[1]["date"])
+        self.assertEqual(event["classification_window_months"], 3)
+        self.assertEqual(event["classification"], "trend_progression")
+
+    def test_exit_robustness_grid_reports_sensitivity_not_probability(self):
+        months = []
+        for i in range(8):
+            months.append({
+                "date": date(2020, i + 1, 28).isoformat(), "close": 100.0 + i,
+                "ema": {"20": 99.0 + i}, "ema20_slope_3m_pct": 1.0,
+                "ema_positive_slope_count": 6, "ema_negative_slope_count": 0,
+                "price_vs_ema50_pct": 2.0,
+                "paths": {
+                    "v_shape_recovery": {"status": "candidate" if i == 0 else "watch",
+                                         "candidate_start_date": "2020-01-28"},
+                    "slow_base_formation": {"status": "inactive"},
+                    "bull_continuation": {"status": "inactive"}
+                }
+            })
+        audit = bottom_candidate_exit_robustness_audit(months)
+        self.assertEqual(audit["configuration_count"], 54)
+        self.assertEqual(len(audit["event_stability"]), 1)
+        self.assertIn("dominant_share_pct", audit["event_stability"][0])
+        self.assertIn("not", audit["interpretation"])
 
 
 if __name__ == "__main__":
