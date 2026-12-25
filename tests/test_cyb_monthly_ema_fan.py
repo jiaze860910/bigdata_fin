@@ -1,7 +1,7 @@
 import unittest
 from datetime import date
 
-from cyb_monthly_ema_fan import monthly_closes, monthly_ema_fan_audit, monthly_ema_fan_states, monthly_fan_weekly_gate_audit, monthly_fan_three_path_audit, monthly_fan_three_path_stress_audit
+from cyb_monthly_ema_fan import monthly_closes, monthly_ema_fan_audit, monthly_ema_fan_states, monthly_fan_weekly_gate_audit, monthly_fan_three_path_audit, monthly_fan_three_path_stress_audit, monthly_fan_path_attribution_audit
 
 
 class MonthlyEmaFanTests(unittest.TestCase):
@@ -411,6 +411,86 @@ class MonthlyEmaFanTests(unittest.TestCase):
         self.assertEqual(audit["path_episode_summary"]["slow_base_formation"]["pending_52w"], 1)
         self.assertEqual(audit["major_bull_candidate_not_flagged_by_path"]["bull_continuation"], 1)
         self.assertEqual(audit["weekly_signal_joint_distribution"]["by_active_path_count"]["2"], 1)
+
+
+    def test_path_attribution_is_mutually_exclusive_and_preserves_raw_states(self):
+        def month(day, v="inactive", slow="inactive", cont="inactive"):
+            return {"date": day, "monthly_state": "bear_fan_expansion", "paths": {
+                "v_shape_recovery": {"status": v},
+                "slow_base_formation": {"status": slow},
+                "bull_continuation": {"status": cont},
+            }}
+        rows = [
+            month("2020-01-31", v="candidate"),
+            month("2020-02-29", v="confirmed", slow="candidate"),
+            month("2020-03-31", slow="confirmed"),
+            month("2020-04-30", cont="candidate"),
+            month("2020-05-31"),
+            month("2020-06-30", v="candidate"),
+        ]
+        confirmations = [
+            {"date": "2020-03-20", "monthly_context_date": "2020-02-29"},
+            {"date": "2020-04-20", "monthly_context_date": "2020-03-31"},
+            {"date": "2020-07-20", "monthly_context_date": "2020-06-30"},
+        ]
+        audit = monthly_fan_path_attribution_audit(rows, confirmations)
+        self.assertEqual(audit["version"], "1.3.7")
+        self.assertEqual(audit["event_count"], 3)
+        self.assertEqual([x["attribution"] for x in audit["events"]], [
+            "mixed_v_and_slow_recovery",
+            "fast_v_recovery_exclusive",
+            "fast_v_recovery_exclusive",
+        ])
+        self.assertEqual(audit["attribution_counts"]["mixed_v_and_slow_recovery"]["events"], 1)
+        self.assertEqual(audit["events"][0]["weekly_confirmation"], "2020-03-20")
+        self.assertEqual(audit["events"][1]["weekly_confirmation"], "2020-07-20")
+        self.assertEqual(audit["raw_path_activation_matrix"]["simultaneous_v_slow_months"], 1)
+        self.assertEqual(audit["raw_path_activation_matrix"]["continuation_context_months"], 1)
+        self.assertEqual(audit["monthly_attribution"][1]["raw_v_status"], "confirmed")
+        self.assertTrue(audit["research_only"])
+
+    def test_sequential_nonoverlapping_paths_are_not_forced_into_mixed(self):
+        rows = [
+            {"date": "2021-01-31", "paths": {
+                "v_shape_recovery": {"status": "candidate"},
+                "slow_base_formation": {"status": "inactive"},
+                "bull_continuation": {"status": "inactive"}}},
+            {"date": "2021-02-28", "paths": {
+                "v_shape_recovery": {"status": "inactive"},
+                "slow_base_formation": {"status": "candidate"},
+                "bull_continuation": {"status": "inactive"}}},
+            {"date": "2021-03-31", "paths": {
+                "v_shape_recovery": {"status": "inactive"},
+                "slow_base_formation": {"status": "inactive"},
+                "bull_continuation": {"status": "inactive"}}},
+        ]
+        audit = monthly_fan_path_attribution_audit(rows)
+        self.assertEqual(audit["event_count"], 1)
+        self.assertEqual(audit["events"][0]["attribution"], "unclassified_transition")
+        self.assertEqual(audit["events"][0]["simultaneous_months"], 0)
+
+    def test_path_attribution_is_causal_and_continuation_is_not_a_bottom_event(self):
+        rows = [
+            {"date": "2022-01-31", "paths": {
+                "v_shape_recovery": {"status": "inactive"},
+                "slow_base_formation": {"status": "inactive"},
+                "bull_continuation": {"status": "candidate"}}},
+            {"date": "2022-02-28", "paths": {
+                "v_shape_recovery": {"status": "candidate"},
+                "slow_base_formation": {"status": "inactive"},
+                "bull_continuation": {"status": "inactive"}}},
+            {"date": "2022-03-31", "paths": {
+                "v_shape_recovery": {"status": "inactive"},
+                "slow_base_formation": {"status": "inactive"},
+                "bull_continuation": {"status": "inactive"}}},
+        ]
+        full = monthly_fan_path_attribution_audit(rows)
+        prefix = monthly_fan_path_attribution_audit(rows[:2])
+        self.assertEqual(full["monthly_attribution"][:2], prefix["monthly_attribution"])
+        self.assertEqual(full["event_count"], 1)
+        self.assertEqual(full["monthly_attribution"][0]["attribution"], "bull_continuation_context")
+        self.assertEqual(full["events"][0]["attribution"], "fast_v_recovery_exclusive")
+        self.assertEqual(full["raw_path_activation_matrix"]["continuation_context_months"], 1)
 
 
 if __name__ == "__main__":
