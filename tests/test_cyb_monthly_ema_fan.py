@@ -1,7 +1,7 @@
 import unittest
 from datetime import date
 
-from cyb_monthly_ema_fan import monthly_closes, monthly_ema_fan_audit, monthly_ema_fan_states
+from cyb_monthly_ema_fan import monthly_closes, monthly_ema_fan_audit, monthly_ema_fan_states, monthly_fan_weekly_gate_audit
 
 
 class MonthlyEmaFanTests(unittest.TestCase):
@@ -51,7 +51,7 @@ class MonthlyEmaFanTests(unittest.TestCase):
         )
         self.assertTrue(audit["research_only"])
         self.assertTrue(audit["historical_phase_comparison"][0]["retrospective_label_only"])
-        self.assertEqual(audit["version"], "1.2.4")
+        self.assertEqual(audit["version"], "1.2.5")
 
 
     def test_fan_width_records_sharp_convergence(self):
@@ -66,6 +66,39 @@ class MonthlyEmaFanTests(unittest.TestCase):
         states = monthly_ema_fan_states(rows)
         self.assertTrue(all("fan_width_pct" in x for x in states))
         self.assertTrue(all("fan_convergence_event" in x for x in states))
+
+
+    def test_weekly_gate_uses_latest_completed_month_only(self):
+        rows = []
+        value = 1000.0
+        for month in range(1, 85):
+            value *= 0.98 if month < 48 else 1.03
+            rows.append((date(2020 + (month - 1) // 12, (month - 1) % 12 + 1, 28), value))
+        lifecycle = {"causal_state_machine": {"episodes": [
+            {"state": "bull_watch", "start_date": "2023-01-06", "lifecycle_stage": "early_bull_recovery_watch"},
+            {"state": "bull_confirmed", "start_date": "2023-03-10", "lifecycle_stage": "major_bull_trend"},
+        ]}}
+        audit = monthly_fan_weekly_gate_audit(rows, lifecycle, {"cycles": []})
+        self.assertEqual(audit["weekly_bull_signal_count"], 2)
+        self.assertEqual(audit["signal_records"][0]["monthly_context_date"], "2022-12-28")
+        self.assertTrue(audit["research_only"])
+
+    def test_gate_does_not_use_retrospective_labels_to_generate_signals(self):
+        rows = []
+        value = 1000.0
+        for month in range(1, 85):
+            value *= 1.01
+            rows.append((date(2020 + (month - 1) // 12, (month - 1) % 12 + 1, 28), value))
+        lifecycle = {"causal_state_machine": {"episodes": [
+            {"state": "bull_confirmed", "start_date": "2024-01-05", "lifecycle_stage": "major_bull_trend"}
+        ]}}
+        a = monthly_fan_weekly_gate_audit(rows, lifecycle, {"cycles": []})
+        b = monthly_fan_weekly_gate_audit(rows, lifecycle, {"cycles": [
+            {"cycle_type": "bear_market_rally", "start_trough_date": "2023-12-01", "peak_date": "2024-12-31", "threshold_support_count": 5}
+        ]})
+        self.assertEqual(a["signal_records"][0]["monthly_fan_state"], b["signal_records"][0]["monthly_fan_state"])
+        self.assertEqual(a["signal_records"][0]["strict_gate_pass"], b["signal_records"][0]["strict_gate_pass"])
+        self.assertNotEqual(a["signal_records"][0]["retrospective_phase"], b["signal_records"][0]["retrospective_phase"])
 
 
 if __name__ == "__main__":
