@@ -818,7 +818,14 @@ fetch('data/major_cycle_research.json').then(r=>{if(!r.ok)throw new Error('研�
   const sensHtml=sens.map(x=>'<div class="kv"><span>扇宽≤'+x.max_fan_width_pct+'%</span><b>候选 '+x.bull_watch.pass+'/'+x.bull_watch.signals+'｜确认 '+x.bull_confirmed.pass+'/'+x.bull_confirmed.signals+'</b></div>').join('');
   const structural=(g.structural_sensitivity||[]).filter(x=>x.max_fan_width_pct===10&&x.min_6m_compression_pct===30);
   const structuralHtml=structural.map(x=>'<div class="kv"><span>扇宽≤10%｜半年压缩≥30%｜连续收敛≥'+x.min_contraction_streak_months+'月</span><b>有效候选 '+x.major_bull_candidate.pass+'/'+x.major_bull_candidate.signals+'｜熊市反弹 '+x.bear_market_rally.pass+'/'+x.bear_market_rally.signals+'</b></div>').join('');
-  const expansion=g.forward_expansion_summary||{};
+  const combined=report.monthly_fan_combined_structure_audit||{};
+ const combinedEl=document.getElementById('fanPhaseRows');
+ if(combinedEl){
+  const top=(combined.grid||[]).filter(x=>x.max_fan_width_pct===10&&x.min_6m_compression_pct===30);
+  const rows=top.map(x=>'<div class="kv"><span>扇宽≤10%｜半年压缩≥30%｜正斜率EMA≥'+x.min_positive_ema_slopes+'/7｜EMA20'+(x.require_ema20_positive?'要求转正':'不要求转正')+'</span><b>通过 '+x.pass+'/'+x.signals+'｜暂缓 '+x.blocked+'</b></div>').join('');
+  combinedEl.innerHTML=(combinedEl.innerHTML||'')+'<h4>V1.3.3 月线方向 × 扇宽联合实验</h4><div class="muted">仅使用信号当时最近完整月的数据；未来信息不参与过滤。'+(combined.method||'')+'</div>'+rows;
+ }
+ const expansion=g.forward_expansion_summary||{};
   const expansionHtml=Object.entries(expansion).map(([k,v])=>'<div class="kv"><span>'+k+'｜1/2/3个月内扩张≥20%</span><b>'+v.expansion_20pct_within_1m+'/'+v.expansion_20pct_within_2m+'/'+v.expansion_20pct_within_3m+'</b></div>').join('');
   ge.innerHTML=(ge.innerHTML||'')+'<h4>周线信号 × 月线背景过滤</h4><div class="kv"><span>因果周线候选/确认信号</span><b>'+ (g.weekly_bull_signal_count??'—') +'</b></div><div class="kv"><span>严格月线门槛通过</span><b>'+ (g.strict_gate_pass_count??'—') +'</b></div><div class="kv"><span>暂缓/延迟</span><b>'+ (g.strict_gate_block_or_delay_count??'—') +'</b></div>'+rows+'<h4>关键案例：收敛持续与均线转向</h4>'+detail+'<h4>扇宽阈值敏感性（样本内，不选正式阈值）</h4>'+sensHtml+'<h4>收敛条件联合敏感性（扇宽≤10%、半年压缩≥30%）</h4>'+structuralHtml+'<h4>信号后扇宽重新扩张（仅事后诊断）</h4>'+expansionHtml;
  }
