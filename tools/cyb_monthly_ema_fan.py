@@ -899,9 +899,14 @@ def monthly_fan_three_path_stress_audit(monthly_states, weekly_confirmations, we
                 per_path[key] = {"matched": False, "lead_days": None, "episode_start": None}
             else:
                 lead = (d - _date.fromisoformat(ep["start_date"])).days
-                if ep["start_date"] not in linked_by_path[key]:
+                prior_link = linked_by_path[key].get(ep["start_date"])
+                if prior_link:
+                    per_path[key] = {"matched": False, "duplicate_confirmation": True,
+                                     "first_confirmation_date": prior_link["confirmation_date"],
+                                     "lead_days": None, "episode_start": ep["start_date"]}
+                else:
                     linked_by_path[key][ep["start_date"]] = {"confirmation_date": day, "lead_days": lead}
-                per_path[key] = {"matched": True, "lead_days": lead, "episode_start": ep["start_date"]}
+                    per_path[key] = {"matched": True, "lead_days": lead, "episode_start": ep["start_date"]}
         confirmation_links.append({"confirmation_date": day, "paths": per_path})
 
     as_of = _date.fromisoformat(as_of_date) if as_of_date else (
