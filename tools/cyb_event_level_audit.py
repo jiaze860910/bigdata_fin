@@ -359,45 +359,69 @@ def bottom_candidate_lifecycle_audit(monthly_path_states, weekly_signals,
                 return row["date"]
         return None
 
+    def latest_episode(key, index):
+        starts = []
+        for j in range(index + 1):
+            p = (months[j].get("paths") or {}).get(key) or {}
+            start = p.get("candidate_start_date")
+            if p.get("status") in ("candidate", "confirmed") and start and start not in starts:
+                starts.append(start)
+        if not starts:
+            return None
+        start = max(starts)
+        active_rows = []
+        for j in range(index + 1):
+            p = (months[j].get("paths") or {}).get(key) or {}
+            if p.get("candidate_start_date") == start and p.get("status") in ("candidate", "confirmed"):
+                active_rows.append(j)
+        last_active_index = active_rows[-1]
+        current_path = (months[index].get("paths") or {}).get(key) or {}
+        state_active = (current_path.get("status") in ("candidate", "confirmed") and
+                        current_path.get("candidate_start_date") == start)
+        next_row = months[last_active_index + 1] if last_active_index + 1 < len(months) else None
+        next_status = ((next_row.get("paths") or {}).get(key) or {}).get("status") if next_row else "pending"
+        return {
+            "candidate_start_date": start,
+            "age_months": month_age(start, months[index]["date"]),
+            "current_status": current_path.get("status", "inactive"),
+            "state_active": state_active,
+            "last_active_month": months[last_active_index]["date"],
+            "state_end_status": next_status,
+            "deterioration_2m_date": deterioration_at(index, start, 2),
+            "deterioration_3m_date": deterioration_at(index, start, 3)
+        }
+
     def snapshot(day):
         d = date.fromisoformat(day)
         mi = max((i for i, md in enumerate(month_dates) if md <= d), default=None)
         if mi is None:
             return {"signal_date": day, "monthly_context_date": None,
-                    "paths": {}, "expiry": {}}
+                    "paths": {}, "latest_episodes": {}, "expiry": {}}
         row = months[mi]
         active = {}
+        latest = {}
         for key in path_names:
-            p = (row.get("paths") or {}).get(key) or {}
-            status = p.get("status", "inactive")
-            start = p.get("candidate_start_date")
-            if status in ("candidate", "confirmed") and start:
-                age = month_age(start, row["date"])
-                active[key] = {"status": status, "candidate_start_date": start,
-                               "age_months": age,
-                               "deterioration_2m_date": deterioration_at(mi, start, 2),
-                               "deterioration_3m_date": deterioration_at(mi, start, 3)}
+            episode = latest_episode(key, mi)
+            if episode:
+                latest[key] = episode
+                if episode["state_active"]:
+                    active[key] = episode
         expiry = {}
         for ttl in expiry_months:
-            eligible = {k: v for k, v in active.items() if v["age_months"] <= int(ttl)}
-            pass2 = [k for k, v in eligible.items() if not v["deterioration_2m_date"]]
-            pass3 = [k for k, v in eligible.items() if not v["deterioration_3m_date"]]
+            age_valid = {k: v for k, v in latest.items() if v["age_months"] <= int(ttl)}
+            state_valid = {k: v for k, v in age_valid.items() if v["state_active"]}
+            pass2 = [k for k, v in state_valid.items() if not v["deterioration_2m_date"]]
+            pass3 = [k for k, v in state_valid.items() if not v["deterioration_3m_date"]]
             expiry[str(ttl)] = {
                 "active_path_count": len(active),
-                "age_valid_paths": sorted(eligible),
+                "age_valid_paths": sorted(age_valid),
+                "state_active_paths": sorted(state_valid),
                 "pass_with_2m_invalidation": sorted(pass2),
                 "pass_with_3m_invalidation": sorted(pass3),
                 "pass_2m": bool(pass2), "pass_3m": bool(pass3)
             }
-        ever = []
-        for key in path_names:
-            for j in range(mi + 1):
-                p = (months[j].get("paths") or {}).get(key) or {}
-                if p.get("status") in ("candidate", "confirmed") and p.get("candidate_start_date"):
-                    ever.append({"path": key, "date": months[j]["date"],
-                                 "candidate_start_date": p.get("candidate_start_date")})
         return {"signal_date": day, "monthly_context_date": row["date"],
-                "paths": active, "ever_candidate_seen": bool(ever),
+                "paths": active, "latest_episodes": latest,
                 "expiry": expiry}
 
     signals = sorted([dict(x) for x in (weekly_signals or [])
@@ -417,19 +441,15 @@ def bottom_candidate_lifecycle_audit(monthly_path_states, weekly_signals,
 
     events = []
     for cluster in clusters:
-        first = cluster["first"]
-        last = cluster["last"]
-        early = snapshot(first["date"])
-        confirm = snapshot(last["date"])
+        first, last = cluster["first"], cluster["last"]
         events.append({
             "event_start_date": first["date"], "event_end_date": last["date"],
             "raw_signal_count": len(cluster["signals"]),
             "phase": first.get("phase", "unclassified"),
-            "early_warning_snapshot": early,
-            "latest_signal_snapshot": confirm
+            "early_warning_snapshot": snapshot(first["date"]),
+            "latest_signal_snapshot": snapshot(last["date"])
         })
 
-    # Reconstruct candidate episodes and measure their observed active lifetime.
     episodes = {}
     for i, row in enumerate(months):
         for key in path_names:
@@ -450,8 +470,8 @@ def bottom_candidate_lifecycle_audit(monthly_path_states, weekly_signals,
         next_row = months[last_index + 1] if last_index + 1 < len(months) else None
         episode["next_month_status"] = ((next_row.get("paths") or {}).get(key) or {}).get("status") if next_row else "pending"
         episode["ended_by_state_machine"] = bool(next_row and episode["next_month_status"] not in ("candidate", "confirmed"))
-        episode["deterioration_2m_date"] = deterioration_at(last_index, start, 2)
-        episode["deterioration_3m_date"] = deterioration_at(last_index, start, 3)
+        episode["first_deterioration_2m_date"] = deterioration_at(len(months) - 1, start, 2) if months else None
+        episode["first_deterioration_3m_date"] = deterioration_at(len(months) - 1, start, 3) if months else None
         lifecycle.append(episode)
 
     summary = {}
@@ -459,7 +479,8 @@ def bottom_candidate_lifecycle_audit(monthly_path_states, weekly_signals,
         rows = [e["latest_signal_snapshot"]["expiry"][str(ttl)] for e in events]
         summary[str(ttl)] = {
             "events": len(events),
-            "active_paths": sum(x["active_path_count"] > 0 for x in rows),
+            "historical_episode_paths": sum(bool(x["age_valid_paths"]) for x in rows),
+            "active_paths": sum(bool(x["state_active_paths"]) for x in rows),
             "age_valid": sum(bool(x["age_valid_paths"]) for x in rows),
             "pass_2m_invalidation": sum(x["pass_2m"] for x in rows),
             "pass_3m_invalidation": sum(x["pass_3m"] for x in rows),
@@ -480,12 +501,13 @@ def bottom_candidate_lifecycle_audit(monthly_path_states, weekly_signals,
         "event_count": len(events), "events": events,
         "expiry_sensitivity": summary, "candidate_lifecycle": lifecycle,
         "diagnostic_cases": diagnostics,
-        "method": "候选有效性仅查看信号日之前最近一个已完成自然月。路径当前状态必须为candidate/confirmed且candidate_start_date存在；随后分别测试3/6/9/12/18个月年龄上限，以及连续2/3个完整月同时满足EMA负斜率数≥5、EMA20三月斜率<0、价格低于EMA50的结构恶化失效条件。每个91天事件簇同时展示最早预警与最后信号时点，避免把候选出现前的预警误作候选已成立。历史候选生命周期按路径状态重建。事后周期标签只作分组。",
+        "method": "候选生命周期先追踪每条路径最近一次candidate/confirmed启动日期；只使用信号日前最近一个已完成自然月。有效条件要求该候选仍处于candidate/confirmed、年龄未超过3/6/9/12/18个月，并且没有连续2/3个完整月同时出现EMA负斜率数≥5、EMA20三月斜率<0、价格低于EMA50。另行记录路径状态机何时转为watch/inactive，以区分自然过期/阶段推进与结构性恶化。每个91天事件簇分别展示最早预警和最后信号时点。事后标签不参与信号生成。",
         "limitations": [
             "有效期窗口和结构恶化组合均为敏感性实验，不是冻结门槛。",
-            "候选路径状态由既有研究状态机产生；其失效不等于大级别牛市必然结束。",
-            "结构恶化需要EMA50价格偏离数据可用；历史早期缺失时不把缺失当作恶化或通过证据。",
+            "候选状态机转为watch可能代表阶段推进或条件消失，不等同于熊市确认。",
+            "结构恶化要求EMA50价格偏离数据可用；缺失不视为恶化或通过证据。",
             "样本量小、事件聚类相关；计数不是准确率、成功率或概率。",
             "不修改正式策略A、正式六阶段、仓位阈值或cron。"
         ]
     }
+
