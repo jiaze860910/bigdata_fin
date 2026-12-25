@@ -1,6 +1,6 @@
 {
   "model": "创业板完整大周期研究版",
-  "version": "1.3.9",
+  "version": "1.4.0",
   "data_start": "2010-06-01",
   "analysis_start": "2013-01-01",
   "data_end": "2026-12-25",
@@ -125494,7 +125494,7 @@
     "research_only": true
   },
   "monthly_fan_three_path_audit": {
-    "version": "1.3.9",
+    "version": "1.4.0",
     "research_only": true,
     "latest_completed_month": "2026-11-30",
     "latest_paths": {
@@ -137957,6 +137957,261 @@
         "研究结果不接入策略A、正式六阶段、仓位阈值或cron。"
       ]
     },
+    "joint_error_audit": {
+      "version": "1.4.0",
+      "research_only": true,
+      "path_candidate_onset_audit": {
+        "v_shape_recovery": {
+          "candidate_onsets": 6,
+          "by_retrospective_phase": {
+            "major_bull_candidate": 6,
+            "bear_market_rally": 0,
+            "unresolved": 0
+          },
+          "cases": [
+            {
+              "date": "2013-02-28",
+              "phase": "major_bull_candidate",
+              "status": "candidate",
+              "other_paths": {
+                "slow_base_formation": "candidate",
+                "bull_continuation": "inactive"
+              },
+              "phase_label": "事后大级别上涨候选区间"
+            },
+            {
+              "date": "2014-05-30",
+              "phase": "major_bull_candidate",
+              "status": "candidate",
+              "other_paths": {
+                "slow_base_formation": "inactive",
+                "bull_continuation": "inactive"
+              },
+              "phase_label": "事后大级别上涨候选区间"
+            },
+            {
+              "date": "2019-04-30",
+              "phase": "major_bull_candidate",
+              "status": "candidate",
+              "other_paths": {
+                "slow_base_formation": "candidate",
+                "bull_continuation": "inactive"
+              },
+              "phase_label": "事后大级别上涨候选区间"
+            },
+            {
+              "date": "2019-09-30",
+              "phase": "major_bull_candidate",
+              "status": "candidate",
+              "other_paths": {
+                "slow_base_formation": "candidate",
+                "bull_continuation": "inactive"
+              },
+              "phase_label": "事后大级别上涨候选区间"
+            },
+            {
+              "date": "2024-11-29",
+              "phase": "major_bull_candidate",
+              "status": "candidate",
+              "other_paths": {
+                "slow_base_formation": "candidate",
+                "bull_continuation": "inactive"
+              },
+              "phase_label": "事后大级别上涨候选区间"
+            },
+            {
+              "date": "2025-07-31",
+              "phase": "major_bull_candidate",
+              "status": "candidate",
+              "other_paths": {
+                "slow_base_formation": "candidate",
+                "bull_continuation": "inactive"
+              },
+              "phase_label": "事后大级别上涨候选区间"
+            }
+          ]
+        },
+        "slow_base_formation": {
+          "candidate_onsets": 5,
+          "by_retrospective_phase": {
+            "major_bull_candidate": 5,
+            "bear_market_rally": 0,
+            "unresolved": 0
+          },
+          "cases": [
+            {
+              "date": "2013-02-28",
+              "phase": "major_bull_candidate",
+              "status": "candidate",
+              "other_paths": {
+                "v_shape_recovery": "candidate",
+                "bull_continuation": "inactive"
+              },
+              "phase_label": "事后大级别上涨候选区间"
+            },
+            {
+              "date": "2019-04-30",
+              "phase": "major_bull_candidate",
+              "status": "candidate",
+              "other_paths": {
+                "v_shape_recovery": "candidate",
+                "bull_continuation": "inactive"
+              },
+              "phase_label": "事后大级别上涨候选区间"
+            },
+            {
+              "date": "2019-09-30",
+              "phase": "major_bull_candidate",
+              "status": "candidate",
+              "other_paths": {
+                "v_shape_recovery": "candidate",
+                "bull_continuation": "inactive"
+              },
+              "phase_label": "事后大级别上涨候选区间"
+            },
+            {
+              "date": "2024-11-29",
+              "phase": "major_bull_candidate",
+              "status": "candidate",
+              "other_paths": {
+                "v_shape_recovery": "candidate",
+                "bull_continuation": "inactive"
+              },
+              "phase_label": "事后大级别上涨候选区间"
+            },
+            {
+              "date": "2025-07-31",
+              "phase": "major_bull_candidate",
+              "status": "candidate",
+              "other_paths": {
+                "v_shape_recovery": "candidate",
+                "bull_continuation": "inactive"
+              },
+              "phase_label": "事后大级别上涨候选区间"
+            }
+          ]
+        },
+        "bull_continuation": {
+          "candidate_onsets": 2,
+          "by_retrospective_phase": {
+            "major_bull_candidate": 2,
+            "bear_market_rally": 0,
+            "unresolved": 0
+          },
+          "cases": [
+            {
+              "date": "2020-01-23",
+              "phase": "major_bull_candidate",
+              "status": "candidate",
+              "other_paths": {
+                "v_shape_recovery": "confirmed",
+                "slow_base_formation": "confirmed"
+              },
+              "phase_label": "事后大级别上涨候选区间"
+            },
+            {
+              "date": "2020-05-29",
+              "phase": "major_bull_candidate",
+              "status": "candidate",
+              "other_paths": {
+                "v_shape_recovery": "watch",
+                "slow_base_formation": "inactive"
+              },
+              "phase_label": "事后大级别上涨候选区间"
+            }
+          ]
+        }
+      },
+      "bottom_path_union_candidate_onsets": 6,
+      "major_bull_trough_coverage": {
+        "cycle_count": 3,
+        "cycles": [
+          {
+            "cycle_start_trough": "2012-11-30",
+            "cycle_peak": "2015-06-12",
+            "bottom_path_onset_within_3m": true,
+            "matched_onsets_within_3m": [
+              "2013-02-28"
+            ],
+            "bottom_path_onset_within_6m": true,
+            "matched_onsets_within_6m": [
+              "2013-02-28"
+            ],
+            "bottom_path_onset_within_12m": true,
+            "matched_onsets_within_12m": [
+              "2013-02-28"
+            ]
+          },
+          {
+            "cycle_start_trough": "2019-01-04",
+            "cycle_peak": "2021-08-06",
+            "bottom_path_onset_within_3m": false,
+            "matched_onsets_within_3m": [],
+            "bottom_path_onset_within_6m": true,
+            "matched_onsets_within_6m": [
+              "2019-04-30"
+            ],
+            "bottom_path_onset_within_12m": true,
+            "matched_onsets_within_12m": [
+              "2019-04-30",
+              "2019-09-30"
+            ]
+          },
+          {
+            "cycle_start_trough": "2024-09-13",
+            "cycle_peak": "2026-06-18",
+            "bottom_path_onset_within_3m": true,
+            "matched_onsets_within_3m": [
+              "2024-11-29"
+            ],
+            "bottom_path_onset_within_6m": true,
+            "matched_onsets_within_6m": [
+              "2024-11-29"
+            ],
+            "bottom_path_onset_within_12m": true,
+            "matched_onsets_within_12m": [
+              "2024-11-29",
+              "2025-07-31"
+            ]
+          }
+        ],
+        "within_3m": 2,
+        "within_6m": 3,
+        "within_12m": 3
+      },
+      "weekly_signal_bottom_path_coverage": {
+        "total_signals": 17,
+        "by_retrospective_phase": {
+          "major_bull_candidate": {
+            "weekly_signals": 12,
+            "covered_by_any_bottom_path": 5,
+            "not_covered_by_bottom_paths": 7,
+            "continuation_active": 6
+          },
+          "bear_market_rally": {
+            "weekly_signals": 3,
+            "covered_by_any_bottom_path": 0,
+            "not_covered_by_bottom_paths": 3,
+            "continuation_active": 1
+          },
+          "unclassified": {
+            "weekly_signals": 2,
+            "covered_by_any_bottom_path": 0,
+            "not_covered_by_bottom_paths": 2,
+            "continuation_active": 1
+          }
+        },
+        "uncovered_major_bull_signals": 7
+      },
+      "method": "先独立生成每条月线候选启动日期，再事后附加多数阈值周期标签；候选落入熊市反弹区间作为潜在误报压力，落入未分类区间保持未知。以事后大级别上涨候选谷底为参照，统计3/6/12个月内是否出现V形或慢底候选；另统计因果周线bull_watch/bull_confirmed信号当月是否被任一底部路径覆盖。多头延续单列，不算底部覆盖。",
+      "limitations": [
+        "历史周期标签由事后拐点和阈值共识重建，仅用于结果分组；不参与任何路径触发。",
+        "熊市反弹区间候选是潜在误报压力，不等于确定误报；未分类事件不能强行判定。",
+        "谷底覆盖窗口是历史事后检验，不代表实时识别时可提前知道谷底日期。",
+        "周线信号快照高度相关，数量不是独立样本、准确率或概率。",
+        "不据此调整原始路径参数；不接入策略A、正式六阶段、仓位阈值或cron。"
+      ]
+    },
     "dedup_sensitivity": [
       {
         "dedup_days": 91,
@@ -138107,7 +138362,7 @@
     "limitations": [
       "状态门槛为研究参数，尚未校准或冻结。",
       "月线样本和周线信号高度相关；去重窗口会改变事件数。",
-      "V形与慢底路径存在共振重叠，不能将同时触发的两条路径重复视为独立证据；V1.3.7新增唯一归属研究层；V1.3.8新增候选触发前结构指纹比较；V1.3.9新增V形候选前置熊市/牛市背景归类审计。",
+      "V形与慢底路径存在共振重叠，不能将同时触发的两条路径重复视为独立证据；V1.3.7新增唯一归属研究层；V1.3.8新增候选触发前结构指纹比较；V1.3.9新增V形候选前置熊市/牛市背景归类审计；V1.4.0新增三路径误报压力与漏报覆盖联合验收。",
       "多头延续不是底部路径，不参与底部确认链接。",
       "候选/确认状态不等于真实底部或未来上涨概率。",
       "研究模块不连接策略A、正式六阶段、仓位阈值或cron。"
