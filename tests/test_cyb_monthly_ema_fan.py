@@ -97,7 +97,7 @@ class MonthlyEmaFanTests(unittest.TestCase):
             {"cycle_type": "bear_market_rally", "start_trough_date": "2023-12-01", "peak_date": "2024-12-31", "threshold_support_count": 5}
         ]})
         self.assertEqual(a["signal_records"][0]["monthly_fan_state"], b["signal_records"][0]["monthly_fan_state"])
-        self.assertEqual(a["signal_records"][0]["strict_gate_pass"], b["signal_records"][0]["strict_gate_pass"])
+        self.assertEqual(a["signal_records"][0]["strict_monthly_gate_pass"], b["signal_records"][0]["strict_monthly_gate_pass"])
         self.assertNotEqual(a["signal_records"][0]["retrospective_phase"], b["signal_records"][0]["retrospective_phase"])
 
 
