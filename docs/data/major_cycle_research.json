@@ -174771,32 +174771,9 @@
     "dedup_sensitivity": {
       "13": {
         "window_weeks": 13,
+        "retained_events": 6,
+        "removed_as_nearby_duplicates": 2,
         "retained_rule_events": 2,
-        "removed_as_nearby_duplicates": 0,
-        "rule_cohort": {
-          "events": 2,
-          "complete_52w": 2,
-          "positive_return_events": 2,
-          "median_return_52w_pct": 45.48,
-          "median_mae_52w_pct": -1.62
-        },
-        "non_rule_cohort": {
-          "events": 5,
-          "complete_52w": 5,
-          "positive_return_events": 2,
-          "median_return_52w_pct": -1.71,
-          "median_mae_52w_pct": -15.21
-        },
-        "retained_event_dates": [
-          "2019-09-30",
-          "2020-11-13"
-        ],
-        "method": "只按确认日期贪心去重，保留每簇最早事件；不按未来收益挑选。"
-      },
-      "26": {
-        "window_weeks": 26,
-        "retained_rule_events": 2,
-        "removed_as_nearby_duplicates": 0,
         "rule_cohort": {
           "events": 2,
           "complete_52w": 2,
@@ -174808,19 +174785,24 @@
           "events": 4,
           "complete_52w": 4,
           "positive_return_events": 2,
-          "median_return_52w_pct": 4.97,
-          "median_mae_52w_pct": -14.3
+          "median_return_52w_pct": -6.14,
+          "median_mae_52w_pct": -21.96
         },
         "retained_event_dates": [
           "2019-09-30",
-          "2020-11-13"
+          "2020-11-13",
+          "2021-05-28",
+          "2021-11-12",
+          "2024-12-20",
+          "2025-09-12"
         ],
-        "method": "只按确认日期贪心去重，保留每簇最早事件；不按未来收益挑选。"
+        "method": "先对全体事件按确认日期贪心去重，再划分规则/对照组；保留每簇最早事件，不按未来收益挑选。"
       },
-      "39": {
-        "window_weeks": 39,
+      "26": {
+        "window_weeks": 26,
+        "retained_events": 5,
+        "removed_as_nearby_duplicates": 3,
         "retained_rule_events": 2,
-        "removed_as_nearby_duplicates": 0,
         "rule_cohort": {
           "events": 2,
           "complete_52w": 2,
@@ -174831,15 +174813,45 @@
         "non_rule_cohort": {
           "events": 3,
           "complete_52w": 3,
-          "positive_return_events": 1,
-          "median_return_52w_pct": -1.71,
-          "median_mae_52w_pct": -15.21
+          "positive_return_events": 2,
+          "median_return_52w_pct": 11.66,
+          "median_mae_52w_pct": -13.38
         },
         "retained_event_dates": [
           "2019-09-30",
-          "2020-11-13"
+          "2020-11-13",
+          "2021-05-28",
+          "2024-12-20",
+          "2025-09-12"
         ],
-        "method": "只按确认日期贪心去重，保留每簇最早事件；不按未来收益挑选。"
+        "method": "先对全体事件按确认日期贪心去重，再划分规则/对照组；保留每簇最早事件，不按未来收益挑选。"
+      },
+      "39": {
+        "window_weeks": 39,
+        "retained_events": 4,
+        "removed_as_nearby_duplicates": 4,
+        "retained_rule_events": 2,
+        "rule_cohort": {
+          "events": 2,
+          "complete_52w": 2,
+          "positive_return_events": 2,
+          "median_return_52w_pct": 45.48,
+          "median_mae_52w_pct": -1.62
+        },
+        "non_rule_cohort": {
+          "events": 2,
+          "complete_52w": 2,
+          "positive_return_events": 1,
+          "median_return_52w_pct": 4.31,
+          "median_mae_52w_pct": -23.96
+        },
+        "retained_event_dates": [
+          "2019-09-30",
+          "2020-11-13",
+          "2021-11-12",
+          "2024-12-20"
+        ],
+        "method": "先对全体事件按确认日期贪心去重，再划分规则/对照组；保留每簇最早事件，不按未来收益挑选。"
       }
     },
     "chronological_leave_one_cycle_out": {
