@@ -133660,13 +133660,17 @@
           "confirmation_date": "2014-01-10",
           "paths": {
             "v_shape_recovery": {
-              "matched": true,
-              "lead_days": 316,
+              "matched": false,
+              "duplicate_confirmation": true,
+              "first_confirmation_date": "2013-03-22",
+              "lead_days": null,
               "episode_start": "2013-02-28"
             },
             "slow_base_formation": {
-              "matched": true,
-              "lead_days": 316,
+              "matched": false,
+              "duplicate_confirmation": true,
+              "first_confirmation_date": "2013-03-22",
+              "lead_days": null,
               "episode_start": "2013-02-28"
             },
             "bull_continuation": {
@@ -133786,13 +133790,17 @@
           "confirmation_date": "2025-02-21",
           "paths": {
             "v_shape_recovery": {
-              "matched": true,
-              "lead_days": 84,
+              "matched": false,
+              "duplicate_confirmation": true,
+              "first_confirmation_date": "2024-12-20",
+              "lead_days": null,
               "episode_start": "2024-11-29"
             },
             "slow_base_formation": {
-              "matched": true,
-              "lead_days": 84,
+              "matched": false,
+              "duplicate_confirmation": true,
+              "first_confirmation_date": "2024-12-20",
+              "lead_days": null,
               "episode_start": "2024-11-29"
             },
             "bull_continuation": {
@@ -133828,13 +133836,17 @@
           "confirmation_date": "2026-04-24",
           "paths": {
             "v_shape_recovery": {
-              "matched": true,
-              "lead_days": 267,
+              "matched": false,
+              "duplicate_confirmation": true,
+              "first_confirmation_date": "2025-09-12",
+              "lead_days": null,
               "episode_start": "2025-07-31"
             },
             "slow_base_formation": {
-              "matched": true,
-              "lead_days": 267,
+              "matched": false,
+              "duplicate_confirmation": true,
+              "first_confirmation_date": "2025-09-12",
+              "lead_days": null,
               "episode_start": "2025-07-31"
             },
             "bull_continuation": {
