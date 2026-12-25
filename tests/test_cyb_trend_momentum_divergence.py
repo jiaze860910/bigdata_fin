@@ -65,6 +65,25 @@ class TrendMomentumDivergenceTests(unittest.TestCase):
                             and date.fromisoformat(y["confirmation_date"])+timedelta(weeks=52)<=test]
                 self.assertTrue(candidates)
 
+    def test_global_dedup_happens_before_rule_control_split(self):
+        rows=[]
+        specs=[
+            ("2017-01-01","a",1.0,2.0,1.0,10.0),
+            ("2017-02-01","a",1.2,2.0,1.0,10.0),
+            ("2017-03-01","a",1.4,2.0,1.0,10.0),
+            ("2018-04-01","b",5.0,1.0,3.0,20.0),
+            ("2018-05-01","b",6.0,4.0,2.0,-20.0),
+        ]
+        for d,cycle,slope,cur,prev,ret in specs:
+            rows.append({"confirmation_date":d,"cycle_anchor_retrospective_group_only":cycle,
+              "weekly_features":{"ma40_4w_slope_pct":slope,"current_4w_return_pct":cur,"previous_4w_return_pct":prev},
+              "outcome":{"complete":True,"return_52w_pct":ret,"mae_52w_pct":-5.0}})
+        r=trend_momentum_divergence_audit({"events":rows},min_matured_training_events=3)
+        x=r["dedup_sensitivity"]["13"]
+        self.assertEqual(x["retained_events"],1)
+        self.assertEqual(x["removed_as_nearby_duplicates"],1)
+        self.assertEqual(x["retained_rule_events"]+x["non_rule_cohort"]["events"],x["retained_events"])
+        self.assertEqual(x["retained_event_dates"],["2018-04-01"])
     def test_no_future_data_used_for_features_or_thresholds(self):
         r=trend_momentum_divergence_audit(fixture(),min_matured_training_events=1)
         self.assertFalse(r["uses_future_data_for_features"])
