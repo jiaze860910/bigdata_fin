@@ -994,11 +994,10 @@ def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cy
         if month:
             path_details = {}
             for key, value in month["paths"].items():
-                prior_candidates = [m["paths"][key].get("candidate_start_date")
-                    for m in enriched if m["date"] <= day and
-                    m["paths"][key].get("candidate_start_date")]
-                start = prior_candidates[-1] if prior_candidates else None
-                if start and (_date.fromisoformat(day) - _date.fromisoformat(start)).days > 365:
+                # Only an active candidate/confirmed state is linked to this
+                # weekly confirmation; do not carry stale, completed episodes forward.
+                start = value.get("candidate_start_date")
+                if value["status"] not in ("candidate", "confirmed"):
                     start = None
                 path_details[key] = {"status": value["status"], "candidate_start_date": start,
                     "lead_days_to_weekly_confirmation": (
