@@ -126363,10 +126363,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "candidate",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 1,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -126395,10 +126395,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 2,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -126427,10 +126427,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 3,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -126459,10 +126459,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 4,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -126491,10 +126491,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 5,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -126523,10 +126523,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 6,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -126555,10 +126555,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 7,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -126587,10 +126587,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 8,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -126619,10 +126619,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 9,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -126651,10 +126651,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 10,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -126683,10 +126683,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 11,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -127419,10 +127419,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "candidate",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 1,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -127451,10 +127451,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 2,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -127483,10 +127483,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 3,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -128731,10 +128731,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "candidate",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 1,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -128763,10 +128763,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 2,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -128891,10 +128891,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "candidate",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 1,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -128923,10 +128923,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 2,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -128955,10 +128955,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 3,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -128987,10 +128987,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 4,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -129019,10 +129019,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 5,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -129051,10 +129051,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 6,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -129083,10 +129083,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 7,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -129115,10 +129115,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 8,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -129147,10 +129147,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 9,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -129179,10 +129179,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 10,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -130875,10 +130875,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "candidate",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 1,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -130907,10 +130907,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 2,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -130939,10 +130939,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 3,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -130971,10 +130971,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 4,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -131003,10 +131003,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 5,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -131035,10 +131035,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 6,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -131131,10 +131131,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "candidate",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 1,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -131163,10 +131163,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 2,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -131195,10 +131195,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 3,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -131227,10 +131227,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 4,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -131259,10 +131259,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 5,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -131291,10 +131291,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 6,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -131323,10 +131323,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 7,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -131355,10 +131355,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 8,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -131387,10 +131387,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 9,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -131419,10 +131419,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 10,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -131451,10 +131451,10 @@
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"
           },
           "slow_base_formation": {
-            "status": "inactive",
+            "status": "confirmed",
             "watch": false,
-            "candidate": false,
-            "streak_months": 0,
+            "candidate": true,
+            "streak_months": 11,
             "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"
           },
           "bull_continuation": {
@@ -131679,7 +131679,7 @@
         "monthly_context_date": "2013-02-28",
         "path_status": {
           "v_shape_recovery": "candidate",
-          "slow_base_formation": "inactive",
+          "slow_base_formation": "candidate",
           "bull_continuation": "inactive"
         }
       },
@@ -131690,7 +131690,7 @@
         "monthly_context_date": "2013-12-31",
         "path_status": {
           "v_shape_recovery": "confirmed",
-          "slow_base_formation": "inactive",
+          "slow_base_formation": "confirmed",
           "bull_continuation": "watch"
         }
       },
@@ -131719,18 +131719,18 @@
       {
         "date": "2015-12-31",
         "state": "bull_watch",
-        "phase": "unclassified",
+        "phase": "bear_market_rally",
         "monthly_context_date": "2015-12-31",
         "path_status": {
           "v_shape_recovery": "confirmed",
-          "slow_base_formation": "inactive",
+          "slow_base_formation": "confirmed",
           "bull_continuation": "candidate"
         }
       },
       {
         "date": "2016-07-08",
         "state": "bull_watch",
-        "phase": "unclassified",
+        "phase": "bear_market_rally",
         "monthly_context_date": "2016-06-30",
         "path_status": {
           "v_shape_recovery": "watch",
@@ -131741,7 +131741,7 @@
       {
         "date": "2018-05-04",
         "state": "bull_watch",
-        "phase": "unclassified",
+        "phase": "bear_market_rally",
         "monthly_context_date": "2018-04-27",
         "path_status": {
           "v_shape_recovery": "watch",
@@ -131756,7 +131756,7 @@
         "monthly_context_date": "2019-09-30",
         "path_status": {
           "v_shape_recovery": "candidate",
-          "slow_base_formation": "inactive",
+          "slow_base_formation": "candidate",
           "bull_continuation": "inactive"
         }
       },
@@ -131800,7 +131800,7 @@
         "monthly_context_date": "2024-11-29",
         "path_status": {
           "v_shape_recovery": "candidate",
-          "slow_base_formation": "inactive",
+          "slow_base_formation": "candidate",
           "bull_continuation": "inactive"
         }
       },
@@ -131811,7 +131811,7 @@
         "monthly_context_date": "2025-01-27",
         "path_status": {
           "v_shape_recovery": "confirmed",
-          "slow_base_formation": "inactive",
+          "slow_base_formation": "confirmed",
           "bull_continuation": "inactive"
         }
       },
@@ -131822,7 +131822,7 @@
         "monthly_context_date": "2025-07-31",
         "path_status": {
           "v_shape_recovery": "candidate",
-          "slow_base_formation": "inactive",
+          "slow_base_formation": "candidate",
           "bull_continuation": "inactive"
         }
       },
@@ -131833,7 +131833,7 @@
         "monthly_context_date": "2025-08-29",
         "path_status": {
           "v_shape_recovery": "confirmed",
-          "slow_base_formation": "inactive",
+          "slow_base_formation": "confirmed",
           "bull_continuation": "candidate"
         }
       },
@@ -131844,7 +131844,7 @@
         "monthly_context_date": "2026-03-31",
         "path_status": {
           "v_shape_recovery": "confirmed",
-          "slow_base_formation": "inactive",
+          "slow_base_formation": "confirmed",
           "bull_continuation": "watch"
         }
       }
@@ -131856,7 +131856,7 @@
         "phase": "major_bull_candidate",
         "path_status": {
           "v_shape_recovery": "candidate",
-          "slow_base_formation": "inactive",
+          "slow_base_formation": "candidate",
           "bull_continuation": "inactive"
         }
       },
@@ -131866,7 +131866,7 @@
         "phase": "major_bull_candidate",
         "path_status": {
           "v_shape_recovery": "confirmed",
-          "slow_base_formation": "inactive",
+          "slow_base_formation": "confirmed",
           "bull_continuation": "watch"
         }
       },
@@ -131886,7 +131886,7 @@
         "phase": "major_bull_candidate",
         "path_status": {
           "v_shape_recovery": "candidate",
-          "slow_base_formation": "inactive",
+          "slow_base_formation": "candidate",
           "bull_continuation": "inactive"
         }
       },
@@ -131916,7 +131916,7 @@
         "phase": "major_bull_candidate",
         "path_status": {
           "v_shape_recovery": "candidate",
-          "slow_base_formation": "inactive",
+          "slow_base_formation": "candidate",
           "bull_continuation": "inactive"
         }
       },
@@ -131926,7 +131926,7 @@
         "phase": "major_bull_candidate",
         "path_status": {
           "v_shape_recovery": "confirmed",
-          "slow_base_formation": "inactive",
+          "slow_base_formation": "confirmed",
           "bull_continuation": "inactive"
         }
       },
@@ -131936,7 +131936,7 @@
         "phase": "major_bull_candidate",
         "path_status": {
           "v_shape_recovery": "confirmed",
-          "slow_base_formation": "inactive",
+          "slow_base_formation": "confirmed",
           "bull_continuation": "candidate"
         }
       },
@@ -131946,7 +131946,7 @@
         "phase": "major_bull_candidate",
         "path_status": {
           "v_shape_recovery": "confirmed",
-          "slow_base_formation": "inactive",
+          "slow_base_formation": "confirmed",
           "bull_continuation": "watch"
         }
       }
@@ -131962,25 +131962,25 @@
               "candidate_or_confirmed": 7
             },
             "bear_market_rally": {
-              "events": 0,
-              "candidate_or_confirmed": 0
+              "events": 3,
+              "candidate_or_confirmed": 1
             },
             "unclassified": {
-              "events": 5,
-              "candidate_or_confirmed": 2
+              "events": 2,
+              "candidate_or_confirmed": 1
             }
           },
           "slow_base_formation": {
             "major_bull_candidate": {
               "events": 8,
-              "candidate_or_confirmed": 0
+              "candidate_or_confirmed": 5
             },
             "bear_market_rally": {
-              "events": 0,
-              "candidate_or_confirmed": 0
+              "events": 3,
+              "candidate_or_confirmed": 1
             },
             "unclassified": {
-              "events": 5,
+              "events": 2,
               "candidate_or_confirmed": 0
             }
           },
@@ -131990,12 +131990,12 @@
               "candidate_or_confirmed": 0
             },
             "bear_market_rally": {
-              "events": 0,
-              "candidate_or_confirmed": 0
+              "events": 3,
+              "candidate_or_confirmed": 1
             },
             "unclassified": {
-              "events": 5,
-              "candidate_or_confirmed": 1
+              "events": 2,
+              "candidate_or_confirmed": 0
             }
           }
         }
@@ -132010,25 +132010,25 @@
               "candidate_or_confirmed": 7
             },
             "bear_market_rally": {
-              "events": 0,
-              "candidate_or_confirmed": 0
+              "events": 3,
+              "candidate_or_confirmed": 1
             },
             "unclassified": {
-              "events": 4,
-              "candidate_or_confirmed": 1
+              "events": 1,
+              "candidate_or_confirmed": 0
             }
           },
           "slow_base_formation": {
             "major_bull_candidate": {
               "events": 8,
-              "candidate_or_confirmed": 0
+              "candidate_or_confirmed": 5
             },
             "bear_market_rally": {
-              "events": 0,
-              "candidate_or_confirmed": 0
+              "events": 3,
+              "candidate_or_confirmed": 1
             },
             "unclassified": {
-              "events": 4,
+              "events": 1,
               "candidate_or_confirmed": 0
             }
           },
@@ -132038,12 +132038,12 @@
               "candidate_or_confirmed": 0
             },
             "bear_market_rally": {
-              "events": 0,
-              "candidate_or_confirmed": 0
+              "events": 3,
+              "candidate_or_confirmed": 1
             },
             "unclassified": {
-              "events": 4,
-              "candidate_or_confirmed": 1
+              "events": 1,
+              "candidate_or_confirmed": 0
             }
           }
         }
@@ -132058,25 +132058,25 @@
               "candidate_or_confirmed": 6
             },
             "bear_market_rally": {
-              "events": 0,
-              "candidate_or_confirmed": 0
+              "events": 2,
+              "candidate_or_confirmed": 1
             },
             "unclassified": {
-              "events": 3,
-              "candidate_or_confirmed": 1
+              "events": 1,
+              "candidate_or_confirmed": 0
             }
           },
           "slow_base_formation": {
             "major_bull_candidate": {
               "events": 7,
-              "candidate_or_confirmed": 0
+              "candidate_or_confirmed": 4
             },
             "bear_market_rally": {
-              "events": 0,
-              "candidate_or_confirmed": 0
+              "events": 2,
+              "candidate_or_confirmed": 1
             },
             "unclassified": {
-              "events": 3,
+              "events": 1,
               "candidate_or_confirmed": 0
             }
           },
@@ -132086,12 +132086,12 @@
               "candidate_or_confirmed": 1
             },
             "bear_market_rally": {
-              "events": 0,
-              "candidate_or_confirmed": 0
+              "events": 2,
+              "candidate_or_confirmed": 1
             },
             "unclassified": {
-              "events": 3,
-              "candidate_or_confirmed": 1
+              "events": 1,
+              "candidate_or_confirmed": 0
             }
           }
         }
