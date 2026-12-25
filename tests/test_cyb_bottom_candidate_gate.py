@@ -1,7 +1,7 @@
 import unittest
 from datetime import date, timedelta
 
-from cyb_bottom_candidate_gate import bottom_candidate_precondition_audit
+from cyb_event_level_audit import bottom_candidate_precondition_audit
 
 
 class BottomCandidatePreconditionAuditTests(unittest.TestCase):
