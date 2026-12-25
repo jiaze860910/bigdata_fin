@@ -854,7 +854,7 @@ def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cy
 
     months = monthly_ema_fan_states(daily_rows)
     enriched = []
-    streaks = {"v_shape": 0, "slow_base": 0, "continuation": 0}
+    streaks = {"v_shape": 0, "slow_base": 0, "continuation": 0}\n    slow_watch_age = 0
 
     def slope(row, period):
         value = (row.get("ema_slopes_3m_pct") or {}).get(str(period))
@@ -891,7 +891,16 @@ def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cy
                                 (compression is not None and float(compression) <= -15) or
                                 row.get("state") == "fan_compression")
         slow_watch = bear_backdrop and compression_evidence
-        slow_candidate = (slow_watch and positive >= 3 and s20 is not None and s20 > 0)
+        if slow_watch:
+            slow_watch_age = 1
+        elif slow_watch_age:
+            slow_watch_age += 1
+            if slow_watch_age > 12:
+                slow_watch_age = 0
+        # The turn may arrive after the fan has already started to widen.
+        # Keep the prior compression watch alive for up to 12 completed months.
+        slow_candidate = (0 < slow_watch_age <= 12 and positive >= 3 and
+                          s20 is not None and s20 > 0)
         streaks["slow_base"] = streaks["slow_base"] + 1 if slow_candidate else 0
         slow_status = "confirmed" if streaks["slow_base"] >= 2 else (
             "candidate" if slow_candidate else "watch" if slow_watch else "inactive")
@@ -927,6 +936,14 @@ def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cy
     def phase_at(day):
         matches = [x for x in cycles if x.get("start_trough_date") and x.get("peak_date")
                    and x["start_trough_date"] <= day <= x["peak_date"]]
+        if not matches:
+            aftermath = [x for x in cycles if x.get("cycle_type") == "bear_market_rally"
+                         and x.get("peak_date") and x["peak_date"] < day
+                         and any(t >= day for t in (x.get("end_trough_dates") or []))]
+            aftermath.sort(key=lambda x: (min((t for t in (x.get("end_trough_dates") or [])
+                if t >= day), default="9999-12-31"), -(x.get("threshold_support_count") or 0)))
+            if aftermath:
+                return "bear_market_rally"
         matches.sort(key=lambda x: (0 if x.get("cycle_type") in
             ("major_bull_candidate", "bear_market_rally") else 1,
             -(x.get("threshold_support_count") or 0)))
