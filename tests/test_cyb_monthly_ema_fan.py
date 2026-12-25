@@ -587,7 +587,7 @@ class VShapeBackgroundAuditTests(unittest.TestCase):
         features = []
         states = []
         for i in range(14):
-            day = f"2020-{i+1:02d}-30"
+            day = date(2020 + i // 12, i % 12 + 1, 28).isoformat()
             features.append({
                 "date": day, "state": "bear_fan_contraction" if i < 4 else "mixed_or_transition",
                 "bear_order": i < 4, "bull_order": False,
@@ -600,7 +600,7 @@ class VShapeBackgroundAuditTests(unittest.TestCase):
         result = monthly_fan_v_shape_background_audit(features, states)
         self.assertEqual(result["candidate_count"], 1)
         case = result["cases"][0]
-        self.assertEqual(case["date"], "2020-13-30" if False else "2020-13-30")
+        self.assertEqual(case["date"], "2021-01-28")
         self.assertEqual(case["background_type"], "bear_market_v_recovery")
         self.assertEqual(case["metrics"]["prior_12m_bear_order"], 4)
         self.assertEqual(case["metrics"]["prior_12m_bear_state"], 4)
@@ -608,7 +608,7 @@ class VShapeBackgroundAuditTests(unittest.TestCase):
     def test_distinguishes_bull_internal_pullback_from_bear_recovery(self):
         features, states = [], []
         for i in range(14):
-            day = f"2021-{i+1:02d}-28"
+            day = date(2021 + i // 12, i % 12 + 1, 28).isoformat()
             features.append({"date": day, "state": "bull_fan_contraction",
                 "bear_order": False, "bull_order": i < 6,
                 "ema_negative_slope_count": 0, "price_vs_ema50_pct": 8,
