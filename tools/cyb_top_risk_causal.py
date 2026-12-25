@@ -100,7 +100,6 @@ def causal_top_risk_replay(monthly_states, label_audit, alert_score=2, high_risk
             ey, em = map(int, end[:7].split("-"))
             return (ey - sy) * 12 + em - sm
         age = month_diff(ep_at_peak["start_date"], peak) if ep_at_peak else None
-        recent_floor = month_diff(peak[:7] + "-01", "0001-01-01") if False else None
         def within_months(signal_date, months):
             return bool(signal_date and last and signal_date <= last["date"]
                         and month_diff(signal_date, peak) <= months)
