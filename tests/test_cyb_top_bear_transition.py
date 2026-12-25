@@ -22,7 +22,7 @@ class TopBearTransitionTests(unittest.TestCase):
         rows=[month(x) for x in dates]
         rows[6]=month(dates[6],close=95,ema3=100,ema10=102,ema20=100,
           s3=-1,s10=1,s20=1,s50=1)
-        rows[7]=month(dates[7],close=90,ema3=98,ema10=100,ema20=99,
+        rows[7]=month(dates[7],close=90,ema3=98,ema10=100,ema20=99,ema50=80,
           s3=-2,s10=-1,s20=-1,s50=1)
         rows[8]=month(dates[8],close=95,ema3=100,ema10=97,ema20=96,
           s3=-3,s10=-2,s20=-1,s50=0,bull=False)
