@@ -1,6 +1,6 @@
 {
   "model": "创业板完整大周期研究版",
-  "version": "1.2.8",
+  "version": "1.2.9",
   "data_start": "2010-06-01",
   "analysis_start": "2013-01-01",
   "data_end": "2026-12-24",
@@ -102995,7 +102995,7 @@
     "research_only": true
   },
   "monthly_ema_fan_audit": {
-    "version": "1.2.8",
+    "version": "1.2.9",
     "method": "日线收盘价聚合为完整自然月最后交易日收盘；EMA3/5/8/10/12/15/20构成主均线扇，EMA50作长期背景；用扇形排序、3个月EMA10斜率和3个月扇形间距变化识别发散/收敛。最后一个自然月若最后数据日早于28日则排除。所有月度状态仅使用该月及以前数据；增加收敛幅度/持续时间联合敏感性和信号后扇宽重新扩张审计。",
     "as_of_date": "2026-12-24",
     "latest_completed_month": "2026-11-30",
@@ -113714,6 +113714,20 @@
           "count": 3,
           "end_date": "2010-08-31",
           "duration_months": 3,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": null,
+            "prior_12m_max_fan_width_pct": null,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": null,
+            "start_price_vs_ema50_pct": null,
+            "prior_6m_state_sequence": [],
+            "start_bear_order": false,
+            "start_bull_order": false
+          },
           "price_change_pct": 11.56,
           "forward_outcomes": {
             "3": {
@@ -113742,6 +113756,22 @@
           "count": 1,
           "end_date": "2010-09-30",
           "duration_months": 1,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 4.978,
+            "prior_12m_max_fan_width_pct": 4.978,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 0.728,
+            "start_price_vs_ema50_pct": null,
+            "prior_6m_state_sequence": [
+              "mixed_transition"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": true
+          },
           "price_change_pct": 0.0,
           "forward_outcomes": {
             "3": {
@@ -113770,6 +113800,23 @@
           "count": 3,
           "end_date": "2010-12-31",
           "duration_months": 3,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 4.978,
+            "prior_12m_max_fan_width_pct": 4.978,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 1.107,
+            "start_price_vs_ema50_pct": null,
+            "prior_6m_state_sequence": [
+              "mixed_transition",
+              "bull_top_transition"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": true
+          },
           "price_change_pct": 6.87,
           "forward_outcomes": {
             "3": {
@@ -113798,6 +113845,24 @@
           "count": 1,
           "end_date": "2011-01-31",
           "duration_months": 1,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 11.642,
+            "prior_12m_max_fan_width_pct": 11.642,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 2.217,
+            "start_price_vs_ema50_pct": null,
+            "prior_6m_state_sequence": [
+              "mixed_transition",
+              "bull_top_transition",
+              "bull_fan_expansion"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": true
+          },
           "price_change_pct": 0.0,
           "forward_outcomes": {
             "3": {
@@ -113826,6 +113891,25 @@
           "count": 1,
           "end_date": "2011-02-28",
           "duration_months": 1,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 11.642,
+            "prior_12m_max_fan_width_pct": 11.642,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 1.768,
+            "start_price_vs_ema50_pct": null,
+            "prior_6m_state_sequence": [
+              "mixed_transition",
+              "bull_top_transition",
+              "bull_fan_expansion",
+              "bull_top_transition"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": true
+          },
           "price_change_pct": 0.0,
           "forward_outcomes": {
             "3": {
@@ -113854,6 +113938,25 @@
           "count": 4,
           "end_date": "2011-06-30",
           "duration_months": 4,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 11.642,
+            "prior_12m_max_fan_width_pct": 11.642,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 1.15,
+            "start_price_vs_ema50_pct": null,
+            "prior_6m_state_sequence": [
+              "bull_top_transition",
+              "bull_fan_expansion",
+              "bull_top_transition",
+              "bull_fan_contraction"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": false
+          },
           "price_change_pct": -16.1,
           "forward_outcomes": {
             "3": {
@@ -113882,6 +113985,24 @@
           "count": 1,
           "end_date": "2011-07-29",
           "duration_months": 1,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 10.263,
+            "prior_12m_max_fan_width_pct": 11.642,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": -1.046,
+            "start_price_vs_ema50_pct": null,
+            "prior_6m_state_sequence": [
+              "bull_top_transition",
+              "bull_fan_contraction",
+              "mixed_transition"
+            ],
+            "start_bear_order": true,
+            "start_bull_order": false
+          },
           "price_change_pct": 0.0,
           "forward_outcomes": {
             "3": {
@@ -113910,6 +114031,24 @@
           "count": 1,
           "end_date": "2011-08-31",
           "duration_months": 1,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 1,
+            "prior_12m_bear_expansion_months": 1,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 10.263,
+            "prior_12m_max_fan_width_pct": 11.642,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": -0.7,
+            "start_price_vs_ema50_pct": null,
+            "prior_6m_state_sequence": [
+              "bull_fan_contraction",
+              "mixed_transition",
+              "bear_fan_expansion"
+            ],
+            "start_bear_order": true,
+            "start_bull_order": false
+          },
           "price_change_pct": 0.0,
           "forward_outcomes": {
             "3": {
@@ -113938,6 +114077,24 @@
           "count": 7,
           "end_date": "2012-03-30",
           "duration_months": 7,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 1,
+            "prior_12m_bear_expansion_months": 1,
+            "prior_6m_bear_contraction_months": 1,
+            "prior_12m_bear_contraction_months": 1,
+            "prior_6m_max_fan_width_pct": 10.263,
+            "prior_12m_max_fan_width_pct": 11.642,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": -0.902,
+            "start_price_vs_ema50_pct": null,
+            "prior_6m_state_sequence": [
+              "mixed_transition",
+              "bear_fan_expansion",
+              "bear_fan_contraction"
+            ],
+            "start_bear_order": true,
+            "start_bull_order": false
+          },
           "price_change_pct": -14.23,
           "forward_outcomes": {
             "3": {
@@ -113966,6 +114123,22 @@
           "count": 5,
           "end_date": "2012-08-31",
           "duration_months": 5,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 6,
+            "prior_12m_bear_expansion_months": 8,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 1,
+            "prior_6m_max_fan_width_pct": 25.124,
+            "prior_12m_max_fan_width_pct": 25.124,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": -2.666,
+            "start_price_vs_ema50_pct": null,
+            "prior_6m_state_sequence": [
+              "bear_fan_expansion"
+            ],
+            "start_bear_order": true,
+            "start_bull_order": false
+          },
           "price_change_pct": 3.14,
           "forward_outcomes": {
             "3": {
@@ -113994,6 +114167,23 @@
           "count": 1,
           "end_date": "2012-09-28",
           "duration_months": 1,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 1,
+            "prior_12m_bear_expansion_months": 7,
+            "prior_6m_bear_contraction_months": 5,
+            "prior_12m_bear_contraction_months": 5,
+            "prior_6m_max_fan_width_pct": 21.591,
+            "prior_12m_max_fan_width_pct": 25.124,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": -2.405,
+            "start_price_vs_ema50_pct": null,
+            "prior_6m_state_sequence": [
+              "bear_fan_expansion",
+              "bear_fan_contraction"
+            ],
+            "start_bear_order": true,
+            "start_bull_order": false
+          },
           "price_change_pct": 0.0,
           "forward_outcomes": {
             "3": {
@@ -114022,6 +114212,23 @@
           "count": 1,
           "end_date": "2012-10-31",
           "duration_months": 1,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 6,
+            "prior_6m_bear_contraction_months": 5,
+            "prior_12m_bear_contraction_months": 5,
+            "prior_6m_max_fan_width_pct": 20.376,
+            "prior_12m_max_fan_width_pct": 25.124,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": -2.266,
+            "start_price_vs_ema50_pct": null,
+            "prior_6m_state_sequence": [
+              "bear_fan_contraction",
+              "bear_fan_flat"
+            ],
+            "start_bear_order": true,
+            "start_bull_order": false
+          },
           "price_change_pct": 0.0,
           "forward_outcomes": {
             "3": {
@@ -114050,6 +114257,24 @@
           "count": 1,
           "end_date": "2012-11-30",
           "duration_months": 1,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 5,
+            "prior_6m_bear_contraction_months": 5,
+            "prior_12m_bear_contraction_months": 6,
+            "prior_6m_max_fan_width_pct": 15.207,
+            "prior_12m_max_fan_width_pct": 25.124,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": -2.646,
+            "start_price_vs_ema50_pct": null,
+            "prior_6m_state_sequence": [
+              "bear_fan_contraction",
+              "bear_fan_flat",
+              "bear_fan_contraction"
+            ],
+            "start_bear_order": true,
+            "start_bull_order": false
+          },
           "price_change_pct": 0.0,
           "forward_outcomes": {
             "3": {
@@ -114078,6 +114303,25 @@
           "count": 1,
           "end_date": "2012-12-31",
           "duration_months": 1,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 1,
+            "prior_12m_bear_expansion_months": 5,
+            "prior_6m_bear_contraction_months": 4,
+            "prior_12m_bear_contraction_months": 6,
+            "prior_6m_max_fan_width_pct": 17.771,
+            "prior_12m_max_fan_width_pct": 25.124,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": -2.452,
+            "start_price_vs_ema50_pct": null,
+            "prior_6m_state_sequence": [
+              "bear_fan_contraction",
+              "bear_fan_flat",
+              "bear_fan_contraction",
+              "bear_fan_expansion"
+            ],
+            "start_bear_order": true,
+            "start_bull_order": false
+          },
           "price_change_pct": 0.0,
           "forward_outcomes": {
             "3": {
@@ -114106,6 +114350,26 @@
           "count": 4,
           "end_date": "2013-04-26",
           "duration_months": 4,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 1,
+            "prior_12m_bear_expansion_months": 4,
+            "prior_6m_bear_contraction_months": 3,
+            "prior_12m_bear_contraction_months": 6,
+            "prior_6m_max_fan_width_pct": 17.771,
+            "prior_12m_max_fan_width_pct": 25.124,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": -1.985,
+            "start_price_vs_ema50_pct": null,
+            "prior_6m_state_sequence": [
+              "bear_fan_contraction",
+              "bear_fan_flat",
+              "bear_fan_contraction",
+              "bear_fan_expansion",
+              "bear_bottom_transition"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": false
+          },
           "price_change_pct": 14.61,
           "forward_outcomes": {
             "3": {
@@ -114134,6 +114398,24 @@
           "count": 7,
           "end_date": "2013-11-29",
           "duration_months": 7,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 1,
+            "prior_12m_bear_expansion_months": 1,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 5,
+            "prior_6m_max_fan_width_pct": 17.771,
+            "prior_12m_max_fan_width_pct": 17.771,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 1.506,
+            "start_price_vs_ema50_pct": null,
+            "prior_6m_state_sequence": [
+              "bear_fan_expansion",
+              "bear_bottom_transition",
+              "mixed_transition"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": true
+          },
           "price_change_pct": 27.38,
           "forward_outcomes": {
             "3": {
@@ -114162,6 +114444,22 @@
           "count": 1,
           "end_date": "2013-12-31",
           "duration_months": 1,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 22.529,
+            "prior_12m_max_fan_width_pct": 22.529,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 5.132,
+            "start_price_vs_ema50_pct": null,
+            "prior_6m_state_sequence": [
+              "bull_fan_expansion"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": true
+          },
           "price_change_pct": 0.0,
           "forward_outcomes": {
             "3": {
@@ -114190,6 +114488,23 @@
           "count": 2,
           "end_date": "2014-02-28",
           "duration_months": 2,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 22.529,
+            "prior_12m_max_fan_width_pct": 22.529,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 5.981,
+            "start_price_vs_ema50_pct": null,
+            "prior_6m_state_sequence": [
+              "bull_fan_expansion",
+              "bull_fan_contraction"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": true
+          },
           "price_change_pct": -4.08,
           "forward_outcomes": {
             "3": {
@@ -114218,6 +114533,24 @@
           "count": 1,
           "end_date": "2014-03-31",
           "duration_months": 1,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 22.529,
+            "prior_12m_max_fan_width_pct": 22.529,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 5.699,
+            "start_price_vs_ema50_pct": null,
+            "prior_6m_state_sequence": [
+              "bull_fan_expansion",
+              "bull_fan_contraction",
+              "bull_fan_flat"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": true
+          },
           "price_change_pct": 0.0,
           "forward_outcomes": {
             "3": {
@@ -114246,6 +114579,25 @@
           "count": 2,
           "end_date": "2014-05-30",
           "duration_months": 2,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 22.237,
+            "prior_12m_max_fan_width_pct": 22.529,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 4.487,
+            "start_price_vs_ema50_pct": null,
+            "prior_6m_state_sequence": [
+              "bull_fan_expansion",
+              "bull_fan_contraction",
+              "bull_fan_flat",
+              "bull_fan_contraction"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": false
+          },
           "price_change_pct": 2.72,
           "forward_outcomes": {
             "3": {
@@ -114274,6 +114626,25 @@
           "count": 2,
           "end_date": "2014-07-31",
           "duration_months": 2,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 21.609,
+            "prior_12m_max_fan_width_pct": 22.529,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 3.87,
+            "start_price_vs_ema50_pct": null,
+            "prior_6m_state_sequence": [
+              "bull_fan_contraction",
+              "bull_fan_flat",
+              "bull_fan_contraction",
+              "mixed_transition"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": true
+          },
           "price_change_pct": -4.28,
           "forward_outcomes": {
             "3": {
@@ -114302,6 +114673,25 @@
           "count": 1,
           "end_date": "2014-08-29",
           "duration_months": 1,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 21.366,
+            "prior_12m_max_fan_width_pct": 22.529,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 4.126,
+            "start_price_vs_ema50_pct": 34.177,
+            "prior_6m_state_sequence": [
+              "bull_fan_flat",
+              "bull_fan_contraction",
+              "mixed_transition",
+              "bull_fan_contraction"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": true
+          },
           "price_change_pct": 0.0,
           "forward_outcomes": {
             "3": {
@@ -114330,6 +114720,25 @@
           "count": 3,
           "end_date": "2014-11-28",
           "duration_months": 3,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 18.157,
+            "prior_12m_max_fan_width_pct": 22.529,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 4.422,
+            "start_price_vs_ema50_pct": 42.617,
+            "prior_6m_state_sequence": [
+              "bull_fan_contraction",
+              "mixed_transition",
+              "bull_fan_contraction",
+              "bull_fan_flat"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": true
+          },
           "price_change_pct": 1.95,
           "forward_outcomes": {
             "3": {
@@ -114358,6 +114767,24 @@
           "count": 1,
           "end_date": "2014-12-31",
           "duration_months": 1,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 14.317,
+            "prior_12m_max_fan_width_pct": 21.609,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 4.581,
+            "start_price_vs_ema50_pct": 30.254,
+            "prior_6m_state_sequence": [
+              "bull_fan_contraction",
+              "bull_fan_flat",
+              "bull_fan_expansion"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": true
+          },
           "price_change_pct": 0.0,
           "forward_outcomes": {
             "3": {
@@ -114386,6 +114813,25 @@
           "count": 1,
           "end_date": "2015-01-30",
           "duration_months": 1,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 14.317,
+            "prior_12m_max_fan_width_pct": 21.609,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 4.931,
+            "start_price_vs_ema50_pct": 45.945,
+            "prior_6m_state_sequence": [
+              "bull_fan_contraction",
+              "bull_fan_flat",
+              "bull_fan_expansion",
+              "bull_fan_contraction"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": true
+          },
           "price_change_pct": 0.0,
           "forward_outcomes": {
             "3": {
@@ -114414,6 +114860,25 @@
           "count": 5,
           "end_date": "2015-06-30",
           "duration_months": 5,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 14.317,
+            "prior_12m_max_fan_width_pct": 21.366,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 5.914,
+            "start_price_vs_ema50_pct": 63.122,
+            "prior_6m_state_sequence": [
+              "bull_fan_flat",
+              "bull_fan_expansion",
+              "bull_fan_contraction",
+              "bull_fan_flat"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": true
+          },
           "price_change_pct": 48.26,
           "forward_outcomes": {
             "3": {
@@ -114442,6 +114907,23 @@
           "count": 1,
           "end_date": "2015-07-31",
           "duration_months": 1,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 35.626,
+            "prior_12m_max_fan_width_pct": 35.626,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 14.68,
+            "start_price_vs_ema50_pct": 71.533,
+            "prior_6m_state_sequence": [
+              "bull_fan_flat",
+              "bull_fan_expansion"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": true
+          },
           "price_change_pct": 0.0,
           "forward_outcomes": {
             "3": {
@@ -114470,6 +114952,23 @@
           "count": 3,
           "end_date": "2015-10-30",
           "duration_months": 3,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 35.626,
+            "prior_12m_max_fan_width_pct": 35.626,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 8.806,
+            "start_price_vs_ema50_pct": 33.043,
+            "prior_6m_state_sequence": [
+              "bull_fan_expansion",
+              "bull_fan_flat"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": false
+          },
           "price_change_pct": 24.11,
           "forward_outcomes": {
             "3": {
@@ -114498,6 +114997,24 @@
           "count": 1,
           "end_date": "2015-11-30",
           "duration_months": 1,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 35.626,
+            "prior_12m_max_fan_width_pct": 35.626,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 6.918,
+            "start_price_vs_ema50_pct": 66.542,
+            "prior_6m_state_sequence": [
+              "bull_fan_expansion",
+              "bull_fan_flat",
+              "mixed_transition"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": true
+          },
           "price_change_pct": 0.0,
           "forward_outcomes": {
             "3": {
@@ -114526,6 +115043,25 @@
           "count": 1,
           "end_date": "2015-12-31",
           "duration_months": 1,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 35.626,
+            "prior_12m_max_fan_width_pct": 35.626,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 8.172,
+            "start_price_vs_ema50_pct": 64.662,
+            "prior_6m_state_sequence": [
+              "bull_fan_expansion",
+              "bull_fan_flat",
+              "mixed_transition",
+              "bull_fan_contraction"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": true
+          },
           "price_change_pct": 0.0,
           "forward_outcomes": {
             "3": {
@@ -114554,6 +115090,25 @@
           "count": 11,
           "end_date": "2016-11-30",
           "duration_months": 11,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 30.09,
+            "prior_12m_max_fan_width_pct": 35.626,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 6.447,
+            "start_price_vs_ema50_pct": 19.993,
+            "prior_6m_state_sequence": [
+              "bull_fan_flat",
+              "mixed_transition",
+              "bull_fan_contraction",
+              "bull_fan_flat"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": false
+          },
           "price_change_pct": 9.48,
           "forward_outcomes": {
             "3": {
@@ -114582,6 +115137,22 @@
           "count": 4,
           "end_date": "2017-03-31",
           "duration_months": 4,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 3.906,
+            "prior_12m_max_fan_width_pct": 17.038,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 1.926,
+            "start_price_vs_ema50_pct": 7.331,
+            "prior_6m_state_sequence": [
+              "fan_compression"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": false
+          },
           "price_change_pct": -2.79,
           "forward_outcomes": {
             "3": {
@@ -114610,6 +115181,23 @@
           "count": 4,
           "end_date": "2017-07-31",
           "duration_months": 4,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 7.634,
+            "prior_12m_max_fan_width_pct": 7.634,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 0.394,
+            "start_price_vs_ema50_pct": 0.718,
+            "prior_6m_state_sequence": [
+              "fan_compression",
+              "mixed_transition"
+            ],
+            "start_bear_order": true,
+            "start_bull_order": false
+          },
           "price_change_pct": -6.18,
           "forward_outcomes": {
             "3": {
@@ -114638,6 +115226,23 @@
           "count": 1,
           "end_date": "2017-08-31",
           "duration_months": 1,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 4,
+            "prior_12m_bear_expansion_months": 4,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 11.48,
+            "prior_12m_max_fan_width_pct": 11.48,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": -0.203,
+            "start_price_vs_ema50_pct": 1.008,
+            "prior_6m_state_sequence": [
+              "mixed_transition",
+              "bear_fan_expansion"
+            ],
+            "start_bear_order": true,
+            "start_bull_order": false
+          },
           "price_change_pct": 0.0,
           "forward_outcomes": {
             "3": {
@@ -114666,6 +115271,24 @@
           "count": 2,
           "end_date": "2017-10-31",
           "duration_months": 2,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 4,
+            "prior_12m_bear_expansion_months": 4,
+            "prior_6m_bear_contraction_months": 1,
+            "prior_12m_bear_contraction_months": 1,
+            "prior_6m_max_fan_width_pct": 11.48,
+            "prior_12m_max_fan_width_pct": 11.48,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": -0.091,
+            "start_price_vs_ema50_pct": 1.891,
+            "prior_6m_state_sequence": [
+              "mixed_transition",
+              "bear_fan_expansion",
+              "bear_fan_contraction"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": false
+          },
           "price_change_pct": 0.15,
           "forward_outcomes": {
             "3": {
@@ -114694,6 +115317,24 @@
           "count": 1,
           "end_date": "2017-11-30",
           "duration_months": 1,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 3,
+            "prior_12m_bear_expansion_months": 4,
+            "prior_6m_bear_contraction_months": 1,
+            "prior_12m_bear_contraction_months": 1,
+            "prior_6m_max_fan_width_pct": 11.48,
+            "prior_12m_max_fan_width_pct": 11.48,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 0.021,
+            "start_price_vs_ema50_pct": -3.331,
+            "prior_6m_state_sequence": [
+              "bear_fan_expansion",
+              "bear_fan_contraction",
+              "mixed_transition"
+            ],
+            "start_bear_order": true,
+            "start_bull_order": false
+          },
           "price_change_pct": 0.0,
           "forward_outcomes": {
             "3": {
@@ -114722,6 +115363,25 @@
           "count": 2,
           "end_date": "2018-01-31",
           "duration_months": 2,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 2,
+            "prior_12m_bear_expansion_months": 4,
+            "prior_6m_bear_contraction_months": 2,
+            "prior_12m_bear_contraction_months": 2,
+            "prior_6m_max_fan_width_pct": 11.48,
+            "prior_12m_max_fan_width_pct": 11.48,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": -0.224,
+            "start_price_vs_ema50_pct": -4.134,
+            "prior_6m_state_sequence": [
+              "bear_fan_expansion",
+              "bear_fan_contraction",
+              "mixed_transition",
+              "bear_fan_contraction"
+            ],
+            "start_bear_order": true,
+            "start_bull_order": false
+          },
           "price_change_pct": -1.0,
           "forward_outcomes": {
             "3": {
@@ -114750,6 +115410,25 @@
           "count": 1,
           "end_date": "2018-02-28",
           "duration_months": 1,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 2,
+            "prior_12m_bear_expansion_months": 6,
+            "prior_6m_bear_contraction_months": 2,
+            "prior_12m_bear_contraction_months": 2,
+            "prior_6m_max_fan_width_pct": 8.22,
+            "prior_12m_max_fan_width_pct": 11.48,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": -0.52,
+            "start_price_vs_ema50_pct": -3.741,
+            "prior_6m_state_sequence": [
+              "bear_fan_contraction",
+              "mixed_transition",
+              "bear_fan_contraction",
+              "bear_fan_expansion"
+            ],
+            "start_bear_order": true,
+            "start_bull_order": false
+          },
           "price_change_pct": 0.0,
           "forward_outcomes": {
             "3": {
@@ -114778,6 +115457,25 @@
           "count": 2,
           "end_date": "2018-04-27",
           "duration_months": 2,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 2,
+            "prior_12m_bear_expansion_months": 6,
+            "prior_6m_bear_contraction_months": 1,
+            "prior_12m_bear_contraction_months": 2,
+            "prior_6m_max_fan_width_pct": 7.99,
+            "prior_12m_max_fan_width_pct": 11.48,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": -0.183,
+            "start_price_vs_ema50_pct": 4.143,
+            "prior_6m_state_sequence": [
+              "mixed_transition",
+              "bear_fan_contraction",
+              "bear_fan_expansion",
+              "bear_fan_flat"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": false
+          },
           "price_change_pct": -4.99,
           "forward_outcomes": {
             "3": {
@@ -114806,6 +115504,25 @@
           "count": 1,
           "end_date": "2018-05-31",
           "duration_months": 1,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 2,
+            "prior_12m_bear_expansion_months": 5,
+            "prior_6m_bear_contraction_months": 1,
+            "prior_12m_bear_contraction_months": 2,
+            "prior_6m_max_fan_width_pct": 7.99,
+            "prior_12m_max_fan_width_pct": 11.48,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": -0.045,
+            "start_price_vs_ema50_pct": -4.241,
+            "prior_6m_state_sequence": [
+              "bear_fan_contraction",
+              "bear_fan_expansion",
+              "bear_fan_flat",
+              "fan_compression"
+            ],
+            "start_bear_order": true,
+            "start_bull_order": false
+          },
           "price_change_pct": 0.0,
           "forward_outcomes": {
             "3": {
@@ -114834,6 +115551,25 @@
           "count": 7,
           "end_date": "2018-12-28",
           "duration_months": 7,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 2,
+            "prior_12m_bear_expansion_months": 4,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 2,
+            "prior_6m_max_fan_width_pct": 7.99,
+            "prior_12m_max_fan_width_pct": 11.48,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": -0.675,
+            "start_price_vs_ema50_pct": -11.357,
+            "prior_6m_state_sequence": [
+              "bear_fan_expansion",
+              "bear_fan_flat",
+              "fan_compression",
+              "mixed_transition"
+            ],
+            "start_bear_order": true,
+            "start_bull_order": false
+          },
           "price_change_pct": -22.17,
           "forward_outcomes": {
             "3": {
@@ -114862,6 +115598,22 @@
           "count": 1,
           "end_date": "2019-01-31",
           "duration_months": 1,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 6,
+            "prior_12m_bear_expansion_months": 8,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 25.826,
+            "prior_12m_max_fan_width_pct": 25.826,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": -3.134,
+            "start_price_vs_ema50_pct": -27.724,
+            "prior_6m_state_sequence": [
+              "bear_fan_expansion"
+            ],
+            "start_bear_order": true,
+            "start_bull_order": false
+          },
           "price_change_pct": 0.0,
           "forward_outcomes": {
             "3": {
@@ -114890,6 +115642,23 @@
           "count": 5,
           "end_date": "2019-06-28",
           "duration_months": 5,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 5,
+            "prior_12m_bear_expansion_months": 7,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 26.2,
+            "prior_12m_max_fan_width_pct": 26.2,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": -2.574,
+            "start_price_vs_ema50_pct": -9.272,
+            "prior_6m_state_sequence": [
+              "bear_fan_expansion",
+              "bear_fan_flat"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": false
+          },
           "price_change_pct": -1.57,
           "forward_outcomes": {
             "3": {
@@ -114918,6 +115687,23 @@
           "count": 5,
           "end_date": "2019-11-29",
           "duration_months": 5,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 6,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 26.2,
+            "prior_12m_max_fan_width_pct": 26.2,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": -1.117,
+            "start_price_vs_ema50_pct": -6.025,
+            "prior_6m_state_sequence": [
+              "bear_fan_flat",
+              "mixed_transition"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": false
+          },
           "price_change_pct": 6.02,
           "forward_outcomes": {
             "3": {
@@ -114946,6 +115732,23 @@
           "count": 1,
           "end_date": "2019-12-31",
           "duration_months": 1,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 1,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 4.666,
+            "prior_12m_max_fan_width_pct": 26.2,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 0.312,
+            "start_price_vs_ema50_pct": 7.523,
+            "prior_6m_state_sequence": [
+              "mixed_transition",
+              "fan_compression"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": false
+          },
           "price_change_pct": 0.0,
           "forward_outcomes": {
             "3": {
@@ -114974,6 +115777,23 @@
           "count": 4,
           "end_date": "2020-04-30",
           "duration_months": 4,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 6.219,
+            "prior_12m_max_fan_width_pct": 26.2,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 0.903,
+            "start_price_vs_ema50_pct": 14.588,
+            "prior_6m_state_sequence": [
+              "fan_compression",
+              "mixed_transition"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": true
+          },
           "price_change_pct": 7.35,
           "forward_outcomes": {
             "3": {
@@ -115002,6 +115822,24 @@
           "count": 1,
           "end_date": "2020-05-29",
           "duration_months": 1,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 12.573,
+            "prior_12m_max_fan_width_pct": 12.573,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 2.096,
+            "start_price_vs_ema50_pct": 20.396,
+            "prior_6m_state_sequence": [
+              "fan_compression",
+              "mixed_transition",
+              "bull_fan_expansion"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": true
+          },
           "price_change_pct": 0.0,
           "forward_outcomes": {
             "3": {
@@ -115030,6 +115868,24 @@
           "count": 4,
           "end_date": "2020-09-30",
           "duration_months": 4,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 12.691,
+            "prior_12m_max_fan_width_pct": 12.691,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 3.309,
+            "start_price_vs_ema50_pct": 38.47,
+            "prior_6m_state_sequence": [
+              "mixed_transition",
+              "bull_fan_expansion",
+              "bull_fan_flat"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": true
+          },
           "price_change_pct": 5.6,
           "forward_outcomes": {
             "3": {
@@ -115058,6 +115914,24 @@
           "count": 3,
           "end_date": "2020-12-31",
           "duration_months": 3,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 22.662,
+            "prior_12m_max_fan_width_pct": 22.662,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 5.34,
+            "start_price_vs_ema50_pct": 39.96,
+            "prior_6m_state_sequence": [
+              "bull_fan_expansion",
+              "bull_fan_flat",
+              "bull_fan_expansion"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": true
+          },
           "price_change_pct": 11.69,
           "forward_outcomes": {
             "3": {
@@ -115086,6 +115960,23 @@
           "count": 2,
           "end_date": "2021-02-26",
           "duration_months": 2,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 22.662,
+            "prior_12m_max_fan_width_pct": 22.662,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 6.067,
+            "start_price_vs_ema50_pct": 55.454,
+            "prior_6m_state_sequence": [
+              "bull_fan_expansion",
+              "bull_fan_contraction"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": true
+          },
           "price_change_pct": -6.86,
           "forward_outcomes": {
             "3": {
@@ -115114,6 +116005,24 @@
           "count": 3,
           "end_date": "2021-05-31",
           "duration_months": 3,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 20.975,
+            "prior_12m_max_fan_width_pct": 22.662,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 5.529,
+            "start_price_vs_ema50_pct": 32.88,
+            "prior_6m_state_sequence": [
+              "bull_fan_expansion",
+              "bull_fan_contraction",
+              "bull_fan_flat"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": true
+          },
           "price_change_pct": 19.96,
           "forward_outcomes": {
             "3": {
@@ -115142,6 +116051,24 @@
           "count": 2,
           "end_date": "2021-07-30",
           "duration_months": 2,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 20.385,
+            "prior_12m_max_fan_width_pct": 22.662,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 6.656,
+            "start_price_vs_ema50_pct": 57.047,
+            "prior_6m_state_sequence": [
+              "bull_fan_contraction",
+              "bull_fan_flat",
+              "bull_fan_contraction"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": true
+          },
           "price_change_pct": -1.06,
           "forward_outcomes": {
             "3": {
@@ -115170,6 +116097,24 @@
           "count": 1,
           "end_date": "2021-08-31",
           "duration_months": 1,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 19.118,
+            "prior_12m_max_fan_width_pct": 22.662,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 6.334,
+            "start_price_vs_ema50_pct": 39.774,
+            "prior_6m_state_sequence": [
+              "bull_fan_flat",
+              "bull_fan_contraction",
+              "bull_fan_expansion"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": true
+          },
           "price_change_pct": 0.0,
           "forward_outcomes": {
             "3": {
@@ -115198,6 +116143,24 @@
           "count": 4,
           "end_date": "2021-12-31",
           "duration_months": 4,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 18.997,
+            "prior_12m_max_fan_width_pct": 20.975,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 5.532,
+            "start_price_vs_ema50_pct": 38.863,
+            "prior_6m_state_sequence": [
+              "bull_fan_contraction",
+              "bull_fan_expansion",
+              "bull_fan_flat"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": true
+          },
           "price_change_pct": 2.4,
           "forward_outcomes": {
             "3": {
@@ -115226,6 +116189,24 @@
           "count": 6,
           "end_date": "2022-06-30",
           "duration_months": 6,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 18.924,
+            "prior_12m_max_fan_width_pct": 20.385,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 4.084,
+            "start_price_vs_ema50_pct": 17.609,
+            "prior_6m_state_sequence": [
+              "bull_fan_expansion",
+              "bull_fan_flat",
+              "bull_fan_contraction"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": false
+          },
           "price_change_pct": -3.38,
           "forward_outcomes": {
             "3": {
@@ -115254,6 +116235,22 @@
           "count": 2,
           "end_date": "2022-08-31",
           "duration_months": 2,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 15.072,
+            "prior_12m_max_fan_width_pct": 18.924,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 0.65,
+            "start_price_vs_ema50_pct": 6.591,
+            "prior_6m_state_sequence": [
+              "mixed_transition"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": false
+          },
           "price_change_pct": -3.75,
           "forward_outcomes": {
             "3": {
@@ -115282,6 +116279,23 @@
           "count": 3,
           "end_date": "2022-11-30",
           "duration_months": 3,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 15.072,
+            "prior_12m_max_fan_width_pct": 15.072,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 0.028,
+            "start_price_vs_ema50_pct": -8.415,
+            "prior_6m_state_sequence": [
+              "mixed_transition",
+              "fan_compression"
+            ],
+            "start_bear_order": true,
+            "start_bull_order": false
+          },
           "price_change_pct": 2.46,
           "forward_outcomes": {
             "3": {
@@ -115310,6 +116324,24 @@
           "count": 1,
           "end_date": "2022-12-30",
           "duration_months": 1,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 3,
+            "prior_12m_bear_expansion_months": 3,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 14.718,
+            "prior_12m_max_fan_width_pct": 15.072,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": -0.811,
+            "start_price_vs_ema50_pct": -5.335,
+            "prior_6m_state_sequence": [
+              "mixed_transition",
+              "fan_compression",
+              "bear_fan_expansion"
+            ],
+            "start_bear_order": true,
+            "start_bull_order": false
+          },
           "price_change_pct": 0.0,
           "forward_outcomes": {
             "3": {
@@ -115338,6 +116370,24 @@
           "count": 2,
           "end_date": "2023-02-28",
           "duration_months": 2,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 3,
+            "prior_12m_bear_expansion_months": 3,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 14.718,
+            "prior_12m_max_fan_width_pct": 15.072,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": -0.284,
+            "start_price_vs_ema50_pct": 3.94,
+            "prior_6m_state_sequence": [
+              "fan_compression",
+              "bear_fan_expansion",
+              "bear_fan_flat"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": false
+          },
           "price_change_pct": -5.88,
           "forward_outcomes": {
             "3": {
@@ -115366,6 +116416,24 @@
           "count": 1,
           "end_date": "2023-03-31",
           "duration_months": 1,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 3,
+            "prior_12m_bear_expansion_months": 3,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 14.718,
+            "prior_12m_max_fan_width_pct": 15.072,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": -0.053,
+            "start_price_vs_ema50_pct": -3.156,
+            "prior_6m_state_sequence": [
+              "bear_fan_expansion",
+              "bear_fan_flat",
+              "fan_compression"
+            ],
+            "start_bear_order": true,
+            "start_bull_order": false
+          },
           "price_change_pct": 0.0,
           "forward_outcomes": {
             "3": {
@@ -115394,6 +116462,25 @@
           "count": 11,
           "end_date": "2024-02-29",
           "duration_months": 11,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 2,
+            "prior_12m_bear_expansion_months": 3,
+            "prior_6m_bear_contraction_months": 1,
+            "prior_12m_bear_contraction_months": 1,
+            "prior_6m_max_fan_width_pct": 14.718,
+            "prior_12m_max_fan_width_pct": 15.072,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": -0.455,
+            "start_price_vs_ema50_pct": -5.947,
+            "prior_6m_state_sequence": [
+              "bear_fan_expansion",
+              "bear_fan_flat",
+              "fan_compression",
+              "bear_fan_contraction"
+            ],
+            "start_bear_order": true,
+            "start_bull_order": false
+          },
           "price_change_pct": -22.27,
           "forward_outcomes": {
             "3": {
@@ -115422,6 +116509,22 @@
           "count": 1,
           "end_date": "2024-03-29",
           "duration_months": 1,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 6,
+            "prior_12m_bear_expansion_months": 11,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 1,
+            "prior_6m_max_fan_width_pct": 28.818,
+            "prior_12m_max_fan_width_pct": 28.818,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": -2.982,
+            "start_price_vs_ema50_pct": -20.513,
+            "prior_6m_state_sequence": [
+              "bear_fan_expansion"
+            ],
+            "start_bear_order": true,
+            "start_bull_order": false
+          },
           "price_change_pct": 0.0,
           "forward_outcomes": {
             "3": {
@@ -115450,6 +116553,23 @@
           "count": 2,
           "end_date": "2024-05-31",
           "duration_months": 2,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 5,
+            "prior_12m_bear_expansion_months": 11,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 28.818,
+            "prior_12m_max_fan_width_pct": 28.818,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": -2.422,
+            "start_price_vs_ema50_pct": -18.154,
+            "prior_6m_state_sequence": [
+              "bear_fan_expansion",
+              "bear_fan_flat"
+            ],
+            "start_bear_order": true,
+            "start_bull_order": false
+          },
           "price_change_pct": -2.87,
           "forward_outcomes": {
             "3": {
@@ -115478,6 +116598,24 @@
           "count": 1,
           "end_date": "2024-06-28",
           "duration_months": 1,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 3,
+            "prior_12m_bear_expansion_months": 9,
+            "prior_6m_bear_contraction_months": 2,
+            "prior_12m_bear_contraction_months": 2,
+            "prior_6m_max_fan_width_pct": 28.818,
+            "prior_12m_max_fan_width_pct": 28.818,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": -2.509,
+            "start_price_vs_ema50_pct": -24.511,
+            "prior_6m_state_sequence": [
+              "bear_fan_expansion",
+              "bear_fan_flat",
+              "bear_fan_contraction"
+            ],
+            "start_bear_order": true,
+            "start_bull_order": false
+          },
           "price_change_pct": 0.0,
           "forward_outcomes": {
             "3": {
@@ -115506,6 +116644,25 @@
           "count": 2,
           "end_date": "2024-08-30",
           "duration_months": 2,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 2,
+            "prior_12m_bear_expansion_months": 8,
+            "prior_6m_bear_contraction_months": 2,
+            "prior_12m_bear_contraction_months": 2,
+            "prior_6m_max_fan_width_pct": 28.818,
+            "prior_12m_max_fan_width_pct": 28.818,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": -2.722,
+            "start_price_vs_ema50_pct": -23.571,
+            "prior_6m_state_sequence": [
+              "bear_fan_expansion",
+              "bear_fan_flat",
+              "bear_fan_contraction",
+              "bear_fan_flat"
+            ],
+            "start_bear_order": true,
+            "start_bull_order": false
+          },
           "price_change_pct": -6.38,
           "forward_outcomes": {
             "3": {
@@ -115534,6 +116691,25 @@
           "count": 2,
           "end_date": "2024-10-31",
           "duration_months": 2,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 2,
+            "prior_12m_bear_expansion_months": 8,
+            "prior_6m_bear_contraction_months": 2,
+            "prior_12m_bear_contraction_months": 2,
+            "prior_6m_max_fan_width_pct": 20.117,
+            "prior_12m_max_fan_width_pct": 28.818,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": -2.074,
+            "start_price_vs_ema50_pct": -0.398,
+            "prior_6m_state_sequence": [
+              "bear_fan_flat",
+              "bear_fan_contraction",
+              "bear_fan_flat",
+              "bear_fan_expansion"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": false
+          },
           "price_change_pct": -0.49,
           "forward_outcomes": {
             "3": {
@@ -115562,6 +116738,25 @@
           "count": 1,
           "end_date": "2024-11-29",
           "duration_months": 1,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 2,
+            "prior_12m_bear_expansion_months": 6,
+            "prior_6m_bear_contraction_months": 1,
+            "prior_12m_bear_contraction_months": 2,
+            "prior_6m_max_fan_width_pct": 20.117,
+            "prior_12m_max_fan_width_pct": 28.818,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 0.023,
+            "start_price_vs_ema50_pct": 1.802,
+            "prior_6m_state_sequence": [
+              "bear_fan_contraction",
+              "bear_fan_flat",
+              "bear_fan_expansion",
+              "fan_compression"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": false
+          },
           "price_change_pct": 0.0,
           "forward_outcomes": {
             "3": {
@@ -115590,6 +116785,25 @@
           "count": 8,
           "end_date": "2025-07-31",
           "duration_months": 8,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 2,
+            "prior_12m_bear_expansion_months": 5,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 2,
+            "prior_6m_max_fan_width_pct": 20.117,
+            "prior_12m_max_fan_width_pct": 28.818,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": -0.038,
+            "start_price_vs_ema50_pct": -1.894,
+            "prior_6m_state_sequence": [
+              "bear_fan_flat",
+              "bear_fan_expansion",
+              "fan_compression",
+              "mixed_transition"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": false
+          },
           "price_change_pct": 8.72,
           "forward_outcomes": {
             "3": {
@@ -115618,6 +116832,22 @@
           "count": 4,
           "end_date": "2025-11-28",
           "duration_months": 4,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 1,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 5.569,
+            "prior_12m_max_fan_width_pct": 20.117,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 1.611,
+            "start_price_vs_ema50_pct": 31.719,
+            "prior_6m_state_sequence": [
+              "fan_compression"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": true
+          },
           "price_change_pct": 5.62,
           "forward_outcomes": {
             "3": {
@@ -115646,6 +116876,23 @@
           "count": 1,
           "end_date": "2025-12-31",
           "duration_months": 1,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 21.75,
+            "prior_12m_max_fan_width_pct": 21.75,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 4.619,
+            "start_price_vs_ema50_pct": 36.985,
+            "prior_6m_state_sequence": [
+              "fan_compression",
+              "bull_fan_expansion"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": true
+          },
           "price_change_pct": 0.0,
           "forward_outcomes": {
             "3": {
@@ -115674,6 +116921,24 @@
           "count": 4,
           "end_date": "2026-04-30",
           "duration_months": 4,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 21.75,
+            "prior_12m_max_fan_width_pct": 21.75,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 4.639,
+            "start_price_vs_ema50_pct": 40.729,
+            "prior_6m_state_sequence": [
+              "fan_compression",
+              "bull_fan_expansion",
+              "bull_fan_flat"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": true
+          },
           "price_change_pct": 9.89,
           "forward_outcomes": {
             "3": {
@@ -115702,6 +116967,24 @@
           "count": 2,
           "end_date": "2026-06-30",
           "duration_months": 2,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 20.711,
+            "prior_12m_max_fan_width_pct": 21.75,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 5.763,
+            "start_price_vs_ema50_pct": 58.129,
+            "prior_6m_state_sequence": [
+              "bull_fan_expansion",
+              "bull_fan_flat",
+              "bull_fan_contraction"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": true
+          },
           "price_change_pct": 7.55,
           "forward_outcomes": {
             "3": {
@@ -115730,6 +117013,23 @@
           "count": 1,
           "end_date": "2026-07-31",
           "duration_months": 1,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 23.056,
+            "prior_12m_max_fan_width_pct": 23.056,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 6.378,
+            "start_price_vs_ema50_pct": 26.093,
+            "prior_6m_state_sequence": [
+              "bull_fan_contraction",
+              "bull_fan_expansion"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": true
+          },
           "price_change_pct": 0.0,
           "forward_outcomes": {
             "3": {
@@ -115758,6 +117058,24 @@
           "count": 4,
           "end_date": "2026-11-30",
           "duration_months": 4,
+          "pre_context": {
+            "prior_6m_bear_expansion_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_6m_max_fan_width_pct": 23.056,
+            "prior_12m_max_fan_width_pct": 23.056,
+            "start_fan_width_36m_percentile": null,
+            "start_ema50_slope_3m_pct": 5.062,
+            "start_price_vs_ema50_pct": 28.174,
+            "prior_6m_state_sequence": [
+              "bull_fan_contraction",
+              "bull_fan_expansion",
+              "bull_top_transition"
+            ],
+            "start_bear_order": false,
+            "start_bull_order": false
+          },
           "price_change_pct": -26.07,
           "forward_outcomes": {
             "3": {
@@ -115778,6 +117096,216 @@
           }
         }
       ],
+      "compression_context_comparison": {
+        "high": {
+          "episodes": 1,
+          "avg_prior_6m_bear_expansion_months": 3.0,
+          "avg_start_price_vs_ema50_pct": 3.94,
+          "forward_6m_positive": 0,
+          "forward_6m_complete": 1,
+          "examples": [
+            {
+              "start": "2023-01-31",
+              "months": 2,
+              "pre_context": {
+                "prior_6m_bear_expansion_months": 3,
+                "prior_12m_bear_expansion_months": 3,
+                "prior_6m_bear_contraction_months": 0,
+                "prior_12m_bear_contraction_months": 0,
+                "prior_6m_max_fan_width_pct": 14.718,
+                "prior_12m_max_fan_width_pct": 15.072,
+                "start_fan_width_36m_percentile": null,
+                "start_ema50_slope_3m_pct": -0.284,
+                "start_price_vs_ema50_pct": 3.94,
+                "prior_6m_state_sequence": [
+                  "fan_compression",
+                  "bear_fan_expansion",
+                  "bear_fan_flat"
+                ],
+                "start_bear_order": false,
+                "start_bull_order": false
+              },
+              "forward_6m": {
+                "status": "complete",
+                "return_pct": -13.34,
+                "max_drawdown_pct": -15.01
+              }
+            }
+          ]
+        },
+        "low": {
+          "episodes": 6,
+          "avg_prior_6m_bear_expansion_months": 1.0,
+          "avg_start_price_vs_ema50_pct": 3.73,
+          "forward_6m_positive": 3,
+          "forward_6m_complete": 6,
+          "examples": [
+            {
+              "start": "2016-01-29",
+              "months": 11,
+              "pre_context": {
+                "prior_6m_bear_expansion_months": 0,
+                "prior_12m_bear_expansion_months": 0,
+                "prior_6m_bear_contraction_months": 0,
+                "prior_12m_bear_contraction_months": 0,
+                "prior_6m_max_fan_width_pct": 30.09,
+                "prior_12m_max_fan_width_pct": 35.626,
+                "start_fan_width_36m_percentile": null,
+                "start_ema50_slope_3m_pct": 6.447,
+                "start_price_vs_ema50_pct": 19.993,
+                "prior_6m_state_sequence": [
+                  "bull_fan_flat",
+                  "mixed_transition",
+                  "bull_fan_contraction",
+                  "bull_fan_flat"
+                ],
+                "start_bear_order": false,
+                "start_bull_order": false
+              },
+              "forward_6m": {
+                "status": "complete",
+                "return_pct": 6.44,
+                "max_drawdown_pct": -5.69
+              }
+            },
+            {
+              "start": "2018-03-30",
+              "months": 2,
+              "pre_context": {
+                "prior_6m_bear_expansion_months": 2,
+                "prior_12m_bear_expansion_months": 6,
+                "prior_6m_bear_contraction_months": 1,
+                "prior_12m_bear_contraction_months": 2,
+                "prior_6m_max_fan_width_pct": 7.99,
+                "prior_12m_max_fan_width_pct": 11.48,
+                "start_fan_width_36m_percentile": null,
+                "start_ema50_slope_3m_pct": -0.183,
+                "start_price_vs_ema50_pct": 4.143,
+                "prior_6m_state_sequence": [
+                  "mixed_transition",
+                  "bear_fan_contraction",
+                  "bear_fan_expansion",
+                  "bear_fan_flat"
+                ],
+                "start_bear_order": false,
+                "start_bull_order": false
+              },
+              "forward_6m": {
+                "status": "complete",
+                "return_pct": -25.74,
+                "max_drawdown_pct": -25.74
+              }
+            },
+            {
+              "start": "2019-07-31",
+              "months": 5,
+              "pre_context": {
+                "prior_6m_bear_expansion_months": 0,
+                "prior_12m_bear_expansion_months": 6,
+                "prior_6m_bear_contraction_months": 0,
+                "prior_12m_bear_contraction_months": 0,
+                "prior_6m_max_fan_width_pct": 26.2,
+                "prior_12m_max_fan_width_pct": 26.2,
+                "start_fan_width_36m_percentile": null,
+                "start_ema50_slope_3m_pct": -1.117,
+                "start_price_vs_ema50_pct": -6.025,
+                "prior_6m_state_sequence": [
+                  "bear_fan_flat",
+                  "mixed_transition"
+                ],
+                "start_bear_order": false,
+                "start_bull_order": false
+              },
+              "forward_6m": {
+                "status": "complete",
+                "return_pct": 22.76,
+                "max_drawdown_pct": 2.58
+              }
+            },
+            {
+              "start": "2022-07-29",
+              "months": 2,
+              "pre_context": {
+                "prior_6m_bear_expansion_months": 0,
+                "prior_12m_bear_expansion_months": 0,
+                "prior_6m_bear_contraction_months": 0,
+                "prior_12m_bear_contraction_months": 0,
+                "prior_6m_max_fan_width_pct": 15.072,
+                "prior_12m_max_fan_width_pct": 18.924,
+                "start_fan_width_36m_percentile": null,
+                "start_ema50_slope_3m_pct": 0.65,
+                "start_price_vs_ema50_pct": 6.591,
+                "prior_6m_state_sequence": [
+                  "mixed_transition"
+                ],
+                "start_bear_order": false,
+                "start_bull_order": false
+              },
+              "forward_6m": {
+                "status": "complete",
+                "return_pct": -3.36,
+                "max_drawdown_pct": -15.18
+              }
+            },
+            {
+              "start": "2024-09-30",
+              "months": 2,
+              "pre_context": {
+                "prior_6m_bear_expansion_months": 2,
+                "prior_12m_bear_expansion_months": 8,
+                "prior_6m_bear_contraction_months": 2,
+                "prior_12m_bear_contraction_months": 2,
+                "prior_6m_max_fan_width_pct": 20.117,
+                "prior_12m_max_fan_width_pct": 28.818,
+                "start_fan_width_36m_percentile": null,
+                "start_ema50_slope_3m_pct": -2.074,
+                "start_price_vs_ema50_pct": -0.398,
+                "prior_6m_state_sequence": [
+                  "bear_fan_flat",
+                  "bear_fan_contraction",
+                  "bear_fan_flat",
+                  "bear_fan_expansion"
+                ],
+                "start_bear_order": false,
+                "start_bull_order": false
+              },
+              "forward_6m": {
+                "status": "complete",
+                "return_pct": -3.28,
+                "max_drawdown_pct": -5.12
+              }
+            },
+            {
+              "start": "2024-12-31",
+              "months": 8,
+              "pre_context": {
+                "prior_6m_bear_expansion_months": 2,
+                "prior_12m_bear_expansion_months": 5,
+                "prior_6m_bear_contraction_months": 0,
+                "prior_12m_bear_contraction_months": 2,
+                "prior_6m_max_fan_width_pct": 20.117,
+                "prior_12m_max_fan_width_pct": 28.818,
+                "start_fan_width_36m_percentile": null,
+                "start_ema50_slope_3m_pct": -0.038,
+                "start_price_vs_ema50_pct": -1.894,
+                "prior_6m_state_sequence": [
+                  "bear_fan_flat",
+                  "bear_fan_expansion",
+                  "fan_compression",
+                  "mixed_transition"
+                ],
+                "start_bear_order": false,
+                "start_bull_order": false
+              },
+              "forward_6m": {
+                "status": "complete",
+                "return_pct": 0.53,
+                "max_drawdown_pct": -9.04
+              }
+            }
+          ]
+        }
+      },
       "state_episode_count": 74,
       "state_counts": {
         "bear_bottom_transition": 1,
@@ -116165,7 +117693,7 @@
     "research_only": true
   },
   "monthly_fan_weekly_gate_audit": {
-    "version": "1.2.8",
+    "version": "1.2.9",
     "method": "把每个因果周线bull_watch/bull_confirmed区间首周，与该日期之前最近一个已完成月线EMA扇状态对齐。严格实验门槛=月线处于bull_fan_contraction/divergence/flat，且月收盘高于EMA50。历史周期标签只用于事后分组，不参与信号生成。",
     "weekly_bull_signal_count": 17,
     "strict_gate_pass_count": 9,
