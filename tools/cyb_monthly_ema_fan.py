@@ -886,6 +886,10 @@ def monthly_fan_three_path_stress_audit(monthly_states, weekly_confirmations, we
         context_d = _date.fromisoformat(context_date)
         per_path = {}
         for key in path_keys:
+            if key == "bull_continuation":
+                per_path[key] = {"matched": False, "not_applicable": "non_bottom_path",
+                                 "lead_days": None, "episode_start": None}
+                continue
             eligible = [ep for ep in episodes[key]
                         if ep["start_date"] <= context_date and
                         (context_d - _date.fromisoformat(ep["end_date"])).days <= 365]
@@ -909,7 +913,8 @@ def monthly_fan_three_path_stress_audit(monthly_states, weekly_confirmations, we
         for ep in episodes[key]:
             link = linked_by_path[key].get(ep["start_date"])
             age = (as_of - _date.fromisoformat(ep["end_date"])).days
-            outcome = ("linked_to_strict_weekly_confirmation" if link else
+            outcome = ("not_applicable_non_bottom_path" if key == "bull_continuation" else
+                       "linked_to_strict_weekly_confirmation" if link else
                        "pending_52w" if age < 365 else "no_weekly_confirmation_within_52w")
             item = {**ep, "confirmation_date": link["confirmation_date"] if link else None,
                     "lead_days": link["lead_days"] if link else None,
@@ -921,6 +926,7 @@ def monthly_fan_three_path_stress_audit(monthly_states, weekly_confirmations, we
             "linked_to_weekly_confirmation": sum(x["confirmation_date"] is not None for x in rows),
             "pending_52w": sum(x["followup_status"] == "pending_52w" for x in rows),
             "no_confirmation_within_52w": sum(x["followup_status"] == "no_weekly_confirmation_within_52w" for x in rows),
+            "not_applicable_non_bottom_path": sum(x["followup_status"] == "not_applicable_non_bottom_path" for x in rows),
             "median_lead_days": (_median([x["lead_days"] for x in rows if x["lead_days"] is not None])
                                  if any(x["lead_days"] is not None for x in rows) else None),
             "events": rows
@@ -941,12 +947,20 @@ def monthly_fan_three_path_stress_audit(monthly_states, weekly_confirmations, we
             pair_overlap[left + "__" + right] = {"overlap_count": len(overlaps), "events": overlaps}
 
     monthly_concurrency = {"0": 0, "1": 0, "2": 0, "3": 0}
+    path_month_exclusivity = {key: {"total_active_months": 0, "exclusive_months": 0,
+                                   "shared_months": 0} for key in path_keys}
     combined = []
     active_current = None
     for row in monthly_states:
         active = [key for key in path_keys
                   if (row.get("paths", {}).get(key, {}).get("status") in ("candidate", "confirmed"))]
         monthly_concurrency[str(len(active))] += 1
+        for key in active:
+            path_month_exclusivity[key]["total_active_months"] += 1
+            if len(active) == 1:
+                path_month_exclusivity[key]["exclusive_months"] += 1
+            else:
+                path_month_exclusivity[key]["shared_months"] += 1
         if active:
             if active_current is None:
                 active_current = {"start_date": row["date"], "end_date": row["date"],
@@ -979,6 +993,7 @@ def monthly_fan_three_path_stress_audit(monthly_states, weekly_confirmations, we
         "path_episode_summary": path_summary,
         "pairwise_overlap": pair_overlap,
         "monthly_concurrency": monthly_concurrency,
+        "path_month_exclusivity": path_month_exclusivity,
         "combined_union_events": combined,
         "combined_union_event_count": len(combined),
         "weekly_confirmation_linkage": confirmation_links,
@@ -990,7 +1005,7 @@ def monthly_fan_three_path_stress_audit(monthly_states, weekly_confirmations, we
         },
         "major_bull_candidate_not_flagged_by_path": missed_major_bull,
         "as_of_date": as_of.isoformat(),
-        "method": "路径候选/连续确认的连续月区间构成路径事件；区间相交计为路径重叠；三路径任一激活构成联合事件；每个严格周线确认匹配此前365天内最近启动的路径事件。未满52周观察期的事件保留pending。"
+        "method": "路径候选/连续确认的连续月区间构成路径事件；区间相交计为路径重叠；三路径任一激活构成联合事件；V形/慢底匹配严格周线确认，多头延续不作为底部路径，不参与确认链接；未满52周观察期的底部路径事件保留pending。"
     }
 
 
