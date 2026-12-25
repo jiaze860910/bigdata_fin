@@ -1,6 +1,6 @@
 {
   "model": "创业板完整大周期研究版",
-  "version": "1.3.7",
+  "version": "1.3.8",
   "data_start": "2010-06-01",
   "analysis_start": "2013-01-01",
   "data_end": "2026-12-25",
@@ -125494,7 +125494,7 @@
     "research_only": true
   },
   "monthly_fan_three_path_audit": {
-    "version": "1.3.7",
+    "version": "1.3.8",
     "research_only": true,
     "latest_completed_month": "2026-11-30",
     "latest_paths": {
@@ -136562,6 +136562,1002 @@
         "不使用历史事后周期标签参与实时归属，不使用未来数据。"
       ]
     },
+    "path_structure_differential_audit": {
+      "version": "1.3.8",
+      "research_only": true,
+      "analysis_start": "2013-01-01",
+      "candidate_onset_counts": {
+        "v_shape_recovery": 6,
+        "slow_base_formation": 5,
+        "same_month_overlap": 5,
+        "v_only_onsets": 1,
+        "slow_only_onsets": 0
+      },
+      "groups": {
+        "v_shape_all": {
+          "n": 6,
+          "dates": [
+            "2013-02-28",
+            "2014-05-30",
+            "2019-04-30",
+            "2019-09-30",
+            "2024-11-29",
+            "2025-07-31"
+          ],
+          "fan_width_pct": {
+            "median": 5.872,
+            "min": 3.027,
+            "max": 12.592,
+            "available": 6
+          },
+          "fan_width_vs_6m_high_pct": {
+            "median": -53.365,
+            "min": -80.47,
+            "max": 15.59,
+            "available": 6
+          },
+          "prior_6m_width_compression_pct": {
+            "median": -58.985,
+            "min": -80.47,
+            "max": 15.59,
+            "available": 6
+          },
+          "contraction_streak_months": {
+            "median": 0.0,
+            "min": 0,
+            "max": 4,
+            "available": 6
+          },
+          "expansion_streak_months": {
+            "median": 1.0,
+            "min": 0,
+            "max": 3,
+            "available": 6
+          },
+          "fan_width_change_3m_pct_point": {
+            "median": -10.185,
+            "min": -21.084,
+            "max": 4.301,
+            "available": 6
+          },
+          "fan_convergence_1m_pct": {
+            "median": 11.12,
+            "min": -22.63,
+            "max": 177.76,
+            "available": 6
+          },
+          "positive_slope_count": {
+            "median": 7.0,
+            "min": 5,
+            "max": 7,
+            "available": 6
+          },
+          "negative_slope_count": {
+            "median": 0.0,
+            "min": 0,
+            "max": 2,
+            "available": 6
+          },
+          "ema3_slope_3m_pct": {
+            "median": 15.357,
+            "min": -6.662,
+            "max": 29.18,
+            "available": 6
+          },
+          "ema5_slope_3m_pct": {
+            "median": 9.713,
+            "min": -3.323,
+            "max": 20.87,
+            "available": 6
+          },
+          "ema8_slope_3m_pct": {
+            "median": 6.072,
+            "min": 0.212,
+            "max": 13.424,
+            "available": 6
+          },
+          "ema10_slope_3m_pct": {
+            "median": 4.681,
+            "min": 1.759,
+            "max": 10.245,
+            "available": 6
+          },
+          "ema20_slope_3m_pct": {
+            "median": 1.301,
+            "min": 0.449,
+            "max": 4.636,
+            "available": 6
+          },
+          "prior_6m_bear_expansion_months": {
+            "median": 0.5,
+            "min": 0,
+            "max": 3,
+            "available": 6
+          },
+          "prior_6m_bear_contraction_months": {
+            "median": 1.0,
+            "min": 0,
+            "max": 3,
+            "available": 6
+          },
+          "prior_6m_compression_months": {
+            "median": 0.0,
+            "min": 0,
+            "max": 0,
+            "available": 6
+          },
+          "prior_12m_bear_expansion_months": {
+            "median": 3.5,
+            "min": 0,
+            "max": 7,
+            "available": 6
+          },
+          "prior_12m_bear_contraction_months": {
+            "median": 1.0,
+            "min": 0,
+            "max": 7,
+            "available": 6
+          },
+          "prior_12m_compression_months": {
+            "median": 0.0,
+            "min": 0,
+            "max": 0,
+            "available": 6
+          },
+          "bear_order_count": 0,
+          "bull_order_count": 0
+        },
+        "slow_base_all": {
+          "n": 5,
+          "dates": [
+            "2013-02-28",
+            "2019-04-30",
+            "2019-09-30",
+            "2024-11-29",
+            "2025-07-31"
+          ],
+          "fan_width_pct": {
+            "median": 5.569,
+            "min": 3.027,
+            "max": 7.292,
+            "available": 5
+          },
+          "fan_width_vs_6m_high_pct": {
+            "median": -63.75,
+            "min": -80.47,
+            "max": 15.59,
+            "available": 5
+          },
+          "prior_6m_width_compression_pct": {
+            "median": -63.75,
+            "min": -80.47,
+            "max": 15.59,
+            "available": 5
+          },
+          "contraction_streak_months": {
+            "median": 0,
+            "min": 0,
+            "max": 3,
+            "available": 5
+          },
+          "expansion_streak_months": {
+            "median": 1,
+            "min": 0,
+            "max": 3,
+            "available": 5
+          },
+          "fan_width_change_3m_pct_point": {
+            "median": -11.596,
+            "min": -21.084,
+            "max": 4.301,
+            "available": 5
+          },
+          "fan_convergence_1m_pct": {
+            "median": 15.45,
+            "min": -22.63,
+            "max": 177.76,
+            "available": 5
+          },
+          "positive_slope_count": {
+            "median": 7,
+            "min": 7,
+            "max": 7,
+            "available": 5
+          },
+          "negative_slope_count": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "available": 5
+          },
+          "ema3_slope_3m_pct": {
+            "median": 22.256,
+            "min": 5.264,
+            "max": 29.18,
+            "available": 5
+          },
+          "ema5_slope_3m_pct": {
+            "median": 14.294,
+            "min": 4.406,
+            "max": 20.87,
+            "available": 5
+          },
+          "ema8_slope_3m_pct": {
+            "median": 8.432,
+            "min": 3.534,
+            "max": 13.424,
+            "available": 5
+          },
+          "ema10_slope_3m_pct": {
+            "median": 6.091,
+            "min": 2.87,
+            "max": 10.245,
+            "available": 5
+          },
+          "ema20_slope_3m_pct": {
+            "median": 1.04,
+            "min": 0.449,
+            "max": 2.923,
+            "available": 5
+          },
+          "prior_6m_bear_expansion_months": {
+            "median": 1,
+            "min": 0,
+            "max": 3,
+            "available": 5
+          },
+          "prior_6m_bear_contraction_months": {
+            "median": 1,
+            "min": 0,
+            "max": 3,
+            "available": 5
+          },
+          "prior_6m_compression_months": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "available": 5
+          },
+          "prior_12m_bear_expansion_months": {
+            "median": 4,
+            "min": 2,
+            "max": 7,
+            "available": 5
+          },
+          "prior_12m_bear_contraction_months": {
+            "median": 1,
+            "min": 1,
+            "max": 7,
+            "available": 5
+          },
+          "prior_12m_compression_months": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "available": 5
+          },
+          "bear_order_count": 0,
+          "bull_order_count": 0
+        },
+        "v_shape_exclusive": {
+          "n": 1,
+          "dates": [
+            "2014-05-30"
+          ],
+          "fan_width_pct": {
+            "median": 12.592,
+            "min": 12.592,
+            "max": 12.592,
+            "available": 1
+          },
+          "fan_width_vs_6m_high_pct": {
+            "median": -41.73,
+            "min": -41.73,
+            "max": -41.73,
+            "available": 1
+          },
+          "prior_6m_width_compression_pct": {
+            "median": -42.57,
+            "min": -42.57,
+            "max": -42.57,
+            "available": 1
+          },
+          "contraction_streak_months": {
+            "median": 4,
+            "min": 4,
+            "max": 4,
+            "available": 1
+          },
+          "expansion_streak_months": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "available": 1
+          },
+          "fan_width_change_3m_pct_point": {
+            "median": -8.774,
+            "min": -8.774,
+            "max": -8.774,
+            "available": 1
+          },
+          "fan_convergence_1m_pct": {
+            "median": -13.82,
+            "min": -13.82,
+            "max": -13.82,
+            "available": 1
+          },
+          "positive_slope_count": {
+            "median": 5,
+            "min": 5,
+            "max": 5,
+            "available": 1
+          },
+          "negative_slope_count": {
+            "median": 2,
+            "min": 2,
+            "max": 2,
+            "available": 1
+          },
+          "ema3_slope_3m_pct": {
+            "median": -6.662,
+            "min": -6.662,
+            "max": -6.662,
+            "available": 1
+          },
+          "ema5_slope_3m_pct": {
+            "median": -3.323,
+            "min": -3.323,
+            "max": -3.323,
+            "available": 1
+          },
+          "ema8_slope_3m_pct": {
+            "median": 0.212,
+            "min": 0.212,
+            "max": 0.212,
+            "available": 1
+          },
+          "ema10_slope_3m_pct": {
+            "median": 1.759,
+            "min": 1.759,
+            "max": 1.759,
+            "available": 1
+          },
+          "ema20_slope_3m_pct": {
+            "median": 4.636,
+            "min": 4.636,
+            "max": 4.636,
+            "available": 1
+          },
+          "prior_6m_bear_expansion_months": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "available": 1
+          },
+          "prior_6m_bear_contraction_months": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "available": 1
+          },
+          "prior_6m_compression_months": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "available": 1
+          },
+          "prior_12m_bear_expansion_months": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "available": 1
+          },
+          "prior_12m_bear_contraction_months": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "available": 1
+          },
+          "prior_12m_compression_months": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "available": 1
+          },
+          "bear_order_count": 0,
+          "bull_order_count": 0
+        },
+        "slow_base_exclusive": {
+          "n": 0,
+          "dates": [],
+          "fan_width_pct": {
+            "median": null,
+            "min": null,
+            "max": null,
+            "available": 0
+          },
+          "fan_width_vs_6m_high_pct": {
+            "median": null,
+            "min": null,
+            "max": null,
+            "available": 0
+          },
+          "prior_6m_width_compression_pct": {
+            "median": null,
+            "min": null,
+            "max": null,
+            "available": 0
+          },
+          "contraction_streak_months": {
+            "median": null,
+            "min": null,
+            "max": null,
+            "available": 0
+          },
+          "expansion_streak_months": {
+            "median": null,
+            "min": null,
+            "max": null,
+            "available": 0
+          },
+          "fan_width_change_3m_pct_point": {
+            "median": null,
+            "min": null,
+            "max": null,
+            "available": 0
+          },
+          "fan_convergence_1m_pct": {
+            "median": null,
+            "min": null,
+            "max": null,
+            "available": 0
+          },
+          "positive_slope_count": {
+            "median": null,
+            "min": null,
+            "max": null,
+            "available": 0
+          },
+          "negative_slope_count": {
+            "median": null,
+            "min": null,
+            "max": null,
+            "available": 0
+          },
+          "ema3_slope_3m_pct": {
+            "median": null,
+            "min": null,
+            "max": null,
+            "available": 0
+          },
+          "ema5_slope_3m_pct": {
+            "median": null,
+            "min": null,
+            "max": null,
+            "available": 0
+          },
+          "ema8_slope_3m_pct": {
+            "median": null,
+            "min": null,
+            "max": null,
+            "available": 0
+          },
+          "ema10_slope_3m_pct": {
+            "median": null,
+            "min": null,
+            "max": null,
+            "available": 0
+          },
+          "ema20_slope_3m_pct": {
+            "median": null,
+            "min": null,
+            "max": null,
+            "available": 0
+          },
+          "prior_6m_bear_expansion_months": {
+            "median": null,
+            "min": null,
+            "max": null,
+            "available": 0
+          },
+          "prior_6m_bear_contraction_months": {
+            "median": null,
+            "min": null,
+            "max": null,
+            "available": 0
+          },
+          "prior_6m_compression_months": {
+            "median": null,
+            "min": null,
+            "max": null,
+            "available": 0
+          },
+          "prior_12m_bear_expansion_months": {
+            "median": null,
+            "min": null,
+            "max": null,
+            "available": 0
+          },
+          "prior_12m_bear_contraction_months": {
+            "median": null,
+            "min": null,
+            "max": null,
+            "available": 0
+          },
+          "prior_12m_compression_months": {
+            "median": null,
+            "min": null,
+            "max": null,
+            "available": 0
+          },
+          "bear_order_count": 0,
+          "bull_order_count": 0
+        },
+        "same_month_overlap": {
+          "n": 5,
+          "dates": [
+            "2013-02-28",
+            "2019-04-30",
+            "2019-09-30",
+            "2024-11-29",
+            "2025-07-31"
+          ],
+          "fan_width_pct": {
+            "median": 5.569,
+            "min": 3.027,
+            "max": 7.292,
+            "available": 5
+          },
+          "fan_width_vs_6m_high_pct": {
+            "median": -63.75,
+            "min": -80.47,
+            "max": 15.59,
+            "available": 5
+          },
+          "prior_6m_width_compression_pct": {
+            "median": -63.75,
+            "min": -80.47,
+            "max": 15.59,
+            "available": 5
+          },
+          "contraction_streak_months": {
+            "median": 0,
+            "min": 0,
+            "max": 3,
+            "available": 5
+          },
+          "expansion_streak_months": {
+            "median": 1,
+            "min": 0,
+            "max": 3,
+            "available": 5
+          },
+          "fan_width_change_3m_pct_point": {
+            "median": -11.596,
+            "min": -21.084,
+            "max": 4.301,
+            "available": 5
+          },
+          "fan_convergence_1m_pct": {
+            "median": 15.45,
+            "min": -22.63,
+            "max": 177.76,
+            "available": 5
+          },
+          "positive_slope_count": {
+            "median": 7,
+            "min": 7,
+            "max": 7,
+            "available": 5
+          },
+          "negative_slope_count": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "available": 5
+          },
+          "ema3_slope_3m_pct": {
+            "median": 22.256,
+            "min": 5.264,
+            "max": 29.18,
+            "available": 5
+          },
+          "ema5_slope_3m_pct": {
+            "median": 14.294,
+            "min": 4.406,
+            "max": 20.87,
+            "available": 5
+          },
+          "ema8_slope_3m_pct": {
+            "median": 8.432,
+            "min": 3.534,
+            "max": 13.424,
+            "available": 5
+          },
+          "ema10_slope_3m_pct": {
+            "median": 6.091,
+            "min": 2.87,
+            "max": 10.245,
+            "available": 5
+          },
+          "ema20_slope_3m_pct": {
+            "median": 1.04,
+            "min": 0.449,
+            "max": 2.923,
+            "available": 5
+          },
+          "prior_6m_bear_expansion_months": {
+            "median": 1,
+            "min": 0,
+            "max": 3,
+            "available": 5
+          },
+          "prior_6m_bear_contraction_months": {
+            "median": 1,
+            "min": 0,
+            "max": 3,
+            "available": 5
+          },
+          "prior_6m_compression_months": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "available": 5
+          },
+          "prior_12m_bear_expansion_months": {
+            "median": 4,
+            "min": 2,
+            "max": 7,
+            "available": 5
+          },
+          "prior_12m_bear_contraction_months": {
+            "median": 1,
+            "min": 1,
+            "max": 7,
+            "available": 5
+          },
+          "prior_12m_compression_months": {
+            "median": 0,
+            "min": 0,
+            "max": 0,
+            "available": 5
+          },
+          "bear_order_count": 0,
+          "bull_order_count": 0
+        }
+      },
+      "candidate_onsets": {
+        "v_shape_recovery": [
+          {
+            "date": "2013-02-28",
+            "close": 861.095,
+            "state": "bull_fan_contraction",
+            "bear_order": false,
+            "bull_order": false,
+            "fan_width_pct": 6.175,
+            "fan_width_vs_6m_high_pct": -65.25,
+            "prior_6m_width_compression_pct": -65.25,
+            "contraction_streak_months": 0,
+            "expansion_streak_months": 1,
+            "fan_width_change_3m_pct_point": -11.596,
+            "fan_convergence_1m_pct": 6.79,
+            "positive_slope_count": 7,
+            "negative_slope_count": 0,
+            "ema3_slope_3m_pct": 22.256,
+            "ema5_slope_3m_pct": 14.294,
+            "ema8_slope_3m_pct": 8.432,
+            "ema10_slope_3m_pct": 6.091,
+            "ema20_slope_3m_pct": 1.04,
+            "ema50_slope_3m_pct": -0.742,
+            "price_vs_ema50_pct": null,
+            "prior_6m_bear_expansion_months": 1,
+            "prior_6m_bear_contraction_months": 3,
+            "prior_6m_compression_months": 0,
+            "prior_12m_bear_expansion_months": 3,
+            "prior_12m_bear_contraction_months": 7,
+            "prior_12m_compression_months": 0
+          },
+          {
+            "date": "2014-05-30",
+            "close": 1318.127,
+            "state": "bull_fan_contraction",
+            "bear_order": false,
+            "bull_order": false,
+            "fan_width_pct": 12.592,
+            "fan_width_vs_6m_high_pct": -41.73,
+            "prior_6m_width_compression_pct": -42.57,
+            "contraction_streak_months": 4,
+            "expansion_streak_months": 0,
+            "fan_width_change_3m_pct_point": -8.774,
+            "fan_convergence_1m_pct": -13.82,
+            "positive_slope_count": 5,
+            "negative_slope_count": 2,
+            "ema3_slope_3m_pct": -6.662,
+            "ema5_slope_3m_pct": -3.323,
+            "ema8_slope_3m_pct": 0.212,
+            "ema10_slope_3m_pct": 1.759,
+            "ema20_slope_3m_pct": 4.636,
+            "ema50_slope_3m_pct": 3.764,
+            "price_vs_ema50_pct": null,
+            "prior_6m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_6m_compression_months": 0,
+            "prior_12m_bear_expansion_months": 0,
+            "prior_12m_bear_contraction_months": 0,
+            "prior_12m_compression_months": 0
+          },
+          {
+            "date": "2019-04-30",
+            "close": 1623.782,
+            "state": "bull_fan_contraction",
+            "bear_order": false,
+            "bull_order": false,
+            "fan_width_pct": 5.116,
+            "fan_width_vs_6m_high_pct": -80.47,
+            "prior_6m_width_compression_pct": -80.47,
+            "contraction_streak_months": 3,
+            "expansion_streak_months": 0,
+            "fan_width_change_3m_pct_point": -21.084,
+            "fan_convergence_1m_pct": -22.63,
+            "positive_slope_count": 7,
+            "negative_slope_count": 0,
+            "ema3_slope_3m_pct": 25.372,
+            "ema5_slope_3m_pct": 16.85,
+            "ema8_slope_3m_pct": 9.108,
+            "ema10_slope_3m_pct": 6.148,
+            "ema20_slope_3m_pct": 0.56,
+            "ema50_slope_3m_pct": -0.534,
+            "price_vs_ema50_pct": -3.915,
+            "prior_6m_bear_expansion_months": 3,
+            "prior_6m_bear_contraction_months": 1,
+            "prior_6m_compression_months": 0,
+            "prior_12m_bear_expansion_months": 7,
+            "prior_12m_bear_contraction_months": 1,
+            "prior_12m_compression_months": 0
+          },
+          {
+            "date": "2019-09-30",
+            "close": 1627.545,
+            "state": "bull_fan_contraction",
+            "bear_order": false,
+            "bull_order": false,
+            "fan_width_pct": 3.027,
+            "fan_width_vs_6m_high_pct": -42.98,
+            "prior_6m_width_compression_pct": -54.22,
+            "contraction_streak_months": 0,
+            "expansion_streak_months": 1,
+            "fan_width_change_3m_pct_point": -1.639,
+            "fan_convergence_1m_pct": 15.45,
+            "positive_slope_count": 7,
+            "negative_slope_count": 0,
+            "ema3_slope_3m_pct": 5.264,
+            "ema5_slope_3m_pct": 4.406,
+            "ema8_slope_3m_pct": 3.534,
+            "ema10_slope_3m_pct": 2.87,
+            "ema20_slope_3m_pct": 0.449,
+            "ema50_slope_3m_pct": -0.483,
+            "price_vs_ema50_pct": -2.372,
+            "prior_6m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_6m_compression_months": 0,
+            "prior_12m_bear_expansion_months": 4,
+            "prior_12m_bear_contraction_months": 1,
+            "prior_12m_compression_months": 0
+          },
+          {
+            "date": "2024-11-29",
+            "close": 2224.003,
+            "state": "bull_fan_contraction",
+            "bear_order": false,
+            "bull_order": false,
+            "fan_width_pct": 7.292,
+            "fan_width_vs_6m_high_pct": -63.75,
+            "prior_6m_width_compression_pct": -63.75,
+            "contraction_streak_months": 0,
+            "expansion_streak_months": 1,
+            "fan_width_change_3m_pct_point": -12.825,
+            "fan_convergence_1m_pct": 25.9,
+            "positive_slope_count": 7,
+            "negative_slope_count": 0,
+            "ema3_slope_3m_pct": 29.18,
+            "ema5_slope_3m_pct": 20.87,
+            "ema8_slope_3m_pct": 13.424,
+            "ema10_slope_3m_pct": 10.245,
+            "ema20_slope_3m_pct": 2.923,
+            "ema50_slope_3m_pct": 0.023,
+            "price_vs_ema50_pct": 1.802,
+            "prior_6m_bear_expansion_months": 2,
+            "prior_6m_bear_contraction_months": 1,
+            "prior_6m_compression_months": 0,
+            "prior_12m_bear_expansion_months": 6,
+            "prior_12m_bear_contraction_months": 2,
+            "prior_12m_compression_months": 0
+          },
+          {
+            "date": "2025-07-31",
+            "close": 2328.313,
+            "state": "bull_fan_divergence",
+            "bear_order": false,
+            "bull_order": false,
+            "fan_width_pct": 5.569,
+            "fan_width_vs_6m_high_pct": 15.59,
+            "prior_6m_width_compression_pct": 15.59,
+            "contraction_streak_months": 0,
+            "expansion_streak_months": 3,
+            "fan_width_change_3m_pct_point": 4.301,
+            "fan_convergence_1m_pct": 177.76,
+            "positive_slope_count": 7,
+            "negative_slope_count": 0,
+            "ema3_slope_3m_pct": 8.458,
+            "ema5_slope_3m_pct": 5.133,
+            "ema8_slope_3m_pct": 3.712,
+            "ema10_slope_3m_pct": 3.27,
+            "ema20_slope_3m_pct": 1.562,
+            "ema50_slope_3m_pct": -0.018,
+            "price_vs_ema50_pct": 7.506,
+            "prior_6m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 1,
+            "prior_6m_compression_months": 0,
+            "prior_12m_bear_expansion_months": 2,
+            "prior_12m_bear_contraction_months": 1,
+            "prior_12m_compression_months": 0
+          }
+        ],
+        "slow_base_formation": [
+          {
+            "date": "2013-02-28",
+            "close": 861.095,
+            "state": "bull_fan_contraction",
+            "bear_order": false,
+            "bull_order": false,
+            "fan_width_pct": 6.175,
+            "fan_width_vs_6m_high_pct": -65.25,
+            "prior_6m_width_compression_pct": -65.25,
+            "contraction_streak_months": 0,
+            "expansion_streak_months": 1,
+            "fan_width_change_3m_pct_point": -11.596,
+            "fan_convergence_1m_pct": 6.79,
+            "positive_slope_count": 7,
+            "negative_slope_count": 0,
+            "ema3_slope_3m_pct": 22.256,
+            "ema5_slope_3m_pct": 14.294,
+            "ema8_slope_3m_pct": 8.432,
+            "ema10_slope_3m_pct": 6.091,
+            "ema20_slope_3m_pct": 1.04,
+            "ema50_slope_3m_pct": -0.742,
+            "price_vs_ema50_pct": null,
+            "prior_6m_bear_expansion_months": 1,
+            "prior_6m_bear_contraction_months": 3,
+            "prior_6m_compression_months": 0,
+            "prior_12m_bear_expansion_months": 3,
+            "prior_12m_bear_contraction_months": 7,
+            "prior_12m_compression_months": 0
+          },
+          {
+            "date": "2019-04-30",
+            "close": 1623.782,
+            "state": "bull_fan_contraction",
+            "bear_order": false,
+            "bull_order": false,
+            "fan_width_pct": 5.116,
+            "fan_width_vs_6m_high_pct": -80.47,
+            "prior_6m_width_compression_pct": -80.47,
+            "contraction_streak_months": 3,
+            "expansion_streak_months": 0,
+            "fan_width_change_3m_pct_point": -21.084,
+            "fan_convergence_1m_pct": -22.63,
+            "positive_slope_count": 7,
+            "negative_slope_count": 0,
+            "ema3_slope_3m_pct": 25.372,
+            "ema5_slope_3m_pct": 16.85,
+            "ema8_slope_3m_pct": 9.108,
+            "ema10_slope_3m_pct": 6.148,
+            "ema20_slope_3m_pct": 0.56,
+            "ema50_slope_3m_pct": -0.534,
+            "price_vs_ema50_pct": -3.915,
+            "prior_6m_bear_expansion_months": 3,
+            "prior_6m_bear_contraction_months": 1,
+            "prior_6m_compression_months": 0,
+            "prior_12m_bear_expansion_months": 7,
+            "prior_12m_bear_contraction_months": 1,
+            "prior_12m_compression_months": 0
+          },
+          {
+            "date": "2019-09-30",
+            "close": 1627.545,
+            "state": "bull_fan_contraction",
+            "bear_order": false,
+            "bull_order": false,
+            "fan_width_pct": 3.027,
+            "fan_width_vs_6m_high_pct": -42.98,
+            "prior_6m_width_compression_pct": -54.22,
+            "contraction_streak_months": 0,
+            "expansion_streak_months": 1,
+            "fan_width_change_3m_pct_point": -1.639,
+            "fan_convergence_1m_pct": 15.45,
+            "positive_slope_count": 7,
+            "negative_slope_count": 0,
+            "ema3_slope_3m_pct": 5.264,
+            "ema5_slope_3m_pct": 4.406,
+            "ema8_slope_3m_pct": 3.534,
+            "ema10_slope_3m_pct": 2.87,
+            "ema20_slope_3m_pct": 0.449,
+            "ema50_slope_3m_pct": -0.483,
+            "price_vs_ema50_pct": -2.372,
+            "prior_6m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 0,
+            "prior_6m_compression_months": 0,
+            "prior_12m_bear_expansion_months": 4,
+            "prior_12m_bear_contraction_months": 1,
+            "prior_12m_compression_months": 0
+          },
+          {
+            "date": "2024-11-29",
+            "close": 2224.003,
+            "state": "bull_fan_contraction",
+            "bear_order": false,
+            "bull_order": false,
+            "fan_width_pct": 7.292,
+            "fan_width_vs_6m_high_pct": -63.75,
+            "prior_6m_width_compression_pct": -63.75,
+            "contraction_streak_months": 0,
+            "expansion_streak_months": 1,
+            "fan_width_change_3m_pct_point": -12.825,
+            "fan_convergence_1m_pct": 25.9,
+            "positive_slope_count": 7,
+            "negative_slope_count": 0,
+            "ema3_slope_3m_pct": 29.18,
+            "ema5_slope_3m_pct": 20.87,
+            "ema8_slope_3m_pct": 13.424,
+            "ema10_slope_3m_pct": 10.245,
+            "ema20_slope_3m_pct": 2.923,
+            "ema50_slope_3m_pct": 0.023,
+            "price_vs_ema50_pct": 1.802,
+            "prior_6m_bear_expansion_months": 2,
+            "prior_6m_bear_contraction_months": 1,
+            "prior_6m_compression_months": 0,
+            "prior_12m_bear_expansion_months": 6,
+            "prior_12m_bear_contraction_months": 2,
+            "prior_12m_compression_months": 0
+          },
+          {
+            "date": "2025-07-31",
+            "close": 2328.313,
+            "state": "bull_fan_divergence",
+            "bear_order": false,
+            "bull_order": false,
+            "fan_width_pct": 5.569,
+            "fan_width_vs_6m_high_pct": 15.59,
+            "prior_6m_width_compression_pct": 15.59,
+            "contraction_streak_months": 0,
+            "expansion_streak_months": 3,
+            "fan_width_change_3m_pct_point": 4.301,
+            "fan_convergence_1m_pct": 177.76,
+            "positive_slope_count": 7,
+            "negative_slope_count": 0,
+            "ema3_slope_3m_pct": 8.458,
+            "ema5_slope_3m_pct": 5.133,
+            "ema8_slope_3m_pct": 3.712,
+            "ema10_slope_3m_pct": 3.27,
+            "ema20_slope_3m_pct": 1.562,
+            "ema50_slope_3m_pct": -0.018,
+            "price_vs_ema50_pct": 7.506,
+            "prior_6m_bear_expansion_months": 0,
+            "prior_6m_bear_contraction_months": 1,
+            "prior_6m_compression_months": 0,
+            "prior_12m_bear_expansion_months": 2,
+            "prior_12m_bear_contraction_months": 1,
+            "prior_12m_compression_months": 0
+          }
+        ]
+      },
+      "interpretation": [
+        "比较对象是实时路径首次进入candidate的月份及其之前已完成月份，不使用未来月份。",
+        "前置6/12个月统计仅作描述性结构指纹，不是经过校准的判别器。",
+        "同月双路径触发样本不构成两份独立证据；独占样本极少时不推导普适阈值。",
+        "EMA50斜率与价格偏离仅展示，不作为慢底硬门槛。"
+      ]
+    },
     "dedup_sensitivity": [
       {
         "dedup_days": 91,
@@ -136712,7 +137708,7 @@
     "limitations": [
       "状态门槛为研究参数，尚未校准或冻结。",
       "月线样本和周线信号高度相关；去重窗口会改变事件数。",
-      "V形与慢底路径存在共振重叠，不能将同时触发的两条路径重复视为独立证据；V1.3.7新增唯一归属研究层。",
+      "V形与慢底路径存在共振重叠，不能将同时触发的两条路径重复视为独立证据；V1.3.7新增唯一归属研究层；V1.3.8新增候选触发前结构指纹比较。",
       "多头延续不是底部路径，不参与底部确认链接。",
       "候选/确认状态不等于真实底部或未来上涨概率。",
       "研究模块不连接策略A、正式六阶段、仓位阈值或cron。"
