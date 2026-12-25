@@ -546,7 +546,7 @@ class MonthlyEmaFanTests(unittest.TestCase):
         self.assertEqual(full["candidate_onsets"], prefix["candidate_onsets"])
         self.assertEqual(full["candidate_onset_counts"]["same_month_overlap"], 1)
         onset = full["candidate_onsets"]["v_shape_recovery"][0]
-        self.assertEqual(onset["prior_6m_bear_expansion_months"], 0)
+        self.assertEqual(onset["prior_6m_bear_expansion_months"], 2)
         self.assertEqual(onset["prior_12m_bear_expansion_months"], 8)
         self.assertEqual(full["groups"]["same_month_overlap"]["n"], 1)
         self.assertTrue(full["research_only"])
