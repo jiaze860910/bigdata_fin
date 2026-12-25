@@ -99,17 +99,25 @@ def causal_top_risk_replay(monthly_states, label_audit, alert_score=2, high_risk
             sy, sm = map(int, start[:7].split("-"))
             ey, em = map(int, end[:7].split("-"))
             return (ey - sy) * 12 + em - sm
+        age = month_diff(ep_at_peak["start_date"], peak) if ep_at_peak else None
+        recent_floor = month_diff(peak[:7] + "-01", "0001-01-01") if False else None
+        def within_months(signal_date, months):
+            return bool(signal_date and last and signal_date <= last["date"]
+                        and month_diff(signal_date, peak) <= months)
         target.update({
             "last_available_month_before_peak": last["date"] if last else None,
             "pre_peak_alert_active": ep_at_peak is not None,
             "alert_start_date": ep_at_peak["start_date"] if ep_at_peak else None,
-            "lead_months": month_diff(ep_at_peak["start_date"], peak) if ep_at_peak else None,
+            "alert_age_months": age,
+            "fresh_alert_within_3m": bool(ep_at_peak and age <= 3),
+            "fresh_alert_within_6m": bool(ep_at_peak and age <= 6),
+            "fresh_alert_within_12m": bool(ep_at_peak and age <= 12),
+            "lead_months": age,
             "pre_peak_score": _score(last)[0] if last else None,
-            "high_risk_before_peak": bool(ep_at_peak and ep_at_peak["first_high_risk_date"]
-                and ep_at_peak["first_high_risk_date"] <= last["date"]),
-            "structural_confirmation_before_peak": bool(ep_at_peak
-                and ep_at_peak["first_structural_confirmation_date"]
-                and ep_at_peak["first_structural_confirmation_date"] <= last["date"]),
+            "high_risk_before_peak": within_months(
+                ep_at_peak["first_high_risk_date"] if ep_at_peak else None, 12),
+            "structural_confirmation_before_peak": within_months(
+                ep_at_peak["first_structural_confirmation_date"] if ep_at_peak else None, 12),
         })
         event_scores.append(target)
     groups = {}
@@ -117,6 +125,9 @@ def causal_top_risk_replay(monthly_states, label_audit, alert_score=2, high_risk
         subset = [x for x in event_scores if x["group"] == group]
         groups[group] = {"events": len(subset),
             "pre_peak_alerts": sum(x["pre_peak_alert_active"] for x in subset),
+            "fresh_alerts_within_3m": sum(x["fresh_alert_within_3m"] for x in subset),
+            "fresh_alerts_within_6m": sum(x["fresh_alert_within_6m"] for x in subset),
+            "fresh_alerts_within_12m": sum(x["fresh_alert_within_12m"] for x in subset),
             "high_risk_before_peak": sum(x["high_risk_before_peak"] for x in subset),
             "structural_confirmations_before_peak": sum(x["structural_confirmation_before_peak"] for x in subset),
             "events_detail": subset}
