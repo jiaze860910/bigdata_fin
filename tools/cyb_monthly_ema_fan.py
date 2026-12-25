@@ -1476,7 +1476,7 @@ def monthly_fan_joint_error_audit(monthly_path_states, weekly_signals, historica
             "monthly_context_date": signal.get("monthly_context_date"),
             "bottom_paths_active": active_bottom,
             "bottom_path_coverage": bool(active_bottom),
-            "continuation_active": statuses.get("bull_continuation") in ("candidate", "confirmed")
+            "continuation_active": statuses.get("bull_continuation") in ("watch", "candidate", "confirmed")
         })
     signal_summary = {}
     for phase in ("major_bull_candidate", "bear_market_rally", "unclassified"):
