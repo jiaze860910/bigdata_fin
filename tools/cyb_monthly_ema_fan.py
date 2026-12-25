@@ -855,6 +855,7 @@ def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cy
     months = monthly_ema_fan_states(daily_rows)
     enriched = []
     streaks = {"v_shape": 0, "slow_base": 0, "continuation": 0}
+    path_starts = {"v_shape": None, "slow_base": None, "continuation": None}
     slow_watch_age = 0
 
     def slope(row, period):
@@ -878,8 +879,12 @@ def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cy
         v_watch = ((s3 is not None and s3 > 0) or (s5 is not None and s5 > 0)) and (
             (s8 is not None and s8 > 0) or (s10 is not None and s10 > 0) or
             (s20 is not None and s20 > 0))
-        v_candidate = (positive >= 4 and s20 is not None and s20 > 0 and
+        v_candidate = (positive >= 4 and s20 is not None and 0 < s20 <= 5.0 and
                        ema10 is not None and close > float(ema10))
+        if v_candidate and streaks["v_shape"] == 0:
+            path_starts["v_shape"] = row["date"]
+        elif not v_candidate:
+            path_starts["v_shape"] = None
         streaks["v_shape"] = streaks["v_shape"] + 1 if v_candidate else 0
         v_status = "confirmed" if streaks["v_shape"] >= 2 else (
             "candidate" if v_candidate else "watch" if v_watch else "inactive")
@@ -901,7 +906,11 @@ def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cy
         # The turn may arrive after the fan has already started to widen.
         # Keep the prior compression watch alive for up to 12 completed months.
         slow_candidate = (0 < slow_watch_age <= 12 and positive >= 3 and
-                          s20 is not None and s20 > 0)
+                          s20 is not None and 0 < s20 <= 5.0)
+        if slow_candidate and streaks["slow_base"] == 0:
+            path_starts["slow_base"] = row["date"]
+        elif not slow_candidate:
+            path_starts["slow_base"] = None
         streaks["slow_base"] = streaks["slow_base"] + 1 if slow_candidate else 0
         slow_status = "confirmed" if streaks["slow_base"] >= 2 else (
             "candidate" if slow_candidate else "watch" if slow_watch else "inactive")
@@ -909,6 +918,10 @@ def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cy
         # Continuation is explicitly not a bottom signal.
         continuation_candidate = (bool(row.get("bull_order")) and ema20 is not None and
                                   close > float(ema20) and positive >= 5 and expansion >= 2)
+        if continuation_candidate and streaks["continuation"] == 0:
+            path_starts["continuation"] = row["date"]
+        elif not continuation_candidate:
+            path_starts["continuation"] = None
         streaks["continuation"] = streaks["continuation"] + 1 if continuation_candidate else 0
         continuation_status = "confirmed" if streaks["continuation"] >= 3 else (
             "candidate" if continuation_candidate else "watch" if
@@ -922,13 +935,13 @@ def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cy
             "paths": {
                 "v_shape_recovery": {"status": v_status, "watch": bool(v_watch),
                     "candidate": bool(v_candidate), "streak_months": streaks["v_shape"],
-                    "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"},
+                    "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"},
                 "slow_base_formation": {"status": slow_status, "watch": bool(slow_watch),
                     "candidate": bool(slow_candidate), "streak_months": streaks["slow_base"],
-                    "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"},
+                    "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"},
                 "bull_continuation": {"status": continuation_status,
                     "watch": continuation_status in ("watch", "candidate", "confirmed"),
-                    "candidate": bool(continuation_candidate), "streak_months": streaks["continuation"],
+                    "candidate": bool(continuation_candidate), "candidate_start_date": path_starts["continuation"], "streak_months": streaks["continuation"],
                     "reason": "既有多头排列与扇扩张；不归类为新底部"}
             }
         })
@@ -979,9 +992,14 @@ def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cy
         day = episode.get("start_date")
         month = month_at(day) if day else None
         if month:
+            path_details = {}
+            for key, value in month["paths"].items():
+                start = value.get("candidate_start_date")
+                path_details[key] = {"status": value["status"], "candidate_start_date": start,
+                    "lead_days_to_weekly_confirmation": (
+                        (_date.fromisoformat(day) - _date.fromisoformat(start)).days if start else None)}
             weekly_confirmations.append({"date": day, "monthly_context_date": month["date"],
-                "phase": phase_at(day),
-                "path_status": {k: v["status"] for k, v in month["paths"].items()}})
+                "phase": phase_at(day), "paths": path_details})
 
     def dedup(items, window):
         kept, last = [], None
@@ -1015,7 +1033,7 @@ def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cy
         "weekly_signal_path_audit": weekly_signals,
         "strict_weekly_confirmation_path_audit": weekly_confirmations,
         "dedup_sensitivity": sensitivity,
-        "method": "三条路径分别逐完整自然月因果回放：V形恢复不要求先压缩；慢速底部要求空头背景与扇收敛/压缩但不要求EMA50转正；多头延续单独标记且不认作新底部。共同终点为既有严格周线bull_confirmed。历史标签只作事后分组。",
+        "method": "三条路径分别逐完整自然月因果回放：V形恢复不要求先压缩，但EMA20三月斜率超过5%暂缓为后段反弹；慢速底部要求空头背景与扇收敛/压缩后保留12个月观察窗口，EMA20三月斜率0—5%，不要求EMA50转正；多头延续单独标记且不认作新底部。共同终点为既有严格周线bull_confirmed，并报告月线候选到周线确认的时间差。历史标签只作事后分组。",
         "limitations": ["状态门槛为研究参数，尚未校准或冻结。", "月线样本和周线信号高度相关；去重窗口会改变事件数。",
             "候选/确认状态不等于真实底部或未来上涨概率。", "研究模块不连接策略A、正式六阶段、仓位阈值或cron。"]
     }
