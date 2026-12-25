@@ -66,6 +66,7 @@ class MonthlyEmaFanTests(unittest.TestCase):
         states = monthly_ema_fan_states(rows)
         self.assertTrue(all("fan_width_pct" in x for x in states))
         self.assertTrue(all("fan_convergence_event" in x for x in states))
+        self.assertTrue(all("ema50_slope_3m_pct" in x for x in states))
 
 
     def test_weekly_gate_uses_latest_completed_month_only(self):
@@ -334,6 +335,11 @@ if __name__ == "__main__":
         latest = full["latest_paths"]
         self.assertEqual(set(latest), {"v_shape_recovery", "slow_base_formation", "bull_continuation"})
         self.assertNotIn("bottom", str(latest["bull_continuation"]).lower())
+        for month in full["monthly_path_states"]:
+            if month["paths"]["bull_continuation"]["candidate"]:
+                # Trend continuation cannot activate without a positive long EMA50 slope.
+                base = next(x for x in monthly_ema_fan_states(rows) if x["date"] == month["date"])
+                self.assertGreater(base["ema50_slope_3m_pct"], 0)
 
     def test_three_path_does_not_require_ema50_for_slow_base_candidate(self):
         rows = []
