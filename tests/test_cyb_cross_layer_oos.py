@@ -27,8 +27,8 @@ class CrossLayerOOSTests(unittest.TestCase):
         self.assertEqual(result["chronological_oos"]["scored_event_count"],8)
         first=result["chronological_oos"]["events"][0]
         self.assertEqual(first["prior_matured_training_events"],4)
-        self.assertEqual(first["prior_matured_median_overextension_score"],1.5)
-        self.assertFalse(first["oos_overextension_high"])
+        self.assertEqual(first["prior_matured_median_overextension_score"],0.5)
+        self.assertTrue(first["oos_overextension_high"])
     def test_future_outcome_change_does_not_change_current_features_or_threshold(self):
         cross,quality=self.build()
         a=chronological_cross_layer_validation(cross,quality,min_matured_training_events=4)
