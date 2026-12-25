@@ -197,3 +197,100 @@ def monthly_ema_fan_audit(daily_rows, historical_cycles=None, as_of_date=None):
         ],
         "research_only": True,
     }
+
+
+def monthly_fan_weekly_gate_audit(daily_rows, lifecycle_audit, historical_cycles=None):
+    """Join completed-month EMA fan context to causal weekly bull-watch/confirmation episodes.
+
+    The weekly episode dates come from a causal state machine. Monthly context is
+    the latest completed month at or before each episode start. Retrospective cycle
+    labels are used only to group outcomes after signal generation.
+    """
+    months = monthly_ema_fan_states(daily_rows)
+    episodes = ((lifecycle_audit or {}).get("causal_state_machine") or {}).get("episodes", [])
+    cycles = (historical_cycles or {}).get("cycles", [])
+    def month_at(day):
+        found = None
+        for month in months:
+            if month["date"] <= day:
+                found = month
+            else:
+                break
+        return found
+
+    def phase_at(day):
+        matches = [x for x in cycles
+                   if x.get("start_trough_date") and x.get("peak_date")
+                   and x["start_trough_date"] <= day <= x["peak_date"]]
+        # Prefer the broad, multi-threshold bull/rally label over nested unresolved swings.
+        matches.sort(key=lambda x: (
+            0 if x.get("cycle_type") in ("major_bull_candidate", "bear_market_rally") else 1,
+            -(x.get("threshold_support_count") or 0),
+            -(x.get("duration_weeks_range") or [0])[0],
+        ))
+        return matches[0].get("cycle_type", "unclassified") if matches else "unclassified"
+
+    records = []
+    for episode in episodes:
+        if episode.get("state") not in ("bull_watch", "bull_confirmed"):
+            continue
+        day = episode.get("start_date")
+        month = month_at(day) if day else None
+        if not month:
+            continue
+        fan_state = month["state"]
+        bull_fan = fan_state in ("bull_fan_contraction", "bull_fan_divergence", "bull_fan_flat")
+        above_long = month.get("price_vs_ema50_pct") is not None and month["price_vs_ema50_pct"] > 0
+        aligned = bool(bull_fan and above_long)
+        records.append({
+            "signal_state": episode["state"],
+            "signal_date": day,
+            "lifecycle_stage": episode.get("lifecycle_stage"),
+            "retrospective_phase": phase_at(day),
+            "monthly_context_date": month["date"],
+            "monthly_fan_state": fan_state,
+            "monthly_bull_order": month["bull_order"],
+            "monthly_price_vs_ema50_pct": month.get("price_vs_ema50_pct"),
+            "monthly_ema10_slope_3m_pct": month.get("ema10_slope_3m_pct"),
+            "bull_fan_state": bull_fan,
+            "above_ema50": above_long,
+            "strict_monthly_gate_pass": aligned,
+            "gate_would_delay_or_block": not aligned,
+        })
+
+    summary = {}
+    for phase in ("major_bull_candidate", "bear_market_rally", "unresolved", "unclassified"):
+        for signal_state in ("bull_watch", "bull_confirmed"):
+            group = [x for x in records if x["retrospective_phase"] == phase and x["signal_state"] == signal_state]
+            if group:
+                summary[f"{phase}:{signal_state}"] = {
+                    "signals": len(group),
+                    "strict_gate_pass": sum(x["strict_monthly_gate_pass"] for x in group),
+                    "strict_gate_block_or_delay": sum(x["gate_would_delay_or_block"] for x in group),
+                }
+
+    # Explicit anchor cases show the fan context available at their actual causal dates.
+    anchors = []
+    for day in ("2015-12-31", "2019-03-15", "2019-09-30", "2021-05-28", "2024-10-25", "2024-12-20"):
+        match = next((x for x in records if x["signal_date"] == day), None)
+        if match:
+            anchors.append(match)
+
+    return {
+        "version": "1.2.5",
+        "method": "把每个因果周线bull_watch/bull_confirmed区间首周，与该日期之前最近一个已完成月线EMA扇状态对齐。严格实验门槛=月线处于bull_fan_contraction/divergence/flat，且月收盘高于EMA50。历史周期标签只用于事后分组，不参与信号生成。",
+        "weekly_bull_signal_count": len(records),
+        "strict_gate_pass_count": sum(x["strict_monthly_gate_pass"] for x in records),
+        "strict_gate_block_or_delay_count": sum(x["gate_would_delay_or_block"] for x in records),
+        "cohort_summary": summary,
+        "anchor_cases": anchors,
+        "signal_records": records,
+        "limitations": [
+            "这是对既有因果周线信号的月线背景过滤回放，不代表已经验证的交易规则。",
+            "月线状态只取信号日期之前最近的完整月，不使用当月未完成月线。",
+            "过滤未通过表示延迟或暂缓，不等于永久否决；本版尚未定义重新放行规则。",
+            "历史阶段标签仅用于事后分组，禁止参与月线状态或周线信号生成。",
+            "研究结果不修改策略A、正式六阶段、仓位阈值或cron。",
+        ],
+        "research_only": True,
+    }
