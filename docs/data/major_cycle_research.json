@@ -125519,8 +125519,9 @@
         "watch": false,
         "candidate": false,
         "candidate_start_date": null,
+        "overextended": false,
         "streak_months": 0,
-        "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+        "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
       }
     },
     "monthly_path_states": [
@@ -125555,8 +125556,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -125591,8 +125593,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -125627,8 +125630,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -125663,8 +125667,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -125699,8 +125704,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -125731,12 +125737,13 @@
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
-            "status": "candidate",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "candidate_start_date": "2010-11-30",
-            "streak_months": 1,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "candidate": false,
+            "candidate_start_date": null,
+            "overextended": false,
+            "streak_months": 0,
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -125767,12 +125774,13 @@
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
-            "status": "candidate",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "candidate_start_date": "2010-11-30",
-            "streak_months": 2,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "candidate": false,
+            "candidate_start_date": null,
+            "overextended": false,
+            "streak_months": 0,
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -125807,8 +125815,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -125843,8 +125852,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -125879,8 +125889,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -125915,8 +125926,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -125951,8 +125963,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -125987,8 +126000,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -126023,8 +126037,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -126059,8 +126074,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -126095,8 +126111,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -126131,8 +126148,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -126167,8 +126185,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -126203,8 +126222,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -126239,8 +126259,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -126275,8 +126296,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -126311,8 +126333,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -126347,8 +126370,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -126383,8 +126407,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -126419,8 +126444,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -126455,8 +126481,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -126491,8 +126518,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -126527,8 +126555,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -126563,8 +126592,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -126599,8 +126629,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -126635,8 +126666,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -126671,8 +126703,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -126707,8 +126740,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -126743,8 +126777,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -126779,8 +126814,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -126811,12 +126847,13 @@
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
-            "status": "candidate",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "candidate_start_date": "2013-05-31",
-            "streak_months": 1,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "candidate": false,
+            "candidate_start_date": null,
+            "overextended": false,
+            "streak_months": 0,
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -126847,12 +126884,13 @@
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
-            "status": "candidate",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "candidate_start_date": "2013-05-31",
-            "streak_months": 2,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "candidate": false,
+            "candidate_start_date": null,
+            "overextended": false,
+            "streak_months": 0,
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -126883,12 +126921,13 @@
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "candidate_start_date": "2013-05-31",
-            "streak_months": 3,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "candidate": false,
+            "candidate_start_date": null,
+            "overextended": false,
+            "streak_months": 0,
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -126919,12 +126958,13 @@
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "candidate_start_date": "2013-05-31",
-            "streak_months": 4,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "candidate": false,
+            "candidate_start_date": null,
+            "overextended": false,
+            "streak_months": 0,
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -126955,12 +126995,13 @@
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "candidate_start_date": "2013-05-31",
-            "streak_months": 5,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "candidate": false,
+            "candidate_start_date": null,
+            "overextended": false,
+            "streak_months": 0,
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -126995,8 +127036,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -127031,8 +127073,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -127067,8 +127110,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -127103,8 +127147,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -127139,8 +127184,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -127175,8 +127221,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -127211,8 +127258,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -127247,8 +127295,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -127283,8 +127332,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -127319,8 +127369,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -127355,8 +127406,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": true,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -127387,12 +127439,13 @@
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
-            "status": "candidate",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "candidate_start_date": "2014-09-30",
-            "streak_months": 1,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "candidate": false,
+            "candidate_start_date": null,
+            "overextended": true,
+            "streak_months": 0,
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -127423,12 +127476,13 @@
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
-            "status": "candidate",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "candidate_start_date": "2014-09-30",
-            "streak_months": 2,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "candidate": false,
+            "candidate_start_date": null,
+            "overextended": true,
+            "streak_months": 0,
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -127459,12 +127513,13 @@
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "candidate_start_date": "2014-09-30",
-            "streak_months": 3,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "candidate": false,
+            "candidate_start_date": null,
+            "overextended": true,
+            "streak_months": 0,
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -127499,8 +127554,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": true,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -127535,8 +127591,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": true,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -127567,12 +127624,13 @@
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
-            "status": "candidate",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "candidate_start_date": "2015-02-27",
-            "streak_months": 1,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "candidate": false,
+            "candidate_start_date": null,
+            "overextended": true,
+            "streak_months": 0,
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -127603,12 +127661,13 @@
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
-            "status": "candidate",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "candidate_start_date": "2015-02-27",
-            "streak_months": 2,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "candidate": false,
+            "candidate_start_date": null,
+            "overextended": true,
+            "streak_months": 0,
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -127639,12 +127698,13 @@
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "candidate_start_date": "2015-02-27",
-            "streak_months": 3,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "candidate": false,
+            "candidate_start_date": null,
+            "overextended": true,
+            "streak_months": 0,
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -127675,12 +127735,13 @@
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "candidate_start_date": "2015-02-27",
-            "streak_months": 4,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "candidate": false,
+            "candidate_start_date": null,
+            "overextended": true,
+            "streak_months": 0,
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -127711,12 +127772,13 @@
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "candidate_start_date": "2015-02-27",
-            "streak_months": 5,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "candidate": false,
+            "candidate_start_date": null,
+            "overextended": true,
+            "streak_months": 0,
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -127751,8 +127813,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": true,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -127787,8 +127850,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": true,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -127823,8 +127887,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": true,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -127859,8 +127924,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": true,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -127895,8 +127961,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": true,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -127927,12 +127994,13 @@
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
-            "status": "candidate",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "candidate_start_date": "2015-12-31",
-            "streak_months": 1,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "candidate": false,
+            "candidate_start_date": null,
+            "overextended": true,
+            "streak_months": 0,
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -127967,8 +128035,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -128003,8 +128072,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -128039,8 +128109,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": true,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -128075,8 +128146,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -128111,8 +128183,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -128147,8 +128220,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -128183,8 +128257,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -128219,8 +128294,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -128255,8 +128331,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -128291,8 +128368,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -128327,8 +128405,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -128363,8 +128442,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -128399,8 +128479,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -128435,8 +128516,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -128471,8 +128553,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -128507,8 +128590,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -128543,8 +128627,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -128579,8 +128664,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -128615,8 +128701,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -128651,8 +128738,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -128687,8 +128775,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -128723,8 +128812,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -128759,8 +128849,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -128795,8 +128886,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -128831,8 +128923,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -128867,8 +128960,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -128903,8 +128997,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -128939,8 +129034,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -128975,8 +129071,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -129011,8 +129108,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -129047,8 +129145,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -129083,8 +129182,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -129119,8 +129219,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -129155,8 +129256,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -129191,8 +129293,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -129227,8 +129330,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -129263,8 +129367,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -129299,8 +129404,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -129335,8 +129441,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -129371,8 +129478,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -129407,8 +129515,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -129443,8 +129552,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -129479,8 +129589,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -129515,8 +129626,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -129551,8 +129663,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -129587,8 +129700,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -129623,8 +129737,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -129659,8 +129774,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -129695,8 +129811,9 @@
             "watch": true,
             "candidate": true,
             "candidate_start_date": "2020-01-23",
+            "overextended": false,
             "streak_months": 1,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -129731,8 +129848,9 @@
             "watch": true,
             "candidate": true,
             "candidate_start_date": "2020-01-23",
+            "overextended": false,
             "streak_months": 2,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -129767,8 +129885,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -129803,8 +129922,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -129839,8 +129959,9 @@
             "watch": true,
             "candidate": true,
             "candidate_start_date": "2020-05-29",
+            "overextended": false,
             "streak_months": 1,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -129871,12 +129992,13 @@
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
-            "status": "candidate",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "candidate_start_date": "2020-05-29",
-            "streak_months": 2,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "candidate": false,
+            "candidate_start_date": null,
+            "overextended": true,
+            "streak_months": 0,
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -129907,12 +130029,13 @@
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "candidate_start_date": "2020-05-29",
-            "streak_months": 3,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "candidate": false,
+            "candidate_start_date": null,
+            "overextended": true,
+            "streak_months": 0,
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -129943,12 +130066,13 @@
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "candidate_start_date": "2020-05-29",
-            "streak_months": 4,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "candidate": false,
+            "candidate_start_date": null,
+            "overextended": true,
+            "streak_months": 0,
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -129983,8 +130107,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": true,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -130019,8 +130144,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": true,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -130055,8 +130181,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": true,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -130091,8 +130218,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": true,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -130123,12 +130251,13 @@
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
-            "status": "candidate",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "candidate_start_date": "2021-01-29",
-            "streak_months": 1,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "candidate": false,
+            "candidate_start_date": null,
+            "overextended": true,
+            "streak_months": 0,
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -130163,8 +130292,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": true,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -130199,8 +130329,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": true,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -130235,8 +130366,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": true,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -130267,12 +130399,13 @@
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
-            "status": "candidate",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "candidate_start_date": "2021-05-31",
-            "streak_months": 1,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "candidate": false,
+            "candidate_start_date": null,
+            "overextended": true,
+            "streak_months": 0,
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -130303,12 +130436,13 @@
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
-            "status": "candidate",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "candidate_start_date": "2021-05-31",
-            "streak_months": 2,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "candidate": false,
+            "candidate_start_date": null,
+            "overextended": true,
+            "streak_months": 0,
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -130343,8 +130477,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": true,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -130379,8 +130514,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": true,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -130415,8 +130551,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": true,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -130451,8 +130588,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": true,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -130487,8 +130625,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": true,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -130523,8 +130662,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": true,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -130559,8 +130699,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -130595,8 +130736,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -130631,8 +130773,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -130667,8 +130810,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -130703,8 +130847,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -130739,8 +130884,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -130775,8 +130921,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -130811,8 +130958,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -130847,8 +130995,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -130883,8 +131032,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -130919,8 +131069,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -130955,8 +131106,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -130991,8 +131143,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -131027,8 +131180,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -131063,8 +131217,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -131099,8 +131254,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -131135,8 +131291,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -131171,8 +131328,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -131207,8 +131365,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -131243,8 +131402,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -131279,8 +131439,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -131315,8 +131476,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -131351,8 +131513,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -131387,8 +131550,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -131423,8 +131587,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -131459,8 +131624,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -131495,8 +131661,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -131531,8 +131698,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -131567,8 +131735,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -131603,8 +131772,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -131639,8 +131809,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -131675,8 +131846,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -131711,8 +131883,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -131747,8 +131920,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -131783,8 +131957,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -131819,8 +131994,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -131855,8 +132031,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -131891,8 +132068,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -131927,8 +132105,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -131963,8 +132142,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -131999,8 +132179,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -132035,8 +132216,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -132071,8 +132253,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -132103,12 +132286,13 @@
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
-            "status": "candidate",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "candidate_start_date": "2025-08-29",
-            "streak_months": 1,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "candidate": false,
+            "candidate_start_date": null,
+            "overextended": true,
+            "streak_months": 0,
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -132139,12 +132323,13 @@
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
-            "status": "candidate",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "candidate_start_date": "2025-08-29",
-            "streak_months": 2,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "candidate": false,
+            "candidate_start_date": null,
+            "overextended": true,
+            "streak_months": 0,
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -132175,12 +132360,13 @@
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
-            "status": "confirmed",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "candidate_start_date": "2025-08-29",
-            "streak_months": 3,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "candidate": false,
+            "candidate_start_date": null,
+            "overextended": true,
+            "streak_months": 0,
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -132215,8 +132401,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": true,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -132251,8 +132438,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": true,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -132287,8 +132475,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": true,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -132323,8 +132512,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": true,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -132359,8 +132549,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": true,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -132395,8 +132586,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": true,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -132427,12 +132619,13 @@
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
-            "status": "candidate",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "candidate_start_date": "2026-05-29",
-            "streak_months": 1,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "candidate": false,
+            "candidate_start_date": null,
+            "overextended": true,
+            "streak_months": 0,
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -132463,12 +132656,13 @@
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
           "bull_continuation": {
-            "status": "candidate",
+            "status": "watch",
             "watch": true,
-            "candidate": true,
-            "candidate_start_date": "2026-05-29",
-            "streak_months": 2,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "candidate": false,
+            "candidate_start_date": null,
+            "overextended": true,
+            "streak_months": 0,
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -132503,8 +132697,9 @@
             "watch": true,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -132539,8 +132734,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -132575,8 +132771,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -132611,8 +132808,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       },
@@ -132647,8 +132845,9 @@
             "watch": false,
             "candidate": false,
             "candidate_start_date": null,
+            "overextended": false,
             "streak_months": 0,
-            "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
       }
@@ -132707,7 +132906,7 @@
         "path_status": {
           "v_shape_recovery": "watch",
           "slow_base_formation": "inactive",
-          "bull_continuation": "candidate"
+          "bull_continuation": "watch"
         }
       },
       {
@@ -132718,7 +132917,7 @@
         "path_status": {
           "v_shape_recovery": "watch",
           "slow_base_formation": "inactive",
-          "bull_continuation": "candidate"
+          "bull_continuation": "watch"
         }
       },
       {
@@ -132828,7 +133027,7 @@
         "path_status": {
           "v_shape_recovery": "watch",
           "slow_base_formation": "inactive",
-          "bull_continuation": "candidate"
+          "bull_continuation": "watch"
         }
       },
       {
@@ -132904,9 +133103,9 @@
             "lead_days_to_weekly_confirmation": null
           },
           "bull_continuation": {
-            "status": "candidate",
-            "candidate_start_date": "2014-09-30",
-            "lead_days_to_weekly_confirmation": 17
+            "status": "watch",
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
           }
         }
       },
@@ -133036,9 +133235,9 @@
             "lead_days_to_weekly_confirmation": null
           },
           "bull_continuation": {
-            "status": "candidate",
-            "candidate_start_date": "2025-08-29",
-            "lead_days_to_weekly_confirmation": 14
+            "status": "watch",
+            "candidate_start_date": null,
+            "lead_days_to_weekly_confirmation": null
           }
         }
       },
@@ -133105,7 +133304,7 @@
             },
             "bear_market_rally": {
               "events": 3,
-              "candidate_or_confirmed": 1
+              "candidate_or_confirmed": 0
             },
             "unclassified": {
               "events": 2,
@@ -133153,7 +133352,7 @@
             },
             "bear_market_rally": {
               "events": 3,
-              "candidate_or_confirmed": 1
+              "candidate_or_confirmed": 0
             },
             "unclassified": {
               "events": 1,
@@ -133197,11 +133396,11 @@
           "bull_continuation": {
             "major_bull_candidate": {
               "events": 7,
-              "candidate_or_confirmed": 1
+              "candidate_or_confirmed": 0
             },
             "bear_market_rally": {
               "events": 2,
-              "candidate_or_confirmed": 1
+              "candidate_or_confirmed": 0
             },
             "unclassified": {
               "events": 1,
@@ -133211,7 +133410,7 @@
         }
       }
     ],
-    "method": "三条路径分别逐完整自然月因果回放：V形恢复不要求先压缩，但EMA20三月斜率超过5%暂缓为后段反弹；慢速底部要求空头背景与扇收敛/压缩后保留12个月观察窗口，EMA20三月斜率0—5%，不要求EMA50转正；多头延续单独标记且不认作新底部。共同终点为既有严格周线bull_confirmed，并报告月线候选到周线确认的时间差。历史标签只作事后分组。",
+    "method": "三条路径分别逐完整自然月因果回放：V形恢复不要求先压缩，但EMA20三月斜率超过5%暂缓为后段反弹；慢速底部要求空头背景与扇收敛/压缩后保留12个月观察窗口，EMA20三月斜率0—5%，不要求EMA50转正；多头延续要求EMA50三月斜率为正、价格距EMA50不超过30%，超出仅标记过度延伸且不认作新底部。共同终点为既有严格周线bull_confirmed，并报告月线候选到周线确认的时间差。历史标签只作事后分组。",
     "limitations": [
       "状态门槛为研究参数，尚未校准或冻结。",
       "月线样本和周线信号高度相关；去重窗口会改变事件数。",
