@@ -1,6 +1,6 @@
 {
   "model": "创业板完整大周期研究版",
-  "version": "1.5.3",
+  "version": "1.5.4",
   "data_start": "2010-06-01",
   "analysis_start": "2013-01-01",
   "data_end": "2026-12-25",
@@ -176137,7 +176137,7 @@
     ]
   },
   "midcycle_reacceleration_audit": {
-    "version": "1.5.3",
+    "version": "1.5.4",
     "path_definition": {
       "early_restart": "此前6个月至少3个月处于多头排列且EMA20/EMA50三月斜率为正；前一个月多头排列且扇收敛连续至少2个月；当前月多头排列、收盘高于EMA20、EMA20/EMA50三月斜率均为正、扇宽较前月扩大；当前月V形/慢底候选未激活。",
       "confirmed_reexpansion": "此前6个月至少出现过连续2个月扇收敛，且至少3个月处于成熟多头；当前月多头排列、收盘高于EMA20、EMA20/EMA50斜率均为正，月线状态已进入bull_fan_divergence且扇扩张连续至少2个月；当前月V形/慢底候选未激活。该口径要求真正的多月扇扩张，不把第一个月的微弱反弹当成再启动。"
@@ -177133,6 +177133,198 @@
           ]
         }
       }
+    },
+    "long_term_health_followup": {
+      "dedup_window_months": 3,
+      "deduplicated_events": 3,
+      "events": [
+        {
+          "date": "2014-09-30",
+          "cycle_anchor_retrospective_group_only": "2012-11-30",
+          "price_vs_ema50_at_signal_pct": 42.617,
+          "ema50_slope_at_signal_pct": 4.422,
+          "fan_expansion_streak_at_signal": 2,
+          "followup": {
+            "3": {
+              "complete": true,
+              "observed_months": 3,
+              "bull_order_months": 3,
+              "ema50_positive_slope_months": 3,
+              "price_above_ema50_months": 3,
+              "joint_healthy_months": 3,
+              "return_pct": -4.49,
+              "monthly_close_mae_pct": -4.49,
+              "first_break_dates": {
+                "bull_order": null,
+                "ema50_slope": null,
+                "price_below_ema50": null
+              }
+            },
+            "6": {
+              "complete": true,
+              "observed_months": 6,
+              "bull_order_months": 6,
+              "ema50_positive_slope_months": 6,
+              "price_above_ema50_months": 6,
+              "joint_healthy_months": 6,
+              "return_pct": 51.55,
+              "monthly_close_mae_pct": -4.49,
+              "first_break_dates": {
+                "bull_order": null,
+                "ema50_slope": null,
+                "price_below_ema50": null
+              }
+            },
+            "12": {
+              "complete": true,
+              "observed_months": 12,
+              "bull_order_months": 10,
+              "ema50_positive_slope_months": 12,
+              "price_above_ema50_months": 12,
+              "joint_healthy_months": 10,
+              "return_pct": 35.16,
+              "monthly_close_mae_pct": -4.49,
+              "first_break_dates": {
+                "bull_order": "2015-08-31",
+                "ema50_slope": null,
+                "price_below_ema50": null
+              }
+            }
+          }
+        },
+        {
+          "date": "2021-06-30",
+          "cycle_anchor_retrospective_group_only": "2019-01-04",
+          "price_vs_ema50_at_signal_pct": 57.047,
+          "ema50_slope_at_signal_pct": 6.656,
+          "fan_expansion_streak_at_signal": 3,
+          "followup": {
+            "3": {
+              "complete": true,
+              "observed_months": 3,
+              "bull_order_months": 3,
+              "ema50_positive_slope_months": 3,
+              "price_above_ema50_months": 3,
+              "joint_healthy_months": 3,
+              "return_pct": -6.69,
+              "monthly_close_mae_pct": -7.57,
+              "first_break_dates": {
+                "bull_order": null,
+                "ema50_slope": null,
+                "price_below_ema50": null
+              }
+            },
+            "6": {
+              "complete": true,
+              "observed_months": 6,
+              "bull_order_months": 6,
+              "ema50_positive_slope_months": 6,
+              "price_above_ema50_months": 6,
+              "joint_healthy_months": 6,
+              "return_pct": -4.44,
+              "monthly_close_mae_pct": -7.57,
+              "first_break_dates": {
+                "bull_order": null,
+                "ema50_slope": null,
+                "price_below_ema50": null
+              }
+            },
+            "12": {
+              "complete": true,
+              "observed_months": 12,
+              "bull_order_months": 6,
+              "ema50_positive_slope_months": 11,
+              "price_above_ema50_months": 10,
+              "joint_healthy_months": 6,
+              "return_pct": -19.17,
+              "monthly_close_mae_pct": -33.3,
+              "first_break_dates": {
+                "bull_order": "2022-01-28",
+                "ema50_slope": "2022-05-31",
+                "price_below_ema50": "2022-04-29"
+              }
+            }
+          }
+        },
+        {
+          "date": "2026-05-29",
+          "cycle_anchor_retrospective_group_only": "2024-09-13",
+          "price_vs_ema50_at_signal_pct": 58.129,
+          "ema50_slope_at_signal_pct": 5.763,
+          "fan_expansion_streak_at_signal": 2,
+          "followup": {
+            "3": {
+              "complete": true,
+              "observed_months": 3,
+              "bull_order_months": 2,
+              "ema50_positive_slope_months": 3,
+              "price_above_ema50_months": 3,
+              "joint_healthy_months": 2,
+              "return_pct": -14.84,
+              "monthly_close_mae_pct": -17.19,
+              "first_break_dates": {
+                "bull_order": "2026-08-31",
+                "ema50_slope": null,
+                "price_below_ema50": null
+              }
+            },
+            "6": {
+              "complete": true,
+              "observed_months": 6,
+              "bull_order_months": 2,
+              "ema50_positive_slope_months": 6,
+              "price_above_ema50_months": 4,
+              "joint_healthy_months": 2,
+              "return_pct": -37.04,
+              "monthly_close_mae_pct": -40.23,
+              "first_break_dates": {
+                "bull_order": "2026-08-31",
+                "ema50_slope": null,
+                "price_below_ema50": "2026-10-30"
+              }
+            },
+            "12": {
+              "complete": false,
+              "observed_months": 6,
+              "bull_order_months": 2,
+              "ema50_positive_slope_months": 6,
+              "price_above_ema50_months": 4,
+              "joint_healthy_months": 2,
+              "return_pct": null,
+              "monthly_close_mae_pct": -40.23,
+              "first_break_dates": {
+                "bull_order": "2026-08-31",
+                "ema50_slope": null,
+                "price_below_ema50": "2026-10-30"
+              }
+            }
+          }
+        }
+      ],
+      "horizon_summaries": {
+        "3": {
+          "events": 3,
+          "complete": 3,
+          "median_joint_healthy_months": 3,
+          "events_with_all_months_joint_healthy": 2,
+          "events_with_ema50_break": 0
+        },
+        "6": {
+          "events": 3,
+          "complete": 3,
+          "median_joint_healthy_months": 6,
+          "events_with_all_months_joint_healthy": 2,
+          "events_with_ema50_break": 1
+        },
+        "12": {
+          "events": 3,
+          "complete": 2,
+          "median_joint_healthy_months": 8.0,
+          "events_with_all_months_joint_healthy": 0,
+          "events_with_ema50_break": 1
+        }
+      },
+      "definition": "健康月=月线多头排列、EMA50三月斜率为正、收盘价高于EMA50三项同时满足；只描述信号后的状态，不构成买入规则。"
     },
     "causal_features_only": true,
     "future_data_used_for_outcomes_only": true,
