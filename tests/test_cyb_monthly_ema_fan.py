@@ -327,7 +327,7 @@ class MonthlyEmaFanTests(unittest.TestCase):
         full = monthly_fan_three_path_audit(rows)
         prefix = monthly_fan_three_path_audit(rows[:72])
         self.assertEqual(full["monthly_path_states"][71], prefix["monthly_path_states"][-1])
-        self.assertEqual(full["version"], "1.3.9")
+        self.assertEqual(full["version"], "1.4.0")
         latest = full["latest_paths"]
         self.assertEqual(set(latest), {"v_shape_recovery", "slow_base_formation", "bull_continuation"})
         self.assertNotIn("bottom", str(latest["bull_continuation"]).lower())
