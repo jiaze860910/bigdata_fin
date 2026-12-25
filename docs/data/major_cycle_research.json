@@ -173076,7 +173076,7 @@
     "special_cases": {
       "2020-11-13": {
         "match_status": "matched",
-        "cycle_anchor": null,
+        "cycle_anchor": "2019-01-04",
         "overextension_score": 3,
         "bottom_path_candidate": false,
         "return_52w_pct": 26.72,
@@ -173085,7 +173085,7 @@
       },
       "2021-05-28": {
         "match_status": "matched",
-        "cycle_anchor": null,
+        "cycle_anchor": "2019-01-04",
         "overextension_score": 3,
         "bottom_path_candidate": false,
         "return_52w_pct": -23.95,
