@@ -1,7 +1,7 @@
 import unittest
 from datetime import date, timedelta
 
-from cyb_event_level_audit import event_level_recovery_audit
+from cyb_event_level_audit import event_level_recovery_audit, bottom_candidate_exit_classification_audit
 
 
 class EventLevelRecoveryAuditTests(unittest.TestCase):
@@ -46,6 +46,35 @@ class EventLevelRecoveryAuditTests(unittest.TestCase):
     def test_invalid_dedup_windows_are_rejected(self):
         with self.assertRaises(ValueError):
             event_level_recovery_audit([], [], dedup_windows=(13, 0))
+
+
+    def test_candidate_exit_classifies_trend_progression_from_post_exit_months(self):
+        months = []
+        for i in range(8):
+            months.append({
+                "date": date(2020, i + 1, 28).isoformat(), "close": 100.0 + i,
+                "ema": {"20": 99.0 + i}, "ema20_slope_3m_pct": 1.0,
+                "ema_negative_slope_count": 0, "price_vs_ema50_pct": 2.0,
+                "bull_order": True,
+                "paths": {
+                    "v_shape_recovery": {"status": "candidate" if i < 2 else "watch",
+                                         "candidate_start_date": "2020-01-28"},
+                    "slow_base_formation": {"status": "inactive"},
+                    "bull_continuation": {"status": "candidate" if i == 3 else "inactive"}
+                }
+            })
+        audit = bottom_candidate_exit_classification_audit(months, horizons=(2, 3))
+        self.assertEqual(audit["version"], "1.4.4")
+        self.assertEqual(audit["candidate_exit_count"], 1)
+        self.assertEqual(audit["events"][0]["classification"], "trend_progression")
+        self.assertEqual(audit["events"][0]["exit_month"], months[2]["date"])
+
+    def test_candidate_exit_pending_without_post_exit_month(self):
+        months = [{"date": "2020-01-28", "close": 100.0,
+                   "paths": {"v_shape_recovery": {"status": "candidate",
+                                                   "candidate_start_date": "2020-01-28"}}}]
+        audit = bottom_candidate_exit_classification_audit(months)
+        self.assertEqual(audit["classification_counts"]["pending"], 1)
 
 
 if __name__ == "__main__":
