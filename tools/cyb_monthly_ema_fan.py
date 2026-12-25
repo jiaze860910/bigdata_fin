@@ -851,7 +851,7 @@ def monthly_fan_walk_forward_audit(signal_records, monthly_states, dedup_days=18
 
 def monthly_fan_three_path_stress_audit(monthly_states, weekly_confirmations, weekly_signals=None, as_of_date=None):
     """Joint stress audit for pathway overlap, combined events and weekly confirmation linkage."""
-    from datetime import date as _date, timedelta as _timedelta
+    from datetime import date as _date\n    from statistics import median as _median
 
     path_keys = ("v_shape_recovery", "slow_base_formation", "bull_continuation")
     episodes = {key: [] for key in path_keys}
@@ -894,7 +894,8 @@ def monthly_fan_three_path_stress_audit(monthly_states, weekly_confirmations, we
                 per_path[key] = {"matched": False, "lead_days": None, "episode_start": None}
             else:
                 lead = (d - _date.fromisoformat(ep["start_date"])).days
-                linked_by_path[key][ep["start_date"]] = {"confirmation_date": day, "lead_days": lead}
+                if ep["start_date"] not in linked_by_path[key]:
+                    linked_by_path[key][ep["start_date"]] = {"confirmation_date": day, "lead_days": lead}
                 per_path[key] = {"matched": True, "lead_days": lead, "episode_start": ep["start_date"]}
         confirmation_links.append({"confirmation_date": day, "paths": per_path})
 
@@ -919,8 +920,7 @@ def monthly_fan_three_path_stress_audit(monthly_states, weekly_confirmations, we
             "linked_to_weekly_confirmation": sum(x["confirmation_date"] is not None for x in rows),
             "pending_52w": sum(x["followup_status"] == "pending_52w" for x in rows),
             "no_confirmation_within_52w": sum(x["followup_status"] == "no_weekly_confirmation_within_52w" for x in rows),
-            "median_lead_days": (sorted(x["lead_days"] for x in rows if x["lead_days"] is not None)
-                                 [(len([x for x in rows if x["lead_days"] is not None])-1)//2]
+            "median_lead_days": (_median([x["lead_days"] for x in rows if x["lead_days"] is not None])
                                  if any(x["lead_days"] is not None for x in rows) else None),
             "events": rows
         }
