@@ -4,6 +4,7 @@ on:
     paths:
       - 'tools/cyb_cycle_monitor.py'
       - 'tools/cyb_major_cycle_research.py'
+      - 'tools/cyb_trend_momentum_maturity.py'
       - 'tools/cyb_event_level_audit.py'
       - 'tests/test_cyb_event_level_audit.py'
       - 'tests/test_cyb_bottom_candidate_gate.py'
@@ -20,6 +21,7 @@ on:
       - 'tests/test_cyb_weekly_monthly_cross_layer.py'
       - 'tests/test_cyb_dual_path_cycle.py'
       - 'tests/test_cyb_major_cycle_research.py'
+      - 'tests/test_cyb_trend_momentum_maturity.py'
       - 'tools/cyb_six_stage.py'
       - 'tools/cyb_six_stage_validation.py'
       - 'tests/test_cyb_six_stage.py'
