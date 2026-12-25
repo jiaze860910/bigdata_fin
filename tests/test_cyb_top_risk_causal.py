@@ -30,6 +30,27 @@ class CausalTopRiskTests(unittest.TestCase):
         self.assertTrue(ev["pre_peak_alert_active"])
         self.assertEqual(ev["alert_start_date"], "2020-02-28")
         self.assertFalse(ev["high_risk_before_peak"])
+        self.assertTrue(ev["fresh_alert_within_3m"])
+        self.assertTrue(ev["fresh_alert_within_6m"])
+
+    def test_stale_active_alert_is_not_fresh(self):
+        import calendar
+        y, m = 2016, 2
+        rows = []
+        while (y, m) <= (2019, 2):
+            last = calendar.monthrange(y, m)[1]
+            rows.append(row(f"{y:04d}-{m:02d}-{last:02d}", 2))
+            m += 1
+            if m == 13:
+                y, m = y + 1, 1
+        rows.append(row("2019-03-29", 0))
+        labels = {"cycles": [{"cycle_type": "unresolved",
+            "start_trough_date": "2019-01-04", "peak_date": "2019-04-04"}]}
+        ev = causal_top_risk_replay(rows, labels)["event_score"][0]
+        self.assertTrue(ev["pre_peak_alert_active"])
+        self.assertEqual(ev["alert_age_months"], 38)
+        self.assertFalse(ev["fresh_alert_within_6m"])
+        self.assertFalse(ev["fresh_alert_within_12m"])
 
     def test_alert_revoked_after_two_low_score_months(self):
         rows = [row("2020-01-31", 2), row("2020-02-28", 0),
