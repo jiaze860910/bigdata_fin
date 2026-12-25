@@ -1,6 +1,6 @@
 {
   "model": "创业板完整大周期研究版",
-  "version": "1.3.6",
+  "version": "1.3.7",
   "data_start": "2010-06-01",
   "analysis_start": "2013-01-01",
   "data_end": "2026-12-25",
@@ -125494,7 +125494,7 @@
     "research_only": true
   },
   "monthly_fan_three_path_audit": {
-    "version": "1.3.6",
+    "version": "1.3.7",
     "research_only": true,
     "latest_completed_month": "2026-11-30",
     "latest_paths": {
@@ -125528,6 +125528,7 @@
       {
         "date": "2010-06-30",
         "close": 919.314,
+        "monthly_state": "insufficient_history",
         "fan_width_pct": 0.0,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 0,
@@ -125565,6 +125566,7 @@
       {
         "date": "2010-07-30",
         "close": 968.431,
+        "monthly_state": "insufficient_history",
         "fan_width_pct": 2.053,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 0,
@@ -125602,6 +125604,7 @@
       {
         "date": "2010-08-31",
         "close": 1025.57,
+        "monthly_state": "insufficient_history",
         "fan_width_pct": 4.978,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 0,
@@ -125639,6 +125642,7 @@
       {
         "date": "2010-09-30",
         "close": 942.539,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 3.089,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -125676,6 +125680,7 @@
       {
         "date": "2010-10-29",
         "close": 1064.522,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 6.311,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -125713,6 +125718,7 @@
       {
         "date": "2010-11-30",
         "close": 1181.504,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 10.88,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -125750,6 +125756,7 @@
       {
         "date": "2010-12-31",
         "close": 1137.662,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 11.642,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -125787,6 +125794,7 @@
       {
         "date": "2011-01-31",
         "close": 1029.12,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 8.159,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -125824,6 +125832,7 @@
       {
         "date": "2011-02-28",
         "close": 1099.776,
+        "monthly_state": "bull_fan_contraction",
         "fan_width_pct": 7.878,
         "ema_positive_slope_count": 6,
         "ema_negative_slope_count": 1,
@@ -125861,6 +125870,7 @@
       {
         "date": "2011-03-31",
         "close": 1008.296,
+        "monthly_state": "bull_fan_contraction",
         "fan_width_pct": 5.275,
         "ema_positive_slope_count": 4,
         "ema_negative_slope_count": 3,
@@ -125898,6 +125908,7 @@
       {
         "date": "2011-04-29",
         "close": 912.715,
+        "monthly_state": "bear_fan_contraction",
         "fan_width_pct": 3.896,
         "ema_positive_slope_count": 1,
         "ema_negative_slope_count": 6,
@@ -125935,6 +125946,7 @@
       {
         "date": "2011-05-31",
         "close": 846.315,
+        "monthly_state": "bear_fan_flat",
         "fan_width_pct": 8.462,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -125972,6 +125984,7 @@
       {
         "date": "2011-06-30",
         "close": 845.919,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 10.263,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -126009,6 +126022,7 @@
       {
         "date": "2011-07-29",
         "close": 913.278,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 7.053,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -126046,6 +126060,7 @@
       {
         "date": "2011-08-31",
         "close": 921.495,
+        "monthly_state": "bear_fan_contraction",
         "fan_width_pct": 5.223,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -126083,6 +126098,7 @@
       {
         "date": "2011-09-30",
         "close": 791.134,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 11.532,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -126120,6 +126136,7 @@
       {
         "date": "2011-10-31",
         "close": 852.798,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 9.549,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -126157,6 +126174,7 @@
       {
         "date": "2011-11-30",
         "close": 838.108,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 9.434,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -126194,6 +126212,7 @@
       {
         "date": "2011-12-30",
         "close": 729.504,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 16.201,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -126231,6 +126250,7 @@
       {
         "date": "2012-01-31",
         "close": 648.681,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 25.124,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -126268,6 +126288,7 @@
       {
         "date": "2012-02-29",
         "close": 735.336,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 19.093,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -126305,6 +126326,7 @@
       {
         "date": "2012-03-30",
         "close": 678.519,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 21.591,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -126342,6 +126364,7 @@
       {
         "date": "2012-04-27",
         "close": 685.131,
+        "monthly_state": "bear_fan_contraction",
         "fan_width_pct": 20.376,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -126379,6 +126402,7 @@
       {
         "date": "2012-05-31",
         "close": 734.454,
+        "monthly_state": "bear_fan_contraction",
         "fan_width_pct": 14.96,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -126416,6 +126440,7 @@
       {
         "date": "2012-06-29",
         "close": 726.684,
+        "monthly_state": "bear_fan_contraction",
         "fan_width_pct": 12.982,
         "ema_positive_slope_count": 1,
         "ema_negative_slope_count": 6,
@@ -126453,6 +126478,7 @@
       {
         "date": "2012-07-31",
         "close": 676.96,
+        "monthly_state": "bear_fan_contraction",
         "fan_width_pct": 15.207,
         "ema_positive_slope_count": 1,
         "ema_negative_slope_count": 6,
@@ -126490,6 +126516,7 @@
       {
         "date": "2012-08-31",
         "close": 706.625,
+        "monthly_state": "bear_fan_contraction",
         "fan_width_pct": 12.726,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -126527,6 +126554,7 @@
       {
         "date": "2012-09-28",
         "close": 689.64,
+        "monthly_state": "bear_fan_flat",
         "fan_width_pct": 12.562,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -126564,6 +126592,7 @@
       {
         "date": "2012-10-31",
         "close": 691.653,
+        "monthly_state": "bear_fan_contraction",
         "fan_width_pct": 11.595,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -126601,6 +126630,7 @@
       {
         "date": "2012-11-30",
         "close": 606.766,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 17.771,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -126638,6 +126668,7 @@
       {
         "date": "2012-12-31",
         "close": 713.863,
+        "monthly_state": "bear_fan_contraction",
         "fan_width_pct": 10.064,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -126675,6 +126706,7 @@
       {
         "date": "2013-01-31",
         "close": 776.005,
+        "monthly_state": "mixed_or_transition",
         "fan_width_pct": 5.782,
         "ema_positive_slope_count": 3,
         "ema_negative_slope_count": 4,
@@ -126712,6 +126744,7 @@
       {
         "date": "2013-02-28",
         "close": 861.095,
+        "monthly_state": "bull_fan_contraction",
         "fan_width_pct": 6.175,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -126749,6 +126782,7 @@
       {
         "date": "2013-03-29",
         "close": 866.455,
+        "monthly_state": "bull_fan_contraction",
         "fan_width_pct": 7.881,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -126786,6 +126820,7 @@
       {
         "date": "2013-04-26",
         "close": 889.381,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 8.95,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -126823,6 +126858,7 @@
       {
         "date": "2013-05-31",
         "close": 1073.023,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 14.241,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -126860,6 +126896,7 @@
       {
         "date": "2013-06-28",
         "close": 1011.658,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 15.471,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -126897,6 +126934,7 @@
       {
         "date": "2013-07-31",
         "close": 1134.015,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 17.66,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -126934,6 +126972,7 @@
       {
         "date": "2013-08-30",
         "close": 1185.145,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 19.509,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -126971,6 +127010,7 @@
       {
         "date": "2013-09-30",
         "close": 1367.912,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 22.529,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -127008,6 +127048,7 @@
       {
         "date": "2013-10-31",
         "close": 1235.555,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 22.237,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -127045,6 +127086,7 @@
       {
         "date": "2013-11-29",
         "close": 1366.834,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 21.925,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -127082,6 +127124,7 @@
       {
         "date": "2013-12-31",
         "close": 1304.444,
+        "monthly_state": "bull_fan_flat",
         "fan_width_pct": 20.809,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -127119,6 +127162,7 @@
       {
         "date": "2014-01-30",
         "close": 1495.978,
+        "monthly_state": "bull_fan_flat",
         "fan_width_pct": 21.609,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -127156,6 +127200,7 @@
       {
         "date": "2014-02-28",
         "close": 1434.894,
+        "monthly_state": "bull_fan_flat",
         "fan_width_pct": 21.366,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -127193,6 +127238,7 @@
       {
         "date": "2014-03-31",
         "close": 1327.8,
+        "monthly_state": "bull_fan_contraction",
         "fan_width_pct": 18.157,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -127230,6 +127276,7 @@
       {
         "date": "2014-04-30",
         "close": 1283.209,
+        "monthly_state": "bull_fan_contraction",
         "fan_width_pct": 14.611,
         "ema_positive_slope_count": 5,
         "ema_negative_slope_count": 2,
@@ -127267,6 +127314,7 @@
       {
         "date": "2014-05-30",
         "close": 1318.127,
+        "monthly_state": "bull_fan_contraction",
         "fan_width_pct": 12.592,
         "ema_positive_slope_count": 5,
         "ema_negative_slope_count": 2,
@@ -127304,6 +127352,7 @@
       {
         "date": "2014-06-30",
         "close": 1404.71,
+        "monthly_state": "bull_fan_contraction",
         "fan_width_pct": 12.701,
         "ema_positive_slope_count": 5,
         "ema_negative_slope_count": 2,
@@ -127341,6 +127390,7 @@
       {
         "date": "2014-07-31",
         "close": 1344.544,
+        "monthly_state": "bull_fan_contraction",
         "fan_width_pct": 11.424,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -127378,6 +127428,7 @@
       {
         "date": "2014-08-29",
         "close": 1424.469,
+        "monthly_state": "bull_fan_flat",
         "fan_width_pct": 11.752,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -127415,6 +127466,7 @@
       {
         "date": "2014-09-30",
         "close": 1540.874,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 13.811,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -127452,6 +127504,7 @@
       {
         "date": "2014-10-31",
         "close": 1513.267,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 14.011,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -127489,6 +127542,7 @@
       {
         "date": "2014-11-28",
         "close": 1570.851,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 14.317,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -127526,6 +127580,7 @@
       {
         "date": "2014-12-31",
         "close": 1471.764,
+        "monthly_state": "bull_fan_contraction",
         "fan_width_pct": 12.223,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -127563,6 +127618,7 @@
       {
         "date": "2015-01-30",
         "close": 1680.58,
+        "monthly_state": "bull_fan_flat",
         "fan_width_pct": 14.013,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -127600,6 +127656,7 @@
       {
         "date": "2015-02-27",
         "close": 1928.044,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 18.132,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -127637,6 +127694,7 @@
       {
         "date": "2015-03-31",
         "close": 2335.171,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 23.525,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -127674,6 +127732,7 @@
       {
         "date": "2015-04-30",
         "close": 2857.89,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 28.872,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -127711,6 +127770,7 @@
       {
         "date": "2015-05-29",
         "close": 3542.844,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 33.528,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -127748,6 +127808,7 @@
       {
         "date": "2015-06-30",
         "close": 2858.606,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 35.626,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -127785,6 +127846,7 @@
       {
         "date": "2015-07-31",
         "close": 2539.844,
+        "monthly_state": "bull_fan_flat",
         "fan_width_pct": 30.09,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -127822,6 +127884,7 @@
       {
         "date": "2015-08-31",
         "close": 1996.865,
+        "monthly_state": "bull_fan_contraction",
         "fan_width_pct": 23.489,
         "ema_positive_slope_count": 5,
         "ema_negative_slope_count": 2,
@@ -127859,6 +127922,7 @@
       {
         "date": "2015-09-30",
         "close": 2082.673,
+        "monthly_state": "mixed_or_transition",
         "fan_width_pct": 16.275,
         "ema_positive_slope_count": 2,
         "ema_negative_slope_count": 5,
@@ -127896,6 +127960,7 @@
       {
         "date": "2015-10-30",
         "close": 2478.277,
+        "monthly_state": "mixed_or_transition",
         "fan_width_pct": 13.878,
         "ema_positive_slope_count": 2,
         "ema_negative_slope_count": 5,
@@ -127933,6 +127998,7 @@
       {
         "date": "2015-11-30",
         "close": 2672.581,
+        "monthly_state": "bull_fan_contraction",
         "fan_width_pct": 15.739,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -127970,6 +128036,7 @@
       {
         "date": "2015-12-31",
         "close": 2714.048,
+        "monthly_state": "bull_fan_flat",
         "fan_width_pct": 17.038,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -128007,6 +128074,7 @@
       {
         "date": "2016-01-29",
         "close": 1994.065,
+        "monthly_state": "mixed_or_transition",
         "fan_width_pct": 12.01,
         "ema_positive_slope_count": 5,
         "ema_negative_slope_count": 2,
@@ -128044,6 +128112,7 @@
       {
         "date": "2016-02-29",
         "close": 1880.66,
+        "monthly_state": "bear_fan_contraction",
         "fan_width_pct": 9.215,
         "ema_positive_slope_count": 1,
         "ema_negative_slope_count": 6,
@@ -128081,6 +128150,7 @@
       {
         "date": "2016-03-31",
         "close": 2238.286,
+        "monthly_state": "mixed_or_transition",
         "fan_width_pct": 6.121,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -128118,6 +128188,7 @@
       {
         "date": "2016-04-29",
         "close": 2138.738,
+        "monthly_state": "mixed_or_transition",
         "fan_width_pct": 5.303,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -128155,6 +128226,7 @@
       {
         "date": "2016-05-31",
         "close": 2159.801,
+        "monthly_state": "mixed_or_transition",
         "fan_width_pct": 4.437,
         "ema_positive_slope_count": 2,
         "ema_negative_slope_count": 5,
@@ -128192,6 +128264,7 @@
       {
         "date": "2016-06-30",
         "close": 2227.791,
+        "monthly_state": "mixed_or_transition",
         "fan_width_pct": 3.906,
         "ema_positive_slope_count": 2,
         "ema_negative_slope_count": 5,
@@ -128229,6 +128302,7 @@
       {
         "date": "2016-07-29",
         "close": 2122.412,
+        "monthly_state": "bear_fan_contraction",
         "fan_width_pct": 3.292,
         "ema_positive_slope_count": 2,
         "ema_negative_slope_count": 5,
@@ -128266,6 +128340,7 @@
       {
         "date": "2016-08-31",
         "close": 2191.758,
+        "monthly_state": "mixed_or_transition",
         "fan_width_pct": 2.828,
         "ema_positive_slope_count": 2,
         "ema_negative_slope_count": 5,
@@ -128303,6 +128378,7 @@
       {
         "date": "2016-09-30",
         "close": 2149.901,
+        "monthly_state": "mixed_or_transition",
         "fan_width_pct": 2.451,
         "ema_positive_slope_count": 1,
         "ema_negative_slope_count": 6,
@@ -128340,6 +128416,7 @@
       {
         "date": "2016-10-31",
         "close": 2159.76,
+        "monthly_state": "mixed_or_transition",
         "fan_width_pct": 2.112,
         "ema_positive_slope_count": 2,
         "ema_negative_slope_count": 5,
@@ -128377,6 +128454,7 @@
       {
         "date": "2016-11-30",
         "close": 2183.049,
+        "monthly_state": "mixed_or_transition",
         "fan_width_pct": 1.873,
         "ema_positive_slope_count": 1,
         "ema_negative_slope_count": 6,
@@ -128414,6 +128492,7 @@
       {
         "date": "2016-12-30",
         "close": 1962.059,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 4.438,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -128451,6 +128530,7 @@
       {
         "date": "2017-01-26",
         "close": 1886.232,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 7.634,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -128488,6 +128568,7 @@
       {
         "date": "2017-02-28",
         "close": 1927.16,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 7.5,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -128525,6 +128606,7 @@
       {
         "date": "2017-03-31",
         "close": 1907.338,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 7.507,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -128562,6 +128644,7 @@
       {
         "date": "2017-04-28",
         "close": 1850.734,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 8.702,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -128599,6 +128682,7 @@
       {
         "date": "2017-05-31",
         "close": 1763.729,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 11.164,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -128636,6 +128720,7 @@
       {
         "date": "2017-06-30",
         "close": 1818.067,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 9.996,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -128673,6 +128758,7 @@
       {
         "date": "2017-07-31",
         "close": 1736.3,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 11.48,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -128710,6 +128796,7 @@
       {
         "date": "2017-08-31",
         "close": 1849.379,
+        "monthly_state": "bear_fan_contraction",
         "fan_width_pct": 8.22,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -128747,6 +128834,7 @@
       {
         "date": "2017-09-29",
         "close": 1866.982,
+        "monthly_state": "bear_fan_contraction",
         "fan_width_pct": 6.26,
         "ema_positive_slope_count": 1,
         "ema_negative_slope_count": 6,
@@ -128784,6 +128872,7 @@
       {
         "date": "2017-10-31",
         "close": 1869.787,
+        "monthly_state": "bear_fan_contraction",
         "fan_width_pct": 5.277,
         "ema_positive_slope_count": 2,
         "ema_negative_slope_count": 5,
@@ -128821,6 +128910,7 @@
       {
         "date": "2017-11-30",
         "close": 1770.302,
+        "monthly_state": "bear_fan_contraction",
         "fan_width_pct": 6.716,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -128858,6 +128948,7 @@
       {
         "date": "2017-12-29",
         "close": 1752.652,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 7.526,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -128895,6 +128986,7 @@
       {
         "date": "2018-01-31",
         "close": 1735.057,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 7.99,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -128932,6 +129024,7 @@
       {
         "date": "2018-02-28",
         "close": 1753.627,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 7.274,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -128969,6 +129062,7 @@
       {
         "date": "2018-03-30",
         "close": 1900.482,
+        "monthly_state": "mixed_or_transition",
         "fan_width_pct": 3.782,
         "ema_positive_slope_count": 2,
         "ema_negative_slope_count": 5,
@@ -129006,6 +129100,7 @@
       {
         "date": "2018-04-27",
         "close": 1805.596,
+        "monthly_state": "mixed_or_transition",
         "fan_width_pct": 3.706,
         "ema_positive_slope_count": 3,
         "ema_negative_slope_count": 3,
@@ -129043,6 +129138,7 @@
       {
         "date": "2018-05-31",
         "close": 1743.743,
+        "monthly_state": "mixed_or_transition",
         "fan_width_pct": 4.855,
         "ema_positive_slope_count": 3,
         "ema_negative_slope_count": 4,
@@ -129080,6 +129176,7 @@
       {
         "date": "2018-06-29",
         "close": 1606.715,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 9.142,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -129117,6 +129214,7 @@
       {
         "date": "2018-07-31",
         "close": 1561.258,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 11.942,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -129154,6 +129252,7 @@
       {
         "date": "2018-08-31",
         "close": 1435.2,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 17.174,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -129191,6 +129290,7 @@
       {
         "date": "2018-09-28",
         "close": 1411.34,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 19.241,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -129228,6 +129328,7 @@
       {
         "date": "2018-10-31",
         "close": 1275.574,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 25.473,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -129265,6 +129366,7 @@
       {
         "date": "2018-11-30",
         "close": 1329.389,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 23.455,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -129302,6 +129404,7 @@
       {
         "date": "2018-12-28",
         "close": 1250.525,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 25.826,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -129339,6 +129442,7 @@
       {
         "date": "2019-01-31",
         "close": 1227.988,
+        "monthly_state": "bear_fan_flat",
         "fan_width_pct": 26.2,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -129376,6 +129480,7 @@
       {
         "date": "2019-02-28",
         "close": 1535.68,
+        "monthly_state": "bear_fan_contraction",
         "fan_width_pct": 12.649,
         "ema_positive_slope_count": 1,
         "ema_negative_slope_count": 6,
@@ -129413,6 +129518,7 @@
       {
         "date": "2019-03-29",
         "close": 1693.547,
+        "monthly_state": "bull_fan_contraction",
         "fan_width_pct": 6.612,
         "ema_positive_slope_count": 5,
         "ema_negative_slope_count": 2,
@@ -129450,6 +129556,7 @@
       {
         "date": "2019-04-30",
         "close": 1623.782,
+        "monthly_state": "bull_fan_contraction",
         "fan_width_pct": 5.116,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -129487,6 +129594,7 @@
       {
         "date": "2019-05-31",
         "close": 1483.658,
+        "monthly_state": "mixed_or_transition",
         "fan_width_pct": 5.309,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -129524,6 +129632,7 @@
       {
         "date": "2019-06-28",
         "close": 1511.507,
+        "monthly_state": "mixed_or_transition",
         "fan_width_pct": 4.666,
         "ema_positive_slope_count": 4,
         "ema_negative_slope_count": 3,
@@ -129561,6 +129670,7 @@
       {
         "date": "2019-07-31",
         "close": 1570.393,
+        "monthly_state": "mixed_or_transition",
         "fan_width_pct": 3.551,
         "ema_positive_slope_count": 2,
         "ema_negative_slope_count": 5,
@@ -129598,6 +129708,7 @@
       {
         "date": "2019-08-30",
         "close": 1610.898,
+        "monthly_state": "bull_fan_contraction",
         "fan_width_pct": 2.622,
         "ema_positive_slope_count": 6,
         "ema_negative_slope_count": 1,
@@ -129635,6 +129746,7 @@
       {
         "date": "2019-09-30",
         "close": 1627.545,
+        "monthly_state": "bull_fan_contraction",
         "fan_width_pct": 3.027,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -129672,6 +129784,7 @@
       {
         "date": "2019-10-31",
         "close": 1671.312,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 3.906,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -129709,6 +129822,7 @@
       {
         "date": "2019-11-29",
         "close": 1664.896,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 3.892,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -129746,6 +129860,7 @@
       {
         "date": "2019-12-31",
         "close": 1798.118,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 6.219,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -129783,6 +129898,7 @@
       {
         "date": "2020-01-23",
         "close": 1927.742,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 9.239,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -129820,6 +129936,7 @@
       {
         "date": "2020-02-28",
         "close": 2071.566,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 12.573,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -129857,6 +129974,7 @@
       {
         "date": "2020-03-31",
         "close": 1871.917,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 10.925,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -129894,6 +130012,7 @@
       {
         "date": "2020-04-30",
         "close": 2069.432,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 12.052,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -129931,6 +130050,7 @@
       {
         "date": "2020-05-29",
         "close": 2086.666,
+        "monthly_state": "bull_fan_flat",
         "fan_width_pct": 12.691,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -129968,6 +130088,7 @@
       {
         "date": "2020-06-30",
         "close": 2438.197,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 16.466,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -130005,6 +130126,7 @@
       {
         "date": "2020-07-31",
         "close": 2795.4,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 21.061,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -130042,6 +130164,7 @@
       {
         "date": "2020-08-31",
         "close": 2728.313,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 22.662,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -130079,6 +130202,7 @@
       {
         "date": "2020-09-30",
         "close": 2574.758,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 20.975,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -130116,6 +130240,7 @@
       {
         "date": "2020-10-30",
         "close": 2655.865,
+        "monthly_state": "bull_fan_contraction",
         "fan_width_pct": 19.269,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -130153,6 +130278,7 @@
       {
         "date": "2020-11-30",
         "close": 2631.889,
+        "monthly_state": "bull_fan_contraction",
         "fan_width_pct": 17.664,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -130190,6 +130316,7 @@
       {
         "date": "2020-12-31",
         "close": 2966.256,
+        "monthly_state": "bull_fan_contraction",
         "fan_width_pct": 18.774,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -130227,6 +130354,7 @@
       {
         "date": "2021-01-29",
         "close": 3128.865,
+        "monthly_state": "bull_fan_flat",
         "fan_width_pct": 20.385,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -130264,6 +130392,7 @@
       {
         "date": "2021-02-26",
         "close": 2914.113,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 19.118,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -130301,6 +130430,7 @@
       {
         "date": "2021-03-31",
         "close": 2758.501,
+        "monthly_state": "bull_fan_contraction",
         "fan_width_pct": 15.628,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -130338,6 +130468,7 @@
       {
         "date": "2021-04-30",
         "close": 3091.395,
+        "monthly_state": "bull_fan_contraction",
         "fan_width_pct": 15.796,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -130375,6 +130506,7 @@
       {
         "date": "2021-05-31",
         "close": 3309.069,
+        "monthly_state": "bull_fan_contraction",
         "fan_width_pct": 17.499,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -130412,6 +130544,7 @@
       {
         "date": "2021-06-30",
         "close": 3477.178,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 18.997,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -130449,6 +130582,7 @@
       {
         "date": "2021-07-30",
         "close": 3440.182,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 18.924,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -130486,6 +130620,7 @@
       {
         "date": "2021-08-31",
         "close": 3214.117,
+        "monthly_state": "bull_fan_flat",
         "fan_width_pct": 16.309,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -130523,6 +130658,7 @@
       {
         "date": "2021-09-30",
         "close": 3244.646,
+        "monthly_state": "bull_fan_contraction",
         "fan_width_pct": 13.999,
         "ema_positive_slope_count": 6,
         "ema_negative_slope_count": 1,
@@ -130560,6 +130696,7 @@
       {
         "date": "2021-10-29",
         "close": 3350.665,
+        "monthly_state": "bull_fan_contraction",
         "fan_width_pct": 13.246,
         "ema_positive_slope_count": 6,
         "ema_negative_slope_count": 1,
@@ -130597,6 +130734,7 @@
       {
         "date": "2021-11-30",
         "close": 3495.593,
+        "monthly_state": "bull_fan_contraction",
         "fan_width_pct": 13.636,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -130634,6 +130772,7 @@
       {
         "date": "2021-12-31",
         "close": 3322.673,
+        "monthly_state": "bull_fan_contraction",
         "fan_width_pct": 12.003,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -130671,6 +130810,7 @@
       {
         "date": "2022-01-28",
         "close": 2908.945,
+        "monthly_state": "mixed_or_transition",
         "fan_width_pct": 8.422,
         "ema_positive_slope_count": 4,
         "ema_negative_slope_count": 3,
@@ -130708,6 +130848,7 @@
       {
         "date": "2022-02-28",
         "close": 2881.306,
+        "monthly_state": "bear_fan_contraction",
         "fan_width_pct": 6.272,
         "ema_positive_slope_count": 1,
         "ema_negative_slope_count": 6,
@@ -130745,6 +130886,7 @@
       {
         "date": "2022-03-31",
         "close": 2659.492,
+        "monthly_state": "bear_fan_contraction",
         "fan_width_pct": 7.749,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -130782,6 +130924,7 @@
       {
         "date": "2022-04-29",
         "close": 2319.137,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 14.982,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -130819,6 +130962,7 @@
       {
         "date": "2022-05-31",
         "close": 2405.085,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 15.072,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -130856,6 +131000,7 @@
       {
         "date": "2022-06-30",
         "close": 2810.601,
+        "monthly_state": "bear_fan_contraction",
         "fan_width_pct": 7.019,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -130893,6 +131038,7 @@
       {
         "date": "2022-07-29",
         "close": 2670.451,
+        "monthly_state": "bear_fan_contraction",
         "fan_width_pct": 6.187,
         "ema_positive_slope_count": 1,
         "ema_negative_slope_count": 6,
@@ -130930,6 +131076,7 @@
       {
         "date": "2022-08-31",
         "close": 2570.415,
+        "monthly_state": "bear_fan_contraction",
         "fan_width_pct": 6.94,
         "ema_positive_slope_count": 2,
         "ema_negative_slope_count": 5,
@@ -130967,6 +131114,7 @@
       {
         "date": "2022-09-30",
         "close": 2288.969,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 12.44,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -131004,6 +131152,7 @@
       {
         "date": "2022-10-31",
         "close": 2265.078,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 14.718,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -131041,6 +131190,7 @@
       {
         "date": "2022-11-30",
         "close": 2345.313,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 13.091,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -131078,6 +131228,7 @@
       {
         "date": "2022-12-30",
         "close": 2346.767,
+        "monthly_state": "bear_fan_flat",
         "fan_width_pct": 11.927,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -131115,6 +131266,7 @@
       {
         "date": "2023-01-31",
         "close": 2580.839,
+        "monthly_state": "bear_fan_contraction",
         "fan_width_pct": 6.69,
         "ema_positive_slope_count": 2,
         "ema_negative_slope_count": 5,
@@ -131152,6 +131304,7 @@
       {
         "date": "2023-02-28",
         "close": 2429.027,
+        "monthly_state": "bear_fan_contraction",
         "fan_width_pct": 6.657,
         "ema_positive_slope_count": 2,
         "ema_negative_slope_count": 5,
@@ -131189,6 +131342,7 @@
       {
         "date": "2023-03-31",
         "close": 2399.502,
+        "monthly_state": "bear_fan_contraction",
         "fan_width_pct": 6.796,
         "ema_positive_slope_count": 2,
         "ema_negative_slope_count": 5,
@@ -131226,6 +131380,7 @@
       {
         "date": "2023-04-28",
         "close": 2324.715,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 8.063,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -131263,6 +131418,7 @@
       {
         "date": "2023-05-31",
         "close": 2193.408,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 11.065,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -131300,6 +131456,7 @@
       {
         "date": "2023-06-30",
         "close": 2215.001,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 11.169,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -131337,6 +131494,7 @@
       {
         "date": "2023-07-31",
         "close": 2236.673,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 10.236,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -131374,6 +131532,7 @@
       {
         "date": "2023-08-31",
         "close": 2102.575,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 12.556,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -131411,6 +131570,7 @@
       {
         "date": "2023-09-28",
         "close": 2003.908,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 15.331,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -131448,6 +131608,7 @@
       {
         "date": "2023-10-31",
         "close": 1968.226,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 16.592,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -131485,6 +131646,7 @@
       {
         "date": "2023-11-30",
         "close": 1922.591,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 17.594,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -131522,6 +131684,7 @@
       {
         "date": "2023-12-29",
         "close": 1891.366,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 17.98,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -131559,6 +131722,7 @@
       {
         "date": "2024-01-31",
         "close": 1573.372,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 28.818,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -131596,6 +131760,7 @@
       {
         "date": "2024-02-29",
         "close": 1807.034,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 21.5,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -131633,6 +131798,7 @@
       {
         "date": "2024-03-29",
         "close": 1818.203,
+        "monthly_state": "bear_fan_flat",
         "fan_width_pct": 18.487,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -131670,6 +131836,7 @@
       {
         "date": "2024-04-30",
         "close": 1858.393,
+        "monthly_state": "bear_fan_contraction",
         "fan_width_pct": 15.076,
         "ema_positive_slope_count": 1,
         "ema_negative_slope_count": 6,
@@ -131707,6 +131874,7 @@
       {
         "date": "2024-05-31",
         "close": 1805.109,
+        "monthly_state": "bear_fan_contraction",
         "fan_width_pct": 14.574,
         "ema_positive_slope_count": 1,
         "ema_negative_slope_count": 6,
@@ -131744,6 +131912,7 @@
       {
         "date": "2024-06-28",
         "close": 1683.43,
+        "monthly_state": "bear_fan_flat",
         "fan_width_pct": 17.349,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -131781,6 +131950,7 @@
       {
         "date": "2024-07-31",
         "close": 1688.142,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 17.141,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -131818,6 +131988,7 @@
       {
         "date": "2024-08-30",
         "close": 1580.459,
+        "monthly_state": "bear_fan_divergence",
         "fan_width_pct": 20.117,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -131855,6 +132026,7 @@
       {
         "date": "2024-09-30",
         "close": 2175.086,
+        "monthly_state": "mixed_or_transition",
         "fan_width_pct": 6.62,
         "ema_positive_slope_count": 3,
         "ema_negative_slope_count": 4,
@@ -131892,6 +132064,7 @@
       {
         "date": "2024-10-31",
         "close": 2164.462,
+        "monthly_state": "bull_fan_contraction",
         "fan_width_pct": 5.792,
         "ema_positive_slope_count": 6,
         "ema_negative_slope_count": 1,
@@ -131929,6 +132102,7 @@
       {
         "date": "2024-11-29",
         "close": 2224.003,
+        "monthly_state": "bull_fan_contraction",
         "fan_width_pct": 7.292,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -131966,6 +132140,7 @@
       {
         "date": "2024-12-31",
         "close": 2141.596,
+        "monthly_state": "bull_fan_flat",
         "fan_width_pct": 6.575,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -132003,6 +132178,7 @@
       {
         "date": "2025-01-27",
         "close": 2063.82,
+        "monthly_state": "bull_fan_contraction",
         "fan_width_pct": 4.556,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -132040,6 +132216,7 @@
       {
         "date": "2025-02-28",
         "close": 2170.392,
+        "monthly_state": "bull_fan_contraction",
         "fan_width_pct": 4.818,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -132077,6 +132254,7 @@
       {
         "date": "2025-03-31",
         "close": 2103.699,
+        "monthly_state": "bull_fan_contraction",
         "fan_width_pct": 3.787,
         "ema_positive_slope_count": 6,
         "ema_negative_slope_count": 1,
@@ -132114,6 +132292,7 @@
       {
         "date": "2025-04-30",
         "close": 1948.03,
+        "monthly_state": "mixed_or_transition",
         "fan_width_pct": 1.268,
         "ema_positive_slope_count": 5,
         "ema_negative_slope_count": 2,
@@ -132151,6 +132330,7 @@
       {
         "date": "2025-05-30",
         "close": 1993.188,
+        "monthly_state": "bear_fan_contraction",
         "fan_width_pct": 1.386,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -132188,6 +132368,7 @@
       {
         "date": "2025-06-30",
         "close": 2153.014,
+        "monthly_state": "mixed_or_transition",
         "fan_width_pct": 2.005,
         "ema_positive_slope_count": 2,
         "ema_negative_slope_count": 5,
@@ -132225,6 +132406,7 @@
       {
         "date": "2025-07-31",
         "close": 2328.313,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 5.569,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -132262,6 +132444,7 @@
       {
         "date": "2025-08-29",
         "close": 2890.125,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 13.582,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -132299,6 +132482,7 @@
       {
         "date": "2025-09-30",
         "close": 3238.16,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 19.595,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -132336,6 +132520,7 @@
       {
         "date": "2025-10-31",
         "close": 3187.533,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 21.75,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -132373,6 +132558,7 @@
       {
         "date": "2025-11-28",
         "close": 3052.587,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 20.711,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -132410,6 +132596,7 @@
       {
         "date": "2025-12-31",
         "close": 3203.172,
+        "monthly_state": "bull_fan_flat",
         "fan_width_pct": 19.838,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -132447,6 +132634,7 @@
       {
         "date": "2026-01-30",
         "close": 3346.355,
+        "monthly_state": "bull_fan_contraction",
         "fan_width_pct": 19.861,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -132484,6 +132672,7 @@
       {
         "date": "2026-02-27",
         "close": 3310.305,
+        "monthly_state": "bull_fan_flat",
         "fan_width_pct": 19.079,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -132521,6 +132710,7 @@
       {
         "date": "2026-03-31",
         "close": 3184.952,
+        "monthly_state": "bull_fan_contraction",
         "fan_width_pct": 16.823,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -132558,6 +132748,7 @@
       {
         "date": "2026-04-30",
         "close": 3677.15,
+        "monthly_state": "bull_fan_contraction",
         "fan_width_pct": 18.117,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -132595,6 +132786,7 @@
       {
         "date": "2026-05-29",
         "close": 4037.95,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 20.79,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -132632,6 +132824,7 @@
       {
         "date": "2026-06-30",
         "close": 4342.71,
+        "monthly_state": "bull_fan_divergence",
         "fan_width_pct": 23.056,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -132669,6 +132862,7 @@
       {
         "date": "2026-07-31",
         "close": 3343.96,
+        "monthly_state": "bull_fan_flat",
         "fan_width_pct": 18.616,
         "ema_positive_slope_count": 7,
         "ema_negative_slope_count": 0,
@@ -132706,6 +132900,7 @@
       {
         "date": "2026-08-31",
         "close": 3438.68,
+        "monthly_state": "bull_fan_contraction",
         "fan_width_pct": 14.152,
         "ema_positive_slope_count": 6,
         "ema_negative_slope_count": 1,
@@ -132743,6 +132938,7 @@
       {
         "date": "2026-09-30",
         "close": 3135.28,
+        "monthly_state": "mixed_or_transition",
         "fan_width_pct": 10.566,
         "ema_positive_slope_count": 2,
         "ema_negative_slope_count": 5,
@@ -132780,6 +132976,7 @@
       {
         "date": "2026-10-30",
         "close": 2413.63,
+        "monthly_state": "bear_fan_contraction",
         "fan_width_pct": 13.718,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -132817,6 +133014,7 @@
       {
         "date": "2026-11-30",
         "close": 2542.18,
+        "monthly_state": "bear_fan_flat",
         "fan_width_pct": 14.99,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
@@ -133994,6 +134192,2408 @@
       "as_of_date": "2026-12-25",
       "method": "路径候选/连续确认的连续月区间构成路径事件；区间相交计为路径重叠；三路径任一激活构成联合事件；V形/慢底匹配严格周线确认，多头延续不作为底部路径，不参与确认链接；未满52周观察期的底部路径事件保留pending。"
     },
+    "path_attribution_audit": {
+      "version": "1.3.7",
+      "research_only": true,
+      "monthly_attribution": [
+        {
+          "date": "2010-06-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2010-07-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2010-08-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2010-09-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2010-10-29",
+          "v_active": true,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "fast_v_recovery_exclusive",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "candidate",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2010-11-30",
+          "v_active": true,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "fast_v_recovery_exclusive",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "confirmed",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2010-12-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2011-01-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2011-02-28",
+          "v_active": true,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "fast_v_recovery_exclusive",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "candidate",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2011-03-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2011-04-29",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2011-05-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2011-06-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2011-07-29",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2011-08-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2011-09-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2011-10-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2011-11-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2011-12-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2012-01-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2012-02-29",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2012-03-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2012-04-27",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2012-05-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2012-06-29",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2012-07-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2012-08-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2012-09-28",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2012-10-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2012-11-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2012-12-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2013-01-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2013-02-28",
+          "v_active": true,
+          "slow_active": true,
+          "continuation_context": false,
+          "attribution": "mixed_v_and_slow_recovery",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "candidate",
+          "raw_slow_status": "candidate",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2013-03-29",
+          "v_active": true,
+          "slow_active": true,
+          "continuation_context": false,
+          "attribution": "mixed_v_and_slow_recovery",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "confirmed",
+          "raw_slow_status": "confirmed",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2013-04-26",
+          "v_active": true,
+          "slow_active": true,
+          "continuation_context": false,
+          "attribution": "mixed_v_and_slow_recovery",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "confirmed",
+          "raw_slow_status": "confirmed",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2013-05-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2013-06-28",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2013-07-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2013-08-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2013-09-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2013-10-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2013-11-29",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2013-12-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2014-01-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2014-02-28",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2014-03-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2014-04-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2014-05-30",
+          "v_active": true,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "fast_v_recovery_exclusive",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "candidate",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2014-06-30",
+          "v_active": true,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "fast_v_recovery_exclusive",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "confirmed",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2014-07-31",
+          "v_active": true,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "fast_v_recovery_exclusive",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "confirmed",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2014-08-29",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2014-09-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2014-10-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2014-11-28",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2014-12-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2015-01-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2015-02-27",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2015-03-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2015-04-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2015-05-29",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2015-06-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2015-07-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2015-08-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2015-09-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2015-10-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2015-11-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2015-12-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2016-01-29",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2016-02-29",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2016-03-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2016-04-29",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2016-05-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2016-06-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2016-07-29",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2016-08-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2016-09-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2016-10-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2016-11-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2016-12-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2017-01-26",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2017-02-28",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2017-03-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2017-04-28",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2017-05-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2017-06-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2017-07-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2017-08-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2017-09-29",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2017-10-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2017-11-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2017-12-29",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2018-01-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2018-02-28",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2018-03-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2018-04-27",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2018-05-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2018-06-29",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2018-07-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2018-08-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2018-09-28",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2018-10-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2018-11-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2018-12-28",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2019-01-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2019-02-28",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2019-03-29",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2019-04-30",
+          "v_active": true,
+          "slow_active": true,
+          "continuation_context": false,
+          "attribution": "mixed_v_and_slow_recovery",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "candidate",
+          "raw_slow_status": "candidate",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2019-05-31",
+          "v_active": false,
+          "slow_active": true,
+          "continuation_context": false,
+          "attribution": "slow_base_recovery_exclusive",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "confirmed",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2019-06-28",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2019-07-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2019-08-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2019-09-30",
+          "v_active": true,
+          "slow_active": true,
+          "continuation_context": false,
+          "attribution": "mixed_v_and_slow_recovery",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "candidate",
+          "raw_slow_status": "candidate",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2019-10-31",
+          "v_active": true,
+          "slow_active": true,
+          "continuation_context": false,
+          "attribution": "mixed_v_and_slow_recovery",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "confirmed",
+          "raw_slow_status": "confirmed",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2019-11-29",
+          "v_active": true,
+          "slow_active": true,
+          "continuation_context": false,
+          "attribution": "mixed_v_and_slow_recovery",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "confirmed",
+          "raw_slow_status": "confirmed",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2019-12-31",
+          "v_active": true,
+          "slow_active": true,
+          "continuation_context": false,
+          "attribution": "mixed_v_and_slow_recovery",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "confirmed",
+          "raw_slow_status": "confirmed",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2020-01-23",
+          "v_active": true,
+          "slow_active": true,
+          "continuation_context": true,
+          "attribution": "mixed_v_and_slow_recovery",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "confirmed",
+          "raw_slow_status": "confirmed",
+          "raw_continuation_status": "candidate"
+        },
+        {
+          "date": "2020-02-28",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "candidate"
+        },
+        {
+          "date": "2020-03-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2020-04-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2020-05-29",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "candidate"
+        },
+        {
+          "date": "2020-06-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2020-07-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2020-08-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2020-09-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2020-10-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2020-11-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2020-12-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2021-01-29",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2021-02-26",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2021-03-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2021-04-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2021-05-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2021-06-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2021-07-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2021-08-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2021-09-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2021-10-29",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2021-11-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2021-12-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2022-01-28",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2022-02-28",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2022-03-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2022-04-29",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2022-05-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2022-06-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2022-07-29",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2022-08-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2022-09-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2022-10-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2022-11-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2022-12-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2023-01-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2023-02-28",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2023-03-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2023-04-28",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2023-05-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2023-06-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2023-07-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2023-08-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2023-09-28",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2023-10-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2023-11-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2023-12-29",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2024-01-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2024-02-29",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2024-03-29",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2024-04-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2024-05-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2024-06-28",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2024-07-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2024-08-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2024-09-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2024-10-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2024-11-29",
+          "v_active": true,
+          "slow_active": true,
+          "continuation_context": false,
+          "attribution": "mixed_v_and_slow_recovery",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "candidate",
+          "raw_slow_status": "candidate",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2024-12-31",
+          "v_active": true,
+          "slow_active": true,
+          "continuation_context": false,
+          "attribution": "mixed_v_and_slow_recovery",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "confirmed",
+          "raw_slow_status": "confirmed",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2025-01-27",
+          "v_active": true,
+          "slow_active": true,
+          "continuation_context": false,
+          "attribution": "mixed_v_and_slow_recovery",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "confirmed",
+          "raw_slow_status": "confirmed",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2025-02-28",
+          "v_active": true,
+          "slow_active": true,
+          "continuation_context": false,
+          "attribution": "mixed_v_and_slow_recovery",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "confirmed",
+          "raw_slow_status": "confirmed",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2025-03-31",
+          "v_active": true,
+          "slow_active": true,
+          "continuation_context": false,
+          "attribution": "mixed_v_and_slow_recovery",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "confirmed",
+          "raw_slow_status": "confirmed",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2025-04-30",
+          "v_active": false,
+          "slow_active": true,
+          "continuation_context": false,
+          "attribution": "slow_base_recovery_exclusive",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "confirmed",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2025-05-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2025-06-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2025-07-31",
+          "v_active": true,
+          "slow_active": true,
+          "continuation_context": false,
+          "attribution": "mixed_v_and_slow_recovery",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "candidate",
+          "raw_slow_status": "candidate",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2025-08-29",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2025-09-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2025-10-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2025-11-28",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2025-12-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2026-01-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2026-02-27",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2026-03-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2026-04-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2026-05-29",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2026-06-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2026-07-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": true,
+          "attribution": "bull_continuation_context",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "watch"
+        },
+        {
+          "date": "2026-08-31",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "watch",
+          "raw_slow_status": "inactive",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2026-09-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2026-10-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2026-11-30",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        }
+      ],
+      "events": [
+        {
+          "start_date": "2010-10-29",
+          "end_date": "2010-11-30",
+          "months": 2,
+          "v_months": 2,
+          "slow_months": 0,
+          "simultaneous_months": 0,
+          "attribution": "fast_v_recovery_exclusive",
+          "raw_path_months": [
+            "2010-10-29",
+            "2010-11-30"
+          ],
+          "event_id": "2010-10-29",
+          "weekly_confirmation": null,
+          "confirmation_lead_days": null,
+          "confirmation_status": "pending"
+        },
+        {
+          "start_date": "2011-02-28",
+          "end_date": "2011-02-28",
+          "months": 1,
+          "v_months": 1,
+          "slow_months": 0,
+          "simultaneous_months": 0,
+          "attribution": "fast_v_recovery_exclusive",
+          "raw_path_months": [
+            "2011-02-28"
+          ],
+          "event_id": "2011-02-28",
+          "weekly_confirmation": null,
+          "confirmation_lead_days": null,
+          "confirmation_status": "pending"
+        },
+        {
+          "start_date": "2013-02-28",
+          "end_date": "2013-04-26",
+          "months": 3,
+          "v_months": 3,
+          "slow_months": 3,
+          "simultaneous_months": 3,
+          "attribution": "mixed_v_and_slow_recovery",
+          "raw_path_months": [
+            "2013-02-28",
+            "2013-03-29",
+            "2013-04-26"
+          ],
+          "event_id": "2013-02-28",
+          "weekly_confirmation": "2013-03-22",
+          "confirmation_lead_days": 22,
+          "confirmation_status": "linked"
+        },
+        {
+          "start_date": "2014-05-30",
+          "end_date": "2014-07-31",
+          "months": 3,
+          "v_months": 3,
+          "slow_months": 0,
+          "simultaneous_months": 0,
+          "attribution": "fast_v_recovery_exclusive",
+          "raw_path_months": [
+            "2014-05-30",
+            "2014-06-30",
+            "2014-07-31"
+          ],
+          "event_id": "2014-05-30",
+          "weekly_confirmation": "2014-10-17",
+          "confirmation_lead_days": 140,
+          "confirmation_status": "linked"
+        },
+        {
+          "start_date": "2019-04-30",
+          "end_date": "2019-05-31",
+          "months": 2,
+          "v_months": 1,
+          "slow_months": 2,
+          "simultaneous_months": 1,
+          "attribution": "mixed_v_and_slow_recovery",
+          "raw_path_months": [
+            "2019-04-30",
+            "2019-05-31"
+          ],
+          "event_id": "2019-04-30",
+          "weekly_confirmation": null,
+          "confirmation_lead_days": null,
+          "confirmation_status": "pending"
+        },
+        {
+          "start_date": "2019-09-30",
+          "end_date": "2020-01-23",
+          "months": 5,
+          "v_months": 5,
+          "slow_months": 5,
+          "simultaneous_months": 5,
+          "attribution": "mixed_v_and_slow_recovery",
+          "raw_path_months": [
+            "2019-09-30",
+            "2019-10-31",
+            "2019-11-29",
+            "2019-12-31",
+            "2020-01-23"
+          ],
+          "event_id": "2019-09-30",
+          "weekly_confirmation": "2019-09-30",
+          "confirmation_lead_days": 0,
+          "confirmation_status": "linked"
+        },
+        {
+          "start_date": "2024-11-29",
+          "end_date": "2025-04-30",
+          "months": 6,
+          "v_months": 5,
+          "slow_months": 6,
+          "simultaneous_months": 5,
+          "attribution": "mixed_v_and_slow_recovery",
+          "raw_path_months": [
+            "2024-11-29",
+            "2024-12-31",
+            "2025-01-27",
+            "2025-02-28",
+            "2025-03-31",
+            "2025-04-30"
+          ],
+          "event_id": "2024-11-29",
+          "weekly_confirmation": "2024-12-20",
+          "confirmation_lead_days": 21,
+          "confirmation_status": "linked"
+        },
+        {
+          "start_date": "2025-07-31",
+          "end_date": "2025-07-31",
+          "months": 1,
+          "v_months": 1,
+          "slow_months": 1,
+          "simultaneous_months": 1,
+          "attribution": "mixed_v_and_slow_recovery",
+          "raw_path_months": [
+            "2025-07-31"
+          ],
+          "event_id": "2025-07-31",
+          "weekly_confirmation": "2025-09-12",
+          "confirmation_lead_days": 43,
+          "confirmation_status": "linked"
+        }
+      ],
+      "event_count": 8,
+      "attribution_counts": {
+        "fast_v_recovery_exclusive": {
+          "events": 3,
+          "linked_to_weekly_confirmation": 1,
+          "pending_confirmation": 2,
+          "median_lead_days": 140
+        },
+        "slow_base_recovery_exclusive": {
+          "events": 0,
+          "linked_to_weekly_confirmation": 0,
+          "pending_confirmation": 0,
+          "median_lead_days": null
+        },
+        "mixed_v_and_slow_recovery": {
+          "events": 5,
+          "linked_to_weekly_confirmation": 4,
+          "pending_confirmation": 1,
+          "median_lead_days": 22
+        },
+        "unclassified_transition": {
+          "events": 0,
+          "linked_to_weekly_confirmation": 0,
+          "pending_confirmation": 0,
+          "median_lead_days": null
+        }
+      },
+      "dedup_sensitivity": [
+        {
+          "dedup_days": 91,
+          "events": 8,
+          "by_attribution": {
+            "fast_v_recovery_exclusive": 3,
+            "slow_base_recovery_exclusive": 0,
+            "mixed_v_and_slow_recovery": 5,
+            "unclassified_transition": 0
+          }
+        },
+        {
+          "dedup_days": 182,
+          "events": 6,
+          "by_attribution": {
+            "fast_v_recovery_exclusive": 2,
+            "slow_base_recovery_exclusive": 0,
+            "mixed_v_and_slow_recovery": 4,
+            "unclassified_transition": 0
+          }
+        },
+        {
+          "dedup_days": 273,
+          "events": 5,
+          "by_attribution": {
+            "fast_v_recovery_exclusive": 2,
+            "slow_base_recovery_exclusive": 0,
+            "mixed_v_and_slow_recovery": 3,
+            "unclassified_transition": 0
+          }
+        }
+      ],
+      "raw_path_activation_matrix": {
+        "v_only_months": 6,
+        "slow_only_months": 2,
+        "simultaneous_v_slow_months": 15,
+        "continuation_context_months": 69
+      },
+      "method": "保留原始路径激活；每个完整月仅按当月及此前数据归属。V形与慢底同月激活才归为混合；单一路径激活归为独占；同一事件内先后切换但从未同月重叠则归为未分类，避免强行归属。多头延续只作背景。事件按底部路径激活并集连续区间合并，周线严格确认只链接一次。",
+      "limitations": [
+        "事件归属是研究性分类层，不改变原始路径状态、严格周线确认或正式周期规则。",
+        "混合分类要求同月同时激活；相邻月份先后切换不被误当成独立双重证据。",
+        "关联周线确认只表示时间上的因果先后匹配，不代表确认后上涨成功率或概率。",
+        "去重窗口改变事件数量；小样本下不得将计数解释为准确率。",
+        "不使用历史事后周期标签参与实时归属，不使用未来数据。"
+      ]
+    },
     "dedup_sensitivity": [
       {
         "dedup_days": 91,
@@ -134144,7 +136744,7 @@
     "limitations": [
       "状态门槛为研究参数，尚未校准或冻结。",
       "月线样本和周线信号高度相关；去重窗口会改变事件数。",
-      "V形与慢底路径存在共振重叠，不能将同时触发的两条路径重复视为独立证据。",
+      "V形与慢底路径存在共振重叠，不能将同时触发的两条路径重复视为独立证据；V1.3.7新增唯一归属研究层。",
       "多头延续不是底部路径，不参与底部确认链接。",
       "候选/确认状态不等于真实底部或未来上涨概率。",
       "研究模块不连接策略A、正式六阶段、仓位阈值或cron。"
