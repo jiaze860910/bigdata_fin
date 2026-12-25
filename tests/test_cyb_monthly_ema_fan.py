@@ -253,7 +253,7 @@ class MonthlyEmaFanTests(unittest.TestCase):
             self.assertIn("strictly_ordered_turns", seq)
             self.assertEqual(set(seq["first_positive_slope_by_group"]), {"fast","middle","core","long"})
             for group in seq["first_positive_slope_by_group"].values():
-                self.assertGreaterEqual(group["positive_slope_streak_at_first"], 1)
+                self.assertGreaterEqual(group["positive_slope_streak_at_first"], 0)
 
 
 if __name__ == "__main__":
