@@ -922,9 +922,12 @@ def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cy
 
         # Continuation is explicitly not a bottom signal.
         ema50_slope = row.get("ema50_slope_3m_pct")
+        ema50_distance = row.get("price_vs_ema50_pct")
+        continuation_overextended = (ema50_distance is not None and float(ema50_distance) > 30)
         continuation_candidate = (bool(row.get("bull_order")) and ema20 is not None and
                                   close > float(ema20) and positive >= 5 and expansion >= 2 and
-                                  ema50_slope is not None and float(ema50_slope) > 0)
+                                  ema50_slope is not None and float(ema50_slope) > 0 and
+                                  ema50_distance is not None and float(ema50_distance) <= 30)
         if continuation_candidate and streaks["continuation"] == 0:
             path_starts["continuation"] = row["date"]
         elif not continuation_candidate:
@@ -949,8 +952,9 @@ def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cy
                     "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"},
                 "bull_continuation": {"status": continuation_status,
                     "watch": continuation_status in ("watch", "candidate", "confirmed"),
-                    "candidate": bool(continuation_candidate), "candidate_start_date": path_starts["continuation"], "streak_months": streaks["continuation"],
-                    "reason": "既有多头排列与扇扩张，并要求EMA50三月斜率为正；不归类为新底部"}
+                    "candidate": bool(continuation_candidate), "candidate_start_date": path_starts["continuation"],
+                    "overextended": bool(continuation_overextended), "streak_months": streaks["continuation"],
+                    "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"}
             }
         })
 
@@ -1045,7 +1049,7 @@ def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cy
         "weekly_signal_path_audit": weekly_signals,
         "strict_weekly_confirmation_path_audit": weekly_confirmations,
         "dedup_sensitivity": sensitivity,
-        "method": "三条路径分别逐完整自然月因果回放：V形恢复不要求先压缩，但EMA20三月斜率超过5%暂缓为后段反弹；慢速底部要求空头背景与扇收敛/压缩后保留12个月观察窗口，EMA20三月斜率0—5%，不要求EMA50转正；多头延续单独标记且不认作新底部。共同终点为既有严格周线bull_confirmed，并报告月线候选到周线确认的时间差。历史标签只作事后分组。",
+        "method": "三条路径分别逐完整自然月因果回放：V形恢复不要求先压缩，但EMA20三月斜率超过5%暂缓为后段反弹；慢速底部要求空头背景与扇收敛/压缩后保留12个月观察窗口，EMA20三月斜率0—5%，不要求EMA50转正；多头延续要求EMA50三月斜率为正、价格距EMA50不超过30%，超出仅标记过度延伸且不认作新底部。共同终点为既有严格周线bull_confirmed，并报告月线候选到周线确认的时间差。历史标签只作事后分组。",
         "limitations": ["状态门槛为研究参数，尚未校准或冻结。", "月线样本和周线信号高度相关；去重窗口会改变事件数。",
             "候选/确认状态不等于真实底部或未来上涨概率。", "研究模块不连接策略A、正式六阶段、仓位阈值或cron。"]
     }
