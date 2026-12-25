@@ -289,9 +289,42 @@
         "formal_rule_changed": false
       },
       "alerts": []
+    },
+    {
+      "date": "2026-12-25",
+      "cycle_state": "深跌跟踪",
+      "target_position_pct": 10.0,
+      "strategy_total_return_pct": 160.21,
+      "strategy_max_drawdown_pct": 45.79,
+      "strategy_cagr_pct": 6.17,
+      "average_exposure_pct": 54.65,
+      "one_way_turnover_pct": 6590.0,
+      "return_10bp_pct": 160.21,
+      "latest_3y_window": {
+        "window": "2024-2026",
+        "start": "2024-01-02",
+        "end": "2026-12-25",
+        "trading_days": 723,
+        "total_return_pct": 34.72,
+        "cagr_pct": 10.95,
+        "max_drawdown_pct": 22.43,
+        "average_exposure_pct": 65.35,
+        "position_change_count": 115,
+        "one_way_turnover_pct": 1700.0,
+        "cost_bps": 10
+      },
+      "position_stability": {
+        "A_formal_pct": 10.0,
+        "B_confirm_2d_pct": 10.0,
+        "C_buffer_pct": 10.0,
+        "divergent_scenarios_vs_formal": [],
+        "max_gap_pct_points": 0.0,
+        "formal_rule_changed": false
+      },
+      "alerts": []
     }
   ],
-  "latest_date": "2026-12-24",
-  "snapshot_count": 8,
+  "latest_date": "2026-12-25",
+  "snapshot_count": 9,
   "_update_status": "updated"
 }
