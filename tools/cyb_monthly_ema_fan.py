@@ -842,3 +842,162 @@ def monthly_fan_walk_forward_audit(signal_records, monthly_states, dedup_days=18
             "贪心去重依赖信号日期顺序；不同去重窗口结果必须并列查看。",
             "前瞻收益以月末收盘为基准，未计交易成本、滑点和分红。",
             "研究版，不连接策略A、正式六阶段或仓位输出。"],"research_only":True}
+
+
+def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cycles=None):
+    """Three independent causal monthly EMA-fan pathways; research-only.
+
+    Path states use only each completed month and its past. Retrospective labels
+    are attached only after signal generation for outcome grouping.
+    """
+    from datetime import date as _date
+
+    months = monthly_ema_fan_states(daily_rows)
+    enriched = []
+    streaks = {"v_shape": 0, "slow_base": 0, "continuation": 0}
+
+    def slope(row, period):
+        value = (row.get("ema_slopes_3m_pct") or {}).get(str(period))
+        return float(value) if value is not None else None
+
+    for i, row in enumerate(months):
+        positive = int(row.get("ema_positive_slope_count") or 0)
+        negative = int(row.get("ema_negative_slope_count") or 0)
+        s3, s5, s8 = slope(row, 3), slope(row, 5), slope(row, 8)
+        s10, s20 = slope(row, 10), slope(row, 20)
+        ema = row.get("ema") or {}
+        close = float(row["close"])
+        ema10, ema20 = ema.get("10"), ema.get("20")
+        width = row.get("fan_width_pct")
+        compression = row.get("fan_width_vs_6m_high_pct")
+        contraction = int(row.get("fan_contraction_streak_months") or 0)
+        expansion = int(row.get("fan_expansion_streak_months") or 0)
+
+        # Fast V-shaped recovery: no prior compression requirement.
+        v_watch = ((s3 is not None and s3 > 0) or (s5 is not None and s5 > 0)) and (
+            (s8 is not None and s8 > 0) or (s10 is not None and s10 > 0) or
+            (s20 is not None and s20 > 0))
+        v_candidate = (positive >= 4 and s20 is not None and s20 > 0 and
+                       ema10 is not None and close > float(ema10))
+        streaks["v_shape"] = streaks["v_shape"] + 1 if v_candidate else 0
+        v_status = "confirmed" if streaks["v_shape"] >= 2 else (
+            "candidate" if v_candidate else "watch" if v_watch else "inactive")
+
+        # Slow base: bearish backdrop plus compression/convergence, then broadening
+        # positive slopes. EMA50 is deliberately not a gate.
+        bear_backdrop = bool(row.get("bear_order") or negative >= 4 or
+                             row.get("state") in ("bear_fan_divergence", "bear_fan_contraction", "bear_fan_flat"))
+        compression_evidence = (contraction >= 2 or
+                                (compression is not None and float(compression) <= -15) or
+                                row.get("state") == "fan_compression")
+        slow_watch = bear_backdrop and compression_evidence
+        slow_candidate = (slow_watch and positive >= 3 and s20 is not None and s20 > 0)
+        streaks["slow_base"] = streaks["slow_base"] + 1 if slow_candidate else 0
+        slow_status = "confirmed" if streaks["slow_base"] >= 2 else (
+            "candidate" if slow_candidate else "watch" if slow_watch else "inactive")
+
+        # Continuation is explicitly not a bottom signal.
+        continuation_candidate = (bool(row.get("bull_order")) and ema20 is not None and
+                                  close > float(ema20) and positive >= 5 and expansion >= 2)
+        streaks["continuation"] = streaks["continuation"] + 1 if continuation_candidate else 0
+        continuation_status = "confirmed" if streaks["continuation"] >= 3 else (
+            "candidate" if continuation_candidate else "watch" if
+            (bool(row.get("bull_order")) and positive >= 4 and ema20 is not None and close > float(ema20))
+            else "inactive")
+
+        enriched.append({
+            "date": row["date"], "close": row["close"], "fan_width_pct": width,
+            "ema_positive_slope_count": positive, "ema_negative_slope_count": negative,
+            "ema20_slope_3m_pct": s20, "price_vs_ema50_pct": row.get("price_vs_ema50_pct"),
+            "paths": {
+                "v_shape_recovery": {"status": v_status, "watch": bool(v_watch),
+                    "candidate": bool(v_candidate), "streak_months": streaks["v_shape"],
+                    "reason": "短快线转正并观察EMA10/20改善；不要求先压缩"},
+                "slow_base_formation": {"status": slow_status, "watch": bool(slow_watch),
+                    "candidate": bool(slow_candidate), "streak_months": streaks["slow_base"],
+                    "reason": "空头背景+扇收敛/压缩，再观察EMA20及斜率广度；EMA50非门槛"},
+                "bull_continuation": {"status": continuation_status,
+                    "watch": continuation_status in ("watch", "candidate", "confirmed"),
+                    "candidate": bool(continuation_candidate), "streak_months": streaks["continuation"],
+                    "reason": "既有多头排列与扇扩张；不归类为新底部"}
+            }
+        })
+
+    cycles = (historical_cycles or {}).get("cycles", [])
+    def phase_at(day):
+        matches = [x for x in cycles if x.get("start_trough_date") and x.get("peak_date")
+                   and x["start_trough_date"] <= day <= x["peak_date"]]
+        matches.sort(key=lambda x: (0 if x.get("cycle_type") in
+            ("major_bull_candidate", "bear_market_rally") else 1,
+            -(x.get("threshold_support_count") or 0)))
+        return matches[0].get("cycle_type", "unclassified") if matches else "unclassified"
+
+    def month_at(day):
+        found = None
+        for m in enriched:
+            if m["date"] <= day:
+                found = m
+            else:
+                break
+        return found
+
+    weekly_episodes = ((lifecycle_audit or {}).get("causal_state_machine") or {}).get("episodes", [])
+    weekly_signals = []
+    for episode in weekly_episodes:
+        if episode.get("state") not in ("bull_watch", "bull_confirmed"):
+            continue
+        day = episode.get("start_date")
+        month = month_at(day) if day else None
+        if not month:
+            continue
+        weekly_signals.append({"date": day, "state": episode.get("state"),
+            "phase": phase_at(day), "monthly_context_date": month["date"],
+            "path_status": {k: v["status"] for k, v in month["paths"].items()}})
+
+    weekly_confirmations = []
+    for episode in weekly_episodes:
+        if episode.get("state") != "bull_confirmed":
+            continue
+        day = episode.get("start_date")
+        month = month_at(day) if day else None
+        if month:
+            weekly_confirmations.append({"date": day, "monthly_context_date": month["date"],
+                "phase": phase_at(day),
+                "path_status": {k: v["status"] for k, v in month["paths"].items()}})
+
+    def dedup(items, window):
+        kept, last = [], None
+        for item in sorted(items, key=lambda x: x["date"]):
+            d = _date.fromisoformat(item["date"])
+            if last is None or (d - last).days >= window:
+                kept.append(item)
+                last = d
+        return kept
+
+    sensitivity = []
+    for window in (91, 182, 273):
+        sample = dedup(weekly_signals, window)
+        per_path = {}
+        for path_key in ("v_shape_recovery", "slow_base_formation", "bull_continuation"):
+            by_phase = {}
+            for phase in ("major_bull_candidate", "bear_market_rally", "unclassified"):
+                group = [x for x in sample if x["phase"] == phase]
+                by_phase[phase] = {"events": len(group),
+                    "candidate_or_confirmed": sum(x["path_status"][path_key] in ("candidate", "confirmed") for x in group)}
+            per_path[path_key] = by_phase
+        sensitivity.append({"dedup_days": window, "events": len(sample), "paths": per_path})
+
+    latest = enriched[-1] if enriched else None
+    return {
+        "version": "1.3.5", "research_only": True,
+        "latest_completed_month": latest["date"] if latest else None,
+        "latest_paths": latest["paths"] if latest else {},
+        "monthly_path_states": enriched,
+        "weekly_signal_count": len(weekly_signals),
+        "weekly_signal_path_audit": weekly_signals,
+        "strict_weekly_confirmation_path_audit": weekly_confirmations,
+        "dedup_sensitivity": sensitivity,
+        "method": "三条路径分别逐完整自然月因果回放：V形恢复不要求先压缩；慢速底部要求空头背景与扇收敛/压缩但不要求EMA50转正；多头延续单独标记且不认作新底部。共同终点为既有严格周线bull_confirmed。历史标签只作事后分组。",
+        "limitations": ["状态门槛为研究参数，尚未校准或冻结。", "月线样本和周线信号高度相关；去重窗口会改变事件数。",
+            "候选/确认状态不等于真实底部或未来上涨概率。", "研究模块不连接策略A、正式六阶段、仓位阈值或cron。"]
+    }
