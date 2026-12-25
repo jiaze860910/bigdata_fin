@@ -1405,12 +1405,7 @@ def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cy
             "ema_positive_slope_count": positive, "ema_negative_slope_count": negative,
             "ema20_slope_3m_pct": s20, "price_vs_ema50_pct": row.get("price_vs_ema50_pct"),
             "ema50_slope_3m_pct": row.get("ema50_slope_3m_pct"),
-            "monthly_features": {k: row.get(k) for k in (
-                "state", "bear_order", "bull_order", "fan_width_pct", "fan_width_vs_6m_high_pct",
-                "fan_contraction_streak_months", "fan_expansion_streak_months",
-                "fan_width_change_3m_pct_point", "fan_convergence_1m_pct",
-                "ema_positive_slope_count", "ema_negative_slope_count",
-                "ema_slopes_3m_pct", "ema50_slope_3m_pct", "price_vs_ema50_pct")},
+
             "paths": {
                 "v_shape_recovery": {"status": v_status, "watch": bool(v_watch),
                     "candidate": bool(v_candidate), "candidate_start_date": path_starts["v_shape"], "streak_months": streaks["v_shape"],
