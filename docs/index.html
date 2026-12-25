@@ -915,11 +915,15 @@ fetch('data/major_cycle_research.json').then(r=>{if(!r.ok)throw new Error('研�
  }
 
  const exitAudit=report.bottom_candidate_exit_classification_audit||{};
+
+ const robustness=report.bottom_candidate_exit_robustness_audit||{};
+ const stableRows=(robustness.event_stability||[]).map(x=>'<div class="kv"><span>'+(x.path==='v_shape_recovery'?'V形':'慢底')+'｜'+x.candidate_start_date+'｜主导 '+(exitLabels[x.dominant_classification]||x.dominant_classification)+'</span><b>'+x.dominant_share_pct+'% 参数稳定度'+(x.classification_stable?'｜完全稳定':'')+'</b></div>').join('');
+
  const exitLabels={trend_progression:'趋势推进型',structural_break:'结构破坏型',mixed_conflicting_evidence:'证据冲突',neutral_unresolved:'中性/未决',pending:'待观察'};
  const exitCounts=exitAudit.classification_counts||{};
  const exitRows=(exitAudit.events||[]).slice(-20).map(x=>'<div class="kv"><span>'+(x.path==='v_shape_recovery'?'V形':'慢底')+'｜启动 '+x.candidate_start_date+'｜退出 '+(x.exit_month||'待观察')+'｜'+(exitLabels[x.classification]||x.classification)+'</span><b>3/6/12月 '+[3,6,12].map(h=>x.forward_outcomes?.[String(h)]?.status==='complete'?x.forward_outcomes[String(h)].return_pct+'%':'待观察').join(' / ')+'</b></div>').join('');
  const exitEl=document.getElementById('fanThreePathRows');
- if(exitEl){exitEl.innerHTML+='<h4>V1.4.4 候选退出原因分类</h4><div class="muted">退出后趋势推进、结构破坏、证据冲突与中性未决分开统计；后续月线用于事后分类，不是退出当时的实时信号。</div>'+Object.entries(exitCounts).map(([k,v])=>'<div class="kv"><span>'+(exitLabels[k]||k)+'</span><b>'+v+'</b></div>').join('')+exitRows;}
+ if(exitEl){exitEl.innerHTML+='<h4>V1.4.5 候选退出分类稳健性</h4><div class="muted">参数网格 '+(robustness.configuration_count??'—')+' 组；窗口3/6/12个月，负斜率EMA门槛4/5/6，恶化持续2/3个月，正斜率EMA门槛4/5/6。参数稳定度不是市场概率。</div>'+stableRows+'<h4>V1.4.4 基准退出原因分类</h4><div class="muted">退出后趋势推进、结构破坏、证据冲突与中性未决分开统计；后续月线用于事后分类，不是退出当时的实时信号。</div>'+Object.entries(exitCounts).map(([k,v])=>'<div class="kv"><span>'+(exitLabels[k]||k)+'</span><b>'+v+'</b></div>').join('')+exitRows;}
  const anchorEl=document.getElementById('fanMethod');
  if(anchorEl)anchorEl.textContent+=' 联合验收：'+(g.method||'月线过滤数据待更新')+'；该门槛仅作研究对照，不是正式交易规则。';
 
