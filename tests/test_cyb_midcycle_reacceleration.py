@@ -83,5 +83,20 @@ class MidcycleReaccelerationTests(unittest.TestCase):
         self.assertFalse(ev["forward_outcomes"]["3"]["complete"])
 
 
+
+    def test_long_term_health_followup_tracks_ema50_breaks(self):
+        fan,paths=self.fixture()
+        fan[-1]["fan_expansion_streak_months"]=2
+        for i,day in enumerate(("2020-09-30","2020-10-30","2020-11-30"),9):
+            fan.append(make_month(day,110+i,True,14+i,0))
+            paths.append(make_path(day,s20=1,s50=(-1 if i==9 else 1),price50=(-2 if i==10 else 8)))
+        out=midcycle_reacceleration_audit(fan,paths)
+        audit=out["long_term_health_followup"]
+        self.assertEqual(audit["deduplicated_events"],1)
+        event=audit["events"][0]
+        self.assertTrue(event["followup"]["3"]["complete"])
+        self.assertEqual(event["followup"]["3"]["first_break_dates"]["ema50_slope"],"2020-09-30")
+        self.assertEqual(event["followup"]["3"]["first_break_dates"]["price_below_ema50"],"2020-10-30")
+
 if __name__=="__main__":
     unittest.main()
