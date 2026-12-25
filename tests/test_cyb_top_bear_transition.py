@@ -15,18 +15,19 @@ def month(day,close=100,ema3=110,ema10=105,ema20=100,ema50=90,
 
 class TopBearTransitionTests(unittest.TestCase):
     def fixture(self):
-        dates=["2020-01-31","2020-02-28","2020-03-31","2020-04-30",
-          "2020-05-29","2020-06-30","2020-07-31","2020-08-31",
-          "2020-09-30","2020-10-30","2020-11-30","2020-12-31",
-          "2021-01-29","2021-02-26","2021-03-31"]
+        dates=["2019-04-30","2019-05-31","2019-06-28","2019-07-31",
+          "2019-08-30","2019-09-30","2019-10-31","2019-11-29","2019-12-31",
+          "2020-01-31","2020-02-28","2020-03-31","2020-04-30","2020-05-29",
+          "2020-06-30","2020-07-31","2020-08-31","2020-09-30","2020-10-30",
+          "2020-11-30","2020-12-31","2021-01-29","2021-02-26","2021-03-31"]
         rows=[month(x) for x in dates]
-        rows[6]=month(dates[6],close=95,ema3=100,ema10=102,ema20=100,
+        rows[dates.index("2020-07-31")]=month("2020-07-31",close=95,ema3=100,ema10=102,ema20=100,
           s3=-1,s10=1,s20=1,s50=1)
-        rows[7]=month(dates[7],close=90,ema3=98,ema10=100,ema20=99,ema50=80,
+        rows[dates.index("2020-08-31")]=month("2020-08-31",close=90,ema3=98,ema10=100,ema20=99,ema50=80,
           s3=-2,s10=-1,s20=-1,s50=1)
-        rows[8]=month(dates[8],close=95,ema3=100,ema10=97,ema20=96,
+        rows[dates.index("2020-09-30")]=month("2020-09-30",close=95,ema3=100,ema10=97,ema20=96,
           s3=-3,s10=-2,s20=-1,s50=0,bull=False)
-        rows[9]=month(dates[9],close=80,ema3=92,ema10=95,ema20=94,ema50=82,
+        rows[dates.index("2020-10-30")]=month("2020-10-30",close=80,ema3=92,ema10=95,ema20=94,ema50=82,
           s3=-4,s10=-3,s20=-2,s50=-1,bull=False,bear=True)
         labels={"cycles":[
           {"cycle_type":"major_bull_candidate","start_trough_date":"2019-01-04","peak_date":"2020-06-15"},
