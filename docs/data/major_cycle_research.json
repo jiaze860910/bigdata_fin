@@ -146785,10 +146785,10 @@
     "classification_window_months": 12,
     "candidate_exit_count": 11,
     "classification_counts": {
-      "trend_progression": 4,
-      "structural_break": 2,
-      "mixed_conflicting_evidence": 0,
-      "neutral_unresolved": 5,
+      "trend_progression": 9,
+      "structural_break": 0,
+      "mixed_conflicting_evidence": 2,
+      "neutral_unresolved": 0,
       "pending": 0
     },
     "events": [
@@ -146799,12 +146799,12 @@
         "last_active_month": "2013-04-26",
         "exit_month": "2013-05-31",
         "exit_status": "inactive",
-        "classification": "neutral_unresolved",
+        "classification": "trend_progression",
         "classification_window_months": 12,
-        "progression_evidence_date": null,
+        "progression_evidence_date": "2013-04-26",
         "structural_break_date": null,
         "evidence": [
-          "观察窗口内尚无足够趋势推进或结构破坏证据"
+          "退出前后12个月内出现多头延续候选/确认，或价格站上EMA20且EMA20斜率转正"
         ],
         "forward_outcomes": {
           "3": {
@@ -146831,12 +146831,12 @@
         "last_active_month": "2013-04-26",
         "exit_month": "2013-05-31",
         "exit_status": "watch",
-        "classification": "neutral_unresolved",
+        "classification": "trend_progression",
         "classification_window_months": 12,
-        "progression_evidence_date": null,
+        "progression_evidence_date": "2013-04-26",
         "structural_break_date": null,
         "evidence": [
-          "观察窗口内尚无足够趋势推进或结构破坏证据"
+          "退出前后12个月内出现多头延续候选/确认，或价格站上EMA20且EMA20斜率转正"
         ],
         "forward_outcomes": {
           "3": {
@@ -146863,12 +146863,12 @@
         "last_active_month": "2014-07-31",
         "exit_month": "2014-08-29",
         "exit_status": "watch",
-        "classification": "neutral_unresolved",
+        "classification": "trend_progression",
         "classification_window_months": 12,
-        "progression_evidence_date": null,
+        "progression_evidence_date": "2014-07-31",
         "structural_break_date": null,
         "evidence": [
-          "观察窗口内尚无足够趋势推进或结构破坏证据"
+          "退出前后12个月内出现多头延续候选/确认，或价格站上EMA20且EMA20斜率转正"
         ],
         "forward_outcomes": {
           "3": {
@@ -146897,7 +146897,7 @@
         "exit_status": "inactive",
         "classification": "trend_progression",
         "classification_window_months": 12,
-        "progression_evidence_date": "2020-01-23",
+        "progression_evidence_date": "2019-05-31",
         "structural_break_date": null,
         "evidence": [
           "退出前后12个月内出现多头延续候选/确认，或价格站上EMA20且EMA20斜率转正"
@@ -146929,7 +146929,7 @@
         "exit_status": "watch",
         "classification": "trend_progression",
         "classification_window_months": 12,
-        "progression_evidence_date": "2020-01-23",
+        "progression_evidence_date": "2019-04-30",
         "structural_break_date": null,
         "evidence": [
           "退出前后12个月内出现多头延续候选/确认，或价格站上EMA20且EMA20斜率转正"
@@ -147023,12 +147023,13 @@
         "last_active_month": "2025-04-30",
         "exit_month": "2025-05-30",
         "exit_status": "watch",
-        "classification": "structural_break",
+        "classification": "mixed_conflicting_evidence",
         "classification_window_months": 12,
-        "progression_evidence_date": null,
+        "progression_evidence_date": "2025-04-30",
         "structural_break_date": "2025-06-30",
         "evidence": [
-          "退出前后12个月内连续两个月满足EMA负斜率广度、EMA20下行且价格低于EMA50"
+          "退出前后12个月内出现趋势推进证据",
+          "同一观察窗口内也出现连续两个月结构恶化"
         ],
         "forward_outcomes": {
           "3": {
@@ -147055,12 +147056,13 @@
         "last_active_month": "2025-03-31",
         "exit_month": "2025-04-30",
         "exit_status": "inactive",
-        "classification": "structural_break",
+        "classification": "mixed_conflicting_evidence",
         "classification_window_months": 12,
-        "progression_evidence_date": null,
+        "progression_evidence_date": "2025-03-31",
         "structural_break_date": "2025-06-30",
         "evidence": [
-          "退出前后12个月内连续两个月满足EMA负斜率广度、EMA20下行且价格低于EMA50"
+          "退出前后12个月内出现趋势推进证据",
+          "同一观察窗口内也出现连续两个月结构恶化"
         ],
         "forward_outcomes": {
           "3": {
@@ -147087,12 +147089,12 @@
         "last_active_month": "2025-07-31",
         "exit_month": "2025-08-29",
         "exit_status": "inactive",
-        "classification": "neutral_unresolved",
+        "classification": "trend_progression",
         "classification_window_months": 12,
-        "progression_evidence_date": null,
+        "progression_evidence_date": "2025-07-31",
         "structural_break_date": null,
         "evidence": [
-          "观察窗口内尚无足够趋势推进或结构破坏证据"
+          "退出前后12个月内出现多头延续候选/确认，或价格站上EMA20且EMA20斜率转正"
         ],
         "forward_outcomes": {
           "3": {
@@ -147119,12 +147121,12 @@
         "last_active_month": "2025-07-31",
         "exit_month": "2025-08-29",
         "exit_status": "watch",
-        "classification": "neutral_unresolved",
+        "classification": "trend_progression",
         "classification_window_months": 12,
-        "progression_evidence_date": null,
+        "progression_evidence_date": "2025-07-31",
         "structural_break_date": null,
         "evidence": [
-          "观察窗口内尚无足够趋势推进或结构破坏证据"
+          "退出前后12个月内出现多头延续候选/确认，或价格站上EMA20且EMA20斜率转正"
         ],
         "forward_outcomes": {
           "3": {
@@ -147145,7 +147147,7 @@
         }
       }
     ],
-    "method": "按每条路径最后一个candidate/confirmed完整月确定退出点；只观察退出前后至多12个月的局部窗口，防止多年后的行情反转污染退出原因。趋势推进证据为多头延续candidate/confirmed，或价格站上EMA20且EMA20三月斜率转正；结构破坏要求连续两个月EMA负斜率数≥5、EMA20三月斜率<0且价格低于EMA50。两类证据同窗出现归为冲突；无证据则中性未决。仅统计2013-01-01之后启动的候选。",
+    "method": "按每条路径最后一个candidate/confirmed完整月确定退出点；只观察退出前后至多12个月的局部窗口，防止多年后的行情反转污染退出原因。趋势推进证据为多头延续candidate/confirmed，或EMA20三月斜率转正且至少5条快线EMA斜率转正；结构破坏要求连续两个月EMA负斜率数≥5、EMA20三月斜率<0且价格低于EMA50。两类证据同窗出现归为冲突；无证据则中性未决。仅统计2013-01-01之后启动的候选。",
     "limitations": [
       "退出分类为研究版回溯审计，不是退出当时即可获得的实时判断。",
       "多头延续状态与价格/均线结构证据并非独立证据，不能重复计权。",
