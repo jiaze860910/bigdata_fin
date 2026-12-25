@@ -222,6 +222,19 @@ def monthly_fan_weekly_gate_audit(daily_rows, lifecycle_audit, historical_cycles
         matches = [x for x in cycles
                    if x.get("start_trough_date") and x.get("peak_date")
                    and x["start_trough_date"] <= day <= x["peak_date"]]
+        # A bear-market rally's aftermath remains in the bear regime until a subsequent
+        # trough is established; include this post-peak interval when grouping signals.
+        if not matches:
+            aftermath = [x for x in cycles
+                         if x.get("cycle_type") == "bear_market_rally"
+                         and x.get("peak_date") and x["peak_date"] < day
+                         and any(t >= day for t in (x.get("end_trough_dates") or []))]
+            aftermath.sort(key=lambda x: (
+                min((t for t in (x.get("end_trough_dates") or []) if t >= day), default="9999-12-31"),
+                -(x.get("threshold_support_count") or 0),
+            ))
+            if aftermath:
+                return "bear_market_rally"
         # Prefer the broad, multi-threshold bull/rally label over nested unresolved swings.
         matches.sort(key=lambda x: (
             0 if x.get("cycle_type") in ("major_bull_candidate", "bear_market_rally") else 1,
