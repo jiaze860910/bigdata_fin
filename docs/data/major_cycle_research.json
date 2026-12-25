@@ -1,6 +1,6 @@
 {
   "model": "创业板完整大周期研究版",
-  "version": "1.4.8",
+  "version": "1.4.9",
   "data_start": "2010-06-01",
   "analysis_start": "2013-01-01",
   "data_end": "2026-12-25",
@@ -173106,6 +173106,301 @@
     "future_data_used_for_features": false,
     "future_data_used_for_threshold_selection": false
   },
+  "targeted_confirmation_contrast_audit": {
+    "version": "1.4.9",
+    "as_of_event_count": 15,
+    "completed_52w_event_count": 14,
+    "primary_pair_same_cycle_anchor": "2019-01-04",
+    "primary_pair_same_cycle": true,
+    "primary_cases": {
+      "2020-11-13": {
+        "confirmation_date": "2020-11-13",
+        "weekly_features": {
+          "drawdown_from_52w_high_pct": -3.17,
+          "close_to_ma60_pct": 24.88,
+          "ma40_to_ma60_spread_pct": 9.6,
+          "ma40_4w_slope_pct": 3.17,
+          "ma60_4w_slope_pct": 3.23,
+          "weeks_since_26w_low": 25,
+          "current_4w_return_pct": -0.65,
+          "previous_4w_return_pct": 4.95,
+          "volatility_ratio": 0.65,
+          "momentum_change_4w_pct": -5.6
+        },
+        "monthly_features": {
+          "fan_width_pct": 19.269,
+          "ema20_slope_3m_pct": 9.721,
+          "price_vs_ema50_pct": 39.96,
+          "ema_positive_slope_count": 7
+        },
+        "monthly_state": "bull_fan_contraction",
+        "monthly_context_date": "2020-10-30",
+        "bottom_path_candidate": false,
+        "bull_continuation_context": true,
+        "feature_cutoff": "2020-11-13",
+        "uses_future_data_for_features": false,
+        "outcome": {
+          "complete": true,
+          "return_52w_pct": 26.72,
+          "mae_52w_pct": -3.24,
+          "mfe_52w_pct": 28.97,
+          "retrospective_label": "durable_advance"
+        }
+      },
+      "2021-05-28": {
+        "confirmation_date": "2021-05-28",
+        "weekly_features": {
+          "drawdown_from_52w_high_pct": -5.32,
+          "close_to_ma60_pct": 20.18,
+          "ma40_to_ma60_spread_pct": 6.43,
+          "ma40_4w_slope_pct": 1.28,
+          "ma60_4w_slope_pct": 2.89,
+          "weeks_since_26w_low": 10,
+          "current_4w_return_pct": 4.56,
+          "previous_4w_return_pct": 8.39,
+          "volatility_ratio": 0.744,
+          "momentum_change_4w_pct": -3.83
+        },
+        "monthly_features": {
+          "fan_width_pct": 15.796,
+          "ema20_slope_3m_pct": 6.713,
+          "price_vs_ema50_pct": 46.113,
+          "ema_positive_slope_count": 7
+        },
+        "monthly_state": "bull_fan_contraction",
+        "monthly_context_date": "2021-04-30",
+        "bottom_path_candidate": false,
+        "bull_continuation_context": true,
+        "feature_cutoff": "2021-05-28",
+        "uses_future_data_for_features": false,
+        "outcome": {
+          "complete": true,
+          "return_52w_pct": -23.95,
+          "mae_52w_pct": -30.55,
+          "mfe_52w_pct": 8.0,
+          "retrospective_label": "non_durable_or_deep_drawdown"
+        }
+      }
+    },
+    "nearby_2021_control_cases": [
+      {
+        "date": "2021-01-08",
+        "outcome": {
+          "complete": true,
+          "return_52w_pct": -1.71,
+          "mae_52w_pct": -15.21,
+          "mfe_52w_pct": 10.79,
+          "retrospective_label": "non_durable_or_deep_drawdown"
+        },
+        "weekly_features": {
+          "drawdown_from_52w_high_pct": 0.0,
+          "close_to_ma60_pct": 35.88,
+          "ma40_to_ma60_spread_pct": 9.06,
+          "ma40_4w_slope_pct": 4.1,
+          "ma60_4w_slope_pct": 3.74,
+          "weeks_since_26w_low": 17,
+          "current_4w_return_pct": 17.23,
+          "previous_4w_return_pct": -0.7,
+          "volatility_ratio": 1.114,
+          "momentum_change_4w_pct": 17.93
+        },
+        "monthly_features": {
+          "fan_width_pct": 18.774,
+          "ema20_slope_3m_pct": 8.86,
+          "price_vs_ema50_pct": 50.788,
+          "ema_positive_slope_count": 7
+        }
+      },
+      {
+        "date": "2021-11-12",
+        "outcome": {
+          "complete": true,
+          "return_52w_pct": -32.67,
+          "mae_52w_pct": -34.55,
+          "mfe_52w_pct": 1.41,
+          "retrospective_label": "non_durable_or_deep_drawdown"
+        },
+        "weekly_features": {
+          "drawdown_from_52w_high_pct": -1.74,
+          "close_to_ma60_pct": 12.28,
+          "ma40_to_ma60_spread_pct": 3.83,
+          "ma40_4w_slope_pct": 0.51,
+          "ma60_4w_slope_pct": 1.55,
+          "weeks_since_26w_low": 10,
+          "current_4w_return_pct": 4.69,
+          "previous_4w_return_pct": 2.6,
+          "volatility_ratio": 0.263,
+          "momentum_change_4w_pct": 2.09
+        },
+        "monthly_features": {
+          "fan_width_pct": 13.246,
+          "ema20_slope_3m_pct": 5.249,
+          "price_vs_ema50_pct": 41.001,
+          "ema_positive_slope_count": 6
+        }
+      }
+    ],
+    "pairwise_feature_contrasts": [
+      {
+        "layer": "weekly",
+        "feature": "drawdown_from_52w_high_pct",
+        "2020_value": -3.17,
+        "2021_value": -5.32,
+        "delta_2021_minus_2020": -2.15
+      },
+      {
+        "layer": "weekly",
+        "feature": "close_to_ma60_pct",
+        "2020_value": 24.88,
+        "2021_value": 20.18,
+        "delta_2021_minus_2020": -4.7
+      },
+      {
+        "layer": "weekly",
+        "feature": "ma40_to_ma60_spread_pct",
+        "2020_value": 9.6,
+        "2021_value": 6.43,
+        "delta_2021_minus_2020": -3.17
+      },
+      {
+        "layer": "weekly",
+        "feature": "ma40_4w_slope_pct",
+        "2020_value": 3.17,
+        "2021_value": 1.28,
+        "delta_2021_minus_2020": -1.89
+      },
+      {
+        "layer": "weekly",
+        "feature": "ma60_4w_slope_pct",
+        "2020_value": 3.23,
+        "2021_value": 2.89,
+        "delta_2021_minus_2020": -0.34
+      },
+      {
+        "layer": "weekly",
+        "feature": "weeks_since_26w_low",
+        "2020_value": 25.0,
+        "2021_value": 10.0,
+        "delta_2021_minus_2020": -15.0
+      },
+      {
+        "layer": "weekly",
+        "feature": "current_4w_return_pct",
+        "2020_value": -0.65,
+        "2021_value": 4.56,
+        "delta_2021_minus_2020": 5.21
+      },
+      {
+        "layer": "weekly",
+        "feature": "previous_4w_return_pct",
+        "2020_value": 4.95,
+        "2021_value": 8.39,
+        "delta_2021_minus_2020": 3.44
+      },
+      {
+        "layer": "weekly",
+        "feature": "volatility_ratio",
+        "2020_value": 0.65,
+        "2021_value": 0.744,
+        "delta_2021_minus_2020": 0.094
+      },
+      {
+        "layer": "weekly",
+        "feature": "momentum_change_4w_pct",
+        "2020_value": -5.6,
+        "2021_value": -3.83,
+        "delta_2021_minus_2020": 1.77
+      },
+      {
+        "layer": "monthly",
+        "feature": "fan_width_pct",
+        "2020_value": 19.269,
+        "2021_value": 15.796,
+        "delta_2021_minus_2020": -3.473
+      },
+      {
+        "layer": "monthly",
+        "feature": "ema20_slope_3m_pct",
+        "2020_value": 9.721,
+        "2021_value": 6.713,
+        "delta_2021_minus_2020": -3.008
+      },
+      {
+        "layer": "monthly",
+        "feature": "price_vs_ema50_pct",
+        "2020_value": 39.96,
+        "2021_value": 46.113,
+        "delta_2021_minus_2020": 6.153
+      },
+      {
+        "layer": "monthly",
+        "feature": "ema_positive_slope_count",
+        "2020_value": 7.0,
+        "2021_value": 7.0,
+        "delta_2021_minus_2020": 0.0
+      }
+    ],
+    "all_event_rank_percentiles": {
+      "2020-11-13": {
+        "weekly": {
+          "drawdown_from_52w_high_pct": 23.3,
+          "close_to_ma60_pct": 63.3,
+          "ma40_to_ma60_spread_pct": 76.7,
+          "ma40_4w_slope_pct": 67.9,
+          "ma60_4w_slope_pct": 70.8,
+          "weeks_since_26w_low": 90.0,
+          "current_4w_return_pct": 10.0,
+          "previous_4w_return_pct": 70.0,
+          "volatility_ratio": 16.7,
+          "momentum_change_4w_pct": 10.0
+        },
+        "monthly": {
+          "fan_width_pct": 83.3,
+          "ema20_slope_3m_pct": 83.3,
+          "price_vs_ema50_pct": 54.2,
+          "ema_positive_slope_count": 53.3
+        }
+      },
+      "2021-05-28": {
+        "weekly": {
+          "drawdown_from_52w_high_pct": 10.0,
+          "close_to_ma60_pct": 43.3,
+          "ma40_to_ma60_spread_pct": 63.3,
+          "ma40_4w_slope_pct": 17.9,
+          "ma60_4w_slope_pct": 62.5,
+          "weeks_since_26w_low": 6.7,
+          "current_4w_return_pct": 30.0,
+          "previous_4w_return_pct": 83.3,
+          "volatility_ratio": 30.0,
+          "momentum_change_4w_pct": 16.7
+        },
+        "monthly": {
+          "fan_width_pct": 63.3,
+          "ema20_slope_3m_pct": 56.7,
+          "price_vs_ema50_pct": 87.5,
+          "ema_positive_slope_count": 53.3
+        }
+      }
+    },
+    "candidate_interpretation": [
+      "2020-11的周线MA40/MA60间距、MA40四周斜率及距26周低点周数均高于2021-05，提示中期趋势成熟度可能比短线涨幅更有辨识价值。",
+      "2021-05的当前及前一段四周收益均更强，但MA40斜率更弱；短线动量强并不等于中期趋势质量高。",
+      "2021-05的月线价格相对EMA50更高，而EMA20三月斜率和扇宽低于2020-11；可能反映价格更偏离长期均线、但均线扩张质量较弱。",
+      "2021-01-08是重要反例：周线MA40/MA60间距和MA40斜率仍较强，但其52周结果并未持续。上述单点差异不足以形成可靠过滤规则。"
+    ],
+    "limitations": [
+      "2020-11-13与2021-05-28属于同一2019-01-04大周期组，无法用留一周期法把二者相互隔离；本轮仅做同周期事件级对照。",
+      "特征只来自确认周及以前已完成的周/月数据；未来52周收益和MAE仅作事后结果展示。",
+      "样本事件有限且同一周期内存在相关性；秩百分位只是样本位置，不是概率或预测准确率。",
+      "2021-01-08说明部分中期结构特征也可能出现在未持续事件中；2021-11-12作为同周期后续对照，不可当作独立验证。",
+      "本模块不拟合分类器、不搜索最优阈值、不输出实时买卖规则，不接入策略A、正式六阶段、仓位阈值或cron。"
+    ],
+    "feature_cutoff_rule": "所有输入特征必须在对应周线确认日已知；月线只取此前最近一个已结束自然月。",
+    "future_data_used_for_features": false,
+    "future_data_used_for_feature_selection": false,
+    "future_data_used_for_outcome_description_only": true,
+    "research_only": true
+  },
   "historical_trough_coverage_audit": {
     "method": "以事后重建的熊市区间寻找区间内最低日收盘价，再检查前后26周内各类因果周线候选信号的最近日期与提前/滞后；最低点只用于评估，不参与任何实时信号生成。",
     "bear_trough_count": 3,
@@ -183280,6 +183575,7 @@
     "本研究脚本不导入、不修改策略A、正式周期引擎、六阶段或定时任务。",
     "V1.4.6周线×月线跨层审计为研究对照，不改变任何正式状态、仓位或定时规则。",
     "V1.4.7时间顺序样本外审计只使用确认日前已成熟的历史52周结果形成比较线；过度延伸阈值仅为研究探针。",
-    "V1.4.8留一周期验证按事后大周期锚点整组留出；周期标签仅用于分组，不作为实时特征或正式规则。"
+    "V1.4.8留一周期验证按事后大周期锚点整组留出；周期标签仅用于分组，不作为实时特征或正式规则。",
+    "V1.4.9针对2020-11与2021-05周线确认事件作同周期特征对照；只读取确认日及此前特征，不拟合阈值或分类器。"
   ]
 }
