@@ -1,7 +1,7 @@
 import unittest
 from datetime import date
 
-from cyb_monthly_ema_fan import monthly_closes, monthly_ema_fan_audit, monthly_ema_fan_states, monthly_fan_weekly_gate_audit, monthly_fan_three_path_audit, monthly_fan_three_path_stress_audit, monthly_fan_path_attribution_audit, monthly_fan_path_structure_differential_audit
+from cyb_monthly_ema_fan import monthly_closes, monthly_ema_fan_audit, monthly_ema_fan_states, monthly_fan_weekly_gate_audit, monthly_fan_three_path_audit, monthly_fan_three_path_stress_audit, monthly_fan_path_attribution_audit, monthly_fan_path_structure_differential_audit, monthly_fan_v_shape_background_audit
 
 
 class MonthlyEmaFanTests(unittest.TestCase):
@@ -580,3 +580,54 @@ class MonthlyEmaFanTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class VShapeBackgroundAuditTests(unittest.TestCase):
+    def test_uses_only_months_before_candidate_onset(self):
+        features = []
+        states = []
+        for i in range(14):
+            day = f"2020-{i+1:02d}-30"
+            features.append({
+                "date": day, "state": "bear_fan_contraction" if i < 4 else "mixed_or_transition",
+                "bear_order": i < 4, "bull_order": False,
+                "ema_negative_slope_count": 5 if i < 4 else 1,
+                "price_vs_ema50_pct": -12 if i < 4 else 3,
+                "ema50_slope_3m_pct": -2 if i < 4 else 1,
+            })
+            states.append({"date": day, "paths": {"v_shape_recovery": {
+                "candidate_start_date": day if i == 12 else None}}})
+        result = monthly_fan_v_shape_background_audit(features, states)
+        self.assertEqual(result["candidate_count"], 1)
+        case = result["cases"][0]
+        self.assertEqual(case["date"], "2020-13-30" if False else "2020-13-30")
+        self.assertEqual(case["background_type"], "bear_market_v_recovery")
+        self.assertEqual(case["metrics"]["prior_12m_bear_order"], 4)
+        self.assertEqual(case["metrics"]["prior_12m_bear_state"], 4)
+
+    def test_distinguishes_bull_internal_pullback_from_bear_recovery(self):
+        features, states = [], []
+        for i in range(14):
+            day = f"2021-{i+1:02d}-28"
+            features.append({"date": day, "state": "bull_fan_contraction",
+                "bear_order": False, "bull_order": i < 6,
+                "ema_negative_slope_count": 0, "price_vs_ema50_pct": 8,
+                "ema50_slope_3m_pct": 2})
+            states.append({"date": day, "paths": {"v_shape_recovery": {
+                "candidate_start_date": day if i == 12 else None}}})
+        result = monthly_fan_v_shape_background_audit(features, states)
+        self.assertEqual(result["cases"][0]["background_type"],
+                         "bull_trend_pullback_reacceleration")
+
+    def test_no_candidate_month_is_included_in_prior_context(self):
+        features = [{"date":f"2022-{i+1:02d}-28","state":"bear_fan_divergence",
+            "bear_order":True,"bull_order":False,"ema_negative_slope_count":7,
+            "price_vs_ema50_pct":-20,"ema50_slope_3m_pct":-3} for i in range(12)]
+        states = [{"date":x["date"],"paths":{"v_shape_recovery":{
+            "candidate_start_date":x["date"] if i==11 else None}}}
+            for i,x in enumerate(features)]
+        result = monthly_fan_v_shape_background_audit(features, states)
+        metrics = result["cases"][0]["metrics"]
+        self.assertEqual(metrics["prior_12m_bear_order"], 11)
+        self.assertEqual(metrics["prior_12m_bear_state"], 11)
+
