@@ -111925,6 +111925,146 @@
         "strict_gate_block_or_delay": 0
       }
     },
+    "fan_width_threshold_sensitivity": [
+      {
+        "max_fan_width_pct": 6,
+        "bull_watch": {
+          "signals": 7,
+          "pass": 4,
+          "blocked": 3
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 2,
+          "blocked": 8
+        },
+        "major_bull_candidate_confirmed": {
+          "signals": 9,
+          "pass": 2,
+          "blocked": 7
+        },
+        "unclassified_confirmed": {
+          "signals": 1,
+          "pass": 0,
+          "blocked": 1
+        }
+      },
+      {
+        "max_fan_width_pct": 8,
+        "bull_watch": {
+          "signals": 7,
+          "pass": 5,
+          "blocked": 2
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 4,
+          "blocked": 6
+        },
+        "major_bull_candidate_confirmed": {
+          "signals": 9,
+          "pass": 4,
+          "blocked": 5
+        },
+        "unclassified_confirmed": {
+          "signals": 1,
+          "pass": 0,
+          "blocked": 1
+        }
+      },
+      {
+        "max_fan_width_pct": 10,
+        "bull_watch": {
+          "signals": 7,
+          "pass": 5,
+          "blocked": 2
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 4,
+          "blocked": 6
+        },
+        "major_bull_candidate_confirmed": {
+          "signals": 9,
+          "pass": 4,
+          "blocked": 5
+        },
+        "unclassified_confirmed": {
+          "signals": 1,
+          "pass": 0,
+          "blocked": 1
+        }
+      },
+      {
+        "max_fan_width_pct": 12,
+        "bull_watch": {
+          "signals": 7,
+          "pass": 6,
+          "blocked": 1
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 4,
+          "blocked": 6
+        },
+        "major_bull_candidate_confirmed": {
+          "signals": 9,
+          "pass": 4,
+          "blocked": 5
+        },
+        "unclassified_confirmed": {
+          "signals": 1,
+          "pass": 0,
+          "blocked": 1
+        }
+      },
+      {
+        "max_fan_width_pct": 15,
+        "bull_watch": {
+          "signals": 7,
+          "pass": 6,
+          "blocked": 1
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 7,
+          "blocked": 3
+        },
+        "major_bull_candidate_confirmed": {
+          "signals": 9,
+          "pass": 6,
+          "blocked": 3
+        },
+        "unclassified_confirmed": {
+          "signals": 1,
+          "pass": 1,
+          "blocked": 0
+        }
+      },
+      {
+        "max_fan_width_pct": 18,
+        "bull_watch": {
+          "signals": 7,
+          "pass": 7,
+          "blocked": 0
+        },
+        "bull_confirmed": {
+          "signals": 10,
+          "pass": 9,
+          "blocked": 1
+        },
+        "major_bull_candidate_confirmed": {
+          "signals": 9,
+          "pass": 8,
+          "blocked": 1
+        },
+        "unclassified_confirmed": {
+          "signals": 1,
+          "pass": 1,
+          "blocked": 0
+        }
+      }
+    ],
     "anchor_cases": [
       {
         "signal_state": "bull_watch",
@@ -112565,7 +112705,7 @@
       "过滤未通过表示延迟或暂缓，不等于永久否决；本版尚未定义重新放行规则。",
       "历史阶段标签仅用于事后分组，禁止参与月线状态或周线信号生成。",
       "研究结果不修改策略A、正式六阶段、仓位阈值或cron。",
-      "扇宽收敛月数和斜率广度为描述性特征，尚未设定过滤阈值。"
+      "扇宽收敛月数和斜率广度为描述性特征；扇宽阈值敏感性仅作样本内对照，不得直接选为正式过滤阈值。"
     ],
     "research_only": true
   },
