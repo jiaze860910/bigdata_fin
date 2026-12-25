@@ -401,10 +401,64 @@ def monthly_ema_fan_audit(daily_rows, historical_cycles=None, as_of_date=None):
             "retrospective_label_only": True,
         })
 
+    # Causal persistence-combination experiment: qualifying runs begin only when
+    # the selected EMA slopes have remained positive for the requested consecutive months.
+    def _streak(index, period):
+        n = 0
+        for k in range(index, -1, -1):
+            value = (states[k].get("ema_slopes_3m_pct") or {}).get(period)
+            if value is None or value <= 0:
+                break
+            n += 1
+        return n
+
+    persistence_combinations = []
+    for fast_min, middle_min, core_min in ((1,1,0),(2,1,0),(2,2,0),(2,2,1),(3,2,1),(2,2,2)):
+        qualifying = []
+        for i, row in enumerate(states):
+            streaks = {"fast_5": _streak(i,"5"), "middle_10": _streak(i,"10"), "core_20": _streak(i,"20")}
+            passed = streaks["fast_5"] >= fast_min and streaks["middle_10"] >= middle_min and (core_min == 0 or streaks["core_20"] >= core_min)
+            qualifying.append((passed, streaks))
+        starts = [i for i,(passed,_) in enumerate(qualifying) if passed and (i == 0 or not qualifying[i-1][0])]
+        events = []
+        for i in starts:
+            item = states[i]
+            outcomes = {}
+            for horizon in (3,6,12):
+                j = i + horizon
+                if j < len(states):
+                    future = states[i+1:j+1]
+                    peak = item["close"]
+                    max_dd = 0.0
+                    for f in future:
+                        peak = max(peak, f["close"])
+                        max_dd = min(max_dd, (f["close"]/peak-1)*100)
+                    outcomes[str(horizon)] = {
+                        "status":"complete",
+                        "return_pct":round((states[j]["close"]/item["close"]-1)*100,2),
+                        "max_drawdown_pct":round(max_dd,2),
+                    }
+                else:
+                    outcomes[str(horizon)] = {"status":"pending","return_pct":None,"max_drawdown_pct":None}
+            events.append({
+                "date":item["date"],"state":item["state"],"fan_width_pct":item.get("fan_width_pct"),
+                "price_vs_ema50_pct":item.get("price_vs_ema50_pct"),
+                "streaks":qualifying[i][1],"forward":outcomes,
+            })
+        persistence_combinations.append({
+            "min_streaks":{"ema5":fast_min,"ema10":middle_min,"ema20":core_min},
+            "event_count":len(events),
+            "events_with_6m_complete":sum(x["forward"]["6"]["status"]=="complete" for x in events),
+            "positive_6m":sum(x["forward"]["6"]["status"]=="complete" and x["forward"]["6"]["return_pct"]>0 for x in events),
+            "events_with_12m_complete":sum(x["forward"]["12"]["status"]=="complete" for x in events),
+            "positive_12m":sum(x["forward"]["12"]["status"]=="complete" and x["forward"]["12"]["return_pct"]>0 for x in events),
+            "events":events,
+        })
+
     latest = states[-1] if states else None
     lifecycle = _monthly_fan_lifecycle(states)
     return {
-        "version": "1.3.1",
+        "version": "1.3.2",
         "method": (
             "日线收盘价聚合为完整自然月最后交易日收盘；EMA3/5/8/10/12/15/20构成主均线扇，"
             "EMA50作长期背景；用扇形排序、3个月EMA10斜率和3个月扇形间距变化识别发散/收敛。"
@@ -419,6 +473,7 @@ def monthly_ema_fan_audit(daily_rows, historical_cycles=None, as_of_date=None):
         "episodes": episodes,
         "monthly_states": states,
         "lifecycle_audit": lifecycle,
+        "persistence_combination_audit": persistence_combinations,
         "historical_phase_comparison": phase_results,
         "limitations": [
             "月线状态为研究特征，不是已验证的底部/顶部预测规则。",
