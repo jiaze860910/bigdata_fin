@@ -275,5 +275,22 @@ class MonthlyEmaFanTests(unittest.TestCase):
                          prefix["latest_completed_month"] if len(rows)==100 else full["latest_completed_month"])
 
 
+    def test_combined_fan_structure_uses_only_contemporaneous_features(self):
+        from cyb_monthly_ema_fan import monthly_fan_combined_structure_audit
+        records = [
+            {"signal_date":"2020-01-31","retrospective_phase":"major_bull_candidate",
+             "fan_width_pct":7.0,"fan_width_vs_6m_high_pct":-35.0,
+             "ema_positive_slope_count":5,"ema_slopes_3m_pct":{"20":0.5},"monthly_fan_state":"bull_fan_contraction"},
+            {"signal_date":"2020-02-28","retrospective_phase":"bear_market_rally",
+             "fan_width_pct":16.0,"fan_width_vs_6m_high_pct":-10.0,
+             "ema_positive_slope_count":6,"ema_slopes_3m_pct":{"20":1.2},"monthly_fan_state":"bull_fan_expansion"},
+        ]
+        audit = monthly_fan_combined_structure_audit(records)
+        self.assertEqual(audit["version"], "1.3.3")
+        self.assertEqual(audit["signal_count"], 2)
+        strict = next(x for x in audit["grid"] if x["max_fan_width_pct"] == 8 and x["min_6m_compression_pct"] == 20 and x["min_positive_ema_slopes"] == 5 and x["require_ema20_positive"])
+        self.assertEqual(strict["pass"], 1)
+        self.assertEqual(strict["passed_dates"], ["2020-01-31"])
+        self.assertTrue(audit["research_only"])
 if __name__ == "__main__":
     unittest.main()
