@@ -231,9 +231,37 @@ def _monthly_fan_lifecycle(rows):
         active["duration_months"] = active["count"]
         episodes.append(active)
 
-    # Forward returns and drawdowns are outcomes only; never feed the causal state.
+    # Pre-episode context is strictly trailing: distinguish a compression after a
+    # prolonged bear fan from a shallow mid-bear pause. No future row is consulted.
     for episode in episodes:
         start_index = next(i for i, x in enumerate(staged) if x["date"] == episode["start_date"])
+        source = rows[start_index]
+        trailing6 = staged[max(0, start_index - 6):start_index]
+        trailing12 = staged[max(0, start_index - 12):start_index]
+        raw6 = rows[max(0, start_index - 6):start_index]
+        raw12 = rows[max(0, start_index - 12):start_index]
+        ema50_now = (source.get("ema") or {}).get("50")
+        ema50_prior = (rows[start_index - 3].get("ema") or {}).get("50") if start_index >= 3 else None
+        ema50_slope = ((ema50_now / ema50_prior - 1) * 100) if ema50_now and ema50_prior else None
+        prior_states = [x["state"] for x in trailing6]
+        collapsed_sequence = []
+        for state in prior_states:
+            if not collapsed_sequence or collapsed_sequence[-1] != state:
+                collapsed_sequence.append(state)
+        episode["pre_context"] = {
+            "prior_6m_bear_expansion_months": sum(x["state"] == "bear_fan_expansion" for x in trailing6),
+            "prior_12m_bear_expansion_months": sum(x["state"] == "bear_fan_expansion" for x in trailing12),
+            "prior_6m_bear_contraction_months": sum(x["state"] == "bear_fan_contraction" for x in trailing6),
+            "prior_12m_bear_contraction_months": sum(x["state"] == "bear_fan_contraction" for x in trailing12),
+            "prior_6m_max_fan_width_pct": round(max((x["fan_width_pct"] for x in raw6), default=0), 3) if raw6 else None,
+            "prior_12m_max_fan_width_pct": round(max((x["fan_width_pct"] for x in raw12), default=0), 3) if raw12 else None,
+            "start_fan_width_36m_percentile": source.get("fan_width_36m_percentile"),
+            "start_ema50_slope_3m_pct": round(ema50_slope, 3) if ema50_slope is not None else None,
+            "start_price_vs_ema50_pct": source.get("price_vs_ema50_pct"),
+            "prior_6m_state_sequence": collapsed_sequence,
+            "start_bear_order": source.get("bear_order"),
+            "start_bull_order": source.get("bull_order"),
+        }
         episode["price_change_pct"] = round((episode["end_close"] / episode["start_close"] - 1) * 100, 2)
         episode["forward_outcomes"] = {}
         for horizon in (3, 6, 12):
@@ -248,7 +276,26 @@ def _monthly_fan_lifecycle(rows):
                 "return_pct": round((future["close"] / episode["start_close"] - 1) * 100, 2),
                 "max_drawdown_pct": round((trough / episode["start_close"] - 1) * 100, 2),
             }
+    compression_groups = [x for x in episodes if x["state"] == "fan_compression"]
+    compression_context = {
+        "episode_count": len(compression_groups),
+        "prior_bear_intensity": {
+            "high": [x for x in compression_groups if x["pre_context"]["prior_6m_bear_expansion_months"] >= 3],
+            "low": [x for x in compression_groups if x["pre_context"]["prior_6m_bear_expansion_months"] < 3],
+        },
+    }
+    compression_comparison = {}
+    for label, group in compression_context["prior_bear_intensity"].items():
+        compression_comparison[label] = {
+            "episodes": len(group),
+            "avg_prior_6m_bear_expansion_months": round(sum(x["pre_context"]["prior_6m_bear_expansion_months"] for x in group) / len(group), 2) if group else None,
+            "avg_start_price_vs_ema50_pct": round(sum(x["pre_context"]["start_price_vs_ema50_pct"] for x in group if x["pre_context"]["start_price_vs_ema50_pct"] is not None) / max(1, sum(x["pre_context"]["start_price_vs_ema50_pct"] is not None for x in group)), 2) if group else None,
+            "forward_6m_positive": sum(x["forward_outcomes"]["6"]["status"] == "complete" and x["forward_outcomes"]["6"]["return_pct"] > 0 for x in group),
+            "forward_6m_complete": sum(x["forward_outcomes"]["6"]["status"] == "complete" for x in group),
+            "examples": [{"start": x["start_date"], "months": x["duration_months"], "pre_context": x["pre_context"], "forward_6m": x["forward_outcomes"]["6"]} for x in group],
+        }
     return {"monthly_states": staged, "episodes": episodes,
+            "compression_context_comparison": compression_comparison,
             "state_episode_count": len(episodes),
             "state_counts": {k: sum(x["state"] == k for x in staged)
                              for k in sorted({x["state"] for x in staged})},
@@ -293,7 +340,7 @@ def monthly_ema_fan_audit(daily_rows, historical_cycles=None, as_of_date=None):
     latest = states[-1] if states else None
     lifecycle = _monthly_fan_lifecycle(states)
     return {
-        "version": "1.2.8",
+        "version": "1.2.9",
         "method": (
             "日线收盘价聚合为完整自然月最后交易日收盘；EMA3/5/8/10/12/15/20构成主均线扇，"
             "EMA50作长期背景；用扇形排序、3个月EMA10斜率和3个月扇形间距变化识别发散/收敛。"
@@ -504,7 +551,7 @@ def monthly_fan_weekly_gate_audit(daily_rows, lifecycle_audit, historical_cycles
             anchors.append(match)
 
     return {
-        "version": "1.2.8",
+        "version": "1.2.9",
         "method": "把每个因果周线bull_watch/bull_confirmed区间首周，与该日期之前最近一个已完成月线EMA扇状态对齐。严格实验门槛=月线处于bull_fan_contraction/divergence/flat，且月收盘高于EMA50。历史周期标签只用于事后分组，不参与信号生成。",
         "weekly_bull_signal_count": len(records),
         "strict_gate_pass_count": sum(x["strict_monthly_gate_pass"] for x in records),
