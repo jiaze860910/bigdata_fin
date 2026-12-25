@@ -1,7 +1,7 @@
 import unittest
 from datetime import date
 
-from cyb_monthly_ema_fan import monthly_closes, monthly_ema_fan_audit, monthly_ema_fan_states, monthly_fan_weekly_gate_audit, monthly_fan_three_path_audit, monthly_fan_three_path_stress_audit, monthly_fan_path_attribution_audit, monthly_fan_path_structure_differential_audit, monthly_fan_v_shape_background_audit
+from cyb_monthly_ema_fan import monthly_closes, monthly_ema_fan_audit, monthly_ema_fan_states, monthly_fan_weekly_gate_audit, monthly_fan_three_path_audit, monthly_fan_three_path_stress_audit, monthly_fan_path_attribution_audit, monthly_fan_path_structure_differential_audit, monthly_fan_v_shape_background_audit, monthly_fan_joint_error_audit
 
 
 class MonthlyEmaFanTests(unittest.TestCase):
@@ -630,4 +630,52 @@ class VShapeBackgroundAuditTests(unittest.TestCase):
         metrics = result["cases"][0]["metrics"]
         self.assertEqual(metrics["prior_12m_bear_order"], 11)
         self.assertEqual(metrics["prior_12m_bear_state"], 11)
+
+
+
+class MonthlyFanJointErrorAuditTests(unittest.TestCase):
+    def test_joint_audit_separates_bull_context_and_bear_rally_candidates(self):
+        states = [
+            {"date":"2020-03-31","paths":{
+                "v_shape_recovery":{"status":"candidate","candidate_start_date":"2020-03-31"},
+                "slow_base_formation":{"status":"candidate","candidate_start_date":"2020-03-31"},
+                "bull_continuation":{"status":"inactive","candidate_start_date":None}}},
+            {"date":"2022-05-31","paths":{
+                "v_shape_recovery":{"status":"candidate","candidate_start_date":"2022-05-31"},
+                "slow_base_formation":{"status":"inactive","candidate_start_date":None},
+                "bull_continuation":{"status":"inactive","candidate_start_date":None}}}
+        ]
+        cycles = {"cycles":[
+            {"start_trough_date":"2020-01-31","peak_date":"2021-01-31",
+             "cycle_type":"major_bull_candidate","end_trough_dates":[],"threshold_support_count":5},
+            {"start_trough_date":"2021-12-31","peak_date":"2022-12-30",
+             "cycle_type":"bear_market_rally","end_trough_dates":["2022-10-31"],"threshold_support_count":5}
+        ]}
+        result = monthly_fan_joint_error_audit(states, [], cycles)
+        v = result["path_candidate_onset_audit"]["v_shape_recovery"]["by_retrospective_phase"]
+        self.assertEqual(v["major_bull_candidate"], 1)
+        self.assertEqual(v["bear_market_rally"], 1)
+        self.assertEqual(result["bottom_path_union_candidate_onsets"], 2)
+
+    def test_trough_coverage_and_weekly_missed_signals_are_reported(self):
+        states = [
+            {"date":"2020-03-31","paths":{
+                "v_shape_recovery":{"status":"candidate","candidate_start_date":"2020-03-31"},
+                "slow_base_formation":{"status":"inactive","candidate_start_date":None},
+                "bull_continuation":{"status":"inactive","candidate_start_date":None}}}
+        ]
+        cycles = {"cycles":[
+            {"start_trough_date":"2020-01-31","peak_date":"2021-01-31",
+             "cycle_type":"major_bull_candidate","end_trough_dates":[],"threshold_support_count":5}
+        ]}
+        signals = [
+            {"date":"2020-04-03","phase":"major_bull_candidate","monthly_context_date":"2020-03-31",
+             "path_status":{"v_shape_recovery":"candidate","slow_base_formation":"inactive","bull_continuation":"inactive"}},
+            {"date":"2020-06-05","phase":"major_bull_candidate","monthly_context_date":"2020-05-29",
+             "path_status":{"v_shape_recovery":"inactive","slow_base_formation":"inactive","bull_continuation":"watch"}}
+        ]
+        result = monthly_fan_joint_error_audit(states, signals, cycles)
+        self.assertEqual(result["major_bull_trough_coverage"]["within_3m"], 1)
+        self.assertEqual(result["weekly_signal_bottom_path_coverage"]["by_retrospective_phase"]["major_bull_candidate"]["not_covered_by_bottom_paths"], 1)
+        self.assertEqual(result["weekly_signal_bottom_path_coverage"]["by_retrospective_phase"]["major_bull_candidate"]["continuation_active"], 1)
 
