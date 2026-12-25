@@ -68,6 +68,56 @@ def _cycle_groups(rows, labels):
         "dates":[x["date"] for x in v]} for k,v in sorted(grouped.items())}
 
 
+
+def _long_term_health_followup(events, fan, path_by_date):
+    """对C2持续扇扩张事件做去重后的前瞻趋势健康度描述，不生成过滤阈值。"""
+    selected=_dedup(events,3)
+    audits=[]
+    for event in selected:
+        i=event["month_index"]
+        for_horizon={}
+        for horizon in (3,6,12):
+            future=fan[i+1:i+1+horizon]
+            complete=len(future)==horizon
+            bull=sum(bool(x.get("bull_order")) for x in future)
+            ema50_up=sum((path_by_date.get(x["date"],{}).get("ema50_slope_3m_pct") or 0)>0 for x in future)
+            price_above=sum((path_by_date.get(x["date"],{}).get("price_vs_ema50_pct") or 0)>0 for x in future)
+            joint=sum(bool(x.get("bull_order")) and
+                (path_by_date.get(x["date"],{}).get("ema50_slope_3m_pct") or 0)>0 and
+                (path_by_date.get(x["date"],{}).get("price_vs_ema50_pct") or 0)>0
+                for x in future)
+            base=event.get("close")
+            last=float(future[-1]["close"]) if future and future[-1].get("close") is not None else None
+            min_close=min([float(x["close"]) for x in future if x.get("close") is not None] or [base])
+            first_break={}
+            for field, predicate in (
+                ("bull_order",lambda x: not bool(x.get("bull_order"))),
+                ("ema50_slope",lambda x: (path_by_date.get(x["date"],{}).get("ema50_slope_3m_pct") or 0)<=0),
+                ("price_below_ema50",lambda x: (path_by_date.get(x["date"],{}).get("price_vs_ema50_pct") or 0)<=0)):
+                first=next((x["date"] for x in future if predicate(x)),None)
+                first_break[field]=first
+            for_horizon[str(horizon)]={"complete":complete,"observed_months":len(future),
+                "bull_order_months":bull,"ema50_positive_slope_months":ema50_up,
+                "price_above_ema50_months":price_above,"joint_healthy_months":joint,
+                "return_pct":round((last/base-1)*100,2) if complete and base and last is not None else None,
+                "monthly_close_mae_pct":round((min_close/base-1)*100,2) if base else None,
+                "first_break_dates":first_break}
+        audits.append({"date":event["date"],"cycle_anchor_retrospective_group_only":event.get("cycle_anchor_retrospective_group_only"),
+            "price_vs_ema50_at_signal_pct":event.get("price_vs_ema50_pct"),
+            "ema50_slope_at_signal_pct":event.get("ema50_slope_3m_pct"),
+            "fan_expansion_streak_at_signal":event.get("fan_expansion_streak_months"),
+            "followup":for_horizon})
+    summaries={}
+    for horizon in (3,6,12):
+        key=str(horizon); valid=[x for x in audits if x["followup"][key]["complete"]]
+        summaries[key]={"events":len(audits),"complete":len(valid),
+            "median_joint_healthy_months":round(median([x["followup"][key]["joint_healthy_months"] for x in valid]),2) if valid else None,
+            "events_with_all_months_joint_healthy":sum(x["followup"][key]["joint_healthy_months"]==horizon for x in valid),
+            "events_with_ema50_break":sum(x["followup"][key]["first_break_dates"]["ema50_slope"] is not None or x["followup"][key]["first_break_dates"]["price_below_ema50"] is not None for x in valid)}
+    return {"dedup_window_months":3,"deduplicated_events":len(audits),"events":audits,
+        "horizon_summaries":summaries,
+        "definition":"健康月=月线多头排列、EMA50三月斜率为正、收盘价高于EMA50三项同时满足；只描述信号后的状态，不构成买入规则。"}
+
 def midcycle_reacceleration_audit(monthly_fan_states, monthly_path_states,
                                   historical_cycle_labels=None, analysis_start="2013-01-01"):
     """分别审计首次扇宽回升与真正进入月线bull_fan_divergence的持续再扩张。"""
@@ -129,7 +179,7 @@ def midcycle_reacceleration_audit(monthly_fan_states, monthly_path_states,
     labels=(historical_cycle_labels or {}).get("cycles",[])
     early_groups=_cycle_groups(early,labels)
     strict_groups=_cycle_groups(strict,labels)
-    return {"version":"1.5.3",
+    long_term_health=_long_term_health_followup(strict,fan,path_by_date)\n    return {"version":"1.5.4",
         "path_definition":{
             "early_restart":"此前6个月至少3个月处于多头排列且EMA20/EMA50三月斜率为正；前一个月多头排列且扇收敛连续至少2个月；当前月多头排列、收盘高于EMA20、EMA20/EMA50三月斜率均为正、扇宽较前月扩大；当前月V形/慢底候选未激活。",
             "confirmed_reexpansion":"此前6个月至少出现过连续2个月扇收敛，且至少3个月处于成熟多头；当前月多头排列、收盘高于EMA20、EMA20/EMA50斜率均为正，月线状态已进入bull_fan_divergence且扇扩张连续至少2个月；当前月V形/慢底候选未激活。该口径要求真正的多月扇扩张，不把第一个月的微弱反弹当成再启动。"},
