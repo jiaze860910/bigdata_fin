@@ -11,5 +11,9 @@
   "calendar_status": "available",
   "freshness_status": "current",
   "expected_sessions_since_latest": 0,
-  "missing_expected_session_dates": []
+  "missing_expected_session_dates": [],
+  "freshness_gate": "passed",
+  "strategy_refresh": "allowed",
+  "gate_phase": "current",
+  "gate_checked_at": "2026-12-25T08:11:44.239393+08:00"
 }
