@@ -292,7 +292,7 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <div id="lifePhaseRows" class="muted">读取中…</div>
 <div class="advice-note" id="lifeAuditMethod">生命周期审计口径加载中…</div>
 <h3 style="font-size:15px;margin:20px 0 8px">月线EMA均线扇｜空头发散 → 空头收敛 → 均线压缩 → 多头转向 → 多头发散</h3>
-<p class="section-intro">V1.3.8研究实验。使用EMA3/5/8/10/12/15/20作为短中期均线扇，EMA50作长期背景；只使用完整月线，未收盘自然月不进入状态判断。本版新增六个月扇宽压缩程度、连续收敛/发散月份、七组EMA斜率广度，以及收敛条件联合敏感性和信号后重新发散审计。</p>
+<p class="section-intro">V1.3.9研究实验。新增V形候选前置熊市/牛市背景分类；原始路径不变。使用EMA3/5/8/10/12/15/20作为短中期均线扇，EMA50作长期背景；只使用完整月线，未收盘自然月不进入状态判断。本版新增六个月扇宽压缩程度、连续收敛/发散月份、七组EMA斜率广度，以及收敛条件联合敏感性和信号后重新发散审计。</p>
 <div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0">
  <div class="card"><div class="label">最新完整月线</div><div class="value" id="fanLatestMonth">—</div></div>
  <div class="card"><div class="label">月线EMA扇状态</div><div class="value" id="fanLatestState">—</div></div>
@@ -307,6 +307,8 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <div id="fanPhaseRows" class="muted">读取中…</div>
 <h3 style="font-size:14px;margin:14px 0 8px">V1.3.8 三路径结构差异研究</h3>
 <div class="muted" id="fanThreePathRows">三路径状态加载中…</div>
+<h3 style="font-size:14px;margin:14px 0 8px">V1.3.9 V形候选前置市场背景</h3>
+<div class="muted" id="fanVBackgroundRows">V形背景审计加载中…</div>
 <div class="advice-note" id="fanMethod">V1.3.2月线扇完整生命周期审计加载中…</div>
 </section>
 </div>
@@ -865,6 +867,16 @@ fetch('data/major_cycle_research.json').then(r=>{if(!r.ok)throw new Error('研�
   const raw=attribution.raw_path_activation_matrix||{};
   const rawMatrix='<div class="kv"><span>原始激活矩阵｜V形独占月份</span><b>'+(raw.v_only_months??'—')+'</b></div><div class="kv"><span>原始激活矩阵｜慢底独占月份</span><b>'+(raw.slow_only_months??'—')+'</b></div><div class="kv"><span>V形×慢底同月共振</span><b>'+(raw.simultaneous_v_slow_months??'—')+'</b></div><div class="kv"><span>多头延续背景月份（不计底部）</span><b>'+(raw.continuation_context_months??'—')+'</b></div>';
   const eventSamples=(attribution.events||[]).slice(0,12).map(x=>'<div class="kv"><span>'+x.start_date+'—'+x.end_date+'｜'+(attributionNames[x.attribution]||x.attribution)+'</span><b>V形 '+x.v_months+'月｜慢底 '+x.slow_months+'月｜周线 '+(x.weekly_confirmation||'待确认')+'</b></div>').join('');
+  const background=three.v_shape_background_audit||{};
+  const backgroundLabels={bear_market_v_recovery:'熊市背景下V形恢复',bull_trend_pullback_reacceleration:'牛市内部回调再加速',unclassified_v_shape:'背景未分类'};
+  const backgroundCases=(background.cases||[]).map(x=>{
+   const m=x.metrics||{};
+   return '<div class="kv"><span><b>'+x.date+'｜'+(backgroundLabels[x.background_type]||x.background_type)+'</b><br><span class="muted">前12月：空头状态 '+m.prior_12m_bear_state+'｜bear_order '+m.prior_12m_bear_order+'｜EMA50下方 '+m.prior_12m_below_ema50+'月｜负斜率广度≥4 '+m.prior_12m_negative_breadth+'月</span><br><span class="muted">前6月：多头排列 '+m.prior_6m_bull_order+'月｜空头状态 '+m.prior_6m_bear_state+'月｜候选月价格/EMA50 '+(m.candidate_month_price_vs_ema50_pct??'—')+'%</span></span></div>';
+  }).join('');
+  const sensitivity=background.sensitivity||[];
+  const bearRange=sensitivity.length?[Math.min(...sensitivity.map(x=>x.bear_background_cases)),Math.max(...sensitivity.map(x=>x.bear_background_cases))]:[];
+  const bgEl=document.getElementById('fanVBackgroundRows');
+  if(bgEl)bgEl.innerHTML='<div class="kv"><span>V形候选启动数</span><b>'+(background.candidate_count??'—')+'</b></div>'+Object.entries(background.background_counts||{}).map(([k,v])=>'<div class="kv"><span>'+(backgroundLabels[k]||k)+'</span><b>'+v+'</b></div>').join('')+backgroundCases+'<div class="advice-note">背景组合敏感性：27组宽松组合中，熊市背景分类数量范围 '+(bearRange.join('～')||'—')+'。'+(background.method||'')+' 该标签不改变原始V形路径，也不是正式过滤门槛。</div>';
   const structure=three.path_structure_differential_audit||{};
   const structureNames={v_shape_all:'V形全部候选',slow_base_all:'慢底全部候选',v_shape_exclusive:'V形独占候选',slow_base_exclusive:'慢底独占候选',same_month_overlap:'同月共振候选'};
   const metricLabel={fan_width_pct:'扇宽中位数',prior_6m_width_compression_pct:'较前6月最大扇宽变化',prior_6m_bear_expansion_months:'前6月空头发散月数',prior_6m_bear_contraction_months:'前6月空头收敛月数',positive_slope_count:'正斜率EMA数',ema20_slope_3m_pct:'EMA20三月斜率'};
