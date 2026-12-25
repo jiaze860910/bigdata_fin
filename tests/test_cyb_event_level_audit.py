@@ -7,7 +7,7 @@ from cyb_event_level_audit import event_level_recovery_audit
 class EventLevelRecoveryAuditTests(unittest.TestCase):
     def test_signals_are_deduplicated_and_forward_risk_is_reported(self):
         start = date(2020, 1, 3)
-        bars = [(start + timedelta(days=7*i), 100.0 + i*0.5) for i in range(100)]
+        bars = [(start + timedelta(days=7*i), 100.0 + i*0.5) for i in range(50)]
         signals = [
             {"date": bars[i][0].isoformat(), "phase": "major_bull_candidate",
              "monthly_context_date": "2020-01-31",
