@@ -11,7 +11,7 @@ def _forward_outcome(closes, index, horizon):
     return {"complete": complete, "observed_weeks": len(sample),
         "return_pct": round((sample[-1] / closes[index] - 1) * 100, 2) if complete and sample else None,
         "mfe_pct": round((max(sample) / closes[index] - 1) * 100, 2) if sample else None,
-        "mae_pct": round((min(sample) / closes[index] - 1) * 100, 2) if sample else None}
+        "mae_pct": round(min(0.0, (min(sample) / closes[index] - 1) * 100), 2) if sample else None}
 
 def weekly_monthly_cross_layer_audit(weekly_states, monthly_path_states,
         strict_confirmation_path_audit=None, confirmation_quality_audit=None,
