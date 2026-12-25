@@ -508,3 +508,102 @@ def bottom_candidate_lifecycle_audit(monthly_path_states, weekly_signals,
         ]
     }
 
+
+
+def bottom_candidate_exit_classification_audit(monthly_path_states, horizons=(3, 6, 12)):
+    """Classify completed bottom-path candidate exits using only post-exit observations."""
+    if any(int(x) < 1 for x in horizons) or len(set(horizons)) != len(horizons):
+        raise ValueError("horizons must be unique positive integers")
+    months = sorted(list(monthly_path_states or []), key=lambda x: x.get("date", ""))
+    path_keys = ("v_shape_recovery", "slow_base_formation")
+    episodes = {}
+    for i, row in enumerate(months):
+        for key in path_keys:
+            path = (row.get("paths") or {}).get(key) or {}
+            start = path.get("candidate_start_date")
+            if path.get("status") not in ("candidate", "confirmed") or not start:
+                continue
+            item = episodes.setdefault((key, start), {
+                "path": key, "candidate_start_date": start,
+                "last_active_index": i, "active_months": 0
+            })
+            item["last_active_index"] = i
+            item["active_months"] += 1
+
+    def deterioration(row):
+        return (int(row.get("ema_negative_slope_count") or 0) >= 5
+                and row.get("ema20_slope_3m_pct") is not None
+                and float(row["ema20_slope_3m_pct"]) < 0
+                and row.get("price_vs_ema50_pct") is not None
+                and float(row["price_vs_ema50_pct"]) < 0)
+
+    results = []
+    for item in sorted(episodes.values(), key=lambda x: (x["candidate_start_date"], x["path"])):
+        end_i = item["last_active_index"]
+        exit_i = end_i + 1
+        base_fields = {"path": item["path"], "candidate_start_date": item["candidate_start_date"],
+                       "active_months": item["active_months"], "last_active_month": months[end_i]["date"]}
+        if exit_i >= len(months):
+            results.append({**base_fields, "exit_month": None, "exit_status": "pending",
+                "classification": "pending", "evidence": ["尚无候选退出后的完整月线"],
+                "forward_outcomes": {str(h): {"status": "pending", "return_pct": None,
+                    "max_drawdown_pct": None} for h in horizons}})
+            continue
+        exit_row = months[exit_i]
+        exit_status = ((exit_row.get("paths") or {}).get(item["path"]) or {}).get("status", "inactive")
+        deterioration_streak, deterioration_date = 0, None
+        for row in months[exit_i:]:
+            deterioration_streak = deterioration_streak + 1 if deterioration(row) else 0
+            if deterioration_streak >= 2:
+                deterioration_date = row["date"]
+                break
+        progression_date = None
+        for row in months[exit_i:]:
+            continuation = ((row.get("paths") or {}).get("bull_continuation") or {}).get("status")
+            ema20 = (row.get("ema") or {}).get("20")
+            slope = row.get("ema20_slope_3m_pct")
+            close = row.get("close")
+            positive_structure = (row.get("bull_order") is True and ema20 is not None
+                and slope is not None and float(slope) > 0 and close is not None
+                and float(close) > float(ema20))
+            if continuation in ("candidate", "confirmed") or positive_structure:
+                progression_date = row["date"]
+                break
+        if deterioration_date and progression_date:
+            classification = "mixed_conflicting_evidence"
+            evidence = ["出现趋势推进证据", "也出现连续两个月结构恶化"]
+        elif deterioration_date:
+            classification = "structural_break"
+            evidence = ["连续两个月满足EMA负斜率广度、EMA20下行且价格低于EMA50"]
+        elif progression_date:
+            classification = "trend_progression"
+            evidence = ["出现多头延续候选/确认，或月线多头排列且价格站上EMA20"]
+        else:
+            classification = "neutral_unresolved"
+            evidence = ["尚无足够趋势推进或结构破坏证据"]
+        outcomes, base = {}, float(exit_row.get("close") or 0)
+        for horizon in horizons:
+            target_i = exit_i + int(horizon)
+            if target_i >= len(months) or base <= 0:
+                outcomes[str(horizon)] = {"status": "pending", "return_pct": None, "max_drawdown_pct": None}
+            else:
+                window = [float(x["close"]) for x in months[exit_i + 1:target_i + 1] if x.get("close") is not None]
+                outcomes[str(horizon)] = {"status": "complete",
+                    "return_pct": round((float(months[target_i]["close"]) / base - 1) * 100, 2),
+                    "max_drawdown_pct": round((min(window) / base - 1) * 100, 2) if window else 0}
+        results.append({**base_fields, "exit_month": exit_row["date"], "exit_status": exit_status,
+            "classification": classification, "progression_evidence_date": progression_date,
+            "structural_break_date": deterioration_date, "evidence": evidence,
+            "forward_outcomes": outcomes})
+    labels = ("trend_progression", "structural_break", "mixed_conflicting_evidence",
+              "neutral_unresolved", "pending")
+    counts = {label: sum(x["classification"] == label for x in results) for label in labels}
+    return {"version": "1.4.4", "research_only": True, "candidate_exit_count": len(results),
+        "classification_counts": counts, "events": results,
+        "method": "按每条路径最后一个candidate/confirmed完整月确定退出点；退出后只用随后完整月线分类。趋势推进证据为多头延续candidate/confirmed，或多头排列、EMA20正斜率且价格站上EMA20；结构破坏要求连续两个月EMA负斜率数≥5、EMA20三月斜率<0且价格低于EMA50。冲突证据单独归类；无证据则中性未决。",
+        "limitations": ["退出分类为事后研究审计，不是退出当时即可获得的实时判断。",
+            "多头延续状态与月线结构证据并非独立证据，不能重复计权。",
+            "分类门槛尚未样本外校准，不冻结为正式规则。",
+            "前瞻收益和回撤使用月收盘价，不含月内极值、成本或可交易性。",
+            "样本少且路径可能重叠，计数不是准确率、成功率或概率。",
+            "不修改策略A、正式六阶段、仓位阈值或cron。"]}
