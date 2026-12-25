@@ -1016,6 +1016,131 @@ def monthly_fan_three_path_stress_audit(monthly_states, weekly_confirmations, we
 
 
 
+
+
+def monthly_fan_path_structure_differential_audit(monthly_features, enriched_states, analysis_start="2013-01-01"):
+    """Describe pre-trigger structural fingerprints of V and slow-base candidates."""
+    from statistics import median as _median
+
+    feature_by_date = {x["date"]: x for x in (monthly_features or [])}
+    state_by_date = {x["date"]: x for x in (enriched_states or [])}
+    onset_rows = {"v_shape_recovery": [], "slow_base_formation": []}
+    seen = {key: set() for key in onset_rows}
+    for row in enriched_states or []:
+        if row["date"] < analysis_start:
+            continue
+        for key in onset_rows:
+            path = (row.get("paths") or {}).get(key) or {}
+            start = path.get("candidate_start_date")
+            if not start or start in seen[key] or start != row["date"]:
+                continue
+            seen[key].add(start)
+            idx = next((i for i, x in enumerate(monthly_features or []) if x["date"] == start), None)
+            if idx is None:
+                continue
+            current = monthly_features[idx]
+            prior6 = list((monthly_features or [])[max(0, idx - 6):idx])
+            prior12 = list((monthly_features or [])[max(0, idx - 12):idx])
+            widths = [x.get("fan_width_pct") for x in prior6 if x.get("fan_width_pct") is not None]
+            max_prior_width = max(widths) if widths else None
+            prior_states6 = [x.get("state") for x in prior6]
+            prior_states12 = [x.get("state") for x in prior12]
+            slopes = current.get("ema_slopes_3m_pct") or {}
+            onset_rows[key].append({
+                "date": start,
+                "close": current.get("close"),
+                "state": current.get("state"),
+                "bear_order": current.get("bear_order"),
+                "bull_order": current.get("bull_order"),
+                "fan_width_pct": current.get("fan_width_pct"),
+                "fan_width_vs_6m_high_pct": current.get("fan_width_vs_6m_high_pct"),
+                "prior_6m_width_compression_pct": (
+                    round((current["fan_width_pct"] / max_prior_width - 1) * 100, 2)
+                    if max_prior_width and current.get("fan_width_pct") is not None else None),
+                "contraction_streak_months": current.get("fan_contraction_streak_months"),
+                "expansion_streak_months": current.get("fan_expansion_streak_months"),
+                "fan_width_change_3m_pct_point": current.get("fan_width_change_3m_pct_point"),
+                "fan_convergence_1m_pct": current.get("fan_convergence_1m_pct"),
+                "positive_slope_count": current.get("ema_positive_slope_count"),
+                "negative_slope_count": current.get("ema_negative_slope_count"),
+                "ema3_slope_3m_pct": slopes.get("3"),
+                "ema5_slope_3m_pct": slopes.get("5"),
+                "ema8_slope_3m_pct": slopes.get("8"),
+                "ema10_slope_3m_pct": slopes.get("10"),
+                "ema20_slope_3m_pct": slopes.get("20"),
+                "ema50_slope_3m_pct": current.get("ema50_slope_3m_pct"),
+                "price_vs_ema50_pct": current.get("price_vs_ema50_pct"),
+                "prior_6m_bear_expansion_months": sum(x == "bear_fan_divergence" for x in prior_states6),
+                "prior_6m_bear_contraction_months": sum(x == "bear_fan_contraction" for x in prior_states6),
+                "prior_6m_compression_months": sum(x == "fan_compression" for x in prior_states6),
+                "prior_12m_bear_expansion_months": sum(x == "bear_fan_divergence" for x in prior_states12),
+                "prior_12m_bear_contraction_months": sum(x == "bear_fan_contraction" for x in prior_states12),
+                "prior_12m_compression_months": sum(x == "fan_compression" for x in prior_states12),
+            })
+
+    def summarize(rows):
+        keys = (
+            "fan_width_pct", "fan_width_vs_6m_high_pct", "prior_6m_width_compression_pct",
+            "contraction_streak_months", "expansion_streak_months",
+            "fan_width_change_3m_pct_point", "fan_convergence_1m_pct",
+            "positive_slope_count", "negative_slope_count",
+            "ema3_slope_3m_pct", "ema5_slope_3m_pct", "ema8_slope_3m_pct",
+            "ema10_slope_3m_pct", "ema20_slope_3m_pct",
+            "prior_6m_bear_expansion_months", "prior_6m_bear_contraction_months",
+            "prior_6m_compression_months", "prior_12m_bear_expansion_months",
+            "prior_12m_bear_contraction_months", "prior_12m_compression_months",
+        )
+        result = {"n": len(rows), "dates": [x["date"] for x in rows]}
+        for key in keys:
+            values = [x[key] for x in rows if x.get(key) is not None]
+            result[key] = {
+                "median": round(_median(values), 3) if values else None,
+                "min": round(min(values), 3) if values else None,
+                "max": round(max(values), 3) if values else None,
+                "available": len(values),
+            }
+        result["bear_order_count"] = sum(x.get("bear_order") is True for x in rows)
+        result["bull_order_count"] = sum(x.get("bull_order") is True for x in rows)
+        return result
+
+    v_dates = {x["date"] for x in onset_rows["v_shape_recovery"]}
+    slow_dates = {x["date"] for x in onset_rows["slow_base_formation"]}
+    overlap_dates = sorted(v_dates & slow_dates)
+    v_exclusive = [x for x in onset_rows["v_shape_recovery"] if x["date"] not in slow_dates]
+    slow_exclusive = [x for x in onset_rows["slow_base_formation"] if x["date"] not in v_dates]
+    return {
+        "version": "1.3.8",
+        "research_only": True,
+        "analysis_start": analysis_start,
+        "candidate_onset_counts": {
+            "v_shape_recovery": len(onset_rows["v_shape_recovery"]),
+            "slow_base_formation": len(onset_rows["slow_base_formation"]),
+            "same_month_overlap": len(overlap_dates),
+            "v_only_onsets": len(v_exclusive),
+            "slow_only_onsets": len(slow_exclusive),
+        },
+        "groups": {
+            "v_shape_all": summarize(onset_rows["v_shape_recovery"]),
+            "slow_base_all": summarize(onset_rows["slow_base_formation"]),
+            "v_shape_exclusive": summarize(v_exclusive),
+            "slow_base_exclusive": summarize(slow_exclusive),
+            "same_month_overlap": summarize([
+                x for x in onset_rows["v_shape_recovery"] if x["date"] in overlap_dates
+            ]),
+        },
+        "candidate_onsets": {
+            "v_shape_recovery": onset_rows["v_shape_recovery"],
+            "slow_base_formation": onset_rows["slow_base_formation"],
+        },
+        "interpretation": [
+            "比较对象是实时路径首次进入candidate的月份及其之前已完成月份，不使用未来月份。",
+            "前置6/12个月统计仅作描述性结构指纹，不是经过校准的判别器。",
+            "同月双路径触发样本不构成两份独立证据；独占样本极少时不推导普适阈值。",
+            "EMA50斜率与价格偏离仅展示，不作为慢底硬门槛。",
+        ],
+    }
+
+
 def monthly_fan_path_attribution_audit(monthly_path_states, weekly_confirmations=None, analysis_start="2013-01-01"):
     """Causal, mutually exclusive attribution of bottom-path episodes (research-only).
 
@@ -1280,6 +1405,12 @@ def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cy
             "ema_positive_slope_count": positive, "ema_negative_slope_count": negative,
             "ema20_slope_3m_pct": s20, "price_vs_ema50_pct": row.get("price_vs_ema50_pct"),
             "ema50_slope_3m_pct": row.get("ema50_slope_3m_pct"),
+            "monthly_features": {k: row.get(k) for k in (
+                "state", "bear_order", "bull_order", "fan_width_pct", "fan_width_vs_6m_high_pct",
+                "fan_contraction_streak_months", "fan_expansion_streak_months",
+                "fan_width_change_3m_pct_point", "fan_convergence_1m_pct",
+                "ema_positive_slope_count", "ema_negative_slope_count",
+                "ema_slopes_3m_pct", "ema50_slope_3m_pct", "price_vs_ema50_pct")},
             "paths": {
                 "v_shape_recovery": {"status": v_status, "watch": bool(v_watch),
                     "candidate": bool(v_candidate), "candidate_start_date": path_starts["v_shape"], "streak_months": streaks["v_shape"],
@@ -1381,8 +1512,10 @@ def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cy
         enriched, weekly_confirmations, weekly_signals,
         as_of_date=(daily_rows[-1][0].isoformat() if daily_rows else None))
     path_attribution = monthly_fan_path_attribution_audit(enriched, weekly_confirmations, analysis_start="2013-01-01")
+    structure_differential = monthly_fan_path_structure_differential_audit(
+        months, enriched, analysis_start="2013-01-01")
     return {
-        "version": "1.3.7", "research_only": True,
+        "version": "1.3.8", "research_only": True,
         "latest_completed_month": latest["date"] if latest else None,
         "latest_paths": latest["paths"] if latest else {},
         "monthly_path_states": enriched,
@@ -1391,10 +1524,11 @@ def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cy
         "strict_weekly_confirmation_path_audit": weekly_confirmations,
         "joint_stress_audit": joint_stress,
         "path_attribution_audit": path_attribution,
+        "path_structure_differential_audit": structure_differential,
         "dedup_sensitivity": sensitivity,
         "method": "三条路径分别逐完整自然月因果回放：V形恢复不要求先压缩，但EMA20三月斜率超过5%暂缓为后段反弹；慢速底部要求空头背景与扇收敛/压缩后保留12个月观察窗口，EMA20三月斜率0—5%，不要求EMA50转正；多头延续要求EMA50三月斜率为正、价格距EMA50不超过30%，超出仅标记过度延伸且不认作新底部。共同终点为既有严格周线bull_confirmed，并报告月线候选到周线确认的时间差。历史标签只作事后分组。",
         "limitations": ["状态门槛为研究参数，尚未校准或冻结。", "月线样本和周线信号高度相关；去重窗口会改变事件数。",
-            "V形与慢底路径存在共振重叠，不能将同时触发的两条路径重复视为独立证据；V1.3.7新增唯一归属研究层。",
+            "V形与慢底路径存在共振重叠，不能将同时触发的两条路径重复视为独立证据；V1.3.7新增唯一归属研究层；V1.3.8新增候选触发前结构指纹比较。",
             "多头延续不是底部路径，不参与底部确认链接。", "候选/确认状态不等于真实底部或未来上涨概率。",
             "研究模块不连接策略A、正式六阶段、仓位阈值或cron。"]
     }
