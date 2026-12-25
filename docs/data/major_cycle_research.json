@@ -1,6 +1,6 @@
 {
   "model": "创业板完整大周期研究版",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "data_start": "2010-06-01",
   "analysis_start": "2013-01-01",
   "data_end": "2026-12-25",
@@ -177647,6 +177647,1594 @@
       "月末收盘MAE不含月内盘中极值",
       "大级别顶部和内部调整事件样本很少，不报告准确率或概率",
       "未满观察期的事件不纳入完整期限比较"
+    ]
+  },
+  "top_risk_causal_replay": {
+    "version": "1.6.1",
+    "research_only": true,
+    "method": "逐月因果回放；四项特征分数>=2启动观察，>=3标记高风险；连续2个月分数<2撤销；结构确认独立记录。",
+    "parameters": {
+      "alert_score": 2,
+      "high_risk_score": 3,
+      "revoke_below_score": 2,
+      "revoke_consecutive_months": 2
+    },
+    "feature_definitions": {
+      "fast_momentum_deterioration": "EMA3/5/8中至少2条三月斜率<=0",
+      "negative_slope_breadth": "7条快速EMA中负斜率数量>=3",
+      "fan_contraction_streak": "月线扇宽连续收缩至少2个月",
+      "price_below_ema10_with_nonpositive_slope": "月收盘低于EMA10且EMA10三月斜率<=0",
+      "structural_confirmation": "收盘低于EMA20且EMA20斜率<=0，或收盘低于EMA50且EMA50斜率<=0"
+    },
+    "monthly_observations": 198,
+    "episode_count": 8,
+    "episodes": [
+      {
+        "start_date": "2011-03-31",
+        "start_close": 1008.296,
+        "peak_score": 4,
+        "peak_score_date": "2011-04-29",
+        "first_high_risk_date": "2011-03-31",
+        "first_structural_confirmation_date": "2011-05-31",
+        "months": 25,
+        "monthly_trace": [
+          {
+            "date": "2011-03-31",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": false
+            },
+            "structural_confirmation": false
+          },
+          {
+            "date": "2011-04-29",
+            "score": 4,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": false
+          },
+          {
+            "date": "2011-05-31",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2011-06-30",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2011-07-29",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2011-08-31",
+            "score": 4,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2011-09-30",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2011-10-31",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2011-11-30",
+            "score": 4,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2011-12-30",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2012-01-31",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2012-02-29",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2012-03-30",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2012-04-27",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2012-05-31",
+            "score": 4,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2012-06-29",
+            "score": 4,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2012-07-31",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2012-08-31",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2012-09-28",
+            "score": 4,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2012-10-31",
+            "score": 4,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2012-11-30",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2012-12-31",
+            "score": 2,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": false
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2013-01-31",
+            "score": 2,
+            "components": {
+              "fast_momentum_deterioration": false,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": false
+            },
+            "structural_confirmation": false
+          },
+          {
+            "date": "2013-02-28",
+            "score": 0,
+            "components": {
+              "fast_momentum_deterioration": false,
+              "negative_slope_breadth": false,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": false
+            },
+            "structural_confirmation": false
+          },
+          {
+            "date": "2013-03-29",
+            "score": 0,
+            "components": {
+              "fast_momentum_deterioration": false,
+              "negative_slope_breadth": false,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": false
+            },
+            "structural_confirmation": false
+          }
+        ],
+        "revoked_date": "2013-03-29",
+        "end_date": "2013-03-29",
+        "revocation_reason": "连续2个月预警分低于2"
+      },
+      {
+        "start_date": "2014-04-30",
+        "start_close": 1283.209,
+        "peak_score": 2,
+        "peak_score_date": "2014-04-30",
+        "first_high_risk_date": null,
+        "first_structural_confirmation_date": null,
+        "months": 4,
+        "monthly_trace": [
+          {
+            "date": "2014-04-30",
+            "score": 2,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": false,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": false
+            },
+            "structural_confirmation": false
+          },
+          {
+            "date": "2014-05-30",
+            "score": 2,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": false,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": false
+            },
+            "structural_confirmation": false
+          },
+          {
+            "date": "2014-06-30",
+            "score": 1,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": false,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": false
+            },
+            "structural_confirmation": false
+          },
+          {
+            "date": "2014-07-31",
+            "score": 0,
+            "components": {
+              "fast_momentum_deterioration": false,
+              "negative_slope_breadth": false,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": false
+            },
+            "structural_confirmation": false
+          }
+        ],
+        "revoked_date": "2014-07-31",
+        "end_date": "2014-07-31",
+        "revocation_reason": "连续2个月预警分低于2"
+      },
+      {
+        "start_date": "2015-08-31",
+        "start_close": 1996.865,
+        "peak_score": 4,
+        "peak_score_date": "2015-09-30",
+        "first_high_risk_date": "2015-09-30",
+        "first_structural_confirmation_date": null,
+        "months": 5,
+        "monthly_trace": [
+          {
+            "date": "2015-08-31",
+            "score": 2,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": false,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": false
+            },
+            "structural_confirmation": false
+          },
+          {
+            "date": "2015-09-30",
+            "score": 4,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": false
+          },
+          {
+            "date": "2015-10-30",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": false
+            },
+            "structural_confirmation": false
+          },
+          {
+            "date": "2015-11-30",
+            "score": 0,
+            "components": {
+              "fast_momentum_deterioration": false,
+              "negative_slope_breadth": false,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": false
+            },
+            "structural_confirmation": false
+          },
+          {
+            "date": "2015-12-31",
+            "score": 0,
+            "components": {
+              "fast_momentum_deterioration": false,
+              "negative_slope_breadth": false,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": false
+            },
+            "structural_confirmation": false
+          }
+        ],
+        "revoked_date": "2015-12-31",
+        "end_date": "2015-12-31",
+        "revocation_reason": "连续2个月预警分低于2"
+      },
+      {
+        "start_date": "2016-02-29",
+        "start_close": 1880.66,
+        "peak_score": 4,
+        "peak_score_date": "2016-02-29",
+        "first_high_risk_date": "2016-02-29",
+        "first_structural_confirmation_date": "2016-12-30",
+        "months": 39,
+        "monthly_trace": [
+          {
+            "date": "2016-02-29",
+            "score": 4,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": false
+          },
+          {
+            "date": "2016-03-31",
+            "score": 4,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": false
+          },
+          {
+            "date": "2016-04-29",
+            "score": 4,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": false
+          },
+          {
+            "date": "2016-05-31",
+            "score": 4,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": false
+          },
+          {
+            "date": "2016-06-30",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": false
+            },
+            "structural_confirmation": false
+          },
+          {
+            "date": "2016-07-29",
+            "score": 4,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": false
+          },
+          {
+            "date": "2016-08-31",
+            "score": 4,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": false
+          },
+          {
+            "date": "2016-09-30",
+            "score": 4,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": false
+          },
+          {
+            "date": "2016-10-31",
+            "score": 4,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": false
+          },
+          {
+            "date": "2016-11-30",
+            "score": 4,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": false
+          },
+          {
+            "date": "2016-12-30",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2017-01-26",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2017-02-28",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2017-03-31",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2017-04-28",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2017-05-31",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2017-06-30",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2017-07-31",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2017-08-31",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2017-09-29",
+            "score": 4,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2017-10-31",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": false,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2017-11-30",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2017-12-29",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2018-01-31",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2018-02-28",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2018-03-30",
+            "score": 2,
+            "components": {
+              "fast_momentum_deterioration": false,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": false
+            },
+            "structural_confirmation": false
+          },
+          {
+            "date": "2018-04-27",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": false,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2018-05-31",
+            "score": 2,
+            "components": {
+              "fast_momentum_deterioration": false,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2018-06-29",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2018-07-31",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2018-08-31",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2018-09-28",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2018-10-31",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2018-11-30",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2018-12-28",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2019-01-31",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2019-02-28",
+            "score": 2,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": false
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2019-03-29",
+            "score": 1,
+            "components": {
+              "fast_momentum_deterioration": false,
+              "negative_slope_breadth": false,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": false
+            },
+            "structural_confirmation": false
+          },
+          {
+            "date": "2019-04-30",
+            "score": 1,
+            "components": {
+              "fast_momentum_deterioration": false,
+              "negative_slope_breadth": false,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": false
+            },
+            "structural_confirmation": true
+          }
+        ],
+        "revoked_date": "2019-04-30",
+        "end_date": "2019-04-30",
+        "revocation_reason": "连续2个月预警分低于2"
+      },
+      {
+        "start_date": "2019-07-31",
+        "start_close": 1570.393,
+        "peak_score": 3,
+        "peak_score_date": "2019-07-31",
+        "first_high_risk_date": "2019-07-31",
+        "first_structural_confirmation_date": "2019-07-31",
+        "months": 3,
+        "monthly_trace": [
+          {
+            "date": "2019-07-31",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": false
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2019-08-30",
+            "score": 1,
+            "components": {
+              "fast_momentum_deterioration": false,
+              "negative_slope_breadth": false,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": false
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2019-09-30",
+            "score": 0,
+            "components": {
+              "fast_momentum_deterioration": false,
+              "negative_slope_breadth": false,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": false
+            },
+            "structural_confirmation": true
+          }
+        ],
+        "revoked_date": "2019-09-30",
+        "end_date": "2019-09-30",
+        "revocation_reason": "连续2个月预警分低于2"
+      },
+      {
+        "start_date": "2022-01-28",
+        "start_close": 2908.945,
+        "peak_score": 4,
+        "peak_score_date": "2022-02-28",
+        "first_high_risk_date": "2022-01-28",
+        "first_structural_confirmation_date": "2022-03-31",
+        "months": 34,
+        "monthly_trace": [
+          {
+            "date": "2022-01-28",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": false
+            },
+            "structural_confirmation": false
+          },
+          {
+            "date": "2022-02-28",
+            "score": 4,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": false
+          },
+          {
+            "date": "2022-03-31",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2022-04-29",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2022-05-31",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2022-06-30",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2022-07-29",
+            "score": 4,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2022-08-31",
+            "score": 2,
+            "components": {
+              "fast_momentum_deterioration": false,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2022-09-30",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2022-10-31",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2022-11-30",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2022-12-30",
+            "score": 4,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2023-01-31",
+            "score": 2,
+            "components": {
+              "fast_momentum_deterioration": false,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": false
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2023-02-28",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": false,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2023-03-31",
+            "score": 2,
+            "components": {
+              "fast_momentum_deterioration": false,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2023-04-28",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2023-05-31",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2023-06-30",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2023-07-31",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2023-08-31",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2023-09-28",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2023-10-31",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2023-11-30",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2023-12-29",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2024-01-31",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2024-02-29",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2024-03-29",
+            "score": 4,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2024-04-30",
+            "score": 4,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2024-05-31",
+            "score": 4,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2024-06-28",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2024-07-31",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2024-08-30",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2024-09-30",
+            "score": 1,
+            "components": {
+              "fast_momentum_deterioration": false,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": false
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2024-10-31",
+            "score": 1,
+            "components": {
+              "fast_momentum_deterioration": false,
+              "negative_slope_breadth": false,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": false
+            },
+            "structural_confirmation": true
+          }
+        ],
+        "revoked_date": "2024-10-31",
+        "end_date": "2024-10-31",
+        "revocation_reason": "连续2个月预警分低于2"
+      },
+      {
+        "start_date": "2025-04-30",
+        "start_close": 1948.03,
+        "peak_score": 3,
+        "peak_score_date": "2025-05-30",
+        "first_high_risk_date": "2025-05-30",
+        "first_structural_confirmation_date": "2025-04-30",
+        "months": 5,
+        "monthly_trace": [
+          {
+            "date": "2025-04-30",
+            "score": 2,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": false,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": false
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2025-05-30",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2025-06-30",
+            "score": 2,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": false
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2025-07-31",
+            "score": 0,
+            "components": {
+              "fast_momentum_deterioration": false,
+              "negative_slope_breadth": false,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": false
+            },
+            "structural_confirmation": false
+          },
+          {
+            "date": "2025-08-29",
+            "score": 0,
+            "components": {
+              "fast_momentum_deterioration": false,
+              "negative_slope_breadth": false,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": false
+            },
+            "structural_confirmation": false
+          }
+        ],
+        "revoked_date": "2025-08-29",
+        "end_date": "2025-08-29",
+        "revocation_reason": "连续2个月预警分低于2"
+      },
+      {
+        "start_date": "2026-09-30",
+        "start_close": 3135.28,
+        "peak_score": 4,
+        "peak_score_date": "2026-09-30",
+        "first_high_risk_date": "2026-09-30",
+        "first_structural_confirmation_date": "2026-10-30",
+        "months": 3,
+        "monthly_trace": [
+          {
+            "date": "2026-09-30",
+            "score": 4,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": true,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": false
+          },
+          {
+            "date": "2026-10-30",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          },
+          {
+            "date": "2026-11-30",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
+          }
+        ],
+        "revoked_date": null,
+        "end_date": "2026-11-30",
+        "revocation_reason": "截至数据末端仍未撤销"
+      }
+    ],
+    "event_score": [
+      {
+        "peak_date": "2015-06-12",
+        "group": "major_bull_peak_candidate",
+        "start_trough_date": "2012-11-30",
+        "retrospective_label_only": true,
+        "last_available_month_before_peak": "2015-05-29",
+        "pre_peak_alert_active": false,
+        "alert_start_date": null,
+        "lead_months": null,
+        "pre_peak_score": 0,
+        "high_risk_before_peak": false,
+        "structural_confirmation_before_peak": false
+      },
+      {
+        "peak_date": "2019-04-04",
+        "group": "internal_peak_control",
+        "start_trough_date": "2019-01-04",
+        "retrospective_label_only": true,
+        "last_available_month_before_peak": "2019-03-29",
+        "pre_peak_alert_active": true,
+        "alert_start_date": "2016-02-29",
+        "lead_months": 38,
+        "pre_peak_score": 1,
+        "high_risk_before_peak": true,
+        "structural_confirmation_before_peak": true
+      },
+      {
+        "peak_date": "2021-02-10",
+        "group": "internal_peak_control",
+        "start_trough_date": "2019-06-06",
+        "retrospective_label_only": true,
+        "last_available_month_before_peak": "2021-01-29",
+        "pre_peak_alert_active": false,
+        "alert_start_date": null,
+        "lead_months": null,
+        "pre_peak_score": 0,
+        "high_risk_before_peak": false,
+        "structural_confirmation_before_peak": false
+      },
+      {
+        "peak_date": "2021-08-06",
+        "group": "major_bull_peak_candidate",
+        "start_trough_date": "2019-01-04",
+        "retrospective_label_only": true,
+        "last_available_month_before_peak": "2021-07-30",
+        "pre_peak_alert_active": false,
+        "alert_start_date": null,
+        "lead_months": null,
+        "pre_peak_score": 0,
+        "high_risk_before_peak": false,
+        "structural_confirmation_before_peak": false
+      },
+      {
+        "peak_date": "2026-06-18",
+        "group": "major_bull_peak_candidate",
+        "start_trough_date": "2024-09-13",
+        "retrospective_label_only": true,
+        "last_available_month_before_peak": "2026-05-29",
+        "pre_peak_alert_active": false,
+        "alert_start_date": null,
+        "lead_months": null,
+        "pre_peak_score": 0,
+        "high_risk_before_peak": false,
+        "structural_confirmation_before_peak": false
+      }
+    ],
+    "group_comparison": {
+      "major_bull_peak_candidate": {
+        "events": 3,
+        "pre_peak_alerts": 0,
+        "high_risk_before_peak": 0,
+        "structural_confirmations_before_peak": 0,
+        "events_detail": [
+          {
+            "peak_date": "2015-06-12",
+            "group": "major_bull_peak_candidate",
+            "start_trough_date": "2012-11-30",
+            "retrospective_label_only": true,
+            "last_available_month_before_peak": "2015-05-29",
+            "pre_peak_alert_active": false,
+            "alert_start_date": null,
+            "lead_months": null,
+            "pre_peak_score": 0,
+            "high_risk_before_peak": false,
+            "structural_confirmation_before_peak": false
+          },
+          {
+            "peak_date": "2021-08-06",
+            "group": "major_bull_peak_candidate",
+            "start_trough_date": "2019-01-04",
+            "retrospective_label_only": true,
+            "last_available_month_before_peak": "2021-07-30",
+            "pre_peak_alert_active": false,
+            "alert_start_date": null,
+            "lead_months": null,
+            "pre_peak_score": 0,
+            "high_risk_before_peak": false,
+            "structural_confirmation_before_peak": false
+          },
+          {
+            "peak_date": "2026-06-18",
+            "group": "major_bull_peak_candidate",
+            "start_trough_date": "2024-09-13",
+            "retrospective_label_only": true,
+            "last_available_month_before_peak": "2026-05-29",
+            "pre_peak_alert_active": false,
+            "alert_start_date": null,
+            "lead_months": null,
+            "pre_peak_score": 0,
+            "high_risk_before_peak": false,
+            "structural_confirmation_before_peak": false
+          }
+        ]
+      },
+      "internal_peak_control": {
+        "events": 2,
+        "pre_peak_alerts": 1,
+        "high_risk_before_peak": 1,
+        "structural_confirmations_before_peak": 1,
+        "events_detail": [
+          {
+            "peak_date": "2019-04-04",
+            "group": "internal_peak_control",
+            "start_trough_date": "2019-01-04",
+            "retrospective_label_only": true,
+            "last_available_month_before_peak": "2019-03-29",
+            "pre_peak_alert_active": true,
+            "alert_start_date": "2016-02-29",
+            "lead_months": 38,
+            "pre_peak_score": 1,
+            "high_risk_before_peak": true,
+            "structural_confirmation_before_peak": true
+          },
+          {
+            "peak_date": "2021-02-10",
+            "group": "internal_peak_control",
+            "start_trough_date": "2019-06-06",
+            "retrospective_label_only": true,
+            "last_available_month_before_peak": "2021-01-29",
+            "pre_peak_alert_active": false,
+            "alert_start_date": null,
+            "lead_months": null,
+            "pre_peak_score": 0,
+            "high_risk_before_peak": false,
+            "structural_confirmation_before_peak": false
+          }
+        ]
+      }
+    },
+    "limitations": [
+      "特征及分数阈值是透明研究假设，不是已验证的最优参数。",
+      "样本峰值极少，命中数量不是准确率或概率。",
+      "月末数据只能在月末后使用，不能识别月内峰值当日。",
+      "本模块不接入正式周期状态、策略A、仓位或定时任务。"
     ]
   },
   "historical_trough_coverage_audit": {
