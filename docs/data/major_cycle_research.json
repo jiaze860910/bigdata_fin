@@ -1,6 +1,6 @@
 {
   "model": "创业板完整大周期研究版",
-  "version": "1.3.8",
+  "version": "1.3.9",
   "data_start": "2010-06-01",
   "analysis_start": "2013-01-01",
   "data_end": "2026-12-25",
@@ -125494,7 +125494,7 @@
     "research_only": true
   },
   "monthly_fan_three_path_audit": {
-    "version": "1.3.8",
+    "version": "1.3.9",
     "research_only": true,
     "latest_completed_month": "2026-11-30",
     "latest_paths": {
@@ -137558,6 +137558,393 @@
         "EMA50斜率与价格偏离仅展示，不作为慢底硬门槛。"
       ]
     },
+    "v_shape_background_audit": {
+      "version": "1.3.9",
+      "research_only": true,
+      "candidate_count": 6,
+      "background_counts": {
+        "bear_market_v_recovery": 5,
+        "bull_trend_pullback_reacceleration": 0,
+        "unclassified_v_shape": 1
+      },
+      "cases": [
+        {
+          "date": "2013-02-28",
+          "background_type": "bear_market_v_recovery",
+          "bear_evidence": true,
+          "bull_context_evidence": false,
+          "metrics": {
+            "prior_6m_bear_expansion": 1,
+            "prior_12m_bear_expansion": 3,
+            "prior_6m_bear_contraction": 3,
+            "prior_12m_bear_contraction": 7,
+            "prior_6m_bear_order": 5,
+            "prior_12m_bear_order": 11,
+            "prior_6m_negative_breadth": 6,
+            "prior_12m_negative_breadth": 12,
+            "prior_6m_below_ema50": 0,
+            "prior_12m_below_ema50": 0,
+            "prior_6m_bear_state": 5,
+            "prior_12m_bear_state": 11,
+            "prior_6m_bull_order": 0,
+            "prior_12m_bull_order": 0,
+            "candidate_month_price_vs_ema50_pct": null,
+            "candidate_month_ema50_slope_3m_pct": -0.742,
+            "candidate_month_negative_slope_count": 0
+          }
+        },
+        {
+          "date": "2014-05-30",
+          "background_type": "unclassified_v_shape",
+          "bear_evidence": false,
+          "bull_context_evidence": false,
+          "metrics": {
+            "prior_6m_bear_expansion": 0,
+            "prior_12m_bear_expansion": 0,
+            "prior_6m_bear_contraction": 0,
+            "prior_12m_bear_contraction": 0,
+            "prior_6m_bear_order": 0,
+            "prior_12m_bear_order": 0,
+            "prior_6m_negative_breadth": 0,
+            "prior_12m_negative_breadth": 0,
+            "prior_6m_below_ema50": 0,
+            "prior_12m_below_ema50": 0,
+            "prior_6m_bear_state": 0,
+            "prior_12m_bear_state": 0,
+            "prior_6m_bull_order": 5,
+            "prior_12m_bull_order": 11,
+            "candidate_month_price_vs_ema50_pct": null,
+            "candidate_month_ema50_slope_3m_pct": 3.764,
+            "candidate_month_negative_slope_count": 2
+          }
+        },
+        {
+          "date": "2019-04-30",
+          "background_type": "bear_market_v_recovery",
+          "bear_evidence": true,
+          "bull_context_evidence": false,
+          "metrics": {
+            "prior_6m_bear_expansion": 3,
+            "prior_12m_bear_expansion": 7,
+            "prior_6m_bear_contraction": 1,
+            "prior_12m_bear_contraction": 1,
+            "prior_6m_bear_order": 4,
+            "prior_12m_bear_order": 9,
+            "prior_6m_negative_breadth": 5,
+            "prior_12m_negative_breadth": 10,
+            "prior_6m_below_ema50": 5,
+            "prior_12m_below_ema50": 11,
+            "prior_6m_bear_state": 5,
+            "prior_12m_bear_state": 9,
+            "prior_6m_bull_order": 0,
+            "prior_12m_bull_order": 0,
+            "candidate_month_price_vs_ema50_pct": -3.915,
+            "candidate_month_ema50_slope_3m_pct": -0.534,
+            "candidate_month_negative_slope_count": 0
+          }
+        },
+        {
+          "date": "2019-09-30",
+          "background_type": "bear_market_v_recovery",
+          "bear_evidence": true,
+          "bull_context_evidence": false,
+          "metrics": {
+            "prior_6m_bear_expansion": 0,
+            "prior_12m_bear_expansion": 4,
+            "prior_6m_bear_contraction": 0,
+            "prior_12m_bear_contraction": 1,
+            "prior_6m_bear_order": 0,
+            "prior_12m_bear_order": 5,
+            "prior_6m_negative_breadth": 1,
+            "prior_12m_negative_breadth": 7,
+            "prior_6m_below_ema50": 5,
+            "prior_12m_below_ema50": 11,
+            "prior_6m_bear_state": 0,
+            "prior_12m_bear_state": 6,
+            "prior_6m_bull_order": 0,
+            "prior_12m_bull_order": 0,
+            "candidate_month_price_vs_ema50_pct": -2.372,
+            "candidate_month_ema50_slope_3m_pct": -0.483,
+            "candidate_month_negative_slope_count": 0
+          }
+        },
+        {
+          "date": "2024-11-29",
+          "background_type": "bear_market_v_recovery",
+          "bear_evidence": true,
+          "bull_context_evidence": false,
+          "metrics": {
+            "prior_6m_bear_expansion": 2,
+            "prior_12m_bear_expansion": 6,
+            "prior_6m_bear_contraction": 1,
+            "prior_12m_bear_contraction": 2,
+            "prior_6m_bear_order": 4,
+            "prior_12m_bear_order": 10,
+            "prior_6m_negative_breadth": 5,
+            "prior_12m_negative_breadth": 11,
+            "prior_6m_below_ema50": 6,
+            "prior_12m_below_ema50": 12,
+            "prior_6m_bear_state": 4,
+            "prior_12m_bear_state": 10,
+            "prior_6m_bull_order": 0,
+            "prior_12m_bull_order": 0,
+            "candidate_month_price_vs_ema50_pct": 1.802,
+            "candidate_month_ema50_slope_3m_pct": 0.023,
+            "candidate_month_negative_slope_count": 0
+          }
+        },
+        {
+          "date": "2025-07-31",
+          "background_type": "bear_market_v_recovery",
+          "bear_evidence": true,
+          "bull_context_evidence": false,
+          "metrics": {
+            "prior_6m_bear_expansion": 0,
+            "prior_12m_bear_expansion": 2,
+            "prior_6m_bear_contraction": 1,
+            "prior_12m_bear_contraction": 1,
+            "prior_6m_bear_order": 0,
+            "prior_12m_bear_order": 2,
+            "prior_6m_negative_breadth": 2,
+            "prior_12m_negative_breadth": 5,
+            "prior_6m_below_ema50": 6,
+            "prior_12m_below_ema50": 11,
+            "prior_6m_bear_state": 1,
+            "prior_12m_bear_state": 3,
+            "prior_6m_bull_order": 0,
+            "prior_12m_bull_order": 0,
+            "candidate_month_price_vs_ema50_pct": 7.506,
+            "candidate_month_ema50_slope_3m_pct": -0.018,
+            "candidate_month_negative_slope_count": 0
+          }
+        }
+      ],
+      "sensitivity": [
+        {
+          "bear_state_months_min": 1,
+          "bear_order_months_min": 2,
+          "below_ema50_months_min": 3,
+          "bear_background_cases": 5,
+          "bull_context_cases": 0,
+          "unclassified_cases": 1
+        },
+        {
+          "bear_state_months_min": 1,
+          "bear_order_months_min": 2,
+          "below_ema50_months_min": 4,
+          "bear_background_cases": 5,
+          "bull_context_cases": 0,
+          "unclassified_cases": 1
+        },
+        {
+          "bear_state_months_min": 1,
+          "bear_order_months_min": 2,
+          "below_ema50_months_min": 6,
+          "bear_background_cases": 5,
+          "bull_context_cases": 0,
+          "unclassified_cases": 1
+        },
+        {
+          "bear_state_months_min": 1,
+          "bear_order_months_min": 3,
+          "below_ema50_months_min": 3,
+          "bear_background_cases": 5,
+          "bull_context_cases": 0,
+          "unclassified_cases": 1
+        },
+        {
+          "bear_state_months_min": 1,
+          "bear_order_months_min": 3,
+          "below_ema50_months_min": 4,
+          "bear_background_cases": 5,
+          "bull_context_cases": 0,
+          "unclassified_cases": 1
+        },
+        {
+          "bear_state_months_min": 1,
+          "bear_order_months_min": 3,
+          "below_ema50_months_min": 6,
+          "bear_background_cases": 5,
+          "bull_context_cases": 0,
+          "unclassified_cases": 1
+        },
+        {
+          "bear_state_months_min": 1,
+          "bear_order_months_min": 4,
+          "below_ema50_months_min": 3,
+          "bear_background_cases": 5,
+          "bull_context_cases": 0,
+          "unclassified_cases": 1
+        },
+        {
+          "bear_state_months_min": 1,
+          "bear_order_months_min": 4,
+          "below_ema50_months_min": 4,
+          "bear_background_cases": 5,
+          "bull_context_cases": 0,
+          "unclassified_cases": 1
+        },
+        {
+          "bear_state_months_min": 1,
+          "bear_order_months_min": 4,
+          "below_ema50_months_min": 6,
+          "bear_background_cases": 5,
+          "bull_context_cases": 0,
+          "unclassified_cases": 1
+        },
+        {
+          "bear_state_months_min": 2,
+          "bear_order_months_min": 2,
+          "below_ema50_months_min": 3,
+          "bear_background_cases": 5,
+          "bull_context_cases": 0,
+          "unclassified_cases": 1
+        },
+        {
+          "bear_state_months_min": 2,
+          "bear_order_months_min": 2,
+          "below_ema50_months_min": 4,
+          "bear_background_cases": 5,
+          "bull_context_cases": 0,
+          "unclassified_cases": 1
+        },
+        {
+          "bear_state_months_min": 2,
+          "bear_order_months_min": 2,
+          "below_ema50_months_min": 6,
+          "bear_background_cases": 5,
+          "bull_context_cases": 0,
+          "unclassified_cases": 1
+        },
+        {
+          "bear_state_months_min": 2,
+          "bear_order_months_min": 3,
+          "below_ema50_months_min": 3,
+          "bear_background_cases": 5,
+          "bull_context_cases": 0,
+          "unclassified_cases": 1
+        },
+        {
+          "bear_state_months_min": 2,
+          "bear_order_months_min": 3,
+          "below_ema50_months_min": 4,
+          "bear_background_cases": 5,
+          "bull_context_cases": 0,
+          "unclassified_cases": 1
+        },
+        {
+          "bear_state_months_min": 2,
+          "bear_order_months_min": 3,
+          "below_ema50_months_min": 6,
+          "bear_background_cases": 5,
+          "bull_context_cases": 0,
+          "unclassified_cases": 1
+        },
+        {
+          "bear_state_months_min": 2,
+          "bear_order_months_min": 4,
+          "below_ema50_months_min": 3,
+          "bear_background_cases": 5,
+          "bull_context_cases": 0,
+          "unclassified_cases": 1
+        },
+        {
+          "bear_state_months_min": 2,
+          "bear_order_months_min": 4,
+          "below_ema50_months_min": 4,
+          "bear_background_cases": 5,
+          "bull_context_cases": 0,
+          "unclassified_cases": 1
+        },
+        {
+          "bear_state_months_min": 2,
+          "bear_order_months_min": 4,
+          "below_ema50_months_min": 6,
+          "bear_background_cases": 5,
+          "bull_context_cases": 0,
+          "unclassified_cases": 1
+        },
+        {
+          "bear_state_months_min": 3,
+          "bear_order_months_min": 2,
+          "below_ema50_months_min": 3,
+          "bear_background_cases": 5,
+          "bull_context_cases": 0,
+          "unclassified_cases": 1
+        },
+        {
+          "bear_state_months_min": 3,
+          "bear_order_months_min": 2,
+          "below_ema50_months_min": 4,
+          "bear_background_cases": 5,
+          "bull_context_cases": 0,
+          "unclassified_cases": 1
+        },
+        {
+          "bear_state_months_min": 3,
+          "bear_order_months_min": 2,
+          "below_ema50_months_min": 6,
+          "bear_background_cases": 5,
+          "bull_context_cases": 0,
+          "unclassified_cases": 1
+        },
+        {
+          "bear_state_months_min": 3,
+          "bear_order_months_min": 3,
+          "below_ema50_months_min": 3,
+          "bear_background_cases": 5,
+          "bull_context_cases": 0,
+          "unclassified_cases": 1
+        },
+        {
+          "bear_state_months_min": 3,
+          "bear_order_months_min": 3,
+          "below_ema50_months_min": 4,
+          "bear_background_cases": 5,
+          "bull_context_cases": 0,
+          "unclassified_cases": 1
+        },
+        {
+          "bear_state_months_min": 3,
+          "bear_order_months_min": 3,
+          "below_ema50_months_min": 6,
+          "bear_background_cases": 5,
+          "bull_context_cases": 0,
+          "unclassified_cases": 1
+        },
+        {
+          "bear_state_months_min": 3,
+          "bear_order_months_min": 4,
+          "below_ema50_months_min": 3,
+          "bear_background_cases": 5,
+          "bull_context_cases": 0,
+          "unclassified_cases": 1
+        },
+        {
+          "bear_state_months_min": 3,
+          "bear_order_months_min": 4,
+          "below_ema50_months_min": 4,
+          "bear_background_cases": 5,
+          "bull_context_cases": 0,
+          "unclassified_cases": 1
+        },
+        {
+          "bear_state_months_min": 3,
+          "bear_order_months_min": 4,
+          "below_ema50_months_min": 6,
+          "bear_background_cases": 5,
+          "bull_context_cases": 0,
+          "unclassified_cases": 1
+        }
+      ],
+      "method": "每个V形candidate启动月仅读取此前6/12个已完成自然月；综合空头扇状态、bear_order、负斜率EMA广度、价格低于EMA50持续月数，并识别多头排列背景。组合仅作分类稳定性诊断，不选定正式门槛。",
+      "limitations": [
+        "前置窗口不包含候选启动月；不使用未来月线或事后周期标签。",
+        "背景标签仅解释熊市恢复、牛市内部回调或未分类结构，不改变V形原始路径状态。",
+        "小样本敏感性组合不构成准确率、成功率或概率，不冻结任何过滤阈值。",
+        "研究结果不接入策略A、正式六阶段、仓位阈值或cron。"
+      ]
+    },
     "dedup_sensitivity": [
       {
         "dedup_days": 91,
@@ -137708,7 +138095,7 @@
     "limitations": [
       "状态门槛为研究参数，尚未校准或冻结。",
       "月线样本和周线信号高度相关；去重窗口会改变事件数。",
-      "V形与慢底路径存在共振重叠，不能将同时触发的两条路径重复视为独立证据；V1.3.7新增唯一归属研究层；V1.3.8新增候选触发前结构指纹比较。",
+      "V形与慢底路径存在共振重叠，不能将同时触发的两条路径重复视为独立证据；V1.3.7新增唯一归属研究层；V1.3.8新增候选触发前结构指纹比较；V1.3.9新增V形候选前置熊市/牛市背景归类审计。",
       "多头延续不是底部路径，不参与底部确认链接。",
       "候选/确认状态不等于真实底部或未来上涨概率。",
       "研究模块不连接策略A、正式六阶段、仓位阈值或cron。"
