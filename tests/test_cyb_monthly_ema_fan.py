@@ -51,7 +51,7 @@ class MonthlyEmaFanTests(unittest.TestCase):
         )
         self.assertTrue(audit["research_only"])
         self.assertTrue(audit["historical_phase_comparison"][0]["retrospective_label_only"])
-        self.assertEqual(audit["version"], "1.2.8")
+        self.assertEqual(audit["version"], "1.2.9")
 
 
     def test_fan_width_records_sharp_convergence(self):
@@ -197,6 +197,32 @@ class MonthlyEmaFanTests(unittest.TestCase):
         self.assertTrue(all(x["fan_width_36m_percentile"] is None or 0 <= x["fan_width_36m_percentile"] <= 100
                             for x in life["monthly_states"]))
         self.assertIn("lifecycle_audit", full)
+
+
+    def test_compression_episode_has_causal_trailing_context(self):
+        rows = []
+        value = 2200.0
+        for month in range(1, 121):
+            if month < 70:
+                value *= 0.975
+            elif month < 82:
+                value *= 1.01
+            else:
+                value *= 1.018
+            rows.append((date(2017 + (month - 1) // 12, (month - 1) % 12 + 1, 28), value))
+        audit = monthly_ema_fan_audit(rows, {"cycles": []}, "2026-12-28")
+        life = audit["lifecycle_audit"]
+        self.assertIn("compression_context_comparison", life)
+        for episode in life["episodes"]:
+            ctx = episode["pre_context"]
+            self.assertIn("prior_6m_bear_expansion_months", ctx)
+            self.assertIn("start_ema50_slope_3m_pct", ctx)
+            self.assertIn("prior_6m_state_sequence", ctx)
+            self.assertLessEqual(ctx["prior_6m_bear_expansion_months"], 6)
+        self.assertEqual(life["compression_context_comparison"]["high"]["episodes"] +
+                         life["compression_context_comparison"]["low"]["episodes"],
+                         life["compression_context_comparison"]["high"]["episodes"] +
+                         life["compression_context_comparison"]["low"]["episodes"])
 
 
 if __name__ == "__main__":
