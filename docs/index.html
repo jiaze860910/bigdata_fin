@@ -924,6 +924,20 @@ fetch('data/major_cycle_research.json').then(r=>{if(!r.ok)throw new Error('研�
  const exitRows=(exitAudit.events||[]).slice(-20).map(x=>'<div class="kv"><span>'+(x.path==='v_shape_recovery'?'V形':'慢底')+'｜启动 '+x.candidate_start_date+'｜退出 '+(x.exit_month||'待观察')+'｜'+(exitLabels[x.classification]||x.classification)+'</span><b>3/6/12月 '+[3,6,12].map(h=>x.forward_outcomes?.[String(h)]?.status==='complete'?x.forward_outcomes[String(h)].return_pct+'%':'待观察').join(' / ')+'</b></div>').join('');
  const exitEl=document.getElementById('fanThreePathRows');
  if(exitEl){exitEl.innerHTML+='<h4>V1.4.5 候选退出分类稳健性</h4><div class="muted">参数网格 '+(robustness.configuration_count??'—')+' 组；窗口3/6/12个月，负斜率EMA门槛4/5/6，恶化持续2/3个月，正斜率EMA门槛4/5/6。参数稳定度不是市场概率。</div>'+stableRows+'<h4>V1.4.4 基准退出原因分类</h4><div class="muted">退出后趋势推进、结构破坏、证据冲突与中性未决分开统计；后续月线用于事后分类，不是退出当时的实时信号。</div>'+Object.entries(exitCounts).map(([k,v])=>'<div class="kv"><span>'+(exitLabels[k]||k)+'</span><b>'+v+'</b></div>').join('')+exitRows;}
+
+ const crossLayer=report.weekly_monthly_cross_layer_audit||{};
+ const crossCounts=crossLayer.bottom_path_coverage_counts||{};
+ const crossCases=crossLayer.case_diagnostics||{};
+ const crossLabels={2019_recovery_confirmation:'2019恢复确认',2021_false_confirmation:'2021历史假确认',2024_recovery_confirmation:'2024恢复确认'};
+ const crossCaseRows=Object.entries(crossCases).map(([key,x])=>{
+  if(x.match_status!=='matched')return '<div class="kv"><span>'+crossLabels[key]+'｜'+x.target_date+'</span><b>未匹配｜未完成验证</b></div>';
+  const active=(x.active_bottom_paths||[]).map(k=>k==='v_shape_recovery'?'V形':'慢底').join(' + ')||'无底部路径候选';
+  const outcome=[13,26,52].map(h=>{const v=x.forward_outcomes?.[String(h)]||{};return h+'周 '+(v.complete?(v.return_pct+'% / MAE '+v.mae_pct+'%'):'待满期');}).join('｜');
+  return '<div class="kv"><span><b>'+crossLabels[key]+'｜'+x.confirmation_date+'</b><br><small class="muted">月线 '+(x.monthly_context_date||'—')+'｜扇状态 '+(x.monthly_state||'—')+'｜EMA20斜率 '+(x.ema20_slope_3m_pct??'—')+'%</small><br><small class="muted">底部路径：'+active+'｜V形 '+(x.paths?.v_shape_recovery?.status||'—')+'｜慢底 '+(x.paths?.slow_base_formation?.status||'—')+'｜延续 '+(x.paths?.bull_continuation?.status||'—')+'</small><br><small class="muted">确认后：'+outcome+'</small></span><b>已匹配</b></div>';
+ }).join('');
+ const crossDedup=Object.entries(crossLayer.dedup_sensitivity||{}).map(([w,v])=>'<div class="kv"><span>'+w+'周去重</span><b>'+v.deduplicated_event_count+'个事件</b></div>').join('');
+ if(exitEl){exitEl.innerHTML+='<h4>V1.4.6 周线严格确认 × 月线EMA跨层事件审计</h4><div class="muted">严格周线确认日作为锚点，只读取当时最近完整月线；确认后的收益与MAE仅作事后审计，不回写信号。</div><div class="kv"><span>严格确认事件数</span><b>'+(crossLayer.confirmation_event_count??'—')+'</b></div><div class="kv"><span>确认时有V形/慢底候选</span><b>'+(crossCounts.covered??'—')+'</b></div><div class="kv"><span>确认时无底部候选</span><b>'+(crossCounts.not_covered??'—')+'</b></div><div class="kv"><span>多头延续背景（非底部信号）</span><b>'+(crossCounts.bull_continuation_context??'—')+'</b></div>'+crossDedup+'<h4>2019 / 2021 / 2024重点事件</h4>'+crossCaseRows+'<div class="advice-note">2021-05-28若未匹配到首确认事件，明确保持未验证；跨层匹配不是预测概率，也不自动改变正式规则。</div>';}
+
  const anchorEl=document.getElementById('fanMethod');
  if(anchorEl)anchorEl.textContent+=' 联合验收：'+(g.method||'月线过滤数据待更新')+'；该门槛仅作研究对照，不是正式交易规则。';
 
