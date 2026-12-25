@@ -32,7 +32,7 @@ def _outcome(rows, start_close, horizon):
     low=min((x["close"] for x in future), default=None)
     return {"complete":complete,"observed_months":len(future),
         "return_pct":round((last/start_close-1)*100,2) if complete and start_close else None,
-        "monthly_close_mae_pct":round((low/start_close-1)*100,2) if low is not None and start_close else None,
+        "monthly_close_mae_pct":round(min(0.0,(low/start_close-1)*100),2) if low is not None and start_close else None,
         "mae_measure":"未来月末收盘价最大不利偏离，不含月内盘中极值"}
 
 
@@ -97,8 +97,7 @@ def top_bear_transition_audit(monthly_states, label_audit):
     groups={}
     for group in ("major_bull_peak_candidate","control_internal_or_short_peak"):
         rows=[x for x in events if x["group"]==group]
-        groups[group]={"events":len(rows),"dates":[x["peak_date"] for x in rows],
-            "median_months_to_fast_deterioration":None}
+        groups[group]={"events":len(rows),"dates":[x["peak_date"] for x in rows]}
     return {"version":"1.6.0","research_only":True,
         "method":"Retrospective peak dates align event windows only; monthly features use completed months. Trigger dates are post-peak observations, not real-time predictions.",
         "event_count":len(events),"events":events,"group_counts":groups,
