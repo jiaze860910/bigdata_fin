@@ -1352,12 +1352,16 @@ def monthly_fan_v_shape_background_audit(monthly_features, path_states, analysis
           "prior_6m_bull_order":count(p6,bull_order),"prior_12m_bull_order":count(p12,bull_order),
           "candidate_month_price_vs_ema50_pct":current.get("price_vs_ema50_pct"),
           "candidate_month_ema50_slope_3m_pct":current.get("ema50_slope_3m_pct"),
+          "candidate_month_bull_order":current.get("bull_order"),
+          "candidate_month_positive_slope_count":current.get("ema_positive_slope_count"),
           "candidate_month_negative_slope_count":current.get("ema_negative_slope_count")}
         bear=(m["prior_12m_bear_state"]>=2 or m["prior_12m_bear_order"]>=3 or
               (m["prior_12m_below_ema50"]>=4 and m["prior_12m_negative_breadth"]>=3))
         bull=(m["prior_6m_bull_order"]>=3 and m["prior_6m_bear_state"]==0 and
-              m["prior_6m_bear_order"]==0 and m["candidate_month_price_vs_ema50_pct"] is not None and
-              m["candidate_month_price_vs_ema50_pct"]>0)
+              m["prior_6m_bear_order"]==0 and
+              (m["candidate_month_bull_order"] is True or
+               (m["candidate_month_positive_slope_count"] is not None and
+                m["candidate_month_positive_slope_count"]>=5)))
         label="bear_market_v_recovery" if bear else "bull_trend_pullback_reacceleration" if bull else "unclassified_v_shape"
         cases.append({"date":day,"background_type":label,"bear_evidence":bool(bear),
                       "bull_context_evidence":bool(bull),"metrics":m})
@@ -1378,7 +1382,7 @@ def monthly_fan_v_shape_background_audit(monthly_features, path_states, analysis
     return {"version":"1.3.9","research_only":True,"candidate_count":len(cases),
       "background_counts":{k:sum(x["background_type"]==k for x in cases) for k in keys},
       "cases":cases,"sensitivity":sensitivity,
-      "method":"每个V形candidate启动月仅读取此前6/12个已完成自然月；综合空头扇状态、bear_order、负斜率EMA广度、价格低于EMA50持续月数，并识别多头排列背景。组合仅作分类稳定性诊断，不选定正式门槛。",
+      "method":"每个V形candidate启动月仅读取此前6/12个已完成自然月；综合空头扇状态、bear_order、负斜率EMA广度、价格低于EMA50持续月数，并识别既有多头排列背景；EMA50历史不足时不把缺失值当作否定证据。组合仅作分类稳定性诊断，不选定正式门槛。",
       "limitations":["前置窗口不包含候选启动月；不使用未来月线或事后周期标签。",
         "背景标签仅解释熊市恢复、牛市内部回调或未分类结构，不改变V形原始路径状态。",
         "小样本敏感性组合不构成准确率、成功率或概率，不冻结任何过滤阈值。",
