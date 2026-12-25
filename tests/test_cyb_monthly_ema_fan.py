@@ -292,5 +292,25 @@ class MonthlyEmaFanTests(unittest.TestCase):
         self.assertEqual(strict["pass"], 1)
         self.assertEqual(strict["passed_dates"], ["2020-01-31"])
         self.assertTrue(audit["research_only"])
+
+    def test_walk_forward_fits_only_on_prior_years_and_keeps_pending(self):
+        from cyb_monthly_ema_fan import monthly_fan_walk_forward_audit
+        records=[]
+        for year, phase, width in [(2013,"major_bull_candidate",7),(2014,"bear_market_rally",16),
+                                   (2015,"major_bull_candidate",7),(2016,"bear_market_rally",16)]:
+            records.append({"signal_date":f"{year}-06-30","retrospective_phase":phase,
+                "fan_width_pct":width,"fan_width_vs_6m_high_pct":-35,
+                "ema_positive_slope_count":7,"ema_slopes_3m_pct":{"3":1,"5":1,"8":1,"10":1,"12":1,"15":1,"20":1}})
+        months=[]
+        for year in range(2013,2030):
+            for month in range(1,13):
+                months.append({"date":f"{year}-{month:02d}-28","close":100+year-2013+month/100})
+        audit=monthly_fan_walk_forward_audit(records,months)
+        self.assertEqual(audit["version"],"1.3.4")
+        self.assertEqual(audit["raw_signal_count"],4)
+        self.assertEqual(audit["walk_forward_folds"][0]["status"],"insufficient_training_classes")
+        self.assertTrue(audit["research_only"])
+        self.assertEqual(len(audit["dedup_sensitivity"]),3)
+
 if __name__ == "__main__":
     unittest.main()
