@@ -1311,6 +1311,80 @@ def monthly_fan_path_attribution_audit(monthly_path_states, weekly_confirmations
     }
 
 
+
+def monthly_fan_v_shape_background_audit(monthly_features, path_states, analysis_start="2013-01-01"):
+    """Classify V-path candidate onsets by their pre-onset market regime."""
+    rows = list(path_states or [])
+    dates = [x["date"] for x in monthly_features or []]
+    feature_by_date = {x["date"]: x for x in (monthly_features or [])}
+    onset_dates, seen = [], set()
+    for row in rows:
+        path = (row.get("paths") or {}).get("v_shape_recovery") or {}
+        start = path.get("candidate_start_date")
+        if row["date"] >= analysis_start and start == row["date"] and start not in seen:
+            seen.add(start)
+            onset_dates.append(start)
+
+    cases = []
+    for day in onset_dates:
+        idx = next((i for i, d in enumerate(dates) if d == day), None)
+        if idx is None:
+            continue
+        current = feature_by_date[day]
+        p6, p12 = list(monthly_features[max(0,idx-6):idx]), list(monthly_features[max(0,idx-12):idx])
+        def count(group, fn): return sum(bool(fn(x)) for x in group)
+        def below50(x):
+            v=x.get("price_vs_ema50_pct")
+            return v is not None and float(v)<0
+        def bear_order(x): return x.get("bear_order") is True
+        def bull_order(x): return x.get("bull_order") is True
+        def neg_breadth(x): return int(x.get("ema_negative_slope_count") or 0)>=4
+        def bear_state(x): return x.get("state") in ("bear_fan_divergence","bear_fan_contraction","bear_fan_flat")
+        m={
+          "prior_6m_bear_expansion":count(p6,lambda x:x.get("state")=="bear_fan_divergence"),
+          "prior_12m_bear_expansion":count(p12,lambda x:x.get("state")=="bear_fan_divergence"),
+          "prior_6m_bear_contraction":count(p6,lambda x:x.get("state")=="bear_fan_contraction"),
+          "prior_12m_bear_contraction":count(p12,lambda x:x.get("state")=="bear_fan_contraction"),
+          "prior_6m_bear_order":count(p6,bear_order),"prior_12m_bear_order":count(p12,bear_order),
+          "prior_6m_negative_breadth":count(p6,neg_breadth),"prior_12m_negative_breadth":count(p12,neg_breadth),
+          "prior_6m_below_ema50":count(p6,below50),"prior_12m_below_ema50":count(p12,below50),
+          "prior_6m_bear_state":count(p6,bear_state),"prior_12m_bear_state":count(p12,bear_state),
+          "prior_6m_bull_order":count(p6,bull_order),"prior_12m_bull_order":count(p12,bull_order),
+          "candidate_month_price_vs_ema50_pct":current.get("price_vs_ema50_pct"),
+          "candidate_month_ema50_slope_3m_pct":current.get("ema50_slope_3m_pct"),
+          "candidate_month_negative_slope_count":current.get("ema_negative_slope_count")}
+        bear=(m["prior_12m_bear_state"]>=2 or m["prior_12m_bear_order"]>=3 or
+              (m["prior_12m_below_ema50"]>=4 and m["prior_12m_negative_breadth"]>=3))
+        bull=(m["prior_6m_bull_order"]>=3 and m["prior_6m_bear_state"]==0 and
+              m["prior_6m_bear_order"]==0 and m["candidate_month_price_vs_ema50_pct"] is not None and
+              m["candidate_month_price_vs_ema50_pct"]>0)
+        label="bear_market_v_recovery" if bear else "bull_trend_pullback_reacceleration" if bull else "unclassified_v_shape"
+        cases.append({"date":day,"background_type":label,"bear_evidence":bool(bear),
+                      "bull_context_evidence":bool(bull),"metrics":m})
+
+    sensitivity=[]
+    for state_min in (1,2,3):
+      for order_min in (2,3,4):
+       for below_min in (3,4,6):
+        b=sum(x["metrics"]["prior_12m_bear_state"]>=state_min or
+              x["metrics"]["prior_12m_bear_order"]>=order_min or
+              (x["metrics"]["prior_12m_below_ema50"]>=below_min and
+               x["metrics"]["prior_12m_negative_breadth"]>=3) for x in cases)
+        bull_n=sum(x["background_type"]=="bull_trend_pullback_reacceleration" for x in cases)
+        sensitivity.append({"bear_state_months_min":state_min,"bear_order_months_min":order_min,
+          "below_ema50_months_min":below_min,"bear_background_cases":b,
+          "bull_context_cases":bull_n,"unclassified_cases":len(cases)-b-bull_n})
+    keys=("bear_market_v_recovery","bull_trend_pullback_reacceleration","unclassified_v_shape")
+    return {"version":"1.3.9","research_only":True,"candidate_count":len(cases),
+      "background_counts":{k:sum(x["background_type"]==k for x in cases) for k in keys},
+      "cases":cases,"sensitivity":sensitivity,
+      "method":"每个V形candidate启动月仅读取此前6/12个已完成自然月；综合空头扇状态、bear_order、负斜率EMA广度、价格低于EMA50持续月数，并识别多头排列背景。组合仅作分类稳定性诊断，不选定正式门槛。",
+      "limitations":["前置窗口不包含候选启动月；不使用未来月线或事后周期标签。",
+        "背景标签仅解释熊市恢复、牛市内部回调或未分类结构，不改变V形原始路径状态。",
+        "小样本敏感性组合不构成准确率、成功率或概率，不冻结任何过滤阈值。",
+        "研究结果不接入策略A、正式六阶段、仓位阈值或cron。"]}
+
+
 def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cycles=None):
     """Three independent causal monthly EMA-fan pathways; research-only.
 
@@ -1509,8 +1583,10 @@ def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cy
     path_attribution = monthly_fan_path_attribution_audit(enriched, weekly_confirmations, analysis_start="2013-01-01")
     structure_differential = monthly_fan_path_structure_differential_audit(
         months, enriched, analysis_start="2013-01-01")
+    v_background = monthly_fan_v_shape_background_audit(
+        months, enriched, analysis_start="2013-01-01")
     return {
-        "version": "1.3.8", "research_only": True,
+        "version": "1.3.9", "research_only": True,
         "latest_completed_month": latest["date"] if latest else None,
         "latest_paths": latest["paths"] if latest else {},
         "monthly_path_states": enriched,
@@ -1520,10 +1596,11 @@ def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cy
         "joint_stress_audit": joint_stress,
         "path_attribution_audit": path_attribution,
         "path_structure_differential_audit": structure_differential,
+        "v_shape_background_audit": v_background,
         "dedup_sensitivity": sensitivity,
         "method": "三条路径分别逐完整自然月因果回放：V形恢复不要求先压缩，但EMA20三月斜率超过5%暂缓为后段反弹；慢速底部要求空头背景与扇收敛/压缩后保留12个月观察窗口，EMA20三月斜率0—5%，不要求EMA50转正；多头延续要求EMA50三月斜率为正、价格距EMA50不超过30%，超出仅标记过度延伸且不认作新底部。共同终点为既有严格周线bull_confirmed，并报告月线候选到周线确认的时间差。历史标签只作事后分组。",
         "limitations": ["状态门槛为研究参数，尚未校准或冻结。", "月线样本和周线信号高度相关；去重窗口会改变事件数。",
-            "V形与慢底路径存在共振重叠，不能将同时触发的两条路径重复视为独立证据；V1.3.7新增唯一归属研究层；V1.3.8新增候选触发前结构指纹比较。",
+            "V形与慢底路径存在共振重叠，不能将同时触发的两条路径重复视为独立证据；V1.3.7新增唯一归属研究层；V1.3.8新增候选触发前结构指纹比较；V1.3.9新增V形候选前置熊市/牛市背景归类审计。",
             "多头延续不是底部路径，不参与底部确认链接。", "候选/确认状态不等于真实底部或未来上涨概率。",
             "研究模块不连接策略A、正式六阶段、仓位阈值或cron。"]
     }
