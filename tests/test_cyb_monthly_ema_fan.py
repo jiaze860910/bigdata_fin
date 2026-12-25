@@ -611,7 +611,7 @@ class VShapeBackgroundAuditTests(unittest.TestCase):
             day = date(2021 + i // 12, i % 12 + 1, 28).isoformat()
             features.append({"date": day, "state": "bull_fan_contraction",
                 "bear_order": False, "bull_order": i < 12,
-                "ema_negative_slope_count": 0, "price_vs_ema50_pct": 8,
+                "ema_negative_slope_count": 0, "ema_positive_slope_count": 5, "price_vs_ema50_pct": None,
                 "ema50_slope_3m_pct": 2})
             states.append({"date": day, "paths": {"v_shape_recovery": {
                 "candidate_start_date": day if i == 12 else None}}})
