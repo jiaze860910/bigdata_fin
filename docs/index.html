@@ -974,6 +974,15 @@ fetch('data/major_cycle_research.json').then(r=>{if(!r.ok)throw new Error('研�
  const tmOosCohorts=tmOosKeys.map(k=>{const v=tm.chronological_oos?.feature_cohorts?.[k]||{};return '<div class="kv"><span>'+k.replace('_above_prior_median','｜高于历史中位').replace('_not_above_prior_median','｜不高于历史中位')+'<br><small class="muted">事件 '+(v.events??0)+'｜52周完整 '+(v.complete_52w??0)+'｜正收益 '+(v.positive_return_events??0)+'</small></span><b>中位收益 '+(v.median_return_52w_pct??'—')+'%<br><small class="muted">MAE '+(v.median_mae_52w_pct??'—')+'%</small></b></div>';}).join('');
  if(exitEl){exitEl.innerHTML+='<h4>V1.5.0｜中期趋势成熟度 × 短期动量背离</h4><div class="muted">版本 '+(tm.version||'—')+'｜事件 '+(tm.event_count??'—')+'｜52周完整 '+(tm.completed_52w_event_count??'—')+'｜待满期 '+(tm.pending_52w_event_count??'—')+'。周线特征在确认日冻结；秩相关为描述性统计，非预测概率。</div><h4>关键事件对照</h4>'+['2020-11-13','2021-01-08','2021-05-28','2021-11-12'].map(tmCaseRow).join('')+'<h4>全样本特征秩相关（仅描述）</h4>'+tmAssoc+'<h4>扩展窗口时间顺序比较（只使用已成熟历史事件）</h4>'+tmOosCohorts+'<h4>整周期分组描述</h4>'+tmCycles+'<div class="advice-note">时间顺序OOS事件 '+(tm.chronological_oos?.scored_event_count??'—')+'；只使用确认日前已成熟的历史52周结果作比较线。2020/2021案例同属一个大周期，不能当作独立跨周期验证。本研究不拟合分类器、不输出实时买卖规则、不改变策略A、正式六阶段、仓位阈值或cron。</div>';}
 
+
+ const td=report.trend_momentum_divergence_audit||{};
+ const tdChron=td.chronological_oos||{};
+ const tdDedup=td.dedup_sensitivity||{};
+ const tdCycle=td.chronological_leave_one_cycle_out||{};
+ const tdDedupRows=['13','26','39'].map(k=>{const x=tdDedup[k]||{};const a=x.rule_cohort||{};const b=x.non_rule_cohort||{};return '<div class="kv"><span><b>'+k+'周去重</b><br><small class="muted">规则组保留 '+(x.retained_rule_events??0)+'｜移除近邻 '+(x.removed_as_nearby_duplicates??0)+'<br>对照组事件 '+(b.events??0)+'</small></span><b>规则组正收益 '+(a.positive_return_events??0)+'/'+(a.complete_52w??0)+'<br><small class="muted">中位收益 '+(a.median_return_52w_pct??'—')+'%</small></b></div>';}).join('');
+ const tdCycleRows=Object.entries(tdCycle.held_out_cycle_summary||{}).map(([k,x])=>{const a=x.rule_cohort||{};const b=x.non_rule_cohort||{};return '<div class="kv"><span><b>留出周期 '+k+'</b><br><small class="muted">评分事件 '+(x.events_scored??0)+'｜规则组 '+(a.events??0)+'｜对照组 '+(b.events??0)+'</small></span><b>规则组正收益 '+(a.positive_return_events??0)+'/'+(a.complete_52w??0)+'<br><small class="muted">对照 '+(b.positive_return_events??0)+'/'+(b.complete_52w??0)+'</small></b></div>';}).join('');
+ if(exitEl){exitEl.innerHTML+='<h4>V1.5.1｜MA40趋势改善 × 短期动量降温</h4><div class="muted">规则：MA40四周斜率高于确认日前已成熟历史中位数，同时当前四周收益低于前一段四周收益。时间顺序评分 '+(tdChron.scored_events??0)+' 个事件，规则触发 '+(tdChron.rule_trigger_events??0)+' 个；不搜索最优阈值。</div><h4>去重敏感性（只保留每簇最早事件）</h4>'+tdDedupRows+'<h4>严格时间顺序整周期留出</h4><div class="muted">评分 '+(tdCycle.scored_events??0)+' 个事件，规则触发 '+(tdCycle.rule_trigger_events??0)+' 个。训练组排除整个测试周期，且仅使用测试日期前已成熟52周的其他周期事件。</div>'+tdCycleRows+'<div class="advice-note">未达到最低训练样本数的事件不评分；小样本分组不是准确率、成功率或概率。研究版不接入正式交易规则。</div>';}
+
  const anchorEl=document.getElementById('fanMethod');
  if(anchorEl)anchorEl.textContent+=' 联合验收：'+(g.method||'月线过滤数据待更新')+'；该门槛仅作研究对照，不是正式交易规则。';
 
