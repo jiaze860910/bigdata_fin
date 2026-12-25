@@ -323,15 +323,12 @@ def bottom_candidate_precondition_audit(weekly_bars, monthly_path_states, weekly
 
 
 def bottom_candidate_lifecycle_audit(monthly_path_states, weekly_signals,
-                                      dedup_days=91, expiry_months=(3, 6, 9, 12, 18),
-                                      deterioration_streaks=(2, 3)):
+                                      dedup_days=91, expiry_months=(3, 6, 9, 12, 18)):
     """Research candidate expiry/invalidation using only completed monthly states."""
     if int(dedup_days) < 1:
         raise ValueError("dedup_days must be positive")
     if any(int(x) < 1 for x in expiry_months) or len(set(expiry_months)) != len(expiry_months):
         raise ValueError("expiry months must be unique positive integers")
-    if any(int(x) < 1 for x in deterioration_streaks) or len(set(deterioration_streaks)) != len(deterioration_streaks):
-        raise ValueError("deterioration streaks must be unique positive integers")
 
     months = sorted(list(monthly_path_states or []), key=lambda x: x.get("date", ""))
     month_dates = [date.fromisoformat(x["date"]) for x in months]
@@ -497,7 +494,7 @@ def bottom_candidate_lifecycle_audit(monthly_path_states, weekly_signals,
     return {
         "version": "1.4.3", "research_only": True,
         "dedup_days": int(dedup_days), "expiry_months": list(expiry_months),
-        "deterioration_streaks": list(deterioration_streaks),
+        "deterioration_streaks": [2, 3],
         "event_count": len(events), "events": events,
         "expiry_sensitivity": summary, "candidate_lifecycle": lifecycle,
         "diagnostic_cases": diagnostics,
