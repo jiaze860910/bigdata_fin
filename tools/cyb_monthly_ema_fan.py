@@ -938,7 +938,7 @@ def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cy
         enriched.append({
             "date": row["date"], "close": row["close"], "fan_width_pct": width,
             "ema_positive_slope_count": positive, "ema_negative_slope_count": negative,
-            "ema20_slope_3m_pct": s20, "price_vs_ema50_pct": row.get("price_vs_ema50_pct"),
+            "ema20_slope_3m_pct": s20, "price_vs_ema50_pct": row.get("price_vs_ema50_pct"),\n            "ema50_slope_3m_pct": row.get("ema50_slope_3m_pct"),
             "paths": {
                 "v_shape_recovery": {"status": v_status, "watch": bool(v_watch),
                     "candidate": bool(v_candidate), "candidate_start_date": path_starts["v_shape"], "streak_months": streaks["v_shape"],
