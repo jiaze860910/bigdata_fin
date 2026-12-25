@@ -1,4 +1,4 @@
-name: ChiNext cycle monitor validation
+name: 创业板周期检查与V1.6.0顶部熊市研究验收
 on:
   push:
     paths:
