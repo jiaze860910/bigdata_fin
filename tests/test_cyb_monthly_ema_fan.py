@@ -1,7 +1,7 @@
 import unittest
 from datetime import date
 
-from cyb_monthly_ema_fan import monthly_closes, monthly_ema_fan_audit, monthly_ema_fan_states, monthly_fan_weekly_gate_audit, monthly_fan_three_path_audit, monthly_fan_three_path_stress_audit, monthly_fan_path_attribution_audit
+from cyb_monthly_ema_fan import monthly_closes, monthly_ema_fan_audit, monthly_ema_fan_states, monthly_fan_weekly_gate_audit, monthly_fan_three_path_audit, monthly_fan_three_path_stress_audit, monthly_fan_path_attribution_audit, monthly_fan_path_structure_differential_audit
 
 
 class MonthlyEmaFanTests(unittest.TestCase):
@@ -512,6 +512,70 @@ class MonthlyEmaFanTests(unittest.TestCase):
         self.assertEqual(audit["event_count"], 1)
         self.assertEqual(audit["events"][0]["start_date"], "2013-01-31")
         self.assertEqual(audit["raw_path_activation_matrix"]["v_only_months"], 1)
+
+
+    def test_structure_differential_uses_only_pre_trigger_months(self):
+        features = []
+        enriched = []
+        for i in range(18):
+            day = f"2020-{i+1:02d}-28" if i < 12 else f"2021-{i-11:02d}-28"
+            features.append({
+                "date": day, "state": "bear_fan_divergence" if i < 8 else "bear_fan_contraction",
+                "bear_order": i < 8, "bull_order": False,
+                "fan_width_pct": 10.0 - i * 0.2,
+                "fan_width_vs_6m_high_pct": -20.0,
+                "fan_contraction_streak_months": i,
+                "fan_expansion_streak_months": 0,
+                "fan_width_change_3m_pct_point": -1.0,
+                "fan_convergence_1m_pct": -30.0,
+                "ema_positive_slope_count": i,
+                "ema_negative_slope_count": 7-i,
+                "ema_slopes_3m_pct": {"3": 1.0, "5": 0.5, "8": 0.2, "10": 0.1, "20": 0.05},
+                "ema50_slope_3m_pct": -1.0,
+                "price_vs_ema50_pct": -10.0,
+            })
+            paths = {
+                "v_shape_recovery": {"status": "candidate" if i == 12 else "inactive",
+                                     "candidate_start_date": day if i == 12 else None},
+                "slow_base_formation": {"status": "candidate" if i == 12 else "inactive",
+                                        "candidate_start_date": day if i == 12 else None},
+            }
+            enriched.append({"date": day, "paths": paths})
+        full = monthly_fan_path_structure_differential_audit(features, enriched, analysis_start="2020-01-01")
+        prefix = monthly_fan_path_structure_differential_audit(features[:13], enriched[:13], analysis_start="2020-01-01")
+        self.assertEqual(full["candidate_onsets"], prefix["candidate_onsets"])
+        self.assertEqual(full["candidate_onset_counts"]["same_month_overlap"], 1)
+        onset = full["candidate_onsets"]["v_shape_recovery"][0]
+        self.assertEqual(onset["prior_6m_bear_expansion_months"], 0)
+        self.assertEqual(onset["prior_12m_bear_expansion_months"], 8)
+        self.assertEqual(full["groups"]["same_month_overlap"]["n"], 1)
+        self.assertTrue(full["research_only"])
+
+    def test_structure_differential_keeps_v_and_slow_exclusive_onsets_separate(self):
+        features = []
+        enriched = []
+        for i, day in enumerate(("2019-01-31", "2019-02-28", "2019-03-29", "2019-04-30")):
+            features.append({
+                "date": day, "state": "mixed_or_transition", "bear_order": False, "bull_order": False,
+                "fan_width_pct": 2.0 + i, "fan_width_vs_6m_high_pct": -5.0,
+                "fan_contraction_streak_months": 0, "fan_expansion_streak_months": 2,
+                "fan_width_change_3m_pct_point": 0.5, "fan_convergence_1m_pct": 2.0,
+                "ema_positive_slope_count": 5, "ema_negative_slope_count": 2,
+                "ema_slopes_3m_pct": {"3": 1.2, "5": 1.0, "8": 0.8, "10": 0.6, "20": 0.4},
+                "ema50_slope_3m_pct": -0.5, "price_vs_ema50_pct": -3.0,
+            })
+            v_start = day if i == 1 else None
+            slow_start = day if i == 3 else None
+            enriched.append({"date": day, "paths": {
+                "v_shape_recovery": {"candidate_start_date": v_start},
+                "slow_base_formation": {"candidate_start_date": slow_start},
+            }})
+        audit = monthly_fan_path_structure_differential_audit(features, enriched, analysis_start="2019-01-01")
+        self.assertEqual(audit["candidate_onset_counts"]["v_only_onsets"], 1)
+        self.assertEqual(audit["candidate_onset_counts"]["slow_only_onsets"], 1)
+        self.assertEqual(audit["candidate_onset_counts"]["same_month_overlap"], 0)
+        self.assertEqual(audit["groups"]["v_shape_exclusive"]["n"], 1)
+        self.assertEqual(audit["groups"]["slow_base_exclusive"]["n"], 1)
 
 
 if __name__ == "__main__":
