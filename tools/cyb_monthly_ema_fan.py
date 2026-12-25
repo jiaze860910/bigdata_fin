@@ -1016,7 +1016,7 @@ def monthly_fan_three_path_stress_audit(monthly_states, weekly_confirmations, we
 
 
 
-def monthly_fan_path_attribution_audit(monthly_path_states, weekly_confirmations=None):
+def monthly_fan_path_attribution_audit(monthly_path_states, weekly_confirmations=None, analysis_start="2013-01-01"):
     """Causal, mutually exclusive attribution of bottom-path episodes (research-only).
 
     Raw path statuses remain untouched. A month is labelled from that month's
@@ -1058,10 +1058,13 @@ def monthly_fan_path_attribution_audit(monthly_path_states, weekly_confirmations
             "raw_continuation_status": cont_status,
         })
 
+    # Earlier rows warm up EMA calculations but are excluded from the research event window.
+    included_months = [x for x in monthly if not analysis_start or x["date"] >= analysis_start]
+
     # Build one event for each contiguous union of bottom-path activations.
     events = []
     active = None
-    for month in monthly:
+    for month in included_months:
         bottom_active = month["v_active"] or month["slow_active"]
         if bottom_active:
             if active is None:
@@ -1160,16 +1163,17 @@ def monthly_fan_path_attribution_audit(monthly_path_states, weekly_confirmations
     return {
         "version": "1.3.7",
         "research_only": True,
+        "analysis_start": analysis_start,
         "monthly_attribution": monthly,
         "events": events,
         "event_count": len(events),
         "attribution_counts": counts,
         "dedup_sensitivity": dedup_sensitivity,
         "raw_path_activation_matrix": {
-            "v_only_months": sum(x["v_active"] and not x["slow_active"] for x in monthly),
-            "slow_only_months": sum(x["slow_active"] and not x["v_active"] for x in monthly),
-            "simultaneous_v_slow_months": sum(x["v_active"] and x["slow_active"] for x in monthly),
-            "continuation_context_months": sum(x["continuation_context"] for x in monthly),
+            "v_only_months": sum(x["v_active"] and not x["slow_active"] for x in included_months),
+            "slow_only_months": sum(x["slow_active"] and not x["v_active"] for x in included_months),
+            "simultaneous_v_slow_months": sum(x["v_active"] and x["slow_active"] for x in included_months),
+            "continuation_context_months": sum(x["continuation_context"] for x in included_months),
         },
         "method": "保留原始路径激活；每个完整月仅按当月及此前数据归属。V形与慢底同月激活才归为混合；单一路径激活归为独占；同一事件内先后切换但从未同月重叠则归为未分类，避免强行归属。多头延续只作背景。事件按底部路径激活并集连续区间合并，周线严格确认只链接一次。",
         "limitations": [
@@ -1376,7 +1380,7 @@ def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cy
     joint_stress = monthly_fan_three_path_stress_audit(
         enriched, weekly_confirmations, weekly_signals,
         as_of_date=(daily_rows[-1][0].isoformat() if daily_rows else None))
-    path_attribution = monthly_fan_path_attribution_audit(enriched, weekly_confirmations)
+    path_attribution = monthly_fan_path_attribution_audit(enriched, weekly_confirmations, analysis_start="2013-01-01")
     return {
         "version": "1.3.7", "research_only": True,
         "latest_completed_month": latest["date"] if latest else None,
