@@ -570,8 +570,10 @@ def bottom_candidate_exit_classification_audit(monthly_path_states, horizons=(3,
             ema20 = (row.get("ema") or {}).get("20")
             slope = row.get("ema20_slope_3m_pct")
             close = row.get("close")
-            positive_structure = (ema20 is not None and slope is not None
-                and float(slope) > 0 and close is not None and float(close) > float(ema20))
+            positive_slope_count = int(row.get("ema_positive_slope_count") or 0)
+            positive_structure = (slope is not None and float(slope) > 0
+                and ((ema20 is not None and close is not None and float(close) > float(ema20))
+                     or positive_slope_count >= 5))
             if continuation in ("candidate", "confirmed") or positive_structure:
                 progression_date = row["date"]
                 break
@@ -607,7 +609,7 @@ def bottom_candidate_exit_classification_audit(monthly_path_states, horizons=(3,
     return {"version": "1.4.4", "research_only": True, "analysis_start": analysis_start,
         "classification_window_months": int(classification_window_months),
         "candidate_exit_count": len(results), "classification_counts": counts, "events": results,
-        "method": "按每条路径最后一个candidate/confirmed完整月确定退出点；只观察退出前后至多12个月的局部窗口，防止多年后的行情反转污染退出原因。趋势推进证据为多头延续candidate/confirmed，或价格站上EMA20且EMA20三月斜率转正；结构破坏要求连续两个月EMA负斜率数≥5、EMA20三月斜率<0且价格低于EMA50。两类证据同窗出现归为冲突；无证据则中性未决。仅统计2013-01-01之后启动的候选。",
+        "method": "按每条路径最后一个candidate/confirmed完整月确定退出点；只观察退出前后至多12个月的局部窗口，防止多年后的行情反转污染退出原因。趋势推进证据为多头延续candidate/confirmed，或EMA20三月斜率转正且至少5条快线EMA斜率转正；结构破坏要求连续两个月EMA负斜率数≥5、EMA20三月斜率<0且价格低于EMA50。两类证据同窗出现归为冲突；无证据则中性未决。仅统计2013-01-01之后启动的候选。",
         "limitations": ["退出分类为研究版回溯审计，不是退出当时即可获得的实时判断。",
             "多头延续状态与价格/均线结构证据并非独立证据，不能重复计权。",
             "12个月局部观察窗和结构门槛尚未样本外校准，不冻结为正式规则。",
