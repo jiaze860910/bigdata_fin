@@ -34,9 +34,43 @@ def _dedup(rows, window):
     return kept
 
 
+def _dedup_audit(rows):
+    result={}
+    for window in (3,6,12):
+        selected=_dedup(rows,window)
+        result[str(window)]={"window_months":window,"retained_events":len(selected),
+            "removed_nearby_events":len(rows)-len(selected),
+            "retained_dates":[x["date"] for x in selected],
+            "forward_3m":_summary(selected,3),"forward_6m":_summary(selected,6),
+            "forward_12m":_summary(selected,12)}
+    return result
+
+
+def _attach_outcomes(rows, closes):
+    for event in rows:
+        i=event["month_index"]
+        event["forward_outcomes"]={str(h):_forward(closes,i,h) for h in (3,6,12)}
+        event["feature_cutoff"]=event["date"]
+
+
+def _cycle_groups(rows, labels):
+    grouped={}
+    for event in rows:
+        matches=[x for x in labels if x.get("cycle_type")=="major_bull_candidate"
+                 and x.get("start_trough_date") and x.get("peak_date")
+                 and x["start_trough_date"]<=event["date"]<=x["peak_date"]]
+        matches.sort(key=lambda x:x["start_trough_date"])
+        anchor=matches[0]["start_trough_date"] if matches else None
+        event["cycle_anchor_retrospective_group_only"]=anchor
+        grouped.setdefault(anchor or "unassigned_or_after_peak",[]).append(event)
+    return {k:{"events":len(v),"forward_3m":_summary(v,3),
+        "forward_6m":_summary(v,6),"forward_12m":_summary(v,12),
+        "dates":[x["date"] for x in v]} for k,v in sorted(grouped.items())}
+
+
 def midcycle_reacceleration_audit(monthly_fan_states, monthly_path_states,
                                   historical_cycle_labels=None, analysis_start="2013-01-01"):
-    """固定结构定义：既有多头结构+至少两个月收敛后，完整月线重新扩张。"""
+    """分别审计首次扇宽回升与真正进入月线bull_fan_divergence的持续再扩张。"""
     fan=sorted(monthly_fan_states or [],key=lambda x:x["date"])
     paths=sorted(monthly_path_states or [],key=lambda x:x["date"])
     path_by_date={x["date"]:x for x in paths}
@@ -44,9 +78,7 @@ def midcycle_reacceleration_audit(monthly_fan_states, monthly_path_states,
     for i,m in enumerate(fan):
         p=path_by_date.get(m["date"])
         if not p or i<6 or m["date"]<analysis_start: continue
-        prior=m["date"]
         previous=fan[i-1]
-        previous_path=path_by_date.get(previous["date"],{})
         lookback=fan[max(0,i-6):i]
         established=sum(bool(x.get("bull_order")) and
             (path_by_date.get(x["date"],{}).get("ema20_slope_3m_pct") or 0)>0 and
@@ -62,61 +94,46 @@ def midcycle_reacceleration_audit(monthly_fan_states, monthly_path_states,
         ema50_slope=p.get("ema50_slope_3m_pct")
         price50=p.get("price_vs_ema50_pct")
         prior_contraction=int(previous.get("fan_contraction_streak_months") or 0)
-        # A mid-cycle restart must follow an established bull fan contraction,
-        # then show fresh expansion while the long context remains bullish.
-        trigger=bool(
-            previous.get("bull_order") and prior_contraction>=2 and
-            established>=3 and m.get("bull_order") and
-            close is not None and ema20 is not None and close>ema20 and
+        structural_restart=bool(
+            previous.get("bull_order") and prior_contraction>=2 and established>=3 and
+            m.get("bull_order") and close is not None and ema20 is not None and close>ema20 and
             ema20_slope is not None and ema20_slope>0 and
             ema50_slope is not None and ema50_slope>0 and
             m.get("fan_width_pct") is not None and previous.get("fan_width_pct") is not None and
-            m["fan_width_pct"]>previous["fan_width_pct"] and not bottom_active
-        )
+            m["fan_width_pct"]>previous["fan_width_pct"] and not bottom_active)
+        strict_reexpansion=bool(structural_restart and
+            p.get("monthly_state")=="bull_fan_divergence" and
+            int(m.get("fan_expansion_streak_months") or 0)>=2)
         rows.append({"date":m["date"],"month_index":i,"close":close,
-            "trigger":trigger,"prior_contraction_streak_months":prior_contraction,
+            "early_restart_trigger":structural_restart,
+            "confirmed_reexpansion_trigger":strict_reexpansion,
+            "prior_contraction_streak_months":prior_contraction,
             "prior_6m_established_bull_months":established,
             "fan_width_pct":m.get("fan_width_pct"),
             "prior_fan_width_pct":previous.get("fan_width_pct"),
+            "fan_expansion_streak_months":int(m.get("fan_expansion_streak_months") or 0),
             "ema20_slope_3m_pct":ema20_slope,"ema50_slope_3m_pct":ema50_slope,
             "price_vs_ema50_pct":price50,
             "overextended_above_ema50_gt30pct":price50 is not None and price50>30,
             "monthly_bull_continuation_status":(p.get("paths") or {}).get("bull_continuation",{}).get("status"),
-            "bottom_path_active":bottom_active,
-            "monthly_state":p.get("monthly_state")})
-    triggers=[x for x in rows if x["trigger"]]
+            "bottom_path_active":bottom_active,"monthly_state":p.get("monthly_state")})
+    early=[x for x in rows if x["early_restart_trigger"]]
+    strict=[x for x in rows if x["confirmed_reexpansion_trigger"]]
     closes=[float(x["close"]) for x in fan]
-    for event in triggers:
-        i=event["month_index"]
-        event["forward_outcomes"]={str(h):_forward(closes,i,h) for h in (3,6,12)}
-        event["feature_cutoff"]=event["date"]
+    _attach_outcomes(early,closes)
+    _attach_outcomes(strict,closes)
     labels=(historical_cycle_labels or {}).get("cycles",[])
-    for event in triggers:
-        matches=[x for x in labels if x.get("cycle_type")=="major_bull_candidate"
-                 and x.get("start_trough_date") and x.get("peak_date")
-                 and x["start_trough_date"]<=event["date"]<=x["peak_date"]]
-        matches.sort(key=lambda x:x["start_trough_date"])
-        event["cycle_anchor_retrospective_group_only"]=matches[0]["start_trough_date"] if matches else None
-    dedup={}
-    for window in (3,6,12):
-        selected=_dedup(triggers,window)
-        dedup[str(window)]={"window_months":window,"retained_events":len(selected),
-            "removed_nearby_events":len(triggers)-len(selected),
-            "retained_dates":[x["date"] for x in selected],
-            "forward_3m":_summary(selected,3),"forward_6m":_summary(selected,6),
-            "forward_12m":_summary(selected,12)}
-    grouped={}
-    for x in triggers:
-        key=x.get("cycle_anchor_retrospective_group_only") or "unassigned_or_after_peak"
-        grouped.setdefault(key,[]).append(x)
-    cycle_summary={k:{"events":len(v),"forward_3m":_summary(v,3),
-        "forward_6m":_summary(v,6),"forward_12m":_summary(v,12),
-        "dates":[x["date"] for x in v]} for k,v in sorted(grouped.items())}
-    return {"version":"1.5.3","path_definition":
-        "确认日前已完成月线：此前6个月至少3个月处于多头排列且EMA20/EMA50三月斜率为正；前一个月多头排列且扇收敛连续至少2个月；当前月多头排列、收盘高于EMA20、EMA20/EMA50三月斜率均为正、扇宽较前月扩大；当前月V形/慢底候选未激活。价格高于EMA50超过30%不直接否决，但单独标记过度延伸。",
-        "signal_months":len(triggers),"candidate_events":triggers,
-        "dedup_sensitivity":dedup,"retrospective_cycle_group_audit":cycle_summary,
+    early_groups=_cycle_groups(early,labels)
+    strict_groups=_cycle_groups(strict,labels)
+    return {"version":"1.5.3",
+        "path_definition":{
+            "early_restart":"此前6个月至少3个月处于多头排列且EMA20/EMA50三月斜率为正；前一个月多头排列且扇收敛连续至少2个月；当前月多头排列、收盘高于EMA20、EMA20/EMA50三月斜率均为正、扇宽较前月扩大；当前月V形/慢底候选未激活。",
+            "confirmed_reexpansion":"满足early_restart全部条件，并且当前月状态已经进入bull_fan_divergence、扇扩张连续至少2个月。该口径要求真正的多月扇扩张，不把第一个月的微弱反弹当成再启动。"},
         "monthly_state_observations":len(rows),
+        "early_restart":{"signal_months":len(early),"candidate_events":early,
+            "dedup_sensitivity":_dedup_audit(early),"retrospective_cycle_group_audit":early_groups},
+        "confirmed_reexpansion":{"signal_months":len(strict),"candidate_events":strict,
+            "dedup_sensitivity":_dedup_audit(strict),"retrospective_cycle_group_audit":strict_groups},
         "causal_features_only":True,"future_data_used_for_outcomes_only":True,
         "limitations":["事件以完整自然月收盘确认，信号可能晚于月内周线变化；不代表周线即时触发。",
             "前瞻MAE/MFE只用月末收盘，不含月内盘中极值，不能与周线/日线MAE直接比较。",
