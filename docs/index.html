@@ -818,7 +818,17 @@ fetch('data/major_cycle_research.json').then(r=>{if(!r.ok)throw new Error('研�
   const sensHtml=sens.map(x=>'<div class="kv"><span>扇宽≤'+x.max_fan_width_pct+'%</span><b>候选 '+x.bull_watch.pass+'/'+x.bull_watch.signals+'｜确认 '+x.bull_confirmed.pass+'/'+x.bull_confirmed.signals+'</b></div>').join('');
   const structural=(g.structural_sensitivity||[]).filter(x=>x.max_fan_width_pct===10&&x.min_6m_compression_pct===30);
   const structuralHtml=structural.map(x=>'<div class="kv"><span>扇宽≤10%｜半年压缩≥30%｜连续收敛≥'+x.min_contraction_streak_months+'月</span><b>有效候选 '+x.major_bull_candidate.pass+'/'+x.major_bull_candidate.signals+'｜熊市反弹 '+x.bear_market_rally.pass+'/'+x.bear_market_rally.signals+'</b></div>').join('');
-  const combined=report.monthly_fan_combined_structure_audit||{};
+  const wf=report.monthly_fan_walk_forward_audit||{};
+ const wfEl=document.getElementById('fanPhaseRows');
+ if(wfEl){
+  const rows=(wf.walk_forward_folds||[]).map(f=>{
+   const c=f.selected_config||{};
+   const passed=(f.test||[]).filter(x=>x.pass).length;
+   return '<div class="kv"><span>'+f.test_year+'｜训练事件 '+f.train_events+'｜测试 '+f.test_events+'｜'+(f.status==='evaluated'?'阈值 '+c.width+'% / 压缩 '+c.compression+'% / EMA正斜率 '+c.positive+'/7':'训练类别不足')+'</span><b>'+(f.status==='evaluated'?'测试通过 '+passed+'/'+f.test_events:'未拟合')+'</b></div>';
+  }).join('');
+  wfEl.innerHTML=(wfEl.innerHTML||'')+'<h4>V1.3.4 扩展窗口样本外验收</h4><div class="muted">原始信号 '+(wf.raw_signal_count??'—')+'；182天去重事件 '+(wf.dedup_182d_event_count??'—')+'；已评估年份 '+(wf.evaluated_fold_count??'—')+'；未评估年份 '+(wf.insufficient_fold_count??'—')+'</div>'+rows;
+ }
+ const combined=report.monthly_fan_combined_structure_audit||{};
  const combinedEl=document.getElementById('fanPhaseRows');
  if(combinedEl){
   const top=(combined.grid||[]).filter(x=>x.max_fan_width_pct===10&&x.min_6m_compression_pct===30);
