@@ -205,11 +205,11 @@ def monthly_ema_fan_audit(daily_rows, historical_cycles=None, as_of_date=None):
 
     latest = states[-1] if states else None
     return {
-        "version": "1.2.6",
+        "version": "1.2.7",
         "method": (
             "日线收盘价聚合为完整自然月最后交易日收盘；EMA3/5/8/10/12/15/20构成主均线扇，"
             "EMA50作长期背景；用扇形排序、3个月EMA10斜率和3个月扇形间距变化识别发散/收敛。"
-            "最后一个自然月若最后数据日早于28日则排除。所有月度状态仅使用该月及以前数据。"
+            "最后一个自然月若最后数据日早于28日则排除。所有月度状态仅使用该月及以前数据；增加收敛幅度/持续时间联合敏感性和信号后扇宽重新扩张审计。"
         ),
         "as_of_date": as_of_date,
         "latest_completed_month": latest["date"] if latest else None,
@@ -288,6 +288,17 @@ def monthly_fan_weekly_gate_audit(daily_rows, lifecycle_audit, historical_cycles
         above_long = month.get("price_vs_ema50_pct") is not None and month["price_vs_ema50_pct"] > 0
         aligned = bool(bull_fan and above_long)
         # Structural descriptors use only the completed monthly observations through signal month.
+        month_index = next((i for i, x in enumerate(months) if x["date"] == month["date"]), None)
+        future_widths = {}
+        for horizon in (1, 2, 3):
+            future = months[month_index + horizon] if month_index is not None and month_index + horizon < len(months) else None
+            future_widths[str(horizon)] = future.get("fan_width_pct") if future else None
+        forward_expansion = {
+            str(h): (
+                round((future_widths[str(h)] / month["fan_width_pct"] - 1) * 100, 2)
+                if future_widths[str(h)] is not None and month["fan_width_pct"] else None
+            ) for h in (1, 2, 3)
+        }
         records.append({
             "signal_state": episode["state"],
             "signal_date": day,
@@ -305,6 +316,11 @@ def monthly_fan_weekly_gate_audit(daily_rows, lifecycle_audit, historical_cycles
             "ema_positive_slope_count": month.get("ema_positive_slope_count"),
             "ema_negative_slope_count": month.get("ema_negative_slope_count"),
             "ema_slopes_3m_pct": month.get("ema_slopes_3m_pct"),
+            "forward_fan_width_pct": future_widths,
+            "forward_fan_expansion_pct": forward_expansion,
+            "forward_expansion_20pct_within_1m": forward_expansion["1"] is not None and forward_expansion["1"] >= 20,
+            "forward_expansion_20pct_within_2m": any(forward_expansion[str(h)] is not None and forward_expansion[str(h)] >= 20 for h in (1, 2)),
+            "forward_expansion_20pct_within_3m": any(forward_expansion[str(h)] is not None and forward_expansion[str(h)] >= 20 for h in (1, 2, 3)),
             "bull_fan_state": bull_fan,
             "above_ema50": above_long,
             "strict_monthly_gate_pass": aligned,
@@ -342,6 +358,53 @@ def monthly_fan_weekly_gate_audit(daily_rows, lifecycle_audit, historical_cycles
                 }
         width_threshold_sensitivity.append(row)
 
+    # Sensitivity combines current absolute fan width, six-month compression depth,
+    # and contemporaneous contraction streak. It is descriptive, not a selected rule.
+    structural_sensitivity = []
+    for max_width in (6, 8, 10, 12, 15, 18):
+        for min_compression in (20, 30, 40):
+            for min_streak in (0, 1, 2):
+                passed = [x for x in records
+                          if x.get("fan_width_pct") is not None
+                          and x["fan_width_pct"] <= max_width
+                          and x.get("fan_width_vs_6m_high_pct") is not None
+                          and x["fan_width_vs_6m_high_pct"] <= -min_compression
+                          and (min_streak == 0 or (x.get("fan_contraction_streak_months") or 0) >= min_streak)]
+                row = {
+                    "max_fan_width_pct": max_width,
+                    "min_6m_compression_pct": min_compression,
+                    "min_contraction_streak_months": min_streak,
+                    "all": {"signals": len(records), "pass": len(passed), "blocked": len(records)-len(passed)},
+                }
+                for phase in ("major_bull_candidate", "bear_market_rally", "unclassified"):
+                    group = [x for x in records if x["retrospective_phase"] == phase]
+                    row[phase] = {
+                        "signals": len(group),
+                        "pass": sum(x in passed for x in group),
+                        "blocked": len(group)-sum(x in passed for x in group),
+                    }
+                for signal_state in ("bull_watch", "bull_confirmed"):
+                    group = [x for x in records if x["signal_state"] == signal_state]
+                    row[signal_state] = {
+                        "signals": len(group),
+                        "pass": sum(x in passed for x in group),
+                        "blocked": len(group)-sum(x in passed for x in group),
+                    }
+                structural_sensitivity.append(row)
+
+    forward_expansion_summary = {}
+    for phase in ("major_bull_candidate", "bear_market_rally", "unclassified"):
+        group = [x for x in records if x["retrospective_phase"] == phase]
+        if group:
+            forward_expansion_summary[phase] = {
+                "signals": len(group),
+                "expansion_20pct_within_1m": sum(x["forward_expansion_20pct_within_1m"] for x in group),
+                "expansion_20pct_within_2m": sum(x["forward_expansion_20pct_within_2m"] for x in group),
+                "expansion_20pct_within_3m": sum(x["forward_expansion_20pct_within_3m"] for x in group),
+                "records": [{"date": x["signal_date"], "width": x["fan_width_pct"],
+                             "forward_expansion_pct": x["forward_fan_expansion_pct"]} for x in group],
+            }
+
     # Explicit anchor cases show the fan context available at their actual causal dates.
     anchors = []
     for day in ("2015-12-31", "2019-03-15", "2019-09-30", "2021-05-28", "2024-10-25", "2024-12-20"):
@@ -350,13 +413,15 @@ def monthly_fan_weekly_gate_audit(daily_rows, lifecycle_audit, historical_cycles
             anchors.append(match)
 
     return {
-        "version": "1.2.6",
+        "version": "1.2.7",
         "method": "把每个因果周线bull_watch/bull_confirmed区间首周，与该日期之前最近一个已完成月线EMA扇状态对齐。严格实验门槛=月线处于bull_fan_contraction/divergence/flat，且月收盘高于EMA50。历史周期标签只用于事后分组，不参与信号生成。",
         "weekly_bull_signal_count": len(records),
         "strict_gate_pass_count": sum(x["strict_monthly_gate_pass"] for x in records),
         "strict_gate_block_or_delay_count": sum(x["gate_would_delay_or_block"] for x in records),
         "cohort_summary": summary,
         "fan_width_threshold_sensitivity": width_threshold_sensitivity,
+        "structural_sensitivity": structural_sensitivity,
+        "forward_expansion_summary": forward_expansion_summary,
         "anchor_cases": anchors,
         "signal_records": records,
         "limitations": [
@@ -365,7 +430,9 @@ def monthly_fan_weekly_gate_audit(daily_rows, lifecycle_audit, historical_cycles
             "过滤未通过表示延迟或暂缓，不等于永久否决；本版尚未定义重新放行规则。",
             "历史阶段标签仅用于事后分组，禁止参与月线状态或周线信号生成。",
             "研究结果不修改策略A、正式六阶段、仓位阈值或cron。",
-            "扇宽收敛月数和斜率广度为描述性特征；扇宽阈值敏感性仅作样本内对照，不得直接选为正式过滤阈值。",
+            "扇宽绝对值、六个月压缩幅度和连续收敛月数的联合敏感性仅作样本内描述，不得直接选为正式过滤阈值。",
+            "信号后的1至3个月扇宽扩张属于事后诊断，只能评价信号质量，绝不参与信号当时的过滤判断。",
+            "连续收敛月数为零并不等于底部失败；有效恢复也可能在扇宽已压缩后开始重新扩张。",
         ],
         "research_only": True,
     }
