@@ -938,6 +938,15 @@ fetch('data/major_cycle_research.json').then(r=>{if(!r.ok)throw new Error('研�
  const crossDedup=Object.entries(crossLayer.dedup_sensitivity||{}).map(([w,v])=>'<div class="kv"><span>'+w+'周去重</span><b>'+v.deduplicated_event_count+'个事件</b></div>').join('');
  if(exitEl){exitEl.innerHTML+='<h4>V1.4.6 周线严格确认 × 月线EMA跨层事件审计</h4><div class="muted">严格周线确认日作为锚点，只读取当时最近完整月线；确认后的收益与MAE仅作事后审计，不回写信号。</div><div class="kv"><span>严格确认事件数</span><b>'+(crossLayer.confirmation_event_count??'—')+'</b></div><div class="kv"><span>确认时有V形/慢底候选</span><b>'+(crossCounts.covered??'—')+'</b></div><div class="kv"><span>确认时无底部候选</span><b>'+(crossCounts.not_covered??'—')+'</b></div><div class="kv"><span>多头延续背景（非底部信号）</span><b>'+(crossCounts.bull_continuation_context??'—')+'</b></div>'+crossDedup+'<h4>2019 / 2021 / 2024重点事件</h4>'+crossCaseRows+'<div class="advice-note">2021-05-28若未匹配到首确认事件，明确保持未验证；跨层匹配不是预测概率，也不自动改变正式规则。</div>';}
 
+
+ const oos=report.cross_layer_chronological_oos_audit||{};
+ const oosChron=oos.chronological_oos||{};
+ const cand=oos.candidate_vs_no_candidate||{};
+ const oosSummary=(x)=>'事件 '+(x?.events??0)+'｜52周完整 '+(x?.complete_52w??0)+'｜正收益 '+(x?.positive_52w_return??0)+'｜MAE≥-20% '+(x?.controlled_mae_20pct??0)+'｜中位收益 '+(x?.median_return_pct??'—')+'%｜中位MAE '+(x?.median_mae_pct??'—')+'%';
+ const oosRows=(oosChron.events||[]).map(x=>'<div class="kv"><span>'+x.confirmation_date+'｜过度延伸分 '+x.overextension_score+'/3｜候选 '+(x.bottom_path_candidate?'是':'否')+'<br><small class="muted">历史成熟训练样本 '+x.prior_matured_training_events+'｜历史中位分 '+x.prior_matured_median_overextension_score+'｜52周收益 '+x.return_52w_pct+'%｜MAE '+x.mae_52w_pct+'%</small></span><b>'+(x.oos_overextension_high?'高于历史中位':'不高于历史中位')+'</b></div>').join('');
+ const scoreRows=Object.entries(oos.overextension_threshold_cohorts||{}).map(([k,v])=>'<div class="kv"><span>过度延伸分≥'+k+'</span><b>'+oosSummary(v)+'</b></div>').join('');
+ if(exitEl){exitEl.innerHTML+='<h4>V1.4.7 时间顺序样本外验证</h4><div class="muted">过度延伸分＝月线EMA扇宽≥12%、EMA20三月斜率≥5%、价格高于EMA50≥20%的命中数。逐个事件只用确认日前已成熟的历史52周结果计算比较中位数。</div><div class="kv"><span>确认事件 / 52周已成熟 / 待满期</span><b>'+(oos.event_count??'—')+' / '+(oos.complete_52w_event_count??'—')+' / '+(oos.pending_52w_event_count??'—')+'</b></div><div class="kv"><span>时间顺序OOS可评分事件</span><b>'+(oosChron.scored_event_count??'—')+'</b></div><h4>月线底部候选 vs 无候选（52周完整样本）</h4><div class="kv"><span>有底部候选</span><b>'+oosSummary(cand.candidate)+'</b></div><div class="kv"><span>无底部候选</span><b>'+oosSummary(cand.no_candidate)+'</b></div><h4>过度延伸分组（事后分组，不是预测概率）</h4>'+scoreRows+'<h4>逐事件扩展窗口OOS记录</h4>'+oosRows+'<div class="advice-note">事件样本小且可能来自同一大周期；本模块不报告准确率/成功率，不优化正式阈值，也不接入策略A和正式六阶段。</div>';}
+
  const anchorEl=document.getElementById('fanMethod');
  if(anchorEl)anchorEl.textContent+=' 联合验收：'+(g.method||'月线过滤数据待更新')+'；该门槛仅作研究对照，不是正式交易规则。';
 
