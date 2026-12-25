@@ -122,3 +122,201 @@ def event_level_recovery_audit(weekly_bars, weekly_signals, weekly_confirmations
             "研究版不修改正式规则。"
         ]
     }
+
+
+def bottom_candidate_precondition_audit(weekly_bars, monthly_path_states, weekly_signals,
+                                        weekly_confirmations=None, historical_cycles=None,
+                                        lookback_months=(6, 12, 18),
+                                        dedup_days=91, horizons=(13, 26, 52)):
+    if any(int(x) < 1 for x in lookback_months) or len(set(lookback_months)) != len(lookback_months):
+        raise ValueError("lookback months must be unique positive integers")
+    if int(dedup_days) < 1:
+        raise ValueError("dedup_days must be positive")
+    if any(int(x) < 1 for x in horizons) or len(set(horizons)) != len(horizons):
+        raise ValueError("horizons must be unique positive week counts")
+
+    bars = sorted(list(weekly_bars or []), key=lambda x: x[0])
+    weekly_index = {d.isoformat(): i for i, (d, _) in enumerate(bars)}
+    months = sorted(list(monthly_path_states or []), key=lambda x: x.get("date", ""))
+    month_dates = [date.fromisoformat(x["date"]) for x in months]
+    cycles = (historical_cycles or {}).get("cycles", [])
+
+    def phase_at(day):
+        matches = [x for x in cycles if x.get("start_trough_date") and x.get("peak_date")
+                   and x["start_trough_date"] <= day <= x["peak_date"]]
+        if not matches:
+            aftermath = [x for x in cycles if x.get("cycle_type") == "bear_market_rally"
+                         and x.get("peak_date") and x["peak_date"] < day
+                         and any(t >= day for t in (x.get("end_trough_dates") or []))]
+            if aftermath:
+                return "bear_market_rally"
+        matches.sort(key=lambda x: (0 if x.get("cycle_type") in
+            ("major_bull_candidate", "bear_market_rally") else 1,
+            -(x.get("threshold_support_count") or 0)))
+        return matches[0].get("cycle_type", "unclassified") if matches else "unclassified"
+
+    def future(i):
+        base = float(bars[i][1])
+        result = {}
+        for h in horizons:
+            j = i + int(h)
+            if j >= len(bars):
+                result[str(h)] = {"status": "pending", "return_pct": None,
+                                  "max_close_drawdown_pct": None}
+            else:
+                closes = [float(x[1]) for x in bars[i+1:j+1]]
+                result[str(h)] = {"status": "complete",
+                    "return_pct": round((float(bars[j][1])/base-1)*100, 2),
+                    "max_close_drawdown_pct": round((min(closes)/base-1)*100, 2) if closes else 0}
+        return result
+
+    signals = sorted([dict(x) for x in (weekly_signals or [])
+                      if x.get("date") in weekly_index], key=lambda x: x["date"])
+    # Cluster adjacent weekly watch/confirmation episodes so repeated snapshots do not
+    # inflate the number of apparent independent observations.
+    clusters, current = [], None
+    for signal in signals:
+        d = date.fromisoformat(signal["date"])
+        if current is None or (d-date.fromisoformat(current["last_date"])).days > dedup_days:
+            if current:
+                clusters.append(current)
+            current = {"first": signal, "last_date": signal["date"], "signals": [signal]}
+        else:
+            current["last_date"] = signal["date"]
+            current["signals"].append(signal)
+    if current:
+        clusters.append(current)
+
+    confirmation_dates = sorted([x.get("date") for x in (weekly_confirmations or [])
+                                  if x.get("date") in weekly_index])
+    events = []
+    for cluster in clusters:
+        first = cluster["first"]
+        day = date.fromisoformat(first["date"])
+        mi = max((i for i, md in enumerate(month_dates) if md <= day), default=None)
+        candidate_dates = {"v_shape_recovery": [], "slow_base_formation": []}
+        if mi is not None:
+            for j in range(mi + 1):
+                row = months[j]
+                for key in candidate_dates:
+                    status = ((row.get("paths") or {}).get(key) or {}).get("status")
+                    if status in ("candidate", "confirmed"):
+                        candidate_dates[key].append(row["date"])
+        gate = {}
+        for lookback in lookback_months:
+            cutoff = day.replace(day=1)
+            # Calendar-month boundary, independent of day count.
+            y, m = cutoff.year, cutoff.month - int(lookback) + 1
+            while m <= 0:
+                y -= 1
+                m += 12
+            start = date(y, m, 1)
+            v_dates = [x for x in candidate_dates["v_shape_recovery"]
+                       if start <= date.fromisoformat(x) <= day]
+            s_dates = [x for x in candidate_dates["slow_base_formation"]
+                       if start <= date.fromisoformat(x) <= day]
+            gate[str(lookback)] = {
+                "pass": bool(v_dates or s_dates),
+                "v_shape_candidate_dates": v_dates,
+                "slow_base_candidate_dates": s_dates,
+                "latest_candidate_date": max(v_dates+s_dates) if v_dates or s_dates else None
+            }
+        i = weekly_index[first["date"]]
+        nearby_conf = [x for x in confirmation_dates if first["date"] <= x <= cluster["last_date"]]
+        if not nearby_conf:
+            nearby_conf = [x for x in confirmation_dates if 0 <=
+                (date.fromisoformat(x)-day).days <= 91]
+        events.append({
+            "date": first["date"], "end_signal_date": cluster["last_date"],
+            "raw_signal_count": len(cluster["signals"]),
+            "signal_state": first.get("state"),
+            "phase": phase_at(first["date"]),
+            "lookback_gate": gate,
+            "linked_strict_confirmation": nearby_conf[0] if nearby_conf else None,
+            "forward_outcomes": future(i)
+        })
+
+    by_window = {}
+    for lookback in lookback_months:
+        passed = [e for e in events if e["lookback_gate"][str(lookback)]["pass"]]
+        rejected = [e for e in events if not e["lookback_gate"][str(lookback)]["pass"]]
+        phase_summary = {}
+        for phase in ("major_bull_candidate", "bear_market_rally", "unclassified"):
+            group = [e for e in events if e["phase"] == phase]
+            if group:
+                phase_summary[phase] = {
+                    "events": len(group),
+                    "gate_pass": sum(e["lookback_gate"][str(lookback)]["pass"] for e in group),
+                    "gate_reject": sum(not e["lookback_gate"][str(lookback)]["pass"] for e in group),
+                    "positive_forward_events": {str(h): sum(
+                        e["forward_outcomes"][str(h)]["status"] == "complete" and
+                        e["forward_outcomes"][str(h)]["return_pct"] > 0 for e in group)
+                        for h in horizons}
+                }
+        years = {}
+        for event in events:
+            year = event["date"][:4]
+            row = years.setdefault(year, {"events": 0, "gate_pass": 0, "gate_reject": 0,
+                                          "phases": {}, "positive_52w": 0, "complete_52w": 0})
+            row["events"] += 1
+            passed_event = event["lookback_gate"][str(lookback)]["pass"]
+            row["gate_pass"] += int(passed_event)
+            row["gate_reject"] += int(not passed_event)
+            row["phases"][event["phase"]] = row["phases"].get(event["phase"], 0) + 1
+            outcome = event["forward_outcomes"].get("52", {})
+            if outcome.get("status") == "complete":
+                row["complete_52w"] += 1
+                row["positive_52w"] += int(outcome["return_pct"] > 0)
+        by_window[str(lookback)] = {
+            "events": len(events), "gate_pass": len(passed), "gate_reject": len(rejected),
+            "phase_summary": phase_summary, "chronological_year_cohorts": years,
+            "events_detail": [{k: e[k] for k in ("date", "phase", "lookback_gate",
+                "linked_strict_confirmation", "forward_outcomes")} for e in events]
+        }
+
+    confirmation_audit = []
+    for day in confirmation_dates:
+        d = date.fromisoformat(day)
+        mi = max((i for i, md in enumerate(month_dates) if md <= d), default=None)
+        row = {"date": day, "phase": phase_at(day), "lookback_gate": {}}
+        for lookback in lookback_months:
+            cutoff = d.replace(day=1)
+            y, m = cutoff.year, cutoff.month-int(lookback)+1
+            while m <= 0:
+                y -= 1
+                m += 12
+            start = date(y, m, 1)
+            found = []
+            if mi is not None:
+                for monthly in months[:mi+1]:
+                    md = date.fromisoformat(monthly["date"])
+                    if start <= md <= d and any(
+                        ((monthly.get("paths") or {}).get(key) or {}).get("status") in ("candidate", "confirmed")
+                        for key in ("v_shape_recovery", "slow_base_formation")):
+                        found.append(monthly["date"])
+            row["lookback_gate"][str(lookback)] = {"pass": bool(found), "candidate_months": found}
+        row["forward_outcomes"] = future(weekly_index[day])
+        confirmation_audit.append(row)
+
+    diagnostics = {}
+    for target in ("2019-09-30", "2021-05-28", "2024-12-20"):
+        found = next((e for e in events if e["date"] == target), None)
+        if found:
+            diagnostics[target] = found
+
+    return {
+        "version": "1.4.2", "research_only": True,
+        "raw_weekly_signal_count": len(signals), "deduplicated_event_count": len(events),
+        "dedup_days": int(dedup_days), "lookback_months": list(lookback_months),
+        "by_lookback": by_window, "strict_confirmation_audit": confirmation_audit,
+        "diagnostic_cases": diagnostics,
+        "method": "每个周线候选/确认事件只使用信号日及以前已经完成的月线EMA路径状态；在6/12/18个自然月窗口内，若V形或慢底路径曾达到candidate/confirmed，则通过底部候选前置门槛。周线信号按91天聚类，每簇以最早信号为代表。按事件发生年份顺序报告滚动留出队列，不在全样本上拟合门槛。严格周线确认另行审计其前置候选覆盖。事后周期标签和未来收益仅用于结果评价。",
+        "limitations": [
+            "年度队列是时间顺序留出审计，不是经过训练/优化的统计模型；候选窗口为预设敏感性参数。",
+            "候选状态本身来自研究路径，不能等同于真实底部或未来牛市概率。",
+            "历史周期标签来自事后重建，仅用于分组，不参与信号生成。",
+            "前瞻收益和最大不利回撤仅使用周收盘价，不包含周内波动、成本与可交易性。",
+            "历史事件数量少且彼此相关，计数不是准确率、成功率或概率。",
+            "本研究不修改正式策略A、六阶段、仓位阈值或cron。"
+        ]
+    }
