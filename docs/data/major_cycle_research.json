@@ -1,6 +1,6 @@
 {
   "model": "创业板完整大周期研究版",
-  "version": "1.4.1",
+  "version": "1.4.2",
   "data_start": "2010-06-01",
   "analysis_start": "2013-01-01",
   "data_end": "2026-12-25",
@@ -139855,6 +139855,3123 @@
       "事后标签与未来结果不参与信号生成。",
       "小样本正收益计数不是准确率、成功率或概率。",
       "研究版不修改正式规则。"
+    ]
+  },
+  "bottom_candidate_precondition_audit": {
+    "version": "1.4.2",
+    "research_only": true,
+    "raw_weekly_signal_count": 17,
+    "deduplicated_event_count": 13,
+    "dedup_days": 91,
+    "lookback_months": [
+      6,
+      12,
+      18
+    ],
+    "by_lookback": {
+      "6": {
+        "events": 13,
+        "gate_pass": 4,
+        "gate_reject": 9,
+        "phase_summary": {
+          "major_bull_candidate": {
+            "events": 8,
+            "gate_pass": 4,
+            "gate_reject": 4,
+            "positive_forward_events": {
+              "13": 6,
+              "26": 6,
+              "52": 6
+            }
+          },
+          "bear_market_rally": {
+            "events": 3,
+            "gate_pass": 0,
+            "gate_reject": 3,
+            "positive_forward_events": {
+              "13": 0,
+              "26": 0,
+              "52": 0
+            }
+          },
+          "unclassified": {
+            "events": 2,
+            "gate_pass": 0,
+            "gate_reject": 2,
+            "positive_forward_events": {
+              "13": 0,
+              "26": 0,
+              "52": 0
+            }
+          }
+        },
+        "chronological_year_cohorts": {
+          "2013": {
+            "events": 1,
+            "gate_pass": 0,
+            "gate_reject": 1,
+            "phases": {
+              "major_bull_candidate": 1
+            },
+            "positive_52w": 1,
+            "complete_52w": 1
+          },
+          "2014": {
+            "events": 2,
+            "gate_pass": 1,
+            "gate_reject": 1,
+            "phases": {
+              "major_bull_candidate": 2
+            },
+            "positive_52w": 2,
+            "complete_52w": 2
+          },
+          "2015": {
+            "events": 1,
+            "gate_pass": 0,
+            "gate_reject": 1,
+            "phases": {
+              "bear_market_rally": 1
+            },
+            "positive_52w": 0,
+            "complete_52w": 1
+          },
+          "2016": {
+            "events": 1,
+            "gate_pass": 0,
+            "gate_reject": 1,
+            "phases": {
+              "bear_market_rally": 1
+            },
+            "positive_52w": 0,
+            "complete_52w": 1
+          },
+          "2018": {
+            "events": 1,
+            "gate_pass": 0,
+            "gate_reject": 1,
+            "phases": {
+              "bear_market_rally": 1
+            },
+            "positive_52w": 0,
+            "complete_52w": 1
+          },
+          "2019": {
+            "events": 1,
+            "gate_pass": 1,
+            "gate_reject": 0,
+            "phases": {
+              "major_bull_candidate": 1
+            },
+            "positive_52w": 1,
+            "complete_52w": 1
+          },
+          "2021": {
+            "events": 2,
+            "gate_pass": 0,
+            "gate_reject": 2,
+            "phases": {
+              "major_bull_candidate": 1,
+              "unclassified": 1
+            },
+            "positive_52w": 0,
+            "complete_52w": 2
+          },
+          "2023": {
+            "events": 1,
+            "gate_pass": 0,
+            "gate_reject": 1,
+            "phases": {
+              "unclassified": 1
+            },
+            "positive_52w": 0,
+            "complete_52w": 1
+          },
+          "2024": {
+            "events": 1,
+            "gate_pass": 1,
+            "gate_reject": 0,
+            "phases": {
+              "major_bull_candidate": 1
+            },
+            "positive_52w": 1,
+            "complete_52w": 1
+          },
+          "2025": {
+            "events": 1,
+            "gate_pass": 1,
+            "gate_reject": 0,
+            "phases": {
+              "major_bull_candidate": 1
+            },
+            "positive_52w": 1,
+            "complete_52w": 1
+          },
+          "2026": {
+            "events": 1,
+            "gate_pass": 0,
+            "gate_reject": 1,
+            "phases": {
+              "major_bull_candidate": 1
+            },
+            "positive_52w": 0,
+            "complete_52w": 0
+          }
+        },
+        "events_detail": [
+          {
+            "date": "2013-02-01",
+            "phase": "major_bull_candidate",
+            "lookback_gate": {
+              "6": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "12": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "18": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              }
+            },
+            "linked_strict_confirmation": "2013-03-22",
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": 26.32,
+                "max_close_drawdown_pct": 5.2
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": 49.87,
+                "max_close_drawdown_pct": 5.2
+              },
+              "52": {
+                "status": "complete",
+                "return_pct": 95.9,
+                "max_close_drawdown_pct": 5.2
+              }
+            }
+          },
+          {
+            "date": "2014-01-10",
+            "phase": "major_bull_candidate",
+            "lookback_gate": {
+              "6": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "12": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2013-02-28",
+                  "2013-03-29",
+                  "2013-04-26"
+                ],
+                "slow_base_candidate_dates": [
+                  "2013-02-28",
+                  "2013-03-29",
+                  "2013-04-26"
+                ],
+                "latest_candidate_date": "2013-04-26"
+              },
+              "18": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2013-02-28",
+                  "2013-03-29",
+                  "2013-04-26"
+                ],
+                "slow_base_candidate_dates": [
+                  "2013-02-28",
+                  "2013-03-29",
+                  "2013-04-26"
+                ],
+                "latest_candidate_date": "2013-04-26"
+              }
+            },
+            "linked_strict_confirmation": "2014-01-10",
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": 0.78,
+                "max_close_drawdown_pct": -1.68
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": 0.45,
+                "max_close_drawdown_pct": -9.37
+              },
+              "52": {
+                "status": "complete",
+                "return_pct": 14.77,
+                "max_close_drawdown_pct": -9.37
+              }
+            }
+          },
+          {
+            "date": "2014-09-05",
+            "phase": "major_bull_candidate",
+            "lookback_gate": {
+              "6": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2014-05-30",
+                  "2014-06-30",
+                  "2014-07-31"
+                ],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": "2014-07-31"
+              },
+              "12": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2014-05-30",
+                  "2014-06-30",
+                  "2014-07-31"
+                ],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": "2014-07-31"
+              },
+              "18": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2013-04-26",
+                  "2014-05-30",
+                  "2014-06-30",
+                  "2014-07-31"
+                ],
+                "slow_base_candidate_dates": [
+                  "2013-04-26"
+                ],
+                "latest_candidate_date": "2014-07-31"
+              }
+            },
+            "linked_strict_confirmation": "2014-10-17",
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": 6.18,
+                "max_close_drawdown_pct": -3.26
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": 30.98,
+                "max_close_drawdown_pct": -3.26
+              },
+              "52": {
+                "status": "complete",
+                "return_pct": 24.51,
+                "max_close_drawdown_pct": -3.26
+              }
+            }
+          },
+          {
+            "date": "2015-12-31",
+            "phase": "bear_market_rally",
+            "lookback_gate": {
+              "6": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "12": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "18": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2014-07-31"
+                ],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": "2014-07-31"
+              }
+            },
+            "linked_strict_confirmation": null,
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": -17.84,
+                "max_close_drawdown_pct": -29.73
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": -17.5,
+                "max_close_drawdown_pct": -29.73
+              },
+              "52": {
+                "status": "complete",
+                "return_pct": -30.0,
+                "max_close_drawdown_pct": -30.0
+              }
+            }
+          },
+          {
+            "date": "2016-07-08",
+            "phase": "bear_market_rally",
+            "lookback_gate": {
+              "6": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "12": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "18": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              }
+            },
+            "linked_strict_confirmation": null,
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": -2.0,
+                "max_close_drawdown_pct": -5.8
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": -15.14,
+                "max_close_drawdown_pct": -15.14
+              },
+              "52": {
+                "status": "complete",
+                "return_pct": -22.04,
+                "max_close_drawdown_pct": -22.04
+              }
+            }
+          },
+          {
+            "date": "2018-05-04",
+            "phase": "bear_market_rally",
+            "lookback_gate": {
+              "6": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "12": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "18": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              }
+            },
+            "linked_strict_confirmation": null,
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": -18.36,
+                "max_close_drawdown_pct": -18.36
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": -27.11,
+                "max_close_drawdown_pct": -31.13
+              },
+              "52": {
+                "status": "complete",
+                "return_pct": -18.52,
+                "max_close_drawdown_pct": -31.39
+              }
+            }
+          },
+          {
+            "date": "2019-09-30",
+            "phase": "major_bull_candidate",
+            "lookback_gate": {
+              "6": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2019-04-30",
+                  "2019-09-30"
+                ],
+                "slow_base_candidate_dates": [
+                  "2019-04-30",
+                  "2019-05-31",
+                  "2019-09-30"
+                ],
+                "latest_candidate_date": "2019-09-30"
+              },
+              "12": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2019-04-30",
+                  "2019-09-30"
+                ],
+                "slow_base_candidate_dates": [
+                  "2019-04-30",
+                  "2019-05-31",
+                  "2019-09-30"
+                ],
+                "latest_candidate_date": "2019-09-30"
+              },
+              "18": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2019-04-30",
+                  "2019-09-30"
+                ],
+                "slow_base_candidate_dates": [
+                  "2019-04-30",
+                  "2019-05-31",
+                  "2019-09-30"
+                ],
+                "latest_candidate_date": "2019-09-30"
+              }
+            },
+            "linked_strict_confirmation": "2019-09-30",
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": 12.81,
+                "max_close_drawdown_pct": 1.3
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": 19.81,
+                "max_close_drawdown_pct": 1.3
+              },
+              "52": {
+                "status": "complete",
+                "return_pct": 64.23,
+                "max_close_drawdown_pct": 1.3
+              }
+            }
+          },
+          {
+            "date": "2021-05-28",
+            "phase": "major_bull_candidate",
+            "lookback_gate": {
+              "6": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "12": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "18": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2019-12-31",
+                  "2020-01-23"
+                ],
+                "slow_base_candidate_dates": [
+                  "2019-12-31",
+                  "2020-01-23"
+                ],
+                "latest_candidate_date": "2020-01-23"
+              }
+            },
+            "linked_strict_confirmation": "2021-05-28",
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": 0.77,
+                "max_close_drawdown_pct": -1.22
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": 7.32,
+                "max_close_drawdown_pct": -4.03
+              },
+              "52": {
+                "status": "complete",
+                "return_pct": -23.95,
+                "max_close_drawdown_pct": -30.55
+              }
+            }
+          },
+          {
+            "date": "2021-11-12",
+            "phase": "unclassified",
+            "lookback_gate": {
+              "6": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "12": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "18": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              }
+            },
+            "linked_strict_confirmation": "2021-11-12",
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": -17.59,
+                "max_close_drawdown_pct": -19.93
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": -29.53,
+                "max_close_drawdown_pct": -34.55
+              },
+              "52": {
+                "status": "complete",
+                "return_pct": -32.67,
+                "max_close_drawdown_pct": -34.55
+              }
+            }
+          },
+          {
+            "date": "2023-03-03",
+            "phase": "unclassified",
+            "lookback_gate": {
+              "6": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "12": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "18": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              }
+            },
+            "linked_strict_confirmation": null,
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": -7.81,
+                "max_close_drawdown_pct": -7.97
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": -13.3,
+                "max_close_drawdown_pct": -15.77
+              },
+              "52": {
+                "status": "complete",
+                "return_pct": -22.22,
+                "max_close_drawdown_pct": -36.0
+              }
+            }
+          },
+          {
+            "date": "2024-12-20",
+            "phase": "major_bull_candidate",
+            "lookback_gate": {
+              "6": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2024-11-29"
+                ],
+                "slow_base_candidate_dates": [
+                  "2024-11-29"
+                ],
+                "latest_candidate_date": "2024-11-29"
+              },
+              "12": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2024-11-29"
+                ],
+                "slow_base_candidate_dates": [
+                  "2024-11-29"
+                ],
+                "latest_candidate_date": "2024-11-29"
+              },
+              "18": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2024-11-29"
+                ],
+                "slow_base_candidate_dates": [
+                  "2024-11-29"
+                ],
+                "latest_candidate_date": "2024-11-29"
+              }
+            },
+            "linked_strict_confirmation": "2024-12-20",
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": -2.6,
+                "max_close_drawdown_pct": -10.61
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": -9.04,
+                "max_close_drawdown_pct": -13.38
+              },
+              "52": {
+                "status": "complete",
+                "return_pct": 41.3,
+                "max_close_drawdown_pct": -13.38
+              }
+            }
+          },
+          {
+            "date": "2025-08-08",
+            "phase": "major_bull_candidate",
+            "lookback_gate": {
+              "6": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2025-03-31",
+                  "2025-07-31"
+                ],
+                "slow_base_candidate_dates": [
+                  "2025-03-31",
+                  "2025-04-30",
+                  "2025-07-31"
+                ],
+                "latest_candidate_date": "2025-07-31"
+              },
+              "12": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2024-11-29",
+                  "2024-12-31",
+                  "2025-01-27",
+                  "2025-02-28",
+                  "2025-03-31",
+                  "2025-07-31"
+                ],
+                "slow_base_candidate_dates": [
+                  "2024-11-29",
+                  "2024-12-31",
+                  "2025-01-27",
+                  "2025-02-28",
+                  "2025-03-31",
+                  "2025-04-30",
+                  "2025-07-31"
+                ],
+                "latest_candidate_date": "2025-07-31"
+              },
+              "18": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2024-11-29",
+                  "2024-12-31",
+                  "2025-01-27",
+                  "2025-02-28",
+                  "2025-03-31",
+                  "2025-07-31"
+                ],
+                "slow_base_candidate_dates": [
+                  "2024-11-29",
+                  "2024-12-31",
+                  "2025-01-27",
+                  "2025-02-28",
+                  "2025-03-31",
+                  "2025-04-30",
+                  "2025-07-31"
+                ],
+                "latest_candidate_date": "2025-07-31"
+              }
+            },
+            "linked_strict_confirmation": "2025-09-12",
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": 37.46,
+                "max_close_drawdown_pct": 8.58
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": 38.67,
+                "max_close_drawdown_pct": 8.58
+              },
+              "52": {
+                "status": "complete",
+                "return_pct": 55.37,
+                "max_close_drawdown_pct": 8.58
+              }
+            }
+          },
+          {
+            "date": "2026-04-24",
+            "phase": "major_bull_candidate",
+            "lookback_gate": {
+              "6": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "12": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2025-07-31"
+                ],
+                "slow_base_candidate_dates": [
+                  "2025-07-31"
+                ],
+                "latest_candidate_date": "2025-07-31"
+              },
+              "18": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2024-11-29",
+                  "2024-12-31",
+                  "2025-01-27",
+                  "2025-02-28",
+                  "2025-03-31",
+                  "2025-07-31"
+                ],
+                "slow_base_candidate_dates": [
+                  "2024-11-29",
+                  "2024-12-31",
+                  "2025-01-27",
+                  "2025-02-28",
+                  "2025-03-31",
+                  "2025-04-30",
+                  "2025-07-31"
+                ],
+                "latest_candidate_date": "2025-07-31"
+              }
+            },
+            "linked_strict_confirmation": "2026-04-24",
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": -5.1,
+                "max_close_drawdown_pct": -6.52
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": -26.82,
+                "max_close_drawdown_pct": -26.82
+              },
+              "52": {
+                "status": "pending",
+                "return_pct": null,
+                "max_close_drawdown_pct": null
+              }
+            }
+          }
+        ]
+      },
+      "12": {
+        "events": 13,
+        "gate_pass": 6,
+        "gate_reject": 7,
+        "phase_summary": {
+          "major_bull_candidate": {
+            "events": 8,
+            "gate_pass": 6,
+            "gate_reject": 2,
+            "positive_forward_events": {
+              "13": 6,
+              "26": 6,
+              "52": 6
+            }
+          },
+          "bear_market_rally": {
+            "events": 3,
+            "gate_pass": 0,
+            "gate_reject": 3,
+            "positive_forward_events": {
+              "13": 0,
+              "26": 0,
+              "52": 0
+            }
+          },
+          "unclassified": {
+            "events": 2,
+            "gate_pass": 0,
+            "gate_reject": 2,
+            "positive_forward_events": {
+              "13": 0,
+              "26": 0,
+              "52": 0
+            }
+          }
+        },
+        "chronological_year_cohorts": {
+          "2013": {
+            "events": 1,
+            "gate_pass": 0,
+            "gate_reject": 1,
+            "phases": {
+              "major_bull_candidate": 1
+            },
+            "positive_52w": 1,
+            "complete_52w": 1
+          },
+          "2014": {
+            "events": 2,
+            "gate_pass": 2,
+            "gate_reject": 0,
+            "phases": {
+              "major_bull_candidate": 2
+            },
+            "positive_52w": 2,
+            "complete_52w": 2
+          },
+          "2015": {
+            "events": 1,
+            "gate_pass": 0,
+            "gate_reject": 1,
+            "phases": {
+              "bear_market_rally": 1
+            },
+            "positive_52w": 0,
+            "complete_52w": 1
+          },
+          "2016": {
+            "events": 1,
+            "gate_pass": 0,
+            "gate_reject": 1,
+            "phases": {
+              "bear_market_rally": 1
+            },
+            "positive_52w": 0,
+            "complete_52w": 1
+          },
+          "2018": {
+            "events": 1,
+            "gate_pass": 0,
+            "gate_reject": 1,
+            "phases": {
+              "bear_market_rally": 1
+            },
+            "positive_52w": 0,
+            "complete_52w": 1
+          },
+          "2019": {
+            "events": 1,
+            "gate_pass": 1,
+            "gate_reject": 0,
+            "phases": {
+              "major_bull_candidate": 1
+            },
+            "positive_52w": 1,
+            "complete_52w": 1
+          },
+          "2021": {
+            "events": 2,
+            "gate_pass": 0,
+            "gate_reject": 2,
+            "phases": {
+              "major_bull_candidate": 1,
+              "unclassified": 1
+            },
+            "positive_52w": 0,
+            "complete_52w": 2
+          },
+          "2023": {
+            "events": 1,
+            "gate_pass": 0,
+            "gate_reject": 1,
+            "phases": {
+              "unclassified": 1
+            },
+            "positive_52w": 0,
+            "complete_52w": 1
+          },
+          "2024": {
+            "events": 1,
+            "gate_pass": 1,
+            "gate_reject": 0,
+            "phases": {
+              "major_bull_candidate": 1
+            },
+            "positive_52w": 1,
+            "complete_52w": 1
+          },
+          "2025": {
+            "events": 1,
+            "gate_pass": 1,
+            "gate_reject": 0,
+            "phases": {
+              "major_bull_candidate": 1
+            },
+            "positive_52w": 1,
+            "complete_52w": 1
+          },
+          "2026": {
+            "events": 1,
+            "gate_pass": 1,
+            "gate_reject": 0,
+            "phases": {
+              "major_bull_candidate": 1
+            },
+            "positive_52w": 0,
+            "complete_52w": 0
+          }
+        },
+        "events_detail": [
+          {
+            "date": "2013-02-01",
+            "phase": "major_bull_candidate",
+            "lookback_gate": {
+              "6": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "12": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "18": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              }
+            },
+            "linked_strict_confirmation": "2013-03-22",
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": 26.32,
+                "max_close_drawdown_pct": 5.2
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": 49.87,
+                "max_close_drawdown_pct": 5.2
+              },
+              "52": {
+                "status": "complete",
+                "return_pct": 95.9,
+                "max_close_drawdown_pct": 5.2
+              }
+            }
+          },
+          {
+            "date": "2014-01-10",
+            "phase": "major_bull_candidate",
+            "lookback_gate": {
+              "6": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "12": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2013-02-28",
+                  "2013-03-29",
+                  "2013-04-26"
+                ],
+                "slow_base_candidate_dates": [
+                  "2013-02-28",
+                  "2013-03-29",
+                  "2013-04-26"
+                ],
+                "latest_candidate_date": "2013-04-26"
+              },
+              "18": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2013-02-28",
+                  "2013-03-29",
+                  "2013-04-26"
+                ],
+                "slow_base_candidate_dates": [
+                  "2013-02-28",
+                  "2013-03-29",
+                  "2013-04-26"
+                ],
+                "latest_candidate_date": "2013-04-26"
+              }
+            },
+            "linked_strict_confirmation": "2014-01-10",
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": 0.78,
+                "max_close_drawdown_pct": -1.68
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": 0.45,
+                "max_close_drawdown_pct": -9.37
+              },
+              "52": {
+                "status": "complete",
+                "return_pct": 14.77,
+                "max_close_drawdown_pct": -9.37
+              }
+            }
+          },
+          {
+            "date": "2014-09-05",
+            "phase": "major_bull_candidate",
+            "lookback_gate": {
+              "6": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2014-05-30",
+                  "2014-06-30",
+                  "2014-07-31"
+                ],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": "2014-07-31"
+              },
+              "12": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2014-05-30",
+                  "2014-06-30",
+                  "2014-07-31"
+                ],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": "2014-07-31"
+              },
+              "18": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2013-04-26",
+                  "2014-05-30",
+                  "2014-06-30",
+                  "2014-07-31"
+                ],
+                "slow_base_candidate_dates": [
+                  "2013-04-26"
+                ],
+                "latest_candidate_date": "2014-07-31"
+              }
+            },
+            "linked_strict_confirmation": "2014-10-17",
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": 6.18,
+                "max_close_drawdown_pct": -3.26
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": 30.98,
+                "max_close_drawdown_pct": -3.26
+              },
+              "52": {
+                "status": "complete",
+                "return_pct": 24.51,
+                "max_close_drawdown_pct": -3.26
+              }
+            }
+          },
+          {
+            "date": "2015-12-31",
+            "phase": "bear_market_rally",
+            "lookback_gate": {
+              "6": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "12": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "18": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2014-07-31"
+                ],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": "2014-07-31"
+              }
+            },
+            "linked_strict_confirmation": null,
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": -17.84,
+                "max_close_drawdown_pct": -29.73
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": -17.5,
+                "max_close_drawdown_pct": -29.73
+              },
+              "52": {
+                "status": "complete",
+                "return_pct": -30.0,
+                "max_close_drawdown_pct": -30.0
+              }
+            }
+          },
+          {
+            "date": "2016-07-08",
+            "phase": "bear_market_rally",
+            "lookback_gate": {
+              "6": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "12": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "18": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              }
+            },
+            "linked_strict_confirmation": null,
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": -2.0,
+                "max_close_drawdown_pct": -5.8
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": -15.14,
+                "max_close_drawdown_pct": -15.14
+              },
+              "52": {
+                "status": "complete",
+                "return_pct": -22.04,
+                "max_close_drawdown_pct": -22.04
+              }
+            }
+          },
+          {
+            "date": "2018-05-04",
+            "phase": "bear_market_rally",
+            "lookback_gate": {
+              "6": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "12": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "18": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              }
+            },
+            "linked_strict_confirmation": null,
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": -18.36,
+                "max_close_drawdown_pct": -18.36
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": -27.11,
+                "max_close_drawdown_pct": -31.13
+              },
+              "52": {
+                "status": "complete",
+                "return_pct": -18.52,
+                "max_close_drawdown_pct": -31.39
+              }
+            }
+          },
+          {
+            "date": "2019-09-30",
+            "phase": "major_bull_candidate",
+            "lookback_gate": {
+              "6": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2019-04-30",
+                  "2019-09-30"
+                ],
+                "slow_base_candidate_dates": [
+                  "2019-04-30",
+                  "2019-05-31",
+                  "2019-09-30"
+                ],
+                "latest_candidate_date": "2019-09-30"
+              },
+              "12": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2019-04-30",
+                  "2019-09-30"
+                ],
+                "slow_base_candidate_dates": [
+                  "2019-04-30",
+                  "2019-05-31",
+                  "2019-09-30"
+                ],
+                "latest_candidate_date": "2019-09-30"
+              },
+              "18": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2019-04-30",
+                  "2019-09-30"
+                ],
+                "slow_base_candidate_dates": [
+                  "2019-04-30",
+                  "2019-05-31",
+                  "2019-09-30"
+                ],
+                "latest_candidate_date": "2019-09-30"
+              }
+            },
+            "linked_strict_confirmation": "2019-09-30",
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": 12.81,
+                "max_close_drawdown_pct": 1.3
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": 19.81,
+                "max_close_drawdown_pct": 1.3
+              },
+              "52": {
+                "status": "complete",
+                "return_pct": 64.23,
+                "max_close_drawdown_pct": 1.3
+              }
+            }
+          },
+          {
+            "date": "2021-05-28",
+            "phase": "major_bull_candidate",
+            "lookback_gate": {
+              "6": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "12": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "18": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2019-12-31",
+                  "2020-01-23"
+                ],
+                "slow_base_candidate_dates": [
+                  "2019-12-31",
+                  "2020-01-23"
+                ],
+                "latest_candidate_date": "2020-01-23"
+              }
+            },
+            "linked_strict_confirmation": "2021-05-28",
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": 0.77,
+                "max_close_drawdown_pct": -1.22
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": 7.32,
+                "max_close_drawdown_pct": -4.03
+              },
+              "52": {
+                "status": "complete",
+                "return_pct": -23.95,
+                "max_close_drawdown_pct": -30.55
+              }
+            }
+          },
+          {
+            "date": "2021-11-12",
+            "phase": "unclassified",
+            "lookback_gate": {
+              "6": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "12": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "18": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              }
+            },
+            "linked_strict_confirmation": "2021-11-12",
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": -17.59,
+                "max_close_drawdown_pct": -19.93
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": -29.53,
+                "max_close_drawdown_pct": -34.55
+              },
+              "52": {
+                "status": "complete",
+                "return_pct": -32.67,
+                "max_close_drawdown_pct": -34.55
+              }
+            }
+          },
+          {
+            "date": "2023-03-03",
+            "phase": "unclassified",
+            "lookback_gate": {
+              "6": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "12": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "18": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              }
+            },
+            "linked_strict_confirmation": null,
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": -7.81,
+                "max_close_drawdown_pct": -7.97
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": -13.3,
+                "max_close_drawdown_pct": -15.77
+              },
+              "52": {
+                "status": "complete",
+                "return_pct": -22.22,
+                "max_close_drawdown_pct": -36.0
+              }
+            }
+          },
+          {
+            "date": "2024-12-20",
+            "phase": "major_bull_candidate",
+            "lookback_gate": {
+              "6": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2024-11-29"
+                ],
+                "slow_base_candidate_dates": [
+                  "2024-11-29"
+                ],
+                "latest_candidate_date": "2024-11-29"
+              },
+              "12": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2024-11-29"
+                ],
+                "slow_base_candidate_dates": [
+                  "2024-11-29"
+                ],
+                "latest_candidate_date": "2024-11-29"
+              },
+              "18": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2024-11-29"
+                ],
+                "slow_base_candidate_dates": [
+                  "2024-11-29"
+                ],
+                "latest_candidate_date": "2024-11-29"
+              }
+            },
+            "linked_strict_confirmation": "2024-12-20",
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": -2.6,
+                "max_close_drawdown_pct": -10.61
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": -9.04,
+                "max_close_drawdown_pct": -13.38
+              },
+              "52": {
+                "status": "complete",
+                "return_pct": 41.3,
+                "max_close_drawdown_pct": -13.38
+              }
+            }
+          },
+          {
+            "date": "2025-08-08",
+            "phase": "major_bull_candidate",
+            "lookback_gate": {
+              "6": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2025-03-31",
+                  "2025-07-31"
+                ],
+                "slow_base_candidate_dates": [
+                  "2025-03-31",
+                  "2025-04-30",
+                  "2025-07-31"
+                ],
+                "latest_candidate_date": "2025-07-31"
+              },
+              "12": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2024-11-29",
+                  "2024-12-31",
+                  "2025-01-27",
+                  "2025-02-28",
+                  "2025-03-31",
+                  "2025-07-31"
+                ],
+                "slow_base_candidate_dates": [
+                  "2024-11-29",
+                  "2024-12-31",
+                  "2025-01-27",
+                  "2025-02-28",
+                  "2025-03-31",
+                  "2025-04-30",
+                  "2025-07-31"
+                ],
+                "latest_candidate_date": "2025-07-31"
+              },
+              "18": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2024-11-29",
+                  "2024-12-31",
+                  "2025-01-27",
+                  "2025-02-28",
+                  "2025-03-31",
+                  "2025-07-31"
+                ],
+                "slow_base_candidate_dates": [
+                  "2024-11-29",
+                  "2024-12-31",
+                  "2025-01-27",
+                  "2025-02-28",
+                  "2025-03-31",
+                  "2025-04-30",
+                  "2025-07-31"
+                ],
+                "latest_candidate_date": "2025-07-31"
+              }
+            },
+            "linked_strict_confirmation": "2025-09-12",
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": 37.46,
+                "max_close_drawdown_pct": 8.58
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": 38.67,
+                "max_close_drawdown_pct": 8.58
+              },
+              "52": {
+                "status": "complete",
+                "return_pct": 55.37,
+                "max_close_drawdown_pct": 8.58
+              }
+            }
+          },
+          {
+            "date": "2026-04-24",
+            "phase": "major_bull_candidate",
+            "lookback_gate": {
+              "6": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "12": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2025-07-31"
+                ],
+                "slow_base_candidate_dates": [
+                  "2025-07-31"
+                ],
+                "latest_candidate_date": "2025-07-31"
+              },
+              "18": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2024-11-29",
+                  "2024-12-31",
+                  "2025-01-27",
+                  "2025-02-28",
+                  "2025-03-31",
+                  "2025-07-31"
+                ],
+                "slow_base_candidate_dates": [
+                  "2024-11-29",
+                  "2024-12-31",
+                  "2025-01-27",
+                  "2025-02-28",
+                  "2025-03-31",
+                  "2025-04-30",
+                  "2025-07-31"
+                ],
+                "latest_candidate_date": "2025-07-31"
+              }
+            },
+            "linked_strict_confirmation": "2026-04-24",
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": -5.1,
+                "max_close_drawdown_pct": -6.52
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": -26.82,
+                "max_close_drawdown_pct": -26.82
+              },
+              "52": {
+                "status": "pending",
+                "return_pct": null,
+                "max_close_drawdown_pct": null
+              }
+            }
+          }
+        ]
+      },
+      "18": {
+        "events": 13,
+        "gate_pass": 8,
+        "gate_reject": 5,
+        "phase_summary": {
+          "major_bull_candidate": {
+            "events": 8,
+            "gate_pass": 7,
+            "gate_reject": 1,
+            "positive_forward_events": {
+              "13": 6,
+              "26": 6,
+              "52": 6
+            }
+          },
+          "bear_market_rally": {
+            "events": 3,
+            "gate_pass": 1,
+            "gate_reject": 2,
+            "positive_forward_events": {
+              "13": 0,
+              "26": 0,
+              "52": 0
+            }
+          },
+          "unclassified": {
+            "events": 2,
+            "gate_pass": 0,
+            "gate_reject": 2,
+            "positive_forward_events": {
+              "13": 0,
+              "26": 0,
+              "52": 0
+            }
+          }
+        },
+        "chronological_year_cohorts": {
+          "2013": {
+            "events": 1,
+            "gate_pass": 0,
+            "gate_reject": 1,
+            "phases": {
+              "major_bull_candidate": 1
+            },
+            "positive_52w": 1,
+            "complete_52w": 1
+          },
+          "2014": {
+            "events": 2,
+            "gate_pass": 2,
+            "gate_reject": 0,
+            "phases": {
+              "major_bull_candidate": 2
+            },
+            "positive_52w": 2,
+            "complete_52w": 2
+          },
+          "2015": {
+            "events": 1,
+            "gate_pass": 1,
+            "gate_reject": 0,
+            "phases": {
+              "bear_market_rally": 1
+            },
+            "positive_52w": 0,
+            "complete_52w": 1
+          },
+          "2016": {
+            "events": 1,
+            "gate_pass": 0,
+            "gate_reject": 1,
+            "phases": {
+              "bear_market_rally": 1
+            },
+            "positive_52w": 0,
+            "complete_52w": 1
+          },
+          "2018": {
+            "events": 1,
+            "gate_pass": 0,
+            "gate_reject": 1,
+            "phases": {
+              "bear_market_rally": 1
+            },
+            "positive_52w": 0,
+            "complete_52w": 1
+          },
+          "2019": {
+            "events": 1,
+            "gate_pass": 1,
+            "gate_reject": 0,
+            "phases": {
+              "major_bull_candidate": 1
+            },
+            "positive_52w": 1,
+            "complete_52w": 1
+          },
+          "2021": {
+            "events": 2,
+            "gate_pass": 1,
+            "gate_reject": 1,
+            "phases": {
+              "major_bull_candidate": 1,
+              "unclassified": 1
+            },
+            "positive_52w": 0,
+            "complete_52w": 2
+          },
+          "2023": {
+            "events": 1,
+            "gate_pass": 0,
+            "gate_reject": 1,
+            "phases": {
+              "unclassified": 1
+            },
+            "positive_52w": 0,
+            "complete_52w": 1
+          },
+          "2024": {
+            "events": 1,
+            "gate_pass": 1,
+            "gate_reject": 0,
+            "phases": {
+              "major_bull_candidate": 1
+            },
+            "positive_52w": 1,
+            "complete_52w": 1
+          },
+          "2025": {
+            "events": 1,
+            "gate_pass": 1,
+            "gate_reject": 0,
+            "phases": {
+              "major_bull_candidate": 1
+            },
+            "positive_52w": 1,
+            "complete_52w": 1
+          },
+          "2026": {
+            "events": 1,
+            "gate_pass": 1,
+            "gate_reject": 0,
+            "phases": {
+              "major_bull_candidate": 1
+            },
+            "positive_52w": 0,
+            "complete_52w": 0
+          }
+        },
+        "events_detail": [
+          {
+            "date": "2013-02-01",
+            "phase": "major_bull_candidate",
+            "lookback_gate": {
+              "6": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "12": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "18": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              }
+            },
+            "linked_strict_confirmation": "2013-03-22",
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": 26.32,
+                "max_close_drawdown_pct": 5.2
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": 49.87,
+                "max_close_drawdown_pct": 5.2
+              },
+              "52": {
+                "status": "complete",
+                "return_pct": 95.9,
+                "max_close_drawdown_pct": 5.2
+              }
+            }
+          },
+          {
+            "date": "2014-01-10",
+            "phase": "major_bull_candidate",
+            "lookback_gate": {
+              "6": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "12": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2013-02-28",
+                  "2013-03-29",
+                  "2013-04-26"
+                ],
+                "slow_base_candidate_dates": [
+                  "2013-02-28",
+                  "2013-03-29",
+                  "2013-04-26"
+                ],
+                "latest_candidate_date": "2013-04-26"
+              },
+              "18": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2013-02-28",
+                  "2013-03-29",
+                  "2013-04-26"
+                ],
+                "slow_base_candidate_dates": [
+                  "2013-02-28",
+                  "2013-03-29",
+                  "2013-04-26"
+                ],
+                "latest_candidate_date": "2013-04-26"
+              }
+            },
+            "linked_strict_confirmation": "2014-01-10",
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": 0.78,
+                "max_close_drawdown_pct": -1.68
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": 0.45,
+                "max_close_drawdown_pct": -9.37
+              },
+              "52": {
+                "status": "complete",
+                "return_pct": 14.77,
+                "max_close_drawdown_pct": -9.37
+              }
+            }
+          },
+          {
+            "date": "2014-09-05",
+            "phase": "major_bull_candidate",
+            "lookback_gate": {
+              "6": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2014-05-30",
+                  "2014-06-30",
+                  "2014-07-31"
+                ],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": "2014-07-31"
+              },
+              "12": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2014-05-30",
+                  "2014-06-30",
+                  "2014-07-31"
+                ],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": "2014-07-31"
+              },
+              "18": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2013-04-26",
+                  "2014-05-30",
+                  "2014-06-30",
+                  "2014-07-31"
+                ],
+                "slow_base_candidate_dates": [
+                  "2013-04-26"
+                ],
+                "latest_candidate_date": "2014-07-31"
+              }
+            },
+            "linked_strict_confirmation": "2014-10-17",
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": 6.18,
+                "max_close_drawdown_pct": -3.26
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": 30.98,
+                "max_close_drawdown_pct": -3.26
+              },
+              "52": {
+                "status": "complete",
+                "return_pct": 24.51,
+                "max_close_drawdown_pct": -3.26
+              }
+            }
+          },
+          {
+            "date": "2015-12-31",
+            "phase": "bear_market_rally",
+            "lookback_gate": {
+              "6": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "12": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "18": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2014-07-31"
+                ],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": "2014-07-31"
+              }
+            },
+            "linked_strict_confirmation": null,
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": -17.84,
+                "max_close_drawdown_pct": -29.73
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": -17.5,
+                "max_close_drawdown_pct": -29.73
+              },
+              "52": {
+                "status": "complete",
+                "return_pct": -30.0,
+                "max_close_drawdown_pct": -30.0
+              }
+            }
+          },
+          {
+            "date": "2016-07-08",
+            "phase": "bear_market_rally",
+            "lookback_gate": {
+              "6": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "12": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "18": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              }
+            },
+            "linked_strict_confirmation": null,
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": -2.0,
+                "max_close_drawdown_pct": -5.8
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": -15.14,
+                "max_close_drawdown_pct": -15.14
+              },
+              "52": {
+                "status": "complete",
+                "return_pct": -22.04,
+                "max_close_drawdown_pct": -22.04
+              }
+            }
+          },
+          {
+            "date": "2018-05-04",
+            "phase": "bear_market_rally",
+            "lookback_gate": {
+              "6": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "12": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "18": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              }
+            },
+            "linked_strict_confirmation": null,
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": -18.36,
+                "max_close_drawdown_pct": -18.36
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": -27.11,
+                "max_close_drawdown_pct": -31.13
+              },
+              "52": {
+                "status": "complete",
+                "return_pct": -18.52,
+                "max_close_drawdown_pct": -31.39
+              }
+            }
+          },
+          {
+            "date": "2019-09-30",
+            "phase": "major_bull_candidate",
+            "lookback_gate": {
+              "6": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2019-04-30",
+                  "2019-09-30"
+                ],
+                "slow_base_candidate_dates": [
+                  "2019-04-30",
+                  "2019-05-31",
+                  "2019-09-30"
+                ],
+                "latest_candidate_date": "2019-09-30"
+              },
+              "12": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2019-04-30",
+                  "2019-09-30"
+                ],
+                "slow_base_candidate_dates": [
+                  "2019-04-30",
+                  "2019-05-31",
+                  "2019-09-30"
+                ],
+                "latest_candidate_date": "2019-09-30"
+              },
+              "18": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2019-04-30",
+                  "2019-09-30"
+                ],
+                "slow_base_candidate_dates": [
+                  "2019-04-30",
+                  "2019-05-31",
+                  "2019-09-30"
+                ],
+                "latest_candidate_date": "2019-09-30"
+              }
+            },
+            "linked_strict_confirmation": "2019-09-30",
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": 12.81,
+                "max_close_drawdown_pct": 1.3
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": 19.81,
+                "max_close_drawdown_pct": 1.3
+              },
+              "52": {
+                "status": "complete",
+                "return_pct": 64.23,
+                "max_close_drawdown_pct": 1.3
+              }
+            }
+          },
+          {
+            "date": "2021-05-28",
+            "phase": "major_bull_candidate",
+            "lookback_gate": {
+              "6": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "12": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "18": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2019-12-31",
+                  "2020-01-23"
+                ],
+                "slow_base_candidate_dates": [
+                  "2019-12-31",
+                  "2020-01-23"
+                ],
+                "latest_candidate_date": "2020-01-23"
+              }
+            },
+            "linked_strict_confirmation": "2021-05-28",
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": 0.77,
+                "max_close_drawdown_pct": -1.22
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": 7.32,
+                "max_close_drawdown_pct": -4.03
+              },
+              "52": {
+                "status": "complete",
+                "return_pct": -23.95,
+                "max_close_drawdown_pct": -30.55
+              }
+            }
+          },
+          {
+            "date": "2021-11-12",
+            "phase": "unclassified",
+            "lookback_gate": {
+              "6": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "12": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "18": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              }
+            },
+            "linked_strict_confirmation": "2021-11-12",
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": -17.59,
+                "max_close_drawdown_pct": -19.93
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": -29.53,
+                "max_close_drawdown_pct": -34.55
+              },
+              "52": {
+                "status": "complete",
+                "return_pct": -32.67,
+                "max_close_drawdown_pct": -34.55
+              }
+            }
+          },
+          {
+            "date": "2023-03-03",
+            "phase": "unclassified",
+            "lookback_gate": {
+              "6": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "12": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "18": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              }
+            },
+            "linked_strict_confirmation": null,
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": -7.81,
+                "max_close_drawdown_pct": -7.97
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": -13.3,
+                "max_close_drawdown_pct": -15.77
+              },
+              "52": {
+                "status": "complete",
+                "return_pct": -22.22,
+                "max_close_drawdown_pct": -36.0
+              }
+            }
+          },
+          {
+            "date": "2024-12-20",
+            "phase": "major_bull_candidate",
+            "lookback_gate": {
+              "6": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2024-11-29"
+                ],
+                "slow_base_candidate_dates": [
+                  "2024-11-29"
+                ],
+                "latest_candidate_date": "2024-11-29"
+              },
+              "12": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2024-11-29"
+                ],
+                "slow_base_candidate_dates": [
+                  "2024-11-29"
+                ],
+                "latest_candidate_date": "2024-11-29"
+              },
+              "18": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2024-11-29"
+                ],
+                "slow_base_candidate_dates": [
+                  "2024-11-29"
+                ],
+                "latest_candidate_date": "2024-11-29"
+              }
+            },
+            "linked_strict_confirmation": "2024-12-20",
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": -2.6,
+                "max_close_drawdown_pct": -10.61
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": -9.04,
+                "max_close_drawdown_pct": -13.38
+              },
+              "52": {
+                "status": "complete",
+                "return_pct": 41.3,
+                "max_close_drawdown_pct": -13.38
+              }
+            }
+          },
+          {
+            "date": "2025-08-08",
+            "phase": "major_bull_candidate",
+            "lookback_gate": {
+              "6": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2025-03-31",
+                  "2025-07-31"
+                ],
+                "slow_base_candidate_dates": [
+                  "2025-03-31",
+                  "2025-04-30",
+                  "2025-07-31"
+                ],
+                "latest_candidate_date": "2025-07-31"
+              },
+              "12": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2024-11-29",
+                  "2024-12-31",
+                  "2025-01-27",
+                  "2025-02-28",
+                  "2025-03-31",
+                  "2025-07-31"
+                ],
+                "slow_base_candidate_dates": [
+                  "2024-11-29",
+                  "2024-12-31",
+                  "2025-01-27",
+                  "2025-02-28",
+                  "2025-03-31",
+                  "2025-04-30",
+                  "2025-07-31"
+                ],
+                "latest_candidate_date": "2025-07-31"
+              },
+              "18": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2024-11-29",
+                  "2024-12-31",
+                  "2025-01-27",
+                  "2025-02-28",
+                  "2025-03-31",
+                  "2025-07-31"
+                ],
+                "slow_base_candidate_dates": [
+                  "2024-11-29",
+                  "2024-12-31",
+                  "2025-01-27",
+                  "2025-02-28",
+                  "2025-03-31",
+                  "2025-04-30",
+                  "2025-07-31"
+                ],
+                "latest_candidate_date": "2025-07-31"
+              }
+            },
+            "linked_strict_confirmation": "2025-09-12",
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": 37.46,
+                "max_close_drawdown_pct": 8.58
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": 38.67,
+                "max_close_drawdown_pct": 8.58
+              },
+              "52": {
+                "status": "complete",
+                "return_pct": 55.37,
+                "max_close_drawdown_pct": 8.58
+              }
+            }
+          },
+          {
+            "date": "2026-04-24",
+            "phase": "major_bull_candidate",
+            "lookback_gate": {
+              "6": {
+                "pass": false,
+                "v_shape_candidate_dates": [],
+                "slow_base_candidate_dates": [],
+                "latest_candidate_date": null
+              },
+              "12": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2025-07-31"
+                ],
+                "slow_base_candidate_dates": [
+                  "2025-07-31"
+                ],
+                "latest_candidate_date": "2025-07-31"
+              },
+              "18": {
+                "pass": true,
+                "v_shape_candidate_dates": [
+                  "2024-11-29",
+                  "2024-12-31",
+                  "2025-01-27",
+                  "2025-02-28",
+                  "2025-03-31",
+                  "2025-07-31"
+                ],
+                "slow_base_candidate_dates": [
+                  "2024-11-29",
+                  "2024-12-31",
+                  "2025-01-27",
+                  "2025-02-28",
+                  "2025-03-31",
+                  "2025-04-30",
+                  "2025-07-31"
+                ],
+                "latest_candidate_date": "2025-07-31"
+              }
+            },
+            "linked_strict_confirmation": "2026-04-24",
+            "forward_outcomes": {
+              "13": {
+                "status": "complete",
+                "return_pct": -5.1,
+                "max_close_drawdown_pct": -6.52
+              },
+              "26": {
+                "status": "complete",
+                "return_pct": -26.82,
+                "max_close_drawdown_pct": -26.82
+              },
+              "52": {
+                "status": "pending",
+                "return_pct": null,
+                "max_close_drawdown_pct": null
+              }
+            }
+          }
+        ]
+      }
+    },
+    "strict_confirmation_audit": [
+      {
+        "date": "2013-03-22",
+        "phase": "major_bull_candidate",
+        "lookback_gate": {
+          "6": {
+            "pass": true,
+            "candidate_months": [
+              "2013-02-28"
+            ]
+          },
+          "12": {
+            "pass": true,
+            "candidate_months": [
+              "2013-02-28"
+            ]
+          },
+          "18": {
+            "pass": true,
+            "candidate_months": [
+              "2013-02-28"
+            ]
+          }
+        },
+        "forward_outcomes": {
+          "13": {
+            "status": "complete",
+            "return_pct": 16.27,
+            "max_close_drawdown_pct": -5.31
+          },
+          "26": {
+            "status": "complete",
+            "return_pct": 46.22,
+            "max_close_drawdown_pct": -5.31
+          },
+          "52": {
+            "status": "complete",
+            "return_pct": 60.98,
+            "max_close_drawdown_pct": -5.31
+          }
+        }
+      },
+      {
+        "date": "2014-01-10",
+        "phase": "major_bull_candidate",
+        "lookback_gate": {
+          "6": {
+            "pass": false,
+            "candidate_months": []
+          },
+          "12": {
+            "pass": true,
+            "candidate_months": [
+              "2013-02-28",
+              "2013-03-29",
+              "2013-04-26"
+            ]
+          },
+          "18": {
+            "pass": true,
+            "candidate_months": [
+              "2013-02-28",
+              "2013-03-29",
+              "2013-04-26"
+            ]
+          }
+        },
+        "forward_outcomes": {
+          "13": {
+            "status": "complete",
+            "return_pct": 0.78,
+            "max_close_drawdown_pct": -1.68
+          },
+          "26": {
+            "status": "complete",
+            "return_pct": 0.45,
+            "max_close_drawdown_pct": -9.37
+          },
+          "52": {
+            "status": "complete",
+            "return_pct": 14.77,
+            "max_close_drawdown_pct": -9.37
+          }
+        }
+      },
+      {
+        "date": "2014-10-17",
+        "phase": "major_bull_candidate",
+        "lookback_gate": {
+          "6": {
+            "pass": true,
+            "candidate_months": [
+              "2014-05-30",
+              "2014-06-30",
+              "2014-07-31"
+            ]
+          },
+          "12": {
+            "pass": true,
+            "candidate_months": [
+              "2014-05-30",
+              "2014-06-30",
+              "2014-07-31"
+            ]
+          },
+          "18": {
+            "pass": true,
+            "candidate_months": [
+              "2014-05-30",
+              "2014-06-30",
+              "2014-07-31"
+            ]
+          }
+        },
+        "forward_outcomes": {
+          "13": {
+            "status": "complete",
+            "return_pct": 8.5,
+            "max_close_drawdown_pct": -4.62
+          },
+          "26": {
+            "status": "complete",
+            "return_pct": 63.06,
+            "max_close_drawdown_pct": -4.62
+          },
+          "52": {
+            "status": "complete",
+            "return_pct": 62.07,
+            "max_close_drawdown_pct": -4.62
+          }
+        }
+      },
+      {
+        "date": "2019-09-30",
+        "phase": "major_bull_candidate",
+        "lookback_gate": {
+          "6": {
+            "pass": true,
+            "candidate_months": [
+              "2019-04-30",
+              "2019-05-31",
+              "2019-09-30"
+            ]
+          },
+          "12": {
+            "pass": true,
+            "candidate_months": [
+              "2019-04-30",
+              "2019-05-31",
+              "2019-09-30"
+            ]
+          },
+          "18": {
+            "pass": true,
+            "candidate_months": [
+              "2019-04-30",
+              "2019-05-31",
+              "2019-09-30"
+            ]
+          }
+        },
+        "forward_outcomes": {
+          "13": {
+            "status": "complete",
+            "return_pct": 12.81,
+            "max_close_drawdown_pct": 1.3
+          },
+          "26": {
+            "status": "complete",
+            "return_pct": 19.81,
+            "max_close_drawdown_pct": 1.3
+          },
+          "52": {
+            "status": "complete",
+            "return_pct": 64.23,
+            "max_close_drawdown_pct": 1.3
+          }
+        }
+      },
+      {
+        "date": "2021-05-28",
+        "phase": "major_bull_candidate",
+        "lookback_gate": {
+          "6": {
+            "pass": false,
+            "candidate_months": []
+          },
+          "12": {
+            "pass": false,
+            "candidate_months": []
+          },
+          "18": {
+            "pass": true,
+            "candidate_months": [
+              "2019-12-31",
+              "2020-01-23"
+            ]
+          }
+        },
+        "forward_outcomes": {
+          "13": {
+            "status": "complete",
+            "return_pct": 0.77,
+            "max_close_drawdown_pct": -1.22
+          },
+          "26": {
+            "status": "complete",
+            "return_pct": 7.32,
+            "max_close_drawdown_pct": -4.03
+          },
+          "52": {
+            "status": "complete",
+            "return_pct": -23.95,
+            "max_close_drawdown_pct": -30.55
+          }
+        }
+      },
+      {
+        "date": "2021-11-12",
+        "phase": "unclassified",
+        "lookback_gate": {
+          "6": {
+            "pass": false,
+            "candidate_months": []
+          },
+          "12": {
+            "pass": false,
+            "candidate_months": []
+          },
+          "18": {
+            "pass": false,
+            "candidate_months": []
+          }
+        },
+        "forward_outcomes": {
+          "13": {
+            "status": "complete",
+            "return_pct": -17.59,
+            "max_close_drawdown_pct": -19.93
+          },
+          "26": {
+            "status": "complete",
+            "return_pct": -29.53,
+            "max_close_drawdown_pct": -34.55
+          },
+          "52": {
+            "status": "complete",
+            "return_pct": -32.67,
+            "max_close_drawdown_pct": -34.55
+          }
+        }
+      },
+      {
+        "date": "2024-12-20",
+        "phase": "major_bull_candidate",
+        "lookback_gate": {
+          "6": {
+            "pass": true,
+            "candidate_months": [
+              "2024-11-29"
+            ]
+          },
+          "12": {
+            "pass": true,
+            "candidate_months": [
+              "2024-11-29"
+            ]
+          },
+          "18": {
+            "pass": true,
+            "candidate_months": [
+              "2024-11-29"
+            ]
+          }
+        },
+        "forward_outcomes": {
+          "13": {
+            "status": "complete",
+            "return_pct": -2.6,
+            "max_close_drawdown_pct": -10.61
+          },
+          "26": {
+            "status": "complete",
+            "return_pct": -9.04,
+            "max_close_drawdown_pct": -13.38
+          },
+          "52": {
+            "status": "complete",
+            "return_pct": 41.3,
+            "max_close_drawdown_pct": -13.38
+          }
+        }
+      },
+      {
+        "date": "2025-02-21",
+        "phase": "major_bull_candidate",
+        "lookback_gate": {
+          "6": {
+            "pass": true,
+            "candidate_months": [
+              "2024-11-29",
+              "2024-12-31",
+              "2025-01-27"
+            ]
+          },
+          "12": {
+            "pass": true,
+            "candidate_months": [
+              "2024-11-29",
+              "2024-12-31",
+              "2025-01-27"
+            ]
+          },
+          "18": {
+            "pass": true,
+            "candidate_months": [
+              "2024-11-29",
+              "2024-12-31",
+              "2025-01-27"
+            ]
+          }
+        },
+        "forward_outcomes": {
+          "13": {
+            "status": "complete",
+            "return_pct": -11.4,
+            "max_close_drawdown_pct": -16.11
+          },
+          "26": {
+            "status": "complete",
+            "return_pct": 17.58,
+            "max_close_drawdown_pct": -16.11
+          },
+          "52": {
+            "status": "complete",
+            "return_pct": 45.09,
+            "max_close_drawdown_pct": -16.11
+          }
+        }
+      },
+      {
+        "date": "2025-09-12",
+        "phase": "major_bull_candidate",
+        "lookback_gate": {
+          "6": {
+            "pass": true,
+            "candidate_months": [
+              "2025-04-30",
+              "2025-07-31"
+            ]
+          },
+          "12": {
+            "pass": true,
+            "candidate_months": [
+              "2024-11-29",
+              "2024-12-31",
+              "2025-01-27",
+              "2025-02-28",
+              "2025-03-31",
+              "2025-04-30",
+              "2025-07-31"
+            ]
+          },
+          "18": {
+            "pass": true,
+            "candidate_months": [
+              "2024-11-29",
+              "2024-12-31",
+              "2025-01-27",
+              "2025-02-28",
+              "2025-03-31",
+              "2025-04-30",
+              "2025-07-31"
+            ]
+          }
+        },
+        "forward_outcomes": {
+          "13": {
+            "status": "complete",
+            "return_pct": 5.76,
+            "max_close_drawdown_pct": -3.32
+          },
+          "26": {
+            "status": "complete",
+            "return_pct": 10.98,
+            "max_close_drawdown_pct": -3.32
+          },
+          "52": {
+            "status": "complete",
+            "return_pct": 11.66,
+            "max_close_drawdown_pct": -3.32
+          }
+        }
+      },
+      {
+        "date": "2026-04-24",
+        "phase": "major_bull_candidate",
+        "lookback_gate": {
+          "6": {
+            "pass": false,
+            "candidate_months": []
+          },
+          "12": {
+            "pass": true,
+            "candidate_months": [
+              "2025-07-31"
+            ]
+          },
+          "18": {
+            "pass": true,
+            "candidate_months": [
+              "2024-11-29",
+              "2024-12-31",
+              "2025-01-27",
+              "2025-02-28",
+              "2025-03-31",
+              "2025-04-30",
+              "2025-07-31"
+            ]
+          }
+        },
+        "forward_outcomes": {
+          "13": {
+            "status": "complete",
+            "return_pct": -5.1,
+            "max_close_drawdown_pct": -6.52
+          },
+          "26": {
+            "status": "complete",
+            "return_pct": -26.82,
+            "max_close_drawdown_pct": -26.82
+          },
+          "52": {
+            "status": "pending",
+            "return_pct": null,
+            "max_close_drawdown_pct": null
+          }
+        }
+      }
+    ],
+    "diagnostic_cases": {
+      "2019-09-30": {
+        "date": "2019-09-30",
+        "end_signal_date": "2019-09-30",
+        "raw_signal_count": 1,
+        "signal_state": "bull_confirmed",
+        "phase": "major_bull_candidate",
+        "lookback_gate": {
+          "6": {
+            "pass": true,
+            "v_shape_candidate_dates": [
+              "2019-04-30",
+              "2019-09-30"
+            ],
+            "slow_base_candidate_dates": [
+              "2019-04-30",
+              "2019-05-31",
+              "2019-09-30"
+            ],
+            "latest_candidate_date": "2019-09-30"
+          },
+          "12": {
+            "pass": true,
+            "v_shape_candidate_dates": [
+              "2019-04-30",
+              "2019-09-30"
+            ],
+            "slow_base_candidate_dates": [
+              "2019-04-30",
+              "2019-05-31",
+              "2019-09-30"
+            ],
+            "latest_candidate_date": "2019-09-30"
+          },
+          "18": {
+            "pass": true,
+            "v_shape_candidate_dates": [
+              "2019-04-30",
+              "2019-09-30"
+            ],
+            "slow_base_candidate_dates": [
+              "2019-04-30",
+              "2019-05-31",
+              "2019-09-30"
+            ],
+            "latest_candidate_date": "2019-09-30"
+          }
+        },
+        "linked_strict_confirmation": "2019-09-30",
+        "forward_outcomes": {
+          "13": {
+            "status": "complete",
+            "return_pct": 12.81,
+            "max_close_drawdown_pct": 1.3
+          },
+          "26": {
+            "status": "complete",
+            "return_pct": 19.81,
+            "max_close_drawdown_pct": 1.3
+          },
+          "52": {
+            "status": "complete",
+            "return_pct": 64.23,
+            "max_close_drawdown_pct": 1.3
+          }
+        }
+      },
+      "2021-05-28": {
+        "date": "2021-05-28",
+        "end_signal_date": "2021-05-28",
+        "raw_signal_count": 1,
+        "signal_state": "bull_confirmed",
+        "phase": "major_bull_candidate",
+        "lookback_gate": {
+          "6": {
+            "pass": false,
+            "v_shape_candidate_dates": [],
+            "slow_base_candidate_dates": [],
+            "latest_candidate_date": null
+          },
+          "12": {
+            "pass": false,
+            "v_shape_candidate_dates": [],
+            "slow_base_candidate_dates": [],
+            "latest_candidate_date": null
+          },
+          "18": {
+            "pass": true,
+            "v_shape_candidate_dates": [
+              "2019-12-31",
+              "2020-01-23"
+            ],
+            "slow_base_candidate_dates": [
+              "2019-12-31",
+              "2020-01-23"
+            ],
+            "latest_candidate_date": "2020-01-23"
+          }
+        },
+        "linked_strict_confirmation": "2021-05-28",
+        "forward_outcomes": {
+          "13": {
+            "status": "complete",
+            "return_pct": 0.77,
+            "max_close_drawdown_pct": -1.22
+          },
+          "26": {
+            "status": "complete",
+            "return_pct": 7.32,
+            "max_close_drawdown_pct": -4.03
+          },
+          "52": {
+            "status": "complete",
+            "return_pct": -23.95,
+            "max_close_drawdown_pct": -30.55
+          }
+        }
+      },
+      "2024-12-20": {
+        "date": "2024-12-20",
+        "end_signal_date": "2025-02-21",
+        "raw_signal_count": 2,
+        "signal_state": "bull_confirmed",
+        "phase": "major_bull_candidate",
+        "lookback_gate": {
+          "6": {
+            "pass": true,
+            "v_shape_candidate_dates": [
+              "2024-11-29"
+            ],
+            "slow_base_candidate_dates": [
+              "2024-11-29"
+            ],
+            "latest_candidate_date": "2024-11-29"
+          },
+          "12": {
+            "pass": true,
+            "v_shape_candidate_dates": [
+              "2024-11-29"
+            ],
+            "slow_base_candidate_dates": [
+              "2024-11-29"
+            ],
+            "latest_candidate_date": "2024-11-29"
+          },
+          "18": {
+            "pass": true,
+            "v_shape_candidate_dates": [
+              "2024-11-29"
+            ],
+            "slow_base_candidate_dates": [
+              "2024-11-29"
+            ],
+            "latest_candidate_date": "2024-11-29"
+          }
+        },
+        "linked_strict_confirmation": "2024-12-20",
+        "forward_outcomes": {
+          "13": {
+            "status": "complete",
+            "return_pct": -2.6,
+            "max_close_drawdown_pct": -10.61
+          },
+          "26": {
+            "status": "complete",
+            "return_pct": -9.04,
+            "max_close_drawdown_pct": -13.38
+          },
+          "52": {
+            "status": "complete",
+            "return_pct": 41.3,
+            "max_close_drawdown_pct": -13.38
+          }
+        }
+      }
+    },
+    "method": "每个周线候选/确认事件只使用信号日及以前已经完成的月线EMA路径状态；在6/12/18个自然月窗口内，若V形或慢底路径曾达到candidate/confirmed，则通过底部候选前置门槛。周线信号按91天聚类，每簇以最早信号为代表。按事件发生年份顺序报告滚动留出队列，不在全样本上拟合门槛。严格周线确认另行审计其前置候选覆盖。事后周期标签和未来收益仅用于结果评价。",
+    "limitations": [
+      "年度队列是时间顺序留出审计，不是经过训练/优化的统计模型；候选窗口为预设敏感性参数。",
+      "候选状态本身来自研究路径，不能等同于真实底部或未来牛市概率。",
+      "历史周期标签来自事后重建，仅用于分组，不参与信号生成。",
+      "前瞻收益和最大不利回撤仅使用周收盘价，不包含周内波动、成本与可交易性。",
+      "历史事件数量少且彼此相关，计数不是准确率、成功率或概率。",
+      "本研究不修改正式策略A、六阶段、仓位阈值或cron。"
     ]
   },
   "bottom_reversal_state_machine_audit": {
