@@ -1272,7 +1272,7 @@ def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cy
             else "inactive")
 
         enriched.append({
-            "date": row["date"], "close": row["close"], "fan_width_pct": width,
+            "date": row["date"], "close": row["close"], "monthly_state": row.get("state"), "fan_width_pct": width,
             "ema_positive_slope_count": positive, "ema_negative_slope_count": negative,
             "ema20_slope_3m_pct": s20, "price_vs_ema50_pct": row.get("price_vs_ema50_pct"),
             "ema50_slope_3m_pct": row.get("ema50_slope_3m_pct"),
