@@ -407,6 +407,7 @@ class MonthlyEmaFanTests(unittest.TestCase):
         self.assertEqual(audit["path_episode_summary"]["bull_continuation"]["not_applicable_non_bottom_path"], 1)
         self.assertEqual(audit["path_month_exclusivity"]["v_shape_recovery"]["exclusive_months"], 1)
         self.assertEqual(audit["path_month_exclusivity"]["v_shape_recovery"]["shared_months"], 1)
+        self.assertTrue(audit["weekly_confirmation_linkage"][1]["paths"]["v_shape_recovery"]["duplicate_confirmation"])
         self.assertEqual(audit["path_episode_summary"]["slow_base_formation"]["pending_52w"], 1)
         self.assertEqual(audit["major_bull_candidate_not_flagged_by_path"]["bull_continuation"], 1)
         self.assertEqual(audit["weekly_signal_joint_distribution"]["by_active_path_count"]["2"], 1)
