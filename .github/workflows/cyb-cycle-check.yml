@@ -4,6 +4,9 @@ on:
     paths:
       - 'tools/cyb_cycle_monitor.py'
       - 'tools/cyb_major_cycle_research.py'
+      - 'tools/cyb_event_level_audit.py'
+      - 'tests/test_cyb_event_level_audit.py'
+      - 'tests/test_cyb_bottom_candidate_gate.py'
       - 'tools/cyb_lifecycle_audit.py'
       - 'tools/cyb_monthly_ema_fan.py'
       - 'tests/test_cyb_monthly_ema_fan.py'
