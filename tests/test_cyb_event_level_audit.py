@@ -118,7 +118,7 @@ class EventLevelRecoveryAuditTests(unittest.TestCase):
         self.assertEqual(audit["configuration_count"], 54)
         self.assertEqual(len(audit["event_stability"]), 1)
         self.assertIn("dominant_share_pct", audit["event_stability"][0])
-        self.assertIn("not", audit["interpretation"])
+        self.assertIn("不是市场概率", audit["interpretation"])
 
 
 if __name__ == "__main__":
