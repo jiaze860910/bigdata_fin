@@ -348,7 +348,7 @@ def bottom_candidate_lifecycle_audit(monthly_path_states, weekly_signals,
             row = months[i]
             ema20 = row.get("ema20_slope_3m_pct")
             price50 = row.get("price_vs_ema50_pct")
-            bad = (int(row.get("ema_negative_slope_count") or 0) >= 5 and
+            bad = (int(row.get("ema_negative_slope_count") or 0) >= int(min_negative_slope_count) and
                    ema20 is not None and float(ema20) < 0 and
                    price50 is not None and float(price50) < 0)
             run = run + 1 if bad else 0
@@ -513,12 +513,17 @@ def bottom_candidate_lifecycle_audit(monthly_path_states, weekly_signals,
 
 def bottom_candidate_exit_classification_audit(monthly_path_states, horizons=(3, 6, 12),
                                                 analysis_start="2013-01-01",
-                                                classification_window_months=12):
+                                                classification_window_months=12,
+                                                min_negative_slope_count=5,
+                                                deterioration_streak_months=2,
+                                                min_positive_slope_count=5):
     """Classify candidate exits with a bounded, causal post-exit evidence window."""
     if any(int(x) < 1 for x in horizons) or len(set(horizons)) != len(horizons):
         raise ValueError("horizons must be unique positive integers")
     if int(classification_window_months) < 1:
         raise ValueError("classification window must be positive")
+    if int(min_negative_slope_count) < 1 or int(min_positive_slope_count) < 1 or int(deterioration_streak_months) < 1:
+        raise ValueError("slope counts and deterioration streak must be positive")
     months = sorted([x for x in (monthly_path_states or [])
                      if x.get("date", "") >= analysis_start], key=lambda x: x.get("date", ""))
     path_keys = ("v_shape_recovery", "slow_base_formation")
@@ -557,11 +562,11 @@ def bottom_candidate_exit_classification_audit(monthly_path_states, horizons=(3,
             continue
         exit_row = months[exit_i]
         exit_status = ((exit_row.get("paths") or {}).get(item["path"]) or {}).get("status", "inactive")
-        evidence_rows = months[end_i:min(len(months), exit_i + int(classification_window_months))]
+        evidence_rows = months[exit_i:min(len(months), exit_i + int(classification_window_months))]
         deterioration_streak, deterioration_date = 0, None
         for row in evidence_rows:
             deterioration_streak = deterioration_streak + 1 if deterioration(row) else 0
-            if deterioration_streak >= 2:
+            if deterioration_streak >= int(deterioration_streak_months):
                 deterioration_date = row["date"]
                 break
         progression_date = None
@@ -573,16 +578,16 @@ def bottom_candidate_exit_classification_audit(monthly_path_states, horizons=(3,
             positive_slope_count = int(row.get("ema_positive_slope_count") or 0)
             positive_structure = (slope is not None and float(slope) > 0
                 and ((ema20 is not None and close is not None and float(close) > float(ema20))
-                     or positive_slope_count >= 5))
+                     or positive_slope_count >= int(min_positive_slope_count)))
             if continuation in ("candidate", "confirmed") or positive_structure:
                 progression_date = row["date"]
                 break
         if deterioration_date and progression_date:
             classification = "mixed_conflicting_evidence"
-            evidence = ["退出前后12个月内出现趋势推进证据", "同一观察窗口内也出现连续两个月结构恶化"]
+            evidence = ["退出后观察窗口内出现趋势推进证据", "同一观察窗口内也出现达到设定长度的连续月线结构恶化"]
         elif deterioration_date:
             classification = "structural_break"
-            evidence = ["退出前后12个月内连续两个月满足EMA负斜率广度、EMA20下行且价格低于EMA50"]
+            evidence = ["退出后观察窗口内连续达到设定月数满足EMA负斜率广度、EMA20下行且价格低于EMA50"]
         elif progression_date:
             classification = "trend_progression"
             evidence = ["退出前后12个月内出现多头延续候选/确认，或价格站上EMA20且EMA20斜率转正"]
@@ -601,18 +606,114 @@ def bottom_candidate_exit_classification_audit(monthly_path_states, horizons=(3,
                     "max_drawdown_pct": round((min(window) / base - 1) * 100, 2) if window else 0}
         results.append({**base_fields, "exit_month": exit_row["date"], "exit_status": exit_status,
             "classification": classification, "classification_window_months": int(classification_window_months),
+            "min_negative_slope_count": int(min_negative_slope_count),
+            "deterioration_streak_months": int(deterioration_streak_months),
+            "min_positive_slope_count": int(min_positive_slope_count),
             "progression_evidence_date": progression_date, "structural_break_date": deterioration_date,
             "evidence": evidence, "forward_outcomes": outcomes})
     labels = ("trend_progression", "structural_break", "mixed_conflicting_evidence",
               "neutral_unresolved", "pending")
     counts = {label: sum(x["classification"] == label for x in results) for label in labels}
-    return {"version": "1.4.4", "research_only": True, "analysis_start": analysis_start,
+    return {"version": "1.4.5", "research_only": True, "analysis_start": analysis_start,
         "classification_window_months": int(classification_window_months),
+        "min_negative_slope_count": int(min_negative_slope_count),
+        "deterioration_streak_months": int(deterioration_streak_months),
+        "min_positive_slope_count": int(min_positive_slope_count),
         "candidate_exit_count": len(results), "classification_counts": counts, "events": results,
-        "method": "按每条路径最后一个candidate/confirmed完整月确定退出点；只观察退出前后至多12个月的局部窗口，防止多年后的行情反转污染退出原因。趋势推进证据为多头延续candidate/confirmed，或EMA20三月斜率转正且至少5条快线EMA斜率转正；结构破坏要求连续两个月EMA负斜率数≥5、EMA20三月斜率<0且价格低于EMA50。两类证据同窗出现归为冲突；无证据则中性未决。仅统计2013-01-01之后启动的候选。",
+        "method": "按每条路径最后一个candidate/confirmed完整月确定退出点；从退出后的第一个完整月开始观察至多设定月数的局部窗口，防止多年后的行情反转污染退出原因。趋势推进证据为多头延续candidate/confirmed，或EMA20三月斜率转正且至少5条快线EMA斜率转正；结构破坏要求连续两个月EMA负斜率数≥5、EMA20三月斜率<0且价格低于EMA50。两类证据同窗出现归为冲突；无证据则中性未决。仅统计2013-01-01之后启动的候选。",
         "limitations": ["退出分类为研究版回溯审计，不是退出当时即可获得的实时判断。",
             "多头延续状态与价格/均线结构证据并非独立证据，不能重复计权。",
-            "12个月局部观察窗和结构门槛尚未样本外校准，不冻结为正式规则。",
+            "局部观察窗和结构门槛均为敏感性实验，不冻结为正式规则。",
             "前瞻收益和回撤使用月收盘价，不含月内极值、成本或可交易性。",
             "V形与慢底可能属于同一恢复过程，路径计数不是独立事件数。",
             "不修改策略A、正式六阶段、仓位阈值或cron。"]}
+
+
+
+def bottom_candidate_exit_robustness_audit(monthly_path_states, analysis_start="2013-01-01"):
+    """Stress-test exit classifications across predeclared windows and thresholds."""
+    configs = []
+    for window in (3, 6, 12):
+        for negative_count in (4, 5, 6):
+            for deterioration_streak in (2, 3):
+                for positive_count in (4, 5, 6):
+                    configs.append({
+                        "window": window, "negative_count": negative_count,
+                        "deterioration_streak": deterioration_streak,
+                        "positive_count": positive_count
+                    })
+    runs = []
+    for cfg in configs:
+        audit = bottom_candidate_exit_classification_audit(
+            monthly_path_states, horizons=(3, 6, 12), analysis_start=analysis_start,
+            classification_window_months=cfg["window"],
+            min_negative_slope_count=cfg["negative_count"],
+            deterioration_streak_months=cfg["deterioration_streak"],
+            min_positive_slope_count=cfg["positive_count"])
+        runs.append((cfg, audit))
+    event_maps = {}
+    for cfg, audit in runs:
+        for event in audit["events"]:
+            key = (event["path"], event["candidate_start_date"])
+            event_maps.setdefault(key, []).append({
+                "config": cfg, "classification": event["classification"],
+                "exit_month": event.get("exit_month")
+            })
+    events = []
+    for (path, start_date), observations in sorted(event_maps.items(), key=lambda x: (x[0][1], x[0][0])):
+        counts = {}
+        for item in observations:
+            counts[item["classification"]] = counts.get(item["classification"], 0) + 1
+        dominant = max(counts, key=counts.get)
+        stable_count = counts[dominant]
+        events.append({
+            "path": path, "candidate_start_date": start_date,
+            "config_count": len(observations), "classification_counts": counts,
+            "dominant_classification": dominant,
+            "dominant_share_pct": round(stable_count / len(observations) * 100, 1),
+            "classification_stable": len(counts) == 1,
+            "exit_months": sorted(set(x["exit_month"] for x in observations if x["exit_month"]))
+        })
+    total = len(runs)
+    aggregate = {}
+    for _, audit in runs:
+        for label, count in audit["classification_counts"].items():
+            aggregate[label] = aggregate.get(label, 0) + count
+    aggregate = {k: {"event_config_observations": v,
+                     "share_pct": round(v / max(1, sum(aggregate.values())) * 100, 1)}
+                 for k, v in aggregate.items()}
+    cohort = {}
+    for event in events:
+        year = event["candidate_start_date"][:4]
+        slot = cohort.setdefault(year, {"event_count": 0, "fully_stable_events": 0,
+                                         "mean_dominant_share_pct": 0.0})
+        slot["event_count"] += 1
+        slot["fully_stable_events"] += int(event["classification_stable"])
+        slot["mean_dominant_share_pct"] += event["dominant_share_pct"]
+    for slot in cohort.values():
+        slot["mean_dominant_share_pct"] = round(slot["mean_dominant_share_pct"] / slot["event_count"], 1)
+    diagnostics = {}
+    for year in ("2019", "2021", "2024", "2025"):
+        diagnostics[year] = [x for x in events if x["candidate_start_date"].startswith(year)]
+    return {
+        "version": "1.4.5", "research_only": True,
+        "configuration_count": total, "classification_observation_count": sum(
+            len(audit["events"]) for _, audit in runs),
+        "sensitivity_grid": {
+            "classification_windows_months": [3, 6, 12],
+            "min_negative_slope_count": [4, 5, 6],
+            "deterioration_streak_months": [2, 3],
+            "min_positive_slope_count": [4, 5, 6]
+        },
+        "aggregate_classification_mix": aggregate,
+        "event_stability": events, "year_cohorts": cohort,
+        "key_year_diagnostics": diagnostics,
+        "interpretation": "dominant_share_pct是预设参数组合中该事件被归入主导类别的比例，只表示规则敏感性稳定程度，不是市场概率、成功率或准确率。年度队列仅用于时间顺序分层检查，没有用未来年份调参。",
+        "limitations": [
+            "参数组合是压力测试网格，不是训练或优化后的最佳门槛。",
+            "同一恢复过程的V形与慢底记录可能重叠，不能视为独立周期。",
+            "年度分组样本很少，不能据此推断泛化能力。",
+            "退出分类使用退出后完整月线，是回溯研究，不是实时退出信号。",
+            "不修改策略A、正式六阶段、仓位阈值或cron。"
+        ]
+    }
