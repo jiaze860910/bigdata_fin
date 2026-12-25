@@ -94,6 +94,7 @@ def midcycle_reacceleration_audit(monthly_fan_states, monthly_path_states,
         ema50_slope=p.get("ema50_slope_3m_pct")
         price50=p.get("price_vs_ema50_pct")
         prior_contraction=int(previous.get("fan_contraction_streak_months") or 0)
+        prior_6m_max_contraction=max([int(x.get("fan_contraction_streak_months") or 0) for x in lookback] or [0])
         structural_restart=bool(
             previous.get("bull_order") and prior_contraction>=2 and established>=3 and
             m.get("bull_order") and close is not None and ema20 is not None and close>ema20 and
@@ -101,9 +102,12 @@ def midcycle_reacceleration_audit(monthly_fan_states, monthly_path_states,
             ema50_slope is not None and ema50_slope>0 and
             m.get("fan_width_pct") is not None and previous.get("fan_width_pct") is not None and
             m["fan_width_pct"]>previous["fan_width_pct"] and not bottom_active)
-        strict_reexpansion=bool(structural_restart and
-            p.get("monthly_state")=="bull_fan_divergence" and
-            int(m.get("fan_expansion_streak_months") or 0)>=2)
+        strict_reexpansion=bool(
+            previous.get("bull_order") and prior_6m_max_contraction>=2 and established>=3 and
+            m.get("bull_order") and close is not None and ema20 is not None and close>ema20 and
+            ema20_slope is not None and ema20_slope>0 and ema50_slope is not None and ema50_slope>0 and
+            m.get("state")=="bull_fan_divergence" and int(m.get("fan_expansion_streak_months") or 0)>=2 and
+            not bottom_active)
         rows.append({"date":m["date"],"month_index":i,"close":close,
             "early_restart_trigger":structural_restart,
             "confirmed_reexpansion_trigger":strict_reexpansion,
@@ -128,7 +132,7 @@ def midcycle_reacceleration_audit(monthly_fan_states, monthly_path_states,
     return {"version":"1.5.3",
         "path_definition":{
             "early_restart":"此前6个月至少3个月处于多头排列且EMA20/EMA50三月斜率为正；前一个月多头排列且扇收敛连续至少2个月；当前月多头排列、收盘高于EMA20、EMA20/EMA50三月斜率均为正、扇宽较前月扩大；当前月V形/慢底候选未激活。",
-            "confirmed_reexpansion":"满足early_restart全部条件，并且当前月状态已经进入bull_fan_divergence、扇扩张连续至少2个月。该口径要求真正的多月扇扩张，不把第一个月的微弱反弹当成再启动。"},
+            "confirmed_reexpansion":"此前6个月至少出现过连续2个月扇收敛，且至少3个月处于成熟多头；当前月多头排列、收盘高于EMA20、EMA20/EMA50斜率均为正，月线状态已进入bull_fan_divergence且扇扩张连续至少2个月；当前月V形/慢底候选未激活。该口径要求真正的多月扇扩张，不把第一个月的微弱反弹当成再启动。"},
         "monthly_state_observations":len(rows),
         "early_restart":{"signal_months":len(early),"candidate_events":early,
             "dedup_sensitivity":_dedup_audit(early),"retrospective_cycle_group_audit":early_groups},
