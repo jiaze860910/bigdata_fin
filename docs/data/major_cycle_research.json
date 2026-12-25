@@ -137564,8 +137564,8 @@
       "candidate_count": 6,
       "background_counts": {
         "bear_market_v_recovery": 5,
-        "bull_trend_pullback_reacceleration": 0,
-        "unclassified_v_shape": 1
+        "bull_trend_pullback_reacceleration": 1,
+        "unclassified_v_shape": 0
       },
       "cases": [
         {
@@ -137590,14 +137590,16 @@
             "prior_12m_bull_order": 0,
             "candidate_month_price_vs_ema50_pct": null,
             "candidate_month_ema50_slope_3m_pct": -0.742,
+            "candidate_month_bull_order": false,
+            "candidate_month_positive_slope_count": 7,
             "candidate_month_negative_slope_count": 0
           }
         },
         {
           "date": "2014-05-30",
-          "background_type": "unclassified_v_shape",
+          "background_type": "bull_trend_pullback_reacceleration",
           "bear_evidence": false,
-          "bull_context_evidence": false,
+          "bull_context_evidence": true,
           "metrics": {
             "prior_6m_bear_expansion": 0,
             "prior_12m_bear_expansion": 0,
@@ -137615,6 +137617,8 @@
             "prior_12m_bull_order": 11,
             "candidate_month_price_vs_ema50_pct": null,
             "candidate_month_ema50_slope_3m_pct": 3.764,
+            "candidate_month_bull_order": false,
+            "candidate_month_positive_slope_count": 5,
             "candidate_month_negative_slope_count": 2
           }
         },
@@ -137640,6 +137644,8 @@
             "prior_12m_bull_order": 0,
             "candidate_month_price_vs_ema50_pct": -3.915,
             "candidate_month_ema50_slope_3m_pct": -0.534,
+            "candidate_month_bull_order": false,
+            "candidate_month_positive_slope_count": 7,
             "candidate_month_negative_slope_count": 0
           }
         },
@@ -137665,6 +137671,8 @@
             "prior_12m_bull_order": 0,
             "candidate_month_price_vs_ema50_pct": -2.372,
             "candidate_month_ema50_slope_3m_pct": -0.483,
+            "candidate_month_bull_order": false,
+            "candidate_month_positive_slope_count": 7,
             "candidate_month_negative_slope_count": 0
           }
         },
@@ -137690,6 +137698,8 @@
             "prior_12m_bull_order": 0,
             "candidate_month_price_vs_ema50_pct": 1.802,
             "candidate_month_ema50_slope_3m_pct": 0.023,
+            "candidate_month_bull_order": false,
+            "candidate_month_positive_slope_count": 7,
             "candidate_month_negative_slope_count": 0
           }
         },
@@ -137715,6 +137725,8 @@
             "prior_12m_bull_order": 0,
             "candidate_month_price_vs_ema50_pct": 7.506,
             "candidate_month_ema50_slope_3m_pct": -0.018,
+            "candidate_month_bull_order": false,
+            "candidate_month_positive_slope_count": 7,
             "candidate_month_negative_slope_count": 0
           }
         }
@@ -137725,219 +137737,219 @@
           "bear_order_months_min": 2,
           "below_ema50_months_min": 3,
           "bear_background_cases": 5,
-          "bull_context_cases": 0,
-          "unclassified_cases": 1
+          "bull_context_cases": 1,
+          "unclassified_cases": 0
         },
         {
           "bear_state_months_min": 1,
           "bear_order_months_min": 2,
           "below_ema50_months_min": 4,
           "bear_background_cases": 5,
-          "bull_context_cases": 0,
-          "unclassified_cases": 1
+          "bull_context_cases": 1,
+          "unclassified_cases": 0
         },
         {
           "bear_state_months_min": 1,
           "bear_order_months_min": 2,
           "below_ema50_months_min": 6,
           "bear_background_cases": 5,
-          "bull_context_cases": 0,
-          "unclassified_cases": 1
+          "bull_context_cases": 1,
+          "unclassified_cases": 0
         },
         {
           "bear_state_months_min": 1,
           "bear_order_months_min": 3,
           "below_ema50_months_min": 3,
           "bear_background_cases": 5,
-          "bull_context_cases": 0,
-          "unclassified_cases": 1
+          "bull_context_cases": 1,
+          "unclassified_cases": 0
         },
         {
           "bear_state_months_min": 1,
           "bear_order_months_min": 3,
           "below_ema50_months_min": 4,
           "bear_background_cases": 5,
-          "bull_context_cases": 0,
-          "unclassified_cases": 1
+          "bull_context_cases": 1,
+          "unclassified_cases": 0
         },
         {
           "bear_state_months_min": 1,
           "bear_order_months_min": 3,
           "below_ema50_months_min": 6,
           "bear_background_cases": 5,
-          "bull_context_cases": 0,
-          "unclassified_cases": 1
+          "bull_context_cases": 1,
+          "unclassified_cases": 0
         },
         {
           "bear_state_months_min": 1,
           "bear_order_months_min": 4,
           "below_ema50_months_min": 3,
           "bear_background_cases": 5,
-          "bull_context_cases": 0,
-          "unclassified_cases": 1
+          "bull_context_cases": 1,
+          "unclassified_cases": 0
         },
         {
           "bear_state_months_min": 1,
           "bear_order_months_min": 4,
           "below_ema50_months_min": 4,
           "bear_background_cases": 5,
-          "bull_context_cases": 0,
-          "unclassified_cases": 1
+          "bull_context_cases": 1,
+          "unclassified_cases": 0
         },
         {
           "bear_state_months_min": 1,
           "bear_order_months_min": 4,
           "below_ema50_months_min": 6,
           "bear_background_cases": 5,
-          "bull_context_cases": 0,
-          "unclassified_cases": 1
+          "bull_context_cases": 1,
+          "unclassified_cases": 0
         },
         {
           "bear_state_months_min": 2,
           "bear_order_months_min": 2,
           "below_ema50_months_min": 3,
           "bear_background_cases": 5,
-          "bull_context_cases": 0,
-          "unclassified_cases": 1
+          "bull_context_cases": 1,
+          "unclassified_cases": 0
         },
         {
           "bear_state_months_min": 2,
           "bear_order_months_min": 2,
           "below_ema50_months_min": 4,
           "bear_background_cases": 5,
-          "bull_context_cases": 0,
-          "unclassified_cases": 1
+          "bull_context_cases": 1,
+          "unclassified_cases": 0
         },
         {
           "bear_state_months_min": 2,
           "bear_order_months_min": 2,
           "below_ema50_months_min": 6,
           "bear_background_cases": 5,
-          "bull_context_cases": 0,
-          "unclassified_cases": 1
+          "bull_context_cases": 1,
+          "unclassified_cases": 0
         },
         {
           "bear_state_months_min": 2,
           "bear_order_months_min": 3,
           "below_ema50_months_min": 3,
           "bear_background_cases": 5,
-          "bull_context_cases": 0,
-          "unclassified_cases": 1
+          "bull_context_cases": 1,
+          "unclassified_cases": 0
         },
         {
           "bear_state_months_min": 2,
           "bear_order_months_min": 3,
           "below_ema50_months_min": 4,
           "bear_background_cases": 5,
-          "bull_context_cases": 0,
-          "unclassified_cases": 1
+          "bull_context_cases": 1,
+          "unclassified_cases": 0
         },
         {
           "bear_state_months_min": 2,
           "bear_order_months_min": 3,
           "below_ema50_months_min": 6,
           "bear_background_cases": 5,
-          "bull_context_cases": 0,
-          "unclassified_cases": 1
+          "bull_context_cases": 1,
+          "unclassified_cases": 0
         },
         {
           "bear_state_months_min": 2,
           "bear_order_months_min": 4,
           "below_ema50_months_min": 3,
           "bear_background_cases": 5,
-          "bull_context_cases": 0,
-          "unclassified_cases": 1
+          "bull_context_cases": 1,
+          "unclassified_cases": 0
         },
         {
           "bear_state_months_min": 2,
           "bear_order_months_min": 4,
           "below_ema50_months_min": 4,
           "bear_background_cases": 5,
-          "bull_context_cases": 0,
-          "unclassified_cases": 1
+          "bull_context_cases": 1,
+          "unclassified_cases": 0
         },
         {
           "bear_state_months_min": 2,
           "bear_order_months_min": 4,
           "below_ema50_months_min": 6,
           "bear_background_cases": 5,
-          "bull_context_cases": 0,
-          "unclassified_cases": 1
+          "bull_context_cases": 1,
+          "unclassified_cases": 0
         },
         {
           "bear_state_months_min": 3,
           "bear_order_months_min": 2,
           "below_ema50_months_min": 3,
           "bear_background_cases": 5,
-          "bull_context_cases": 0,
-          "unclassified_cases": 1
+          "bull_context_cases": 1,
+          "unclassified_cases": 0
         },
         {
           "bear_state_months_min": 3,
           "bear_order_months_min": 2,
           "below_ema50_months_min": 4,
           "bear_background_cases": 5,
-          "bull_context_cases": 0,
-          "unclassified_cases": 1
+          "bull_context_cases": 1,
+          "unclassified_cases": 0
         },
         {
           "bear_state_months_min": 3,
           "bear_order_months_min": 2,
           "below_ema50_months_min": 6,
           "bear_background_cases": 5,
-          "bull_context_cases": 0,
-          "unclassified_cases": 1
+          "bull_context_cases": 1,
+          "unclassified_cases": 0
         },
         {
           "bear_state_months_min": 3,
           "bear_order_months_min": 3,
           "below_ema50_months_min": 3,
           "bear_background_cases": 5,
-          "bull_context_cases": 0,
-          "unclassified_cases": 1
+          "bull_context_cases": 1,
+          "unclassified_cases": 0
         },
         {
           "bear_state_months_min": 3,
           "bear_order_months_min": 3,
           "below_ema50_months_min": 4,
           "bear_background_cases": 5,
-          "bull_context_cases": 0,
-          "unclassified_cases": 1
+          "bull_context_cases": 1,
+          "unclassified_cases": 0
         },
         {
           "bear_state_months_min": 3,
           "bear_order_months_min": 3,
           "below_ema50_months_min": 6,
           "bear_background_cases": 5,
-          "bull_context_cases": 0,
-          "unclassified_cases": 1
+          "bull_context_cases": 1,
+          "unclassified_cases": 0
         },
         {
           "bear_state_months_min": 3,
           "bear_order_months_min": 4,
           "below_ema50_months_min": 3,
           "bear_background_cases": 5,
-          "bull_context_cases": 0,
-          "unclassified_cases": 1
+          "bull_context_cases": 1,
+          "unclassified_cases": 0
         },
         {
           "bear_state_months_min": 3,
           "bear_order_months_min": 4,
           "below_ema50_months_min": 4,
           "bear_background_cases": 5,
-          "bull_context_cases": 0,
-          "unclassified_cases": 1
+          "bull_context_cases": 1,
+          "unclassified_cases": 0
         },
         {
           "bear_state_months_min": 3,
           "bear_order_months_min": 4,
           "below_ema50_months_min": 6,
           "bear_background_cases": 5,
-          "bull_context_cases": 0,
-          "unclassified_cases": 1
+          "bull_context_cases": 1,
+          "unclassified_cases": 0
         }
       ],
-      "method": "每个V形candidate启动月仅读取此前6/12个已完成自然月；综合空头扇状态、bear_order、负斜率EMA广度、价格低于EMA50持续月数，并识别多头排列背景。组合仅作分类稳定性诊断，不选定正式门槛。",
+      "method": "每个V形candidate启动月仅读取此前6/12个已完成自然月；综合空头扇状态、bear_order、负斜率EMA广度、价格低于EMA50持续月数，并识别既有多头排列背景；EMA50历史不足时不把缺失值当作否定证据。组合仅作分类稳定性诊断，不选定正式门槛。",
       "limitations": [
         "前置窗口不包含候选启动月；不使用未来月线或事后周期标签。",
         "背景标签仅解释熊市恢复、牛市内部回调或未分类结构，不改变V形原始路径状态。",
