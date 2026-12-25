@@ -4,6 +4,8 @@ on:
     paths:
       - 'tools/cyb_major_cycle_research.py'
       - 'tools/cyb_top_bear_transition.py'
+      - 'tools/cyb_top_risk_causal.py'
+      - 'tests/test_cyb_top_risk_causal.py'
       - 'tests/test_cyb_top_bear_transition.py'
       - 'tools/cyb_event_level_audit.py'
       - 'tools/cyb_bottom_candidate_gate.py'
