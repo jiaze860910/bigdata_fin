@@ -18,7 +18,7 @@ from cyb_bottom_reversal import bottom_reversal_state_machine_audit
 from cyb_bottom_pathways import bottom_pathway_comparison_audit
 from cyb_dual_path_cycle import dual_path_cycle_audit, causal_dual_path_replay, confirmation_quality_audit
 from cyb_lifecycle_audit import full_cycle_lifecycle_audit
-from cyb_monthly_ema_fan import monthly_ema_fan_audit, monthly_fan_weekly_gate_audit, monthly_fan_combined_structure_audit, monthly_fan_walk_forward_audit
+from cyb_monthly_ema_fan import monthly_ema_fan_audit, monthly_fan_weekly_gate_audit, monthly_fan_combined_structure_audit, monthly_fan_walk_forward_audit, monthly_fan_three_path_audit
 
 DEFAULT_CSV = Path("real_data/01_指数数据/cyb_index_daily.csv")
 DEFAULT_OUTPUT = Path("research/cyb_major_cycle_research.json")
@@ -2724,6 +2724,8 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         monthly_fan_gate.get("signal_records", []))
     monthly_fan_walk_forward = monthly_fan_walk_forward_audit(
         monthly_fan_gate.get("signal_records", []), monthly_ema_fan.get("monthly_states", []))
+    monthly_fan_three_path = monthly_fan_three_path_audit(
+        rows, lifecycle_audit, label_audit)
     bottom_reversal_state_machine = bottom_reversal_state_machine_audit(
         bottom_formation["weekly_states"], regime_context["weekly_regime_states"],
         rebound_pct=0.08, pullback_pct=0.05, anchor_tolerance_pct=0.02,
@@ -2741,7 +2743,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
     trough_coverage = historical_trough_coverage_audit(bottom_formation["weekly_states"], daily_ohlc if daily_ohlc is not None else [(d, close, close, close) for d, close in rows], bear_audit)
     return {
         "model": "创业板完整大周期研究版",
-        "version": "1.3.4",
+        "version": "1.3.5",
         "data_start": rows[0][0].isoformat(),
         "analysis_start": START_DATE.isoformat(),
         "data_end": rows[-1][0].isoformat(),
@@ -2776,6 +2778,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         "monthly_fan_weekly_gate_audit": monthly_fan_gate,
         "monthly_fan_combined_structure_audit": monthly_fan_combined,
         "monthly_fan_walk_forward_audit": monthly_fan_walk_forward,
+        "monthly_fan_three_path_audit": monthly_fan_three_path,
         "bottom_reversal_state_machine_audit": bottom_reversal_state_machine,
         "bottom_pathway_comparison_audit": bottom_pathways,
         "dual_path_cycle_audit": dual_path_cycle,
