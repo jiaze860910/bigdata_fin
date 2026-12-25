@@ -51,7 +51,7 @@ class MonthlyEmaFanTests(unittest.TestCase):
         )
         self.assertTrue(audit["research_only"])
         self.assertTrue(audit["historical_phase_comparison"][0]["retrospective_label_only"])
-        self.assertEqual(audit["version"], "1.2.9")
+        self.assertEqual(audit["version"], "1.3.0")
 
 
     def test_fan_width_records_sharp_convergence(self):
