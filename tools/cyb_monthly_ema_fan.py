@@ -173,7 +173,7 @@ def monthly_ema_fan_audit(daily_rows, historical_cycles=None, as_of_date=None):
 
     latest = states[-1] if states else None
     return {
-        "version": "1.2.4",
+        "version": "1.2.5",
         "method": (
             "日线收盘价聚合为完整自然月最后交易日收盘；EMA3/5/8/10/12/15/20构成主均线扇，"
             "EMA50作长期背景；用扇形排序、3个月EMA10斜率和3个月扇形间距变化识别发散/收敛。"
