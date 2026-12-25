@@ -880,11 +880,14 @@ def monthly_fan_three_path_stress_audit(monthly_states, weekly_confirmations, we
     linked_by_path = {key: {} for key in path_keys}
     for day in confirmations:
         d = _date.fromisoformat(day)
+        context_date = next((x.get("monthly_context_date") for x in (weekly_confirmations or [])
+                             if x.get("date") == day and x.get("monthly_context_date")), day)
+        context_d = _date.fromisoformat(context_date)
         per_path = {}
         for key in path_keys:
             eligible = [ep for ep in episodes[key]
-                        if ep["start_date"] <= day and
-                        (_date.fromisoformat(day) - _date.fromisoformat(ep["end_date"])).days <= 365]
+                        if ep["start_date"] <= context_date and
+                        (context_d - _date.fromisoformat(ep["end_date"])).days <= 365]
             eligible.sort(key=lambda ep: ep["start_date"])
             ep = eligible[-1] if eligible else None
             if ep is None:
