@@ -8,6 +8,8 @@ on:
       - 'tools/cyb_trend_momentum_divergence.py'
       - 'tools/cyb_dual_recovery_paths.py'
       - 'tools/cyb_midcycle_reacceleration.py'
+      - 'tools/cyb_top_bear_transition.py'
+      - 'tests/test_cyb_top_bear_transition.py'
       - 'tools/cyb_event_level_audit.py'
       - 'tests/test_cyb_event_level_audit.py'
       - 'tests/test_cyb_bottom_candidate_gate.py'
