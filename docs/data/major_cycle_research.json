@@ -125303,6 +125303,7 @@
         "status": "inactive",
         "watch": false,
         "candidate": false,
+        "candidate_start_date": null,
         "streak_months": 0,
         "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
       },
@@ -125310,6 +125311,7 @@
         "status": "watch",
         "watch": true,
         "candidate": false,
+        "candidate_start_date": null,
         "streak_months": 0,
         "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
       },
@@ -125336,6 +125338,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -125343,6 +125346,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -125369,6 +125373,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -125376,6 +125381,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -125402,6 +125408,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -125409,6 +125416,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -125435,6 +125443,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -125442,6 +125451,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -125468,6 +125478,7 @@
             "status": "candidate",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2010-10-29",
             "streak_months": 1,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -125475,6 +125486,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -125501,6 +125513,7 @@
             "status": "confirmed",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2010-10-29",
             "streak_months": 2,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -125508,6 +125521,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -125534,6 +125548,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -125541,6 +125556,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -125567,6 +125583,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -125574,6 +125591,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -125600,6 +125618,7 @@
             "status": "candidate",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2011-02-28",
             "streak_months": 1,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -125607,6 +125626,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -125633,6 +125653,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -125640,6 +125661,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -125666,6 +125688,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -125673,6 +125696,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -125699,6 +125723,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -125706,6 +125731,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -125732,6 +125758,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -125739,6 +125766,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -125765,6 +125793,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -125772,6 +125801,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -125798,6 +125828,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -125805,6 +125836,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -125831,6 +125863,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -125838,6 +125871,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -125864,6 +125898,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -125871,6 +125906,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -125897,6 +125933,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -125904,6 +125941,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -125930,6 +125968,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -125937,6 +125976,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -125963,6 +126003,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -125970,6 +126011,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -125996,6 +126038,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -126003,6 +126046,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -126029,6 +126073,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -126036,6 +126081,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -126062,6 +126108,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -126069,6 +126116,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -126095,6 +126143,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -126102,6 +126151,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -126128,6 +126178,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -126135,6 +126186,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -126161,6 +126213,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -126168,6 +126221,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -126194,6 +126248,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -126201,6 +126256,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -126227,6 +126283,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -126234,6 +126291,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -126260,6 +126318,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -126267,6 +126326,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -126293,6 +126353,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -126300,6 +126361,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -126326,6 +126388,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -126333,6 +126396,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -126359,6 +126423,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -126366,6 +126431,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -126392,6 +126458,7 @@
             "status": "candidate",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2013-02-28",
             "streak_months": 1,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -126399,6 +126466,7 @@
             "status": "candidate",
             "watch": false,
             "candidate": true,
+            "candidate_start_date": "2013-02-28",
             "streak_months": 1,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -126425,6 +126493,7 @@
             "status": "confirmed",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2013-02-28",
             "streak_months": 2,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -126432,6 +126501,7 @@
             "status": "confirmed",
             "watch": false,
             "candidate": true,
+            "candidate_start_date": "2013-02-28",
             "streak_months": 2,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -126458,6 +126528,7 @@
             "status": "confirmed",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2013-02-28",
             "streak_months": 3,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -126465,6 +126536,7 @@
             "status": "confirmed",
             "watch": false,
             "candidate": true,
+            "candidate_start_date": "2013-02-28",
             "streak_months": 3,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -126491,6 +126563,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -126498,6 +126571,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -126524,6 +126598,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -126531,6 +126606,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -126557,6 +126633,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -126564,6 +126641,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -126590,6 +126668,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -126597,6 +126676,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -126623,6 +126703,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -126630,6 +126711,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -126656,6 +126738,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -126663,6 +126746,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -126689,6 +126773,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -126696,6 +126781,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -126722,6 +126808,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -126729,6 +126816,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -126755,6 +126843,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -126762,6 +126851,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -126788,6 +126878,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -126795,6 +126886,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -126821,6 +126913,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -126828,6 +126921,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -126854,6 +126948,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -126861,6 +126956,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -126887,6 +126983,7 @@
             "status": "candidate",
             "watch": false,
             "candidate": true,
+            "candidate_start_date": "2014-05-30",
             "streak_months": 1,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -126894,6 +126991,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -126920,6 +127018,7 @@
             "status": "confirmed",
             "watch": false,
             "candidate": true,
+            "candidate_start_date": "2014-05-30",
             "streak_months": 2,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -126927,6 +127026,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -126953,6 +127053,7 @@
             "status": "confirmed",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2014-05-30",
             "streak_months": 3,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -126960,6 +127061,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -126986,6 +127088,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -126993,6 +127096,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -127019,6 +127123,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -127026,6 +127131,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -127052,6 +127158,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -127059,6 +127166,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -127085,6 +127193,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -127092,6 +127201,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -127118,6 +127228,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -127125,6 +127236,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -127151,6 +127263,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -127158,6 +127271,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -127184,6 +127298,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -127191,6 +127306,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -127217,6 +127333,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -127224,6 +127341,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -127250,6 +127368,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -127257,6 +127376,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -127283,6 +127403,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -127290,6 +127411,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -127316,6 +127438,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -127323,6 +127446,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -127349,6 +127473,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -127356,6 +127481,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -127382,6 +127508,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -127389,6 +127516,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -127415,6 +127543,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -127422,6 +127551,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -127448,6 +127578,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -127455,6 +127586,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -127481,6 +127613,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -127488,6 +127621,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -127514,6 +127648,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -127521,6 +127656,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -127547,6 +127683,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -127554,6 +127691,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -127580,6 +127718,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -127587,6 +127726,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -127613,6 +127753,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -127620,6 +127761,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -127646,6 +127788,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -127653,6 +127796,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -127679,6 +127823,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -127686,6 +127831,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -127712,6 +127858,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -127719,6 +127866,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -127745,6 +127893,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -127752,6 +127901,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -127778,6 +127928,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -127785,6 +127936,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -127811,6 +127963,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -127818,6 +127971,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -127844,6 +127998,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -127851,6 +128006,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -127877,6 +128033,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -127884,6 +128041,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -127910,6 +128068,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -127917,6 +128076,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -127943,6 +128103,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -127950,6 +128111,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -127976,6 +128138,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -127983,6 +128146,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -128009,6 +128173,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -128016,6 +128181,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -128042,6 +128208,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -128049,6 +128216,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -128075,6 +128243,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -128082,6 +128251,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -128108,6 +128278,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -128115,6 +128286,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -128141,6 +128313,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -128148,6 +128321,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -128174,6 +128348,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -128181,6 +128356,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -128207,6 +128383,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -128214,6 +128391,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -128240,6 +128418,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -128247,6 +128426,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -128273,6 +128453,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -128280,6 +128461,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -128306,6 +128488,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -128313,6 +128496,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -128339,6 +128523,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -128346,6 +128531,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -128372,6 +128558,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -128379,6 +128566,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -128405,6 +128593,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -128412,6 +128601,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -128438,6 +128628,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -128445,6 +128636,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -128471,6 +128663,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -128478,6 +128671,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -128504,6 +128698,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -128511,6 +128706,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -128537,6 +128733,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -128544,6 +128741,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -128570,6 +128768,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -128577,6 +128776,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -128603,6 +128803,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -128610,6 +128811,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -128636,6 +128838,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -128643,6 +128846,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -128669,6 +128873,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -128676,6 +128881,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -128702,6 +128908,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -128709,6 +128916,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -128735,6 +128943,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -128742,6 +128951,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -128768,6 +128978,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -128775,6 +128986,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -128801,6 +129013,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -128808,6 +129021,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -128834,6 +129048,7 @@
             "status": "candidate",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2019-04-30",
             "streak_months": 1,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -128841,6 +129056,7 @@
             "status": "candidate",
             "watch": false,
             "candidate": true,
+            "candidate_start_date": "2019-04-30",
             "streak_months": 1,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -128867,6 +129083,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -128874,6 +129091,7 @@
             "status": "confirmed",
             "watch": false,
             "candidate": true,
+            "candidate_start_date": "2019-04-30",
             "streak_months": 2,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -128900,6 +129118,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -128907,6 +129126,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -128933,6 +129153,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -128940,6 +129161,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -128966,6 +129188,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -128973,6 +129196,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -128999,6 +129223,7 @@
             "status": "candidate",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2019-09-30",
             "streak_months": 1,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -129006,6 +129231,7 @@
             "status": "candidate",
             "watch": false,
             "candidate": true,
+            "candidate_start_date": "2019-09-30",
             "streak_months": 1,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -129032,6 +129258,7 @@
             "status": "confirmed",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2019-09-30",
             "streak_months": 2,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -129039,6 +129266,7 @@
             "status": "confirmed",
             "watch": false,
             "candidate": true,
+            "candidate_start_date": "2019-09-30",
             "streak_months": 2,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -129065,6 +129293,7 @@
             "status": "confirmed",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2019-09-30",
             "streak_months": 3,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -129072,6 +129301,7 @@
             "status": "confirmed",
             "watch": false,
             "candidate": true,
+            "candidate_start_date": "2019-09-30",
             "streak_months": 3,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -129098,6 +129328,7 @@
             "status": "confirmed",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2019-09-30",
             "streak_months": 4,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -129105,6 +129336,7 @@
             "status": "confirmed",
             "watch": false,
             "candidate": true,
+            "candidate_start_date": "2019-09-30",
             "streak_months": 4,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -129131,6 +129363,7 @@
             "status": "confirmed",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2019-09-30",
             "streak_months": 5,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -129138,6 +129371,7 @@
             "status": "confirmed",
             "watch": false,
             "candidate": true,
+            "candidate_start_date": "2019-09-30",
             "streak_months": 5,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -129164,6 +129398,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -129171,6 +129406,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -129197,6 +129433,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -129204,6 +129441,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -129230,6 +129468,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -129237,6 +129476,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -129263,6 +129503,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -129270,6 +129511,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -129296,6 +129538,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -129303,6 +129546,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -129329,6 +129573,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -129336,6 +129581,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -129362,6 +129608,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -129369,6 +129616,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -129395,6 +129643,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -129402,6 +129651,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -129428,6 +129678,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -129435,6 +129686,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -129461,6 +129713,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -129468,6 +129721,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -129494,6 +129748,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -129501,6 +129756,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -129527,6 +129783,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -129534,6 +129791,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -129560,6 +129818,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -129567,6 +129826,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -129593,6 +129853,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -129600,6 +129861,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -129626,6 +129888,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -129633,6 +129896,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -129659,6 +129923,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -129666,6 +129931,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -129692,6 +129958,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -129699,6 +129966,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -129725,6 +129993,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -129732,6 +130001,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -129758,6 +130028,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -129765,6 +130036,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -129791,6 +130063,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -129798,6 +130071,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -129824,6 +130098,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -129831,6 +130106,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -129857,6 +130133,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -129864,6 +130141,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -129890,6 +130168,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -129897,6 +130176,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -129923,6 +130203,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -129930,6 +130211,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -129956,6 +130238,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -129963,6 +130246,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -129989,6 +130273,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -129996,6 +130281,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -130022,6 +130308,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -130029,6 +130316,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -130055,6 +130343,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -130062,6 +130351,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -130088,6 +130378,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -130095,6 +130386,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -130121,6 +130413,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -130128,6 +130421,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -130154,6 +130448,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -130161,6 +130456,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -130187,6 +130483,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -130194,6 +130491,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -130220,6 +130518,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -130227,6 +130526,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -130253,6 +130553,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -130260,6 +130561,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -130286,6 +130588,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -130293,6 +130596,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -130319,6 +130623,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -130326,6 +130631,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -130352,6 +130658,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -130359,6 +130666,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -130385,6 +130693,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -130392,6 +130701,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -130418,6 +130728,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -130425,6 +130736,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -130451,6 +130763,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -130458,6 +130771,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -130484,6 +130798,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -130491,6 +130806,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -130517,6 +130833,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -130524,6 +130841,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -130550,6 +130868,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -130557,6 +130876,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -130583,6 +130903,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -130590,6 +130911,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -130616,6 +130938,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -130623,6 +130946,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -130649,6 +130973,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -130656,6 +130981,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -130682,6 +131008,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -130689,6 +131016,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -130715,6 +131043,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -130722,6 +131051,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -130748,6 +131078,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -130755,6 +131086,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -130781,6 +131113,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -130788,6 +131121,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -130814,6 +131148,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -130821,6 +131156,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -130847,6 +131183,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -130854,6 +131191,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -130880,6 +131218,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -130887,6 +131226,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -130913,6 +131253,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -130920,6 +131261,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -130946,6 +131288,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -130953,6 +131296,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -130979,6 +131323,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -130986,6 +131331,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -131012,6 +131358,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -131019,6 +131366,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -131045,6 +131393,7 @@
             "status": "candidate",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2024-11-29",
             "streak_months": 1,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -131052,6 +131401,7 @@
             "status": "candidate",
             "watch": false,
             "candidate": true,
+            "candidate_start_date": "2024-11-29",
             "streak_months": 1,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -131078,6 +131428,7 @@
             "status": "confirmed",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2024-11-29",
             "streak_months": 2,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -131085,6 +131436,7 @@
             "status": "confirmed",
             "watch": false,
             "candidate": true,
+            "candidate_start_date": "2024-11-29",
             "streak_months": 2,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -131111,6 +131463,7 @@
             "status": "confirmed",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2024-11-29",
             "streak_months": 3,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -131118,6 +131471,7 @@
             "status": "confirmed",
             "watch": false,
             "candidate": true,
+            "candidate_start_date": "2024-11-29",
             "streak_months": 3,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -131144,6 +131498,7 @@
             "status": "confirmed",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2024-11-29",
             "streak_months": 4,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -131151,6 +131506,7 @@
             "status": "confirmed",
             "watch": false,
             "candidate": true,
+            "candidate_start_date": "2024-11-29",
             "streak_months": 4,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -131177,6 +131533,7 @@
             "status": "confirmed",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2024-11-29",
             "streak_months": 5,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -131184,6 +131541,7 @@
             "status": "confirmed",
             "watch": false,
             "candidate": true,
+            "candidate_start_date": "2024-11-29",
             "streak_months": 5,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -131210,6 +131568,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -131217,6 +131576,7 @@
             "status": "confirmed",
             "watch": false,
             "candidate": true,
+            "candidate_start_date": "2024-11-29",
             "streak_months": 6,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -131243,6 +131603,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -131250,6 +131611,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -131276,6 +131638,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -131283,6 +131646,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -131309,6 +131673,7 @@
             "status": "candidate",
             "watch": true,
             "candidate": true,
+            "candidate_start_date": "2025-07-31",
             "streak_months": 1,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -131316,6 +131681,7 @@
             "status": "candidate",
             "watch": false,
             "candidate": true,
+            "candidate_start_date": "2025-07-31",
             "streak_months": 1,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -131342,6 +131708,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -131349,6 +131716,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -131375,6 +131743,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -131382,6 +131751,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -131408,6 +131778,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -131415,6 +131786,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -131441,6 +131813,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -131448,6 +131821,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -131474,6 +131848,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -131481,6 +131856,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -131507,6 +131883,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -131514,6 +131891,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -131540,6 +131918,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -131547,6 +131926,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -131573,6 +131953,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -131580,6 +131961,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -131606,6 +131988,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -131613,6 +131996,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -131639,6 +132023,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -131646,6 +132031,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -131672,6 +132058,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -131679,6 +132066,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -131705,6 +132093,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -131712,6 +132101,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -131738,6 +132128,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -131745,6 +132136,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -131771,6 +132163,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -131778,6 +132171,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -131804,6 +132198,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -131811,6 +132206,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -131837,6 +132233,7 @@
             "status": "inactive",
             "watch": false,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
           },
@@ -131844,6 +132241,7 @@
             "status": "watch",
             "watch": true,
             "candidate": false,
+            "candidate_start_date": null,
             "streak_months": 0,
             "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
           },
@@ -132056,13 +132454,13 @@
         "paths": {
           "v_shape_recovery": {
             "status": "candidate",
-            "candidate_start_date": null,
-            "lead_days_to_weekly_confirmation": null
+            "candidate_start_date": "2013-02-28",
+            "lead_days_to_weekly_confirmation": 22
           },
           "slow_base_formation": {
             "status": "candidate",
-            "candidate_start_date": null,
-            "lead_days_to_weekly_confirmation": null
+            "candidate_start_date": "2013-02-28",
+            "lead_days_to_weekly_confirmation": 22
           },
           "bull_continuation": {
             "status": "inactive",
@@ -132078,18 +132476,18 @@
         "paths": {
           "v_shape_recovery": {
             "status": "watch",
-            "candidate_start_date": null,
-            "lead_days_to_weekly_confirmation": null
+            "candidate_start_date": "2013-02-28",
+            "lead_days_to_weekly_confirmation": 316
           },
           "slow_base_formation": {
             "status": "inactive",
-            "candidate_start_date": null,
-            "lead_days_to_weekly_confirmation": null
+            "candidate_start_date": "2013-02-28",
+            "lead_days_to_weekly_confirmation": 316
           },
           "bull_continuation": {
             "status": "watch",
-            "candidate_start_date": null,
-            "lead_days_to_weekly_confirmation": null
+            "candidate_start_date": "2013-05-31",
+            "lead_days_to_weekly_confirmation": 224
           }
         }
       },
@@ -132100,8 +132498,8 @@
         "paths": {
           "v_shape_recovery": {
             "status": "watch",
-            "candidate_start_date": null,
-            "lead_days_to_weekly_confirmation": null
+            "candidate_start_date": "2014-05-30",
+            "lead_days_to_weekly_confirmation": 140
           },
           "slow_base_formation": {
             "status": "inactive",
@@ -132122,13 +132520,13 @@
         "paths": {
           "v_shape_recovery": {
             "status": "candidate",
-            "candidate_start_date": null,
-            "lead_days_to_weekly_confirmation": null
+            "candidate_start_date": "2019-09-30",
+            "lead_days_to_weekly_confirmation": 0
           },
           "slow_base_formation": {
             "status": "candidate",
-            "candidate_start_date": null,
-            "lead_days_to_weekly_confirmation": null
+            "candidate_start_date": "2019-09-30",
+            "lead_days_to_weekly_confirmation": 0
           },
           "bull_continuation": {
             "status": "inactive",
@@ -132154,8 +132552,8 @@
           },
           "bull_continuation": {
             "status": "watch",
-            "candidate_start_date": null,
-            "lead_days_to_weekly_confirmation": null
+            "candidate_start_date": "2021-01-29",
+            "lead_days_to_weekly_confirmation": 119
           }
         }
       },
@@ -132176,8 +132574,8 @@
           },
           "bull_continuation": {
             "status": "watch",
-            "candidate_start_date": null,
-            "lead_days_to_weekly_confirmation": null
+            "candidate_start_date": "2021-05-31",
+            "lead_days_to_weekly_confirmation": 165
           }
         }
       },
@@ -132188,13 +132586,13 @@
         "paths": {
           "v_shape_recovery": {
             "status": "candidate",
-            "candidate_start_date": null,
-            "lead_days_to_weekly_confirmation": null
+            "candidate_start_date": "2024-11-29",
+            "lead_days_to_weekly_confirmation": 21
           },
           "slow_base_formation": {
             "status": "candidate",
-            "candidate_start_date": null,
-            "lead_days_to_weekly_confirmation": null
+            "candidate_start_date": "2024-11-29",
+            "lead_days_to_weekly_confirmation": 21
           },
           "bull_continuation": {
             "status": "inactive",
@@ -132210,13 +132608,13 @@
         "paths": {
           "v_shape_recovery": {
             "status": "confirmed",
-            "candidate_start_date": null,
-            "lead_days_to_weekly_confirmation": null
+            "candidate_start_date": "2024-11-29",
+            "lead_days_to_weekly_confirmation": 84
           },
           "slow_base_formation": {
             "status": "confirmed",
-            "candidate_start_date": null,
-            "lead_days_to_weekly_confirmation": null
+            "candidate_start_date": "2024-11-29",
+            "lead_days_to_weekly_confirmation": 84
           },
           "bull_continuation": {
             "status": "inactive",
@@ -132232,13 +132630,13 @@
         "paths": {
           "v_shape_recovery": {
             "status": "watch",
-            "candidate_start_date": null,
-            "lead_days_to_weekly_confirmation": null
+            "candidate_start_date": "2025-07-31",
+            "lead_days_to_weekly_confirmation": 43
           },
           "slow_base_formation": {
             "status": "inactive",
-            "candidate_start_date": null,
-            "lead_days_to_weekly_confirmation": null
+            "candidate_start_date": "2025-07-31",
+            "lead_days_to_weekly_confirmation": 43
           },
           "bull_continuation": {
             "status": "candidate",
@@ -132254,18 +132652,18 @@
         "paths": {
           "v_shape_recovery": {
             "status": "watch",
-            "candidate_start_date": null,
-            "lead_days_to_weekly_confirmation": null
+            "candidate_start_date": "2025-07-31",
+            "lead_days_to_weekly_confirmation": 267
           },
           "slow_base_formation": {
             "status": "inactive",
-            "candidate_start_date": null,
-            "lead_days_to_weekly_confirmation": null
+            "candidate_start_date": "2025-07-31",
+            "lead_days_to_weekly_confirmation": 267
           },
           "bull_continuation": {
             "status": "watch",
-            "candidate_start_date": null,
-            "lead_days_to_weekly_confirmation": null
+            "candidate_start_date": "2025-08-29",
+            "lead_days_to_weekly_confirmation": 238
           }
         }
       }
