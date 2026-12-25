@@ -934,10 +934,10 @@ def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cy
             "ema20_slope_3m_pct": s20, "price_vs_ema50_pct": row.get("price_vs_ema50_pct"),
             "paths": {
                 "v_shape_recovery": {"status": v_status, "watch": bool(v_watch),
-                    "candidate": bool(v_candidate), "streak_months": streaks["v_shape"],
+                    "candidate": bool(v_candidate), "candidate_start_date": path_starts["v_shape"], "streak_months": streaks["v_shape"],
                     "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"},
                 "slow_base_formation": {"status": slow_status, "watch": bool(slow_watch),
-                    "candidate": bool(slow_candidate), "streak_months": streaks["slow_base"],
+                    "candidate": bool(slow_candidate), "candidate_start_date": path_starts["slow_base"], "streak_months": streaks["slow_base"],
                     "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"},
                 "bull_continuation": {"status": continuation_status,
                     "watch": continuation_status in ("watch", "candidate", "confirmed"),
@@ -994,7 +994,12 @@ def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cy
         if month:
             path_details = {}
             for key, value in month["paths"].items():
-                start = value.get("candidate_start_date")
+                prior_candidates = [m["paths"][key].get("candidate_start_date")
+                    for m in enriched if m["date"] <= day and
+                    m["paths"][key].get("candidate_start_date")]
+                start = prior_candidates[-1] if prior_candidates else None
+                if start and (_date.fromisoformat(day) - _date.fromisoformat(start)).days > 365:
+                    start = None
                 path_details[key] = {"status": value["status"], "candidate_start_date": start,
                     "lead_days_to_weekly_confirmation": (
                         (_date.fromisoformat(day) - _date.fromisoformat(start)).days if start else None)}
