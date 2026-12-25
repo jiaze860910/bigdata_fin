@@ -176138,491 +176138,596 @@
   },
   "midcycle_reacceleration_audit": {
     "version": "1.5.3",
-    "path_definition": "确认日前已完成月线：此前6个月至少3个月处于多头排列且EMA20/EMA50三月斜率为正；前一个月多头排列且扇收敛连续至少2个月；当前月多头排列、收盘高于EMA20、EMA20/EMA50三月斜率均为正、扇宽较前月扩大；当前月V形/慢底候选未激活。价格高于EMA50超过30%不直接否决，但单独标记过度延伸。",
-    "signal_months": 6,
-    "candidate_events": [
-      {
-        "date": "2014-01-30",
-        "month_index": 43,
-        "close": 1495.978,
-        "trigger": true,
-        "prior_contraction_streak_months": 3,
-        "prior_6m_established_bull_months": 6,
-        "fan_width_pct": 21.609,
-        "prior_fan_width_pct": 20.809,
-        "ema20_slope_3m_pct": 11.485,
-        "ema50_slope_3m_pct": 5.981,
-        "price_vs_ema50_pct": null,
-        "overextended_above_ema50_gt30pct": false,
-        "monthly_bull_continuation_status": "watch",
-        "bottom_path_active": false,
-        "monthly_state": "bull_fan_flat",
-        "forward_outcomes": {
-          "3": {
-            "complete": true,
-            "observed_months": 3,
-            "return_pct": -14.22,
-            "mfe_pct": 0.0,
-            "mae_pct": -14.22,
-            "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
-          },
-          "6": {
-            "complete": true,
-            "observed_months": 6,
-            "return_pct": -10.12,
-            "mfe_pct": 0.0,
-            "mae_pct": -14.22,
-            "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
-          },
-          "12": {
-            "complete": true,
-            "observed_months": 12,
-            "return_pct": 12.34,
-            "mfe_pct": 12.34,
-            "mae_pct": -14.22,
-            "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
-          }
-        },
-        "feature_cutoff": "2014-01-30",
-        "cycle_anchor_retrospective_group_only": "2012-11-30"
-      },
-      {
-        "date": "2020-12-31",
-        "month_index": 126,
-        "close": 2966.256,
-        "trigger": true,
-        "prior_contraction_streak_months": 3,
-        "prior_6m_established_bull_months": 6,
-        "fan_width_pct": 18.774,
-        "prior_fan_width_pct": 17.664,
-        "ema20_slope_3m_pct": 8.86,
-        "ema50_slope_3m_pct": 5.385,
-        "price_vs_ema50_pct": 50.788,
-        "overextended_above_ema50_gt30pct": true,
-        "monthly_bull_continuation_status": "watch",
-        "bottom_path_active": false,
-        "monthly_state": "bull_fan_contraction",
-        "forward_outcomes": {
-          "3": {
-            "complete": true,
-            "observed_months": 3,
-            "return_pct": -7.0,
-            "mfe_pct": 5.48,
-            "mae_pct": -7.0,
-            "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
-          },
-          "6": {
-            "complete": true,
-            "observed_months": 6,
-            "return_pct": 17.22,
-            "mfe_pct": 17.22,
-            "mae_pct": -7.0,
-            "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
-          },
-          "12": {
-            "complete": true,
-            "observed_months": 12,
-            "return_pct": 12.02,
-            "mfe_pct": 17.85,
-            "mae_pct": -7.0,
-            "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
-          }
-        },
-        "feature_cutoff": "2020-12-31",
-        "cycle_anchor_retrospective_group_only": "2019-01-04"
-      },
-      {
-        "date": "2021-04-30",
-        "month_index": 130,
-        "close": 3091.395,
-        "trigger": true,
-        "prior_contraction_streak_months": 2,
-        "prior_6m_established_bull_months": 6,
-        "fan_width_pct": 15.796,
-        "prior_fan_width_pct": 15.628,
-        "ema20_slope_3m_pct": 6.713,
-        "ema50_slope_3m_pct": 5.119,
-        "price_vs_ema50_pct": 46.113,
-        "overextended_above_ema50_gt30pct": true,
-        "monthly_bull_continuation_status": "watch",
-        "bottom_path_active": false,
-        "monthly_state": "bull_fan_contraction",
-        "forward_outcomes": {
-          "3": {
-            "complete": true,
-            "observed_months": 3,
-            "return_pct": 11.28,
-            "mfe_pct": 12.48,
-            "mae_pct": 0.0,
-            "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
-          },
-          "6": {
-            "complete": true,
-            "observed_months": 6,
-            "return_pct": 8.39,
-            "mfe_pct": 12.48,
-            "mae_pct": 0.0,
-            "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
-          },
-          "12": {
-            "complete": true,
-            "observed_months": 12,
-            "return_pct": -24.98,
-            "mfe_pct": 13.07,
-            "mae_pct": -24.98,
-            "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
-          }
-        },
-        "feature_cutoff": "2021-04-30",
-        "cycle_anchor_retrospective_group_only": "2019-01-04"
-      },
-      {
-        "date": "2021-11-30",
-        "month_index": 137,
-        "close": 3495.593,
-        "trigger": true,
-        "prior_contraction_streak_months": 4,
-        "prior_6m_established_bull_months": 6,
-        "fan_width_pct": 13.636,
-        "prior_fan_width_pct": 13.246,
-        "ema20_slope_3m_pct": 5.637,
-        "ema50_slope_3m_pct": 5.25,
-        "price_vs_ema50_pct": 44.432,
-        "overextended_above_ema50_gt30pct": true,
-        "monthly_bull_continuation_status": "watch",
-        "bottom_path_active": false,
-        "monthly_state": "bull_fan_contraction",
-        "forward_outcomes": {
-          "3": {
-            "complete": true,
-            "observed_months": 3,
-            "return_pct": -17.57,
-            "mfe_pct": 0.0,
-            "mae_pct": -17.57,
-            "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
-          },
-          "6": {
-            "complete": true,
-            "observed_months": 6,
-            "return_pct": -31.2,
-            "mfe_pct": 0.0,
-            "mae_pct": -33.66,
-            "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
-          },
-          "12": {
-            "complete": true,
-            "observed_months": 12,
-            "return_pct": -32.91,
-            "mfe_pct": 0.0,
-            "mae_pct": -35.2,
-            "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
-          }
-        },
-        "feature_cutoff": "2021-11-30",
-        "cycle_anchor_retrospective_group_only": null
-      },
-      {
-        "date": "2026-01-30",
-        "month_index": 187,
-        "close": 3346.355,
-        "trigger": true,
-        "prior_contraction_streak_months": 2,
-        "prior_6m_established_bull_months": 5,
-        "fan_width_pct": 19.861,
-        "prior_fan_width_pct": 19.838,
-        "ema20_slope_3m_pct": 9.542,
-        "ema50_slope_3m_pct": 4.639,
-        "price_vs_ema50_pct": 40.729,
-        "overextended_above_ema50_gt30pct": true,
-        "monthly_bull_continuation_status": "watch",
-        "bottom_path_active": false,
-        "monthly_state": "bull_fan_contraction",
-        "forward_outcomes": {
-          "3": {
-            "complete": true,
-            "observed_months": 3,
-            "return_pct": 9.89,
-            "mfe_pct": 9.89,
-            "mae_pct": -4.82,
-            "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
-          },
-          "6": {
-            "complete": true,
-            "observed_months": 6,
-            "return_pct": -0.07,
-            "mfe_pct": 29.77,
-            "mae_pct": -4.82,
-            "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
-          },
-          "12": {
-            "complete": false,
-            "observed_months": 10,
-            "return_pct": null,
-            "mfe_pct": 29.77,
-            "mae_pct": -27.87,
-            "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
-          }
-        },
-        "feature_cutoff": "2026-01-30",
-        "cycle_anchor_retrospective_group_only": "2024-09-13"
-      },
-      {
-        "date": "2026-04-30",
-        "month_index": 190,
-        "close": 3677.15,
-        "trigger": true,
-        "prior_contraction_streak_months": 2,
-        "prior_6m_established_bull_months": 6,
-        "fan_width_pct": 18.117,
-        "prior_fan_width_pct": 16.823,
-        "ema20_slope_3m_pct": 8.397,
-        "ema50_slope_3m_pct": 4.841,
-        "price_vs_ema50_pct": 47.5,
-        "overextended_above_ema50_gt30pct": true,
-        "monthly_bull_continuation_status": "watch",
-        "bottom_path_active": false,
-        "monthly_state": "bull_fan_contraction",
-        "forward_outcomes": {
-          "3": {
-            "complete": true,
-            "observed_months": 3,
-            "return_pct": -9.06,
-            "mfe_pct": 18.1,
-            "mae_pct": -9.06,
-            "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
-          },
-          "6": {
-            "complete": true,
-            "observed_months": 6,
-            "return_pct": -34.36,
-            "mfe_pct": 18.1,
-            "mae_pct": -34.36,
-            "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
-          },
-          "12": {
-            "complete": false,
-            "observed_months": 7,
-            "return_pct": null,
-            "mfe_pct": 18.1,
-            "mae_pct": -34.36,
-            "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
-          }
-        },
-        "feature_cutoff": "2026-04-30",
-        "cycle_anchor_retrospective_group_only": "2024-09-13"
-      }
-    ],
-    "dedup_sensitivity": {
-      "3": {
-        "window_months": 3,
-        "retained_events": 5,
-        "removed_nearby_events": 1,
-        "retained_dates": [
-          "2014-01-30",
-          "2020-12-31",
-          "2021-04-30",
-          "2021-11-30",
-          "2026-01-30"
-        ],
-        "forward_3m": {
-          "events": 5,
-          "complete": 5,
-          "positive_return_events": 2,
-          "median_return_pct": -7.0,
-          "median_monthly_close_mae_pct": -7.0
-        },
-        "forward_6m": {
-          "events": 5,
-          "complete": 5,
-          "positive_return_events": 2,
-          "median_return_pct": -0.07,
-          "median_monthly_close_mae_pct": -7.0
-        },
-        "forward_12m": {
-          "events": 5,
-          "complete": 4,
-          "positive_return_events": 2,
-          "median_return_pct": -6.48,
-          "median_monthly_close_mae_pct": -19.6
-        }
-      },
-      "6": {
-        "window_months": 6,
-        "retained_events": 4,
-        "removed_nearby_events": 2,
-        "retained_dates": [
-          "2014-01-30",
-          "2020-12-31",
-          "2021-11-30",
-          "2026-01-30"
-        ],
-        "forward_3m": {
-          "events": 4,
-          "complete": 4,
-          "positive_return_events": 1,
-          "median_return_pct": -10.61,
-          "median_monthly_close_mae_pct": -10.61
-        },
-        "forward_6m": {
-          "events": 4,
-          "complete": 4,
-          "positive_return_events": 1,
-          "median_return_pct": -5.09,
-          "median_monthly_close_mae_pct": -10.61
-        },
-        "forward_12m": {
-          "events": 4,
-          "complete": 3,
-          "positive_return_events": 2,
-          "median_return_pct": 12.02,
-          "median_monthly_close_mae_pct": -14.22
-        }
-      },
-      "12": {
-        "window_months": 12,
-        "retained_events": 3,
-        "removed_nearby_events": 3,
-        "retained_dates": [
-          "2014-01-30",
-          "2020-12-31",
-          "2026-01-30"
-        ],
-        "forward_3m": {
-          "events": 3,
-          "complete": 3,
-          "positive_return_events": 1,
-          "median_return_pct": -7.0,
-          "median_monthly_close_mae_pct": -7.0
-        },
-        "forward_6m": {
-          "events": 3,
-          "complete": 3,
-          "positive_return_events": 1,
-          "median_return_pct": -0.07,
-          "median_monthly_close_mae_pct": -7.0
-        },
-        "forward_12m": {
-          "events": 3,
-          "complete": 2,
-          "positive_return_events": 2,
-          "median_return_pct": 12.18,
-          "median_monthly_close_mae_pct": -10.61
-        }
-      }
-    },
-    "retrospective_cycle_group_audit": {
-      "2012-11-30": {
-        "events": 1,
-        "forward_3m": {
-          "events": 1,
-          "complete": 1,
-          "positive_return_events": 0,
-          "median_return_pct": -14.22,
-          "median_monthly_close_mae_pct": -14.22
-        },
-        "forward_6m": {
-          "events": 1,
-          "complete": 1,
-          "positive_return_events": 0,
-          "median_return_pct": -10.12,
-          "median_monthly_close_mae_pct": -14.22
-        },
-        "forward_12m": {
-          "events": 1,
-          "complete": 1,
-          "positive_return_events": 1,
-          "median_return_pct": 12.34,
-          "median_monthly_close_mae_pct": -14.22
-        },
-        "dates": [
-          "2014-01-30"
-        ]
-      },
-      "2019-01-04": {
-        "events": 2,
-        "forward_3m": {
-          "events": 2,
-          "complete": 2,
-          "positive_return_events": 1,
-          "median_return_pct": 2.14,
-          "median_monthly_close_mae_pct": -3.5
-        },
-        "forward_6m": {
-          "events": 2,
-          "complete": 2,
-          "positive_return_events": 2,
-          "median_return_pct": 12.8,
-          "median_monthly_close_mae_pct": -3.5
-        },
-        "forward_12m": {
-          "events": 2,
-          "complete": 2,
-          "positive_return_events": 1,
-          "median_return_pct": -6.48,
-          "median_monthly_close_mae_pct": -15.99
-        },
-        "dates": [
-          "2020-12-31",
-          "2021-04-30"
-        ]
-      },
-      "2024-09-13": {
-        "events": 2,
-        "forward_3m": {
-          "events": 2,
-          "complete": 2,
-          "positive_return_events": 1,
-          "median_return_pct": 0.42,
-          "median_monthly_close_mae_pct": -6.94
-        },
-        "forward_6m": {
-          "events": 2,
-          "complete": 2,
-          "positive_return_events": 0,
-          "median_return_pct": -17.21,
-          "median_monthly_close_mae_pct": -19.59
-        },
-        "forward_12m": {
-          "events": 2,
-          "complete": 0,
-          "positive_return_events": 0,
-          "median_return_pct": null,
-          "median_monthly_close_mae_pct": null
-        },
-        "dates": [
-          "2026-01-30",
-          "2026-04-30"
-        ]
-      },
-      "unassigned_or_after_peak": {
-        "events": 1,
-        "forward_3m": {
-          "events": 1,
-          "complete": 1,
-          "positive_return_events": 0,
-          "median_return_pct": -17.57,
-          "median_monthly_close_mae_pct": -17.57
-        },
-        "forward_6m": {
-          "events": 1,
-          "complete": 1,
-          "positive_return_events": 0,
-          "median_return_pct": -31.2,
-          "median_monthly_close_mae_pct": -33.66
-        },
-        "forward_12m": {
-          "events": 1,
-          "complete": 1,
-          "positive_return_events": 0,
-          "median_return_pct": -32.91,
-          "median_monthly_close_mae_pct": -35.2
-        },
-        "dates": [
-          "2021-11-30"
-        ]
-      }
+    "path_definition": {
+      "early_restart": "此前6个月至少3个月处于多头排列且EMA20/EMA50三月斜率为正；前一个月多头排列且扇收敛连续至少2个月；当前月多头排列、收盘高于EMA20、EMA20/EMA50三月斜率均为正、扇宽较前月扩大；当前月V形/慢底候选未激活。",
+      "confirmed_reexpansion": "满足early_restart全部条件，并且当前月状态已经进入bull_fan_divergence、扇扩张连续至少2个月。该口径要求真正的多月扇扩张，不把第一个月的微弱反弹当成再启动。"
     },
     "monthly_state_observations": 167,
+    "early_restart": {
+      "signal_months": 6,
+      "candidate_events": [
+        {
+          "date": "2014-01-30",
+          "month_index": 43,
+          "close": 1495.978,
+          "early_restart_trigger": true,
+          "confirmed_reexpansion_trigger": false,
+          "prior_contraction_streak_months": 3,
+          "prior_6m_established_bull_months": 6,
+          "fan_width_pct": 21.609,
+          "prior_fan_width_pct": 20.809,
+          "fan_expansion_streak_months": 1,
+          "ema20_slope_3m_pct": 11.485,
+          "ema50_slope_3m_pct": 5.981,
+          "price_vs_ema50_pct": null,
+          "overextended_above_ema50_gt30pct": false,
+          "monthly_bull_continuation_status": "watch",
+          "bottom_path_active": false,
+          "monthly_state": "bull_fan_flat",
+          "forward_outcomes": {
+            "3": {
+              "complete": true,
+              "observed_months": 3,
+              "return_pct": -14.22,
+              "mfe_pct": 0.0,
+              "mae_pct": -14.22,
+              "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
+            },
+            "6": {
+              "complete": true,
+              "observed_months": 6,
+              "return_pct": -10.12,
+              "mfe_pct": 0.0,
+              "mae_pct": -14.22,
+              "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
+            },
+            "12": {
+              "complete": true,
+              "observed_months": 12,
+              "return_pct": 12.34,
+              "mfe_pct": 12.34,
+              "mae_pct": -14.22,
+              "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
+            }
+          },
+          "feature_cutoff": "2014-01-30",
+          "cycle_anchor_retrospective_group_only": "2012-11-30"
+        },
+        {
+          "date": "2020-12-31",
+          "month_index": 126,
+          "close": 2966.256,
+          "early_restart_trigger": true,
+          "confirmed_reexpansion_trigger": false,
+          "prior_contraction_streak_months": 3,
+          "prior_6m_established_bull_months": 6,
+          "fan_width_pct": 18.774,
+          "prior_fan_width_pct": 17.664,
+          "fan_expansion_streak_months": 1,
+          "ema20_slope_3m_pct": 8.86,
+          "ema50_slope_3m_pct": 5.385,
+          "price_vs_ema50_pct": 50.788,
+          "overextended_above_ema50_gt30pct": true,
+          "monthly_bull_continuation_status": "watch",
+          "bottom_path_active": false,
+          "monthly_state": "bull_fan_contraction",
+          "forward_outcomes": {
+            "3": {
+              "complete": true,
+              "observed_months": 3,
+              "return_pct": -7.0,
+              "mfe_pct": 5.48,
+              "mae_pct": -7.0,
+              "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
+            },
+            "6": {
+              "complete": true,
+              "observed_months": 6,
+              "return_pct": 17.22,
+              "mfe_pct": 17.22,
+              "mae_pct": -7.0,
+              "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
+            },
+            "12": {
+              "complete": true,
+              "observed_months": 12,
+              "return_pct": 12.02,
+              "mfe_pct": 17.85,
+              "mae_pct": -7.0,
+              "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
+            }
+          },
+          "feature_cutoff": "2020-12-31",
+          "cycle_anchor_retrospective_group_only": "2019-01-04"
+        },
+        {
+          "date": "2021-04-30",
+          "month_index": 130,
+          "close": 3091.395,
+          "early_restart_trigger": true,
+          "confirmed_reexpansion_trigger": false,
+          "prior_contraction_streak_months": 2,
+          "prior_6m_established_bull_months": 6,
+          "fan_width_pct": 15.796,
+          "prior_fan_width_pct": 15.628,
+          "fan_expansion_streak_months": 1,
+          "ema20_slope_3m_pct": 6.713,
+          "ema50_slope_3m_pct": 5.119,
+          "price_vs_ema50_pct": 46.113,
+          "overextended_above_ema50_gt30pct": true,
+          "monthly_bull_continuation_status": "watch",
+          "bottom_path_active": false,
+          "monthly_state": "bull_fan_contraction",
+          "forward_outcomes": {
+            "3": {
+              "complete": true,
+              "observed_months": 3,
+              "return_pct": 11.28,
+              "mfe_pct": 12.48,
+              "mae_pct": 0.0,
+              "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
+            },
+            "6": {
+              "complete": true,
+              "observed_months": 6,
+              "return_pct": 8.39,
+              "mfe_pct": 12.48,
+              "mae_pct": 0.0,
+              "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
+            },
+            "12": {
+              "complete": true,
+              "observed_months": 12,
+              "return_pct": -24.98,
+              "mfe_pct": 13.07,
+              "mae_pct": -24.98,
+              "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
+            }
+          },
+          "feature_cutoff": "2021-04-30",
+          "cycle_anchor_retrospective_group_only": "2019-01-04"
+        },
+        {
+          "date": "2021-11-30",
+          "month_index": 137,
+          "close": 3495.593,
+          "early_restart_trigger": true,
+          "confirmed_reexpansion_trigger": false,
+          "prior_contraction_streak_months": 4,
+          "prior_6m_established_bull_months": 6,
+          "fan_width_pct": 13.636,
+          "prior_fan_width_pct": 13.246,
+          "fan_expansion_streak_months": 1,
+          "ema20_slope_3m_pct": 5.637,
+          "ema50_slope_3m_pct": 5.25,
+          "price_vs_ema50_pct": 44.432,
+          "overextended_above_ema50_gt30pct": true,
+          "monthly_bull_continuation_status": "watch",
+          "bottom_path_active": false,
+          "monthly_state": "bull_fan_contraction",
+          "forward_outcomes": {
+            "3": {
+              "complete": true,
+              "observed_months": 3,
+              "return_pct": -17.57,
+              "mfe_pct": 0.0,
+              "mae_pct": -17.57,
+              "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
+            },
+            "6": {
+              "complete": true,
+              "observed_months": 6,
+              "return_pct": -31.2,
+              "mfe_pct": 0.0,
+              "mae_pct": -33.66,
+              "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
+            },
+            "12": {
+              "complete": true,
+              "observed_months": 12,
+              "return_pct": -32.91,
+              "mfe_pct": 0.0,
+              "mae_pct": -35.2,
+              "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
+            }
+          },
+          "feature_cutoff": "2021-11-30",
+          "cycle_anchor_retrospective_group_only": null
+        },
+        {
+          "date": "2026-01-30",
+          "month_index": 187,
+          "close": 3346.355,
+          "early_restart_trigger": true,
+          "confirmed_reexpansion_trigger": false,
+          "prior_contraction_streak_months": 2,
+          "prior_6m_established_bull_months": 5,
+          "fan_width_pct": 19.861,
+          "prior_fan_width_pct": 19.838,
+          "fan_expansion_streak_months": 1,
+          "ema20_slope_3m_pct": 9.542,
+          "ema50_slope_3m_pct": 4.639,
+          "price_vs_ema50_pct": 40.729,
+          "overextended_above_ema50_gt30pct": true,
+          "monthly_bull_continuation_status": "watch",
+          "bottom_path_active": false,
+          "monthly_state": "bull_fan_contraction",
+          "forward_outcomes": {
+            "3": {
+              "complete": true,
+              "observed_months": 3,
+              "return_pct": 9.89,
+              "mfe_pct": 9.89,
+              "mae_pct": -4.82,
+              "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
+            },
+            "6": {
+              "complete": true,
+              "observed_months": 6,
+              "return_pct": -0.07,
+              "mfe_pct": 29.77,
+              "mae_pct": -4.82,
+              "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
+            },
+            "12": {
+              "complete": false,
+              "observed_months": 10,
+              "return_pct": null,
+              "mfe_pct": 29.77,
+              "mae_pct": -27.87,
+              "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
+            }
+          },
+          "feature_cutoff": "2026-01-30",
+          "cycle_anchor_retrospective_group_only": "2024-09-13"
+        },
+        {
+          "date": "2026-04-30",
+          "month_index": 190,
+          "close": 3677.15,
+          "early_restart_trigger": true,
+          "confirmed_reexpansion_trigger": false,
+          "prior_contraction_streak_months": 2,
+          "prior_6m_established_bull_months": 6,
+          "fan_width_pct": 18.117,
+          "prior_fan_width_pct": 16.823,
+          "fan_expansion_streak_months": 1,
+          "ema20_slope_3m_pct": 8.397,
+          "ema50_slope_3m_pct": 4.841,
+          "price_vs_ema50_pct": 47.5,
+          "overextended_above_ema50_gt30pct": true,
+          "monthly_bull_continuation_status": "watch",
+          "bottom_path_active": false,
+          "monthly_state": "bull_fan_contraction",
+          "forward_outcomes": {
+            "3": {
+              "complete": true,
+              "observed_months": 3,
+              "return_pct": -9.06,
+              "mfe_pct": 18.1,
+              "mae_pct": -9.06,
+              "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
+            },
+            "6": {
+              "complete": true,
+              "observed_months": 6,
+              "return_pct": -34.36,
+              "mfe_pct": 18.1,
+              "mae_pct": -34.36,
+              "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
+            },
+            "12": {
+              "complete": false,
+              "observed_months": 7,
+              "return_pct": null,
+              "mfe_pct": 18.1,
+              "mae_pct": -34.36,
+              "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
+            }
+          },
+          "feature_cutoff": "2026-04-30",
+          "cycle_anchor_retrospective_group_only": "2024-09-13"
+        }
+      ],
+      "dedup_sensitivity": {
+        "3": {
+          "window_months": 3,
+          "retained_events": 5,
+          "removed_nearby_events": 1,
+          "retained_dates": [
+            "2014-01-30",
+            "2020-12-31",
+            "2021-04-30",
+            "2021-11-30",
+            "2026-01-30"
+          ],
+          "forward_3m": {
+            "events": 5,
+            "complete": 5,
+            "positive_return_events": 2,
+            "median_return_pct": -7.0,
+            "median_monthly_close_mae_pct": -7.0
+          },
+          "forward_6m": {
+            "events": 5,
+            "complete": 5,
+            "positive_return_events": 2,
+            "median_return_pct": -0.07,
+            "median_monthly_close_mae_pct": -7.0
+          },
+          "forward_12m": {
+            "events": 5,
+            "complete": 4,
+            "positive_return_events": 2,
+            "median_return_pct": -6.48,
+            "median_monthly_close_mae_pct": -19.6
+          }
+        },
+        "6": {
+          "window_months": 6,
+          "retained_events": 4,
+          "removed_nearby_events": 2,
+          "retained_dates": [
+            "2014-01-30",
+            "2020-12-31",
+            "2021-11-30",
+            "2026-01-30"
+          ],
+          "forward_3m": {
+            "events": 4,
+            "complete": 4,
+            "positive_return_events": 1,
+            "median_return_pct": -10.61,
+            "median_monthly_close_mae_pct": -10.61
+          },
+          "forward_6m": {
+            "events": 4,
+            "complete": 4,
+            "positive_return_events": 1,
+            "median_return_pct": -5.09,
+            "median_monthly_close_mae_pct": -10.61
+          },
+          "forward_12m": {
+            "events": 4,
+            "complete": 3,
+            "positive_return_events": 2,
+            "median_return_pct": 12.02,
+            "median_monthly_close_mae_pct": -14.22
+          }
+        },
+        "12": {
+          "window_months": 12,
+          "retained_events": 3,
+          "removed_nearby_events": 3,
+          "retained_dates": [
+            "2014-01-30",
+            "2020-12-31",
+            "2026-01-30"
+          ],
+          "forward_3m": {
+            "events": 3,
+            "complete": 3,
+            "positive_return_events": 1,
+            "median_return_pct": -7.0,
+            "median_monthly_close_mae_pct": -7.0
+          },
+          "forward_6m": {
+            "events": 3,
+            "complete": 3,
+            "positive_return_events": 1,
+            "median_return_pct": -0.07,
+            "median_monthly_close_mae_pct": -7.0
+          },
+          "forward_12m": {
+            "events": 3,
+            "complete": 2,
+            "positive_return_events": 2,
+            "median_return_pct": 12.18,
+            "median_monthly_close_mae_pct": -10.61
+          }
+        }
+      },
+      "retrospective_cycle_group_audit": {
+        "2012-11-30": {
+          "events": 1,
+          "forward_3m": {
+            "events": 1,
+            "complete": 1,
+            "positive_return_events": 0,
+            "median_return_pct": -14.22,
+            "median_monthly_close_mae_pct": -14.22
+          },
+          "forward_6m": {
+            "events": 1,
+            "complete": 1,
+            "positive_return_events": 0,
+            "median_return_pct": -10.12,
+            "median_monthly_close_mae_pct": -14.22
+          },
+          "forward_12m": {
+            "events": 1,
+            "complete": 1,
+            "positive_return_events": 1,
+            "median_return_pct": 12.34,
+            "median_monthly_close_mae_pct": -14.22
+          },
+          "dates": [
+            "2014-01-30"
+          ]
+        },
+        "2019-01-04": {
+          "events": 2,
+          "forward_3m": {
+            "events": 2,
+            "complete": 2,
+            "positive_return_events": 1,
+            "median_return_pct": 2.14,
+            "median_monthly_close_mae_pct": -3.5
+          },
+          "forward_6m": {
+            "events": 2,
+            "complete": 2,
+            "positive_return_events": 2,
+            "median_return_pct": 12.8,
+            "median_monthly_close_mae_pct": -3.5
+          },
+          "forward_12m": {
+            "events": 2,
+            "complete": 2,
+            "positive_return_events": 1,
+            "median_return_pct": -6.48,
+            "median_monthly_close_mae_pct": -15.99
+          },
+          "dates": [
+            "2020-12-31",
+            "2021-04-30"
+          ]
+        },
+        "2024-09-13": {
+          "events": 2,
+          "forward_3m": {
+            "events": 2,
+            "complete": 2,
+            "positive_return_events": 1,
+            "median_return_pct": 0.42,
+            "median_monthly_close_mae_pct": -6.94
+          },
+          "forward_6m": {
+            "events": 2,
+            "complete": 2,
+            "positive_return_events": 0,
+            "median_return_pct": -17.21,
+            "median_monthly_close_mae_pct": -19.59
+          },
+          "forward_12m": {
+            "events": 2,
+            "complete": 0,
+            "positive_return_events": 0,
+            "median_return_pct": null,
+            "median_monthly_close_mae_pct": null
+          },
+          "dates": [
+            "2026-01-30",
+            "2026-04-30"
+          ]
+        },
+        "unassigned_or_after_peak": {
+          "events": 1,
+          "forward_3m": {
+            "events": 1,
+            "complete": 1,
+            "positive_return_events": 0,
+            "median_return_pct": -17.57,
+            "median_monthly_close_mae_pct": -17.57
+          },
+          "forward_6m": {
+            "events": 1,
+            "complete": 1,
+            "positive_return_events": 0,
+            "median_return_pct": -31.2,
+            "median_monthly_close_mae_pct": -33.66
+          },
+          "forward_12m": {
+            "events": 1,
+            "complete": 1,
+            "positive_return_events": 0,
+            "median_return_pct": -32.91,
+            "median_monthly_close_mae_pct": -35.2
+          },
+          "dates": [
+            "2021-11-30"
+          ]
+        }
+      }
+    },
+    "confirmed_reexpansion": {
+      "signal_months": 0,
+      "candidate_events": [],
+      "dedup_sensitivity": {
+        "3": {
+          "window_months": 3,
+          "retained_events": 0,
+          "removed_nearby_events": 0,
+          "retained_dates": [],
+          "forward_3m": {
+            "events": 0,
+            "complete": 0,
+            "positive_return_events": 0,
+            "median_return_pct": null,
+            "median_monthly_close_mae_pct": null
+          },
+          "forward_6m": {
+            "events": 0,
+            "complete": 0,
+            "positive_return_events": 0,
+            "median_return_pct": null,
+            "median_monthly_close_mae_pct": null
+          },
+          "forward_12m": {
+            "events": 0,
+            "complete": 0,
+            "positive_return_events": 0,
+            "median_return_pct": null,
+            "median_monthly_close_mae_pct": null
+          }
+        },
+        "6": {
+          "window_months": 6,
+          "retained_events": 0,
+          "removed_nearby_events": 0,
+          "retained_dates": [],
+          "forward_3m": {
+            "events": 0,
+            "complete": 0,
+            "positive_return_events": 0,
+            "median_return_pct": null,
+            "median_monthly_close_mae_pct": null
+          },
+          "forward_6m": {
+            "events": 0,
+            "complete": 0,
+            "positive_return_events": 0,
+            "median_return_pct": null,
+            "median_monthly_close_mae_pct": null
+          },
+          "forward_12m": {
+            "events": 0,
+            "complete": 0,
+            "positive_return_events": 0,
+            "median_return_pct": null,
+            "median_monthly_close_mae_pct": null
+          }
+        },
+        "12": {
+          "window_months": 12,
+          "retained_events": 0,
+          "removed_nearby_events": 0,
+          "retained_dates": [],
+          "forward_3m": {
+            "events": 0,
+            "complete": 0,
+            "positive_return_events": 0,
+            "median_return_pct": null,
+            "median_monthly_close_mae_pct": null
+          },
+          "forward_6m": {
+            "events": 0,
+            "complete": 0,
+            "positive_return_events": 0,
+            "median_return_pct": null,
+            "median_monthly_close_mae_pct": null
+          },
+          "forward_12m": {
+            "events": 0,
+            "complete": 0,
+            "positive_return_events": 0,
+            "median_return_pct": null,
+            "median_monthly_close_mae_pct": null
+          }
+        }
+      },
+      "retrospective_cycle_group_audit": {}
+    },
     "causal_features_only": true,
     "future_data_used_for_outcomes_only": true,
     "limitations": [
