@@ -1,7 +1,7 @@
 import unittest
 from datetime import date
 
-from cyb_monthly_ema_fan import monthly_closes, monthly_ema_fan_audit, monthly_ema_fan_states, monthly_fan_weekly_gate_audit, monthly_fan_three_path_audit
+from cyb_monthly_ema_fan import monthly_closes, monthly_ema_fan_audit, monthly_ema_fan_states, monthly_fan_weekly_gate_audit, monthly_fan_three_path_audit, monthly_fan_three_path_stress_audit
 
 
 class MonthlyEmaFanTests(unittest.TestCase):
@@ -313,10 +313,6 @@ class MonthlyEmaFanTests(unittest.TestCase):
         self.assertTrue(audit["research_only"])
         self.assertEqual(len(audit["dedup_sensitivity"]),3)
 
-if __name__ == "__main__":
-    unittest.main()
-
-
     def test_three_path_states_are_causal_and_have_separate_labels(self):
         rows = []
         value = 3000.0
@@ -331,7 +327,7 @@ if __name__ == "__main__":
         full = monthly_fan_three_path_audit(rows)
         prefix = monthly_fan_three_path_audit(rows[:72])
         self.assertEqual(full["monthly_path_states"][71], prefix["monthly_path_states"][-1])
-        self.assertEqual(full["version"], "1.3.5")
+        self.assertEqual(full["version"], "1.3.6")
         latest = full["latest_paths"]
         self.assertEqual(set(latest), {"v_shape_recovery", "slow_base_formation", "bull_continuation"})
         self.assertNotIn("bottom", str(latest["bull_continuation"]).lower())
@@ -370,3 +366,48 @@ if __name__ == "__main__":
         self.assertTrue(all("watch" in x["paths"]["v_shape_recovery"] for x in audit["monthly_path_states"]))
         self.assertTrue(all("compression" not in x["paths"]["v_shape_recovery"]["reason"]
                             for x in audit["monthly_path_states"]))
+
+    def test_three_path_joint_stress_detects_overlap_and_confirmation_linkage(self):
+        paths = {
+            "v_shape_recovery": {"status": "inactive", "streak_months": 0},
+            "slow_base_formation": {"status": "inactive", "streak_months": 0},
+            "bull_continuation": {"status": "inactive", "streak_months": 0},
+        }
+        months = []
+        specs = [
+            ("2020-01-31", "candidate", "inactive", "inactive"),
+            ("2020-02-29", "confirmed", "candidate", "inactive"),
+            ("2020-03-31", "inactive", "confirmed", "candidate"),
+            ("2020-04-30", "inactive", "inactive", "candidate"),
+            ("2020-05-31", "inactive", "inactive", "inactive"),
+            ("2020-06-30", "inactive", "candidate", "inactive"),
+        ]
+        for day, v, slow, cont in specs:
+            months.append({"date": day, "paths": {
+                "v_shape_recovery": {"status": v, "streak_months": 2 if v == "confirmed" else int(v == "candidate")},
+                "slow_base_formation": {"status": slow, "streak_months": 2 if slow == "confirmed" else int(slow == "candidate")},
+                "bull_continuation": {"status": cont, "streak_months": 3 if cont == "confirmed" else int(cont == "candidate")},
+            }})
+        confirmations = [
+            {"date": "2020-03-20", "monthly_context_date": "2020-02-29"},
+            {"date": "2020-05-15", "monthly_context_date": "2020-04-30"},
+        ]
+        signals = [
+            {"date": "2020-02-07", "phase": "major_bull_candidate", "path_status": {
+                "v_shape_recovery": "confirmed", "slow_base_formation": "candidate",
+                "bull_continuation": "inactive"}},
+        ]
+        audit = monthly_fan_three_path_stress_audit(
+            months, confirmations, signals, as_of_date="2020-06-30")
+        self.assertEqual(audit["combined_union_event_count"], 2)
+        self.assertEqual(audit["pairwise_overlap"]["v_shape_recovery__slow_base_formation"]["overlap_count"], 1)
+        self.assertEqual(audit["pairwise_overlap"]["slow_base_formation__bull_continuation"]["overlap_count"], 1)
+        self.assertEqual(audit["path_episode_summary"]["v_shape_recovery"]["linked_to_weekly_confirmation"], 1)
+        self.assertEqual(audit["path_episode_summary"]["bull_continuation"]["linked_to_weekly_confirmation"], 1)
+        self.assertEqual(audit["path_episode_summary"]["slow_base_formation"]["pending_52w"], 1)
+        self.assertEqual(audit["major_bull_candidate_not_flagged_by_path"]["bull_continuation"], 1)
+        self.assertEqual(audit["weekly_signal_joint_distribution"]["by_active_path_count"]["2"], 1)
+
+
+if __name__ == "__main__":
+    unittest.main()
