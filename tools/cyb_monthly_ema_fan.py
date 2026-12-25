@@ -849,6 +849,147 @@ def monthly_fan_walk_forward_audit(signal_records, monthly_states, dedup_days=18
             "研究版，不连接策略A、正式六阶段或仓位输出。"],"research_only":True}
 
 
+def monthly_fan_three_path_stress_audit(monthly_states, weekly_confirmations, weekly_signals=None, as_of_date=None):
+    """Joint stress audit for pathway overlap, combined events and weekly confirmation linkage."""
+    from datetime import date as _date, timedelta as _timedelta
+
+    path_keys = ("v_shape_recovery", "slow_base_formation", "bull_continuation")
+    episodes = {key: [] for key in path_keys}
+    for key in path_keys:
+        current = None
+        for row in monthly_states:
+            state = (row.get("paths") or {}).get(key) or {}
+            active = state.get("status") in ("candidate", "confirmed")
+            if active:
+                if current is None:
+                    current = {"path": key, "start_date": row["date"], "end_date": row["date"],
+                               "months": 0, "confirmed_months": 0, "max_streak_months": 0}
+                current["end_date"] = row["date"]
+                current["months"] += 1
+                current["confirmed_months"] += int(state.get("status") == "confirmed")
+                current["max_streak_months"] = max(current["max_streak_months"],
+                                                     int(state.get("streak_months") or 0))
+            elif current is not None:
+                episodes[key].append(current)
+                current = None
+        if current is not None:
+            episodes[key].append(current)
+
+    confirmations = sorted({x["date"] for x in (weekly_confirmations or []) if x.get("date")})
+    confirmation_links = []
+    linked_by_path = {key: {} for key in path_keys}
+    for day in confirmations:
+        d = _date.fromisoformat(day)
+        per_path = {}
+        for key in path_keys:
+            eligible = [ep for ep in episodes[key]
+                        if ep["start_date"] <= day and
+                        (_date.fromisoformat(day) - _date.fromisoformat(ep["end_date"])).days <= 365]
+            eligible.sort(key=lambda ep: ep["start_date"])
+            ep = eligible[-1] if eligible else None
+            if ep is None:
+                per_path[key] = {"matched": False, "lead_days": None, "episode_start": None}
+            else:
+                lead = (d - _date.fromisoformat(ep["start_date"])).days
+                linked_by_path[key][ep["start_date"]] = {"confirmation_date": day, "lead_days": lead}
+                per_path[key] = {"matched": True, "lead_days": lead, "episode_start": ep["start_date"]}
+        confirmation_links.append({"confirmation_date": day, "paths": per_path})
+
+    as_of = _date.fromisoformat(as_of_date) if as_of_date else (
+        _date.fromisoformat(monthly_states[-1]["date"]) if monthly_states else _date.today())
+    path_summary = {}
+    flat_episodes = []
+    for key in path_keys:
+        rows = []
+        for ep in episodes[key]:
+            link = linked_by_path[key].get(ep["start_date"])
+            age = (as_of - _date.fromisoformat(ep["end_date"])).days
+            outcome = ("linked_to_strict_weekly_confirmation" if link else
+                       "pending_52w" if age < 365 else "no_weekly_confirmation_within_52w")
+            item = {**ep, "confirmation_date": link["confirmation_date"] if link else None,
+                    "lead_days": link["lead_days"] if link else None,
+                    "followup_status": outcome}
+            rows.append(item)
+            flat_episodes.append(item)
+        path_summary[key] = {
+            "episodes": len(rows),
+            "linked_to_weekly_confirmation": sum(x["confirmation_date"] is not None for x in rows),
+            "pending_52w": sum(x["followup_status"] == "pending_52w" for x in rows),
+            "no_confirmation_within_52w": sum(x["followup_status"] == "no_weekly_confirmation_within_52w" for x in rows),
+            "median_lead_days": (sorted(x["lead_days"] for x in rows if x["lead_days"] is not None)
+                                 [(len([x for x in rows if x["lead_days"] is not None])-1)//2]
+                                 if any(x["lead_days"] is not None for x in rows) else None),
+            "events": rows
+        }
+
+    pair_overlap = {}
+    for i, left in enumerate(path_keys):
+        for right in path_keys[i+1:]:
+            overlaps = []
+            for a in episodes[left]:
+                for b in episodes[right]:
+                    start = max(a["start_date"], b["start_date"])
+                    end = min(a["end_date"], b["end_date"])
+                    if start <= end:
+                        overlaps.append({"start_date": start, "end_date": end,
+                                         "left_episode_start": a["start_date"],
+                                         "right_episode_start": b["start_date"]})
+            pair_overlap[left + "__" + right] = {"overlap_count": len(overlaps), "events": overlaps}
+
+    monthly_concurrency = {"0": 0, "1": 0, "2": 0, "3": 0}
+    combined = []
+    active_current = None
+    for row in monthly_states:
+        active = [key for key in path_keys
+                  if (row.get("paths", {}).get(key, {}).get("status") in ("candidate", "confirmed"))]
+        monthly_concurrency[str(len(active))] += 1
+        if active:
+            if active_current is None:
+                active_current = {"start_date": row["date"], "end_date": row["date"],
+                                  "months": 0, "paths_seen": set(), "max_concurrent_paths": 0}
+            active_current["end_date"] = row["date"]
+            active_current["months"] += 1
+            active_current["paths_seen"].update(active)
+            active_current["max_concurrent_paths"] = max(active_current["max_concurrent_paths"], len(active))
+        elif active_current is not None:
+            active_current["paths_seen"] = sorted(active_current["paths_seen"])
+            combined.append(active_current)
+            active_current = None
+    if active_current is not None:
+        active_current["paths_seen"] = sorted(active_current["paths_seen"])
+        combined.append(active_current)
+
+    joint_signals = []
+    missed_major_bull = {key: 0 for key in path_keys}
+    for signal in weekly_signals or []:
+        active = [key for key in path_keys
+                  if signal.get("path_status", {}).get(key) in ("candidate", "confirmed")]
+        joint_signals.append({"date": signal["date"], "phase": signal.get("phase", "unclassified"),
+                              "active_path_count": len(active), "active_paths": active})
+        if signal.get("phase") == "major_bull_candidate":
+            for key in path_keys:
+                if key not in active:
+                    missed_major_bull[key] += 1
+
+    return {
+        "path_episode_summary": path_summary,
+        "pairwise_overlap": pair_overlap,
+        "monthly_concurrency": monthly_concurrency,
+        "combined_union_events": combined,
+        "combined_union_event_count": len(combined),
+        "weekly_confirmation_linkage": confirmation_links,
+        "weekly_signal_joint_distribution": {
+            "signal_count": len(joint_signals),
+            "by_active_path_count": {str(n): sum(x["active_path_count"] == n for x in joint_signals)
+                                     for n in range(4)},
+            "events": joint_signals
+        },
+        "major_bull_candidate_not_flagged_by_path": missed_major_bull,
+        "as_of_date": as_of.isoformat(),
+        "method": "路径候选/连续确认的连续月区间构成路径事件；区间相交计为路径重叠；三路径任一激活构成联合事件；每个严格周线确认匹配此前365天内最近启动的路径事件。未满52周观察期的事件保留pending。"
+    }
+
+
 def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cycles=None):
     """Three independent causal monthly EMA-fan pathways; research-only.
 
@@ -1040,14 +1181,18 @@ def monthly_fan_three_path_audit(daily_rows, lifecycle_audit=None, historical_cy
         sensitivity.append({"dedup_days": window, "events": len(sample), "paths": per_path})
 
     latest = enriched[-1] if enriched else None
+    joint_stress = monthly_fan_three_path_stress_audit(
+        enriched, weekly_confirmations, weekly_signals,
+        as_of_date=(daily_rows[-1][0].isoformat() if daily_rows else None))
     return {
-        "version": "1.3.5", "research_only": True,
+        "version": "1.3.6", "research_only": True,
         "latest_completed_month": latest["date"] if latest else None,
         "latest_paths": latest["paths"] if latest else {},
         "monthly_path_states": enriched,
         "weekly_signal_count": len(weekly_signals),
         "weekly_signal_path_audit": weekly_signals,
         "strict_weekly_confirmation_path_audit": weekly_confirmations,
+        "joint_stress_audit": joint_stress,
         "dedup_sensitivity": sensitivity,
         "method": "三条路径分别逐完整自然月因果回放：V形恢复不要求先压缩，但EMA20三月斜率超过5%暂缓为后段反弹；慢速底部要求空头背景与扇收敛/压缩后保留12个月观察窗口，EMA20三月斜率0—5%，不要求EMA50转正；多头延续要求EMA50三月斜率为正、价格距EMA50不超过30%，超出仅标记过度延伸且不认作新底部。共同终点为既有严格周线bull_confirmed，并报告月线候选到周线确认的时间差。历史标签只作事后分组。",
         "limitations": ["状态门槛为研究参数，尚未校准或冻结。", "月线样本和周线信号高度相关；去重窗口会改变事件数。",
