@@ -1,6 +1,6 @@
 {
   "model": "创业板完整大周期研究版",
-  "version": "1.3.0",
+  "version": "1.3.1",
   "data_start": "2010-06-01",
   "analysis_start": "2013-01-01",
   "data_end": "2026-12-24",
@@ -102995,7 +102995,7 @@
     "research_only": true
   },
   "monthly_ema_fan_audit": {
-    "version": "1.3.0",
+    "version": "1.3.1",
     "method": "日线收盘价聚合为完整自然月最后交易日收盘；EMA3/5/8/10/12/15/20构成主均线扇，EMA50作长期背景；用扇形排序、3个月EMA10斜率和3个月扇形间距变化识别发散/收敛。最后一个自然月若最后数据日早于28日则排除。所有月度状态仅使用该月及以前数据；增加收敛幅度/持续时间联合敏感性和信号后扇宽重新扩张审计。",
     "as_of_date": "2026-12-24",
     "latest_completed_month": "2026-11-30",
@@ -117838,6 +117838,31 @@
             "ema3_slope_up": "2016-05-31",
             "ema20_slope_up": "2016-05-31"
           },
+          "first_positive_slope_by_group": {
+            "fast": {
+              "first_positive_slope_date": null,
+              "positive_slope_streak_at_first": 0
+            },
+            "middle": {
+              "first_positive_slope_date": "2016-01-29",
+              "positive_slope_streak_at_first": 3
+            },
+            "core": {
+              "first_positive_slope_date": "2016-01-29",
+              "positive_slope_streak_at_first": 3
+            },
+            "long": {
+              "first_positive_slope_date": null,
+              "positive_slope_streak_at_first": 0
+            }
+          },
+          "order_fast_middle_core_long": [
+            null,
+            "2016-01-29",
+            "2016-01-29",
+            null
+          ],
+          "strictly_ordered_turns": false,
           "forward_12m_status": "complete",
           "forward_12m_return_pct": -5.41
         },
@@ -117859,6 +117884,31 @@
             "ema10_slope_up": "2019-03-29",
             "ema12_slope_up": "2019-03-29"
           },
+          "first_positive_slope_by_group": {
+            "fast": {
+              "first_positive_slope_date": "2018-03-30",
+              "positive_slope_streak_at_first": 1
+            },
+            "middle": {
+              "first_positive_slope_date": "2019-03-29",
+              "positive_slope_streak_at_first": 1
+            },
+            "core": {
+              "first_positive_slope_date": null,
+              "positive_slope_streak_at_first": 0
+            },
+            "long": {
+              "first_positive_slope_date": null,
+              "positive_slope_streak_at_first": 0
+            }
+          },
+          "order_fast_middle_core_long": [
+            "2018-03-30",
+            "2019-03-29",
+            null,
+            null
+          ],
+          "strictly_ordered_turns": false,
           "forward_12m_status": "complete",
           "forward_12m_return_pct": -10.89
         },
@@ -117877,6 +117927,31 @@
             "price_cross_above_ema50": "2019-10-31",
             "price_cross_below_ema50": "2019-11-29"
           },
+          "first_positive_slope_by_group": {
+            "fast": {
+              "first_positive_slope_date": "2019-08-30",
+              "positive_slope_streak_at_first": 1
+            },
+            "middle": {
+              "first_positive_slope_date": "2019-07-31",
+              "positive_slope_streak_at_first": 3
+            },
+            "core": {
+              "first_positive_slope_date": "2019-09-30",
+              "positive_slope_streak_at_first": 1
+            },
+            "long": {
+              "first_positive_slope_date": null,
+              "positive_slope_streak_at_first": 0
+            }
+          },
+          "order_fast_middle_core_long": [
+            "2019-08-30",
+            "2019-07-31",
+            "2019-09-30",
+            null
+          ],
+          "strictly_ordered_turns": false,
           "forward_12m_status": "complete",
           "forward_12m_return_pct": 78.01
         },
@@ -117891,6 +117966,31 @@
             "price_cross_below_ema50": "2022-09-30",
             "price_cross_above_ema50": "2023-01-31"
           },
+          "first_positive_slope_by_group": {
+            "fast": {
+              "first_positive_slope_date": "2022-08-31",
+              "positive_slope_streak_at_first": 1
+            },
+            "middle": {
+              "first_positive_slope_date": null,
+              "positive_slope_streak_at_first": 0
+            },
+            "core": {
+              "first_positive_slope_date": null,
+              "positive_slope_streak_at_first": 0
+            },
+            "long": {
+              "first_positive_slope_date": null,
+              "positive_slope_streak_at_first": 0
+            }
+          },
+          "order_fast_middle_core_long": [
+            "2022-08-31",
+            null,
+            null,
+            null
+          ],
+          "strictly_ordered_turns": false,
           "forward_12m_status": "complete",
           "forward_12m_return_pct": -16.24
         },
@@ -117905,6 +118005,31 @@
             "ema3_slope_down": "2023-04-28",
             "ema5_slope_down": "2023-04-28"
           },
+          "first_positive_slope_by_group": {
+            "fast": {
+              "first_positive_slope_date": "2023-01-31",
+              "positive_slope_streak_at_first": 1
+            },
+            "middle": {
+              "first_positive_slope_date": null,
+              "positive_slope_streak_at_first": 0
+            },
+            "core": {
+              "first_positive_slope_date": null,
+              "positive_slope_streak_at_first": 0
+            },
+            "long": {
+              "first_positive_slope_date": null,
+              "positive_slope_streak_at_first": 0
+            }
+          },
+          "order_fast_middle_core_long": [
+            "2023-01-31",
+            null,
+            null,
+            null
+          ],
+          "strictly_ordered_turns": false,
           "forward_12m_status": "complete",
           "forward_12m_return_pct": -39.04
         },
@@ -117931,6 +118056,31 @@
             "ema15_slope_down": "2025-05-30",
             "ema20_slope_down": "2025-05-30"
           },
+          "first_positive_slope_by_group": {
+            "fast": {
+              "first_positive_slope_date": "2024-09-30",
+              "positive_slope_streak_at_first": 1
+            },
+            "middle": {
+              "first_positive_slope_date": "2024-10-31",
+              "positive_slope_streak_at_first": 1
+            },
+            "core": {
+              "first_positive_slope_date": "2024-11-29",
+              "positive_slope_streak_at_first": 1
+            },
+            "long": {
+              "first_positive_slope_date": null,
+              "positive_slope_streak_at_first": 0
+            }
+          },
+          "order_fast_middle_core_long": [
+            "2024-09-30",
+            "2024-10-31",
+            "2024-11-29",
+            null
+          ],
+          "strictly_ordered_turns": false,
           "forward_12m_status": "complete",
           "forward_12m_return_pct": 48.88
         },
@@ -117957,6 +118107,31 @@
             "ema20_slope_up": "2025-07-31",
             "price_cross_above_ema50": "2025-07-31"
           },
+          "first_positive_slope_by_group": {
+            "fast": {
+              "first_positive_slope_date": "2024-12-31",
+              "positive_slope_streak_at_first": 3
+            },
+            "middle": {
+              "first_positive_slope_date": "2024-12-31",
+              "positive_slope_streak_at_first": 3
+            },
+            "core": {
+              "first_positive_slope_date": "2024-12-31",
+              "positive_slope_streak_at_first": 2
+            },
+            "long": {
+              "first_positive_slope_date": null,
+              "positive_slope_streak_at_first": 0
+            }
+          },
+          "order_fast_middle_core_long": [
+            "2024-12-31",
+            "2024-12-31",
+            "2024-12-31",
+            null
+          ],
+          "strictly_ordered_turns": false,
           "forward_12m_status": "complete",
           "forward_12m_return_pct": 49.57
         }
@@ -118348,7 +118523,7 @@
     "research_only": true
   },
   "monthly_fan_weekly_gate_audit": {
-    "version": "1.3.0",
+    "version": "1.3.1",
     "method": "把每个因果周线bull_watch/bull_confirmed区间首周，与该日期之前最近一个已完成月线EMA扇状态对齐。严格实验门槛=月线处于bull_fan_contraction/divergence/flat，且月收盘高于EMA50。历史周期标签只用于事后分组，不参与信号生成。",
     "weekly_bull_signal_count": 17,
     "strict_gate_pass_count": 9,
