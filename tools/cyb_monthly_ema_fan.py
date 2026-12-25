@@ -851,7 +851,8 @@ def monthly_fan_walk_forward_audit(signal_records, monthly_states, dedup_days=18
 
 def monthly_fan_three_path_stress_audit(monthly_states, weekly_confirmations, weekly_signals=None, as_of_date=None):
     """Joint stress audit for pathway overlap, combined events and weekly confirmation linkage."""
-    from datetime import date as _date\n    from statistics import median as _median
+    from datetime import date as _date
+    from statistics import median as _median
 
     path_keys = ("v_shape_recovery", "slow_base_formation", "bull_continuation")
     episodes = {key: [] for key in path_keys}
