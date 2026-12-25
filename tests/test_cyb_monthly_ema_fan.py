@@ -51,7 +51,7 @@ class MonthlyEmaFanTests(unittest.TestCase):
         )
         self.assertTrue(audit["research_only"])
         self.assertTrue(audit["historical_phase_comparison"][0]["retrospective_label_only"])
-        self.assertEqual(audit["version"], "1.2.6")
+        self.assertEqual(audit["version"], "1.2.7")
 
 
     def test_fan_width_records_sharp_convergence(self):
@@ -135,6 +135,45 @@ class MonthlyEmaFanTests(unittest.TestCase):
             self.assertLessEqual(row["ema_negative_slope_count"], 7)
             self.assertEqual(len(row["ema_slopes_3m_pct"]), 7)
             self.assertIn("fan_width_vs_6m_high_pct", row)
+
+
+    def test_structural_sensitivity_and_forward_expansion_audit(self):
+        rows = []
+        value = 1500.0
+        for month in range(1, 97):
+            if month < 55:
+                value *= 0.975
+            elif month < 73:
+                value *= 1.025
+            else:
+                value *= 1.01
+            rows.append((date(2018 + (month - 1) // 12, (month - 1) % 12 + 1, 28), value))
+        lifecycle = {"causal_state_machine": {"episodes": [
+            {"state": "bull_confirmed", "start_date": "2023-06-02", "lifecycle_stage": "major_bull_trend"}
+        ]}}
+        audit = monthly_fan_weekly_gate_audit(rows, lifecycle, {"cycles": []})
+        self.assertEqual(len(audit["structural_sensitivity"]), 54)
+        record = audit["signal_records"][0]
+        self.assertEqual(set(record["forward_fan_expansion_pct"]), {"1", "2", "3"})
+        self.assertIn("forward_expansion_20pct_within_3m", record)
+        self.assertTrue(audit["research_only"])
+
+    def test_forward_expansion_does_not_change_asof_gate(self):
+        rows = []
+        value = 1000.0
+        for month in range(1, 85):
+            value *= 1.01 if month < 60 else 1.06
+            rows.append((date(2020 + (month - 1) // 12, (month - 1) % 12 + 1, 28), value))
+        lifecycle = {"causal_state_machine": {"episodes": [
+            {"state": "bull_confirmed", "start_date": "2023-12-08", "lifecycle_stage": "major_bull_trend"}
+        ]}}
+        full = monthly_fan_weekly_gate_audit(rows, lifecycle, {"cycles": []})
+        prefix_rows = [x for x in rows if x[0] <= date(2023, 12, 28)]
+        prefix = monthly_fan_weekly_gate_audit(prefix_rows, lifecycle, {"cycles": []})
+        self.assertEqual(full["signal_records"][0]["strict_monthly_gate_pass"],
+                         prefix["signal_records"][0]["strict_monthly_gate_pass"])
+        self.assertEqual(full["signal_records"][0]["fan_width_pct"],
+                         prefix["signal_records"][0]["fan_width_pct"])
 
 
 if __name__ == "__main__":
