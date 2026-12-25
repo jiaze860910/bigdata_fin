@@ -97,11 +97,12 @@ def leave_one_cycle_out_validation(cross_layer_oos, historical_cycle_labels):
                         "median_score":_med(hits),"events":len(hits)})
                 grids.append({"fan_width_threshold_pct":fan,"ema20_slope_threshold_pct":slope,
                     "price_vs_ema50_threshold_pct":price,"cycle_scores":cycle_scores})
+    anchor_by_date={day:g["cycle_anchor"] for g in groups for day in g["event_dates"]}
     special={}
     for target in ("2020-11-13","2021-05-28"):
         match=next((e for e in events if e["confirmation_date"]==target),None)
         if match:
-            special[target]={"match_status":"matched","cycle_anchor":match.get("cycle_anchor"),
+            special[target]={"match_status":"matched","cycle_anchor":anchor_by_date.get(target),
                 "overextension_score":match.get("overextension_score"),
                 "bottom_path_candidate":match.get("bottom_path_candidate"),
                 "return_52w_pct":match.get("return_52w_pct"),
