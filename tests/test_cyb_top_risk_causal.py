@@ -10,8 +10,8 @@ def row(day, score=0, structural=False):
         "date": day, "close": 90 if score >= 2 else 110,
         "ema": {"3": 100, "5": 101, "8": 102, "10": 105, "20": 100, "50": 95},
         "ema_slopes_3m_pct": {
-            "3": -1 if score >= 1 else 1, "5": -1 if score >= 1 else 1,
-            "8": -1 if score >= 1 else 1, "10": -1 if score >= 2 else 1,
+            "3": -1 if score >= 3 else 1, "5": -1 if score >= 3 else 1,
+            "8": -1 if score >= 3 else 1, "10": -1 if score >= 2 else 1,
             "20": -1 if structural else 1},
         "ema_negative_slope_count": 3 if score >= 2 else 0,
         "fan_contraction_streak_months": 2 if score >= 3 else 0,
