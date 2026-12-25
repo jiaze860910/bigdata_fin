@@ -2776,7 +2776,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
     trend_momentum_maturity_audit_result = trend_momentum_maturity_audit(confirmation_quality, weekly_monthly_cross_layer, label_audit)
     trend_momentum_divergence_audit_result = trend_momentum_divergence_audit(trend_momentum_maturity_audit_result)
     dual_recovery_path_audit_result = dual_recovery_path_audit(trend_momentum_maturity_audit_result, weekly_monthly_cross_layer)
-    midcycle_reacceleration_audit_result = midcycle_reacceleration_audit(monthly_fan.get("monthly_states", []), monthly_fan_three_path.get("monthly_path_states", []), label_audit, analysis_start=START_DATE.isoformat())
+    midcycle_reacceleration_audit_result = midcycle_reacceleration_audit(monthly_ema_fan.get("monthly_states", []), monthly_fan_three_path.get("monthly_path_states", []), label_audit, analysis_start=START_DATE.isoformat())
     trough_coverage = historical_trough_coverage_audit(bottom_formation["weekly_states"], daily_ohlc if daily_ohlc is not None else [(d, close, close, close) for d, close in rows], bear_audit)
     return {
         "model": "创业板完整大周期研究版",
