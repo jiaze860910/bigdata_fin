@@ -11,11 +11,11 @@ class BottomCandidateLifecycleAuditTests(unittest.TestCase):
     def fixture(self):
         months = []
         dates = ["2020-01-31", "2020-02-28", "2020-03-31",
-                 "2020-04-30", "2020-05-29", "2020-06-30"]
+                 "2020-04-30", "2020-05-29", "2020-06-30", "2020-07-31", "2020-08-31"]
         for i, day in enumerate(dates):
             status = "candidate" if i == 0 else "confirmed"
             start = "2020-01-31"
-            if i == 5:
+            if i >= 5:
                 status, start = "watch", None
             bad = i in (3, 4)
             months.append({
@@ -30,7 +30,7 @@ class BottomCandidateLifecycleAuditTests(unittest.TestCase):
         signals = [
             {"date": "2020-02-15", "phase": "major_bull_candidate", "state": "bull_watch"},
             {"date": "2020-05-20", "phase": "major_bull_candidate", "state": "bull_confirmed"},
-            {"date": "2020-06-20", "phase": "major_bull_candidate", "state": "bull_confirmed"}
+            {"date": "2020-08-25", "phase": "major_bull_candidate", "state": "bull_confirmed"}
         ]
         return months, signals
 
@@ -38,7 +38,7 @@ class BottomCandidateLifecycleAuditTests(unittest.TestCase):
         months, signals = self.fixture()
         result = bottom_candidate_lifecycle_audit(months, signals)
         self.assertEqual(result["version"], "1.4.3")
-        self.assertEqual(result["event_count"], 2)
+        self.assertEqual(result["event_count"], 3)
         first = result["events"][0]["latest_signal_snapshot"]["expiry"]
         self.assertTrue(first["3"]["pass_2m"])
         second = result["events"][1]["latest_signal_snapshot"]["expiry"]
@@ -50,8 +50,11 @@ class BottomCandidateLifecycleAuditTests(unittest.TestCase):
         months, signals = self.fixture()
         result = bottom_candidate_lifecycle_audit(months, signals)
         second = result["events"][1]["latest_signal_snapshot"]["expiry"]
+        self.assertTrue(second["6"]["age_valid_paths"])
         self.assertFalse(second["6"]["pass_2m"])
-        self.assertEqual(result["events"][1]["latest_signal_snapshot"]["paths"]["v_shape_recovery"]["age_months"], 4)
+        third = result["events"][2]["latest_signal_snapshot"]
+        self.assertFalse(third["paths"])
+        self.assertFalse(third["expiry"]["6"]["pass_2m"])
 
     def test_invalid_expiry_window_rejected(self):
         with self.assertRaises(ValueError):
