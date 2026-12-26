@@ -2704,6 +2704,98 @@ def full_cycle_state_machine_audit(weekly, rolling_audit, bear_rule_audit, revok
 
 
 
+
+def direction_locked_confirmation_ablation_audit(weekly, rolling_audit, bear_rule_audit, baseline_state_machine):
+    """独立对照：牛市沿用既有三周确认，熊市采用前13周低点破坏+严格MA40熊结构，方向确认后锁定。"""
+    bull_by_date = {x["date"]: x for x in rolling_audit.get("weekly_states", [])}
+    bear_by_date = {x["date"]: x for x in bear_rule_audit.get("weekly_states", [])}
+    direction = None
+    transitions = []
+    conflicts = []
+    rows = []
+    for d, close in weekly:
+        key = d.isoformat()
+        bull_row = bull_by_date.get(key)
+        bear_row = bear_by_date.get(key)
+        if bull_row is None or bear_row is None:
+            continue
+        bull_signal = bool(bull_row.get("bull_confirmed"))
+        bear_signal = bool(bear_row.get("low_break_plus_strict"))
+        if bull_signal and bear_signal:
+            conflicts.append({"date": key, "close": round(float(close), 3),
+                              "signals": ["bull_confirmed", "low_break_plus_strict"],
+                              "action": "no_direction_change"})
+        elif bull_signal and direction != "bull":
+            transitions.append({"date": key, "from": direction, "to": "bull",
+                                "signal": "existing_3_week_bull_confirmation",
+                                "close": round(float(close), 3)})
+            direction = "bull"
+        elif bear_signal and direction != "bear":
+            transitions.append({"date": key, "from": direction, "to": "bear",
+                                "signal": "prior_13w_low_break_plus_strict_MA40_bear",
+                                "close": round(float(close), 3)})
+            direction = "bear"
+        rows.append({"date": key, "close": round(float(close), 3),
+                     "bull_confirmation": bull_signal, "bear_confirmation_candidate": bear_signal,
+                     "direction": direction})
+    phase_attribution = []
+    for phase in rolling_audit.get("phases", []):
+        start = date.fromisoformat(phase["start"])
+        end = date.fromisoformat(phase["end"]) if phase.get("end") else date.fromisoformat(
+            rows[-1]["date"] if rows else rolling_audit["as_of_date"])
+        expected = "bull" if phase["type"] == "major_bull" else "bear"
+        within = [x for x in transitions if start <= date.fromisoformat(x["date"]) <= end]
+        aligned = [x for x in within if x["to"] == expected]
+        opposing = [x for x in within if x["to"] != expected]
+        phase_attribution.append({
+            "phase_type": phase["type"], "start_date": phase["start"], "end_date": phase.get("end"),
+            "complete": phase.get("end") is not None, "expected_direction": expected,
+            "first_aligned_confirmation_date": aligned[0]["date"] if aligned else None,
+            "aligned_delay_weeks": round((date.fromisoformat(aligned[0]["date"]) - start).days / 7, 2)
+                if aligned else None,
+            "aligned_confirmation_count": len(aligned),
+            "opposing_direction_changes": len(opposing),
+            "transitions": within
+        })
+    baseline = [
+        {"date": x["date"], "to": "bull" if x["to"] == "bull_confirmed" else "bear"}
+        for x in baseline_state_machine.get("transitions", [])
+        if x.get("to") in ("bull_confirmed", "bear_confirmed")
+    ]
+    baseline_by_direction = {
+        side: [x["date"] for x in baseline if x["to"] == side] for side in ("bull", "bear")
+    }
+    alternative_by_direction = {
+        side: [x["date"] for x in transitions if x["to"] == side] for side in ("bull", "bear")
+    }
+    return {
+        "method": ("逐周只使用当周及此前数据。牛市方向沿用既有连续3周严格多头确认；"
+                   "熊市方向采用既有前13周低点破坏与严格MA40熊结构的同周交集；"
+                   "方向确认后不因候选消失而解除，只有相反方向确认才切换。"),
+        "bear_confirmation_definition": "prior_13w_low_break AND strict_ma40_bear；不额外增加连续周数门槛。",
+        "bull_confirmation_definition": "rolling_walk_forward_full_cycle_audit中的既有bull_confirmed（连续3周）。",
+        "causal_signal_generation": True,
+        "retrospective_labels_used_for_signal_generation": False,
+        "baseline_confirmation_dates": baseline_by_direction,
+        "alternative_confirmation_dates": alternative_by_direction,
+        "baseline_direction_confirmation_count": len(baseline),
+        "alternative_direction_change_count": len(transitions),
+        "transition_count_difference": len(transitions) - len(baseline),
+        "conflicting_signal_weeks": conflicts,
+        "transitions": transitions,
+        "phase_attribution": phase_attribution,
+        "weekly_states": rows,
+        "latest_direction": direction,
+        "limitations": [
+            "该组合在2015-2016熊市中的首次触发仅为单周事件，持续性和实时稳定性仍需审计。",
+            "历史牛熊阶段只用于事后归因，不参与逐周信号生成。",
+            "完整周期样本数量有限；方向切换次数不等于准确率或成功率。",
+            "本实验不替换正式周期引擎，不修改策略A、正式六阶段、仓位阈值或cron。"
+        ],
+        "research_only": True
+    }
+
+
 def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=None, daily_ohlcv=None):
     weekly = weekly_bars(rows)
     research = {}
@@ -2746,6 +2838,8 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         weekly, rolling_full_cycle, transition_windows=(8, 13, 20))
     full_cycle_state_machine = full_cycle_state_machine_audit(
         weekly, rolling_full_cycle, bear_risk_rule_comparison, revoke_grace_weeks=3)
+    direction_locked_confirmation_ablation = direction_locked_confirmation_ablation_audit(
+        weekly, rolling_full_cycle, bear_risk_rule_comparison, full_cycle_state_machine)
     lifecycle_audit = full_cycle_lifecycle_audit(
         full_cycle_state_machine, full_cycle_phase_signals, label_audit,
         bear_audit, as_of_date=rows[-1][0].isoformat())
@@ -2833,6 +2927,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         "rolling_walk_forward_full_cycle_audit": rolling_full_cycle,
         "bear_risk_rule_comparison_audit": bear_risk_rule_comparison,
         "full_cycle_state_machine_audit": full_cycle_state_machine,
+        "direction_locked_confirmation_ablation_audit": direction_locked_confirmation_ablation,
         "full_cycle_lifecycle_audit": lifecycle_audit,
         "monthly_ema_fan_audit": monthly_ema_fan,
         "monthly_fan_weekly_gate_audit": monthly_fan_gate,
