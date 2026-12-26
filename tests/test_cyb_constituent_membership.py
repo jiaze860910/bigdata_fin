@@ -146,10 +146,10 @@ class ConstituentMembershipAuditTests(unittest.TestCase):
             self.assertEqual(event["removes_count"], len(removes))
             self.assertTrue(event["code_list_source_url"].startswith("https://"))
         expansion = audit["event_register_expansion"]
-        self.assertEqual(expansion["newly_structured_notice_dates"], ["2014-06-16","2018-06-11"])
-        self.assertEqual(expansion["newly_structured_event_count"], 2)
-        self.assertEqual(expansion["newly_structured_addition_codes"], 11)
-        self.assertEqual(expansion["newly_structured_removal_codes"], 11)
+        self.assertEqual(expansion["newly_structured_notice_dates"], ["2013-03-18","2013-06-17","2013-12-09","2014-06-16","2014-09-15","2014-12-15","2015-03-09","2015-06-08","2015-09-14","2016-06-20","2017-03-13","2017-09-11","2018-06-11","2018-09-10","2018-12-10"])
+        self.assertEqual(expansion["newly_structured_event_count"], 15)
+        self.assertEqual(expansion["newly_structured_addition_codes"], 95)
+        self.assertEqual(expansion["newly_structured_removal_codes"], 95)
         self.assertEqual(audit["membership_replay"]["coverage_end_inclusive"], "2012-10-07")
         self.assertEqual(audit["breadth_observations"], 0)
 
