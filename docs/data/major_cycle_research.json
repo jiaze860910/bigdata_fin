@@ -108982,6 +108982,213 @@
       "仅用于判断已有变量是否值得继续观察，不改变策略A、正式六阶段、仓位阈值或cron。"
     ]
   },
+  "bear_trigger_cross_cycle_validation_audit": {
+    "method": "按历史熊市周期起点分组；每轮留出一个完整周期，仅在其余周期估计MA40斜率与未来收益的Spearman方向，再检查留出周期方向。无模型拟合、无阈值搜索。",
+    "horizons": [
+      {
+        "horizon_weeks": 13,
+        "cycle_summaries": [
+          {
+            "cycle_start": "2015-06-12",
+            "cycle_end": "2019-01-04",
+            "is_current_or_unfinished": false,
+            "mature_event_count": 15,
+            "feature_correlations": {
+              "ma40_4w_change_pct": {
+                "label": "MA40四周斜率",
+                "sample_count": 15,
+                "spearman_rho": -0.456
+              },
+              "ma20_4w_change_pct": {
+                "label": "MA20四周斜率",
+                "sample_count": 15,
+                "spearman_rho": -0.025
+              },
+              "low_break_pct": {
+                "label": "13周低点跌破幅度",
+                "sample_count": 15,
+                "spearman_rho": 0.186
+              }
+            }
+          },
+          {
+            "cycle_start": "2021-08-06",
+            "cycle_end": "2024-09-13",
+            "is_current_or_unfinished": false,
+            "mature_event_count": 15,
+            "feature_correlations": {
+              "ma40_4w_change_pct": {
+                "label": "MA40四周斜率",
+                "sample_count": 15,
+                "spearman_rho": -0.586
+              },
+              "ma20_4w_change_pct": {
+                "label": "MA20四周斜率",
+                "sample_count": 15,
+                "spearman_rho": -0.196
+              },
+              "low_break_pct": {
+                "label": "13周低点跌破幅度",
+                "sample_count": 15,
+                "spearman_rho": 0.043
+              }
+            }
+          },
+          {
+            "cycle_start": "2026-06-18",
+            "cycle_end": null,
+            "is_current_or_unfinished": true,
+            "mature_event_count": 0,
+            "feature_correlations": {
+              "ma40_4w_change_pct": {
+                "label": "MA40四周斜率",
+                "sample_count": 0,
+                "spearman_rho": null
+              },
+              "ma20_4w_change_pct": {
+                "label": "MA20四周斜率",
+                "sample_count": 0,
+                "spearman_rho": null
+              },
+              "low_break_pct": {
+                "label": "13周低点跌破幅度",
+                "sample_count": 0,
+                "spearman_rho": null
+              }
+            }
+          }
+        ],
+        "leave_one_cycle_out_folds": [
+          {
+            "held_out_cycle_start": "2015-06-12",
+            "training_cycle_count": 1,
+            "training_sample_count": 15,
+            "training_ma40_spearman_rho": -0.586,
+            "held_out_sample_count": 15,
+            "held_out_ma40_spearman_rho": -0.456,
+            "negative_direction_reproduced": true
+          },
+          {
+            "held_out_cycle_start": "2021-08-06",
+            "training_cycle_count": 1,
+            "training_sample_count": 15,
+            "training_ma40_spearman_rho": -0.456,
+            "held_out_sample_count": 15,
+            "held_out_ma40_spearman_rho": -0.586,
+            "negative_direction_reproduced": true
+          }
+        ],
+        "eligible_completed_cycles": 2,
+        "negative_direction_reproduced_folds": 2
+      },
+      {
+        "horizon_weeks": 26,
+        "cycle_summaries": [
+          {
+            "cycle_start": "2015-06-12",
+            "cycle_end": "2019-01-04",
+            "is_current_or_unfinished": false,
+            "mature_event_count": 15,
+            "feature_correlations": {
+              "ma40_4w_change_pct": {
+                "label": "MA40四周斜率",
+                "sample_count": 15,
+                "spearman_rho": -0.811
+              },
+              "ma20_4w_change_pct": {
+                "label": "MA20四周斜率",
+                "sample_count": 15,
+                "spearman_rho": -0.589
+              },
+              "low_break_pct": {
+                "label": "13周低点跌破幅度",
+                "sample_count": 15,
+                "spearman_rho": -0.193
+              }
+            }
+          },
+          {
+            "cycle_start": "2021-08-06",
+            "cycle_end": "2024-09-13",
+            "is_current_or_unfinished": false,
+            "mature_event_count": 15,
+            "feature_correlations": {
+              "ma40_4w_change_pct": {
+                "label": "MA40四周斜率",
+                "sample_count": 15,
+                "spearman_rho": -0.475
+              },
+              "ma20_4w_change_pct": {
+                "label": "MA20四周斜率",
+                "sample_count": 15,
+                "spearman_rho": -0.321
+              },
+              "low_break_pct": {
+                "label": "13周低点跌破幅度",
+                "sample_count": 15,
+                "spearman_rho": -0.059
+              }
+            }
+          },
+          {
+            "cycle_start": "2026-06-18",
+            "cycle_end": null,
+            "is_current_or_unfinished": true,
+            "mature_event_count": 0,
+            "feature_correlations": {
+              "ma40_4w_change_pct": {
+                "label": "MA40四周斜率",
+                "sample_count": 0,
+                "spearman_rho": null
+              },
+              "ma20_4w_change_pct": {
+                "label": "MA20四周斜率",
+                "sample_count": 0,
+                "spearman_rho": null
+              },
+              "low_break_pct": {
+                "label": "13周低点跌破幅度",
+                "sample_count": 0,
+                "spearman_rho": null
+              }
+            }
+          }
+        ],
+        "leave_one_cycle_out_folds": [
+          {
+            "held_out_cycle_start": "2015-06-12",
+            "training_cycle_count": 1,
+            "training_sample_count": 15,
+            "training_ma40_spearman_rho": -0.475,
+            "held_out_sample_count": 15,
+            "held_out_ma40_spearman_rho": -0.811,
+            "negative_direction_reproduced": true
+          },
+          {
+            "held_out_cycle_start": "2021-08-06",
+            "training_cycle_count": 1,
+            "training_sample_count": 15,
+            "training_ma40_spearman_rho": -0.811,
+            "held_out_sample_count": 15,
+            "held_out_ma40_spearman_rho": -0.475,
+            "negative_direction_reproduced": true
+          }
+        ],
+        "eligible_completed_cycles": 2,
+        "negative_direction_reproduced_folds": 2
+      }
+    ],
+    "completed_cycle_count_with_mature_samples": 2,
+    "unfinished_cycles_excluded_from_validation": true,
+    "no_threshold_optimization": true,
+    "research_only": true,
+    "limitations": [
+      "目前只有两个完整熊市周期具备13/26周成熟事件，留一周期时训练集实际上只剩另一个周期，不能视为充分的样本外验证。",
+      "2026周期尚未形成13/26周成熟结果，只列为未成熟观察，不参与相关性或验证。",
+      "同一周期内多个触发事件可能重叠且不独立；秩相关仅描述排序关系，不是因果关系、胜率或预测概率。",
+      "触发条件已要求MA20与MA40向下，斜率取值受到筛选；不据此设定阈值或修改策略A、正式六阶段、仓位阈值及cron。"
+    ]
+  },
   "full_cycle_lifecycle_audit": {
     "version": "1.2.3",
     "as_of_date": "2026-12-25",
