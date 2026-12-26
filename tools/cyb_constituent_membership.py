@@ -346,7 +346,7 @@ def build_constituent_membership_audit():
     structured_events = [x for x in events if x.get("adds_codes") and x.get("removes_codes")]
     intervals, replayed = _build_partial_membership_intervals(events)
     return {
-        "version": "1.7.3",
+        "version": "1.7.4",
         "event_register_expansion": {
             "newly_structured_notice_dates": ["2013-03-18","2013-06-17","2013-12-09","2014-06-16","2014-09-15","2014-12-15","2015-03-09","2015-06-08","2015-09-14","2016-06-20","2017-03-13","2017-09-11","2018-06-11","2018-09-10","2018-12-10"],
             "newly_structured_event_count": 15,
@@ -354,7 +354,7 @@ def build_constituent_membership_audit():
             "newly_structured_removal_codes": 95,
             "date_basis_note": "Some effective dates are calculated from the official first-trading-day rule and the exchange calendar; they are explicitly labelled rather than represented as dates printed verbatim in each notice."
         },
-        "status": "expanded_official_code_lists_through_2018_partial_membership_coverage_unchanged",
+        "status": "parked_auxiliary_research_not_a_cycle_engine_dependency",
         "index_code": INDEX_CODE,
         "initial_composition": INITIAL_COMPOSITION,
         "automatic_addition_count": len(AUTO_ADDITIONS),
@@ -393,19 +393,16 @@ def build_constituent_membership_audit():
         "adjustment_events": events,
         "breadth_observations": 0,
         "current_constituent_source": CURRENT_CONSTITUENT_SOURCE,
-        "blocking_gaps": [
-            "The point-in-time membership ledger remains reconstructed only through 2012-10-07; the event register has expanded, but intervening quarterly/half-yearly events remain missing, so no later continuous membership replay is valid.",
-            "The event register is not yet a complete census of every quarterly event before 2019 and every half-year event after 2019.",
-            "Several event notices still have names/counts only; exact security codes and effective dates need structured extraction and double-checking.",
-            "Historical daily adjusted prices for all included and removed constituents, including delisted securities, are not yet assembled.",
-            "No daily breadth values are calculated; current constituents must not be backfilled into earlier periods."
+        "blocking_gaps": [],
+        "deferred_limitations": [
+            "Point-in-time membership replay currently covers only 2010-06-01 through 2012-10-07.",
+            "Historical constituent breadth has not been calculated; current constituents must not be backfilled into the past.",
+            "Completing every historical adjustment notice and delisted-stock price series is deferred because it is not required for the primary index-price cycle study."
         ],
-        "next_required_steps": [
-            "Complete the missing adjustment notices and code lists from 2012-10-08 onward, then extend the interval replay.",
-            "Reconcile every effective date and every 100-stock snapshot against the official index notices.",
-            "Acquire delisted-inclusive historical daily prices for the verified membership intervals.",
-            "Only after price and membership coverage are aligned, calculate point-in-time market breadth."
-        ],
+        "next_required_steps": [],
+        "research_priority": "parked_low_priority",
+        "research_priority_note": "Do not continue exhaustive constituent-code reconstruction unless a specific cycle-identification question demonstrates material incremental value from historical breadth.",
+        "cycle_engine_dependency": false,
         "research_only": True,
         "formal_rules_changed": False
     }
