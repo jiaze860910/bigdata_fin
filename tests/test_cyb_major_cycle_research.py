@@ -1443,6 +1443,44 @@ class BearSingleWeekEpisodeStabilityTests(unittest.TestCase):
 
 
 
+class BearTriggerCrossCycleValidationTests(unittest.TestCase):
+    def test_leave_one_cycle_out_keeps_cycle_separation(self):
+        from cyb_major_cycle_research import bear_trigger_cross_cycle_validation_audit
+        episodes = {"all_episodes": []}
+        events = []
+        for cycle, base in [("2015-01-01", 0.0), ("2021-01-01", 10.0)]:
+            for i in range(4):
+                day = f"{cycle[:4]}-02-{i+1:02d}"
+                episodes["all_episodes"].append({
+                    "start_date": day, "phase_start": cycle, "phase_end": cycle[:4]+"-12-31",
+                    "first_trigger": {"ma40_4w_change_pct": -float(i+1),
+                                      "ma20_4w_change_pct": -float(i+1),
+                                      "low_break_pct": -float(i+1)}
+                })
+                events.append({"trigger_date": day, "horizon_weeks": 13,
+                               "episode_duration_weeks": 1,
+                               "forward_return_pct": base + float(i+1)})
+        result = bear_trigger_cross_cycle_validation_audit(
+            episodes, {"event_rows": events}, horizons=(13,))
+        horizon = result["horizons"][0]
+        self.assertEqual(horizon["eligible_completed_cycles"], 2)
+        self.assertEqual(len(horizon["leave_one_cycle_out_folds"]), 2)
+        self.assertTrue(all(x["negative_direction_reproduced"]
+                            for x in horizon["leave_one_cycle_out_folds"]))
+
+    def test_unfinished_cycle_without_mature_events_is_excluded(self):
+        from cyb_major_cycle_research import bear_trigger_cross_cycle_validation_audit
+        episodes = {"all_episodes": [
+            {"start_date": "2026-10-23", "phase_start": "2026-06-18", "phase_end": None,
+             "first_trigger": {"ma40_4w_change_pct": -1.0, "ma20_4w_change_pct": -1.0, "low_break_pct": -1.0}}
+        ]}
+        result = bear_trigger_cross_cycle_validation_audit(episodes, {"event_rows": []}, horizons=(13,))
+        self.assertEqual(result["horizons"][0]["eligible_completed_cycles"], 0)
+        self.assertEqual(result["horizons"][0]["leave_one_cycle_out_folds"], [])
+        self.assertTrue(result["unfinished_cycles_excluded_from_validation"])
+
+
+
 class BearTriggerFeatureAssociationTests(unittest.TestCase):
     def test_spearman_association_uses_trigger_features_and_forward_returns(self):
         from cyb_major_cycle_research import bear_trigger_feature_association_audit
