@@ -253,6 +253,10 @@ class MonthlyEmaFanTests(unittest.TestCase):
         for seq in lf["compression_transition_sequences"]:
             self.assertIn("strictly_ordered_turns", seq)
             self.assertEqual(set(seq["first_positive_slope_by_group"]), {"fast","middle","core","long"})
+            self.assertEqual(seq["first_positive_slope_by_group"]["fast"]["periods"], ["3","5","8"])
+            self.assertEqual(seq["first_positive_slope_by_group"]["middle"]["periods"], ["10","12"])
+            self.assertEqual(seq["first_positive_slope_by_group"]["core"]["periods"], ["15","20"])
+            self.assertEqual(seq["first_positive_slope_by_group"]["long"]["periods"], ["50"])
             for group in seq["first_positive_slope_by_group"].values():
                 self.assertGreaterEqual(group["positive_slope_streak_at_first"], 0)
 
