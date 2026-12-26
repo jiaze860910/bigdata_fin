@@ -402,7 +402,7 @@ def build_constituent_membership_audit():
         "next_required_steps": [],
         "research_priority": "parked_low_priority",
         "research_priority_note": "Do not continue exhaustive constituent-code reconstruction unless a specific cycle-identification question demonstrates material incremental value from historical breadth.",
-        "cycle_engine_dependency": false,
+        "cycle_engine_dependency": False,
         "research_only": True,
         "formal_rules_changed": False
     }
