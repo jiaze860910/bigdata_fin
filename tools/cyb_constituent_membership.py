@@ -58,6 +58,52 @@ VERIFIED_ADJUSTMENT_EVENTS = [
     {"notice_date":"2026-11-27","effective_date":"2026-12-14","adds_count":None,"removes_count":None,"row_extraction":"full_list_not_yet_extracted","url":"https://www.szse.cn/www/disclosure/notice/t20261127_624123.html","note":"Official effective date confirmed."}
 ]
 
+
+# V1.6.7: structured security-code lists transcribed from SZSE/CNI notices.
+# These are event deltas, not a complete historical membership ledger.
+VERIFIED_ADJUSTMENT_EVENTS.extend([
+    {"notice_date":"2023-11-27","effective_date":"2023-12-11","adds_count":6,"removes_count":6,"row_extraction":"codes_structured_verified","url":"https://www.szse.cn/disclosure/notice/general/t20231127_604734.html","note":"Official 2023 year-end rebalance; codes transcribed from the ChiNext table."},
+    {"notice_date":"2024-06-03","effective_date":"2024-06-17","adds_count":7,"removes_count":7,"row_extraction":"codes_structured_verified","url":"https://www.szse.cn/disclosure/notice/general/t20240531_607513.html","note":"Official 2024 mid-year rebalance; notice dated 2024-05-31."},
+    {"notice_date":"2024-12-02","effective_date":"2024-12-16","adds_count":7,"removes_count":7,"row_extraction":"codes_structured_verified","url":"https://www.szse.cn/marketServices/message/index/dynamic/t20241202_610741.html","note":"Official 2024 year-end rebalance."},
+    {"notice_date":"2025-11-28","effective_date":"2025-12-15","adds_count":8,"removes_count":8,"row_extraction":"codes_structured_verified","url":"https://www.szse.cn/marketServices/message/index/dynamic/t20251128_617545.html","note":"Official 2025 year-end rebalance."},
+    {"notice_date":"2026-11-27","effective_date":"2026-12-14","adds_count":7,"removes_count":7,"row_extraction":"codes_structured_verified","url":"https://www.szse.cn/www/disclosure/notice/t20261127_624123.html","note":"Official 2026 year-end rebalance."}
+])
+
+STRUCTURED_CODE_LISTS = {
+    "2023-05-29": {
+        "adds": ["300633","300666","300803","301095","301155","301207","301236","301268","301269","301308"],
+        "removes": ["300035","300457","300482","300618","300725","300741","300747","300821","301047","301219"]
+    },
+    "2023-11-27": {
+        "adds": ["300114","300394","300502","300567","301267","301358"],
+        "removes": ["300088","300432","300677","300850","301155","301268"]
+    },
+    "2024-06-03": {
+        "adds": ["300002","300017","300442","300476","300573","300765","301301"],
+        "removes": ["300171","300244","300363","300438","300726","300777","301095"]
+    },
+    "2024-12-02": {
+        "adds": ["300024","300339","300346","300627","300677","300735","300761"],
+        "removes": ["300296","300357","300568","300682","300769","300861","301207"]
+    },
+    "2025-06-03": {
+        "adds": ["300058","300115","300458","300679","300857","301165","301498","301536"],
+        "removes": ["300009","300034","300118","300294","300573","300633","300775","301035"]
+    },
+    "2025-11-28": {
+        "adds": ["300100","300255","300432","300548","300718","300972","301200","301611"],
+        "removes": ["300070","300212","300390","300595","300761","300776","301029","301267"]
+    },
+    "2026-05-29": {
+        "adds": ["300390","300475","300620","300672","300757","300953","301217","301377","301526","301550"],
+        "removes": ["300100","300142","300146","300529","300558","300601","300676","300679","300735","300957"]
+    },
+    "2026-11-27": {
+        "adds": ["300570","301396","301511","301638","301656","301666","301696"],
+        "removes": ["300002","300144","300253","300718","300888","301301","301498"]
+    }
+}
+
 # The 2010-06-01 baseline contained 78 names. The complete 78-code roster
 # has not yet been acquired and cross-checked; do not infer it from survivors.
 INITIAL_COMPOSITION = {
@@ -79,19 +125,30 @@ CURRENT_CONSTITUENT_SOURCE = {
 
 def build_constituent_membership_audit():
     events = sorted(VERIFIED_ADJUSTMENT_EVENTS, key=lambda x: x["notice_date"])
+    for event in events:
+        code_list = STRUCTURED_CODE_LISTS.get(event["notice_date"])
+        if code_list:
+            event["adds_codes"] = list(code_list["adds"])
+            event["removes_codes"] = list(code_list["removes"])
+            event["row_extraction"] = "codes_structured_verified"
+            event["adds_count"] = len(code_list["adds"])
+            event["removes_count"] = len(code_list["removes"])
     dated_events = [x for x in events if x["effective_date"]]
-    complete_event_rows = [x for x in events if x["row_extraction"] == "codes_visible_in_source"]
+    structured_events = [x for x in events if x.get("adds_codes") and x.get("removes_codes")]
     return {
-        "version": "1.6.6",
-        "status": "rule_history_verified_event_register_partial_initial_roster_missing",
+        "version": "1.6.7",
+        "status": "official_recent_event_code_lists_structured_initial_roster_and_full_history_incomplete",
         "index_code": INDEX_CODE,
         "initial_composition": INITIAL_COMPOSITION,
         "rule_history": RULE_HISTORY,
         "rule_frequency_transition_date": "2019-03-01",
         "adjustment_event_count": len(events),
         "events_with_verified_effective_date": len(dated_events),
-        "events_with_code_lists_visible_in_source": len(complete_event_rows),
-        "events_with_partial_or_unextracted_rows": len(events) - len(complete_event_rows),
+        "events_with_code_lists_visible_in_source": len([x for x in events if x["row_extraction"] in ("codes_visible_in_source", "codes_structured_verified")]),
+        "events_with_structured_code_lists": len(structured_events),
+        "structured_addition_code_count": sum(len(x["adds_codes"]) for x in structured_events),
+        "structured_removal_code_count": sum(len(x["removes_codes"]) for x in structured_events),
+        "events_with_partial_or_unextracted_rows": len(events) - len(structured_events),
         "adjustment_events": events,
         "membership_interval_count": 0,
         "point_in_time_membership_coverage": "not_established",
@@ -99,18 +156,17 @@ def build_constituent_membership_audit():
         "current_constituent_source": CURRENT_CONSTITUENT_SOURCE,
         "blocking_gaps": [
             "The complete 78-stock launch roster is not yet acquired as a verified security-code list.",
-            "The event register is materially improved but still not a complete census of every quarterly event before 2019 and every half-year event after 2019.",
-            "Several event notices have names/counts only; their exact security codes still need structured extraction and double-checking.",
-            "Some 2023-2026 scheduled adjustment events remain missing or have incomplete rows.",
+            "The event register is still not a complete census of every quarterly event before 2019 and every half-year event after 2019.",
+            "Several earlier event notices still have names/counts only; their exact security codes need structured extraction and double-checking.",
             "Historical daily adjusted prices for all included and removed constituents, including delisted securities, are not yet assembled.",
             "No daily breadth values are calculated; current constituents must not be backfilled into earlier periods."
         ],
         "next_required_steps": [
-            "Acquire and verify the 78-code launch roster.",
-            "Fill the missing quarterly event windows through 2018 and semiannual windows from 2023 onward.",
-            "Extract additions/removals as six-digit security codes and reconcile all event counts.",
-            "Replay the roster through each effective date and check count transitions, including temporary ST replacements.",
-            "Only after the membership ledger is complete, acquire delisted-inclusive daily price history and calculate point-in-time breadth."
+            "Acquire and independently verify the 78-code launch roster.",
+            "Complete missing quarterly events through 2018 and semiannual events through 2026.",
+            "Extract all additions/removals as six-digit codes and reconcile event counts against official notices.",
+            "Replay the roster through every effective date and check the 100-stock count, including temporary ST replacements.",
+            "Only after the membership ledger is complete, acquire delisted-inclusive daily prices and calculate point-in-time breadth."
         ],
         "research_only": True,
         "formal_rules_changed": False
