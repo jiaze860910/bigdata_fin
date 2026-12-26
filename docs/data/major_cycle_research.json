@@ -106563,6 +106563,892 @@
     ],
     "research_only": true
   },
+  "bear_single_week_episode_stability_audit": {
+    "method": "按连续周聚合 low_break_plus_strict 触发；触发生成仅使用当周及此前周线。历史阶段仅用于事后归因。",
+    "episode_count": 33,
+    "single_week_episode_count": 17,
+    "multi_week_episode_count": 16,
+    "by_historical_phase": {
+      "major_bull": {
+        "episode_count": 0,
+        "single_week_episode_count": 0,
+        "active_week_count": 0
+      },
+      "bear_market": {
+        "episode_count": 33,
+        "single_week_episode_count": 17,
+        "active_week_count": 56
+      },
+      "unclassified": {
+        "episode_count": 0,
+        "single_week_episode_count": 0,
+        "active_week_count": 0
+      }
+    },
+    "single_week_episodes": [
+      {
+        "start_date": "2016-03-04",
+        "end_date": "2016-03-04",
+        "duration_weeks": 1,
+        "phase_type": "bear_market",
+        "phase_start": "2015-06-12",
+        "phase_end": "2019-01-04",
+        "first_trigger": {
+          "close": 1907.041,
+          "prior_13w_low": 1994.065,
+          "low_break_pct": -4.36,
+          "ma20": 2436.247,
+          "ma40": 2538.635,
+          "ma20_4w_change_pct": -0.15,
+          "ma40_4w_change_pct": -4.03
+        }
+      },
+      {
+        "start_date": "2016-12-30",
+        "end_date": "2016-12-30",
+        "duration_weeks": 1,
+        "phase_type": "bear_market",
+        "phase_start": "2015-06-12",
+        "phase_end": "2019-01-04",
+        "first_trigger": {
+          "close": 1962.059,
+          "prior_13w_low": 1964.541,
+          "low_break_pct": -0.13,
+          "ma20": 2133.474,
+          "ma40": 2150.825,
+          "ma20_4w_change_pct": -1.66,
+          "ma40_4w_change_pct": -0.01
+        }
+      },
+      {
+        "start_date": "2017-02-03",
+        "end_date": "2017-02-03",
+        "duration_weeks": 1,
+        "phase_type": "bear_market",
+        "phase_start": "2015-06-12",
+        "phase_end": "2019-01-04",
+        "first_trigger": {
+          "close": 1876.761,
+          "prior_13w_low": 1880.748,
+          "low_break_pct": -0.21,
+          "ma20": 2064.311,
+          "ma40": 2111.093,
+          "ma20_4w_change_pct": -2.88,
+          "ma40_4w_change_pct": -1.56
+        }
+      },
+      {
+        "start_date": "2017-04-21",
+        "end_date": "2017-04-21",
+        "duration_weeks": 1,
+        "phase_type": "bear_market",
+        "phase_start": "2015-06-12",
+        "phase_end": "2019-01-04",
+        "first_trigger": {
+          "close": 1839.006,
+          "prior_13w_low": 1876.761,
+          "low_break_pct": -2.01,
+          "ma20": 1931.613,
+          "ma40": 2050.56,
+          "ma20_4w_change_pct": -2.61,
+          "ma40_4w_change_pct": -1.35
+        }
+      },
+      {
+        "start_date": "2018-07-06",
+        "end_date": "2018-07-06",
+        "duration_weeks": 1,
+        "phase_type": "bear_market",
+        "phase_start": "2015-06-12",
+        "phase_end": "2019-01-04",
+        "first_trigger": {
+          "close": 1541.313,
+          "prior_13w_low": 1549.661,
+          "low_break_pct": -0.54,
+          "ma20": 1752.314,
+          "ma40": 1773.811,
+          "ma20_4w_change_pct": -1.18,
+          "ma40_4w_change_pct": -1.6
+        }
+      },
+      {
+        "start_date": "2018-08-03",
+        "end_date": "2018-08-03",
+        "duration_weeks": 1,
+        "phase_type": "bear_market",
+        "phase_start": "2015-06-12",
+        "phase_end": "2019-01-04",
+        "first_trigger": {
+          "close": 1481.606,
+          "prior_13w_low": 1541.313,
+          "low_break_pct": -3.87,
+          "ma20": 1711.593,
+          "ma40": 1742.178,
+          "ma20_4w_change_pct": -2.32,
+          "ma40_4w_change_pct": -1.78
+        }
+      },
+      {
+        "start_date": "2018-08-17",
+        "end_date": "2018-08-17",
+        "duration_weeks": 1,
+        "phase_type": "bear_market",
+        "phase_start": "2015-06-12",
+        "phase_end": "2019-01-04",
+        "first_trigger": {
+          "close": 1434.306,
+          "prior_13w_low": 1481.606,
+          "low_break_pct": -3.19,
+          "ma20": 1677.568,
+          "ma40": 1722.489,
+          "ma20_4w_change_pct": -3.68,
+          "ma40_4w_change_pct": -2.11
+        }
+      },
+      {
+        "start_date": "2019-01-04",
+        "end_date": "2019-01-04",
+        "duration_weeks": 1,
+        "phase_type": "bear_market",
+        "phase_start": "2015-06-12",
+        "phase_end": "2019-01-04",
+        "first_trigger": {
+          "close": 1245.157,
+          "prior_13w_low": 1249.89,
+          "low_break_pct": -0.38,
+          "ma20": 1342.266,
+          "ma40": 1521.572,
+          "ma20_4w_change_pct": -4.01,
+          "ma40_4w_change_pct": -3.33
+        }
+      },
+      {
+        "start_date": "2022-03-11",
+        "end_date": "2022-03-11",
+        "duration_weeks": 1,
+        "phase_type": "bear_market",
+        "phase_start": "2021-08-06",
+        "phase_end": "2024-09-13",
+        "first_trigger": {
+          "close": 2665.462,
+          "prior_13w_low": 2746.383,
+          "low_break_pct": -2.95,
+          "ma20": 3165.444,
+          "ma40": 3232.706,
+          "ma20_4w_change_pct": -2.88,
+          "ma40_4w_change_pct": -0.91
+        }
+      },
+      {
+        "start_date": "2022-03-25",
+        "end_date": "2022-03-25",
+        "duration_weeks": 1,
+        "phase_type": "bear_market",
+        "phase_start": "2021-08-06",
+        "phase_end": "2024-09-13",
+        "first_trigger": {
+          "close": 2637.944,
+          "prior_13w_low": 2665.462,
+          "low_break_pct": -1.03,
+          "ma20": 3101.253,
+          "ma40": 3202.972,
+          "ma20_4w_change_pct": -3.71,
+          "ma40_4w_change_pct": -1.63
+        }
+      },
+      {
+        "start_date": "2022-05-06",
+        "end_date": "2022-05-06",
+        "duration_weeks": 1,
+        "phase_type": "bear_market",
+        "phase_start": "2021-08-06",
+        "phase_end": "2024-09-13",
+        "first_trigger": {
+          "close": 2244.969,
+          "prior_13w_low": 2296.595,
+          "low_break_pct": -2.25,
+          "ma20": 2798.341,
+          "ma40": 3061.104,
+          "ma20_4w_change_pct": -7.46,
+          "ma40_4w_change_pct": -3.41
+        }
+      },
+      {
+        "start_date": "2022-10-28",
+        "end_date": "2022-10-28",
+        "duration_weeks": 1,
+        "phase_type": "bear_market",
+        "phase_start": "2021-08-06",
+        "phase_end": "2024-09-13",
+        "first_trigger": {
+          "close": 2250.51,
+          "prior_13w_low": 2288.969,
+          "low_break_pct": -1.68,
+          "ma20": 2583.816,
+          "ma40": 2601.209,
+          "ma20_4w_change_pct": -0.36,
+          "ma40_4w_change_pct": -3.51
+        }
+      },
+      {
+        "start_date": "2023-05-26",
+        "end_date": "2023-05-26",
+        "duration_weeks": 1,
+        "phase_type": "bear_market",
+        "phase_start": "2021-08-06",
+        "phase_end": "2024-09-13",
+        "first_trigger": {
+          "close": 2229.268,
+          "prior_13w_low": 2252.38,
+          "low_break_pct": -1.03,
+          "ma20": 2396.497,
+          "ma40": 2412.074,
+          "ma20_4w_change_pct": -0.83,
+          "ma40_4w_change_pct": -1.86
+        }
+      },
+      {
+        "start_date": "2023-06-09",
+        "end_date": "2023-06-09",
+        "duration_weeks": 1,
+        "phase_type": "bear_market",
+        "phase_start": "2021-08-06",
+        "phase_end": "2024-09-13",
+        "first_trigger": {
+          "close": 2143.009,
+          "prior_13w_low": 2229.268,
+          "low_break_pct": -3.87,
+          "ma20": 2369.548,
+          "ma40": 2385.855,
+          "ma20_4w_change_pct": -1.38,
+          "ma40_4w_change_pct": -1.95
+        }
+      },
+      {
+        "start_date": "2023-09-15",
+        "end_date": "2023-09-15",
+        "duration_weeks": 1,
+        "phase_type": "bear_market",
+        "phase_start": "2021-08-06",
+        "phase_end": "2024-09-13",
+        "first_trigger": {
+          "close": 2002.728,
+          "prior_13w_low": 2040.399,
+          "low_break_pct": -1.85,
+          "ma20": 2181.975,
+          "ma40": 2299.222,
+          "ma20_4w_change_pct": -3.0,
+          "ma40_4w_change_pct": -1.39
+        }
+      },
+      {
+        "start_date": "2026-11-20",
+        "end_date": "2026-11-20",
+        "duration_weeks": 1,
+        "phase_type": "bear_market",
+        "phase_start": "2026-06-18",
+        "phase_end": null,
+        "first_trigger": {
+          "close": 2212.13,
+          "prior_13w_low": 2413.63,
+          "low_break_pct": -8.35,
+          "ma20": 3133.899,
+          "ma40": 3400.747,
+          "ma20_4w_change_pct": -9.76,
+          "ma40_4w_change_pct": -2.7
+        }
+      },
+      {
+        "start_date": "2026-12-25",
+        "end_date": "2026-12-25",
+        "duration_weeks": 1,
+        "phase_type": "bear_market",
+        "phase_start": "2026-06-18",
+        "phase_end": null,
+        "first_trigger": {
+          "close": 2189.33,
+          "prior_13w_low": 2212.13,
+          "low_break_pct": -1.03,
+          "ma20": 2833.07,
+          "ma40": 3279.867,
+          "ma20_4w_change_pct": -7.54,
+          "ma40_4w_change_pct": -2.96
+        }
+      }
+    ],
+    "all_episodes": [
+      {
+        "start_date": "2016-03-04",
+        "end_date": "2016-03-04",
+        "duration_weeks": 1,
+        "phase_type": "bear_market",
+        "phase_start": "2015-06-12",
+        "phase_end": "2019-01-04",
+        "first_trigger": {
+          "close": 1907.041,
+          "prior_13w_low": 1994.065,
+          "low_break_pct": -4.36,
+          "ma20": 2436.247,
+          "ma40": 2538.635,
+          "ma20_4w_change_pct": -0.15,
+          "ma40_4w_change_pct": -4.03
+        }
+      },
+      {
+        "start_date": "2016-12-30",
+        "end_date": "2016-12-30",
+        "duration_weeks": 1,
+        "phase_type": "bear_market",
+        "phase_start": "2015-06-12",
+        "phase_end": "2019-01-04",
+        "first_trigger": {
+          "close": 1962.059,
+          "prior_13w_low": 1964.541,
+          "low_break_pct": -0.13,
+          "ma20": 2133.474,
+          "ma40": 2150.825,
+          "ma20_4w_change_pct": -1.66,
+          "ma40_4w_change_pct": -0.01
+        }
+      },
+      {
+        "start_date": "2017-01-13",
+        "end_date": "2017-01-20",
+        "duration_weeks": 2,
+        "phase_type": "bear_market",
+        "phase_start": "2015-06-12",
+        "phase_end": "2019-01-04",
+        "first_trigger": {
+          "close": 1899.943,
+          "prior_13w_low": 1962.059,
+          "low_break_pct": -3.17,
+          "ma20": 2110.303,
+          "ma40": 2136.913,
+          "ma20_4w_change_pct": -1.79,
+          "ma40_4w_change_pct": -0.86
+        }
+      },
+      {
+        "start_date": "2017-02-03",
+        "end_date": "2017-02-03",
+        "duration_weeks": 1,
+        "phase_type": "bear_market",
+        "phase_start": "2015-06-12",
+        "phase_end": "2019-01-04",
+        "first_trigger": {
+          "close": 1876.761,
+          "prior_13w_low": 1880.748,
+          "low_break_pct": -0.21,
+          "ma20": 2064.311,
+          "ma40": 2111.093,
+          "ma20_4w_change_pct": -2.88,
+          "ma40_4w_change_pct": -1.56
+        }
+      },
+      {
+        "start_date": "2017-04-21",
+        "end_date": "2017-04-21",
+        "duration_weeks": 1,
+        "phase_type": "bear_market",
+        "phase_start": "2015-06-12",
+        "phase_end": "2019-01-04",
+        "first_trigger": {
+          "close": 1839.006,
+          "prior_13w_low": 1876.761,
+          "low_break_pct": -2.01,
+          "ma20": 1931.613,
+          "ma40": 2050.56,
+          "ma20_4w_change_pct": -2.61,
+          "ma40_4w_change_pct": -1.35
+        }
+      },
+      {
+        "start_date": "2017-05-05",
+        "end_date": "2017-05-12",
+        "duration_weeks": 2,
+        "phase_type": "bear_market",
+        "phase_start": "2015-06-12",
+        "phase_end": "2019-01-04",
+        "first_trigger": {
+          "close": 1818.191,
+          "prior_13w_low": 1839.006,
+          "low_break_pct": -1.13,
+          "ma20": 1910.159,
+          "ma40": 2029.438,
+          "ma20_4w_change_pct": -2.58,
+          "ma40_4w_change_pct": -1.9
+        }
+      },
+      {
+        "start_date": "2017-05-26",
+        "end_date": "2017-06-02",
+        "duration_weeks": 2,
+        "phase_type": "bear_market",
+        "phase_start": "2015-06-12",
+        "phase_end": "2019-01-04",
+        "first_trigger": {
+          "close": 1759.632,
+          "prior_13w_low": 1774.628,
+          "low_break_pct": -0.85,
+          "ma20": 1882.345,
+          "ma40": 2003.939,
+          "ma20_4w_change_pct": -1.92,
+          "ma40_4w_change_pct": -1.78
+        }
+      },
+      {
+        "start_date": "2017-07-14",
+        "end_date": "2017-07-21",
+        "duration_weeks": 2,
+        "phase_type": "bear_market",
+        "phase_start": "2015-06-12",
+        "phase_end": "2019-01-04",
+        "first_trigger": {
+          "close": 1745.567,
+          "prior_13w_low": 1745.927,
+          "low_break_pct": -0.02,
+          "ma20": 1846.791,
+          "ma40": 1937.427,
+          "ma20_4w_change_pct": -1.06,
+          "ma40_4w_change_pct": -1.83
+        }
+      },
+      {
+        "start_date": "2018-06-15",
+        "end_date": "2018-06-22",
+        "duration_weeks": 2,
+        "phase_type": "bear_market",
+        "phase_start": "2015-06-12",
+        "phase_end": "2019-01-04",
+        "first_trigger": {
+          "close": 1641.663,
+          "prior_13w_low": 1709.548,
+          "low_break_pct": -3.97,
+          "ma20": 1764.515,
+          "ma40": 1797.052,
+          "ma20_4w_change_pct": -0.74,
+          "ma40_4w_change_pct": -0.52
+        }
+      },
+      {
+        "start_date": "2018-07-06",
+        "end_date": "2018-07-06",
+        "duration_weeks": 1,
+        "phase_type": "bear_market",
+        "phase_start": "2015-06-12",
+        "phase_end": "2019-01-04",
+        "first_trigger": {
+          "close": 1541.313,
+          "prior_13w_low": 1549.661,
+          "low_break_pct": -0.54,
+          "ma20": 1752.314,
+          "ma40": 1773.811,
+          "ma20_4w_change_pct": -1.18,
+          "ma40_4w_change_pct": -1.6
+        }
+      },
+      {
+        "start_date": "2018-08-03",
+        "end_date": "2018-08-03",
+        "duration_weeks": 1,
+        "phase_type": "bear_market",
+        "phase_start": "2015-06-12",
+        "phase_end": "2019-01-04",
+        "first_trigger": {
+          "close": 1481.606,
+          "prior_13w_low": 1541.313,
+          "low_break_pct": -3.87,
+          "ma20": 1711.593,
+          "ma40": 1742.178,
+          "ma20_4w_change_pct": -2.32,
+          "ma40_4w_change_pct": -1.78
+        }
+      },
+      {
+        "start_date": "2018-08-17",
+        "end_date": "2018-08-17",
+        "duration_weeks": 1,
+        "phase_type": "bear_market",
+        "phase_start": "2015-06-12",
+        "phase_end": "2019-01-04",
+        "first_trigger": {
+          "close": 1434.306,
+          "prior_13w_low": 1481.606,
+          "low_break_pct": -3.19,
+          "ma20": 1677.568,
+          "ma40": 1722.489,
+          "ma20_4w_change_pct": -3.68,
+          "ma40_4w_change_pct": -2.11
+        }
+      },
+      {
+        "start_date": "2018-09-07",
+        "end_date": "2018-09-14",
+        "duration_weeks": 2,
+        "phase_type": "bear_market",
+        "phase_start": "2015-06-12",
+        "phase_end": "2019-01-04",
+        "first_trigger": {
+          "close": 1425.229,
+          "prior_13w_low": 1434.306,
+          "low_break_pct": -0.63,
+          "ma20": 1620.884,
+          "ma40": 1694.722,
+          "ma20_4w_change_pct": -4.7,
+          "ma40_4w_change_pct": -2.27
+        }
+      },
+      {
+        "start_date": "2018-10-12",
+        "end_date": "2018-10-19",
+        "duration_weeks": 2,
+        "phase_type": "bear_market",
+        "phase_start": "2015-06-12",
+        "phase_end": "2019-01-04",
+        "first_trigger": {
+          "close": 1268.406,
+          "prior_13w_low": 1366.565,
+          "low_break_pct": -7.18,
+          "ma20": 1529.156,
+          "ma40": 1653.455,
+          "ma20_4w_change_pct": -5.66,
+          "ma40_4w_change_pct": -2.44
+        }
+      },
+      {
+        "start_date": "2019-01-04",
+        "end_date": "2019-01-04",
+        "duration_weeks": 1,
+        "phase_type": "bear_market",
+        "phase_start": "2015-06-12",
+        "phase_end": "2019-01-04",
+        "first_trigger": {
+          "close": 1245.157,
+          "prior_13w_low": 1249.89,
+          "low_break_pct": -0.38,
+          "ma20": 1342.266,
+          "ma40": 1521.572,
+          "ma20_4w_change_pct": -4.01,
+          "ma40_4w_change_pct": -3.33
+        }
+      },
+      {
+        "start_date": "2022-03-11",
+        "end_date": "2022-03-11",
+        "duration_weeks": 1,
+        "phase_type": "bear_market",
+        "phase_start": "2021-08-06",
+        "phase_end": "2024-09-13",
+        "first_trigger": {
+          "close": 2665.462,
+          "prior_13w_low": 2746.383,
+          "low_break_pct": -2.95,
+          "ma20": 3165.444,
+          "ma40": 3232.706,
+          "ma20_4w_change_pct": -2.88,
+          "ma40_4w_change_pct": -0.91
+        }
+      },
+      {
+        "start_date": "2022-03-25",
+        "end_date": "2022-03-25",
+        "duration_weeks": 1,
+        "phase_type": "bear_market",
+        "phase_start": "2021-08-06",
+        "phase_end": "2024-09-13",
+        "first_trigger": {
+          "close": 2637.944,
+          "prior_13w_low": 2665.462,
+          "low_break_pct": -1.03,
+          "ma20": 3101.253,
+          "ma40": 3202.972,
+          "ma20_4w_change_pct": -3.71,
+          "ma40_4w_change_pct": -1.63
+        }
+      },
+      {
+        "start_date": "2022-04-08",
+        "end_date": "2022-04-22",
+        "duration_weeks": 3,
+        "phase_type": "bear_market",
+        "phase_start": "2021-08-06",
+        "phase_end": "2024-09-13",
+        "first_trigger": {
+          "close": 2569.911,
+          "prior_13w_low": 2637.944,
+          "low_break_pct": -2.58,
+          "ma20": 3023.952,
+          "ma40": 3169.22,
+          "ma20_4w_change_pct": -4.47,
+          "ma40_4w_change_pct": -1.96
+        }
+      },
+      {
+        "start_date": "2022-05-06",
+        "end_date": "2022-05-06",
+        "duration_weeks": 1,
+        "phase_type": "bear_market",
+        "phase_start": "2021-08-06",
+        "phase_end": "2024-09-13",
+        "first_trigger": {
+          "close": 2244.969,
+          "prior_13w_low": 2296.595,
+          "low_break_pct": -2.25,
+          "ma20": 2798.341,
+          "ma40": 3061.104,
+          "ma20_4w_change_pct": -7.46,
+          "ma40_4w_change_pct": -3.41
+        }
+      },
+      {
+        "start_date": "2022-10-28",
+        "end_date": "2022-10-28",
+        "duration_weeks": 1,
+        "phase_type": "bear_market",
+        "phase_start": "2021-08-06",
+        "phase_end": "2024-09-13",
+        "first_trigger": {
+          "close": 2250.51,
+          "prior_13w_low": 2288.969,
+          "low_break_pct": -1.68,
+          "ma20": 2583.816,
+          "ma40": 2601.209,
+          "ma20_4w_change_pct": -0.36,
+          "ma40_4w_change_pct": -3.51
+        }
+      },
+      {
+        "start_date": "2023-05-05",
+        "end_date": "2023-05-12",
+        "duration_weeks": 2,
+        "phase_type": "bear_market",
+        "phase_start": "2021-08-06",
+        "phase_end": "2024-09-13",
+        "first_trigger": {
+          "close": 2267.632,
+          "prior_13w_low": 2293.67,
+          "low_break_pct": -1.14,
+          "ma20": 2408.819,
+          "ma40": 2445.352,
+          "ma20_4w_change_pct": -0.29,
+          "ma40_4w_change_pct": -1.83
+        }
+      },
+      {
+        "start_date": "2023-05-26",
+        "end_date": "2023-05-26",
+        "duration_weeks": 1,
+        "phase_type": "bear_market",
+        "phase_start": "2021-08-06",
+        "phase_end": "2024-09-13",
+        "first_trigger": {
+          "close": 2229.268,
+          "prior_13w_low": 2252.38,
+          "low_break_pct": -1.03,
+          "ma20": 2396.497,
+          "ma40": 2412.074,
+          "ma20_4w_change_pct": -0.83,
+          "ma40_4w_change_pct": -1.86
+        }
+      },
+      {
+        "start_date": "2023-06-09",
+        "end_date": "2023-06-09",
+        "duration_weeks": 1,
+        "phase_type": "bear_market",
+        "phase_start": "2021-08-06",
+        "phase_end": "2024-09-13",
+        "first_trigger": {
+          "close": 2143.009,
+          "prior_13w_low": 2229.268,
+          "low_break_pct": -3.87,
+          "ma20": 2369.548,
+          "ma40": 2385.855,
+          "ma20_4w_change_pct": -1.38,
+          "ma40_4w_change_pct": -1.95
+        }
+      },
+      {
+        "start_date": "2023-08-18",
+        "end_date": "2023-08-25",
+        "duration_weeks": 2,
+        "phase_type": "bear_market",
+        "phase_start": "2021-08-06",
+        "phase_end": "2024-09-13",
+        "first_trigger": {
+          "close": 2118.925,
+          "prior_13w_low": 2143.009,
+          "low_break_pct": -1.12,
+          "ma20": 2249.364,
+          "ma40": 2331.587,
+          "ma20_4w_change_pct": -1.41,
+          "ma40_4w_change_pct": -0.79
+        }
+      },
+      {
+        "start_date": "2023-09-15",
+        "end_date": "2023-09-15",
+        "duration_weeks": 1,
+        "phase_type": "bear_market",
+        "phase_start": "2021-08-06",
+        "phase_end": "2024-09-13",
+        "first_trigger": {
+          "close": 2002.728,
+          "prior_13w_low": 2040.399,
+          "low_break_pct": -1.85,
+          "ma20": 2181.975,
+          "ma40": 2299.222,
+          "ma20_4w_change_pct": -3.0,
+          "ma40_4w_change_pct": -1.39
+        }
+      },
+      {
+        "start_date": "2023-10-13",
+        "end_date": "2023-10-20",
+        "duration_weeks": 2,
+        "phase_type": "bear_market",
+        "phase_start": "2021-08-06",
+        "phase_end": "2024-09-13",
+        "first_trigger": {
+          "close": 1996.601,
+          "prior_13w_low": 2002.728,
+          "low_break_pct": -0.31,
+          "ma20": 2142.737,
+          "ma40": 2272.555,
+          "ma20_4w_change_pct": -2.52,
+          "ma40_4w_change_pct": -1.57
+        }
+      },
+      {
+        "start_date": "2023-12-08",
+        "end_date": "2023-12-22",
+        "duration_weeks": 3,
+        "phase_type": "bear_market",
+        "phase_start": "2021-08-06",
+        "phase_end": "2024-09-13",
+        "first_trigger": {
+          "close": 1892.178,
+          "prior_13w_low": 1896.946,
+          "low_break_pct": -0.25,
+          "ma20": 2035.111,
+          "ma40": 2164.847,
+          "ma20_4w_change_pct": -2.58,
+          "ma40_4w_change_pct": -2.54
+        }
+      },
+      {
+        "start_date": "2024-01-05",
+        "end_date": "2024-02-02",
+        "duration_weeks": 5,
+        "phase_type": "bear_market",
+        "phase_start": "2021-08-06",
+        "phase_end": "2024-09-13",
+        "first_trigger": {
+          "close": 1775.577,
+          "prior_13w_low": 1825.842,
+          "low_break_pct": -2.75,
+          "ma20": 1960.522,
+          "ma40": 2111.958,
+          "ma20_4w_change_pct": -3.67,
+          "ma40_4w_change_pct": -2.44
+        }
+      },
+      {
+        "start_date": "2024-08-02",
+        "end_date": "2024-08-23",
+        "duration_weeks": 4,
+        "phase_type": "bear_market",
+        "phase_start": "2021-08-06",
+        "phase_end": "2024-09-13",
+        "first_trigger": {
+          "close": 1638.304,
+          "prior_13w_low": 1655.594,
+          "low_break_pct": -1.04,
+          "ma20": 1773.493,
+          "ma40": 1804.184,
+          "ma20_4w_change_pct": -1.57,
+          "ma40_4w_change_pct": -1.64
+        }
+      },
+      {
+        "start_date": "2024-09-06",
+        "end_date": "2024-09-13",
+        "duration_weeks": 2,
+        "phase_type": "bear_market",
+        "phase_start": "2021-08-06",
+        "phase_end": "2024-09-13",
+        "first_trigger": {
+          "close": 1538.072,
+          "prior_13w_low": 1546.903,
+          "low_break_pct": -0.57,
+          "ma20": 1713.787,
+          "ma40": 1754.802,
+          "ma20_4w_change_pct": -2.62,
+          "ma40_4w_change_pct": -2.28
+        }
+      },
+      {
+        "start_date": "2026-10-23",
+        "end_date": "2026-10-30",
+        "duration_weeks": 2,
+        "phase_type": "bear_market",
+        "phase_start": "2026-06-18",
+        "phase_end": null,
+        "first_trigger": {
+          "close": 2684.1,
+          "prior_13w_low": 2772.38,
+          "low_break_pct": -3.18,
+          "ma20": 3472.889,
+          "ma40": 3495.154,
+          "ma20_4w_change_pct": -5.74,
+          "ma40_4w_change_pct": -0.89
+        }
+      },
+      {
+        "start_date": "2026-11-20",
+        "end_date": "2026-11-20",
+        "duration_weeks": 1,
+        "phase_type": "bear_market",
+        "phase_start": "2026-06-18",
+        "phase_end": null,
+        "first_trigger": {
+          "close": 2212.13,
+          "prior_13w_low": 2413.63,
+          "low_break_pct": -8.35,
+          "ma20": 3133.899,
+          "ma40": 3400.747,
+          "ma20_4w_change_pct": -9.76,
+          "ma40_4w_change_pct": -2.7
+        }
+      },
+      {
+        "start_date": "2026-12-25",
+        "end_date": "2026-12-25",
+        "duration_weeks": 1,
+        "phase_type": "bear_market",
+        "phase_start": "2026-06-18",
+        "phase_end": null,
+        "first_trigger": {
+          "close": 2189.33,
+          "prior_13w_low": 2212.13,
+          "low_break_pct": -1.03,
+          "ma20": 2833.07,
+          "ma40": 3279.867,
+          "ma20_4w_change_pct": -7.54,
+          "ma40_4w_change_pct": -2.96
+        }
+      }
+    ],
+    "causal_signal_generation": true,
+    "retrospective_labels_used_for_signal_generation": false,
+    "limitations": [
+      "单周episode表示条件组合仅在该周同时成立，不等于信号反转或市场进入牛市。",
+      "滚动13周低点会随时间更新；原低点进入窗口后，突破条件可自然消失，即使均线结构仍偏空。",
+      "历史阶段归因不能证明未来不会在牛市内部触发；完整独立周期样本有限。",
+      "该审计不增加阈值，不改变策略A、正式六阶段、仓位阈值或cron。"
+    ],
+    "research_only": true
+  },
   "full_cycle_lifecycle_audit": {
     "version": "1.2.3",
     "as_of_date": "2026-12-25",
