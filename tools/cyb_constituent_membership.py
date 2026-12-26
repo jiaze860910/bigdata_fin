@@ -26,8 +26,8 @@ RULE_HISTORY = [
 # complete ChiNext additions/removals. A notice is not considered a complete
 # constituent ledger row until the actual securities are extracted.
 VERIFIED_ADJUSTMENT_EVENTS = [
-    {"notice_date":"2010-12-13","effective_date":None,"adds_count":8,"removes_count":8,"row_extraction":"names_only","url":"https://www.cnindex.com.cn/zh_information/notices_news/2010/201207/P020191213351775959318.pdf","note":"First periodic replacement; 8 additions and 8 removals; January 2011 first trading day."},
-    {"notice_date":"2012-03-12","effective_date":None,"adds_count":8,"removes_count":8,"row_extraction":"codes_not_yet_structured","url":"https://www.cnindex.com.cn/zh_information/notices_news/2012/201207/P020191213350577096258.pdf","note":"Sixth adjustment; first trading day of April 2012."},
+    {"notice_date":"2010-12-13","effective_date":"2011-01-04","adds_count":8,"removes_count":8,"row_extraction":"names_only","url":"https://www.cnindex.com.cn/zh_information/notices_news/2010/201207/P020191213351775959318.pdf","note":"First periodic replacement; 8 additions and 8 removals; January 2011 first trading day."},
+    {"notice_date":"2012-03-12","effective_date":"2012-04-05","adds_count":8,"removes_count":8,"row_extraction":"codes_not_yet_structured","url":"https://www.cnindex.com.cn/zh_information/notices_news/2012/201207/P020191213350577096258.pdf","note":"Sixth adjustment; first trading day of April 2012."},
     {"notice_date":"2013-03-18","effective_date":None,"adds_count":7,"removes_count":7,"row_extraction":"codes_visible_in_source","url":"https://www.szse.cn/disclosure/notice/general/t20130318_501084.html","note":"April 2013 first trading day."},
     {"notice_date":"2013-06-17","effective_date":None,"adds_count":8,"removes_count":8,"row_extraction":"codes_visible_in_source","url":"https://www.szse.cn/disclosure/notice/general/t20130617_501105.html","note":"July 2013 first trading day."},
     {"notice_date":"2013-09-16","effective_date":None,"adds_count":9,"removes_count":9,"row_extraction":"names_only","url":"https://www.cnindex.com.cn/zh_information/notices_news/2013/201309/P020191213350287404678.pdf","note":"October 2013 first trading day."},
@@ -54,6 +54,11 @@ VERIFIED_ADJUSTMENT_EVENTS = [
     {"notice_date":"2024-08-05","effective_date":"2024-08-12","adds_count":1,"removes_count":1,"row_extraction":"codes_visible_in_source","url":"https://www.cnindex.com.cn/zh_information/notices_news/2024y/202408/P020240805528066886656.pdf","note":"Temporary ST removal and replacement; not a scheduled rebalance."},
     {"notice_date":"2025-06-03","effective_date":None,"adds_count":None,"removes_count":None,"row_extraction":"full_list_not_yet_extracted","url":"https://investor.szse.cn/disclosure/notice/general/t20250603_613877.html","note":"Official notice located; effective date to verify."},
     {"notice_date":"2026-05-29","effective_date":"2026-06-15","adds_count":None,"removes_count":None,"row_extraction":"full_list_not_yet_extracted","url":"https://www.szse.cn/disclosure/notice/t20260529_620819.html","note":"Official effective date confirmed."},
+    {"notice_date":"2011-03-14","effective_date":"2011-04-01","adds_count":10,"removes_count":10,"row_extraction":"codes_visible_in_source","url":"https://finance.sina.com.cn/stock/t/20110314/01229522062.shtml","note":"2011 Q1 scheduled rebalance; code pairs reproduced from the exchange notice carried by Shanghai Securities News."},
+    {"notice_date":"2011-06-20","effective_date":"2011-07-01","adds_count":9,"removes_count":9,"row_extraction":"codes_visible_in_source","url":"https://www.cnindex.com.cn/zh_information/notices_news/2011/201206/P020191213351058248121.pdf","note":"Official CNI PDF page 2 contains all nine additions and removals."},
+    {"notice_date":"2011-12-13","effective_date":"2012-01-04","adds_count":2,"removes_count":2,"row_extraction":"codes_visible_in_source","url":"https://www.cnindex.com.cn/zh_information/notices_news/2011/201206/P020191213351108151171.pdf","note":"Official CNI PDF page 2 contains 300224/300244 additions and 300011/300047 removals."},
+    {"notice_date":"2012-06-15","effective_date":"2012-07-02","adds_count":3,"removes_count":3,"row_extraction":"codes_visible_in_source","url":"https://news.cntv.cn/20120615/103931.shtml","note":"2012 Q2 scheduled rebalance; three additions and removals with codes published in contemporaneous report."},
+    {"notice_date":"2012-09-10","effective_date":"2012-10-08","adds_count":5,"removes_count":5,"row_extraction":"codes_visible_in_source","url":"https://www.nbd.com.cn/articles/2012-09-10/680543.html","note":"2012 Q3 scheduled rebalance; code pairs reported by Securities Times."}
 ]
 
 
@@ -69,6 +74,39 @@ VERIFIED_ADJUSTMENT_EVENTS.extend([
 VERIFIED_ADJUSTMENT_EVENTS.sort(key=lambda x: x["notice_date"])
 
 STRUCTURED_CODE_LISTS = {
+    "2010-12-13": {
+        "adds": ["300102","300105","300110","300111","300113","300115","300118","300119"],
+        "removes": ["300013","300023","300061","300063","300069","300084","300085","300097"],
+        "mapping_note": "Original CNI notice lists company names; six-digit codes cross-referenced to issuer securities."
+    },
+    "2011-03-14": {
+        "adds": ["300104","300122","300124","300125","300127","300129","300133","300134","300137","300142"],
+        "removes": ["300038","300042","300056","300067","300071","300081","300089","300092","300095","300098"]
+    },
+    "2011-06-20": {
+        "adds": ["300143","300144","300146","300150","300152","300154","300156","300157","300169"],
+        "removes": ["300019","300031","300040","300062","300065","300066","300075","300076","300086"]
+    },
+    "2011-09-19": {
+        "adds": ["300171","300183","300185","300195","300215"],
+        "removes": ["300045","300049","300051","300100","300110"]
+    },
+    "2011-12-13": {
+        "adds": ["300224","300244"],
+        "removes": ["300011","300047"]
+    },
+    "2012-03-12": {
+        "adds": ["300148","300172","300197","300251","300257","300267","300273","300274"],
+        "removes": ["300016","300018","300025","300032","300035","300044","300083","300154"]
+    },
+    "2012-06-15": {
+        "adds": ["300204","300136","300135"],
+        "removes": ["300073","300244","300125"]
+    },
+    "2012-09-10": {
+        "adds": ["300147","300168","300170","300298","300307"],
+        "removes": ["300046","300091","300094","300099","300111"]
+    },
     "2023-05-29": {
         "adds": ["300633","300666","300803","301095","301155","301207","301236","301268","301269","301308"],
         "removes": ["300035","300457","300482","300618","300725","300741","300747","300821","301047","301219"]
@@ -129,21 +167,21 @@ def build_constituent_membership_audit():
         if code_list:
             event["adds_codes"] = list(code_list["adds"])
             event["removes_codes"] = list(code_list["removes"])
-            event["row_extraction"] = "codes_structured_verified"
+            event["row_extraction"] = "codes_structured_crossreferenced" if code_list.get("mapping_note") else "codes_structured_verified"
             event["adds_count"] = len(code_list["adds"])
             event["removes_count"] = len(code_list["removes"])
     dated_events = [x for x in events if x["effective_date"]]
     structured_events = [x for x in events if x.get("adds_codes") and x.get("removes_codes")]
     return {
-        "version": "1.6.7",
-        "status": "official_recent_event_code_lists_structured_initial_roster_and_full_history_incomplete",
+        "version": "1.6.8",
+        "status": "early_and_recent_event_deltas_structured_initial_roster_and_full_history_incomplete",
         "index_code": INDEX_CODE,
         "initial_composition": INITIAL_COMPOSITION,
         "rule_history": RULE_HISTORY,
         "rule_frequency_transition_date": "2019-03-01",
         "adjustment_event_count": len(events),
         "events_with_verified_effective_date": len(dated_events),
-        "events_with_code_lists_visible_in_source": len([x for x in events if x["row_extraction"] in ("codes_visible_in_source", "codes_structured_verified")]),
+        "events_with_code_lists_visible_in_source": len([x for x in events if x["row_extraction"] in ("codes_visible_in_source", "codes_structured_verified", "codes_structured_crossreferenced")]),
         "events_with_structured_code_lists": len(structured_events),
         "structured_addition_code_count": sum(len(x["adds_codes"]) for x in structured_events),
         "structured_removal_code_count": sum(len(x["removes_codes"]) for x in structured_events),
