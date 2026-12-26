@@ -2945,13 +2945,14 @@ def bear_trigger_forward_performance_audit(weekly, daily_ohlc, episode_audit, ho
         incomplete = 0
         for episode in episodes:
             trigger_date = episode["start_date"]
+            trigger_day = date.fromisoformat(trigger_date)
             i = weekly_index.get(trigger_date)
             if i is None or i + horizon >= len(weekly):
                 incomplete += 1
                 continue
             base_close = float(weekly[i][1])
             end_date, end_close = weekly[i + horizon]
-            path = [x for x in daily if trigger_date < x[0] <= end_date]
+            path = [x for x in daily if trigger_day < x[0] <= end_date]
             if path:
                 highs = [float(x[2]) for x in path]
                 lows = [float(x[3]) for x in path]
