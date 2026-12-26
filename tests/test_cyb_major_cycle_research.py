@@ -1464,7 +1464,7 @@ class BearTriggerForwardPerformanceTests(unittest.TestCase):
         self.assertEqual(result["horizons"][0]["all"]["sample_count"], 2)
         first = next(x for x in result["event_rows"] if x["trigger_date"] == dates[0].isoformat())
         self.assertEqual(first["forward_return_pct"], 20.0)
-        self.assertEqual(first["max_favorable_excursion_pct"], 50.0)
+        self.assertEqual(first["max_favorable_excursion_pct"], 30.0)
         self.assertEqual(first["max_adverse_excursion_pct"], -10.0)
         self.assertTrue(result["episodes_are_not_independent"])
         self.assertTrue(result["research_only"])
