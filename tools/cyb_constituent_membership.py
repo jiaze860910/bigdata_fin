@@ -53,9 +53,7 @@ VERIFIED_ADJUSTMENT_EVENTS = [
     {"notice_date":"2023-05-29","effective_date":"2023-06-12","adds_count":10,"removes_count":10,"row_extraction":"full_list_not_yet_extracted","url":"https://www.szse.cn/marketServices/message/index/dynamic/t20230529_600689.html","note":"Official effective date confirmed."},
     {"notice_date":"2024-08-05","effective_date":"2024-08-12","adds_count":1,"removes_count":1,"row_extraction":"codes_visible_in_source","url":"https://www.cnindex.com.cn/zh_information/notices_news/2024y/202408/P020240805528066886656.pdf","note":"Temporary ST removal and replacement; not a scheduled rebalance."},
     {"notice_date":"2025-06-03","effective_date":None,"adds_count":None,"removes_count":None,"row_extraction":"full_list_not_yet_extracted","url":"https://investor.szse.cn/disclosure/notice/general/t20250603_613877.html","note":"Official notice located; effective date to verify."},
-    {"notice_date":"2025-11-28","effective_date":"2025-12-15","adds_count":None,"removes_count":None,"row_extraction":"full_list_not_yet_extracted","url":"https://investor.szse.cn/marketServices/message/index/dynamic/t20251128_617545.html","note":"Official effective date confirmed."},
     {"notice_date":"2026-05-29","effective_date":"2026-06-15","adds_count":None,"removes_count":None,"row_extraction":"full_list_not_yet_extracted","url":"https://www.szse.cn/disclosure/notice/t20260529_620819.html","note":"Official effective date confirmed."},
-    {"notice_date":"2026-11-27","effective_date":"2026-12-14","adds_count":None,"removes_count":None,"row_extraction":"full_list_not_yet_extracted","url":"https://www.szse.cn/www/disclosure/notice/t20261127_624123.html","note":"Official effective date confirmed."}
 ]
 
 
@@ -65,8 +63,6 @@ VERIFIED_ADJUSTMENT_EVENTS.extend([
     {"notice_date":"2023-11-27","effective_date":"2023-12-11","adds_count":6,"removes_count":6,"row_extraction":"codes_structured_verified","url":"https://www.szse.cn/disclosure/notice/general/t20231127_604734.html","note":"Official 2023 year-end rebalance; codes transcribed from the ChiNext table."},
     {"notice_date":"2024-06-03","effective_date":"2024-06-17","adds_count":7,"removes_count":7,"row_extraction":"codes_structured_verified","url":"https://www.szse.cn/disclosure/notice/general/t20240531_607513.html","note":"Official 2024 mid-year rebalance; notice dated 2024-05-31."},
     {"notice_date":"2024-12-02","effective_date":"2024-12-16","adds_count":7,"removes_count":7,"row_extraction":"codes_structured_verified","url":"https://www.szse.cn/marketServices/message/index/dynamic/t20241202_610741.html","note":"Official 2024 year-end rebalance."},
-    {"notice_date":"2025-11-28","effective_date":"2025-12-15","adds_count":8,"removes_count":8,"row_extraction":"codes_structured_verified","url":"https://www.szse.cn/marketServices/message/index/dynamic/t20251128_617545.html","note":"Official 2025 year-end rebalance."},
-    {"notice_date":"2026-11-27","effective_date":"2026-12-14","adds_count":7,"removes_count":7,"row_extraction":"codes_structured_verified","url":"https://www.szse.cn/www/disclosure/notice/t20261127_624123.html","note":"Official 2026 year-end rebalance."}
 ])
 VERIFIED_ADJUSTMENT_EVENTS.sort(key=lambda x: x["notice_date"])
 
