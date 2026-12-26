@@ -6,6 +6,8 @@ on:
       - 'tools/cyb_top_bear_transition.py'
       - 'tools/cyb_top_auxiliary_factors.py'
       - 'tools/cyb_top_data_quality.py'
+      - 'tools/cyb_constituent_membership.py'
+      - 'tests/test_cyb_constituent_membership.py'
       - 'tools/update_cyb_data.py'
       - 'tests/test_update_cyb_data.py'
       - 'tests/test_cyb_top_data_quality.py'
