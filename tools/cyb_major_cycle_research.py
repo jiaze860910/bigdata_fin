@@ -3087,6 +3087,137 @@ def bear_trigger_feature_association_audit(episode_audit, forward_audit, horizon
 
 
 
+
+def bear_trigger_cross_cycle_validation_audit(episode_audit, forward_audit, horizons=(13, 26)):
+    """按历史熊市周期分组并留一周期检验MA40斜率关联；不训练阈值。"""
+    episodes = {x["start_date"]: x for x in episode_audit.get("all_episodes", [])}
+    cycle_meta = {}
+    for episode in episode_audit.get("all_episodes", []):
+        cycle_id = episode.get("phase_start") or "unclassified"
+        cycle_meta[cycle_id] = {
+            "cycle_start": cycle_id,
+            "cycle_end": episode.get("phase_end"),
+            "is_current_or_unfinished": episode.get("phase_end") is None
+        }
+
+    def rank(values):
+        order = sorted(range(len(values)), key=lambda i: values[i])
+        ranks = [0.0] * len(values)
+        pos = 0
+        while pos < len(order):
+            end = pos + 1
+            while end < len(order) and values[order[end]] == values[order[pos]]:
+                end += 1
+            avg = (pos + 1 + end) / 2
+            for k in range(pos, end):
+                ranks[order[k]] = avg
+            pos = end
+        return ranks
+
+    def rho(xs, ys):
+        if len(xs) < 3:
+            return None
+        rx, ry = rank(xs), rank(ys)
+        mx, my = sum(rx) / len(rx), sum(ry) / len(ry)
+        cov = sum((x - mx) * (y - my) for x, y in zip(rx, ry))
+        vx = sum((x - mx) ** 2 for x in rx)
+        vy = sum((y - my) ** 2 for y in ry)
+        return round(cov / (vx * vy) ** 0.5, 3) if vx and vy else None
+
+    feature_fields = {
+        "ma40_4w_change_pct": "MA40四周斜率",
+        "ma20_4w_change_pct": "MA20四周斜率",
+        "low_break_pct": "13周低点跌破幅度"
+    }
+    joined = []
+    for event in forward_audit.get("event_rows", []):
+        episode = episodes.get(event.get("trigger_date"))
+        if not episode:
+            continue
+        trigger = episode.get("first_trigger", {})
+        cycle_id = episode.get("phase_start") or "unclassified"
+        row = {
+            "trigger_date": event["trigger_date"],
+            "cycle_start": cycle_id,
+            "cycle_end": episode.get("phase_end"),
+            "episode_duration_weeks": event.get("episode_duration_weeks"),
+            "horizon_weeks": event.get("horizon_weeks"),
+            "forward_return_pct": event.get("forward_return_pct")
+        }
+        row.update({key: trigger.get(key) for key in feature_fields})
+        joined.append(row)
+
+    horizon_results = []
+    for horizon in horizons:
+        rows = [x for x in joined if x["horizon_weeks"] == horizon]
+        cycle_ids = sorted(set(cycle_meta) | {x["cycle_start"] for x in rows})
+        cycle_summaries = []
+        for cycle_id in cycle_ids:
+            subset = [x for x in rows if x["cycle_start"] == cycle_id]
+            meta = cycle_meta.get(cycle_id, {"cycle_start": cycle_id, "cycle_end": None,
+                                             "is_current_or_unfinished": True})
+            feature_corr = {}
+            for key, label in feature_fields.items():
+                usable = [x for x in subset if x.get(key) is not None and x.get("forward_return_pct") is not None]
+                feature_corr[key] = {
+                    "label": label,
+                    "sample_count": len(usable),
+                    "spearman_rho": rho([float(x[key]) for x in usable],
+                                        [float(x["forward_return_pct"]) for x in usable])
+                }
+            cycle_summaries.append({
+                **meta,
+                "mature_event_count": len(subset),
+                "feature_correlations": feature_corr
+            })
+
+        folds = []
+        eligible = [x for x in cycle_summaries if x["mature_event_count"] >= 3]
+        for held_out in eligible:
+            train = [x for x in rows if x["cycle_start"] != held_out["cycle_start"]]
+            test = [x for x in rows if x["cycle_start"] == held_out["cycle_start"]]
+            train_usable = [x for x in train if x.get("ma40_4w_change_pct") is not None]
+            test_usable = [x for x in test if x.get("ma40_4w_change_pct") is not None]
+            train_rho = rho([float(x["ma40_4w_change_pct"]) for x in train_usable],
+                            [float(x["forward_return_pct"]) for x in train_usable])
+            test_rho = rho([float(x["ma40_4w_change_pct"]) for x in test_usable],
+                           [float(x["forward_return_pct"]) for x in test_usable])
+            folds.append({
+                "held_out_cycle_start": held_out["cycle_start"],
+                "training_cycle_count": len(set(x["cycle_start"] for x in train_usable)),
+                "training_sample_count": len(train_usable),
+                "training_ma40_spearman_rho": train_rho,
+                "held_out_sample_count": len(test_usable),
+                "held_out_ma40_spearman_rho": test_rho,
+                "negative_direction_reproduced": train_rho is not None and test_rho is not None
+                    and train_rho < 0 and test_rho < 0
+            })
+        horizon_results.append({
+            "horizon_weeks": int(horizon),
+            "cycle_summaries": cycle_summaries,
+            "leave_one_cycle_out_folds": folds,
+            "eligible_completed_cycles": len(eligible),
+            "negative_direction_reproduced_folds": sum(x["negative_direction_reproduced"] for x in folds)
+        })
+
+    return {
+        "method": "按历史熊市周期起点分组；每轮留出一个完整周期，仅在其余周期估计MA40斜率与未来收益的Spearman方向，再检查留出周期方向。无模型拟合、无阈值搜索。",
+        "horizons": horizon_results,
+        "completed_cycle_count_with_mature_samples": max(
+            (x["eligible_completed_cycles"] for x in horizon_results), default=0),
+        "unfinished_cycles_excluded_from_validation": True,
+        "no_threshold_optimization": True,
+        "research_only": True,
+        "limitations": [
+            "目前只有两个完整熊市周期具备13/26周成熟事件，留一周期时训练集实际上只剩另一个周期，不能视为充分的样本外验证。",
+            "2026周期尚未形成13/26周成熟结果，只列为未成熟观察，不参与相关性或验证。",
+            "同一周期内多个触发事件可能重叠且不独立；秩相关仅描述排序关系，不是因果关系、胜率或预测概率。",
+            "触发条件已要求MA20与MA40向下，斜率取值受到筛选；不据此设定阈值或修改策略A、正式六阶段、仓位阈值及cron。"
+        ]
+    }
+
+
+
 def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=None, daily_ohlcv=None):
     weekly = weekly_bars(rows)
     research = {}
@@ -3136,6 +3267,8 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
     bear_trigger_forward_performance = bear_trigger_forward_performance_audit(
         weekly, daily_ohlc or [], bear_single_week_episode_stability)
     bear_trigger_feature_association = bear_trigger_feature_association_audit(
+        bear_single_week_episode_stability, bear_trigger_forward_performance)
+    bear_trigger_cross_cycle_validation = bear_trigger_cross_cycle_validation_audit(
         bear_single_week_episode_stability, bear_trigger_forward_performance)
     lifecycle_audit = full_cycle_lifecycle_audit(
         full_cycle_state_machine, full_cycle_phase_signals, label_audit,
@@ -3228,6 +3361,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         "bear_single_week_episode_stability_audit": bear_single_week_episode_stability,
         "bear_trigger_forward_performance_audit": bear_trigger_forward_performance,
         "bear_trigger_feature_association_audit": bear_trigger_feature_association,
+        "bear_trigger_cross_cycle_validation_audit": bear_trigger_cross_cycle_validation,
         "full_cycle_lifecycle_audit": lifecycle_audit,
         "monthly_ema_fan_audit": monthly_ema_fan,
         "monthly_fan_weekly_gate_audit": monthly_fan_gate,
