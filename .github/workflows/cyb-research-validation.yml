@@ -1,4 +1,4 @@
-name: ChiNext major-cycle research validation V1.7.3
+name: ChiNext major-cycle research validation V1.7.3 official lists
 on:
   push:
     paths:
