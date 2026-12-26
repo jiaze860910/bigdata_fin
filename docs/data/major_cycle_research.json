@@ -126074,21 +126074,37 @@
           },
           "first_positive_slope_by_group": {
             "fast": {
+              "periods": [
+                "3",
+                "5",
+                "8"
+              ],
               "first_positive_slope_date": null,
               "positive_slope_streak_at_first": 0,
               "already_positive_at_compression_start": false
             },
             "middle": {
+              "periods": [
+                "10",
+                "12"
+              ],
               "first_positive_slope_date": null,
               "positive_slope_streak_at_first": 0,
               "already_positive_at_compression_start": true
             },
             "core": {
-              "first_positive_slope_date": "2016-05-31",
-              "positive_slope_streak_at_first": 1,
+              "periods": [
+                "15",
+                "20"
+              ],
+              "first_positive_slope_date": null,
+              "positive_slope_streak_at_first": 0,
               "already_positive_at_compression_start": true
             },
             "long": {
+              "periods": [
+                "50"
+              ],
               "first_positive_slope_date": null,
               "positive_slope_streak_at_first": 0,
               "already_positive_at_compression_start": true
@@ -126097,7 +126113,7 @@
           "order_fast_middle_core_long": [
             null,
             null,
-            "2016-05-31",
+            null,
             null
           ],
           "strictly_ordered_turns": false,
@@ -126124,28 +126140,44 @@
           },
           "first_positive_slope_by_group": {
             "fast": {
-              "first_positive_slope_date": "2018-03-30",
+              "periods": [
+                "3",
+                "5",
+                "8"
+              ],
+              "first_positive_slope_date": "2018-04-27",
               "positive_slope_streak_at_first": 1,
               "already_positive_at_compression_start": false
             },
             "middle": {
+              "periods": [
+                "10",
+                "12"
+              ],
               "first_positive_slope_date": "2019-03-29",
               "positive_slope_streak_at_first": 1,
               "already_positive_at_compression_start": false
             },
             "core": {
+              "periods": [
+                "15",
+                "20"
+              ],
               "first_positive_slope_date": null,
               "positive_slope_streak_at_first": 0,
               "already_positive_at_compression_start": false
             },
             "long": {
+              "periods": [
+                "50"
+              ],
               "first_positive_slope_date": null,
               "positive_slope_streak_at_first": 0,
               "already_positive_at_compression_start": false
             }
           },
           "order_fast_middle_core_long": [
-            "2018-03-30",
+            "2018-04-27",
             "2019-03-29",
             null,
             null
@@ -126172,21 +126204,37 @@
           },
           "first_positive_slope_by_group": {
             "fast": {
+              "periods": [
+                "3",
+                "5",
+                "8"
+              ],
               "first_positive_slope_date": "2019-08-30",
               "positive_slope_streak_at_first": 1,
               "already_positive_at_compression_start": false
             },
             "middle": {
-              "first_positive_slope_date": null,
-              "positive_slope_streak_at_first": 0,
-              "already_positive_at_compression_start": true
+              "periods": [
+                "10",
+                "12"
+              ],
+              "first_positive_slope_date": "2019-08-30",
+              "positive_slope_streak_at_first": 1,
+              "already_positive_at_compression_start": false
             },
             "core": {
+              "periods": [
+                "15",
+                "20"
+              ],
               "first_positive_slope_date": "2019-09-30",
               "positive_slope_streak_at_first": 1,
               "already_positive_at_compression_start": false
             },
             "long": {
+              "periods": [
+                "50"
+              ],
               "first_positive_slope_date": "2019-12-31",
               "positive_slope_streak_at_first": 1,
               "already_positive_at_compression_start": false
@@ -126194,11 +126242,11 @@
           },
           "order_fast_middle_core_long": [
             "2019-08-30",
-            null,
+            "2019-08-30",
             "2019-09-30",
             "2019-12-31"
           ],
-          "strictly_ordered_turns": false,
+          "strictly_ordered_turns": true,
           "forward_12m_status": "complete",
           "forward_12m_return_pct": 78.01
         },
@@ -126216,28 +126264,44 @@
           },
           "first_positive_slope_by_group": {
             "fast": {
-              "first_positive_slope_date": "2022-08-31",
-              "positive_slope_streak_at_first": 1,
+              "periods": [
+                "3",
+                "5",
+                "8"
+              ],
+              "first_positive_slope_date": null,
+              "positive_slope_streak_at_first": 0,
               "already_positive_at_compression_start": false
             },
             "middle": {
+              "periods": [
+                "10",
+                "12"
+              ],
               "first_positive_slope_date": null,
               "positive_slope_streak_at_first": 0,
               "already_positive_at_compression_start": false
             },
             "core": {
+              "periods": [
+                "15",
+                "20"
+              ],
               "first_positive_slope_date": null,
               "positive_slope_streak_at_first": 0,
               "already_positive_at_compression_start": false
             },
             "long": {
+              "periods": [
+                "50"
+              ],
               "first_positive_slope_date": null,
               "positive_slope_streak_at_first": 0,
               "already_positive_at_compression_start": true
             }
           },
           "order_fast_middle_core_long": [
-            "2022-08-31",
+            null,
             null,
             null,
             null
@@ -126259,28 +126323,44 @@
           },
           "first_positive_slope_by_group": {
             "fast": {
-              "first_positive_slope_date": "2023-01-31",
-              "positive_slope_streak_at_first": 1,
+              "periods": [
+                "3",
+                "5",
+                "8"
+              ],
+              "first_positive_slope_date": null,
+              "positive_slope_streak_at_first": 0,
               "already_positive_at_compression_start": false
             },
             "middle": {
+              "periods": [
+                "10",
+                "12"
+              ],
               "first_positive_slope_date": null,
               "positive_slope_streak_at_first": 0,
               "already_positive_at_compression_start": false
             },
             "core": {
+              "periods": [
+                "15",
+                "20"
+              ],
               "first_positive_slope_date": null,
               "positive_slope_streak_at_first": 0,
               "already_positive_at_compression_start": false
             },
             "long": {
+              "periods": [
+                "50"
+              ],
               "first_positive_slope_date": null,
               "positive_slope_streak_at_first": 0,
               "already_positive_at_compression_start": false
             }
           },
           "order_fast_middle_core_long": [
-            "2023-01-31",
+            null,
             null,
             null,
             null
@@ -126316,21 +126396,37 @@
           },
           "first_positive_slope_by_group": {
             "fast": {
+              "periods": [
+                "3",
+                "5",
+                "8"
+              ],
               "first_positive_slope_date": "2024-09-30",
               "positive_slope_streak_at_first": 1,
               "already_positive_at_compression_start": false
             },
             "middle": {
+              "periods": [
+                "10",
+                "12"
+              ],
               "first_positive_slope_date": "2024-10-31",
               "positive_slope_streak_at_first": 1,
               "already_positive_at_compression_start": false
             },
             "core": {
+              "periods": [
+                "15",
+                "20"
+              ],
               "first_positive_slope_date": "2024-11-29",
               "positive_slope_streak_at_first": 1,
               "already_positive_at_compression_start": false
             },
             "long": {
+              "periods": [
+                "50"
+              ],
               "first_positive_slope_date": "2024-11-29",
               "positive_slope_streak_at_first": 1,
               "already_positive_at_compression_start": false
@@ -126373,21 +126469,37 @@
           },
           "first_positive_slope_by_group": {
             "fast": {
+              "periods": [
+                "3",
+                "5",
+                "8"
+              ],
               "first_positive_slope_date": "2025-07-31",
               "positive_slope_streak_at_first": 1,
               "already_positive_at_compression_start": true
             },
             "middle": {
+              "periods": [
+                "10",
+                "12"
+              ],
               "first_positive_slope_date": "2025-07-31",
               "positive_slope_streak_at_first": 1,
               "already_positive_at_compression_start": true
             },
             "core": {
+              "periods": [
+                "15",
+                "20"
+              ],
               "first_positive_slope_date": "2025-07-31",
               "positive_slope_streak_at_first": 1,
               "already_positive_at_compression_start": true
             },
             "long": {
+              "periods": [
+                "50"
+              ],
               "first_positive_slope_date": "2025-08-29",
               "positive_slope_streak_at_first": 1,
               "already_positive_at_compression_start": false
