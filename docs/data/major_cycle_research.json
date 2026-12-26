@@ -174968,7 +174968,7 @@
     ]
   },
   "weekly_monthly_cross_layer_audit": {
-    "version": "1.4.6",
+    "version": "1.4.7",
     "as_of_date": "2026-12-25",
     "confirmation_event_count": 15,
     "dedup_sensitivity": {
@@ -175014,6 +175014,257 @@
           "2024-12-20",
           "2026-04-24"
         ]
+      }
+    },
+    "cohort_outcome_summary": {
+      "13": {
+        "selected_event_count": 11,
+        "cohorts": {
+          "bottom_path_candidate": {
+            "event_count": 3,
+            "horizons": {
+              "13": {
+                "matured_event_count": 3,
+                "median_return_pct": 12.81,
+                "median_mae_pct": -5.31,
+                "median_mfe_pct": 12.81,
+                "positive_return_event_count": 2
+              },
+              "26": {
+                "matured_event_count": 3,
+                "median_return_pct": 19.81,
+                "median_mae_pct": -5.31,
+                "median_mfe_pct": 36.81,
+                "positive_return_event_count": 2
+              },
+              "52": {
+                "matured_event_count": 3,
+                "median_return_pct": 60.98,
+                "median_mae_pct": -5.31,
+                "median_mfe_pct": 71.76,
+                "positive_return_event_count": 3
+              }
+            }
+          },
+          "bull_continuation_only": {
+            "event_count": 8,
+            "horizons": {
+              "13": {
+                "matured_event_count": 8,
+                "median_return_pct": 5.37,
+                "median_mae_pct": -3.97,
+                "median_mfe_pct": 10.32,
+                "positive_return_event_count": 6
+              },
+              "26": {
+                "matured_event_count": 8,
+                "median_return_pct": 9.15,
+                "median_mae_pct": -4.33,
+                "median_mfe_pct": 14.04,
+                "positive_return_event_count": 5
+              },
+              "52": {
+                "matured_event_count": 7,
+                "median_return_pct": 14.93,
+                "median_mae_pct": -4.62,
+                "median_mfe_pct": 28.97,
+                "positive_return_event_count": 5
+              }
+            }
+          },
+          "neither": {
+            "event_count": 0,
+            "horizons": {
+              "13": {
+                "matured_event_count": 0,
+                "median_return_pct": null,
+                "median_mae_pct": null,
+                "median_mfe_pct": null,
+                "positive_return_event_count": 0
+              },
+              "26": {
+                "matured_event_count": 0,
+                "median_return_pct": null,
+                "median_mae_pct": null,
+                "median_mfe_pct": null,
+                "positive_return_event_count": 0
+              },
+              "52": {
+                "matured_event_count": 0,
+                "median_return_pct": null,
+                "median_mae_pct": null,
+                "median_mfe_pct": null,
+                "positive_return_event_count": 0
+              }
+            }
+          }
+        }
+      },
+      "26": {
+        "selected_event_count": 9,
+        "cohorts": {
+          "bottom_path_candidate": {
+            "event_count": 3,
+            "horizons": {
+              "13": {
+                "matured_event_count": 3,
+                "median_return_pct": 12.81,
+                "median_mae_pct": -5.31,
+                "median_mfe_pct": 12.81,
+                "positive_return_event_count": 2
+              },
+              "26": {
+                "matured_event_count": 3,
+                "median_return_pct": 19.81,
+                "median_mae_pct": -5.31,
+                "median_mfe_pct": 36.81,
+                "positive_return_event_count": 2
+              },
+              "52": {
+                "matured_event_count": 3,
+                "median_return_pct": 60.98,
+                "median_mae_pct": -5.31,
+                "median_mfe_pct": 71.76,
+                "positive_return_event_count": 3
+              }
+            }
+          },
+          "bull_continuation_only": {
+            "event_count": 6,
+            "horizons": {
+              "13": {
+                "matured_event_count": 6,
+                "median_return_pct": 5.37,
+                "median_mae_pct": -3.97,
+                "median_mfe_pct": 10.32,
+                "positive_return_event_count": 5
+              },
+              "26": {
+                "matured_event_count": 6,
+                "median_return_pct": 9.15,
+                "median_mae_pct": -4.33,
+                "median_mfe_pct": 14.04,
+                "positive_return_event_count": 4
+              },
+              "52": {
+                "matured_event_count": 5,
+                "median_return_pct": 14.93,
+                "median_mae_pct": -4.62,
+                "median_mfe_pct": 28.97,
+                "positive_return_event_count": 4
+              }
+            }
+          },
+          "neither": {
+            "event_count": 0,
+            "horizons": {
+              "13": {
+                "matured_event_count": 0,
+                "median_return_pct": null,
+                "median_mae_pct": null,
+                "median_mfe_pct": null,
+                "positive_return_event_count": 0
+              },
+              "26": {
+                "matured_event_count": 0,
+                "median_return_pct": null,
+                "median_mae_pct": null,
+                "median_mfe_pct": null,
+                "positive_return_event_count": 0
+              },
+              "52": {
+                "matured_event_count": 0,
+                "median_return_pct": null,
+                "median_mae_pct": null,
+                "median_mfe_pct": null,
+                "positive_return_event_count": 0
+              }
+            }
+          }
+        }
+      },
+      "39": {
+        "selected_event_count": 8,
+        "cohorts": {
+          "bottom_path_candidate": {
+            "event_count": 3,
+            "horizons": {
+              "13": {
+                "matured_event_count": 3,
+                "median_return_pct": 12.81,
+                "median_mae_pct": -5.31,
+                "median_mfe_pct": 12.81,
+                "positive_return_event_count": 2
+              },
+              "26": {
+                "matured_event_count": 3,
+                "median_return_pct": 19.81,
+                "median_mae_pct": -5.31,
+                "median_mfe_pct": 36.81,
+                "positive_return_event_count": 2
+              },
+              "52": {
+                "matured_event_count": 3,
+                "median_return_pct": 60.98,
+                "median_mae_pct": -5.31,
+                "median_mfe_pct": 71.76,
+                "positive_return_event_count": 3
+              }
+            }
+          },
+          "bull_continuation_only": {
+            "event_count": 5,
+            "horizons": {
+              "13": {
+                "matured_event_count": 5,
+                "median_return_pct": 0.78,
+                "median_mae_pct": -4.62,
+                "median_mfe_pct": 13.26,
+                "positive_return_event_count": 3
+              },
+              "26": {
+                "matured_event_count": 5,
+                "median_return_pct": 0.45,
+                "median_mae_pct": -9.37,
+                "median_mfe_pct": 15.94,
+                "positive_return_event_count": 3
+              },
+              "52": {
+                "matured_event_count": 4,
+                "median_return_pct": 20.74,
+                "median_mae_pct": -6.99,
+                "median_mfe_pct": 24.47,
+                "positive_return_event_count": 3
+              }
+            }
+          },
+          "neither": {
+            "event_count": 0,
+            "horizons": {
+              "13": {
+                "matured_event_count": 0,
+                "median_return_pct": null,
+                "median_mae_pct": null,
+                "median_mfe_pct": null,
+                "positive_return_event_count": 0
+              },
+              "26": {
+                "matured_event_count": 0,
+                "median_return_pct": null,
+                "median_mae_pct": null,
+                "median_mfe_pct": null,
+                "positive_return_event_count": 0
+              },
+              "52": {
+                "matured_event_count": 0,
+                "median_return_pct": null,
+                "median_mae_pct": null,
+                "median_mfe_pct": null,
+                "positive_return_event_count": 0
+              }
+            }
+          }
+        }
       }
     },
     "bottom_path_coverage_counts": {
@@ -177451,12 +177702,13 @@
         }
       }
     ],
-    "method": "以每个严格周线bull-confirmed首周作为事件锚点，合并月线路径审计与周线确认质量事件；只读取确认周当时可得的最近完整月及过去月线。V形/慢底候选状态、领先月数、前3/6/12月活跃度作为跨层特征；确认后13/26/52周收益与MAE仅作事后风险审计。按13/26/39周索引间隔报告去重敏感性。",
+    "method": "以每个严格周线bull-confirmed首周作为事件锚点，合并月线路径审计与周线确认质量事件；只读取确认周当时可得的最近完整月及过去月线。V形/慢底候选状态、领先月数、前3/6/12月活跃度作为跨层特征；确认后13/26/52周收益与MAE仅作事后风险审计。按13/26/39周索引间隔报告去重敏感性，并在各去重样本中按确认时月线路径分组比较后续收益和MAE。",
     "limitations": [
       "月线状态只取确认日期之前或当日已完成的最后一个自然月，不读取未完成月。",
       "周线确认事件与月线路径可能来自不同研究状态机；按日期对齐，不把不同定义强行视为同一规则。",
       "事件去重窗口改变事件数；确认事件计数不是独立周期数、准确率或成功概率。",
       "确认后收益/MFE/MAE是事后结果，不能用于确认当周过滤。",
+      "按月线路径分组的前瞻收益/MAE仅作描述性事后比较；样本小、周期内事件相关，不能解释为准确率或预测概率。",
       "2021-05-28若未匹配到严格首确认事件，必须标记未找到，不能声称月线路径已解决该假确认。",
       "研究模块与策略A、正式六阶段、仓位阈值和cron隔离。"
     ],
