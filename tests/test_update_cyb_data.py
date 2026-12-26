@@ -6,6 +6,8 @@ from tools.update_cyb_data import (
     expected_data_cutoff_date,
     exclude_unconfirmed_local_rows,
     filter_completed_session_bars,
+    normalize_provider_volume_to_shares,
+    parse_eastmoney_bars,
 )
 
 
@@ -23,6 +25,14 @@ class CybDataUpdateTests(unittest.TestCase):
         }
         completed = filter_completed_session_bars(bars, date(2026, 12, 23))
         self.assertEqual(list(completed), [date(2026, 12, 23)])
+
+    def test_provider_volume_is_normalized_from_lots_to_shares(self):
+        self.assertEqual(normalize_provider_volume_to_shares(180123659), 18012365900)
+
+    def test_eastmoney_index_volume_is_normalized_to_shares(self):
+        payload = {"data": {"klines": ["2026-04-01,3255.26,3247.52,3255.26,3206.80,186799094,513943954660.35"]}}
+        parsed = parse_eastmoney_bars(payload)
+        self.assertEqual(parsed[date(2026, 4, 1)]["volume"], 18679909400)
 
     def test_provisional_local_row_is_removed_until_close_cutoff(self):
         existing = {
