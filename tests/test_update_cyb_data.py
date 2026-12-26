@@ -1,5 +1,5 @@
 import unittest
-from datetime import date, datetime
+from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from tools.update_cyb_data import (
@@ -30,7 +30,7 @@ class CybDataUpdateTests(unittest.TestCase):
         self.assertEqual(normalize_provider_volume_to_shares(180123659), 18012365900)
 
     def test_eastmoney_index_volume_is_normalized_to_shares(self):
-        rows = [f"2026-04-{(i % 28) + 1:02d},3255.26,3247.52,3255.26,3206.80,186799094,513943954660.35" for i in range(250)]
+        rows = [f"{(date(2026, 1, 1) + timedelta(days=i)).isoformat()},3255.26,3247.52,3255.26,3206.80,186799094,513943954660.35" for i in range(250)]
         payload = {"data": {"klines": rows}}
         parsed = parse_eastmoney_bars(payload)
         self.assertEqual(parsed[date(2026, 4, 1)]["volume"], 18679909400)
