@@ -101269,6 +101269,104 @@
     "alternative_direction_change_count": 6,
     "transition_count_difference": -9,
     "conflicting_signal_weeks": [],
+    "bear_persistence_sensitivity": [
+      {
+        "bear_condition_consecutive_weeks": 1,
+        "direction_change_count": 6,
+        "latest_direction": "bear",
+        "transitions": [
+          {
+            "date": "2013-03-22",
+            "from": null,
+            "to": "bull"
+          },
+          {
+            "date": "2016-03-04",
+            "from": "bull",
+            "to": "bear"
+          },
+          {
+            "date": "2019-09-30",
+            "from": "bear",
+            "to": "bull"
+          },
+          {
+            "date": "2022-03-11",
+            "from": "bull",
+            "to": "bear"
+          },
+          {
+            "date": "2024-12-20",
+            "from": "bear",
+            "to": "bull"
+          },
+          {
+            "date": "2026-10-23",
+            "from": "bull",
+            "to": "bear"
+          }
+        ]
+      },
+      {
+        "bear_condition_consecutive_weeks": 2,
+        "direction_change_count": 6,
+        "latest_direction": "bear",
+        "transitions": [
+          {
+            "date": "2013-03-22",
+            "from": null,
+            "to": "bull"
+          },
+          {
+            "date": "2017-01-20",
+            "from": "bull",
+            "to": "bear"
+          },
+          {
+            "date": "2019-09-30",
+            "from": "bear",
+            "to": "bull"
+          },
+          {
+            "date": "2022-04-15",
+            "from": "bull",
+            "to": "bear"
+          },
+          {
+            "date": "2024-12-20",
+            "from": "bear",
+            "to": "bull"
+          },
+          {
+            "date": "2026-10-30",
+            "from": "bull",
+            "to": "bear"
+          }
+        ]
+      },
+      {
+        "bear_condition_consecutive_weeks": 3,
+        "direction_change_count": 3,
+        "latest_direction": "bull",
+        "transitions": [
+          {
+            "date": "2013-03-22",
+            "from": null,
+            "to": "bull"
+          },
+          {
+            "date": "2022-04-22",
+            "from": "bull",
+            "to": "bear"
+          },
+          {
+            "date": "2024-12-20",
+            "from": "bear",
+            "to": "bull"
+          }
+        ]
+      }
+    ],
     "transitions": [
       {
         "date": "2013-03-22",
