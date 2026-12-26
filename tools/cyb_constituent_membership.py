@@ -68,6 +68,7 @@ VERIFIED_ADJUSTMENT_EVENTS.extend([
     {"notice_date":"2025-11-28","effective_date":"2025-12-15","adds_count":8,"removes_count":8,"row_extraction":"codes_structured_verified","url":"https://www.szse.cn/marketServices/message/index/dynamic/t20251128_617545.html","note":"Official 2025 year-end rebalance."},
     {"notice_date":"2026-11-27","effective_date":"2026-12-14","adds_count":7,"removes_count":7,"row_extraction":"codes_structured_verified","url":"https://www.szse.cn/www/disclosure/notice/t20261127_624123.html","note":"Official 2026 year-end rebalance."}
 ])
+VERIFIED_ADJUSTMENT_EVENTS.sort(key=lambda x: x["notice_date"])
 
 STRUCTURED_CODE_LISTS = {
     "2023-05-29": {
