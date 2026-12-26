@@ -1443,6 +1443,44 @@ class BearSingleWeekEpisodeStabilityTests(unittest.TestCase):
 
 
 
+class BearTriggerForwardPerformanceTests(unittest.TestCase):
+    def test_forward_returns_and_excursions_use_only_post_trigger_path(self):
+        from cyb_major_cycle_research import bear_trigger_forward_performance_audit
+        dates = [date(2024, 1, 5) + timedelta(days=7*i) for i in range(7)]
+        weekly = [(d, float(100 + i*10)) for i, d in enumerate(dates)]
+        episodes = {"all_episodes": [
+            {"start_date": dates[0].isoformat(), "duration_weeks": 1},
+            {"start_date": dates[1].isoformat(), "duration_weeks": 2}
+        ]}
+        daily = [
+            (dates[0], 100.0, 105.0, 95.0),
+            (dates[0] + timedelta(days=1), 110.0, 120.0, 90.0),
+            (dates[1] + timedelta(days=1), 120.0, 130.0, 115.0),
+            (dates[2] + timedelta(days=1), 130.0, 140.0, 125.0),
+            (dates[3] + timedelta(days=1), 140.0, 150.0, 135.0)
+        ]
+        result = bear_trigger_forward_performance_audit(weekly, daily, episodes, horizons=(2,))
+        self.assertEqual(result["horizons"][0]["mature_sample_count"], 2)
+        self.assertEqual(result["horizons"][0]["all"]["sample_count"], 2)
+        first = next(x for x in result["event_rows"] if x["trigger_date"] == dates[0].isoformat())
+        self.assertEqual(first["forward_return_pct"], 20.0)
+        self.assertEqual(first["max_favorable_excursion_pct"], 50.0)
+        self.assertEqual(first["max_adverse_excursion_pct"], -10.0)
+        self.assertTrue(result["episodes_are_not_independent"])
+        self.assertTrue(result["research_only"])
+
+    def test_incomplete_horizons_are_excluded_from_summary(self):
+        from cyb_major_cycle_research import bear_trigger_forward_performance_audit
+        dates = [date(2024, 1, 5) + timedelta(days=7*i) for i in range(3)]
+        weekly = [(d, 100.0 + i) for i, d in enumerate(dates)]
+        episodes = {"all_episodes": [{"start_date": dates[1].isoformat(), "duration_weeks": 1}]}
+        result = bear_trigger_forward_performance_audit(weekly, [], episodes, horizons=(2,))
+        self.assertEqual(result["horizons"][0]["mature_sample_count"], 0)
+        self.assertEqual(result["horizons"][0]["incomplete_sample_count"], 1)
+        self.assertEqual(result["horizons"][0]["all"]["sample_count"], 0)
+
+
+
 class DirectionLockedConfirmationAblationTests(unittest.TestCase):
     def test_direction_changes_only_on_opposite_confirmations(self):
         from cyb_major_cycle_research import direction_locked_confirmation_ablation_audit
