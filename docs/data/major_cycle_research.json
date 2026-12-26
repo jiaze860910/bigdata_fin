@@ -179903,12 +179903,13 @@
     ]
   },
   "constituent_membership_audit": {
-    "version": "1.7.2",
+    "version": "1.7.3",
     "event_register_expansion": {
       "newly_structured_notice_dates": [
         "2013-03-18",
         "2013-06-17",
         "2013-12-09",
+        "2014-06-16",
         "2014-09-15",
         "2014-12-15",
         "2015-03-09",
@@ -179917,15 +179918,16 @@
         "2016-06-20",
         "2017-03-13",
         "2017-09-11",
+        "2018-06-11",
         "2018-09-10",
         "2018-12-10"
       ],
-      "newly_structured_event_count": 13,
-      "newly_structured_addition_codes": 84,
-      "newly_structured_removal_codes": 84,
+      "newly_structured_event_count": 15,
+      "newly_structured_addition_codes": 95,
+      "newly_structured_removal_codes": 95,
       "date_basis_note": "Some effective dates are calculated from the official first-trading-day rule and the exchange calendar; they are explicitly labelled rather than represented as dates printed verbatim in each notice."
     },
-    "status": "expanded_official_code_lists_through_2016_partial_membership_coverage_unchanged",
+    "status": "expanded_official_code_lists_through_2018_partial_membership_coverage_unchanged",
     "index_code": "399006",
     "initial_composition": {
       "effective_date": "2010-06-01",
@@ -181093,11 +181095,11 @@
     "rule_frequency_transition_date": "2019-03-01",
     "adjustment_event_count": 41,
     "events_with_verified_effective_date": 41,
-    "events_with_code_lists_visible_in_source": 34,
-    "events_with_structured_code_lists": 29,
-    "structured_addition_code_count": 197,
-    "structured_removal_code_count": 197,
-    "events_with_partial_or_unextracted_rows": 12,
+    "events_with_code_lists_visible_in_source": 36,
+    "events_with_structured_code_lists": 31,
+    "structured_addition_code_count": 208,
+    "structured_removal_code_count": 208,
+    "events_with_partial_or_unextracted_rows": 10,
     "adjustment_events": [
       {
         "notice_date": "2010-12-13",
@@ -181423,9 +181425,26 @@
         "effective_date": "2014-07-01",
         "adds_count": 6,
         "removes_count": 6,
-        "row_extraction": "names_only",
+        "row_extraction": "codes_structured_verified",
         "url": "https://www.cnindex.com.cn/zh_information/notices_news/2014/201406/P020191213350058632525.pdf",
         "note": "July 2014 first trading day.",
+        "adds_codes": [
+          "300181",
+          "300203",
+          "300223",
+          "300267",
+          "300297",
+          "300307"
+        ],
+        "code_list_source_url": "https://www.cnindex.com.cn/zh_information/notices_news/2014/201406/P020191213350007763444.pdf",
+        "removes_codes": [
+          "300048",
+          "300110",
+          "300119",
+          "300135",
+          "300172",
+          "300229"
+        ],
         "effective_date_basis": "official_first_trading_day_plus_exchange_calendar"
       },
       {
@@ -181653,9 +181672,24 @@
         "effective_date": "2018-07-02",
         "adds_count": 5,
         "removes_count": 5,
-        "row_extraction": "names_only",
+        "row_extraction": "codes_structured_verified",
         "url": "https://www.szse.cn/aboutus/trends/news/t20180611_539240.html",
         "note": "July 2018 first trading day.",
+        "adds_codes": [
+          "300101",
+          "300188",
+          "300226",
+          "300373",
+          "300601"
+        ],
+        "code_list_source_url": "https://www.cnindex.com.cn/zh_information/notices_news/2018/201806/P020191213349076967262.pdf",
+        "removes_codes": [
+          "300077",
+          "300118",
+          "300148",
+          "300257",
+          "300284"
+        ],
         "effective_date_basis": "official_first_trading_day_plus_exchange_calendar"
       },
       {
