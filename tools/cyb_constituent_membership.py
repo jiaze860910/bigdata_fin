@@ -90,7 +90,7 @@ def build_constituent_membership_audit():
         "rule_frequency_transition_date": "2019-03-01",
         "adjustment_event_count": len(events),
         "events_with_verified_effective_date": len(dated_events),
-        "events_with_structured_code_rows": len(complete_event_rows),
+        "events_with_code_lists_visible_in_source": len(complete_event_rows),
         "events_with_partial_or_unextracted_rows": len(events) - len(complete_event_rows),
         "adjustment_events": events,
         "membership_interval_count": 0,
