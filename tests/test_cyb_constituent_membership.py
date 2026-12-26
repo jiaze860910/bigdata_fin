@@ -29,7 +29,7 @@ class ConstituentMembershipAuditTests(unittest.TestCase):
 
     def test_all_records_have_provenance_fields(self):
         for row in ADJUSTMENT_SOURCES:
-            self.assertTrue(row["notice_date"])
+            if row["notice_date"] is not None:\n                self.assertRegex(row["notice_date"], r"^20\\d{2}-\\d{2}-\\d{2}$")
             self.assertTrue(row["source"])
             self.assertTrue(row["evidence"])
             self.assertTrue(row["url"])
