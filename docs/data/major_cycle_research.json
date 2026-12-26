@@ -1,6 +1,6 @@
 {
   "model": "创业板完整大周期研究版",
-  "version": "1.6.5",
+  "version": "1.6.6",
   "data_start": "2010-06-01",
   "analysis_start": "2013-01-01",
   "data_end": "2026-12-25",
@@ -179903,218 +179903,336 @@
     ]
   },
   "constituent_membership_audit": {
-    "version": "1.6.5",
-    "status": "source_inventory_in_progress_membership_intervals_not_yet_reconstructed",
+    "version": "1.6.6",
+    "status": "rule_history_verified_event_register_partial_initial_roster_missing",
     "index_code": "399006",
-    "source_record_count": 22,
-    "records_with_verified_effective_date": 5,
-    "records_without_verified_effective_date": 17,
-    "official_or_index_source_record_count": 22,
-    "adjustment_sources": [
+    "initial_composition": {
+      "effective_date": "2010-06-01",
+      "constituent_count": 78,
+      "codes_extracted": 0,
+      "source": "SZSE original index methodology / investor education archive",
+      "url": "https://www.szse.cn/disclosure/notice/general/t20100531_500454.html",
+      "secondary_url": "https://investor.szse.cn/institute/bookshelf/assembly/P020180615712859378325.pdf",
+      "note": "All eligible ChiNext shares included in SZSE Composite on launch date; 78 stocks. Full security-code roster still needs a point-in-time archival source."
+    },
+    "rule_history": [
       {
-        "notice_date": "2010-05-31",
-        "effective_date": "2010-06-01",
-        "frequency": "launch",
-        "source": "SZSE launch announcement and original methodology",
+        "start_date": "2010-06-01",
+        "end_date": "2019-02-28",
+        "frequency": "quarterly",
+        "implementation": "January/April/July/October first trading day",
+        "evidence": "Original index methodology; initial 78 constituents; when count reached 100 on 2010-08-20, count locked at 100 and quarterly rebalancing began.",
         "url": "https://www.szse.cn/disclosure/notice/general/t20100531_500454.html",
-        "evidence": "Initial constituents were all eligible ChiNext shares included in SZSE Composite; quarterly adjustment after sample count reached 100."
+        "source_detail_url": "https://www.cnindex.com.cn/zh_information/notices_news/2010/201207/P020191213351726460465.pdf"
       },
+      {
+        "start_date": "2019-03-01",
+        "end_date": null,
+        "frequency": "semiannual",
+        "implementation": "June/December; second Friday's next trading day",
+        "evidence": "SZSE/CNI amendment explicitly changed ChiNext Index from quarterly to semiannual, effective 2019-03-01.",
+        "url": "https://www.szse.cn/disclosure/notice/general/t20190201_564618.html"
+      }
+    ],
+    "rule_frequency_transition_date": "2019-03-01",
+    "adjustment_event_count": 30,
+    "events_with_verified_effective_date": 14,
+    "events_with_structured_code_rows": 12,
+    "events_with_partial_or_unextracted_rows": 18,
+    "adjustment_events": [
       {
         "notice_date": "2010-12-13",
         "effective_date": null,
-        "frequency": "quarterly",
-        "source": "CNI first adjustment notice",
+        "adds_count": 8,
+        "removes_count": 8,
+        "row_extraction": "names_only",
         "url": "https://www.cnindex.com.cn/zh_information/notices_news/2010/201207/P020191213351775959318.pdf",
-        "evidence": "First periodic replacement: 8 additions and 8 removals; sample had reached 100 in 2010-08."
-      },
-      {
-        "notice_date": "2011-03-14",
-        "effective_date": "2011-04-01",
-        "frequency": "quarterly",
-        "source": "Shanghai Securities News reproduction of SZSE notice",
-        "url": "https://finance.sina.com.cn/stock/t/20110314/01229522062.shtml",
-        "evidence": "Explicit effective date and 10 additions/removals."
+        "note": "First periodic replacement; 8 additions and 8 removals; January 2011 first trading day."
       },
       {
         "notice_date": "2012-03-12",
         "effective_date": null,
-        "frequency": "quarterly",
-        "source": "CNI sixth adjustment notice",
+        "adds_count": 8,
+        "removes_count": 8,
+        "row_extraction": "codes_not_yet_structured",
         "url": "https://www.cnindex.com.cn/zh_information/notices_news/2012/201207/P020191213350577096258.pdf",
-        "evidence": "8 additions and 8 removals; announced implementation on first trading day of April."
+        "note": "Sixth adjustment; first trading day of April 2012."
       },
       {
         "notice_date": "2013-03-18",
         "effective_date": null,
-        "frequency": "quarterly",
-        "source": "SZSE periodic adjustment notice",
+        "adds_count": 7,
+        "removes_count": 7,
+        "row_extraction": "codes_visible_in_source",
         "url": "https://www.szse.cn/disclosure/notice/general/t20130318_501084.html",
-        "evidence": "7 additions and 7 removals; implementation on first trading day of April."
+        "note": "April 2013 first trading day."
+      },
+      {
+        "notice_date": "2013-06-17",
+        "effective_date": null,
+        "adds_count": 8,
+        "removes_count": 8,
+        "row_extraction": "codes_visible_in_source",
+        "url": "https://www.szse.cn/disclosure/notice/general/t20130617_501105.html",
+        "note": "July 2013 first trading day."
       },
       {
         "notice_date": "2013-09-16",
         "effective_date": null,
-        "frequency": "quarterly",
-        "source": "CNI fourth adjustment news",
+        "adds_count": 9,
+        "removes_count": 9,
+        "row_extraction": "names_only",
         "url": "https://www.cnindex.com.cn/zh_information/notices_news/2013/201309/P020191213350287404678.pdf",
-        "evidence": "Nine constituents replaced; index followed quarterly adjustment at that time."
+        "note": "October 2013 first trading day."
+      },
+      {
+        "notice_date": "2014-06-16",
+        "effective_date": null,
+        "adds_count": 6,
+        "removes_count": 6,
+        "row_extraction": "names_only",
+        "url": "https://www.cnindex.com.cn/zh_information/notices_news/2014/201406/P020191213350058632525.pdf",
+        "note": "July 2014 first trading day."
+      },
+      {
+        "notice_date": "2014-09-15",
+        "effective_date": "2014-10-08",
+        "adds_count": 6,
+        "removes_count": 6,
+        "row_extraction": "codes_visible_in_source",
+        "url": "https://www.szse.cn/disclosure/notice/general/t20140915_501282.html",
+        "note": "Exact effective date and six additions/removals."
       },
       {
         "notice_date": "2014-12-15",
         "effective_date": null,
-        "frequency": "historical_rule_to_verify",
-        "source": "SZSE adjustment announcement",
+        "adds_count": 5,
+        "removes_count": 5,
+        "row_extraction": "codes_visible_in_source",
         "url": "https://www.szse.cn/disclosure/notice/general/t20141215_501336.html",
-        "evidence": "399006 adjustment list referenced via CNI; first trading day of January 2015."
+        "note": "January 2015 first trading day."
       },
       {
         "notice_date": "2015-03-09",
         "effective_date": null,
-        "frequency": "historical_rule_to_verify",
-        "source": "SZSE second adjustment of 2015",
+        "adds_count": 6,
+        "removes_count": 6,
+        "row_extraction": "names_only",
         "url": "https://www.szse.cn/aboutus/trends/news/t20150309_518577.html",
-        "evidence": "Six additions and removals; implementation on first trading day of April."
+        "note": "April 2015 first trading day."
+      },
+      {
+        "notice_date": "2015-06-08",
+        "effective_date": null,
+        "adds_count": 7,
+        "removes_count": 7,
+        "row_extraction": "names_only",
+        "url": "https://www.szse.cn/aboutus/trends/news/t20150608_518616.html",
+        "note": "July 2015 first trading day."
       },
       {
         "notice_date": "2015-09-14",
         "effective_date": null,
-        "frequency": "historical_rule_to_verify",
-        "source": "SZSE adjustment announcement",
+        "adds_count": 8,
+        "removes_count": 8,
+        "row_extraction": "codes_visible_in_source",
         "url": "https://www.szse.cn/disclosure/notice/general/t20150914_501547.html",
-        "evidence": "399006 additions/removals published; implementation on first trading day of October."
+        "note": "October 2015 first trading day."
       },
       {
         "notice_date": "2016-06-20",
         "effective_date": null,
-        "frequency": "historical_rule_to_verify",
-        "source": "SZSE adjustment announcement",
+        "adds_count": 7,
+        "removes_count": 7,
+        "row_extraction": "names_only",
         "url": "https://www.szse.cn/aboutus/trends/news/t20160620_518745.html",
-        "evidence": "Seven additions/removals; implementation on first trading day of July."
+        "note": "July 2016 first trading day."
+      },
+      {
+        "notice_date": "2017-03-13",
+        "effective_date": null,
+        "adds_count": 6,
+        "removes_count": 6,
+        "row_extraction": "codes_visible_in_source",
+        "url": "https://www.szse.cn/disclosure/notice/t20170313_501964.html",
+        "note": "April 2017 first trading day."
       },
       {
         "notice_date": "2017-09-11",
         "effective_date": null,
-        "frequency": "historical_rule_to_verify",
-        "source": "SZSE adjustment announcement",
+        "adds_count": 5,
+        "removes_count": 5,
+        "row_extraction": "codes_visible_in_source",
         "url": "https://www.szse.cn/disclosure/notice/general/t20170911_502151.html",
-        "evidence": "Five additions/removals; implementation on first trading day of October."
+        "note": "October 2017 first trading day."
       },
       {
-        "notice_date": "2018-09-10",
+        "notice_date": "2018-06-11",
         "effective_date": null,
-        "frequency": "historical_rule_to_verify",
-        "source": "SZSE adjustment announcement",
-        "url": "https://www.szse.cn/disclosure/notice/general/t20180910_554739.html",
-        "evidence": "Seven additions/removals; implementation on first trading day of October."
+        "adds_count": 5,
+        "removes_count": 5,
+        "row_extraction": "names_only",
+        "url": "https://www.szse.cn/aboutus/trends/news/t20180611_539240.html",
+        "note": "July 2018 first trading day."
       },
       {
-        "notice_date": "2022-01-18",
+        "notice_date": "2018-12-10",
         "effective_date": null,
-        "frequency": "source_record_located",
-        "source": "CNI official 2022 adjustment announcement",
-        "url": "https://www.cnindex.com.cn/zh_information/notices_news/2022/202201/t20220118_17966.html",
-        "evidence": "Official 399006 adjustment record; exact effective date and full list extraction pending."
+        "adds_count": 5,
+        "removes_count": 5,
+        "row_extraction": "names_only",
+        "url": "https://www.szse.cn/aboutus/trends/news/t20181210_563456.html",
+        "note": "January 2019 first trading day, under old schedule."
+      },
+      {
+        "notice_date": "2019-06-03",
+        "effective_date": "2019-06-17",
+        "adds_count": 8,
+        "removes_count": 8,
+        "row_extraction": "codes_visible_in_source",
+        "url": "https://www.szse.cn/disclosure/notice/general/t20190603_567561.html",
+        "note": "First half-year schedule under revised methodology."
+      },
+      {
+        "notice_date": "2019-12-02",
+        "effective_date": "2019-12-16",
+        "adds_count": 10,
+        "removes_count": 10,
+        "row_extraction": "codes_visible_in_source",
+        "url": "https://www.szse.cn/disclosure/notice/general/t20191202_572315.html",
+        "note": "Half-yearly rebalance."
+      },
+      {
+        "notice_date": "2020-06-02",
+        "effective_date": "2020-06-15",
+        "adds_count": null,
+        "removes_count": null,
+        "row_extraction": "full_list_not_yet_extracted",
+        "url": "https://www.szse.cn/disclosure/notice/t20200602_578019.html",
+        "note": "Official effective date confirmed."
+      },
+      {
+        "notice_date": "2020-12-01",
+        "effective_date": "2020-12-14",
+        "adds_count": 6,
+        "removes_count": 6,
+        "row_extraction": "names_only",
+        "url": "https://www.szse.cn/aboutus/trends/news/t20201201_583554.html",
+        "note": "Official release states six ChiNext additions and removals."
+      },
+      {
+        "notice_date": "2021-06-01",
+        "effective_date": "2021-06-15",
+        "adds_count": 10,
+        "removes_count": 10,
+        "row_extraction": "codes_visible_in_source",
+        "url": "https://www.szse.cn/disclosure/notice/t20210601_586215.html",
+        "note": "Official half-yearly rebalance."
+      },
+      {
+        "notice_date": "2021-11-29",
+        "effective_date": "2021-12-13",
+        "adds_count": 10,
+        "removes_count": 10,
+        "row_extraction": "codes_visible_in_source",
+        "url": "https://www.szse.cn/disclosure/notice/general/t20211129_589914.html",
+        "note": "Official half-yearly rebalance."
+      },
+      {
+        "notice_date": "2022-05-30",
+        "effective_date": "2022-06-13",
+        "adds_count": 10,
+        "removes_count": 10,
+        "row_extraction": "full_list_not_yet_extracted",
+        "url": "https://www.szse.cn/marketServices/message/index/dynamic/t20220530_593483.html",
+        "note": "Official effective date confirmed."
+      },
+      {
+        "notice_date": "2022-11-28",
+        "effective_date": "2022-12-12",
+        "adds_count": null,
+        "removes_count": null,
+        "row_extraction": "full_list_not_yet_extracted",
+        "url": "https://www.szse.cn/disclosure/notice/t20221128_597558.html",
+        "note": "Official effective date confirmed."
       },
       {
         "notice_date": "2023-05-29",
         "effective_date": "2023-06-12",
-        "frequency": "half_yearly_current_transition_to_verify",
-        "source": "SZSE adjustment announcement",
+        "adds_count": 10,
+        "removes_count": 10,
+        "row_extraction": "full_list_not_yet_extracted",
         "url": "https://www.szse.cn/marketServices/message/index/dynamic/t20230529_600689.html",
-        "evidence": "Explicit 2023-06-12 effective date and 10 additions/removals."
+        "note": "Official effective date confirmed."
       },
       {
-        "notice_date": "2024-06-03",
-        "effective_date": null,
-        "frequency": "source_record_located",
-        "source": "CNI official 2024 adjustment PDF",
-        "url": "https://www.cnindex.com.cn/zh_information/notices_news/2024y/202406/P020240603626815189334.pdf",
-        "evidence": "Official adjustment list located; row-level extraction and effective date verification pending."
+        "notice_date": "2024-08-05",
+        "effective_date": "2024-08-12",
+        "adds_count": 1,
+        "removes_count": 1,
+        "row_extraction": "codes_visible_in_source",
+        "url": "https://www.cnindex.com.cn/zh_information/notices_news/2024y/202408/P020240805528066886656.pdf",
+        "note": "Temporary ST removal and replacement; not a scheduled rebalance."
       },
       {
         "notice_date": "2025-06-03",
         "effective_date": null,
-        "frequency": "half_yearly_current_transition_to_verify",
-        "source": "SZSE adjustment announcement",
+        "adds_count": null,
+        "removes_count": null,
+        "row_extraction": "full_list_not_yet_extracted",
         "url": "https://investor.szse.cn/disclosure/notice/general/t20250603_613877.html",
-        "evidence": "399006 additions/removals published; effective date to be reconciled with official trading calendar."
+        "note": "Official notice located; effective date to verify."
       },
       {
         "notice_date": "2025-11-28",
         "effective_date": "2025-12-15",
-        "frequency": "half_yearly_current",
-        "source": "SZSE adjustment announcement",
+        "adds_count": null,
+        "removes_count": null,
+        "row_extraction": "full_list_not_yet_extracted",
         "url": "https://investor.szse.cn/marketServices/message/index/dynamic/t20251128_617545.html",
-        "evidence": "Official adjustment list and explicit effective date."
+        "note": "Official effective date confirmed."
+      },
+      {
+        "notice_date": "2026-05-29",
+        "effective_date": "2026-06-15",
+        "adds_count": null,
+        "removes_count": null,
+        "row_extraction": "full_list_not_yet_extracted",
+        "url": "https://www.szse.cn/disclosure/notice/t20260529_620819.html",
+        "note": "Official effective date confirmed."
       },
       {
         "notice_date": "2026-11-27",
         "effective_date": "2026-12-14",
-        "frequency": "half_yearly_current",
-        "source": "SZSE adjustment announcement",
+        "adds_count": null,
+        "removes_count": null,
+        "row_extraction": "full_list_not_yet_extracted",
         "url": "https://www.szse.cn/www/disclosure/notice/t20261127_624123.html",
-        "evidence": "Official adjustment list and explicit effective date."
-      },
-      {
-        "notice_date": null,
-        "effective_date": null,
-        "frequency": "source_record_located",
-        "source": "CNI official 2015 adjustment PDF",
-        "url": "https://www.cnindex.com.cn/zh_information/notices_news/2015/201506/P020191213391374825104.pdf",
-        "evidence": "Official adjustment list located; detailed effective date and row-level extraction still require validation."
-      },
-      {
-        "notice_date": null,
-        "effective_date": null,
-        "frequency": "source_record_located",
-        "source": "CNI official 2016 adjustment PDF",
-        "url": "https://www.cnindex.com.cn/zh_information/notices_news/2016/201606/P020191213349483925332.pdf",
-        "evidence": "Official adjustment list located; detailed effective date and row-level extraction still require validation."
-      },
-      {
-        "notice_date": null,
-        "effective_date": null,
-        "frequency": "source_record_located",
-        "source": "CNI official 2018 adjustment PDF",
-        "url": "https://www.cnindex.com.cn/zh_information/notices_news/2018/201809/P020191213349081446659.pdf",
-        "evidence": "Official adjustment list located; detailed effective date and row-level extraction still require validation."
-      },
-      {
-        "notice_date": null,
-        "effective_date": null,
-        "frequency": "source_record_located",
-        "source": "CNI official 2019 adjustment record",
-        "url": "https://www.cnindex.com.cn/zh_information/notices_news/2019/201906/P020191213348892434278.pdf",
-        "evidence": "Official adjustment record located; exact event coverage and row-level extraction still require validation."
+        "note": "Official effective date confirmed."
       }
     ],
+    "membership_interval_count": 0,
+    "point_in_time_membership_coverage": "not_established",
+    "breadth_observations": 0,
     "current_constituent_source": {
       "source": "Sina current constituent list with inclusion dates",
       "url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vII_NewestComponent/indexid/399006.phtml",
       "limitation": "Survivors only; inclusion dates do not supply historical exit dates or delisted constituents."
     },
-    "membership_interval_count": 0,
-    "point_in_time_membership_coverage": "not_established",
-    "breadth_observations": 0,
-    "frequency_regime": {
-      "initial_methodology": "quarterly after the index sample reached 100; original methodology specified Jan/Apr/Jul/Oct first trading day.",
-      "current_methodology": "current CNI index factsheet states semiannual adjustment.",
-      "transition_date": null,
-      "decision": "Do not assume a single adjustment frequency across 2010-2026; establish the rule-change date and collect every effective event before building intervals."
-    },
     "blocking_gaps": [
-      "The adjustment source register is not yet a complete event-by-event census for every quarter/half-year from 2010 through 2026.",
-      "Some located announcements do not yet have independently verified effective dates or extracted additions/removals.",
-      "The initial 100-stock baseline and all subsequent in/out rows have not yet been reconciled into a point-in-time membership ledger.",
+      "The complete 78-stock launch roster is not yet acquired as a verified security-code list.",
+      "The event register is materially improved but still not a complete census of every quarterly event before 2019 and every half-year event after 2019.",
+      "Several event notices have names/counts only; their exact security codes still need structured extraction and double-checking.",
+      "Some 2023-2026 scheduled adjustment events remain missing or have incomplete rows.",
       "Historical daily adjusted prices for all included and removed constituents, including delisted securities, are not yet assembled.",
-      "No daily breadth values are calculated; today's surviving constituents must not be backfilled into earlier periods."
+      "No daily breadth values are calculated; current constituents must not be backfilled into earlier periods."
     ],
     "next_required_steps": [
-      "Resolve historical rule-change dates and enumerate every expected rebalance event.",
-      "Extract and double-check all additions/removals from official notices and construct effective-date intervals.",
-      "Reconcile every interval to exactly 100 constituents after the initial index composition.",
-      "Acquire adjusted daily prices with delisted-stock coverage and audit missingness.",
-      "Only then calculate point-in-time above-MA20/50/120/200 and advances/declines."
+      "Acquire and verify the 78-code launch roster.",
+      "Fill the missing quarterly event windows through 2018 and semiannual windows from 2023 onward.",
+      "Extract additions/removals as six-digit security codes and reconcile all event counts.",
+      "Replay the roster through each effective date and check count transitions, including temporary ST replacements.",
+      "Only after the membership ledger is complete, acquire delisted-inclusive daily price history and calculate point-in-time breadth."
     ],
     "research_only": true,
     "formal_rules_changed": false
