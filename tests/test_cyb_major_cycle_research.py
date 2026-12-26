@@ -368,7 +368,7 @@ class MajorCycleResearchTests(unittest.TestCase):
         self.assertIn("bottom_reversal_state_machine_audit", report)
         self.assertIn("bottom_candidate_precondition_audit", report)
         self.assertIn("bottom_candidate_lifecycle_audit", report)
-        self.assertEqual(report["version"], "1.6.4")
+        self.assertEqual(report["version"], "1.6.5")
         self.assertIn("second_retest_structure_audit", report)
         self.assertIn("bottom_formation_experiment", report)
         self.assertIn("regime_context_audit", report)
