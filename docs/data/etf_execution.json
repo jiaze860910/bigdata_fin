@@ -699,7 +699,7 @@
     "The strategy's index signals are computed from the full index history, but each ETF result starts only when that ETF exists; no pre-inception ETF history is fabricated."
   ],
   "refresh_status": "stale_upstream_unavailable",
-  "refresh_attempt_date": "2026-12-25",
+  "refresh_attempt_date": "2026-12-26",
   "last_successful_data_date": "2026-12-25",
   "data_warning": "ETF quote source unavailable; previous verified metrics retained without updating their observation date."
 }

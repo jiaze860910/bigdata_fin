@@ -1,6 +1,6 @@
 {
   "model": "创业板完整大周期研究版",
-  "version": "1.6.1",
+  "version": "1.6.2",
   "data_start": "2010-06-01",
   "analysis_start": "2013-01-01",
   "data_end": "2026-12-25",
@@ -179281,6 +179281,477 @@
       "样本峰值极少，命中数量不是准确率或概率。",
       "月末数据只能在月末后使用，不能识别月内峰值当日。",
       "本模块不接入正式周期状态、策略A、仓位或定时任务。"
+    ]
+  },
+  "top_auxiliary_factors": {
+    "version": "1.6.2",
+    "research_only": true,
+    "method": "OHLCV聚合至完整月线；价格动量、量能和月内高低振幅独立计算；只使用顶部日期之前可用月份。",
+    "data_months": 198,
+    "data_start": "2010-06-30",
+    "data_end": "2026-11-30",
+    "feature_definitions": {
+      "price_momentum_negative": "1个月和3个月收益均为负",
+      "price_momentum_decelerating": "1个月收益较前一个月下降至少5个百分点",
+      "high_volume_down_month": "月收益为负且成交量达到此前6个月中位数1.5倍",
+      "volume_dryup_after_decline": "3个月收益为负且成交量低于此前6个月中位数70%",
+      "monthly_range_expansion": "月度高低振幅达到此前12个月中位数1.5倍",
+      "short_term_range_volatility_expansion": "最近3个月平均月振幅达到此前12个月平均值1.5倍"
+    },
+    "event_count": 5,
+    "events": [
+      {
+        "peak_date": "2015-06-12",
+        "group": "major_bull_peak_candidate",
+        "last_available_month_before_peak": "2015-05-29",
+        "pre_peak_features": {
+          "date": "2015-05-29",
+          "return_1m_pct": 23.97,
+          "return_3m_pct": 83.75,
+          "return_6m_pct": 125.54,
+          "previous_return_1m_pct": 22.38,
+          "momentum_deceleration_pp": 1.58,
+          "volume_vs_prior_6m_median": 1.96,
+          "monthly_range_pct": 26.07,
+          "prior_12m_range_median_pct": 11.5,
+          "range_vs_prior_12m_median": 2.27,
+          "range_volatility_3m_pct": 22.12,
+          "range_volatility_prior_12m_pct": 12.74,
+          "drawdown_from_prior_6m_high_pct": 21.38,
+          "signals": {
+            "price_momentum_negative": false,
+            "price_momentum_decelerating": false,
+            "high_volume_down_month": false,
+            "volume_dryup_after_decline": false,
+            "monthly_range_expansion": true,
+            "short_term_range_volatility_expansion": true
+          }
+        },
+        "feature_recency": {
+          "price_momentum_negative": {
+            "last_signal_date": "2014-12-31",
+            "within_3m": false,
+            "within_6m": true,
+            "within_12m": true,
+            "age_months": 6
+          },
+          "price_momentum_decelerating": {
+            "last_signal_date": "2014-12-31",
+            "within_3m": false,
+            "within_6m": true,
+            "within_12m": true,
+            "age_months": 6
+          },
+          "high_volume_down_month": {
+            "last_signal_date": null,
+            "within_3m": false,
+            "within_6m": false,
+            "within_12m": false,
+            "age_months": null
+          },
+          "volume_dryup_after_decline": {
+            "last_signal_date": null,
+            "within_3m": false,
+            "within_6m": false,
+            "within_12m": false,
+            "age_months": null
+          },
+          "monthly_range_expansion": {
+            "last_signal_date": "2015-05-29",
+            "within_3m": true,
+            "within_6m": true,
+            "within_12m": true,
+            "age_months": 1
+          },
+          "short_term_range_volatility_expansion": {
+            "last_signal_date": "2015-05-29",
+            "within_3m": true,
+            "within_6m": true,
+            "within_12m": true,
+            "age_months": 1
+          }
+        }
+      },
+      {
+        "peak_date": "2019-04-04",
+        "group": "internal_peak_control",
+        "last_available_month_before_peak": "2019-03-29",
+        "pre_peak_features": {
+          "date": "2019-03-29",
+          "return_1m_pct": 10.28,
+          "return_3m_pct": 35.43,
+          "return_6m_pct": 20.0,
+          "previous_return_1m_pct": 25.06,
+          "momentum_deceleration_pp": -14.78,
+          "volume_vs_prior_6m_median": 2.42,
+          "monthly_range_pct": 15.16,
+          "prior_12m_range_median_pct": 10.67,
+          "range_vs_prior_12m_median": 1.42,
+          "range_volatility_3m_pct": 14.88,
+          "range_volatility_prior_12m_pct": 11.84,
+          "drawdown_from_prior_6m_high_pct": 7.06,
+          "signals": {
+            "price_momentum_negative": false,
+            "price_momentum_decelerating": true,
+            "high_volume_down_month": false,
+            "volume_dryup_after_decline": false,
+            "monthly_range_expansion": false,
+            "short_term_range_volatility_expansion": false
+          }
+        },
+        "feature_recency": {
+          "price_momentum_negative": {
+            "last_signal_date": "2019-01-31",
+            "within_3m": true,
+            "within_6m": true,
+            "within_12m": true,
+            "age_months": 3
+          },
+          "price_momentum_decelerating": {
+            "last_signal_date": "2019-03-29",
+            "within_3m": true,
+            "within_6m": true,
+            "within_12m": true,
+            "age_months": 1
+          },
+          "high_volume_down_month": {
+            "last_signal_date": null,
+            "within_3m": false,
+            "within_6m": false,
+            "within_12m": false,
+            "age_months": null
+          },
+          "volume_dryup_after_decline": {
+            "last_signal_date": null,
+            "within_3m": false,
+            "within_6m": false,
+            "within_12m": false,
+            "age_months": null
+          },
+          "monthly_range_expansion": {
+            "last_signal_date": "2019-02-28",
+            "within_3m": true,
+            "within_6m": true,
+            "within_12m": true,
+            "age_months": 2
+          },
+          "short_term_range_volatility_expansion": {
+            "last_signal_date": null,
+            "within_3m": false,
+            "within_6m": false,
+            "within_12m": false,
+            "age_months": null
+          }
+        }
+      },
+      {
+        "peak_date": "2021-02-10",
+        "group": "internal_peak_control",
+        "last_available_month_before_peak": "2021-01-29",
+        "pre_peak_features": {
+          "date": "2021-01-29",
+          "return_1m_pct": 5.48,
+          "return_3m_pct": 17.81,
+          "return_6m_pct": 11.93,
+          "previous_return_1m_pct": 12.7,
+          "momentum_deceleration_pp": -7.22,
+          "volume_vs_prior_6m_median": 0.76,
+          "monthly_range_pct": 14.83,
+          "prior_12m_range_median_pct": 11.56,
+          "range_vs_prior_12m_median": 1.28,
+          "range_volatility_3m_pct": 11.91,
+          "range_volatility_prior_12m_pct": 13.45,
+          "drawdown_from_prior_6m_high_pct": 5.36,
+          "signals": {
+            "price_momentum_negative": false,
+            "price_momentum_decelerating": true,
+            "high_volume_down_month": false,
+            "volume_dryup_after_decline": false,
+            "monthly_range_expansion": false,
+            "short_term_range_volatility_expansion": false
+          }
+        },
+        "feature_recency": {
+          "price_momentum_negative": {
+            "last_signal_date": "2020-11-30",
+            "within_3m": true,
+            "within_6m": true,
+            "within_12m": true,
+            "age_months": 3
+          },
+          "price_momentum_decelerating": {
+            "last_signal_date": "2021-01-29",
+            "within_3m": true,
+            "within_6m": true,
+            "within_12m": true,
+            "age_months": 1
+          },
+          "high_volume_down_month": {
+            "last_signal_date": "2020-09-30",
+            "within_3m": false,
+            "within_6m": true,
+            "within_12m": true,
+            "age_months": 5
+          },
+          "volume_dryup_after_decline": {
+            "last_signal_date": null,
+            "within_3m": false,
+            "within_6m": false,
+            "within_12m": false,
+            "age_months": null
+          },
+          "monthly_range_expansion": {
+            "last_signal_date": "2020-07-31",
+            "within_3m": false,
+            "within_6m": false,
+            "within_12m": true,
+            "age_months": 7
+          },
+          "short_term_range_volatility_expansion": {
+            "last_signal_date": "2020-04-30",
+            "within_3m": false,
+            "within_6m": false,
+            "within_12m": true,
+            "age_months": 10
+          }
+        }
+      },
+      {
+        "peak_date": "2021-08-06",
+        "group": "major_bull_peak_candidate",
+        "last_available_month_before_peak": "2021-07-30",
+        "pre_peak_features": {
+          "date": "2021-07-30",
+          "return_1m_pct": -1.06,
+          "return_3m_pct": 11.28,
+          "return_6m_pct": 9.95,
+          "previous_return_1m_pct": 5.08,
+          "momentum_deceleration_pp": -6.14,
+          "volume_vs_prior_6m_median": 1.8,
+          "monthly_range_pct": 12.15,
+          "prior_12m_range_median_pct": 12.55,
+          "range_vs_prior_12m_median": 0.97,
+          "range_volatility_3m_pct": 12.01,
+          "range_volatility_prior_12m_pct": 13.25,
+          "drawdown_from_prior_6m_high_pct": -1.26,
+          "signals": {
+            "price_momentum_negative": false,
+            "price_momentum_decelerating": true,
+            "high_volume_down_month": true,
+            "volume_dryup_after_decline": false,
+            "monthly_range_expansion": false,
+            "short_term_range_volatility_expansion": false
+          }
+        },
+        "feature_recency": {
+          "price_momentum_negative": {
+            "last_signal_date": "2021-03-31",
+            "within_3m": false,
+            "within_6m": true,
+            "within_12m": true,
+            "age_months": 5
+          },
+          "price_momentum_decelerating": {
+            "last_signal_date": "2021-07-30",
+            "within_3m": true,
+            "within_6m": true,
+            "within_12m": true,
+            "age_months": 1
+          },
+          "high_volume_down_month": {
+            "last_signal_date": "2021-07-30",
+            "within_3m": true,
+            "within_6m": true,
+            "within_12m": true,
+            "age_months": 1
+          },
+          "volume_dryup_after_decline": {
+            "last_signal_date": null,
+            "within_3m": false,
+            "within_6m": false,
+            "within_12m": false,
+            "age_months": null
+          },
+          "monthly_range_expansion": {
+            "last_signal_date": "2021-02-26",
+            "within_3m": false,
+            "within_6m": true,
+            "within_12m": true,
+            "age_months": 6
+          },
+          "short_term_range_volatility_expansion": {
+            "last_signal_date": null,
+            "within_3m": false,
+            "within_6m": false,
+            "within_12m": false,
+            "age_months": null
+          }
+        }
+      },
+      {
+        "peak_date": "2026-06-18",
+        "group": "major_bull_peak_candidate",
+        "last_available_month_before_peak": "2026-05-29",
+        "pre_peak_features": {
+          "date": "2026-05-29",
+          "return_1m_pct": 9.81,
+          "return_3m_pct": 21.98,
+          "return_6m_pct": 32.28,
+          "previous_return_1m_pct": 15.45,
+          "momentum_deceleration_pp": -5.64,
+          "volume_vs_prior_6m_median": 0.01,
+          "monthly_range_pct": 10.75,
+          "prior_12m_range_median_pct": 10.64,
+          "range_vs_prior_12m_median": 1.01,
+          "range_volatility_3m_pct": 12.78,
+          "range_volatility_prior_12m_pct": 11.37,
+          "drawdown_from_prior_6m_high_pct": 6.68,
+          "signals": {
+            "price_momentum_negative": false,
+            "price_momentum_decelerating": true,
+            "high_volume_down_month": false,
+            "volume_dryup_after_decline": false,
+            "monthly_range_expansion": false,
+            "short_term_range_volatility_expansion": false
+          }
+        },
+        "feature_recency": {
+          "price_momentum_negative": {
+            "last_signal_date": "2026-03-31",
+            "within_3m": true,
+            "within_6m": true,
+            "within_12m": true,
+            "age_months": 3
+          },
+          "price_momentum_decelerating": {
+            "last_signal_date": "2026-05-29",
+            "within_3m": true,
+            "within_6m": true,
+            "within_12m": true,
+            "age_months": 1
+          },
+          "high_volume_down_month": {
+            "last_signal_date": null,
+            "within_3m": false,
+            "within_6m": false,
+            "within_12m": false,
+            "age_months": null
+          },
+          "volume_dryup_after_decline": {
+            "last_signal_date": null,
+            "within_3m": false,
+            "within_6m": false,
+            "within_12m": false,
+            "age_months": null
+          },
+          "monthly_range_expansion": {
+            "last_signal_date": "2026-04-30",
+            "within_3m": true,
+            "within_6m": true,
+            "within_12m": true,
+            "age_months": 2
+          },
+          "short_term_range_volatility_expansion": {
+            "last_signal_date": null,
+            "within_3m": false,
+            "within_6m": false,
+            "within_12m": false,
+            "age_months": null
+          }
+        }
+      }
+    ],
+    "group_comparison": {
+      "major_bull_peak_candidate": {
+        "events": 3,
+        "feature_summary": {
+          "price_momentum_negative": {
+            "snapshot_hits": 0,
+            "within_3m": 1,
+            "within_6m": 3,
+            "within_12m": 3
+          },
+          "price_momentum_decelerating": {
+            "snapshot_hits": 2,
+            "within_3m": 2,
+            "within_6m": 3,
+            "within_12m": 3
+          },
+          "high_volume_down_month": {
+            "snapshot_hits": 1,
+            "within_3m": 1,
+            "within_6m": 1,
+            "within_12m": 1
+          },
+          "volume_dryup_after_decline": {
+            "snapshot_hits": 0,
+            "within_3m": 0,
+            "within_6m": 0,
+            "within_12m": 0
+          },
+          "monthly_range_expansion": {
+            "snapshot_hits": 1,
+            "within_3m": 2,
+            "within_6m": 3,
+            "within_12m": 3
+          },
+          "short_term_range_volatility_expansion": {
+            "snapshot_hits": 1,
+            "within_3m": 1,
+            "within_6m": 1,
+            "within_12m": 1
+          }
+        }
+      },
+      "internal_peak_control": {
+        "events": 2,
+        "feature_summary": {
+          "price_momentum_negative": {
+            "snapshot_hits": 0,
+            "within_3m": 2,
+            "within_6m": 2,
+            "within_12m": 2
+          },
+          "price_momentum_decelerating": {
+            "snapshot_hits": 2,
+            "within_3m": 2,
+            "within_6m": 2,
+            "within_12m": 2
+          },
+          "high_volume_down_month": {
+            "snapshot_hits": 0,
+            "within_3m": 0,
+            "within_6m": 1,
+            "within_12m": 1
+          },
+          "volume_dryup_after_decline": {
+            "snapshot_hits": 0,
+            "within_3m": 0,
+            "within_6m": 0,
+            "within_12m": 0
+          },
+          "monthly_range_expansion": {
+            "snapshot_hits": 0,
+            "within_3m": 1,
+            "within_6m": 1,
+            "within_12m": 2
+          },
+          "short_term_range_volatility_expansion": {
+            "snapshot_hits": 0,
+            "within_3m": 0,
+            "within_6m": 0,
+            "within_12m": 1
+          }
+        }
+      }
+    },
+    "limitations": [
+      "成交量是指数成分股合计成交量口径，不能等同于资金净流入或主动卖压。",
+      "振幅采用月度最高价至最低价，不等同于日收益率波动率。",
+      "指数数据没有市场宽度字段，本轮不能验证市场宽度。",
+      "阈值为预先透明的探索性门槛，未经过独立样本外验证。",
+      "顶部标签仅用于事后分组，不能进入实时特征。",
+      "事件数量很少，命中数不等于准确率、胜率或概率。"
     ]
   },
   "historical_trough_coverage_audit": {
