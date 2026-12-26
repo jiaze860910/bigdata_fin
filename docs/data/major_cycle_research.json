@@ -179906,10 +179906,10 @@
     "version": "1.6.5",
     "status": "source_inventory_in_progress_membership_intervals_not_yet_reconstructed",
     "index_code": "399006",
-    "source_record_count": 24,
+    "source_record_count": 22,
     "records_with_verified_effective_date": 5,
-    "records_without_verified_effective_date": 19,
-    "official_or_index_source_record_count": 24,
+    "records_without_verified_effective_date": 17,
+    "official_or_index_source_record_count": 22,
     "adjustment_sources": [
       {
         "notice_date": "2010-05-31",
@@ -179976,28 +179976,12 @@
         "evidence": "Six additions and removals; implementation on first trading day of April."
       },
       {
-        "notice_date": "2015-06-01",
-        "effective_date": null,
-        "frequency": "source_record_located",
-        "source": "CNI official 2015 adjustment PDF",
-        "url": "https://www.cnindex.com.cn/zh_information/notices_news/2015/201506/P020191213391374825104.pdf",
-        "evidence": "Official adjustment list located; detailed effective date and row-level extraction still require validation."
-      },
-      {
         "notice_date": "2015-09-14",
         "effective_date": null,
         "frequency": "historical_rule_to_verify",
         "source": "SZSE adjustment announcement",
         "url": "https://www.szse.cn/disclosure/notice/general/t20150914_501547.html",
         "evidence": "399006 additions/removals published; implementation on first trading day of October."
-      },
-      {
-        "notice_date": "2016-06-01",
-        "effective_date": null,
-        "frequency": "source_record_located",
-        "source": "CNI official 2016 adjustment PDF",
-        "url": "https://www.cnindex.com.cn/zh_information/notices_news/2016/201606/P020191213349483925332.pdf",
-        "evidence": "Official adjustment list located; detailed effective date and row-level extraction still require validation."
       },
       {
         "notice_date": "2016-06-20",
@@ -180016,14 +180000,6 @@
         "evidence": "Five additions/removals; implementation on first trading day of October."
       },
       {
-        "notice_date": "2018-09-01",
-        "effective_date": null,
-        "frequency": "source_record_located",
-        "source": "CNI official 2018 adjustment PDF",
-        "url": "https://www.cnindex.com.cn/zh_information/notices_news/2018/201809/P020191213349081446659.pdf",
-        "evidence": "Official adjustment list located; detailed effective date and row-level extraction still require validation."
-      },
-      {
         "notice_date": "2018-09-10",
         "effective_date": null,
         "frequency": "historical_rule_to_verify",
@@ -180032,31 +180008,7 @@
         "evidence": "Seven additions/removals; implementation on first trading day of October."
       },
       {
-        "notice_date": "2019-06-01",
-        "effective_date": null,
-        "frequency": "source_record_located",
-        "source": "CNI official 2019 adjustment record",
-        "url": "https://www.cnindex.com.cn/zh_information/notices_news/2019/201906/P020191213348892434278.pdf",
-        "evidence": "Official adjustment record located; exact event coverage and row-level extraction still require validation."
-      },
-      {
-        "notice_date": "2020-01-01",
-        "effective_date": null,
-        "frequency": "source_record_located",
-        "source": "CNI official 2020 adjustment records",
-        "url": "https://www.cnindex.com.cn/",
-        "evidence": "2020 adjustment records identified in CNI notices archive; exact event pages and row-level extraction pending."
-      },
-      {
-        "notice_date": "2021-06-01",
-        "effective_date": null,
-        "frequency": "source_record_located",
-        "source": "SZSE/CNI 2021 adjustment records",
-        "url": "https://www.szse.cn/",
-        "evidence": "2021 notices located; exact 399006 event pages and row-level extraction pending."
-      },
-      {
-        "notice_date": "2022-05-30",
+        "notice_date": "2022-01-18",
         "effective_date": null,
         "frequency": "source_record_located",
         "source": "CNI official 2022 adjustment announcement",
@@ -180072,7 +180024,7 @@
         "evidence": "Explicit 2023-06-12 effective date and 10 additions/removals."
       },
       {
-        "notice_date": "2024-06-01",
+        "notice_date": "2024-06-03",
         "effective_date": null,
         "frequency": "source_record_located",
         "source": "CNI official 2024 adjustment PDF",
@@ -180102,6 +180054,38 @@
         "source": "SZSE adjustment announcement",
         "url": "https://www.szse.cn/www/disclosure/notice/t20261127_624123.html",
         "evidence": "Official adjustment list and explicit effective date."
+      },
+      {
+        "notice_date": null,
+        "effective_date": null,
+        "frequency": "source_record_located",
+        "source": "CNI official 2015 adjustment PDF",
+        "url": "https://www.cnindex.com.cn/zh_information/notices_news/2015/201506/P020191213391374825104.pdf",
+        "evidence": "Official adjustment list located; detailed effective date and row-level extraction still require validation."
+      },
+      {
+        "notice_date": null,
+        "effective_date": null,
+        "frequency": "source_record_located",
+        "source": "CNI official 2016 adjustment PDF",
+        "url": "https://www.cnindex.com.cn/zh_information/notices_news/2016/201606/P020191213349483925332.pdf",
+        "evidence": "Official adjustment list located; detailed effective date and row-level extraction still require validation."
+      },
+      {
+        "notice_date": null,
+        "effective_date": null,
+        "frequency": "source_record_located",
+        "source": "CNI official 2018 adjustment PDF",
+        "url": "https://www.cnindex.com.cn/zh_information/notices_news/2018/201809/P020191213349081446659.pdf",
+        "evidence": "Official adjustment list located; detailed effective date and row-level extraction still require validation."
+      },
+      {
+        "notice_date": null,
+        "effective_date": null,
+        "frequency": "source_record_located",
+        "source": "CNI official 2019 adjustment record",
+        "url": "https://www.cnindex.com.cn/zh_information/notices_news/2019/201906/P020191213348892434278.pdf",
+        "evidence": "Official adjustment record located; exact event coverage and row-level extraction still require validation."
       }
     ],
     "current_constituent_source": {
