@@ -1,6 +1,6 @@
 {
   "model": "创业板完整大周期研究版",
-  "version": "1.6.8",
+  "version": "1.6.9",
   "data_start": "2010-06-01",
   "analysis_start": "2013-01-01",
   "data_end": "2026-12-25",
@@ -179903,18 +179903,1153 @@
     ]
   },
   "constituent_membership_audit": {
-    "version": "1.6.8",
-    "status": "early_and_recent_event_deltas_structured_initial_roster_and_full_history_incomplete",
+    "version": "1.6.9",
+    "status": "launch_roster_and_prelock_additions_reconstructed_partial_membership_replayed",
     "index_code": "399006",
     "initial_composition": {
       "effective_date": "2010-06-01",
       "constituent_count": 78,
-      "codes_extracted": 0,
-      "source": "SZSE original index methodology / investor education archive",
+      "codes_extracted": 78,
+      "codes": [
+        "300001",
+        "300002",
+        "300003",
+        "300004",
+        "300005",
+        "300006",
+        "300007",
+        "300008",
+        "300009",
+        "300010",
+        "300011",
+        "300012",
+        "300013",
+        "300014",
+        "300015",
+        "300016",
+        "300017",
+        "300018",
+        "300019",
+        "300020",
+        "300021",
+        "300022",
+        "300023",
+        "300024",
+        "300025",
+        "300026",
+        "300027",
+        "300028",
+        "300029",
+        "300030",
+        "300031",
+        "300032",
+        "300033",
+        "300034",
+        "300035",
+        "300036",
+        "300037",
+        "300038",
+        "300039",
+        "300040",
+        "300041",
+        "300042",
+        "300043",
+        "300044",
+        "300045",
+        "300046",
+        "300047",
+        "300048",
+        "300049",
+        "300050",
+        "300051",
+        "300052",
+        "300053",
+        "300054",
+        "300055",
+        "300056",
+        "300057",
+        "300058",
+        "300059",
+        "300061",
+        "300062",
+        "300063",
+        "300064",
+        "300065",
+        "300066",
+        "300067",
+        "300068",
+        "300069",
+        "300070",
+        "300071",
+        "300072",
+        "300073",
+        "300074",
+        "300075",
+        "300076",
+        "300077",
+        "300078",
+        "300079"
+      ],
+      "roster_status": "reconstructed_crosschecked_not_original_exchange_attachment",
+      "source": "SZSE/CNI index methodology and SZSE 2010 Fact Book listing register",
       "url": "https://www.szse.cn/disclosure/notice/general/t20100531_500454.html",
-      "secondary_url": "https://investor.szse.cn/institute/bookshelf/assembly/P020180615712859378325.pdf",
-      "note": "All eligible ChiNext shares included in SZSE Composite on launch date; 78 stocks. Full security-code roster still needs a point-in-time archival source."
+      "methodology_detail_url": "https://download.hlzq.com/upload/20120326/201203261332730811811.pdf",
+      "listing_register_url": "https://docs.static.szse.cn/www/market/periodical/year/W020250610540370958293.pdf",
+      "cancelled_ipo_url": "https://www.csrc.gov.cn/csrc/c105890/c1015093/content.shtml",
+      "note": "78-code roster reconstructed as 300001-300059 plus 300061-300079. 300060 (Suzhou Goldengreen) had its IPO approval revoked before listing. 300081-300088 had listed shortly before launch but had not yet reached the 11th trading day for inclusion in the SZSE Composite; they are therefore recorded as post-launch automatic additions, not launch constituents."
     },
+    "automatic_addition_count": 22,
+    "automatic_additions": [
+      {
+        "code": "300081",
+        "name": "恒信移动",
+        "listing_date": "2010-05-20",
+        "effective_date": "2010-06-03",
+        "trading_day_number": 11,
+        "source_url": "https://docs.static.szse.cn/www/market/periodical/year/W020250610540370958293.pdf"
+      },
+      {
+        "code": "300082",
+        "name": "奥克股份",
+        "listing_date": "2010-05-20",
+        "effective_date": "2010-06-03",
+        "trading_day_number": 11,
+        "source_url": "https://docs.static.szse.cn/www/market/periodical/year/W020250610540370958293.pdf"
+      },
+      {
+        "code": "300083",
+        "name": "劲胜股份",
+        "listing_date": "2010-05-20",
+        "effective_date": "2010-06-03",
+        "trading_day_number": 11,
+        "source_url": "https://docs.static.szse.cn/www/market/periodical/year/W020250610540370958293.pdf"
+      },
+      {
+        "code": "300084",
+        "name": "海默科技",
+        "listing_date": "2010-05-20",
+        "effective_date": "2010-06-03",
+        "trading_day_number": 11,
+        "source_url": "https://docs.static.szse.cn/www/market/periodical/year/W020250610540370958293.pdf"
+      },
+      {
+        "code": "300085",
+        "name": "银之杰",
+        "listing_date": "2010-05-26",
+        "effective_date": "2010-06-09",
+        "trading_day_number": 11,
+        "source_url": "https://docs.static.szse.cn/www/market/periodical/year/W020250610540370958293.pdf"
+      },
+      {
+        "code": "300086",
+        "name": "康芝药业",
+        "listing_date": "2010-05-26",
+        "effective_date": "2010-06-09",
+        "trading_day_number": 11,
+        "source_url": "https://docs.static.szse.cn/www/market/periodical/year/W020250610540370958293.pdf"
+      },
+      {
+        "code": "300087",
+        "name": "荃银高科",
+        "listing_date": "2010-05-26",
+        "effective_date": "2010-06-09",
+        "trading_day_number": 11,
+        "source_url": "https://docs.static.szse.cn/www/market/periodical/year/W020250610540370958293.pdf"
+      },
+      {
+        "code": "300088",
+        "name": "长信科技",
+        "listing_date": "2010-05-26",
+        "effective_date": "2010-06-09",
+        "trading_day_number": 11,
+        "source_url": "https://docs.static.szse.cn/www/market/periodical/year/W020250610540370958293.pdf"
+      },
+      {
+        "code": "300080",
+        "name": "新大新材",
+        "listing_date": "2010-06-25",
+        "effective_date": "2010-07-09",
+        "trading_day_number": 11,
+        "source_url": "https://docs.static.szse.cn/www/market/periodical/year/W020250610540370958293.pdf"
+      },
+      {
+        "code": "300089",
+        "name": "长城集团",
+        "listing_date": "2010-06-25",
+        "effective_date": "2010-07-09",
+        "trading_day_number": 11,
+        "source_url": "https://docs.static.szse.cn/www/market/periodical/year/W020250610540370958293.pdf"
+      },
+      {
+        "code": "300090",
+        "name": "盛运股份",
+        "listing_date": "2010-06-25",
+        "effective_date": "2010-07-09",
+        "trading_day_number": 11,
+        "source_url": "https://docs.static.szse.cn/www/market/periodical/year/W020250610540370958293.pdf"
+      },
+      {
+        "code": "300091",
+        "name": "金通灵",
+        "listing_date": "2010-06-25",
+        "effective_date": "2010-07-09",
+        "trading_day_number": 11,
+        "source_url": "https://docs.static.szse.cn/www/market/periodical/year/W020250610540370958293.pdf"
+      },
+      {
+        "code": "300092",
+        "name": "科新机电",
+        "listing_date": "2010-07-08",
+        "effective_date": "2010-07-22",
+        "trading_day_number": 11,
+        "source_url": "https://docs.static.szse.cn/www/market/periodical/year/W020250610540370958293.pdf"
+      },
+      {
+        "code": "300093",
+        "name": "金刚玻璃",
+        "listing_date": "2010-07-08",
+        "effective_date": "2010-07-22",
+        "trading_day_number": 11,
+        "source_url": "https://docs.static.szse.cn/www/market/periodical/year/W020250610540370958293.pdf"
+      },
+      {
+        "code": "300094",
+        "name": "国联水产",
+        "listing_date": "2010-07-08",
+        "effective_date": "2010-07-22",
+        "trading_day_number": 11,
+        "source_url": "https://docs.static.szse.cn/www/market/periodical/year/W020250610540370958293.pdf"
+      },
+      {
+        "code": "300095",
+        "name": "华伍股份",
+        "listing_date": "2010-07-28",
+        "effective_date": "2010-08-11",
+        "trading_day_number": 11,
+        "source_url": "https://static.cninfo.com.cn/finalpage/2010-07-27/58220955.PDF"
+      },
+      {
+        "code": "300096",
+        "name": "易联众",
+        "listing_date": "2010-07-28",
+        "effective_date": "2010-08-11",
+        "trading_day_number": 11,
+        "source_url": "https://static.cninfo.com.cn/finalpage/2010-07-27/58220955.PDF"
+      },
+      {
+        "code": "300097",
+        "name": "智云股份",
+        "listing_date": "2010-07-28",
+        "effective_date": "2010-08-11",
+        "trading_day_number": 11,
+        "source_url": "https://static.cninfo.com.cn/finalpage/2010-07-27/58220955.PDF"
+      },
+      {
+        "code": "300098",
+        "name": "高新兴",
+        "listing_date": "2010-07-28",
+        "effective_date": "2010-08-11",
+        "trading_day_number": 11,
+        "source_url": "https://static.cninfo.com.cn/finalpage/2010-07-27/58220955.PDF"
+      },
+      {
+        "code": "300099",
+        "name": "尤洛卡",
+        "listing_date": "2010-08-06",
+        "effective_date": "2010-08-20",
+        "trading_day_number": 11,
+        "source_url": "https://www.szse.cn/aboutus/sse/events/t20110119_497844.html"
+      },
+      {
+        "code": "300100",
+        "name": "双林股份",
+        "listing_date": "2010-08-06",
+        "effective_date": "2010-08-20",
+        "trading_day_number": 11,
+        "source_url": "https://www.szse.cn/aboutus/sse/events/t20110119_497844.html"
+      },
+      {
+        "code": "300101",
+        "name": "国腾电子",
+        "listing_date": "2010-08-06",
+        "effective_date": "2010-08-20",
+        "trading_day_number": 11,
+        "source_url": "https://www.szse.cn/aboutus/sse/events/t20110119_497844.html"
+      }
+    ],
+    "automatic_inclusion_groups": [
+      {
+        "listing_date": "2010-05-20",
+        "effective_date": "2010-06-03",
+        "codes": [
+          "300081",
+          "300082",
+          "300083",
+          "300084"
+        ],
+        "count_after_inclusion": 82,
+        "source_url": "https://docs.static.szse.cn/www/market/periodical/year/W020250610540370958293.pdf"
+      },
+      {
+        "listing_date": "2010-05-26",
+        "effective_date": "2010-06-09",
+        "codes": [
+          "300085",
+          "300086",
+          "300087",
+          "300088"
+        ],
+        "count_after_inclusion": 86,
+        "source_url": "https://docs.static.szse.cn/www/market/periodical/year/W020250610540370958293.pdf"
+      },
+      {
+        "listing_date": "2010-06-25",
+        "effective_date": "2010-07-09",
+        "codes": [
+          "300080",
+          "300089",
+          "300090",
+          "300091"
+        ],
+        "count_after_inclusion": 90,
+        "source_url": "https://docs.static.szse.cn/www/market/periodical/year/W020250610540370958293.pdf"
+      },
+      {
+        "listing_date": "2010-07-08",
+        "effective_date": "2010-07-22",
+        "codes": [
+          "300092",
+          "300093",
+          "300094"
+        ],
+        "count_after_inclusion": 93,
+        "source_url": "https://docs.static.szse.cn/www/market/periodical/year/W020250610540370958293.pdf"
+      },
+      {
+        "listing_date": "2010-07-28",
+        "effective_date": "2010-08-11",
+        "codes": [
+          "300095",
+          "300096",
+          "300097",
+          "300098"
+        ],
+        "count_after_inclusion": 97,
+        "source_url": "https://static.cninfo.com.cn/finalpage/2010-07-27/58220955.PDF"
+      },
+      {
+        "listing_date": "2010-08-06",
+        "effective_date": "2010-08-20",
+        "codes": [
+          "300099",
+          "300100",
+          "300101"
+        ],
+        "count_after_inclusion": 100,
+        "source_url": "https://www.szse.cn/aboutus/sse/events/t20110119_497844.html"
+      }
+    ],
+    "launch_to_cap_reconciliation": {
+      "initial_constituents": 78,
+      "automatic_additions": 22,
+      "total_at_lock": 100,
+      "lock_date": "2010-08-20",
+      "last_automatic_additions": [
+        "300099",
+        "300100",
+        "300101"
+      ],
+      "status": "reconciled_to_100"
+    },
+    "membership_replay": {
+      "coverage_start": "2010-06-01",
+      "coverage_end_inclusive": "2012-10-07",
+      "coverage_end_exclusive": "2012-10-08",
+      "quarterly_events_replayed": 7,
+      "last_replayed_effective_date": "2012-07-02",
+      "active_constituents_at_coverage_end": 100,
+      "boundary_event_not_extended": "2012-10-08"
+    },
+    "replayed_adjustment_events": [
+      {
+        "notice_date": "2010-12-13",
+        "effective_date": "2011-01-04",
+        "adds_count": 8,
+        "removes_count": 8,
+        "active_count_after": 100
+      },
+      {
+        "notice_date": "2011-03-14",
+        "effective_date": "2011-04-01",
+        "adds_count": 10,
+        "removes_count": 10,
+        "active_count_after": 100
+      },
+      {
+        "notice_date": "2011-06-20",
+        "effective_date": "2011-07-01",
+        "adds_count": 9,
+        "removes_count": 9,
+        "active_count_after": 100
+      },
+      {
+        "notice_date": "2011-09-19",
+        "effective_date": "2011-10-10",
+        "adds_count": 5,
+        "removes_count": 5,
+        "active_count_after": 100
+      },
+      {
+        "notice_date": "2011-12-13",
+        "effective_date": "2012-01-04",
+        "adds_count": 2,
+        "removes_count": 2,
+        "active_count_after": 100
+      },
+      {
+        "notice_date": "2012-03-12",
+        "effective_date": "2012-04-05",
+        "adds_count": 8,
+        "removes_count": 8,
+        "active_count_after": 100
+      },
+      {
+        "notice_date": "2012-06-15",
+        "effective_date": "2012-07-02",
+        "adds_count": 3,
+        "removes_count": 3,
+        "active_count_after": 100
+      }
+    ],
+    "membership_interval_count": 145,
+    "membership_intervals": [
+      {
+        "code": "300013",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2011-01-04"
+      },
+      {
+        "code": "300023",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2011-01-04"
+      },
+      {
+        "code": "300061",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2011-01-04"
+      },
+      {
+        "code": "300063",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2011-01-04"
+      },
+      {
+        "code": "300069",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2011-01-04"
+      },
+      {
+        "code": "300084",
+        "start_date": "2010-06-03",
+        "end_date_exclusive": "2011-01-04"
+      },
+      {
+        "code": "300085",
+        "start_date": "2010-06-09",
+        "end_date_exclusive": "2011-01-04"
+      },
+      {
+        "code": "300097",
+        "start_date": "2010-08-11",
+        "end_date_exclusive": "2011-01-04"
+      },
+      {
+        "code": "300038",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2011-04-01"
+      },
+      {
+        "code": "300042",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2011-04-01"
+      },
+      {
+        "code": "300056",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2011-04-01"
+      },
+      {
+        "code": "300067",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2011-04-01"
+      },
+      {
+        "code": "300071",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2011-04-01"
+      },
+      {
+        "code": "300081",
+        "start_date": "2010-06-03",
+        "end_date_exclusive": "2011-04-01"
+      },
+      {
+        "code": "300089",
+        "start_date": "2010-07-09",
+        "end_date_exclusive": "2011-04-01"
+      },
+      {
+        "code": "300092",
+        "start_date": "2010-07-22",
+        "end_date_exclusive": "2011-04-01"
+      },
+      {
+        "code": "300095",
+        "start_date": "2010-08-11",
+        "end_date_exclusive": "2011-04-01"
+      },
+      {
+        "code": "300098",
+        "start_date": "2010-08-11",
+        "end_date_exclusive": "2011-04-01"
+      },
+      {
+        "code": "300019",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2011-07-01"
+      },
+      {
+        "code": "300031",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2011-07-01"
+      },
+      {
+        "code": "300040",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2011-07-01"
+      },
+      {
+        "code": "300062",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2011-07-01"
+      },
+      {
+        "code": "300065",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2011-07-01"
+      },
+      {
+        "code": "300066",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2011-07-01"
+      },
+      {
+        "code": "300075",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2011-07-01"
+      },
+      {
+        "code": "300076",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2011-07-01"
+      },
+      {
+        "code": "300086",
+        "start_date": "2010-06-09",
+        "end_date_exclusive": "2011-07-01"
+      },
+      {
+        "code": "300045",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2011-10-10"
+      },
+      {
+        "code": "300049",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2011-10-10"
+      },
+      {
+        "code": "300051",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2011-10-10"
+      },
+      {
+        "code": "300100",
+        "start_date": "2010-08-20",
+        "end_date_exclusive": "2011-10-10"
+      },
+      {
+        "code": "300110",
+        "start_date": "2011-01-04",
+        "end_date_exclusive": "2011-10-10"
+      },
+      {
+        "code": "300011",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-01-04"
+      },
+      {
+        "code": "300047",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-01-04"
+      },
+      {
+        "code": "300016",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-04-05"
+      },
+      {
+        "code": "300018",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-04-05"
+      },
+      {
+        "code": "300025",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-04-05"
+      },
+      {
+        "code": "300032",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-04-05"
+      },
+      {
+        "code": "300035",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-04-05"
+      },
+      {
+        "code": "300044",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-04-05"
+      },
+      {
+        "code": "300083",
+        "start_date": "2010-06-03",
+        "end_date_exclusive": "2012-04-05"
+      },
+      {
+        "code": "300154",
+        "start_date": "2011-07-01",
+        "end_date_exclusive": "2012-04-05"
+      },
+      {
+        "code": "300073",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-07-02"
+      },
+      {
+        "code": "300244",
+        "start_date": "2012-01-04",
+        "end_date_exclusive": "2012-07-02"
+      },
+      {
+        "code": "300125",
+        "start_date": "2011-04-01",
+        "end_date_exclusive": "2012-07-02"
+      },
+      {
+        "code": "300001",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300002",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300003",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300004",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300005",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300006",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300007",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300008",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300009",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300010",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300012",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300014",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300015",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300017",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300020",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300021",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300022",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300024",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300026",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300027",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300028",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300029",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300030",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300033",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300034",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300036",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300037",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300039",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300041",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300043",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300046",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300048",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300050",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300052",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300053",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300054",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300055",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300057",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300058",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300059",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300064",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300068",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300070",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300072",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300074",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300077",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300078",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300079",
+        "start_date": "2010-06-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300080",
+        "start_date": "2010-07-09",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300082",
+        "start_date": "2010-06-03",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300087",
+        "start_date": "2010-06-09",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300088",
+        "start_date": "2010-06-09",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300090",
+        "start_date": "2010-07-09",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300091",
+        "start_date": "2010-07-09",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300093",
+        "start_date": "2010-07-22",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300094",
+        "start_date": "2010-07-22",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300096",
+        "start_date": "2010-08-11",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300099",
+        "start_date": "2010-08-20",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300101",
+        "start_date": "2010-08-20",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300102",
+        "start_date": "2011-01-04",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300104",
+        "start_date": "2011-04-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300105",
+        "start_date": "2011-01-04",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300111",
+        "start_date": "2011-01-04",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300113",
+        "start_date": "2011-01-04",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300115",
+        "start_date": "2011-01-04",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300118",
+        "start_date": "2011-01-04",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300119",
+        "start_date": "2011-01-04",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300122",
+        "start_date": "2011-04-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300124",
+        "start_date": "2011-04-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300127",
+        "start_date": "2011-04-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300129",
+        "start_date": "2011-04-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300133",
+        "start_date": "2011-04-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300134",
+        "start_date": "2011-04-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300135",
+        "start_date": "2012-07-02",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300136",
+        "start_date": "2012-07-02",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300137",
+        "start_date": "2011-04-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300142",
+        "start_date": "2011-04-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300143",
+        "start_date": "2011-07-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300144",
+        "start_date": "2011-07-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300146",
+        "start_date": "2011-07-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300148",
+        "start_date": "2012-04-05",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300150",
+        "start_date": "2011-07-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300152",
+        "start_date": "2011-07-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300156",
+        "start_date": "2011-07-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300157",
+        "start_date": "2011-07-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300169",
+        "start_date": "2011-07-01",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300171",
+        "start_date": "2011-10-10",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300172",
+        "start_date": "2012-04-05",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300183",
+        "start_date": "2011-10-10",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300185",
+        "start_date": "2011-10-10",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300195",
+        "start_date": "2011-10-10",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300197",
+        "start_date": "2012-04-05",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300204",
+        "start_date": "2012-07-02",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300215",
+        "start_date": "2011-10-10",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300224",
+        "start_date": "2012-01-04",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300251",
+        "start_date": "2012-04-05",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300257",
+        "start_date": "2012-04-05",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300267",
+        "start_date": "2012-04-05",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300273",
+        "start_date": "2012-04-05",
+        "end_date_exclusive": "2012-10-08"
+      },
+      {
+        "code": "300274",
+        "start_date": "2012-04-05",
+        "end_date_exclusive": "2012-10-08"
+      }
+    ],
+    "point_in_time_membership_coverage": "partial_verified_2010-06-01_to_2012-10-07",
     "rule_history": [
       {
         "start_date": "2010-06-01",
@@ -180585,8 +181720,6 @@
         ]
       }
     ],
-    "membership_interval_count": 0,
-    "point_in_time_membership_coverage": "not_established",
     "breadth_observations": 0,
     "current_constituent_source": {
       "source": "Sina current constituent list with inclusion dates",
@@ -180594,18 +181727,17 @@
       "limitation": "Survivors only; inclusion dates do not supply historical exit dates or delisted constituents."
     },
     "blocking_gaps": [
-      "The complete 78-stock launch roster is not yet acquired as a verified security-code list.",
-      "The event register is still not a complete census of every quarterly event before 2019 and every half-year event after 2019.",
-      "Several earlier event notices still have names/counts only; their exact security codes need structured extraction and double-checking.",
+      "The point-in-time membership ledger is reconstructed only through 2012-10-07; later adjustment events must be completed and replayed.",
+      "The event register is not yet a complete census of every quarterly event before 2019 and every half-year event after 2019.",
+      "Several event notices still have names/counts only; exact security codes and effective dates need structured extraction and double-checking.",
       "Historical daily adjusted prices for all included and removed constituents, including delisted securities, are not yet assembled.",
       "No daily breadth values are calculated; current constituents must not be backfilled into earlier periods."
     ],
     "next_required_steps": [
-      "Acquire and independently verify the 78-code launch roster.",
-      "Complete missing quarterly events through 2018 and semiannual events through 2026.",
-      "Extract all additions/removals as six-digit codes and reconcile event counts against official notices.",
-      "Replay the roster through every effective date and check the 100-stock count, including temporary ST replacements.",
-      "Only after the membership ledger is complete, acquire delisted-inclusive daily prices and calculate point-in-time breadth."
+      "Complete the missing adjustment notices and code lists from 2012-10-08 onward, then extend the interval replay.",
+      "Reconcile every effective date and every 100-stock snapshot against the official index notices.",
+      "Acquire delisted-inclusive historical daily prices for the verified membership intervals.",
+      "Only after price and membership coverage are aligned, calculate point-in-time market breadth."
     ],
     "research_only": true,
     "formal_rules_changed": false
