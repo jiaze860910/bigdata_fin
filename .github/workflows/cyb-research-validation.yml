@@ -20,7 +20,6 @@ on:
       - 'tests/test_cyb_event_level_audit.py'
       - 'tools/cyb_bottom_formation.py'
       - 'tools/cyb_bottom_reversal.py'
-      - 'tools/cyb_bottom_pathways.py'
       - 'tools/cyb_dual_path_cycle.py'
       - 'tools/cyb_weekly_monthly_cross_layer.py'
       - 'tools/cyb_cross_layer_oos.py'
