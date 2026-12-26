@@ -40,7 +40,7 @@ class ConstituentMembershipAuditTests(unittest.TestCase):
 
     def test_v167_structured_official_code_lists_are_well_formed(self):
         audit = build_constituent_membership_audit()
-        self.assertEqual(audit["version"], "1.7.0")
+        self.assertEqual(audit["version"], "1.7.1")
         self.assertGreaterEqual(audit["events_with_structured_code_lists"], 25)
         for notice_date, codes in STRUCTURED_CODE_LISTS.items():
             self.assertEqual(len(codes["adds"]), len(set(codes["adds"])))
@@ -94,9 +94,33 @@ class ConstituentMembershipAuditTests(unittest.TestCase):
             self.assertEqual(event["removes_count"], count)
             self.assertEqual(event["row_extraction"], "codes_structured_verified")
             self.assertTrue(event["code_list_source_url"].startswith("https://"))
-        self.assertEqual(audit["event_register_expansion"]["newly_structured_event_count"], 9)
-        self.assertEqual(audit["event_register_expansion"]["newly_structured_addition_codes"], 57)
-        self.assertEqual(audit["event_register_expansion"]["newly_structured_removal_codes"], 57)
+        self.assertEqual(audit["event_register_expansion"]["newly_structured_event_count"], 11)
+        self.assertEqual(audit["event_register_expansion"]["newly_structured_addition_codes"], 70)
+        self.assertEqual(audit["event_register_expansion"]["newly_structured_removal_codes"], 70)
+
+    def test_v171_crossreferenced_2015_event_code_lists(self):
+        audit = build_constituent_membership_audit()
+        events = {x["notice_date"]: x for x in audit["adjustment_events"]}
+        expected = {
+            "2015-03-09": ("2015-04-01", ["300010","300033","300085","300178","300271","300386"],
+                           ["300128","300187","300215","300245","300303","300307"]),
+            "2015-06-08": ("2015-07-01", ["300009","300045","300065","300129","300181","300298","300336"],
+                           ["300032","300156","300166","300324","300367","300408","300433"]),
+        }
+        for notice, (effective, adds, removes) in expected.items():
+            event = events[notice]
+            self.assertEqual(event["effective_date"], effective)
+            self.assertEqual(event["adds_codes"], adds)
+            self.assertEqual(event["removes_codes"], removes)
+            self.assertEqual(event["row_extraction"], "codes_structured_crossreferenced")
+            self.assertEqual(event["adds_count"], len(adds))
+            self.assertEqual(event["removes_count"], len(removes))
+        expansion = audit["event_register_expansion"]
+        self.assertEqual(expansion["newly_structured_event_count"], 11)
+        self.assertEqual(expansion["newly_structured_addition_codes"], 70)
+        self.assertEqual(expansion["newly_structured_removal_codes"], 70)
+        self.assertEqual(audit["membership_replay"]["coverage_end_inclusive"], "2012-10-07")
+        self.assertEqual(audit["breadth_observations"], 0)
 
     def test_v170_keeps_membership_coverage_partial_despite_more_events(self):
         audit = build_constituent_membership_audit()
