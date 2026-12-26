@@ -171,9 +171,9 @@ class ConstituentMembershipAuditTests(unittest.TestCase):
             self.assertEqual(event["adds_count"], len(adds))
             self.assertEqual(event["removes_count"], len(removes))
         expansion = audit["event_register_expansion"]
-        self.assertEqual(expansion["newly_structured_event_count"], 13)
-        self.assertEqual(expansion["newly_structured_addition_codes"], 84)
-        self.assertEqual(expansion["newly_structured_removal_codes"], 84)
+        self.assertEqual(expansion["newly_structured_event_count"], 15)
+        self.assertEqual(expansion["newly_structured_addition_codes"], 95)
+        self.assertEqual(expansion["newly_structured_removal_codes"], 95)
         self.assertEqual(audit["membership_replay"]["coverage_end_inclusive"], "2012-10-07")
         self.assertEqual(audit["breadth_observations"], 0)
 
