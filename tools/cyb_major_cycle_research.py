@@ -31,7 +31,7 @@ from cyb_midcycle_reacceleration import midcycle_reacceleration_audit
 from cyb_top_bear_transition import top_bear_transition_audit
 from cyb_top_risk_causal import causal_top_risk_replay
 from cyb_top_auxiliary_factors import causal_auxiliary_top_risk_audit
-from cyb_top_data_quality import volume_and_breadth_data_audit
+from cyb_top_data_quality import volume_data_audit
 
 DEFAULT_CSV = Path("real_data/01_指数数据/cyb_index_daily.csv")
 DEFAULT_OUTPUT = Path("research/cyb_major_cycle_research.json")
@@ -2805,7 +2805,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
     top_bear_transition_audit_result = top_bear_transition_audit(monthly_ema_fan.get("monthly_states", []), label_audit)
     top_risk_causal_replay_result = causal_top_risk_replay(monthly_ema_fan.get("monthly_states", []), label_audit)
     top_auxiliary_factors_result = causal_auxiliary_top_risk_audit(daily_ohlcv or [], label_audit)
-    top_data_quality_audit_result = volume_and_breadth_data_audit(daily_ohlcv or [])
+    top_data_quality_audit_result = volume_data_audit(daily_ohlcv or [])
     trough_coverage = historical_trough_coverage_audit(bottom_formation["weekly_states"], daily_ohlc if daily_ohlc is not None else [(d, close, close, close) for d, close in rows], bear_audit)
     return {
         "model": "创业板完整大周期研究版",
