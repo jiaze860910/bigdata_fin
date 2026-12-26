@@ -2910,6 +2910,95 @@ def bear_single_week_episode_stability_audit(weekly, bear_rule_audit, phases):
     }
 
 
+
+def bear_trigger_forward_performance_audit(weekly, daily_ohlc, episode_audit, horizons=(4, 13, 26)):
+    """测量熊市候选触发后固定周数收益及日线高低点路径；仅作事件研究。"""
+    weekly_index = {d.isoformat(): i for i, (d, _) in enumerate(weekly)}
+    daily = sorted(daily_ohlc or [], key=lambda x: x[0])
+    episodes = episode_audit.get("all_episodes", [])
+
+    def summarize(items):
+        if not items:
+            return {"sample_count": 0, "mean_return_pct": None, "median_return_pct": None,
+                    "positive_return_pct": None, "median_mfe_pct": None, "median_mae_pct": None}
+        returns = sorted(x["forward_return_pct"] for x in items)
+        mfes = sorted(x["max_favorable_excursion_pct"] for x in items)
+        maes = sorted(x["max_adverse_excursion_pct"] for x in items)
+
+        def median(values):
+            n = len(values)
+            return values[n // 2] if n % 2 else (values[n // 2 - 1] + values[n // 2]) / 2
+
+        return {
+            "sample_count": len(items),
+            "mean_return_pct": round(sum(returns) / len(returns), 2),
+            "median_return_pct": round(median(returns), 2),
+            "positive_return_pct": round(sum(x > 0 for x in returns) / len(returns) * 100, 1),
+            "median_mfe_pct": round(median(mfes), 2),
+            "median_mae_pct": round(median(maes), 2)
+        }
+
+    event_rows = []
+    by_horizon = []
+    for horizon in horizons:
+        cohort = []
+        incomplete = 0
+        for episode in episodes:
+            trigger_date = episode["start_date"]
+            i = weekly_index.get(trigger_date)
+            if i is None or i + horizon >= len(weekly):
+                incomplete += 1
+                continue
+            base_close = float(weekly[i][1])
+            end_date, end_close = weekly[i + horizon]
+            path = [x for x in daily if trigger_date < x[0] <= end_date]
+            if path:
+                highs = [float(x[2]) for x in path]
+                lows = [float(x[3]) for x in path]
+            else:
+                fallback = [(d, c, c, c) for d, c in weekly[i + 1:i + horizon + 1]]
+                highs = [x[2] for x in fallback]
+                lows = [x[3] for x in fallback]
+            item = {
+                "trigger_date": trigger_date,
+                "episode_duration_weeks": int(episode["duration_weeks"]),
+                "horizon_weeks": int(horizon),
+                "end_date": end_date.isoformat(),
+                "forward_return_pct": round((float(end_close) / base_close - 1) * 100, 2),
+                "max_favorable_excursion_pct": round((max(highs) / base_close - 1) * 100, 2),
+                "max_adverse_excursion_pct": round((min(lows) / base_close - 1) * 100, 2)
+            }
+            cohort.append(item)
+            event_rows.append(item)
+        single = [x for x in cohort if x["episode_duration_weeks"] == 1]
+        multi = [x for x in cohort if x["episode_duration_weeks"] > 1]
+        by_horizon.append({
+            "horizon_weeks": int(horizon),
+            "mature_sample_count": len(cohort),
+            "incomplete_sample_count": incomplete,
+            "all": summarize(cohort),
+            "single_week_episode": summarize(single),
+            "multi_week_episode": summarize(multi)
+        })
+    return {
+        "method": "触发周收盘价为基准；未来4/13/26个完整周的周收盘收益；MFE/MAE使用触发后至目标周的日线最高/最低价。",
+        "horizons": by_horizon,
+        "event_rows": event_rows,
+        "episodes_are_not_independent": True,
+        "overlapping_windows_possible": True,
+        "causal_trigger_dates": True,
+        "retrospective_labels_used_for_signal_generation": False,
+        "research_only": True,
+        "limitations": [
+            "这是触发事件后的条件路径统计，不是交易策略回测；未计入交易成本、滑点或仓位。",
+            "同一熊市阶段可能出现多个触发段，事件样本并非独立，不能将正收益比例解释为概率。",
+            "MFE/MAE是触发后窗口内极值，不代表实际可成交收益或止损结果。",
+            "末端事件尚未走完目标窗口时列为未成熟样本，不纳入对应统计。",
+            "历史阶段标签不参与触发日期生成；不改变策略A、正式六阶段、仓位阈值或cron。"
+        ]
+    }
+
+
 def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=None, daily_ohlcv=None):
     weekly = weekly_bars(rows)
     research = {}
@@ -2956,6 +3045,8 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         weekly, rolling_full_cycle, bear_risk_rule_comparison, full_cycle_state_machine)
     bear_single_week_episode_stability = bear_single_week_episode_stability_audit(
         weekly, bear_risk_rule_comparison, rolling_full_cycle.get("phases", []))
+    bear_trigger_forward_performance = bear_trigger_forward_performance_audit(
+        weekly, daily_ohlc or [], bear_single_week_episode_stability)
     lifecycle_audit = full_cycle_lifecycle_audit(
         full_cycle_state_machine, full_cycle_phase_signals, label_audit,
         bear_audit, as_of_date=rows[-1][0].isoformat())
@@ -3045,6 +3136,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         "full_cycle_state_machine_audit": full_cycle_state_machine,
         "direction_locked_confirmation_ablation_audit": direction_locked_confirmation_ablation,
         "bear_single_week_episode_stability_audit": bear_single_week_episode_stability,
+        "bear_trigger_forward_performance_audit": bear_trigger_forward_performance,
         "full_cycle_lifecycle_audit": lifecycle_audit,
         "monthly_ema_fan_audit": monthly_ema_fan,
         "monthly_fan_weekly_gate_audit": monthly_fan_gate,
