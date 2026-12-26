@@ -316,6 +316,9 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <h3 style="font-size:14px;margin:14px 0 8px">触发周结构特征与未来收益｜描述性相关</h3>
 <div id="bearFeatureAssociation" class="muted">触发特征相关性加载中…</div>
 <div class="advice-note" id="bearFeatureMethod">相关性研究口径加载中…</div>
+<h3 style="font-size:14px;margin:14px 0 8px">跨历史熊市周期验证｜留一周期检验</h3>
+<div id="bearCrossCycleValidation" class="muted">跨周期验证加载中…</div>
+<div class="advice-note" id="bearCrossCycleMethod">跨周期验证口径加载中…</div>
 <div class="advice-note" id="dirLockMethod">研究方法与限制加载中…</div>
 <section class="card section" id="trendEvidencePanel">
 <h2>趋势证据合并视图｜长期结构 · 中期成熟度 · 短期动量</h2>
@@ -843,6 +846,21 @@ fetch('data/major_cycle_research.json').then(r=>{if(!r.ok)throw new Error('研�
  const fae=document.getElementById('bearFeatureAssociation');
  if(fae)fae.innerHTML=(fa.correlations||[]).map(x=>'<div class="kv"><span><b>'+esc(x.horizon_weeks)+'周｜'+esc(x.feature_label)+'</b><br><span class="muted">样本 '+esc(x.sample_count)+'</span></span><b>'+(x.spearman_rho==null?'样本不足':'ρ = '+esc(x.spearman_rho))+'</b></div>').join('')||'暂无可用相关性结果';
  put('bearFeatureMethod','口径：'+(fa.method||'—')+' '+(fa.limitations||[]).join(' '));
+ const cv=report.bear_trigger_cross_cycle_validation_audit||{};
+ const cve=document.getElementById('bearCrossCycleValidation');
+ const pct=v=>v==null?'样本不足':(v>0?'+':'')+v;
+ if(cve)cve.innerHTML=(cv.horizons||[]).map(h=>{
+  const rows=(h.cycle_summaries||[]).map(c=>{
+   const z=c.feature_correlations?.ma40_4w_change_pct||{};
+   return '<div class="kv"><span><b>'+esc(c.cycle_start)+' → '+esc(c.cycle_end||'进行中')+'</b><br><span class="muted">成熟事件 '+esc(c.mature_event_count)+'</span></span><b>'+(z.spearman_rho==null?'未成熟':'ρ '+esc(pct(z.spearman_rho)))+'</b></div>';
+  }).join('');
+  const folds=(h.leave_one_cycle_out_folds||[]).map(f=>
+   '<div class="kv"><span>留出 '+esc(f.held_out_cycle_start)+'｜训练 '+esc(f.training_sample_count)+' 个事件</span><b>'+(f.negative_direction_reproduced?'方向复现':'方向未复现')+'<br><span class="muted">训练 '+esc(pct(f.training_ma40_spearman_rho))+' / 留出 '+esc(pct(f.held_out_ma40_spearman_rho))+'</span></b></div>'
+  ).join('');
+  return '<div style="margin:10px 0"><b>未来 '+esc(h.horizon_weeks)+' 周</b>'+rows+'<div class="muted" style="margin:6px 0">留一周期结果</div>'+folds+'</div>';
+ }).join('')||'暂无可用跨周期样本';
+ put('bearCrossCycleMethod','口径：'+(cv.method||'—')+' '+(cv.limitations||[]).join(' '));
+
 
 
 
