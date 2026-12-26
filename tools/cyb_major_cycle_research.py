@@ -17,7 +17,7 @@ from cyb_bottom_formation import bottom_formation_experiment, second_retest_stru
 from cyb_bottom_reversal import bottom_reversal_state_machine_audit
 from cyb_dual_path_cycle import dual_path_cycle_audit, causal_dual_path_replay, confirmation_quality_audit
 from cyb_lifecycle_audit import full_cycle_lifecycle_audit
-from cyb_monthly_ema_fan import monthly_ema_fan_audit, monthly_fan_weekly_gate_audit, monthly_fan_combined_structure_audit, monthly_fan_walk_forward_audit, monthly_fan_three_path_audit
+from cyb_monthly_ema_fan import monthly_ema_fan_audit, monthly_fan_weekly_gate_audit, monthly_fan_walk_forward_audit, monthly_fan_three_path_audit
 from cyb_event_level_audit import event_level_recovery_audit, bottom_candidate_precondition_audit, bottom_candidate_lifecycle_audit, bottom_candidate_exit_classification_audit, bottom_candidate_exit_robustness_audit
 from cyb_weekly_monthly_cross_layer import weekly_monthly_cross_layer_audit
 from cyb_cross_layer_oos import chronological_cross_layer_validation
@@ -2753,8 +2753,6 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         rows, label_audit, as_of_date=rows[-1][0].isoformat())
     monthly_fan_gate = monthly_fan_weekly_gate_audit(
         rows, lifecycle_audit, label_audit)
-    monthly_fan_combined = monthly_fan_combined_structure_audit(
-        monthly_fan_gate.get("signal_records", []))
     monthly_fan_walk_forward = monthly_fan_walk_forward_audit(
         monthly_fan_gate.get("signal_records", []), monthly_ema_fan.get("monthly_states", []))
     monthly_fan_three_path = monthly_fan_three_path_audit(
@@ -2838,7 +2836,6 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         "full_cycle_lifecycle_audit": lifecycle_audit,
         "monthly_ema_fan_audit": monthly_ema_fan,
         "monthly_fan_weekly_gate_audit": monthly_fan_gate,
-        "monthly_fan_combined_structure_audit": monthly_fan_combined,
         "monthly_fan_walk_forward_audit": monthly_fan_walk_forward,
         "monthly_fan_three_path_audit": monthly_fan_three_path,
         "event_level_recovery_audit": event_level_recovery,
