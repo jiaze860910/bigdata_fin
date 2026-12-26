@@ -1,4 +1,4 @@
-name: 创业板周期检查与V1.6.3顶部数据质量研究验收
+name: 创业板周期检查与V1.6.4顶部数据质量研究验收
 on:
   push:
     paths:
@@ -11,6 +11,8 @@ on:
       - 'tools/cyb_top_bear_transition.py'
       - 'tools/cyb_top_auxiliary_factors.py'
       - 'tools/cyb_top_data_quality.py'
+      - 'tools/update_cyb_data.py'
+      - 'tests/test_update_cyb_data.py'
       - 'tests/test_cyb_top_data_quality.py'
       - 'tests/test_cyb_top_auxiliary_factors.py'
       - 'tests/test_cyb_top_bear_transition.py'
