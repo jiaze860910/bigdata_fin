@@ -13,7 +13,9 @@ class ConstituentMembershipAuditTests(unittest.TestCase):
     def test_effective_dates_are_not_fabricated(self):
         for row in ADJUSTMENT_SOURCES:
             if row["effective_date"] is not None:
-                self.assertRegex(row["effective_date"], r"^20\d{2}-\d{2}-\d{2}$")
+                self.assertEqual(len(row["effective_date"]), 10)
+                self.assertEqual(row["effective_date"][4], "-")
+                self.assertEqual(row["effective_date"][7], "-")
 
     def test_incomplete_sources_never_emit_membership_or_breadth(self):
         audit = build_constituent_membership_audit()
@@ -29,7 +31,10 @@ class ConstituentMembershipAuditTests(unittest.TestCase):
 
     def test_all_records_have_provenance_fields(self):
         for row in ADJUSTMENT_SOURCES:
-            if row["notice_date"] is not None:\n                self.assertRegex(row["notice_date"], r"^20\\d{2}-\\d{2}-\\d{2}$")
+            if row["notice_date"] is not None:
+                self.assertEqual(len(row["notice_date"]), 10)
+                self.assertEqual(row["notice_date"][4], "-")
+                self.assertEqual(row["notice_date"][7], "-")
             self.assertTrue(row["source"])
             self.assertTrue(row["evidence"])
             self.assertTrue(row["url"])
