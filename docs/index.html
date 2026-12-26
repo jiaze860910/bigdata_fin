@@ -313,6 +313,9 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <h3 style="font-size:14px;margin:14px 0 8px">触发后走势｜事件研究（非策略回测）</h3>
 <div id="bearForwardPerformance" class="muted">触发后走势统计加载中…</div>
 <div class="advice-note" id="bearForwardMethod">事件研究口径加载中…</div>
+<h3 style="font-size:14px;margin:14px 0 8px">触发周结构特征与未来收益｜描述性相关</h3>
+<div id="bearFeatureAssociation" class="muted">触发特征相关性加载中…</div>
+<div class="advice-note" id="bearFeatureMethod">相关性研究口径加载中…</div>
 <div class="advice-note" id="dirLockMethod">研究方法与限制加载中…</div>
 <section class="card section" id="trendEvidencePanel">
 <h2>趋势证据合并视图｜长期结构 · 中期成熟度 · 短期动量</h2>
@@ -836,6 +839,11 @@ fetch('data/major_cycle_research.json').then(r=>{if(!r.ok)throw new Error('研�
   return '<div class="kv"><span><b>未来 '+esc(x.horizon_weeks)+' 周｜样本 '+esc(x.mature_sample_count)+'（未成熟 '+esc(x.incomplete_sample_count)+'）</b><br><span class="muted">中位收益 '+esc(a.median_return_pct)+'%｜正收益事件 '+esc(a.positive_return_pct)+'%</span><br><span class="muted">中位MFE '+esc(a.median_mfe_pct)+'%｜中位MAE '+esc(a.median_mae_pct)+'%</span></span><b>单周 '+esc(s.median_return_pct)+'%<br>多周 '+esc(m.median_return_pct)+'%</b></div>';
  }).join('')||'暂无可用事件研究结果';
  put('bearForwardMethod','口径：'+(fp.method||'—')+' 事件并非独立，重叠窗口可能存在；正收益事件比例不是胜率或概率。'+(fp.limitations||[]).join(' '));
+ const fa=report.bear_trigger_feature_association_audit||{};
+ const fae=document.getElementById('bearFeatureAssociation');
+ if(fae)fae.innerHTML=(fa.correlations||[]).map(x=>'<div class="kv"><span><b>'+esc(x.horizon_weeks)+'周｜'+esc(x.feature_label)+'</b><br><span class="muted">样本 '+esc(x.sample_count)+'</span></span><b>'+(x.spearman_rho==null?'样本不足':'ρ = '+esc(x.spearman_rho))+'</b></div>').join('')||'暂无可用相关性结果';
+ put('bearFeatureMethod','口径：'+(fa.method||'—')+' '+(fa.limitations||[]).join(' '));
+
 
 
 }).catch(e=>['dirLockBaselineCount','dirLockAlternativeCount','dirLockLatest','dirLockTransitions','dirLockPersistence','dirLockMethod'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='方向锁定研究数据暂不可用：'+e.message;}));
