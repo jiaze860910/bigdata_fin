@@ -51,7 +51,7 @@ class MonthlyEmaFanTests(unittest.TestCase):
         )
         self.assertTrue(audit["research_only"])
         self.assertTrue(audit["historical_phase_comparison"][0]["retrospective_label_only"])
-        self.assertEqual(audit["version"], "1.3.3")
+        self.assertEqual(audit["version"], "1.3.4")
 
 
     def test_fan_width_records_sharp_convergence(self):
@@ -256,6 +256,19 @@ class MonthlyEmaFanTests(unittest.TestCase):
             for group in seq["first_positive_slope_by_group"].values():
                 self.assertGreaterEqual(group["positive_slope_streak_at_first"], 0)
 
+
+    def test_ema50_slope_turn_is_included_in_transition_audit(self):
+        rows = []
+        value = 1800.0
+        for month in range(1, 145):
+            value *= 0.975 if month < 61 else 1.035
+            rows.append((date(2014 + (month - 1) // 12, (month - 1) % 12 + 1, 28), value))
+        audit = monthly_ema_fan_audit(rows, {"cycles": []}, "2026-12-28")
+        events = audit["lifecycle_audit"]["transition_events"]
+        self.assertTrue(any("ema50_slope_up" in x["events"] for x in events))
+        for sequence in audit["lifecycle_audit"]["compression_transition_sequences"]:
+            self.assertIn("already_positive_at_compression_start",
+                          sequence["first_positive_slope_by_group"]["long"])
 
     def test_persistence_combinations_are_causal_and_keep_pending_horizons(self):
         rows = []
