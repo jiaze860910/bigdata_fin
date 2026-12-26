@@ -38,11 +38,18 @@ class AuxiliaryTopRiskTests(unittest.TestCase):
         self.assertTrue(event["pre_peak_features"]["signals"]["high_volume_down_month"])
 
     def test_controls_and_major_peaks_are_separated(self):
-        rows = [self.daily(2020, m, 28, 100+m, 102+m, 98+m, 100) for m in range(1,8)]
+        rows = []
+        y, m = 2018, 12
+        while (y, m) <= (2021, 3):
+            close = 100 + m
+            rows.append(self.daily(y, m, 28, close, close+2, close-2, 100))
+            m += 1
+            if m == 13:
+                y, m = y + 1, 1
         labels = {"cycles": [
-            {"cycle_type":"major_bull_candidate","start_trough_date":"2012-11-30","peak_date":"2020-07-15"},
-            {"cycle_type":"unresolved","start_trough_date":"2019-01-04","peak_date":"2020-06-15"},
-            {"cycle_type":"unresolved","start_trough_date":"2019-06-06","peak_date":"2020-05-15"}]}
+            {"cycle_type":"major_bull_candidate","start_trough_date":"2012-11-30","peak_date":"2015-06-12"},
+            {"cycle_type":"unresolved","start_trough_date":"2019-01-04","peak_date":"2019-04-04"},
+            {"cycle_type":"unresolved","start_trough_date":"2019-06-06","peak_date":"2021-02-10"}]}
         out = causal_auxiliary_top_risk_audit(rows, labels)
         self.assertEqual(out["group_comparison"]["major_bull_peak_candidate"]["events"], 1)
         self.assertEqual(out["group_comparison"]["internal_peak_control"]["events"], 2)
