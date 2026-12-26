@@ -1419,3 +1419,51 @@ class BottomReversalStateMachineTests(unittest.TestCase):
         result = bottom_reversal_state_machine_audit(rows, max_reversal_watch_weeks=8)
         self.assertEqual(result["weekly_states"][-1]["state"], "bear_trend")
         self.assertEqual(result["events"][0]["status"], "failed_reversal_timeout")
+
+
+class DirectionLockedConfirmationAblationTests(unittest.TestCase):
+    def test_direction_changes_only_on_opposite_confirmations(self):
+        from cyb_major_cycle_research import direction_locked_confirmation_ablation_audit
+        dates = [date(2020, 1, 3) + timedelta(days=7*i) for i in range(7)]
+        weekly = [(d, 100.0 + i) for i, d in enumerate(dates)]
+        bull = [True, True, False, False, True, False, False]
+        bear = [False, False, True, True, False, True, True]
+        rolling = {
+            "weekly_states": [{"date": d.isoformat(), "bull_confirmed": bull[i]} for i, d in enumerate(dates)],
+            "phases": [{"type": "major_bull", "start": dates[0].isoformat(),
+                        "end": dates[-1].isoformat()}],
+            "as_of_date": dates[-1].isoformat()
+        }
+        bear_audit = {"weekly_states": [
+            {"date": d.isoformat(), "low_break_plus_strict": bear[i]} for i, d in enumerate(dates)
+        ]}
+        baseline = {"transitions": []}
+        result = direction_locked_confirmation_ablation_audit(weekly, rolling, bear_audit, baseline)
+        self.assertEqual([x["date"] for x in result["transitions"]], [
+            dates[0].isoformat(), dates[2].isoformat(), dates[4].isoformat(), dates[6].isoformat()
+        ])
+        self.assertEqual([x["to"] for x in result["transitions"]], ["bull", "bear", "bull", "bear"])
+        self.assertEqual(len(result["conflicting_signal_weeks"]), 1)
+        self.assertEqual(result["latest_direction"], "bear")
+        self.assertTrue(result["causal_signal_generation"])
+        self.assertFalse(result["retrospective_labels_used_for_signal_generation"])
+
+    def test_historical_phase_labels_do_not_change_generated_transitions(self):
+        from cyb_major_cycle_research import direction_locked_confirmation_ablation_audit
+        dates = [date(2020, 1, 3) + timedelta(days=7*i) for i in range(4)]
+        weekly = [(d, 100.0) for d in dates]
+        rolling = {"weekly_states": [
+            {"date": dates[0].isoformat(), "bull_confirmed": True},
+            {"date": dates[1].isoformat(), "bull_confirmed": False},
+            {"date": dates[2].isoformat(), "bull_confirmed": False},
+            {"date": dates[3].isoformat(), "bull_confirmed": False}
+        ], "phases": [], "as_of_date": dates[-1].isoformat()}
+        bear_audit = {"weekly_states": [
+            {"date": d.isoformat(), "low_break_plus_strict": False} for d in dates
+        ]}
+        baseline = {"transitions": []}
+        first = direction_locked_confirmation_ablation_audit(weekly, rolling, bear_audit, baseline)
+        rolling["phases"] = [{"type": "bear_market", "start": dates[0].isoformat(),
+                              "end": dates[-1].isoformat()}]
+        second = direction_locked_confirmation_ablation_audit(weekly, rolling, bear_audit, baseline)
+        self.assertEqual(first["transitions"], second["transitions"])
