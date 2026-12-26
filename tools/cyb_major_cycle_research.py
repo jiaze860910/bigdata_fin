@@ -15,7 +15,6 @@ from pathlib import Path
 from statistics import mean, median
 from cyb_bottom_formation import bottom_formation_experiment, second_retest_structure_audit, regime_context_audit, stage_transition_sequence_audit, stage_transition_robustness_audit
 from cyb_bottom_reversal import bottom_reversal_state_machine_audit
-from cyb_bottom_pathways import bottom_pathway_comparison_audit
 from cyb_dual_path_cycle import dual_path_cycle_audit, causal_dual_path_replay, confirmation_quality_audit
 from cyb_lifecycle_audit import full_cycle_lifecycle_audit
 from cyb_monthly_ema_fan import monthly_ema_fan_audit, monthly_fan_weekly_gate_audit, monthly_fan_combined_structure_audit, monthly_fan_walk_forward_audit, monthly_fan_three_path_audit
@@ -2780,9 +2779,6 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         bottom_formation["weekly_states"], regime_context["weekly_regime_states"],
         rebound_pct=0.08, pullback_pct=0.05, anchor_tolerance_pct=0.02,
         min_rebound_weeks=3, max_retest_weeks=26, candidate_grace_weeks=3)
-    bottom_pathways = bottom_pathway_comparison_audit(
-        bottom_formation["weekly_states"], regime_context["weekly_regime_states"],
-        state_machine_events=bottom_reversal_state_machine["events"])
     causal_dual_path = causal_dual_path_replay(
         bottom_formation["weekly_states"], bottom_reversal_state_machine)
     confirmation_quality = confirmation_quality_audit(
@@ -2851,7 +2847,6 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         "bottom_candidate_exit_classification_audit": bottom_candidate_exit_classification,
         "bottom_candidate_exit_robustness_audit": bottom_candidate_exit_robustness,
         "bottom_reversal_state_machine_audit": bottom_reversal_state_machine,
-        "bottom_pathway_comparison_audit": bottom_pathways,
         "dual_path_cycle_audit": dual_path_cycle,
         "causal_dual_path_replay": causal_dual_path,
         "confirmation_quality_audit": confirmation_quality,
