@@ -56,7 +56,7 @@ class WeeklyMonthlyCrossLayerTests(unittest.TestCase):
     def test_cohort_outcomes_are_deduplicated_and_split_by_asof_monthly_path(self):
         weekly=self.make_weekly(70)
         months=[
-          {"date":"2020-01-31","paths":{"v_shape_recovery":{"status":"candidate"},
+          {"date":"2020-01-01","paths":{"v_shape_recovery":{"status":"candidate"},
            "slow_base_formation":{"status":"inactive"},"bull_continuation":{"status":"inactive"}}},
           {"date":"2020-02-28","paths":{"v_shape_recovery":{"status":"inactive"},
            "slow_base_formation":{"status":"inactive"},"bull_continuation":{"status":"watch"}}}
