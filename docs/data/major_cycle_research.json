@@ -179293,8 +179293,8 @@
     "feature_definitions": {
       "price_momentum_negative": "1个月和3个月收益均为负",
       "price_momentum_decelerating": "1个月收益较前一个月下降至少5个百分点",
-      "high_volume_down_month": "月收益为负且成交量达到此前6个月中位数1.5倍",
-      "volume_dryup_after_decline": "3个月收益为负且成交量低于此前6个月中位数70%",
+      "high_volume_down_month": "月收益为负且成交量达到此前6个月中位数1.5倍；成交量口径断点隔离期标记为不可用",
+      "volume_dryup_after_decline": "3个月收益为负且成交量低于此前6个月中位数70%；成交量口径断点隔离期标记为不可用",
       "monthly_range_expansion": "月度高低振幅达到此前12个月中位数1.5倍",
       "short_term_range_volatility_expansion": "最近3个月平均月振幅达到此前12个月平均值1.5倍"
     },
@@ -179312,6 +179312,7 @@
           "previous_return_1m_pct": 22.38,
           "momentum_deceleration_pp": 1.58,
           "volume_vs_prior_6m_median": 1.96,
+          "volume_quality_status": "comparable",
           "monthly_range_pct": 26.07,
           "prior_12m_range_median_pct": 11.5,
           "range_vs_prior_12m_median": 2.27,
@@ -179384,6 +179385,7 @@
           "previous_return_1m_pct": 25.06,
           "momentum_deceleration_pp": -14.78,
           "volume_vs_prior_6m_median": 2.42,
+          "volume_quality_status": "comparable",
           "monthly_range_pct": 15.16,
           "prior_12m_range_median_pct": 10.67,
           "range_vs_prior_12m_median": 1.42,
@@ -179456,6 +179458,7 @@
           "previous_return_1m_pct": 12.7,
           "momentum_deceleration_pp": -7.22,
           "volume_vs_prior_6m_median": 0.76,
+          "volume_quality_status": "comparable",
           "monthly_range_pct": 14.83,
           "prior_12m_range_median_pct": 11.56,
           "range_vs_prior_12m_median": 1.28,
@@ -179528,6 +179531,7 @@
           "previous_return_1m_pct": 5.08,
           "momentum_deceleration_pp": -6.14,
           "volume_vs_prior_6m_median": 1.8,
+          "volume_quality_status": "comparable",
           "monthly_range_pct": 12.15,
           "prior_12m_range_median_pct": 12.55,
           "range_vs_prior_12m_median": 0.97,
@@ -179599,7 +179603,8 @@
           "return_6m_pct": 32.28,
           "previous_return_1m_pct": 15.45,
           "momentum_deceleration_pp": -5.64,
-          "volume_vs_prior_6m_median": 0.01,
+          "volume_vs_prior_6m_median": null,
+          "volume_quality_status": "scale_break_quarantine",
           "monthly_range_pct": 10.75,
           "prior_12m_range_median_pct": 10.64,
           "range_vs_prior_12m_median": 1.01,
@@ -179609,8 +179614,8 @@
           "signals": {
             "price_momentum_negative": false,
             "price_momentum_decelerating": true,
-            "high_volume_down_month": false,
-            "volume_dryup_after_decline": false,
+            "high_volume_down_month": null,
+            "volume_dryup_after_decline": null,
             "monthly_range_expansion": false,
             "short_term_range_volatility_expansion": false
           }
@@ -179667,36 +179672,42 @@
         "feature_summary": {
           "price_momentum_negative": {
             "snapshot_hits": 0,
+            "available_events": 3,
             "within_3m": 1,
             "within_6m": 3,
             "within_12m": 3
           },
           "price_momentum_decelerating": {
             "snapshot_hits": 2,
+            "available_events": 3,
             "within_3m": 2,
             "within_6m": 3,
             "within_12m": 3
           },
           "high_volume_down_month": {
             "snapshot_hits": 1,
+            "available_events": 2,
             "within_3m": 1,
             "within_6m": 1,
             "within_12m": 1
           },
           "volume_dryup_after_decline": {
             "snapshot_hits": 0,
+            "available_events": 2,
             "within_3m": 0,
             "within_6m": 0,
             "within_12m": 0
           },
           "monthly_range_expansion": {
             "snapshot_hits": 1,
+            "available_events": 3,
             "within_3m": 2,
             "within_6m": 3,
             "within_12m": 3
           },
           "short_term_range_volatility_expansion": {
             "snapshot_hits": 1,
+            "available_events": 3,
             "within_3m": 1,
             "within_6m": 1,
             "within_12m": 1
@@ -179708,36 +179719,42 @@
         "feature_summary": {
           "price_momentum_negative": {
             "snapshot_hits": 0,
+            "available_events": 2,
             "within_3m": 2,
             "within_6m": 2,
             "within_12m": 2
           },
           "price_momentum_decelerating": {
             "snapshot_hits": 2,
+            "available_events": 2,
             "within_3m": 2,
             "within_6m": 2,
             "within_12m": 2
           },
           "high_volume_down_month": {
             "snapshot_hits": 0,
+            "available_events": 2,
             "within_3m": 0,
             "within_6m": 1,
             "within_12m": 1
           },
           "volume_dryup_after_decline": {
             "snapshot_hits": 0,
+            "available_events": 2,
             "within_3m": 0,
             "within_6m": 0,
             "within_12m": 0
           },
           "monthly_range_expansion": {
             "snapshot_hits": 0,
+            "available_events": 2,
             "within_3m": 1,
             "within_6m": 1,
             "within_12m": 2
           },
           "short_term_range_volatility_expansion": {
             "snapshot_hits": 0,
+            "available_events": 2,
             "within_3m": 0,
             "within_6m": 0,
             "within_12m": 1
@@ -179746,7 +179763,7 @@
       }
     },
     "limitations": [
-      "成交量是指数成分股合计成交量口径，不能等同于资金净流入或主动卖压。",
+      "成交量是指数成分股合计成交量口径，不能等同于资金净流入或主动卖压。检测到滚动20日成交量中位数发生至少10倍跳变时，隔离该断点及其后6个完整月，避免把数据口径变化误当成量能萎缩。",
       "振幅采用月度最高价至最低价，不等同于日收益率波动率。",
       "指数数据没有市场宽度字段，本轮不能验证市场宽度。",
       "阈值为预先透明的探索性门槛，未经过独立样本外验证。",
