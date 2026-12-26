@@ -1443,6 +1443,34 @@ class BearSingleWeekEpisodeStabilityTests(unittest.TestCase):
 
 
 
+class BearTriggerFeatureAssociationTests(unittest.TestCase):
+    def test_spearman_association_uses_trigger_features_and_forward_returns(self):
+        from cyb_major_cycle_research import bear_trigger_feature_association_audit
+        episodes = {"all_episodes": [
+            {"start_date": "2020-01-03", "first_trigger": {"low_break_pct": -1.0, "ma20_4w_change_pct": -1.0, "ma40_4w_change_pct": -2.0}},
+            {"start_date": "2020-01-10", "first_trigger": {"low_break_pct": -2.0, "ma20_4w_change_pct": -2.0, "ma40_4w_change_pct": -3.0}},
+            {"start_date": "2020-01-17", "first_trigger": {"low_break_pct": -3.0, "ma20_4w_change_pct": -3.0, "ma40_4w_change_pct": -4.0}}
+        ]}
+        forward = {"event_rows": [
+            {"trigger_date": "2020-01-03", "horizon_weeks": 13, "episode_duration_weeks": 1, "forward_return_pct": 10.0},
+            {"trigger_date": "2020-01-10", "horizon_weeks": 13, "episode_duration_weeks": 1, "forward_return_pct": 0.0},
+            {"trigger_date": "2020-01-17", "horizon_weeks": 13, "episode_duration_weeks": 2, "forward_return_pct": -10.0}
+        ]}
+        result = bear_trigger_feature_association_audit(episodes, forward, horizons=(13,))
+        self.assertEqual(len(result["correlations"]), 3)
+        self.assertTrue(all(x["spearman_rho"] == 1.0 for x in result["correlations"]))
+        self.assertTrue(result["no_threshold_optimization"])
+        self.assertTrue(result["causal_features_only"])
+
+    def test_insufficient_sample_has_no_correlation(self):
+        from cyb_major_cycle_research import bear_trigger_feature_association_audit
+        episodes = {"all_episodes": [{"start_date": "2020-01-03", "first_trigger": {"low_break_pct": -1.0, "ma20_4w_change_pct": -1.0, "ma40_4w_change_pct": -2.0}}]}
+        forward = {"event_rows": [{"trigger_date": "2020-01-03", "horizon_weeks": 13, "episode_duration_weeks": 1, "forward_return_pct": 10.0}]}
+        result = bear_trigger_feature_association_audit(episodes, forward, horizons=(13,))
+        self.assertTrue(all(x["spearman_rho"] is None for x in result["correlations"]))
+
+
+
 class BearTriggerForwardPerformanceTests(unittest.TestCase):
     def test_forward_returns_and_excursions_use_only_post_trigger_path(self):
         from cyb_major_cycle_research import bear_trigger_forward_performance_audit
