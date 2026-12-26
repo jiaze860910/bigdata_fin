@@ -37,7 +37,7 @@ def monthly_ohlcv(daily_rows):
     for i, bar in enumerate(bars):
         if bar["volume_scale_break"]:
             last_break = i
-        bar["volume_comparable"] = last_break is None or (i-last_break) >= 6
+        bar["volume_comparable"] = last_break is None or (i-last_break) >= 7
         bar["volume_quality_status"] = (
             "scale_break_quarantine" if not bar["volume_comparable"] else
             "comparable_after_break" if last_break is not None else "comparable")
