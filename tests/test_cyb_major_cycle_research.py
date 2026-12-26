@@ -1444,6 +1444,12 @@ class DirectionLockedConfirmationAblationTests(unittest.TestCase):
         ])
         self.assertEqual([x["to"] for x in result["transitions"]], ["bull", "bear", "bull", "bear"])
         self.assertEqual(len(result["conflicting_signal_weeks"]), 1)
+        sensitivity = result["bear_persistence_sensitivity"]
+        self.assertEqual([x["bear_condition_consecutive_weeks"] for x in sensitivity], [1, 2, 3])
+        self.assertEqual([x["latest_direction"] for x in sensitivity], ["bear", "bear", "bull"])
+        self.assertEqual(sensitivity[0]["transitions"][-1]["date"], dates[6].isoformat())
+        self.assertEqual(sensitivity[1]["transitions"][-1]["date"], dates[6].isoformat())
+        self.assertEqual(sensitivity[2]["direction_change_count"], 1)
         self.assertEqual(result["latest_direction"], "bear")
         self.assertTrue(result["causal_signal_generation"])
         self.assertFalse(result["retrospective_labels_used_for_signal_generation"])
