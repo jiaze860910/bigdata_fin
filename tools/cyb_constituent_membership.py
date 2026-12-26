@@ -142,23 +142,122 @@ STRUCTURED_CODE_LISTS = {
     }
 }
 
-# The 2010-06-01 baseline contained 78 names. The complete 78-code roster
-# has not yet been acquired and cross-checked; do not infer it from survivors.
+# Reconstructed launch roster: the 78 shares already in the SZSE Composite
+# on 2010-06-01. Code 300060's IPO approval was revoked before listing.
+INITIAL_CODES = (
+    [f"300{i:03d}" for i in range(1, 60)]
+    + [f"300{i:03d}" for i in range(61, 80)]
+)
 INITIAL_COMPOSITION = {
     "effective_date": "2010-06-01",
     "constituent_count": 78,
-    "codes_extracted": 0,
-    "source": "SZSE original index methodology / investor education archive",
+    "codes_extracted": len(INITIAL_CODES),
+    "codes": INITIAL_CODES,
+    "roster_status": "reconstructed_crosschecked_not_original_exchange_attachment",
+    "source": "SZSE/CNI index methodology and SZSE 2010 Fact Book listing register",
     "url": "https://www.szse.cn/disclosure/notice/general/t20100531_500454.html",
-    "secondary_url": "https://investor.szse.cn/institute/bookshelf/assembly/P020180615712859378325.pdf",
-    "note": "All eligible ChiNext shares included in SZSE Composite on launch date; 78 stocks. Full security-code roster still needs a point-in-time archival source."
+    "methodology_detail_url": "https://download.hlzq.com/upload/20120326/201203261332730811811.pdf",
+    "listing_register_url": "https://docs.static.szse.cn/www/market/periodical/year/W020250610540370958293.pdf",
+    "cancelled_ipo_url": "https://www.csrc.gov.cn/csrc/c105890/c1015093/content.shtml",
+    "note": "78-code roster reconstructed as 300001-300059 plus 300061-300079. 300060 (Suzhou Goldengreen) had its IPO approval revoked before listing. 300081-300088 had listed shortly before launch but had not yet reached the 11th trading day for inclusion in the SZSE Composite; they are therefore recorded as post-launch automatic additions, not launch constituents."
 }
+
+# Automatic additions before the 100-stock cap. Dates are the 11th A-share
+# trading day counting the listing day as day 1; the 2010-08-20 cohort closes
+# the count at 100. Listing dates are supported by the SZSE Fact Book,
+# issuer listing notices, or the SZSE 2010 chronology.
+AUTO_INCLUSION_GROUPS = [
+    {"listing_date":"2010-05-20","effective_date":"2010-06-03","codes":["300081","300082","300083","300084"],"count_after_inclusion":82,"source_url":"https://docs.static.szse.cn/www/market/periodical/year/W020250610540370958293.pdf"},
+    {"listing_date":"2010-05-26","effective_date":"2010-06-09","codes":["300085","300086","300087","300088"],"count_after_inclusion":86,"source_url":"https://docs.static.szse.cn/www/market/periodical/year/W020250610540370958293.pdf"},
+    {"listing_date":"2010-06-25","effective_date":"2010-07-09","codes":["300080","300089","300090","300091"],"count_after_inclusion":90,"source_url":"https://docs.static.szse.cn/www/market/periodical/year/W020250610540370958293.pdf"},
+    {"listing_date":"2010-07-08","effective_date":"2010-07-22","codes":["300092","300093","300094"],"count_after_inclusion":93,"source_url":"https://docs.static.szse.cn/www/market/periodical/year/W020250610540370958293.pdf"},
+    {"listing_date":"2010-07-28","effective_date":"2010-08-11","codes":["300095","300096","300097","300098"],"count_after_inclusion":97,"source_url":"https://static.cninfo.com.cn/finalpage/2010-07-27/58220955.PDF"},
+    {"listing_date":"2010-08-06","effective_date":"2010-08-20","codes":["300099","300100","300101"],"count_after_inclusion":100,"source_url":"https://www.szse.cn/aboutus/sse/events/t20110119_497844.html"}
+]
+
+AUTO_ADDITION_NAMES = {
+    "300080":"新大新材","300081":"恒信移动","300082":"奥克股份","300083":"劲胜股份",
+    "300084":"海默科技","300085":"银之杰","300086":"康芝药业","300087":"荃银高科",
+    "300088":"长信科技","300089":"长城集团","300090":"盛运股份","300091":"金通灵",
+    "300092":"科新机电","300093":"金刚玻璃","300094":"国联水产","300095":"华伍股份",
+    "300096":"易联众","300097":"智云股份","300098":"高新兴","300099":"尤洛卡",
+    "300100":"双林股份","300101":"国腾电子"
+}
+AUTO_ADDITIONS = [
+    {
+        "code": code,
+        "name": AUTO_ADDITION_NAMES[code],
+        "listing_date": group["listing_date"],
+        "effective_date": group["effective_date"],
+        "trading_day_number": 11,
+        "source_url": group["source_url"]
+    }
+    for group in AUTO_INCLUSION_GROUPS
+    for code in group["codes"]
+]
 
 CURRENT_CONSTITUENT_SOURCE = {
     "source": "Sina current constituent list with inclusion dates",
     "url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vII_NewestComponent/indexid/399006.phtml",
     "limitation": "Survivors only; inclusion dates do not supply historical exit dates or delisted constituents."
 }
+
+
+def _build_partial_membership_intervals(events):
+    """Replay the fully structured launch and quarterly events through 2012-10-07."""
+    active = set(INITIAL_CODES)
+    starts = {code: "2010-06-01" for code in INITIAL_CODES}
+    for item in sorted(AUTO_ADDITIONS, key=lambda x: (x["effective_date"], x["code"])):
+        code = item["code"]
+        if code in active:
+            raise ValueError(f"automatic addition already active: {code}")
+        active.add(code)
+        starts[code] = item["effective_date"]
+    if len(active) != 100:
+        raise ValueError(f"launch-to-cap reconciliation failed: {len(active)}")
+
+    intervals = []
+    replayed = []
+    coverage_end_exclusive = "2012-10-08"
+    replay_end = "2012-07-02"
+    for event in sorted(events, key=lambda x: (x["effective_date"] or "9999-99-99", x["notice_date"])):
+        effective = event["effective_date"]
+        if not effective or effective > replay_end:
+            continue
+        code_list = STRUCTURED_CODE_LISTS.get(event["notice_date"])
+        if not code_list:
+            raise ValueError(f"missing structured code list for {event['notice_date']}")
+        for code in code_list["removes"]:
+            if code not in active:
+                raise ValueError(f"removal not active at {effective}: {code}")
+            intervals.append({
+                "code": code,
+                "start_date": starts.pop(code),
+                "end_date_exclusive": effective
+            })
+            active.remove(code)
+        for code in code_list["adds"]:
+            if code in active:
+                raise ValueError(f"addition already active at {effective}: {code}")
+            active.add(code)
+            starts[code] = effective
+        if len(active) != 100:
+            raise ValueError(f"100-stock cap broken after {effective}: {len(active)}")
+        replayed.append({
+            "notice_date": event["notice_date"],
+            "effective_date": effective,
+            "adds_count": len(code_list["adds"]),
+            "removes_count": len(code_list["removes"]),
+            "active_count_after": len(active)
+        })
+
+    for code in sorted(active):
+        intervals.append({
+            "code": code,
+            "start_date": starts[code],
+            "end_date_exclusive": coverage_end_exclusive
+        })
+    return intervals, replayed
 
 
 def build_constituent_membership_audit():
@@ -173,11 +272,36 @@ def build_constituent_membership_audit():
             event["removes_count"] = len(code_list["removes"])
     dated_events = [x for x in events if x["effective_date"]]
     structured_events = [x for x in events if x.get("adds_codes") and x.get("removes_codes")]
+    intervals, replayed = _build_partial_membership_intervals(events)
     return {
-        "version": "1.6.8",
-        "status": "early_and_recent_event_deltas_structured_initial_roster_and_full_history_incomplete",
+        "version": "1.6.9",
+        "status": "launch_roster_and_prelock_additions_reconstructed_partial_membership_replayed",
         "index_code": INDEX_CODE,
         "initial_composition": INITIAL_COMPOSITION,
+        "automatic_addition_count": len(AUTO_ADDITIONS),
+        "automatic_additions": AUTO_ADDITIONS,
+        "automatic_inclusion_groups": AUTO_INCLUSION_GROUPS,
+        "launch_to_cap_reconciliation": {
+            "initial_constituents": len(INITIAL_CODES),
+            "automatic_additions": len(AUTO_ADDITIONS),
+            "total_at_lock": len(INITIAL_CODES) + len(AUTO_ADDITIONS),
+            "lock_date": "2010-08-20",
+            "last_automatic_additions": ["300099","300100","300101"],
+            "status": "reconciled_to_100"
+        },
+        "membership_replay": {
+            "coverage_start": "2010-06-01",
+            "coverage_end_inclusive": "2012-10-07",
+            "coverage_end_exclusive": "2012-10-08",
+            "quarterly_events_replayed": len(replayed),
+            "last_replayed_effective_date": replayed[-1]["effective_date"] if replayed else None,
+            "active_constituents_at_coverage_end": len(set(x["code"] for x in intervals if x["start_date"] <= "2012-10-07" < x["end_date_exclusive"])),
+            "boundary_event_not_extended": "2012-10-08"
+        },
+        "replayed_adjustment_events": replayed,
+        "membership_interval_count": len(intervals),
+        "membership_intervals": intervals,
+        "point_in_time_membership_coverage": "partial_verified_2010-06-01_to_2012-10-07",
         "rule_history": RULE_HISTORY,
         "rule_frequency_transition_date": "2019-03-01",
         "adjustment_event_count": len(events),
@@ -188,23 +312,20 @@ def build_constituent_membership_audit():
         "structured_removal_code_count": sum(len(x["removes_codes"]) for x in structured_events),
         "events_with_partial_or_unextracted_rows": len(events) - len(structured_events),
         "adjustment_events": events,
-        "membership_interval_count": 0,
-        "point_in_time_membership_coverage": "not_established",
         "breadth_observations": 0,
         "current_constituent_source": CURRENT_CONSTITUENT_SOURCE,
         "blocking_gaps": [
-            "The complete 78-stock launch roster is not yet acquired as a verified security-code list.",
-            "The event register is still not a complete census of every quarterly event before 2019 and every half-year event after 2019.",
-            "Several earlier event notices still have names/counts only; their exact security codes need structured extraction and double-checking.",
+            "The point-in-time membership ledger is reconstructed only through 2012-10-07; later adjustment events must be completed and replayed.",
+            "The event register is not yet a complete census of every quarterly event before 2019 and every half-year event after 2019.",
+            "Several event notices still have names/counts only; exact security codes and effective dates need structured extraction and double-checking.",
             "Historical daily adjusted prices for all included and removed constituents, including delisted securities, are not yet assembled.",
             "No daily breadth values are calculated; current constituents must not be backfilled into earlier periods."
         ],
         "next_required_steps": [
-            "Acquire and independently verify the 78-code launch roster.",
-            "Complete missing quarterly events through 2018 and semiannual events through 2026.",
-            "Extract all additions/removals as six-digit codes and reconcile event counts against official notices.",
-            "Replay the roster through every effective date and check the 100-stock count, including temporary ST replacements.",
-            "Only after the membership ledger is complete, acquire delisted-inclusive daily prices and calculate point-in-time breadth."
+            "Complete the missing adjustment notices and code lists from 2012-10-08 onward, then extend the interval replay.",
+            "Reconcile every effective date and every 100-stock snapshot against the official index notices.",
+            "Acquire delisted-inclusive historical daily prices for the verified membership intervals.",
+            "Only after price and membership coverage are aligned, calculate point-in-time market breadth."
         ],
         "research_only": True,
         "formal_rules_changed": False

@@ -15,7 +15,9 @@ class ConstituentMembershipAuditTests(unittest.TestCase):
 
     def test_launch_roster_count_is_not_misrepresented_as_extracted(self):
         self.assertEqual(INITIAL_COMPOSITION["constituent_count"], 78)
-        self.assertEqual(INITIAL_COMPOSITION["codes_extracted"], 0)
+        self.assertEqual(INITIAL_COMPOSITION["codes_extracted"], 78)
+        self.assertEqual(len(INITIAL_COMPOSITION["codes"]), 78)
+        self.assertNotIn("300060", INITIAL_COMPOSITION["codes"])
 
     def test_event_register_provenance_and_date_order(self):
         dates = [x["notice_date"] for x in VERIFIED_ADJUSTMENT_EVENTS]
@@ -32,13 +34,13 @@ class ConstituentMembershipAuditTests(unittest.TestCase):
         audit = build_constituent_membership_audit()
         self.assertGreaterEqual(audit["adjustment_event_count"], 25)
         self.assertGreater(audit["events_with_verified_effective_date"], 0)
-        self.assertEqual(audit["membership_interval_count"], 0)
+        self.assertGreater(audit["membership_interval_count"], 100)
         self.assertEqual(audit["breadth_observations"], 0)
-        self.assertEqual(audit["point_in_time_membership_coverage"], "not_established")
+        self.assertEqual(audit["point_in_time_membership_coverage"], "partial_verified_2010-06-01_to_2012-10-07")
 
     def test_v167_structured_official_code_lists_are_well_formed(self):
         audit = build_constituent_membership_audit()
-        self.assertEqual(audit["version"], "1.6.8")
+        self.assertEqual(audit["version"], "1.6.9")
         self.assertGreaterEqual(audit["events_with_structured_code_lists"], 16)
         for notice_date, codes in STRUCTURED_CODE_LISTS.items():
             self.assertEqual(len(codes["adds"]), len(set(codes["adds"])))
@@ -68,8 +70,41 @@ class ConstituentMembershipAuditTests(unittest.TestCase):
             self.assertEqual(events[notice_date]["adds_count"], count)
             self.assertEqual(events[notice_date]["removes_count"], count)
             self.assertIn(notice_date, STRUCTURED_CODE_LISTS)
-        self.assertEqual(audit["membership_interval_count"], 0)
+        self.assertGreater(audit["membership_interval_count"], 100)
         self.assertEqual(audit["breadth_observations"], 0)
+
+    def test_v169_initial_roster_and_22_automatic_additions_reconcile_to_100(self):
+        audit = build_constituent_membership_audit()
+        self.assertEqual(len(INITIAL_COMPOSITION["codes"]), 78)
+        self.assertEqual(len(set(INITIAL_COMPOSITION["codes"])), 78)
+        self.assertEqual(len(audit["automatic_additions"]), 22)
+        self.assertEqual(len({x["code"] for x in audit["automatic_additions"]}), 22)
+        self.assertFalse(set(INITIAL_COMPOSITION["codes"]) & {x["code"] for x in audit["automatic_additions"]})
+        self.assertEqual(audit["launch_to_cap_reconciliation"]["total_at_lock"], 100)
+        self.assertEqual(audit["launch_to_cap_reconciliation"]["lock_date"], "2010-08-20")
+        last_group = audit["automatic_inclusion_groups"][-1]
+        self.assertEqual(last_group["effective_date"], "2010-08-20")
+        self.assertEqual(last_group["codes"], ["300099", "300100", "300101"])
+        self.assertEqual(last_group["count_after_inclusion"], 100)
+
+    def test_v169_partial_membership_replay_has_exact_coverage_and_snapshots(self):
+        audit = build_constituent_membership_audit()
+        intervals = audit["membership_intervals"]
+        self.assertEqual(audit["membership_interval_count"], len(intervals))
+        self.assertEqual(audit["membership_replay"]["quarterly_events_replayed"], 7)
+        self.assertEqual(audit["membership_replay"]["coverage_end_inclusive"], "2012-10-07")
+        self.assertEqual(audit["membership_replay"]["active_constituents_at_coverage_end"], 100)
+        for item in intervals:
+            self.assertEqual(len(item["code"]), 6)
+            self.assertLess(item["start_date"], item["end_date_exclusive"])
+        def active_count(day):
+            return sum(x["start_date"] <= day < x["end_date_exclusive"] for x in intervals)
+        self.assertEqual(active_count("2010-06-01"), 78)
+        self.assertEqual(active_count("2010-06-03"), 82)
+        self.assertEqual(active_count("2010-06-09"), 86)
+        self.assertEqual(active_count("2010-08-20"), 100)
+        self.assertEqual(active_count("2012-10-07"), 100)
+        self.assertEqual(active_count("2012-10-08"), 0)
 
     def test_no_formal_strategy_changes(self):
         self.assertTrue(build_constituent_membership_audit()["formal_rules_changed"] is False)
