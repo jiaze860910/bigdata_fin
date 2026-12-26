@@ -169,11 +169,23 @@ STRUCTURED_CODE_LISTS = {
         "source_url": "https://www.cnindex.com.cn/zh_information/notices_news/2016/201606/P020191213349483925332.pdf",
         "source_note": "Official CNI PDF page 4 contains the complete ChiNext additions and removals table."
     },
+    "2014-06-16": {
+        "adds": ["300181","300203","300223","300267","300297","300307"],
+        "removes": ["300048","300110","300119","300135","300172","300229"],
+        "source_url": "https://www.cnindex.com.cn/zh_information/notices_news/2014/201406/P020191213350007763444.pdf",
+        "source_note": "Official CNI PDF page 2 contains the complete six-in/six-out ChiNext table."
+    },
     "2014-09-15": {"adds": ["300047","300065","300129","300245","300352","300363"], "removes": ["300057","300105","300152","300185","300204","300262"], "source_url": "https://www.szse.cn/disclosure/notice/general/t20140915_501282.html"},
     "2014-12-15": {"adds": ["300011","300134","300216","300287","300288"], "removes": ["300032","300044","300083","300223","300297"], "source_url": "https://www.szse.cn/disclosure/notice/general/t20141215_501336.html"},
     "2015-09-14": {"adds": ["300053","300111","300136","300152","300229","300369","300413","300431"], "removes": ["300037","300047","300056","300071","300118","300148","300197","300355"], "source_url": "https://www.szse.cn/disclosure/notice/general/t20150914_501547.html"},
     "2017-03-13": {"adds": ["300145","300197","300317","300376","300450","300459"], "removes": ["300032","300036","300131","300178","300188","300228"], "source_url": "https://www.szse.cn/disclosure/notice/t20170313_501964.html"},
     "2017-09-11": {"adds": ["300075","300284","300316","300323","300463"], "removes": ["300267","300292","300359","300369","300376"], "source_url": "https://www.szse.cn/disclosure/notice/general/t20170911_502151.html"},
+    "2018-06-11": {
+        "adds": ["300101","300188","300226","300373","300601"],
+        "removes": ["300077","300118","300148","300257","300284"],
+        "source_url": "https://www.cnindex.com.cn/zh_information/notices_news/2018/201806/P020191213349076967262.pdf",
+        "source_note": "Official CNI PDF contains the complete five-in/five-out ChiNext table."
+    },
     "2018-09-10": {"adds": ["300036","300476","300616","300634","300666","300741","300750"], "removes": ["300020","300090","300116","300310","300317","300458","300679"], "source_url": "https://www.szse.cn/disclosure/notice/general/t20180910_554739.html"},
     "2018-12-10": {"adds": ["300012","300454","300529","300747","300760"], "removes": ["300083","300085","300134","300364","300431"], "source_url": "https://www.szse.cn/disclosure/notice/t20181210_563449.html"},
 }
@@ -334,15 +346,15 @@ def build_constituent_membership_audit():
     structured_events = [x for x in events if x.get("adds_codes") and x.get("removes_codes")]
     intervals, replayed = _build_partial_membership_intervals(events)
     return {
-        "version": "1.7.2",
+        "version": "1.7.3",
         "event_register_expansion": {
-            "newly_structured_notice_dates": ["2013-03-18","2013-06-17","2013-12-09","2014-09-15","2014-12-15","2015-03-09","2015-06-08","2015-09-14","2016-06-20","2017-03-13","2017-09-11","2018-09-10","2018-12-10"],
-            "newly_structured_event_count": 13,
-            "newly_structured_addition_codes": 84,
-            "newly_structured_removal_codes": 84,
+            "newly_structured_notice_dates": ["2014-06-16","2018-06-11"],
+            "newly_structured_event_count": 2,
+            "newly_structured_addition_codes": 11,
+            "newly_structured_removal_codes": 11,
             "date_basis_note": "Some effective dates are calculated from the official first-trading-day rule and the exchange calendar; they are explicitly labelled rather than represented as dates printed verbatim in each notice."
         },
-        "status": "expanded_official_code_lists_through_2016_partial_membership_coverage_unchanged",
+        "status": "expanded_official_code_lists_through_2018_partial_membership_coverage_unchanged",
         "index_code": INDEX_CODE,
         "initial_composition": INITIAL_COMPOSITION,
         "automatic_addition_count": len(AUTO_ADDITIONS),
