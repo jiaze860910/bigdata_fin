@@ -54,6 +54,33 @@ class AuxiliaryTopRiskTests(unittest.TestCase):
         self.assertEqual(out["group_comparison"]["major_bull_peak_candidate"]["events"], 1)
         self.assertEqual(out["group_comparison"]["internal_peak_control"]["events"], 2)
 
+    def test_volume_scale_break_is_quarantined_for_six_full_months(self):
+        from datetime import timedelta
+        rows = []
+        start = date(2020, 1, 1)
+        for i in range(20):
+            d = start + timedelta(days=i)
+            rows.append((d, 100, 102, 98, 100, 1000))
+        feb = date(2020, 2, 1)
+        for i in range(20):
+            d = feb + timedelta(days=i)
+            rows.append((d, 100, 102, 98, 100, 10))
+        rows.append((date(2020, 2, 28), 100, 102, 98, 100, 10))
+        for m in range(3, 10):
+            rows.append((date(2020, m, 28), 100, 102, 98, 100, 10))
+        bars = monthly_ohlcv(rows)
+        feb_bar = next(x for x in bars if x["date"] == "2020-02-28")
+        self.assertTrue(feb_bar["volume_scale_break"])
+        self.assertFalse(feb_bar["volume_comparable"])
+        labels = {"cycles": [{"cycle_type":"major_bull_candidate",
+            "start_trough_date":"2019-01-04","peak_date":"2020-08-15"}]}
+        out = causal_auxiliary_top_risk_audit(rows, labels)
+        event = out["events"][0]
+        self.assertEqual(event["last_available_month_before_peak"], "2020-07-28")
+        self.assertEqual(event["pre_peak_features"]["volume_quality_status"], "scale_break_quarantine")
+        self.assertIsNone(event["pre_peak_features"]["signals"]["high_volume_down_month"])
+        self.assertIsNone(event["pre_peak_features"]["signals"]["volume_dryup_after_decline"])
+
     def test_no_volume_is_not_fabricated(self):
         rows = [self.daily(2020,m,28,100,101,99,0) for m in range(1,8)]
         out = causal_auxiliary_top_risk_audit(rows, {"cycles":[]})
