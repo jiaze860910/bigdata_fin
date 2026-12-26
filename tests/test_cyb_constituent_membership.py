@@ -94,9 +94,36 @@ class ConstituentMembershipAuditTests(unittest.TestCase):
             self.assertEqual(event["removes_count"], count)
             self.assertEqual(event["row_extraction"], "codes_structured_verified")
             self.assertTrue(event["code_list_source_url"].startswith("https://"))
-        self.assertEqual(audit["event_register_expansion"]["newly_structured_event_count"], 11)
-        self.assertEqual(audit["event_register_expansion"]["newly_structured_addition_codes"], 70)
-        self.assertEqual(audit["event_register_expansion"]["newly_structured_removal_codes"], 70)
+        self.assertEqual(audit["event_register_expansion"]["newly_structured_event_count"], 13)
+        self.assertEqual(audit["event_register_expansion"]["newly_structured_addition_codes"], 84)
+        self.assertEqual(audit["event_register_expansion"]["newly_structured_removal_codes"], 84)
+
+    def test_v172_official_2013_and_2016_code_lists(self):
+        audit = build_constituent_membership_audit()
+        events = {x["notice_date"]: x for x in audit["adjustment_events"]}
+        expected = {
+            "2013-12-09": ("2014-01-02",
+                ["300056","300075","300148","300205","300244","300253","300336"],
+                ["300021","300102","300103","300136","300175","300181","300267"]),
+            "2016-06-20": ("2016-07-01",
+                ["300009","300014","300098","300152","300205","300364","300496"],
+                ["300004","300012","300039","300266","300359","300276","300413"]),
+        }
+        for notice, (effective, adds, removes) in expected.items():
+            event = events[notice]
+            self.assertEqual(event["effective_date"], effective)
+            self.assertEqual(event["adds_codes"], adds)
+            self.assertEqual(event["removes_codes"], removes)
+            self.assertEqual(event["row_extraction"], "codes_structured_verified")
+            self.assertEqual(event["adds_count"], 7)
+            self.assertEqual(event["removes_count"], 7)
+            self.assertEqual(event["code_list_source_url"].startswith("https://"), True)
+        expansion = audit["event_register_expansion"]
+        self.assertEqual(expansion["newly_structured_event_count"], 13)
+        self.assertEqual(expansion["newly_structured_addition_codes"], 84)
+        self.assertEqual(expansion["newly_structured_removal_codes"], 84)
+        self.assertEqual(audit["membership_replay"]["coverage_end_inclusive"], "2012-10-07")
+        self.assertEqual(audit["breadth_observations"], 0)
 
     def test_v171_crossreferenced_2015_event_code_lists(self):
         audit = build_constituent_membership_audit()
