@@ -30,6 +30,7 @@ VERIFIED_ADJUSTMENT_EVENTS = [
     {"notice_date":"2012-03-12","effective_date":"2012-04-05","adds_count":8,"removes_count":8,"row_extraction":"codes_not_yet_structured","url":"https://www.cnindex.com.cn/zh_information/notices_news/2012/201207/P020191213350577096258.pdf","note":"Sixth adjustment; first trading day of April 2012."},
     {"notice_date":"2013-03-18","effective_date":"2013-04-01","adds_count":7,"removes_count":7,"row_extraction":"codes_visible_in_source","url":"https://www.szse.cn/disclosure/notice/general/t20130318_501084.html","note":"April 2013 first trading day."},
     {"notice_date":"2013-06-17","effective_date":"2013-07-01","adds_count":8,"removes_count":8,"row_extraction":"codes_visible_in_source","url":"https://www.szse.cn/disclosure/notice/general/t20130617_501105.html","note":"July 2013 first trading day."},
+    {"notice_date":"2013-12-09","effective_date":"2014-01-02","adds_count":7,"removes_count":7,"row_extraction":"codes_visible_in_source","url":"https://www.cnindex.com.cn/zh_information/notices_news/2013/201312/P020191213350266428651.pdf","note":"Official CNI PDF page 2 lists all seven additions and removals; January 2014 first trading day."},
     {"notice_date":"2013-09-16","effective_date":"2013-10-08","adds_count":9,"removes_count":9,"row_extraction":"names_only","url":"https://www.cnindex.com.cn/zh_information/notices_news/2013/201309/P020191213350287404678.pdf","note":"October 2013 first trading day."},
     {"notice_date":"2014-06-16","effective_date":"2014-07-01","adds_count":6,"removes_count":6,"row_extraction":"names_only","url":"https://www.cnindex.com.cn/zh_information/notices_news/2014/201406/P020191213350058632525.pdf","note":"July 2014 first trading day."},
     {"notice_date":"2014-09-15","effective_date":"2014-10-08","adds_count":6,"removes_count":6,"row_extraction":"codes_visible_in_source","url":"https://www.szse.cn/disclosure/notice/general/t20140915_501282.html","note":"Exact effective date and six additions/removals."},
@@ -37,6 +38,7 @@ VERIFIED_ADJUSTMENT_EVENTS = [
     {"notice_date":"2015-03-09","effective_date":"2015-04-01","adds_count":6,"removes_count":6,"row_extraction":"names_only","url":"https://www.szse.cn/aboutus/trends/news/t20150309_518577.html","note":"April 2015 first trading day."},
     {"notice_date":"2015-06-08","effective_date":"2015-07-01","adds_count":7,"removes_count":7,"row_extraction":"names_only","url":"https://www.szse.cn/aboutus/trends/news/t20150608_518616.html","note":"July 2015 first trading day."},
     {"notice_date":"2015-09-14","effective_date":"2015-10-08","adds_count":8,"removes_count":8,"row_extraction":"codes_visible_in_source","url":"https://www.szse.cn/disclosure/notice/general/t20150914_501547.html","note":"October 2015 first trading day."},
+    {"notice_date":"2016-06-20","effective_date":"2016-07-01","adds_count":7,"removes_count":7,"row_extraction":"codes_visible_in_source","url":"https://www.cnindex.com.cn/zh_information/notices_news/2016/201606/P020191213349483925332.pdf","note":"Official CNI PDF page 4 contains the full ChiNext additions and removals table."},
     {"notice_date":"2016-06-20","effective_date":"2016-07-01","adds_count":7,"removes_count":7,"row_extraction":"names_only","url":"https://www.szse.cn/aboutus/trends/news/t20160620_518745.html","note":"July 2016 first trading day."},
     {"notice_date":"2017-03-13","effective_date":"2017-04-05","adds_count":6,"removes_count":6,"row_extraction":"codes_visible_in_source","url":"https://www.szse.cn/disclosure/notice/t20170313_501964.html","note":"April 2017 first trading day."},
     {"notice_date":"2017-09-11","effective_date":"2017-10-09","adds_count":5,"removes_count":5,"row_extraction":"codes_visible_in_source","url":"https://www.szse.cn/disclosure/notice/general/t20170911_502151.html","note":"October 2017 first trading day."},
@@ -143,6 +145,12 @@ STRUCTURED_CODE_LISTS = {
     },
     "2013-03-18": {"adds": ["300128","300181","300189","300212","300238","300239","300355"], "removes": ["300007","300008","300010","300029","300050","300134","300150"], "source_url": "https://www.szse.cn/disclosure/notice/general/t20130318_501084.html"},
     "2013-06-17": {"adds": ["300016","300044","300045","300103","300110","300175","300198","300291"], "removes": ["300036","300043","300053","300087","300093","300129","300148","300195"], "source_url": "https://www.szse.cn/disclosure/notice/general/t20130617_501105.html"},
+    "2013-12-09": {
+        "adds": ["300056","300075","300148","300205","300244","300253","300336"],
+        "removes": ["300021","300102","300103","300136","300175","300181","300267"],
+        "source_url": "https://www.cnindex.com.cn/zh_information/notices_news/2013/201312/P020191213350266428651.pdf",
+        "source_note": "Official CNI PDF page 2 displays the complete seven-in/seven-out ChiNext table."
+    },
     "2015-03-09": {
         "adds": ["300010","300033","300085","300178","300271","300386"],
         "removes": ["300128","300187","300215","300245","300303","300307"],
@@ -154,6 +162,12 @@ STRUCTURED_CODE_LISTS = {
         "removes": ["300032","300156","300166","300324","300367","300408","300433"],
         "mapping_note": "Codes cross-referenced from the official seven-in/seven-out notice and contemporaneous rebalance name lists; exchange news confirms event and count.",
         "source_url": "https://www.szse.cn/aboutus/trends/news/t20150608_518616.html"
+    },
+    "2016-06-20": {
+        "adds": ["300009","300014","300098","300152","300205","300364","300496"],
+        "removes": ["300004","300012","300039","300266","300359","300276","300413"],
+        "source_url": "https://www.cnindex.com.cn/zh_information/notices_news/2016/201606/P020191213349483925332.pdf",
+        "source_note": "Official CNI PDF page 4 contains the complete ChiNext additions and removals table."
     },
     "2014-09-15": {"adds": ["300047","300065","300129","300245","300352","300363"], "removes": ["300057","300105","300152","300185","300204","300262"], "source_url": "https://www.szse.cn/disclosure/notice/general/t20140915_501282.html"},
     "2014-12-15": {"adds": ["300011","300134","300216","300287","300288"], "removes": ["300032","300044","300083","300223","300297"], "source_url": "https://www.szse.cn/disclosure/notice/general/t20141215_501336.html"},
@@ -320,15 +334,15 @@ def build_constituent_membership_audit():
     structured_events = [x for x in events if x.get("adds_codes") and x.get("removes_codes")]
     intervals, replayed = _build_partial_membership_intervals(events)
     return {
-        "version": "1.7.1",
+        "version": "1.7.2",
         "event_register_expansion": {
-            "newly_structured_notice_dates": ["2013-03-18","2013-06-17","2014-09-15","2014-12-15","2015-03-09","2015-06-08","2015-09-14","2017-03-13","2017-09-11","2018-09-10","2018-12-10"],
-            "newly_structured_event_count": 11,
-            "newly_structured_addition_codes": 70,
-            "newly_structured_removal_codes": 70,
+            "newly_structured_notice_dates": ["2013-03-18","2013-06-17","2013-12-09","2014-09-15","2014-12-15","2015-03-09","2015-06-08","2015-09-14","2016-06-20","2017-03-13","2017-09-11","2018-09-10","2018-12-10"],
+            "newly_structured_event_count": 13,
+            "newly_structured_addition_codes": 84,
+            "newly_structured_removal_codes": 84,
             "date_basis_note": "Some effective dates are calculated from the official first-trading-day rule and the exchange calendar; they are explicitly labelled rather than represented as dates printed verbatim in each notice."
         },
-        "status": "expanded_event_register_through_2015_partial_membership_coverage_unchanged",
+        "status": "expanded_official_code_lists_through_2016_partial_membership_coverage_unchanged",
         "index_code": INDEX_CODE,
         "initial_composition": INITIAL_COMPOSITION,
         "automatic_addition_count": len(AUTO_ADDITIONS),
