@@ -47,7 +47,7 @@ class AuxiliaryTopRiskTests(unittest.TestCase):
             if m == 13:
                 y, m = y + 1, 1
         labels = {"cycles": [
-            {"cycle_type":"major_bull_candidate","start_trough_date":"2012-11-30","peak_date":"2015-06-12"},
+            {"cycle_type":"major_bull_candidate","start_trough_date":"2012-11-30","peak_date":"2019-06-12"},
             {"cycle_type":"unresolved","start_trough_date":"2019-01-04","peak_date":"2019-04-04"},
             {"cycle_type":"unresolved","start_trough_date":"2019-06-06","peak_date":"2021-02-10"}]}
         out = causal_auxiliary_top_risk_audit(rows, labels)
