@@ -38,8 +38,8 @@ class ConstituentMembershipAuditTests(unittest.TestCase):
 
     def test_v167_structured_official_code_lists_are_well_formed(self):
         audit = build_constituent_membership_audit()
-        self.assertEqual(audit["version"], "1.6.7")
-        self.assertGreaterEqual(audit["events_with_structured_code_lists"], 8)
+        self.assertEqual(audit["version"], "1.6.8")
+        self.assertGreaterEqual(audit["events_with_structured_code_lists"], 16)
         for notice_date, codes in STRUCTURED_CODE_LISTS.items():
             self.assertEqual(len(codes["adds"]), len(set(codes["adds"])))
             self.assertEqual(len(codes["removes"]), len(set(codes["removes"])))
@@ -48,7 +48,28 @@ class ConstituentMembershipAuditTests(unittest.TestCase):
             event = next(x for x in audit["adjustment_events"] if x["notice_date"] == notice_date)
             self.assertEqual(event["adds_count"], len(codes["adds"]))
             self.assertEqual(event["removes_count"], len(codes["removes"]))
-            self.assertEqual(event["row_extraction"], "codes_structured_verified")
+            self.assertIn(event["row_extraction"], ("codes_structured_verified", "codes_structured_crossreferenced"))
+
+    def test_v168_early_event_reconstruction_and_effective_dates(self):
+        audit = build_constituent_membership_audit()
+        events = {x["notice_date"]: x for x in audit["adjustment_events"]}
+        expected = {
+            "2010-12-13": ("2011-01-04", 8),
+            "2011-03-14": ("2011-04-01", 10),
+            "2011-06-20": ("2011-07-01", 9),
+            "2011-09-19": ("2011-10-10", 5),
+            "2011-12-13": ("2012-01-04", 2),
+            "2012-03-12": ("2012-04-05", 8),
+            "2012-06-15": ("2012-07-02", 3),
+            "2012-09-10": ("2012-10-08", 5),
+        }
+        for notice_date, (effective_date, count) in expected.items():
+            self.assertEqual(events[notice_date]["effective_date"], effective_date)
+            self.assertEqual(events[notice_date]["adds_count"], count)
+            self.assertEqual(events[notice_date]["removes_count"], count)
+            self.assertIn(notice_date, STRUCTURED_CODE_LISTS)
+        self.assertEqual(audit["membership_interval_count"], 0)
+        self.assertEqual(audit["breadth_observations"], 0)
 
     def test_no_formal_strategy_changes(self):
         self.assertTrue(build_constituent_membership_audit()["formal_rules_changed"] is False)
