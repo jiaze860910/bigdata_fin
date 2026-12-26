@@ -5,6 +5,8 @@ on:
       - 'tools/cyb_major_cycle_research.py'
       - 'tools/cyb_top_bear_transition.py'
       - 'tools/cyb_top_auxiliary_factors.py'
+      - 'tools/cyb_top_data_quality.py'
+      - 'tests/test_cyb_top_data_quality.py'
       - 'tests/test_cyb_top_auxiliary_factors.py'
       - 'tools/cyb_top_risk_causal.py'
       - 'tests/test_cyb_top_risk_causal.py'
