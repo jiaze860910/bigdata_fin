@@ -21,7 +21,7 @@ class TopDataQualityAuditTests(unittest.TestCase):
         for i in range(25):
             rows.append((start + timedelta(days=i), 1, 1, 1, 1, 20_000_000_000))
         rows.append((start + timedelta(days=25), 1, 1, 1, 1, 200_000_000))
-        result = volume_and_breadth_data_audit(rows)
+        result = volume_data_audit(rows)
         self.assertEqual(result["volume"]["status"], "break_remains_after_normalization")
         self.assertEqual(result["volume"]["first_detected_break"]["date"], "2026-03-26")
 
