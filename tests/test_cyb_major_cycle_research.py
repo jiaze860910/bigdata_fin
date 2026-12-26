@@ -1421,6 +1421,28 @@ class BottomReversalStateMachineTests(unittest.TestCase):
         self.assertEqual(result["events"][0]["status"], "failed_reversal_timeout")
 
 
+class BearSingleWeekEpisodeStabilityTests(unittest.TestCase):
+    def test_groups_contiguous_weeks_and_attributes_phase_only_after_generation(self):
+        from cyb_major_cycle_research import bear_single_week_episode_stability_audit
+        dates = [date(2020, 1, 3) + timedelta(days=7*i) for i in range(8)]
+        weekly = [(d, 100.0 + i) for i, d in enumerate(dates)]
+        active = [True, False, True, True, False, True, False, False]
+        bear = {"weekly_states": [
+            {"date": d.isoformat(), "low_break_plus_strict": active[i]} for i, d in enumerate(dates)
+        ]}
+        phases = [{"type": "bear_market", "start": dates[0].isoformat(),
+                   "end": dates[4].isoformat()}]
+        result = bear_single_week_episode_stability_audit(weekly, bear, phases)
+        self.assertEqual(result["episode_count"], 3)
+        self.assertEqual(result["single_week_episode_count"], 2)
+        self.assertEqual([x["duration_weeks"] for x in result["all_episodes"]], [1, 2, 1])
+        self.assertEqual(result["by_historical_phase"]["bear_market"]["episode_count"], 2)
+        self.assertEqual(result["by_historical_phase"]["unclassified"]["episode_count"], 1)
+        self.assertTrue(result["causal_signal_generation"])
+        self.assertFalse(result["retrospective_labels_used_for_signal_generation"])
+
+
+
 class DirectionLockedConfirmationAblationTests(unittest.TestCase):
     def test_direction_changes_only_on_opposite_confirmations(self):
         from cyb_major_cycle_research import direction_locked_confirmation_ablation_audit
