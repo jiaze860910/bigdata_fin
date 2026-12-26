@@ -52,6 +52,26 @@ class WeeklyMonthlyCrossLayerTests(unittest.TestCase):
         result=weekly_monthly_cross_layer_audit(weekly,[],strict_confirmation_path_audit=[{"date":x} for x in dates],dedup_windows=(13,26))
         self.assertEqual(result["dedup_sensitivity"]["13"]["deduplicated_event_count"],3)
         self.assertEqual(result["dedup_sensitivity"]["26"]["deduplicated_event_count"],2)
+
+    def test_cohort_outcomes_are_deduplicated_and_split_by_asof_monthly_path(self):
+        weekly=self.make_weekly(70)
+        months=[
+          {"date":"2020-01-31","paths":{"v_shape_recovery":{"status":"candidate"},
+           "slow_base_formation":{"status":"inactive"},"bull_continuation":{"status":"inactive"}}},
+          {"date":"2020-02-28","paths":{"v_shape_recovery":{"status":"inactive"},
+           "slow_base_formation":{"status":"inactive"},"bull_continuation":{"status":"watch"}}}
+        ]
+        days=[weekly[10]["date"],weekly[40]["date"]]
+        result=weekly_monthly_cross_layer_audit(weekly,months,
+            strict_confirmation_path_audit=[{"date":d} for d in days],
+            horizons=(1,2),dedup_windows=(1,))
+        summary=result["cohort_outcome_summary"]["1"]
+        self.assertEqual(summary["selected_event_count"],2)
+        self.assertEqual(summary["cohorts"]["bottom_path_candidate"]["event_count"],1)
+        self.assertEqual(summary["cohorts"]["bull_continuation_only"]["event_count"],1)
+        self.assertEqual(summary["cohorts"]["bottom_path_candidate"]["horizons"]["1"]["matured_event_count"],1)
+        self.assertEqual(summary["cohorts"]["neither"]["event_count"],0)
+
     def test_missing_2021_case_is_explicitly_unverified(self):
         result=weekly_monthly_cross_layer_audit(self.make_weekly(),[],strict_confirmation_path_audit=[])
         self.assertEqual(result["case_diagnostics"]["2021_false_confirmation"]["match_status"],
