@@ -291,6 +291,18 @@ h1{font-size:27px;margin:0 0 5px}.sub,.muted{color:var(--muted)}.tag{border:1px 
 <h3 style="font-size:14px;margin:14px 0 8px">历史阶段：启动、转换、熊市延续与恢复</h3>
 <div id="lifePhaseRows" class="muted">读取中…</div>
 <div class="advice-note" id="lifeAuditMethod">生命周期审计口径加载中…</div>
+<h3 style="font-size:15px;margin:18px 0 8px">方向锁定与熊市确认对照｜独立研究实验</h3>
+<p class="section-intro">牛市确认沿用既有三周周线条件；熊市确认对照“前13周低点破坏 + 严格MA40熊结构”。方向确认后只在相反方向确认时切换。此处不接入正式周期引擎或仓位规则。</p>
+<div class="grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin:10px 0">
+ <div class="card"><div class="label">原状态机方向确认</div><div class="value" id="dirLockBaselineCount">—</div></div>
+ <div class="card"><div class="label">方向锁定对照</div><div class="value" id="dirLockAlternativeCount">—</div></div>
+ <div class="card"><div class="label">最新研究方向</div><div class="value" id="dirLockLatest">—</div></div>
+</div>
+<h3 style="font-size:14px;margin:14px 0 8px">大方向切换日期</h3>
+<div id="dirLockTransitions" class="muted">方向锁定对照加载中…</div>
+<h3 style="font-size:14px;margin:14px 0 8px">熊市确认持续周数敏感性</h3>
+<div id="dirLockPersistence" class="muted">持续性对照加载中…</div>
+<div class="advice-note" id="dirLockMethod">研究方法与限制加载中…</div>
 <section class="card section" id="trendEvidencePanel">
 <h2>趋势证据合并视图｜长期结构 · 中期成熟度 · 短期动量</h2>
 <p class="section-intro">把相关指标合并展示，避免同一趋势信息重复计量。这里是研究证据面板，不是新增评分、阈值或实时买卖信号。</p>
@@ -773,6 +785,30 @@ fetch('data/major_cycle_research.json').then(r=>{if(!r.ok)throw new Error('研�
  const rallies=r.bear_market_rallies||[];
  put('lifeAuditMethod','实时状态序列：'+c.weekly_observation_count+'周、'+c.transition_count+'次转移；历史归因：'+r.major_bull_count+'段大级别上涨候选、'+r.bear_market_count+'段熊市阶段、'+rallies.length+'段熊市反弹候选。熊市反弹标签依赖事后跨阈值审计；顶部风险日期是结构观察，不是实时最高点预测。开放熊市底部未确认，不代表完整周期结束。策略A、正式六阶段和仓位规则保持冻结。');
 }).catch(e=>['lifeWeeklyCount','lifeEpisodeCount','lifeBullPhases','lifeBearPhases','lifeLatestState','lifeTransitionCount','lifeStageCounts','lifePhaseRows','lifeAuditMethod'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='生命周期数据暂不可用：'+e.message;}));
+</script>
+
+
+<script>
+fetch('data/major_cycle_research.json').then(r=>{if(!r.ok)throw new Error('研究报告尚未发布');return r.json();}).then(report=>{
+ const a=report.direction_locked_confirmation_ablation_audit;
+ if(!a)throw new Error('报告缺少方向锁定对照字段');
+ const put=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+ const esc=v=>String(v??'—').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+ const side=v=>v==='bull'?'牛市方向':v==='bear'?'熊市方向':'初始未定';
+ put('dirLockBaselineCount',a.baseline_direction_confirmation_count??'—');
+ put('dirLockAlternativeCount',a.alternative_direction_change_count??'—');
+ put('dirLockLatest',side(a.latest_direction));
+ const transitions=a.transitions||[];
+ const te=document.getElementById('dirLockTransitions');
+ if(te)te.innerHTML=transitions.map(x=>'<div class="kv"><span><b>'+esc(x.date)+'｜'+esc(side(x.from))+' → '+esc(side(x.to))+'</b><br><span class="muted">'+esc(x.signal)+'</span></span><b>'+esc(Number(x.close).toFixed(2))+'</b></div>').join('')||'暂无方向切换';
+ const sens=a.bear_persistence_sensitivity||[];
+ const pe=document.getElementById('dirLockPersistence');
+ if(pe)pe.innerHTML=sens.map(x=>{
+  const dates=(x.transitions||[]).filter(t=>t.to==='bear').map(t=>t.date).join('、')||'未触发熊市确认';
+  return '<div class="kv"><span><b>熊市条件连续'+esc(x.bear_condition_consecutive_weeks)+'周</b><br><span class="muted">熊市确认日期：'+esc(dates)+'</span></span><b>'+esc(x.direction_change_count)+'次切换</b></div>';
+ }).join('')||'暂无持续性对照';
+ put('dirLockMethod','因果审计：'+(a.causal_signal_generation?'通过（仅当周及此前数据）':'未确认')+'；事后历史标签未参与信号生成。原状态机方向确认 '+JSON.stringify(a.baseline_confirmation_dates)+'；方向锁定对照 '+JSON.stringify(a.alternative_confirmation_dates)+'。持续性敏感性显示：单周组合可较早确认，但2015-2016首次触发仅持续一周；要求连续两周会明显延迟，三周会漏掉部分熊市。该实验只作研究，不是正式信号。');
+}).catch(e=>['dirLockBaselineCount','dirLockAlternativeCount','dirLockLatest','dirLockTransitions','dirLockPersistence','dirLockMethod'].forEach(id=>{const el=document.getElementById(id);if(el)el.textContent='方向锁定研究数据暂不可用：'+e.message;}));
 </script>
 
 <script>
