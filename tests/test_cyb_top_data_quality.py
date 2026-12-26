@@ -21,7 +21,7 @@ class TopDataQualityAuditTests(unittest.TestCase):
         rows = [(date(2026, 1, 1) + timedelta(days=i), 1, 1, 1, 1, 1000) for i in range(30)]
         result = volume_and_breadth_data_audit(rows)
         self.assertEqual(result["volume"]["status"], "no_10x_break_detected")
-        self.assertIsNone(result["volume"]["source_lineage"]["historical_row_level_source_tags"])
+        self.assertFalse(result["volume"]["source_lineage"]["historical_row_level_source_tags"])
 
 
 if __name__ == "__main__":
