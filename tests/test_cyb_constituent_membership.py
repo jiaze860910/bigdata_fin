@@ -40,7 +40,7 @@ class ConstituentMembershipAuditTests(unittest.TestCase):
 
     def test_v167_structured_official_code_lists_are_well_formed(self):
         audit = build_constituent_membership_audit()
-        self.assertEqual(audit["version"], "1.7.1")
+        self.assertEqual(audit["version"], "1.7.2")
         self.assertGreaterEqual(audit["events_with_structured_code_lists"], 25)
         for notice_date, codes in STRUCTURED_CODE_LISTS.items():
             self.assertEqual(len(codes["adds"]), len(set(codes["adds"])))
@@ -143,9 +143,9 @@ class ConstituentMembershipAuditTests(unittest.TestCase):
             self.assertEqual(event["adds_count"], len(adds))
             self.assertEqual(event["removes_count"], len(removes))
         expansion = audit["event_register_expansion"]
-        self.assertEqual(expansion["newly_structured_event_count"], 11)
-        self.assertEqual(expansion["newly_structured_addition_codes"], 70)
-        self.assertEqual(expansion["newly_structured_removal_codes"], 70)
+        self.assertEqual(expansion["newly_structured_event_count"], 13)
+        self.assertEqual(expansion["newly_structured_addition_codes"], 84)
+        self.assertEqual(expansion["newly_structured_removal_codes"], 84)
         self.assertEqual(audit["membership_replay"]["coverage_end_inclusive"], "2012-10-07")
         self.assertEqual(audit["breadth_observations"], 0)
 
