@@ -1426,7 +1426,7 @@ class DirectionLockedConfirmationAblationTests(unittest.TestCase):
         from cyb_major_cycle_research import direction_locked_confirmation_ablation_audit
         dates = [date(2020, 1, 3) + timedelta(days=7*i) for i in range(7)]
         weekly = [(d, 100.0 + i) for i, d in enumerate(dates)]
-        bull = [True, True, False, False, True, False, False]
+        bull = [True, True, False, False, True, True, False]
         bear = [False, False, True, True, False, True, True]
         rolling = {
             "weekly_states": [{"date": d.isoformat(), "bull_confirmed": bull[i]} for i, d in enumerate(dates)],
