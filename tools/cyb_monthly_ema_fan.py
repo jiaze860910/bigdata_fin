@@ -700,48 +700,6 @@ def monthly_fan_weekly_gate_audit(daily_rows, lifecycle_audit, historical_cycles
     }
 
 
-def monthly_fan_combined_structure_audit(signal_records):
-    """Causal joint audit of monthly EMA slope breadth and fan compression."""
-    records = list(signal_records or [])
-    grids = []
-    for max_width in (8, 10, 12, 15):
-        for min_compression in (20, 30):
-            for min_positive in (3, 5):
-                for require_ema20 in (False, True):
-                    passed = []
-                    for x in records:
-                        width = x.get("fan_width_pct")
-                        compression = x.get("fan_width_vs_6m_high_pct")
-                        slopes = x.get("ema_slopes_3m_pct") or {}
-                        positive = sum(v is not None and float(v) > 0 for v in slopes.values())
-                        core20 = slopes.get("20")
-                        ok = (width is not None and float(width) <= max_width and
-                              compression is not None and float(compression) <= -min_compression and
-                              positive >= min_positive and
-                              (not require_ema20 or (core20 is not None and float(core20) > 0)))
-                        if ok: passed.append(x)
-                    item = {"max_fan_width_pct":max_width,"min_6m_compression_pct":min_compression,
-                            "min_positive_ema_slopes":min_positive,"require_ema20_positive":require_ema20,
-                            "signals":len(records),"pass":len(passed),"blocked":len(records)-len(passed),
-                            "by_phase":{},"passed_dates":[x.get("signal_date") for x in passed]}
-                    for phase in ("major_bull_candidate","bear_market_rally","unresolved","unclassified"):
-                        group = [x for x in records if x.get("retrospective_phase")==phase]
-                        if group: item["by_phase"][phase] = {"signals":len(group),
-                            "pass":sum(x in passed for x in group),"blocked":len(group)-sum(x in passed for x in group)}
-                    grids.append(item)
-    cases = [{"date":x.get("signal_date"),"phase":x.get("retrospective_phase"),
-              "width_pct":x.get("fan_width_pct"),"compression_vs_6m_high_pct":x.get("fan_width_vs_6m_high_pct"),
-              "positive_slope_count":x.get("ema_positive_slope_count"),
-              "ema20_slope_pct":(x.get("ema_slopes_3m_pct") or {}).get("20"),
-              "monthly_state":x.get("monthly_fan_state")} for x in records]
-    return {"version":"1.3.3","signal_count":len(records),"grid":grids,"cases":cases,
-            "method":"仅使用信号日期之前最近完整月的扇宽、近6个月压缩幅度、正斜率EMA数量及EMA20斜率；未来信息不参与过滤。",
-            "limitations":["联合门槛仅为样本内敏感性实验，不是正式阈值。",
-                "同一行情可能包含多个周线信号，事件并非独立样本。",
-                "历史阶段标签只用于事后分组，不参与当时信号生成。",
-                "缺失特征按不通过处理，不代表永久否决。"],"research_only":True}
-
-
 def monthly_fan_walk_forward_audit(signal_records, monthly_states, dedup_days=182):
     """Expanding-window, chronological threshold selection with held-out evaluation."""
     from datetime import date as _date
