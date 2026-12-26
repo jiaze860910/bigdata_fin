@@ -49,7 +49,7 @@ ADJUSTMENT_SOURCES = [
      "source": "SZSE adjustment announcement",
      "url": "https://www.szse.cn/disclosure/notice/general/t20150914_501547.html",
      "evidence": "399006 additions/removals published; implementation on first trading day of October."},
-    {"notice_date": "2015-06-01", "effective_date": None, "frequency": "source_record_located",
+    {"notice_date": None, "effective_date": None, "frequency": "source_record_located",
      "source": "CNI official 2015 adjustment PDF",
      "url": "https://www.cnindex.com.cn/zh_information/notices_news/2015/201506/P020191213391374825104.pdf",
      "evidence": "Official adjustment list located; detailed effective date and row-level extraction still require validation."},
@@ -57,7 +57,7 @@ ADJUSTMENT_SOURCES = [
      "source": "SZSE adjustment announcement",
      "url": "https://www.szse.cn/aboutus/trends/news/t20160620_518745.html",
      "evidence": "Seven additions/removals; implementation on first trading day of July."},
-    {"notice_date": "2016-06-01", "effective_date": None, "frequency": "source_record_located",
+    {"notice_date": None, "effective_date": None, "frequency": "source_record_located",
      "source": "CNI official 2016 adjustment PDF",
      "url": "https://www.cnindex.com.cn/zh_information/notices_news/2016/201606/P020191213349483925332.pdf",
      "evidence": "Official adjustment list located; detailed effective date and row-level extraction still require validation."},
@@ -69,23 +69,15 @@ ADJUSTMENT_SOURCES = [
      "source": "SZSE adjustment announcement",
      "url": "https://www.szse.cn/disclosure/notice/general/t20180910_554739.html",
      "evidence": "Seven additions/removals; implementation on first trading day of October."},
-    {"notice_date": "2018-09-01", "effective_date": None, "frequency": "source_record_located",
+    {"notice_date": None, "effective_date": None, "frequency": "source_record_located",
      "source": "CNI official 2018 adjustment PDF",
      "url": "https://www.cnindex.com.cn/zh_information/notices_news/2018/201809/P020191213349081446659.pdf",
      "evidence": "Official adjustment list located; detailed effective date and row-level extraction still require validation."},
-    {"notice_date": "2019-06-01", "effective_date": None, "frequency": "source_record_located",
+    {"notice_date": None, "effective_date": None, "frequency": "source_record_located",
      "source": "CNI official 2019 adjustment record",
      "url": "https://www.cnindex.com.cn/zh_information/notices_news/2019/201906/P020191213348892434278.pdf",
      "evidence": "Official adjustment record located; exact event coverage and row-level extraction still require validation."},
-    {"notice_date": "2020-01-01", "effective_date": None, "frequency": "source_record_located",
-     "source": "CNI official 2020 adjustment records",
-     "url": "https://www.cnindex.com.cn/",
-     "evidence": "2020 adjustment records identified in CNI notices archive; exact event pages and row-level extraction pending."},
-    {"notice_date": "2021-06-01", "effective_date": None, "frequency": "source_record_located",
-     "source": "SZSE/CNI 2021 adjustment records",
-     "url": "https://www.szse.cn/",
-     "evidence": "2021 notices located; exact 399006 event pages and row-level extraction pending."},
-    {"notice_date": "2022-05-30", "effective_date": None, "frequency": "source_record_located",
+    {"notice_date": "2022-01-18", "effective_date": None, "frequency": "source_record_located",
      "source": "CNI official 2022 adjustment announcement",
      "url": "https://www.cnindex.com.cn/zh_information/notices_news/2022/202201/t20220118_17966.html",
      "evidence": "Official 399006 adjustment record; exact effective date and full list extraction pending."},
@@ -93,7 +85,7 @@ ADJUSTMENT_SOURCES = [
      "source": "SZSE adjustment announcement",
      "url": "https://www.szse.cn/marketServices/message/index/dynamic/t20230529_600689.html",
      "evidence": "Explicit 2023-06-12 effective date and 10 additions/removals."},
-    {"notice_date": "2024-06-01", "effective_date": None, "frequency": "source_record_located",
+    {"notice_date": "2024-06-03", "effective_date": None, "frequency": "source_record_located",
      "source": "CNI official 2024 adjustment PDF",
      "url": "https://www.cnindex.com.cn/zh_information/notices_news/2024y/202406/P020240603626815189334.pdf",
      "evidence": "Official adjustment list located; row-level extraction and effective date verification pending."},
@@ -119,7 +111,7 @@ CURRENT_CONSTITUENT_SOURCE = {
 
 
 def build_constituent_membership_audit():
-    records = sorted(ADJUSTMENT_SOURCES, key=lambda x: (x["notice_date"], x["source"]))
+    records = sorted(ADJUSTMENT_SOURCES, key=lambda x: (x["notice_date"] or "9999-12-31", x["source"]))
     dated = sum(bool(x["effective_date"]) for x in records)
     official_exchange_or_index_records = sum(
         "SZSE" in x["source"] or "CNI" in x["source"] for x in records
