@@ -321,23 +321,30 @@ def _monthly_fan_lifecycle(rows):
                 n += 1
             return n
         start_to_confirmation = {}
-        for key, period in (("fast", "5"), ("middle", "10"), ("core", "20"), ("long", "50")):
-            # Only count a fresh turn from non-positive to positive after compression
-            # begins. A line already positive before compression is context, not a new
-            # confirmation milestone. EMA50 uses its separately computed 3m slope.
+        groups = (
+            ("fast", ("3", "5", "8")),
+            ("middle", ("10", "12")),
+            ("core", ("15", "20")),
+            ("long", ("50",)),
+        )
+        for key, periods in groups:
+            def group_positive(row):
+                values = [slope_value(row, period) for period in periods]
+                return all(value is not None and value > 0 for value in values)
+            # A group turns only when every EMA in that group has a positive
+            # 3-month slope. Require a fresh transition after compression begins;
+            # pre-existing positive slopes are context, not a new confirmation.
             first = next((k for k in range(start_index, end_index)
-                          if k > 0 and slope_value(rows[k], period) is not None
-                          and slope_value(rows[k - 1], period) is not None
-                          and slope_value(rows[k - 1], period) <= 0 < slope_value(rows[k], period)), None)
-            start_slope = slope_value(rows[start_index], period)
-            prior_start_slope = slope_value(rows[start_index - 1], period) if start_index > 0 else None
-            already_positive = bool(start_slope is not None and start_slope > 0
-                                     and prior_start_slope is not None and prior_start_slope > 0)
+                          if k > 0 and group_positive(rows[k])
+                          and not group_positive(rows[k - 1])), None)
+            already_positive = bool(
+                start_index > 0 and group_positive(rows[start_index])
+                and group_positive(rows[start_index - 1])
+            )
             start_to_confirmation[key] = {
+                "periods": list(periods),
                 "first_positive_slope_date": rows[first]["date"] if first is not None else None,
-                "positive_slope_streak_at_first": streak_at(
-                    first, lambda z: (slope_value(z, period) or 0) > 0
-                ) if first is not None else 0,
+                "positive_slope_streak_at_first": streak_at(first, group_positive) if first is not None else 0,
                 "already_positive_at_compression_start": already_positive,
             }
         transition_sequences.append({
