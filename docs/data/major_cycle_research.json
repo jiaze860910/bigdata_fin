@@ -1,6 +1,6 @@
 {
   "model": "创业板完整大周期研究版",
-  "version": "1.6.9",
+  "version": "1.7.0",
   "data_start": "2010-06-01",
   "analysis_start": "2013-01-01",
   "data_end": "2026-12-25",
@@ -179903,8 +179903,25 @@
     ]
   },
   "constituent_membership_audit": {
-    "version": "1.6.9",
-    "status": "launch_roster_and_prelock_additions_reconstructed_partial_membership_replayed",
+    "version": "1.7.0",
+    "event_register_expansion": {
+      "newly_structured_notice_dates": [
+        "2013-03-18",
+        "2013-06-17",
+        "2014-09-15",
+        "2014-12-15",
+        "2015-09-14",
+        "2017-03-13",
+        "2017-09-11",
+        "2018-09-10",
+        "2018-12-10"
+      ],
+      "newly_structured_event_count": 9,
+      "newly_structured_addition_codes": 57,
+      "newly_structured_removal_codes": 57,
+      "date_basis_note": "Some effective dates are calculated from the official first-trading-day rule and the exchange calendar; they are explicitly labelled rather than represented as dates printed verbatim in each notice."
+    },
+    "status": "expanded_official_event_register_2010_to_2018_partial_membership_coverage_unchanged",
     "index_code": "399006",
     "initial_composition": {
       "effective_date": "2010-06-01",
@@ -181070,13 +181087,13 @@
       }
     ],
     "rule_frequency_transition_date": "2019-03-01",
-    "adjustment_event_count": 39,
-    "events_with_verified_effective_date": 25,
-    "events_with_code_lists_visible_in_source": 28,
-    "events_with_structured_code_lists": 16,
-    "structured_addition_code_count": 113,
-    "structured_removal_code_count": 113,
-    "events_with_partial_or_unextracted_rows": 23,
+    "adjustment_event_count": 40,
+    "events_with_verified_effective_date": 40,
+    "events_with_code_lists_visible_in_source": 30,
+    "events_with_structured_code_lists": 25,
+    "structured_addition_code_count": 170,
+    "structured_removal_code_count": 170,
+    "events_with_partial_or_unextracted_rows": 15,
     "adjustment_events": [
       {
         "notice_date": "2010-12-13",
@@ -181096,6 +181113,7 @@
           "300118",
           "300119"
         ],
+        "code_list_source_url": "https://www.cnindex.com.cn/zh_information/notices_news/2010/201207/P020191213351775959318.pdf",
         "removes_codes": [
           "300013",
           "300023",
@@ -181105,7 +181123,8 @@
           "300084",
           "300085",
           "300097"
-        ]
+        ],
+        "effective_date_basis": "explicit_in_official_notice_or_verified_source"
       },
       {
         "notice_date": "2011-03-14",
@@ -181127,6 +181146,7 @@
           "300137",
           "300142"
         ],
+        "code_list_source_url": "https://finance.sina.com.cn/stock/t/20110314/01229522062.shtml",
         "removes_codes": [
           "300038",
           "300042",
@@ -181138,7 +181158,8 @@
           "300092",
           "300095",
           "300098"
-        ]
+        ],
+        "effective_date_basis": "explicit_in_official_notice_or_verified_source"
       },
       {
         "notice_date": "2011-06-20",
@@ -181159,6 +181180,7 @@
           "300157",
           "300169"
         ],
+        "code_list_source_url": "https://www.cnindex.com.cn/zh_information/notices_news/2011/201206/P020191213351058248121.pdf",
         "removes_codes": [
           "300019",
           "300031",
@@ -181169,7 +181191,8 @@
           "300075",
           "300076",
           "300086"
-        ]
+        ],
+        "effective_date_basis": "explicit_in_official_notice_or_verified_source"
       },
       {
         "notice_date": "2011-09-19",
@@ -181186,13 +181209,15 @@
           "300195",
           "300215"
         ],
+        "code_list_source_url": "https://www.cnindex.com.cn/zh_information/notices_news/2011/201206/P020191213351100139293.pdf",
         "removes_codes": [
           "300045",
           "300049",
           "300051",
           "300100",
           "300110"
-        ]
+        ],
+        "effective_date_basis": "explicit_in_official_notice_or_verified_source"
       },
       {
         "notice_date": "2011-12-13",
@@ -181206,10 +181231,12 @@
           "300224",
           "300244"
         ],
+        "code_list_source_url": "https://www.cnindex.com.cn/zh_information/notices_news/2011/201206/P020191213351108151171.pdf",
         "removes_codes": [
           "300011",
           "300047"
-        ]
+        ],
+        "effective_date_basis": "explicit_in_official_notice_or_verified_source"
       },
       {
         "notice_date": "2012-03-12",
@@ -181229,6 +181256,7 @@
           "300273",
           "300274"
         ],
+        "code_list_source_url": "https://www.cnindex.com.cn/zh_information/notices_news/2012/201207/P020191213350577096258.pdf",
         "removes_codes": [
           "300016",
           "300018",
@@ -181238,7 +181266,8 @@
           "300044",
           "300083",
           "300154"
-        ]
+        ],
+        "effective_date_basis": "explicit_in_official_notice_or_verified_source"
       },
       {
         "notice_date": "2012-06-15",
@@ -181253,11 +181282,13 @@
           "300136",
           "300135"
         ],
+        "code_list_source_url": "https://news.cntv.cn/20120615/103931.shtml",
         "removes_codes": [
           "300073",
           "300244",
           "300125"
-        ]
+        ],
+        "effective_date_basis": "explicit_in_official_notice_or_verified_source"
       },
       {
         "notice_date": "2012-09-10",
@@ -181274,139 +181305,324 @@
           "300298",
           "300307"
         ],
+        "code_list_source_url": "https://www.nbd.com.cn/articles/2012-09-10/680543.html",
         "removes_codes": [
           "300046",
           "300091",
           "300094",
           "300099",
           "300111"
-        ]
+        ],
+        "effective_date_basis": "explicit_in_official_notice_or_verified_source"
       },
       {
         "notice_date": "2013-03-18",
-        "effective_date": null,
+        "effective_date": "2013-04-01",
         "adds_count": 7,
         "removes_count": 7,
-        "row_extraction": "codes_visible_in_source",
+        "row_extraction": "codes_structured_verified",
         "url": "https://www.szse.cn/disclosure/notice/general/t20130318_501084.html",
-        "note": "April 2013 first trading day."
+        "note": "April 2013 first trading day.",
+        "adds_codes": [
+          "300128",
+          "300181",
+          "300189",
+          "300212",
+          "300238",
+          "300239",
+          "300355"
+        ],
+        "code_list_source_url": "https://www.szse.cn/disclosure/notice/general/t20130318_501084.html",
+        "removes_codes": [
+          "300007",
+          "300008",
+          "300010",
+          "300029",
+          "300050",
+          "300134",
+          "300150"
+        ],
+        "effective_date_basis": "official_first_trading_day_plus_exchange_calendar"
       },
       {
         "notice_date": "2013-06-17",
-        "effective_date": null,
+        "effective_date": "2013-07-01",
         "adds_count": 8,
         "removes_count": 8,
-        "row_extraction": "codes_visible_in_source",
+        "row_extraction": "codes_structured_verified",
         "url": "https://www.szse.cn/disclosure/notice/general/t20130617_501105.html",
-        "note": "July 2013 first trading day."
+        "note": "July 2013 first trading day.",
+        "adds_codes": [
+          "300016",
+          "300044",
+          "300045",
+          "300103",
+          "300110",
+          "300175",
+          "300198",
+          "300291"
+        ],
+        "code_list_source_url": "https://www.szse.cn/disclosure/notice/general/t20130617_501105.html",
+        "removes_codes": [
+          "300036",
+          "300043",
+          "300053",
+          "300087",
+          "300093",
+          "300129",
+          "300148",
+          "300195"
+        ],
+        "effective_date_basis": "official_first_trading_day_plus_exchange_calendar"
       },
       {
         "notice_date": "2013-09-16",
-        "effective_date": null,
+        "effective_date": "2013-10-08",
         "adds_count": 9,
         "removes_count": 9,
         "row_extraction": "names_only",
         "url": "https://www.cnindex.com.cn/zh_information/notices_news/2013/201309/P020191213350287404678.pdf",
-        "note": "October 2013 first trading day."
+        "note": "October 2013 first trading day.",
+        "effective_date_basis": "official_first_trading_day_plus_exchange_calendar"
       },
       {
         "notice_date": "2014-06-16",
-        "effective_date": null,
+        "effective_date": "2014-07-01",
         "adds_count": 6,
         "removes_count": 6,
         "row_extraction": "names_only",
         "url": "https://www.cnindex.com.cn/zh_information/notices_news/2014/201406/P020191213350058632525.pdf",
-        "note": "July 2014 first trading day."
+        "note": "July 2014 first trading day.",
+        "effective_date_basis": "official_first_trading_day_plus_exchange_calendar"
       },
       {
         "notice_date": "2014-09-15",
         "effective_date": "2014-10-08",
         "adds_count": 6,
         "removes_count": 6,
-        "row_extraction": "codes_visible_in_source",
+        "row_extraction": "codes_structured_verified",
         "url": "https://www.szse.cn/disclosure/notice/general/t20140915_501282.html",
-        "note": "Exact effective date and six additions/removals."
+        "note": "Exact effective date and six additions/removals.",
+        "adds_codes": [
+          "300047",
+          "300065",
+          "300129",
+          "300245",
+          "300352",
+          "300363"
+        ],
+        "code_list_source_url": "https://www.szse.cn/disclosure/notice/general/t20140915_501282.html",
+        "removes_codes": [
+          "300057",
+          "300105",
+          "300152",
+          "300185",
+          "300204",
+          "300262"
+        ],
+        "effective_date_basis": "explicit_in_official_notice_or_verified_source"
       },
       {
         "notice_date": "2014-12-15",
-        "effective_date": null,
+        "effective_date": "2015-01-05",
         "adds_count": 5,
         "removes_count": 5,
-        "row_extraction": "codes_visible_in_source",
+        "row_extraction": "codes_structured_verified",
         "url": "https://www.szse.cn/disclosure/notice/general/t20141215_501336.html",
-        "note": "January 2015 first trading day."
+        "note": "January 2015 first trading day.",
+        "adds_codes": [
+          "300011",
+          "300134",
+          "300216",
+          "300287",
+          "300288"
+        ],
+        "code_list_source_url": "https://www.szse.cn/disclosure/notice/general/t20141215_501336.html",
+        "removes_codes": [
+          "300032",
+          "300044",
+          "300083",
+          "300223",
+          "300297"
+        ],
+        "effective_date_basis": "official_first_trading_day_plus_exchange_calendar"
       },
       {
         "notice_date": "2015-03-09",
-        "effective_date": null,
+        "effective_date": "2015-04-01",
         "adds_count": 6,
         "removes_count": 6,
         "row_extraction": "names_only",
         "url": "https://www.szse.cn/aboutus/trends/news/t20150309_518577.html",
-        "note": "April 2015 first trading day."
+        "note": "April 2015 first trading day.",
+        "effective_date_basis": "official_first_trading_day_plus_exchange_calendar"
       },
       {
         "notice_date": "2015-06-08",
-        "effective_date": null,
+        "effective_date": "2015-07-01",
         "adds_count": 7,
         "removes_count": 7,
         "row_extraction": "names_only",
         "url": "https://www.szse.cn/aboutus/trends/news/t20150608_518616.html",
-        "note": "July 2015 first trading day."
+        "note": "July 2015 first trading day.",
+        "effective_date_basis": "official_first_trading_day_plus_exchange_calendar"
       },
       {
         "notice_date": "2015-09-14",
-        "effective_date": null,
+        "effective_date": "2015-10-08",
         "adds_count": 8,
         "removes_count": 8,
-        "row_extraction": "codes_visible_in_source",
+        "row_extraction": "codes_structured_verified",
         "url": "https://www.szse.cn/disclosure/notice/general/t20150914_501547.html",
-        "note": "October 2015 first trading day."
+        "note": "October 2015 first trading day.",
+        "adds_codes": [
+          "300053",
+          "300111",
+          "300136",
+          "300152",
+          "300229",
+          "300369",
+          "300413",
+          "300431"
+        ],
+        "code_list_source_url": "https://www.szse.cn/disclosure/notice/general/t20150914_501547.html",
+        "removes_codes": [
+          "300037",
+          "300047",
+          "300056",
+          "300071",
+          "300118",
+          "300148",
+          "300197",
+          "300355"
+        ],
+        "effective_date_basis": "official_first_trading_day_plus_exchange_calendar"
       },
       {
         "notice_date": "2016-06-20",
-        "effective_date": null,
+        "effective_date": "2016-07-01",
         "adds_count": 7,
         "removes_count": 7,
         "row_extraction": "names_only",
         "url": "https://www.szse.cn/aboutus/trends/news/t20160620_518745.html",
-        "note": "July 2016 first trading day."
+        "note": "July 2016 first trading day.",
+        "effective_date_basis": "official_first_trading_day_plus_exchange_calendar"
       },
       {
         "notice_date": "2017-03-13",
-        "effective_date": null,
+        "effective_date": "2017-04-05",
         "adds_count": 6,
         "removes_count": 6,
-        "row_extraction": "codes_visible_in_source",
+        "row_extraction": "codes_structured_verified",
         "url": "https://www.szse.cn/disclosure/notice/t20170313_501964.html",
-        "note": "April 2017 first trading day."
+        "note": "April 2017 first trading day.",
+        "adds_codes": [
+          "300145",
+          "300197",
+          "300317",
+          "300376",
+          "300450",
+          "300459"
+        ],
+        "code_list_source_url": "https://www.szse.cn/disclosure/notice/t20170313_501964.html",
+        "removes_codes": [
+          "300032",
+          "300036",
+          "300131",
+          "300178",
+          "300188",
+          "300228"
+        ],
+        "effective_date_basis": "official_first_trading_day_plus_exchange_calendar"
       },
       {
         "notice_date": "2017-09-11",
-        "effective_date": null,
+        "effective_date": "2017-10-09",
         "adds_count": 5,
         "removes_count": 5,
-        "row_extraction": "codes_visible_in_source",
+        "row_extraction": "codes_structured_verified",
         "url": "https://www.szse.cn/disclosure/notice/general/t20170911_502151.html",
-        "note": "October 2017 first trading day."
+        "note": "October 2017 first trading day.",
+        "adds_codes": [
+          "300075",
+          "300284",
+          "300316",
+          "300323",
+          "300463"
+        ],
+        "code_list_source_url": "https://www.szse.cn/disclosure/notice/general/t20170911_502151.html",
+        "removes_codes": [
+          "300267",
+          "300292",
+          "300359",
+          "300369",
+          "300376"
+        ],
+        "effective_date_basis": "official_first_trading_day_plus_exchange_calendar"
       },
       {
         "notice_date": "2018-06-11",
-        "effective_date": null,
+        "effective_date": "2018-07-02",
         "adds_count": 5,
         "removes_count": 5,
         "row_extraction": "names_only",
         "url": "https://www.szse.cn/aboutus/trends/news/t20180611_539240.html",
-        "note": "July 2018 first trading day."
+        "note": "July 2018 first trading day.",
+        "effective_date_basis": "official_first_trading_day_plus_exchange_calendar"
+      },
+      {
+        "notice_date": "2018-09-10",
+        "effective_date": "2018-10-08",
+        "adds_count": 7,
+        "removes_count": 7,
+        "row_extraction": "codes_structured_verified",
+        "url": "https://www.szse.cn/disclosure/notice/general/t20180910_554739.html",
+        "note": "October 2018 first trading day; seven additions and removals from official table.",
+        "adds_codes": [
+          "300036",
+          "300476",
+          "300616",
+          "300634",
+          "300666",
+          "300741",
+          "300750"
+        ],
+        "code_list_source_url": "https://www.szse.cn/disclosure/notice/general/t20180910_554739.html",
+        "removes_codes": [
+          "300020",
+          "300090",
+          "300116",
+          "300310",
+          "300317",
+          "300458",
+          "300679"
+        ],
+        "effective_date_basis": "explicit_in_official_notice_or_verified_source"
       },
       {
         "notice_date": "2018-12-10",
-        "effective_date": null,
+        "effective_date": "2019-01-02",
         "adds_count": 5,
         "removes_count": 5,
-        "row_extraction": "names_only",
+        "row_extraction": "codes_structured_verified",
         "url": "https://www.szse.cn/aboutus/trends/news/t20181210_563456.html",
-        "note": "January 2019 first trading day, under old schedule."
+        "note": "January 2019 first trading day, under old schedule.",
+        "adds_codes": [
+          "300012",
+          "300454",
+          "300529",
+          "300747",
+          "300760"
+        ],
+        "code_list_source_url": "https://www.szse.cn/disclosure/notice/t20181210_563449.html",
+        "removes_codes": [
+          "300083",
+          "300085",
+          "300134",
+          "300364",
+          "300431"
+        ],
+        "effective_date_basis": "official_first_trading_day_plus_exchange_calendar"
       },
       {
         "notice_date": "2019-06-03",
@@ -181415,7 +181631,8 @@
         "removes_count": 8,
         "row_extraction": "codes_visible_in_source",
         "url": "https://www.szse.cn/disclosure/notice/general/t20190603_567561.html",
-        "note": "First half-year schedule under revised methodology."
+        "note": "First half-year schedule under revised methodology.",
+        "effective_date_basis": "explicit_in_official_notice_or_verified_source"
       },
       {
         "notice_date": "2019-12-02",
@@ -181424,7 +181641,8 @@
         "removes_count": 10,
         "row_extraction": "codes_visible_in_source",
         "url": "https://www.szse.cn/disclosure/notice/general/t20191202_572315.html",
-        "note": "Half-yearly rebalance."
+        "note": "Half-yearly rebalance.",
+        "effective_date_basis": "explicit_in_official_notice_or_verified_source"
       },
       {
         "notice_date": "2020-06-02",
@@ -181433,7 +181651,8 @@
         "removes_count": null,
         "row_extraction": "full_list_not_yet_extracted",
         "url": "https://www.szse.cn/disclosure/notice/t20200602_578019.html",
-        "note": "Official effective date confirmed."
+        "note": "Official effective date confirmed.",
+        "effective_date_basis": "explicit_in_official_notice_or_verified_source"
       },
       {
         "notice_date": "2020-12-01",
@@ -181442,7 +181661,8 @@
         "removes_count": 6,
         "row_extraction": "names_only",
         "url": "https://www.szse.cn/aboutus/trends/news/t20201201_583554.html",
-        "note": "Official release states six ChiNext additions and removals."
+        "note": "Official release states six ChiNext additions and removals.",
+        "effective_date_basis": "explicit_in_official_notice_or_verified_source"
       },
       {
         "notice_date": "2021-06-01",
@@ -181451,7 +181671,8 @@
         "removes_count": 10,
         "row_extraction": "codes_visible_in_source",
         "url": "https://www.szse.cn/disclosure/notice/t20210601_586215.html",
-        "note": "Official half-yearly rebalance."
+        "note": "Official half-yearly rebalance.",
+        "effective_date_basis": "explicit_in_official_notice_or_verified_source"
       },
       {
         "notice_date": "2021-11-29",
@@ -181460,7 +181681,8 @@
         "removes_count": 10,
         "row_extraction": "codes_visible_in_source",
         "url": "https://www.szse.cn/disclosure/notice/general/t20211129_589914.html",
-        "note": "Official half-yearly rebalance."
+        "note": "Official half-yearly rebalance.",
+        "effective_date_basis": "explicit_in_official_notice_or_verified_source"
       },
       {
         "notice_date": "2022-05-30",
@@ -181469,7 +181691,8 @@
         "removes_count": 10,
         "row_extraction": "full_list_not_yet_extracted",
         "url": "https://www.szse.cn/marketServices/message/index/dynamic/t20220530_593483.html",
-        "note": "Official effective date confirmed."
+        "note": "Official effective date confirmed.",
+        "effective_date_basis": "explicit_in_official_notice_or_verified_source"
       },
       {
         "notice_date": "2022-11-28",
@@ -181478,7 +181701,8 @@
         "removes_count": null,
         "row_extraction": "full_list_not_yet_extracted",
         "url": "https://www.szse.cn/disclosure/notice/t20221128_597558.html",
-        "note": "Official effective date confirmed."
+        "note": "Official effective date confirmed.",
+        "effective_date_basis": "explicit_in_official_notice_or_verified_source"
       },
       {
         "notice_date": "2023-05-29",
@@ -181500,6 +181724,7 @@
           "301269",
           "301308"
         ],
+        "code_list_source_url": "https://www.szse.cn/marketServices/message/index/dynamic/t20230529_600689.html",
         "removes_codes": [
           "300035",
           "300457",
@@ -181511,7 +181736,8 @@
           "300821",
           "301047",
           "301219"
-        ]
+        ],
+        "effective_date_basis": "explicit_in_official_notice_or_verified_source"
       },
       {
         "notice_date": "2023-11-27",
@@ -181529,6 +181755,7 @@
           "301267",
           "301358"
         ],
+        "code_list_source_url": "https://www.szse.cn/disclosure/notice/general/t20231127_604734.html",
         "removes_codes": [
           "300088",
           "300432",
@@ -181536,7 +181763,8 @@
           "300850",
           "301155",
           "301268"
-        ]
+        ],
+        "effective_date_basis": "explicit_in_official_notice_or_verified_source"
       },
       {
         "notice_date": "2024-06-03",
@@ -181555,6 +181783,7 @@
           "300765",
           "301301"
         ],
+        "code_list_source_url": "https://www.szse.cn/disclosure/notice/general/t20240531_607513.html",
         "removes_codes": [
           "300171",
           "300244",
@@ -181563,7 +181792,8 @@
           "300726",
           "300777",
           "301095"
-        ]
+        ],
+        "effective_date_basis": "explicit_in_official_notice_or_verified_source"
       },
       {
         "notice_date": "2024-08-05",
@@ -181572,7 +181802,8 @@
         "removes_count": 1,
         "row_extraction": "codes_visible_in_source",
         "url": "https://www.cnindex.com.cn/zh_information/notices_news/2024y/202408/P020240805528066886656.pdf",
-        "note": "Temporary ST removal and replacement; not a scheduled rebalance."
+        "note": "Temporary ST removal and replacement; not a scheduled rebalance.",
+        "effective_date_basis": "explicit_in_official_notice_or_verified_source"
       },
       {
         "notice_date": "2024-12-02",
@@ -181591,6 +181822,7 @@
           "300735",
           "300761"
         ],
+        "code_list_source_url": "https://www.szse.cn/marketServices/message/index/dynamic/t20241202_610741.html",
         "removes_codes": [
           "300296",
           "300357",
@@ -181599,11 +181831,12 @@
           "300769",
           "300861",
           "301207"
-        ]
+        ],
+        "effective_date_basis": "explicit_in_official_notice_or_verified_source"
       },
       {
         "notice_date": "2025-06-03",
-        "effective_date": null,
+        "effective_date": "2025-06-16",
         "adds_count": 8,
         "removes_count": 8,
         "row_extraction": "codes_structured_verified",
@@ -181619,6 +181852,7 @@
           "301498",
           "301536"
         ],
+        "code_list_source_url": "https://investor.szse.cn/disclosure/notice/general/t20250603_613877.html",
         "removes_codes": [
           "300009",
           "300034",
@@ -181628,7 +181862,8 @@
           "300633",
           "300775",
           "301035"
-        ]
+        ],
+        "effective_date_basis": "semiannual_schedule_plus_exchange_calendar"
       },
       {
         "notice_date": "2025-11-28",
@@ -181648,6 +181883,7 @@
           "301200",
           "301611"
         ],
+        "code_list_source_url": "https://www.szse.cn/marketServices/message/index/dynamic/t20251128_617545.html",
         "removes_codes": [
           "300070",
           "300212",
@@ -181657,7 +181893,8 @@
           "300776",
           "301029",
           "301267"
-        ]
+        ],
+        "effective_date_basis": "explicit_in_official_notice_or_verified_source"
       },
       {
         "notice_date": "2026-05-29",
@@ -181679,6 +181916,7 @@
           "301526",
           "301550"
         ],
+        "code_list_source_url": "https://www.szse.cn/disclosure/notice/t20260529_620819.html",
         "removes_codes": [
           "300100",
           "300142",
@@ -181690,7 +181928,8 @@
           "300679",
           "300735",
           "300957"
-        ]
+        ],
+        "effective_date_basis": "explicit_in_official_notice_or_verified_source"
       },
       {
         "notice_date": "2026-11-27",
@@ -181709,6 +181948,7 @@
           "301666",
           "301696"
         ],
+        "code_list_source_url": "https://www.szse.cn/www/disclosure/notice/t20261127_624123.html",
         "removes_codes": [
           "300002",
           "300144",
@@ -181717,7 +181957,8 @@
           "300888",
           "301301",
           "301498"
-        ]
+        ],
+        "effective_date_basis": "explicit_in_official_notice_or_verified_source"
       }
     ],
     "breadth_observations": 0,
@@ -181727,7 +181968,7 @@
       "limitation": "Survivors only; inclusion dates do not supply historical exit dates or delisted constituents."
     },
     "blocking_gaps": [
-      "The point-in-time membership ledger is reconstructed only through 2012-10-07; later adjustment events must be completed and replayed.",
+      "The point-in-time membership ledger remains reconstructed only through 2012-10-07; the event register has expanded, but intervening quarterly/half-yearly events remain missing, so no later continuous membership replay is valid.",
       "The event register is not yet a complete census of every quarterly event before 2019 and every half-year event after 2019.",
       "Several event notices still have names/counts only; exact security codes and effective dates need structured extraction and double-checking.",
       "Historical daily adjusted prices for all included and removed constituents, including delisted securities, are not yet assembled.",
