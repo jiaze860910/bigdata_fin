@@ -1,6 +1,6 @@
 {
   "model": "创业板完整大周期研究版",
-  "version": "1.6.2",
+  "version": "1.6.3",
   "data_start": "2010-06-01",
   "analysis_start": "2013-01-01",
   "data_end": "2026-12-25",
@@ -179769,6 +179769,147 @@
       "阈值为预先透明的探索性门槛，未经过独立样本外验证。",
       "顶部标签仅用于事后分组，不能进入实时特征。",
       "事件数量很少，命中数不等于准确率、胜率或概率。"
+    ]
+  },
+  "top_data_quality_audit": {
+    "version": "1.6.3",
+    "as_of_date": "2026-12-25",
+    "daily_rows": 4025,
+    "volume": {
+      "status": "discontinuous_source_or_unit_unverified",
+      "first_detected_break": {
+        "date": "2026-04-01",
+        "volume": 180123659.0,
+        "prior_20d_median": 21277479445.0,
+        "ratio_to_prior_20d_median": 0.0085,
+        "direction": "down"
+      },
+      "break_count": 11,
+      "breaks": [
+        {
+          "date": "2026-04-01",
+          "volume": 180123659.0,
+          "prior_20d_median": 21277479445.0,
+          "ratio_to_prior_20d_median": 0.0085,
+          "direction": "down"
+        },
+        {
+          "date": "2026-04-02",
+          "volume": 174675433.0,
+          "prior_20d_median": 20773728972.0,
+          "ratio_to_prior_20d_median": 0.0084,
+          "direction": "down"
+        },
+        {
+          "date": "2026-04-03",
+          "volume": 161826887.0,
+          "prior_20d_median": 20677351999.0,
+          "ratio_to_prior_20d_median": 0.0078,
+          "direction": "down"
+        },
+        {
+          "date": "2026-04-07",
+          "volume": 146704274.0,
+          "prior_20d_median": 20575783212.0,
+          "ratio_to_prior_20d_median": 0.0071,
+          "direction": "down"
+        },
+        {
+          "date": "2026-04-08",
+          "volume": 226902300.0,
+          "prior_20d_median": 20218952055.5,
+          "ratio_to_prior_20d_median": 0.0112,
+          "direction": "down"
+        },
+        {
+          "date": "2026-04-09",
+          "volume": 195555903.0,
+          "prior_20d_median": 19642812808.0,
+          "ratio_to_prior_20d_median": 0.01,
+          "direction": "down"
+        },
+        {
+          "date": "2026-04-10",
+          "volume": 205391067.0,
+          "prior_20d_median": 18958051100.0,
+          "ratio_to_prior_20d_median": 0.0108,
+          "direction": "down"
+        },
+        {
+          "date": "2026-04-13",
+          "volume": 180013140.0,
+          "prior_20d_median": 18181329690.5,
+          "ratio_to_prior_20d_median": 0.0099,
+          "direction": "down"
+        },
+        {
+          "date": "2026-04-14",
+          "volume": 200966062.0,
+          "prior_20d_median": 17518106128.0,
+          "ratio_to_prior_20d_median": 0.0115,
+          "direction": "down"
+        },
+        {
+          "date": "2026-04-15",
+          "volume": 203159933.0,
+          "prior_20d_median": 17094108000.5,
+          "ratio_to_prior_20d_median": 0.0119,
+          "direction": "down"
+        },
+        {
+          "date": "2026-04-16",
+          "volume": 212193010.0,
+          "prior_20d_median": 8597866297.0,
+          "ratio_to_prior_20d_median": 0.0247,
+          "direction": "down"
+        }
+      ],
+      "source_lineage": {
+        "primary_current_update_source": "Tencent 399006 unadjusted daily index K-line",
+        "backup_current_update_source": "Eastmoney 399006 unadjusted daily index K-line",
+        "fallback_rule": "Eastmoney is selected only when Tencent is behind the current date and Eastmoney has a newer bar.",
+        "historical_row_level_source_tags": false,
+        "cross_source_overlap_check": "The update script compares recent overlapping closing prices only; it does not compare volume.",
+        "historical_volume_provenance": "Unknown per row: the CSV has no source/provider/unit provenance fields."
+      },
+      "decision": "Do not use volume-derived top factors across the break. Do not rescale or splice volume until same-date Tencent/Eastmoney raw volume fields and provider units are directly reconciled."
+    },
+    "market_breadth": {
+      "status": "not_sufficient_for_longitudinal_research",
+      "required_series": [
+        "point-in-time 399006 constituent membership",
+        "daily constituent close/adjusted close for above-20/50/120/200-day breadth",
+        "daily advances/declines and unchanged counts for the index constituents"
+      ],
+      "available_evidence": [
+        {
+          "source": "China Securities Index / 国证指数网 399006 index detail",
+          "url": "https://www.cnindex.com.cn/module/index-detail.html?indexCode=399006",
+          "coverage": "Index methodology/current constituents/historical rebalancing information; not a continuous daily historical breadth series."
+        },
+        {
+          "source": "Sina Finance historical components page for 399006",
+          "url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vII_HistoryComponent/indexid/399006.phtml",
+          "coverage": "Page currently returns no historical component records in the publicly retrievable view."
+        },
+        {
+          "source": "Daily media snapshots",
+          "url": "https://stock.stockstar.com/RB2026040100030766.shtml",
+          "coverage": "Isolated daily constituent advance/decline counts exist (e.g. 2026-04-01); not a verified continuous historical series."
+        }
+      ],
+      "coverage_start": null,
+      "coverage_end": null,
+      "continuous_daily_observations": 0,
+      "survivorship_bias": "Using today's constituents to reconstruct earlier breadth would introduce survivorship and membership look-ahead bias; historical point-in-time constituents are required.",
+      "decision": "Do not calculate or infer historical constituent breadth from index OHLCV or today's constituent list. Keep breadth unavailable until point-in-time membership and constituent daily prices are obtained."
+    },
+    "limitations": [
+      "A 10x discontinuity is a data-quality flag, not proof of a particular provider's unit change.",
+      "No per-row provider tags exist in the historical CSV, so the exact provider responsible for the break cannot be identified.",
+      "The index update workflow validates close-price overlap but not volume overlap.",
+      "No complete, point-in-time daily constituent breadth series is currently present in the repository.",
+      "Research-only audit; it does not create a top score, alert, or official rule."
     ]
   },
   "historical_trough_coverage_audit": {
