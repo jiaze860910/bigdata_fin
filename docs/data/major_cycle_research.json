@@ -108383,6 +108383,605 @@
       "历史阶段标签不参与触发日期生成；不改变策略A、正式六阶段、仓位阈值或cron。"
     ]
   },
+  "bear_trigger_feature_association_audit": {
+    "method": "只使用触发周已知的13周低点跌破幅度、MA20/MA40四周斜率；与未来13/26周收益计算Spearman秩相关。不划分最优区间、不搜索阈值。",
+    "correlations": [
+      {
+        "horizon_weeks": 13,
+        "feature": "low_break_pct",
+        "feature_label": "13周低点跌破幅度",
+        "sample_count": 30,
+        "spearman_rho": 0.132
+      },
+      {
+        "horizon_weeks": 13,
+        "feature": "ma20_4w_change_pct",
+        "feature_label": "MA20四周斜率",
+        "sample_count": 30,
+        "spearman_rho": -0.122
+      },
+      {
+        "horizon_weeks": 13,
+        "feature": "ma40_4w_change_pct",
+        "feature_label": "MA40四周斜率",
+        "sample_count": 30,
+        "spearman_rho": -0.549
+      },
+      {
+        "horizon_weeks": 26,
+        "feature": "low_break_pct",
+        "feature_label": "13周低点跌破幅度",
+        "sample_count": 30,
+        "spearman_rho": -0.048
+      },
+      {
+        "horizon_weeks": 26,
+        "feature": "ma20_4w_change_pct",
+        "feature_label": "MA20四周斜率",
+        "sample_count": 30,
+        "spearman_rho": -0.418
+      },
+      {
+        "horizon_weeks": 26,
+        "feature": "ma40_4w_change_pct",
+        "feature_label": "MA40四周斜率",
+        "sample_count": 30,
+        "spearman_rho": -0.573
+      }
+    ],
+    "event_rows": [
+      {
+        "trigger_date": "2016-03-04",
+        "episode_duration_weeks": 1,
+        "horizon_weeks": 13,
+        "forward_return_pct": 15.62,
+        "low_break_pct": -4.36,
+        "ma20_4w_change_pct": -0.15,
+        "ma40_4w_change_pct": -4.03
+      },
+      {
+        "trigger_date": "2016-12-30",
+        "episode_duration_weeks": 1,
+        "horizon_weeks": 13,
+        "forward_return_pct": -2.79,
+        "low_break_pct": -0.13,
+        "ma20_4w_change_pct": -1.66,
+        "ma40_4w_change_pct": -0.01
+      },
+      {
+        "trigger_date": "2017-01-13",
+        "episode_duration_weeks": 2,
+        "horizon_weeks": 13,
+        "forward_return_pct": -0.66,
+        "low_break_pct": -3.17,
+        "ma20_4w_change_pct": -1.79,
+        "ma40_4w_change_pct": -0.86
+      },
+      {
+        "trigger_date": "2017-02-03",
+        "episode_duration_weeks": 1,
+        "horizon_weeks": 13,
+        "forward_return_pct": -3.12,
+        "low_break_pct": -0.21,
+        "ma20_4w_change_pct": -2.88,
+        "ma40_4w_change_pct": -1.56
+      },
+      {
+        "trigger_date": "2017-04-21",
+        "episode_duration_weeks": 1,
+        "horizon_weeks": 13,
+        "forward_return_pct": -8.09,
+        "low_break_pct": -2.01,
+        "ma20_4w_change_pct": -2.61,
+        "ma40_4w_change_pct": -1.35
+      },
+      {
+        "trigger_date": "2017-05-05",
+        "episode_duration_weeks": 2,
+        "horizon_weeks": 13,
+        "forward_return_pct": -5.42,
+        "low_break_pct": -1.13,
+        "ma20_4w_change_pct": -2.58,
+        "ma40_4w_change_pct": -1.9
+      },
+      {
+        "trigger_date": "2017-05-26",
+        "episode_duration_weeks": 2,
+        "horizon_weeks": 13,
+        "forward_return_pct": 3.03,
+        "low_break_pct": -0.85,
+        "ma20_4w_change_pct": -1.92,
+        "ma40_4w_change_pct": -1.78
+      },
+      {
+        "trigger_date": "2017-07-14",
+        "episode_duration_weeks": 2,
+        "horizon_weeks": 13,
+        "forward_return_pct": 7.71,
+        "low_break_pct": -0.02,
+        "ma20_4w_change_pct": -1.06,
+        "ma40_4w_change_pct": -1.83
+      },
+      {
+        "trigger_date": "2018-06-15",
+        "episode_duration_weeks": 2,
+        "horizon_weeks": 13,
+        "forward_return_pct": -16.76,
+        "low_break_pct": -3.97,
+        "ma20_4w_change_pct": -0.74,
+        "ma40_4w_change_pct": -0.52
+      },
+      {
+        "trigger_date": "2018-07-06",
+        "episode_duration_weeks": 1,
+        "horizon_weeks": 13,
+        "forward_return_pct": -17.71,
+        "low_break_pct": -0.54,
+        "ma20_4w_change_pct": -1.18,
+        "ma40_4w_change_pct": -1.6
+      },
+      {
+        "trigger_date": "2018-08-03",
+        "episode_duration_weeks": 1,
+        "horizon_weeks": 13,
+        "forward_return_pct": -10.72,
+        "low_break_pct": -3.87,
+        "ma20_4w_change_pct": -2.32,
+        "ma40_4w_change_pct": -1.78
+      },
+      {
+        "trigger_date": "2018-08-17",
+        "episode_duration_weeks": 1,
+        "horizon_weeks": 13,
+        "forward_return_pct": -8.75,
+        "low_break_pct": -3.19,
+        "ma20_4w_change_pct": -3.68,
+        "ma40_4w_change_pct": -2.11
+      },
+      {
+        "trigger_date": "2018-09-07",
+        "episode_duration_weeks": 2,
+        "horizon_weeks": 13,
+        "forward_return_pct": -8.05,
+        "low_break_pct": -0.63,
+        "ma20_4w_change_pct": -4.7,
+        "ma40_4w_change_pct": -2.27
+      },
+      {
+        "trigger_date": "2018-10-12",
+        "episode_duration_weeks": 2,
+        "horizon_weeks": 13,
+        "forward_return_pct": -0.54,
+        "low_break_pct": -7.18,
+        "ma20_4w_change_pct": -5.66,
+        "ma40_4w_change_pct": -2.44
+      },
+      {
+        "trigger_date": "2019-01-04",
+        "episode_duration_weeks": 1,
+        "horizon_weeks": 13,
+        "forward_return_pct": 36.19,
+        "low_break_pct": -0.38,
+        "ma20_4w_change_pct": -4.01,
+        "ma40_4w_change_pct": -3.33
+      },
+      {
+        "trigger_date": "2022-03-11",
+        "episode_duration_weeks": 1,
+        "horizon_weeks": 13,
+        "forward_return_pct": -4.09,
+        "low_break_pct": -2.95,
+        "ma20_4w_change_pct": -2.88,
+        "ma40_4w_change_pct": -0.91
+      },
+      {
+        "trigger_date": "2022-03-25",
+        "episode_duration_weeks": 1,
+        "horizon_weeks": 13,
+        "forward_return_pct": 7.07,
+        "low_break_pct": -1.03,
+        "ma20_4w_change_pct": -3.71,
+        "ma40_4w_change_pct": -1.63
+      },
+      {
+        "trigger_date": "2022-04-08",
+        "episode_duration_weeks": 3,
+        "horizon_weeks": 13,
+        "forward_return_pct": 9.64,
+        "low_break_pct": -2.58,
+        "ma20_4w_change_pct": -4.47,
+        "ma40_4w_change_pct": -1.96
+      },
+      {
+        "trigger_date": "2022-05-06",
+        "episode_duration_weeks": 1,
+        "horizon_weeks": 13,
+        "forward_return_pct": 19.54,
+        "low_break_pct": -2.25,
+        "ma20_4w_change_pct": -7.46,
+        "ma40_4w_change_pct": -3.41
+      },
+      {
+        "trigger_date": "2022-10-28",
+        "episode_duration_weeks": 1,
+        "horizon_weeks": 13,
+        "forward_return_pct": 14.65,
+        "low_break_pct": -1.68,
+        "ma20_4w_change_pct": -0.36,
+        "ma40_4w_change_pct": -3.51
+      },
+      {
+        "trigger_date": "2023-05-05",
+        "episode_duration_weeks": 2,
+        "horizon_weeks": 13,
+        "forward_return_pct": -0.19,
+        "low_break_pct": -1.14,
+        "ma20_4w_change_pct": -0.29,
+        "ma40_4w_change_pct": -1.83
+      },
+      {
+        "trigger_date": "2023-05-26",
+        "episode_duration_weeks": 1,
+        "horizon_weeks": 13,
+        "forward_return_pct": -8.47,
+        "low_break_pct": -1.03,
+        "ma20_4w_change_pct": -0.83,
+        "ma40_4w_change_pct": -1.86
+      },
+      {
+        "trigger_date": "2023-06-09",
+        "episode_duration_weeks": 1,
+        "horizon_weeks": 13,
+        "forward_return_pct": -4.35,
+        "low_break_pct": -3.87,
+        "ma20_4w_change_pct": -1.38,
+        "ma40_4w_change_pct": -1.95
+      },
+      {
+        "trigger_date": "2023-08-18",
+        "episode_duration_weeks": 2,
+        "horizon_weeks": 13,
+        "forward_return_pct": -8.54,
+        "low_break_pct": -1.12,
+        "ma20_4w_change_pct": -1.41,
+        "ma40_4w_change_pct": -0.79
+      },
+      {
+        "trigger_date": "2023-09-15",
+        "episode_duration_weeks": 1,
+        "horizon_weeks": 13,
+        "forward_return_pct": -8.83,
+        "low_break_pct": -1.85,
+        "ma20_4w_change_pct": -3.0,
+        "ma40_4w_change_pct": -1.39
+      },
+      {
+        "trigger_date": "2023-10-13",
+        "episode_duration_weeks": 2,
+        "horizon_weeks": 13,
+        "forward_return_pct": -11.79,
+        "low_break_pct": -0.31,
+        "ma20_4w_change_pct": -2.52,
+        "ma40_4w_change_pct": -1.57
+      },
+      {
+        "trigger_date": "2023-12-08",
+        "episode_duration_weeks": 3,
+        "horizon_weeks": 13,
+        "forward_return_pct": -0.43,
+        "low_break_pct": -0.25,
+        "ma20_4w_change_pct": -2.58,
+        "ma40_4w_change_pct": -2.54
+      },
+      {
+        "trigger_date": "2024-01-05",
+        "episode_duration_weeks": 5,
+        "horizon_weeks": 13,
+        "forward_return_pct": -0.72,
+        "low_break_pct": -2.75,
+        "ma20_4w_change_pct": -3.67,
+        "ma40_4w_change_pct": -2.44
+      },
+      {
+        "trigger_date": "2024-08-02",
+        "episode_duration_weeks": 4,
+        "horizon_weeks": 13,
+        "forward_return_pct": 29.63,
+        "low_break_pct": -1.04,
+        "ma20_4w_change_pct": -1.57,
+        "ma40_4w_change_pct": -1.64
+      },
+      {
+        "trigger_date": "2024-09-06",
+        "episode_duration_weeks": 2,
+        "horizon_weeks": 13,
+        "forward_return_pct": 47.4,
+        "low_break_pct": -0.57,
+        "ma20_4w_change_pct": -2.62,
+        "ma40_4w_change_pct": -2.28
+      },
+      {
+        "trigger_date": "2016-03-04",
+        "episode_duration_weeks": 1,
+        "horizon_weeks": 26,
+        "forward_return_pct": 13.83,
+        "low_break_pct": -4.36,
+        "ma20_4w_change_pct": -0.15,
+        "ma40_4w_change_pct": -4.03
+      },
+      {
+        "trigger_date": "2016-12-30",
+        "episode_duration_weeks": 1,
+        "horizon_weeks": 26,
+        "forward_return_pct": -7.34,
+        "low_break_pct": -0.13,
+        "ma20_4w_change_pct": -1.66,
+        "ma40_4w_change_pct": -0.01
+      },
+      {
+        "trigger_date": "2017-01-13",
+        "episode_duration_weeks": 2,
+        "horizon_weeks": 26,
+        "forward_return_pct": -8.13,
+        "low_break_pct": -3.17,
+        "ma20_4w_change_pct": -1.79,
+        "ma40_4w_change_pct": -0.86
+      },
+      {
+        "trigger_date": "2017-02-03",
+        "episode_duration_weeks": 1,
+        "horizon_weeks": 26,
+        "forward_return_pct": -8.37,
+        "low_break_pct": -0.21,
+        "ma20_4w_change_pct": -2.88,
+        "ma40_4w_change_pct": -1.56
+      },
+      {
+        "trigger_date": "2017-04-21",
+        "episode_duration_weeks": 1,
+        "horizon_weeks": 26,
+        "forward_return_pct": 3.11,
+        "low_break_pct": -2.01,
+        "ma20_4w_change_pct": -2.61,
+        "ma40_4w_change_pct": -1.35
+      },
+      {
+        "trigger_date": "2017-05-05",
+        "episode_duration_weeks": 2,
+        "horizon_weeks": 26,
+        "forward_return_pct": 4.53,
+        "low_break_pct": -1.13,
+        "ma20_4w_change_pct": -2.58,
+        "ma40_4w_change_pct": -1.9
+      },
+      {
+        "trigger_date": "2017-05-26",
+        "episode_duration_weeks": 2,
+        "horizon_weeks": 26,
+        "forward_return_pct": 2.56,
+        "low_break_pct": -0.85,
+        "ma20_4w_change_pct": -1.92,
+        "ma40_4w_change_pct": -1.78
+      },
+      {
+        "trigger_date": "2017-07-14",
+        "episode_duration_weeks": 2,
+        "horizon_weeks": 26,
+        "forward_return_pct": -1.0,
+        "low_break_pct": -0.02,
+        "ma20_4w_change_pct": -1.06,
+        "ma40_4w_change_pct": -1.83
+      },
+      {
+        "trigger_date": "2018-06-15",
+        "episode_duration_weeks": 2,
+        "horizon_weeks": 26,
+        "forward_return_pct": -22.62,
+        "low_break_pct": -3.97,
+        "ma20_4w_change_pct": -0.74,
+        "ma40_4w_change_pct": -0.52
+      },
+      {
+        "trigger_date": "2018-07-06",
+        "episode_duration_weeks": 1,
+        "horizon_weeks": 26,
+        "forward_return_pct": -18.15,
+        "low_break_pct": -0.54,
+        "ma20_4w_change_pct": -1.18,
+        "ma40_4w_change_pct": -1.6
+      },
+      {
+        "trigger_date": "2018-08-03",
+        "episode_duration_weeks": 1,
+        "horizon_weeks": 26,
+        "forward_return_pct": -8.35,
+        "low_break_pct": -3.87,
+        "ma20_4w_change_pct": -2.32,
+        "ma40_4w_change_pct": -1.78
+      },
+      {
+        "trigger_date": "2018-08-17",
+        "episode_duration_weeks": 1,
+        "horizon_weeks": 26,
+        "forward_return_pct": 9.31,
+        "low_break_pct": -3.19,
+        "ma20_4w_change_pct": -3.68,
+        "ma40_4w_change_pct": -2.11
+      },
+      {
+        "trigger_date": "2018-09-07",
+        "episode_duration_weeks": 2,
+        "horizon_weeks": 26,
+        "forward_return_pct": 18.85,
+        "low_break_pct": -0.63,
+        "ma20_4w_change_pct": -4.7,
+        "ma40_4w_change_pct": -2.27
+      },
+      {
+        "trigger_date": "2018-10-12",
+        "episode_duration_weeks": 2,
+        "horizon_weeks": 26,
+        "forward_return_pct": 35.27,
+        "low_break_pct": -7.18,
+        "ma20_4w_change_pct": -5.66,
+        "ma40_4w_change_pct": -2.44
+      },
+      {
+        "trigger_date": "2019-01-04",
+        "episode_duration_weeks": 1,
+        "horizon_weeks": 26,
+        "forward_return_pct": 21.92,
+        "low_break_pct": -0.38,
+        "ma20_4w_change_pct": -4.01,
+        "ma40_4w_change_pct": -3.33
+      },
+      {
+        "trigger_date": "2022-03-11",
+        "episode_duration_weeks": 1,
+        "horizon_weeks": 26,
+        "forward_return_pct": -4.4,
+        "low_break_pct": -2.95,
+        "ma20_4w_change_pct": -2.88,
+        "ma40_4w_change_pct": -0.91
+      },
+      {
+        "trigger_date": "2022-03-25",
+        "episode_duration_weeks": 1,
+        "horizon_weeks": 26,
+        "forward_return_pct": -12.66,
+        "low_break_pct": -1.03,
+        "ma20_4w_change_pct": -3.71,
+        "ma40_4w_change_pct": -1.63
+      },
+      {
+        "trigger_date": "2022-04-08",
+        "episode_duration_weeks": 3,
+        "horizon_weeks": 26,
+        "forward_return_pct": -5.28,
+        "low_break_pct": -2.58,
+        "ma20_4w_change_pct": -4.47,
+        "ma40_4w_change_pct": -1.96
+      },
+      {
+        "trigger_date": "2022-05-06",
+        "episode_duration_weeks": 1,
+        "horizon_weeks": 26,
+        "forward_return_pct": 7.14,
+        "low_break_pct": -2.25,
+        "ma20_4w_change_pct": -7.46,
+        "ma40_4w_change_pct": -3.41
+      },
+      {
+        "trigger_date": "2022-10-28",
+        "episode_duration_weeks": 1,
+        "horizon_weeks": 26,
+        "forward_return_pct": 0.76,
+        "low_break_pct": -1.68,
+        "ma20_4w_change_pct": -0.36,
+        "ma40_4w_change_pct": -3.51
+      },
+      {
+        "trigger_date": "2023-05-05",
+        "episode_duration_weeks": 2,
+        "horizon_weeks": 26,
+        "forward_return_pct": -11.57,
+        "low_break_pct": -1.14,
+        "ma20_4w_change_pct": -0.29,
+        "ma40_4w_change_pct": -1.83
+      },
+      {
+        "trigger_date": "2023-05-26",
+        "episode_duration_weeks": 1,
+        "horizon_weeks": 26,
+        "forward_return_pct": -13.59,
+        "low_break_pct": -1.03,
+        "ma20_4w_change_pct": -0.83,
+        "ma40_4w_change_pct": -1.86
+      },
+      {
+        "trigger_date": "2023-06-09",
+        "episode_duration_weeks": 1,
+        "horizon_weeks": 26,
+        "forward_return_pct": -13.74,
+        "low_break_pct": -3.87,
+        "ma20_4w_change_pct": -1.38,
+        "ma40_4w_change_pct": -1.95
+      },
+      {
+        "trigger_date": "2023-08-18",
+        "episode_duration_weeks": 2,
+        "horizon_weeks": 26,
+        "forward_return_pct": -13.92,
+        "low_break_pct": -1.12,
+        "ma20_4w_change_pct": -1.41,
+        "ma40_4w_change_pct": -0.79
+      },
+      {
+        "trigger_date": "2023-09-15",
+        "episode_duration_weeks": 1,
+        "horizon_weeks": 26,
+        "forward_return_pct": -9.21,
+        "low_break_pct": -1.85,
+        "ma20_4w_change_pct": -3.0,
+        "ma40_4w_change_pct": -1.39
+      },
+      {
+        "trigger_date": "2023-10-13",
+        "episode_duration_weeks": 2,
+        "horizon_weeks": 26,
+        "forward_return_pct": -12.05,
+        "low_break_pct": -0.31,
+        "ma20_4w_change_pct": -2.52,
+        "ma40_4w_change_pct": -1.57
+      },
+      {
+        "trigger_date": "2023-12-08",
+        "episode_duration_weeks": 3,
+        "horizon_weeks": 26,
+        "forward_return_pct": -5.33,
+        "low_break_pct": -0.25,
+        "ma20_4w_change_pct": -2.58,
+        "ma40_4w_change_pct": -2.54
+      },
+      {
+        "trigger_date": "2024-01-05",
+        "episode_duration_weeks": 5,
+        "horizon_weeks": 26,
+        "forward_return_pct": -5.18,
+        "low_break_pct": -2.75,
+        "ma20_4w_change_pct": -3.67,
+        "ma40_4w_change_pct": -2.44
+      },
+      {
+        "trigger_date": "2024-08-02",
+        "episode_duration_weeks": 4,
+        "horizon_weeks": 26,
+        "forward_return_pct": 25.97,
+        "low_break_pct": -1.04,
+        "ma20_4w_change_pct": -1.57,
+        "ma40_4w_change_pct": -1.64
+      },
+      {
+        "trigger_date": "2024-09-06",
+        "episode_duration_weeks": 2,
+        "horizon_weeks": 26,
+        "forward_return_pct": 43.38,
+        "low_break_pct": -0.57,
+        "ma20_4w_change_pct": -2.62,
+        "ma40_4w_change_pct": -2.28
+      }
+    ],
+    "sample_is_small_and_dependent": true,
+    "no_threshold_optimization": true,
+    "causal_features_only": true,
+    "research_only": true,
+    "limitations": [
+      "相关性不代表因果关系；样本来自少数大周期，事件间可能重叠且不独立。",
+      "所有触发本身已要求MA20、MA40斜率为负，斜率范围受条件筛选限制，相关性可能被压缩。",
+      "样本量不足以据此制定分档阈值、概率或正式过滤条件。",
+      "仅用于判断已有变量是否值得继续观察，不改变策略A、正式六阶段、仓位阈值或cron。"
+    ]
+  },
   "full_cycle_lifecycle_audit": {
     "version": "1.2.3",
     "as_of_date": "2026-12-25",
