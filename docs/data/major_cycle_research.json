@@ -179835,70 +179835,9 @@
       },
       "decision": "Use shares as the canonical unit. The 2026-04-01 to latest CSV window was migrated from raw lots to shares; future Tencent/Eastmoney rows are normalized before append. Continue to flag older historical provider provenance as incomplete."
     },
-    "market_breadth": {
-      "status": "partial_membership_sources_found_not_yet_reconstructed",
-      "required_series": [
-        "complete point-in-time 399006 constituent membership and effective dates",
-        "daily adjusted constituent prices for above-20/50/120/200-day breadth",
-        "daily advances/declines/unchanged counts for the point-in-time constituent set"
-      ],
-      "available_evidence": [
-        {
-          "source": "Sina Finance current constituent list with inclusion dates",
-          "url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vII_NewestComponent/indexid/399006.phtml",
-          "coverage": "Current constituents and their inclusion dates, including surviving names dating back to 2010; does not provide exit dates or complete historical membership snapshots."
-        },
-        {
-          "source": "CNI official 2015 sample adjustment PDF",
-          "url": "https://www.cnindex.com.cn/zh_information/notices_news/2015/201506/P020191213391374825104.pdf",
-          "coverage": "Official additions/removals for the 2015 adjustment."
-        },
-        {
-          "source": "CNI official 2016 sample adjustment PDF",
-          "url": "https://www.cnindex.com.cn/zh_information/notices_news/2016/201606/P020191213349483925332.pdf",
-          "coverage": "Official additions/removals for the 2016 adjustment."
-        },
-        {
-          "source": "CNI official 2018 sample adjustment PDF",
-          "url": "https://www.cnindex.com.cn/zh_information/notices_news/2018/201809/P020191213349081446659.pdf",
-          "coverage": "Official additions/removals for the 2018 adjustment."
-        },
-        {
-          "source": "CNI official 2019 and 2020 adjustment announcements",
-          "url": "https://www.cnindex.com.cn/zh_information/notices_news/2019/201906/P020191213348892434278.pdf",
-          "coverage": "Official 2019 sample adjustment; 2020 adjustment records also located in CNI notices archive."
-        },
-        {
-          "source": "CNI official 2022 adjustment announcement",
-          "url": "https://www.cnindex.com.cn/zh_information/notices_news/2022/202201/t20220118_17966.html",
-          "coverage": "Official 2022 additions/removals for the relevant semiannual adjustment."
-        },
-        {
-          "source": "CNI official 2024 adjustment PDF",
-          "url": "https://www.cnindex.com.cn/zh_information/notices_news/2024y/202406/P020240603626815189334.pdf",
-          "coverage": "Official 2024 sample adjustment."
-        },
-        {
-          "source": "SZSE official 2026 adjustment announcement",
-          "url": "https://www.szse.cn/www/disclosure/notice/t20261127_624123.html",
-          "coverage": "Official 2026-12-14 effective adjustment list."
-        }
-      ],
-      "coverage_start": null,
-      "coverage_end": null,
-      "continuous_daily_observations": 0,
-      "reconstruction_gaps": [
-        "The current-constituent list lacks exit dates.",
-        "The complete sequence of every semiannual adjustment from 2010 to 2026 has not yet been assembled and reconciled.",
-        "Daily historical prices for all constituents, including delisted names, have not yet been assembled."
-      ],
-      "survivorship_bias": "Do not use today's constituents to backfill earlier breadth. A valid historical breadth series requires membership effective dates and historical prices for constituents that later exited or delisted.",
-      "decision": "Historical membership reconstruction appears feasible from the current constituent inclusion-date list plus official adjustment notices, but completeness is not yet verified. Do not calculate breadth until every rebalance event and constituent price coverage pass audit."
-    },
     "limitations": [
       "The five volume reconciliation observations establish the immediate 2026-04-01 unit break; they do not certify every older row's original provider.",
       "Tencent and Eastmoney raw volumes differ by several percent even after unit normalization; retain source identity when possible.",
-      "No full point-in-time daily breadth series is yet available.",
       "Research-only audit; no top score, alert, official cycle rule, or position instruction is created."
     ]
   },
