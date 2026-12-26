@@ -61,7 +61,7 @@ class WeeklyMonthlyCrossLayerTests(unittest.TestCase):
           {"date":"2020-02-28","paths":{"v_shape_recovery":{"status":"inactive"},
            "slow_base_formation":{"status":"inactive"},"bull_continuation":{"status":"watch"}}}
         ]
-        days=[weekly[10]["date"],weekly[40]["date"]]
+        days=[weekly[3]["date"],weekly[40]["date"]]
         result=weekly_monthly_cross_layer_audit(weekly,months,
             strict_confirmation_path_audit=[{"date":d} for d in days],
             horizons=(1,2),dedup_windows=(1,))
