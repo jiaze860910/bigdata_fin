@@ -281,13 +281,17 @@ def _monthly_fan_lifecycle(rows):
                 "return_pct": round((future["close"] / episode["start_close"] - 1) * 100, 2),
                 "max_drawdown_pct": round((trough / episode["start_close"] - 1) * 100, 2),
             }
+    def slope_value(row, period):
+        if period == "50":
+            return row.get("ema50_slope_3m_pct")
+        return (row.get("ema_slopes_3m_pct") or {}).get(period)
+
     transition_events = []
     for i, row in enumerate(rows):
-        slopes = row.get("ema_slopes_3m_pct") or {}
-        prev_slopes = rows[i - 1].get("ema_slopes_3m_pct") or {} if i else {}
         turns = []
-        for period in ("3", "5", "8", "10", "12", "15", "20"):
-            now, prev = slopes.get(period), prev_slopes.get(period)
+        for period in ("3", "5", "8", "10", "12", "15", "20", "50"):
+            now = slope_value(row, period)
+            prev = slope_value(rows[i - 1], period) if i else None
             if now is not None and prev is not None:
                 if prev <= 0 < now: turns.append("ema" + period + "_slope_up")
                 elif prev >= 0 > now: turns.append("ema" + period + "_slope_down")
@@ -318,12 +322,23 @@ def _monthly_fan_lifecycle(rows):
             return n
         start_to_confirmation = {}
         for key, period in (("fast", "5"), ("middle", "10"), ("core", "20"), ("long", "50")):
+            # Only count a fresh turn from non-positive to positive after compression
+            # begins. A line already positive before compression is context, not a new
+            # confirmation milestone. EMA50 uses its separately computed 3m slope.
             first = next((k for k in range(start_index, end_index)
-                          if (rows[k].get("ema_slopes_3m_pct") or {}).get(period) is not None
-                          and (rows[k].get("ema_slopes_3m_pct") or {}).get(period) > 0), None)
+                          if k > 0 and slope_value(rows[k], period) is not None
+                          and slope_value(rows[k - 1], period) is not None
+                          and slope_value(rows[k - 1], period) <= 0 < slope_value(rows[k], period)), None)
+            start_slope = slope_value(rows[start_index], period)
+            prior_start_slope = slope_value(rows[start_index - 1], period) if start_index > 0 else None
+            already_positive = bool(start_slope is not None and start_slope > 0
+                                     and prior_start_slope is not None and prior_start_slope > 0)
             start_to_confirmation[key] = {
                 "first_positive_slope_date": rows[first]["date"] if first is not None else None,
-                "positive_slope_streak_at_first": streak_at(first, lambda z: (z.get("ema_slopes_3m_pct") or {}).get(period, 0) > 0) if first is not None else 0,
+                "positive_slope_streak_at_first": streak_at(
+                    first, lambda z: (slope_value(z, period) or 0) > 0
+                ) if first is not None else 0,
+                "already_positive_at_compression_start": already_positive,
             }
         transition_sequences.append({
             "compression_start": episode["start_date"],
@@ -463,7 +478,7 @@ def monthly_ema_fan_audit(daily_rows, historical_cycles=None, as_of_date=None):
     latest = states[-1] if states else None
     lifecycle = _monthly_fan_lifecycle(states)
     return {
-        "version": "1.3.3",
+        "version": "1.3.4",
         "method": (
             "日线收盘价聚合为完整自然月最后交易日收盘；EMA3/5/8/10/12/15/20构成主均线扇，"
             "EMA50作长期背景；用扇形排序、3个月EMA10斜率和3个月扇形间距变化识别发散/收敛。"
