@@ -2825,6 +2825,91 @@ def direction_locked_confirmation_ablation_audit(weekly, rolling_audit, bear_rul
     }
 
 
+
+def bear_single_week_episode_stability_audit(weekly, bear_rule_audit, phases):
+    """核对低点破坏+严格MA40组合的连续触发段；仅作历史归因，不参与信号生成。"""
+    signal_by_date = {x["date"]: bool(x.get("low_break_plus_strict"))
+                      for x in bear_rule_audit.get("weekly_states", [])}
+    closes = [float(c) for _, c in weekly]
+    episodes = []
+    current = []
+    for i, (d, close) in enumerate(weekly):
+        key = d.isoformat()
+        if key < START_DATE.isoformat():
+            continue
+        if signal_by_date.get(key, False):
+            current.append(i)
+        elif current:
+            episodes.append(current)
+            current = []
+    if current:
+        episodes.append(current)
+
+    def phase_for(day):
+        for phase in phases:
+            start = date.fromisoformat(phase["start"])
+            end = date.fromisoformat(phase["end"]) if phase.get("end") else weekly[-1][0]
+            if start <= day <= end:
+                return phase
+        return None
+
+    records = []
+    for indices in episodes:
+        first_i, last_i = indices[0], indices[-1]
+        d, close = weekly[first_i]
+        hist = closes[:first_i + 1]
+        ma20, ma40 = sma(hist, 20), sma(hist, 40)
+        prev20 = sma(hist[:-4], 20) if len(hist) >= 24 else None
+        prev40 = sma(hist[:-4], 40) if len(hist) >= 44 else None
+        prior_low = min(closes[first_i - 13:first_i]) if first_i >= 13 else None
+        phase = phase_for(d)
+        records.append({
+            "start_date": d.isoformat(), "end_date": weekly[last_i][0].isoformat(),
+            "duration_weeks": len(indices),
+            "phase_type": phase["type"] if phase else "unclassified",
+            "phase_start": phase["start"] if phase else None,
+            "phase_end": phase.get("end") if phase else None,
+            "first_trigger": {
+                "close": round(float(close), 3),
+                "prior_13w_low": round(prior_low, 3) if prior_low is not None else None,
+                "low_break_pct": round((close / prior_low - 1) * 100, 2) if prior_low else None,
+                "ma20": round(ma20, 3) if ma20 is not None else None,
+                "ma40": round(ma40, 3) if ma40 is not None else None,
+                "ma20_4w_change_pct": round((ma20 / prev20 - 1) * 100, 2)
+                    if ma20 is not None and prev20 else None,
+                "ma40_4w_change_pct": round((ma40 / prev40 - 1) * 100, 2)
+                    if ma40 is not None and prev40 else None
+            }
+        })
+    by_phase = {}
+    for phase_type in ("major_bull", "bear_market", "unclassified"):
+        subset = [x for x in records if x["phase_type"] == phase_type]
+        by_phase[phase_type] = {
+            "episode_count": len(subset),
+            "single_week_episode_count": sum(x["duration_weeks"] == 1 for x in subset),
+            "active_week_count": sum(x["duration_weeks"] for x in subset)
+        }
+    single_week = [x for x in records if x["duration_weeks"] == 1]
+    return {
+        "method": "按连续周聚合 low_break_plus_strict 触发；触发生成仅使用当周及此前周线。历史阶段仅用于事后归因。",
+        "episode_count": len(records),
+        "single_week_episode_count": len(single_week),
+        "multi_week_episode_count": len(records) - len(single_week),
+        "by_historical_phase": by_phase,
+        "single_week_episodes": single_week,
+        "all_episodes": records,
+        "causal_signal_generation": True,
+        "retrospective_labels_used_for_signal_generation": False,
+        "limitations": [
+            "单周episode表示条件组合仅在该周同时成立，不等于信号反转或市场进入牛市。",
+            "滚动13周低点会随时间更新；原低点进入窗口后，突破条件可自然消失，即使均线结构仍偏空。",
+            "历史阶段归因不能证明未来不会在牛市内部触发；完整独立周期样本有限。",
+            "该审计不增加阈值，不改变策略A、正式六阶段、仓位阈值或cron。"
+        ],
+        "research_only": True
+    }
+
+
 def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=None, daily_ohlcv=None):
     weekly = weekly_bars(rows)
     research = {}
@@ -2869,6 +2954,8 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         weekly, rolling_full_cycle, bear_risk_rule_comparison, revoke_grace_weeks=3)
     direction_locked_confirmation_ablation = direction_locked_confirmation_ablation_audit(
         weekly, rolling_full_cycle, bear_risk_rule_comparison, full_cycle_state_machine)
+    bear_single_week_episode_stability = bear_single_week_episode_stability_audit(
+        weekly, bear_risk_rule_comparison, rolling_full_cycle.get("phases", []))
     lifecycle_audit = full_cycle_lifecycle_audit(
         full_cycle_state_machine, full_cycle_phase_signals, label_audit,
         bear_audit, as_of_date=rows[-1][0].isoformat())
@@ -2957,6 +3044,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         "bear_risk_rule_comparison_audit": bear_risk_rule_comparison,
         "full_cycle_state_machine_audit": full_cycle_state_machine,
         "direction_locked_confirmation_ablation_audit": direction_locked_confirmation_ablation,
+        "bear_single_week_episode_stability_audit": bear_single_week_episode_stability,
         "full_cycle_lifecycle_audit": lifecycle_audit,
         "monthly_ema_fan_audit": monthly_ema_fan,
         "monthly_fan_weekly_gate_audit": monthly_fan_gate,
