@@ -9,6 +9,8 @@ on:
       - 'tools/cyb_dual_recovery_paths.py'
       - 'tools/cyb_midcycle_reacceleration.py'
       - 'tools/cyb_top_bear_transition.py'
+      - 'tools/cyb_top_auxiliary_factors.py'
+      - 'tests/test_cyb_top_auxiliary_factors.py'
       - 'tests/test_cyb_top_bear_transition.py'
       - 'tools/cyb_event_level_audit.py'
       - 'tests/test_cyb_event_level_audit.py'
