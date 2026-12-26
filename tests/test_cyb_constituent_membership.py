@@ -40,7 +40,7 @@ class ConstituentMembershipAuditTests(unittest.TestCase):
 
     def test_v167_structured_official_code_lists_are_well_formed(self):
         audit = build_constituent_membership_audit()
-        self.assertEqual(audit["version"], "1.7.3")
+        self.assertEqual(audit["version"], "1.7.4")
         self.assertGreaterEqual(audit["events_with_structured_code_lists"], 25)
         for notice_date, codes in STRUCTURED_CODE_LISTS.items():
             self.assertEqual(len(codes["adds"]), len(set(codes["adds"])))
@@ -124,6 +124,18 @@ class ConstituentMembershipAuditTests(unittest.TestCase):
         self.assertEqual(expansion["newly_structured_removal_codes"], 95)
         self.assertEqual(audit["membership_replay"]["coverage_end_inclusive"], "2012-10-07")
         self.assertEqual(audit["breadth_observations"], 0)
+
+    def test_v174_constituent_reconstruction_is_parked_and_non_blocking(self):
+        audit = build_constituent_membership_audit()
+        self.assertEqual(audit["version"], "1.7.4")
+        self.assertEqual(audit["status"], "parked_auxiliary_research_not_a_cycle_engine_dependency")
+        self.assertEqual(audit["blocking_gaps"], [])
+        self.assertEqual(audit["next_required_steps"], [])
+        self.assertEqual(audit["research_priority"], "parked_low_priority")
+        self.assertFalse(audit["cycle_engine_dependency"])
+        self.assertEqual(audit["membership_replay"]["coverage_end_inclusive"], "2012-10-07")
+        self.assertEqual(audit["breadth_observations"], 0)
+        self.assertTrue(audit["deferred_limitations"])
 
     def test_v173_official_2014_and_2018_code_lists(self):
         audit = build_constituent_membership_audit()
