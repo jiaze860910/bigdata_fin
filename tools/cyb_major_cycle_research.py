@@ -2757,6 +2757,34 @@ def direction_locked_confirmation_ablation_audit(weekly, rolling_audit, bear_rul
             "opposing_direction_changes": len(opposing),
             "transitions": within
         })
+    persistence_sensitivity = []
+    for required_weeks in (1, 2, 3):
+        locked_direction = None
+        bear_run = 0
+        sensitivity_transitions = []
+        for d, close in weekly:
+            key = d.isoformat()
+            bull_row = bull_by_date.get(key)
+            bear_row = bear_by_date.get(key)
+            if bull_row is None or bear_row is None:
+                continue
+            bull_signal = bool(bull_row.get("bull_confirmed"))
+            bear_signal = bool(bear_row.get("low_break_plus_strict"))
+            bear_run = bear_run + 1 if bear_signal else 0
+            if bull_signal and bear_run >= required_weeks:
+                continue
+            if bear_run >= required_weeks and locked_direction != "bear":
+                sensitivity_transitions.append({"date": key, "from": locked_direction, "to": "bear"})
+                locked_direction = "bear"
+            elif bull_signal and locked_direction != "bull":
+                sensitivity_transitions.append({"date": key, "from": locked_direction, "to": "bull"})
+                locked_direction = "bull"
+        persistence_sensitivity.append({
+            "bear_condition_consecutive_weeks": required_weeks,
+            "direction_change_count": len(sensitivity_transitions),
+            "latest_direction": locked_direction,
+            "transitions": sensitivity_transitions
+        })
     baseline = [
         {"date": x["date"], "to": "bull" if x["to"] == "bull_confirmed" else "bear"}
         for x in baseline_state_machine.get("transitions", [])
@@ -2782,6 +2810,7 @@ def direction_locked_confirmation_ablation_audit(weekly, rolling_audit, bear_rul
         "alternative_direction_change_count": len(transitions),
         "transition_count_difference": len(transitions) - len(baseline),
         "conflicting_signal_weeks": conflicts,
+        "bear_persistence_sensitivity": persistence_sensitivity,
         "transitions": transitions,
         "phase_attribution": phase_attribution,
         "weekly_states": rows,
