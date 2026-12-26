@@ -833,13 +833,6 @@ fetch('data/major_cycle_research.json').then(r=>{if(!r.ok)throw new Error('研�
   }).join('');
   wfEl.innerHTML=(wfEl.innerHTML||'')+'<h4>V1.3.4 扩展窗口样本外验收</h4><div class="muted">原始信号 '+(wf.raw_signal_count??'—')+'；182天去重事件 '+(wf.dedup_182d_event_count??'—')+'；已评估年份 '+(wf.evaluated_fold_count??'—')+'；未评估年份 '+(wf.insufficient_fold_count??'—')+'</div>'+rows;
  }
- const combined=report.monthly_fan_combined_structure_audit||{};
- const combinedEl=document.getElementById('fanPhaseRows');
- if(combinedEl){
-  const top=(combined.grid||[]).filter(x=>x.max_fan_width_pct===10&&x.min_6m_compression_pct===30);
-  const rows=top.map(x=>'<div class="kv"><span>扇宽≤10%｜半年压缩≥30%｜正斜率EMA≥'+x.min_positive_ema_slopes+'/7｜EMA20'+(x.require_ema20_positive?'要求转正':'不要求转正')+'</span><b>通过 '+x.pass+'/'+x.signals+'｜暂缓 '+x.blocked+'</b></div>').join('');
-  combinedEl.innerHTML=(combinedEl.innerHTML||'')+'<h4>V1.3.3 月线方向 × 扇宽联合实验</h4><div class="muted">仅使用信号当时最近完整月的数据；未来信息不参与过滤。'+(combined.method||'')+'</div>'+rows;
- }
  const three=report.monthly_fan_three_path_audit||{};
  const threeEl=document.getElementById('fanThreePathRows');
  if(threeEl){
