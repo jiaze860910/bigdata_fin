@@ -179903,27 +179903,29 @@
     ]
   },
   "constituent_membership_audit": {
-    "version": "1.7.1",
+    "version": "1.7.2",
     "event_register_expansion": {
       "newly_structured_notice_dates": [
         "2013-03-18",
         "2013-06-17",
+        "2013-12-09",
         "2014-09-15",
         "2014-12-15",
         "2015-03-09",
         "2015-06-08",
         "2015-09-14",
+        "2016-06-20",
         "2017-03-13",
         "2017-09-11",
         "2018-09-10",
         "2018-12-10"
       ],
-      "newly_structured_event_count": 11,
-      "newly_structured_addition_codes": 70,
-      "newly_structured_removal_codes": 70,
+      "newly_structured_event_count": 13,
+      "newly_structured_addition_codes": 84,
+      "newly_structured_removal_codes": 84,
       "date_basis_note": "Some effective dates are calculated from the official first-trading-day rule and the exchange calendar; they are explicitly labelled rather than represented as dates printed verbatim in each notice."
     },
-    "status": "expanded_event_register_through_2015_partial_membership_coverage_unchanged",
+    "status": "expanded_official_code_lists_through_2016_partial_membership_coverage_unchanged",
     "index_code": "399006",
     "initial_composition": {
       "effective_date": "2010-06-01",
@@ -181089,13 +181091,13 @@
       }
     ],
     "rule_frequency_transition_date": "2019-03-01",
-    "adjustment_event_count": 40,
-    "events_with_verified_effective_date": 40,
-    "events_with_code_lists_visible_in_source": 32,
-    "events_with_structured_code_lists": 27,
-    "structured_addition_code_count": 183,
-    "structured_removal_code_count": 183,
-    "events_with_partial_or_unextracted_rows": 13,
+    "adjustment_event_count": 41,
+    "events_with_verified_effective_date": 41,
+    "events_with_code_lists_visible_in_source": 34,
+    "events_with_structured_code_lists": 29,
+    "structured_addition_code_count": 197,
+    "structured_removal_code_count": 197,
+    "events_with_partial_or_unextracted_rows": 12,
     "adjustment_events": [
       {
         "notice_date": "2010-12-13",
@@ -181388,6 +181390,35 @@
         "effective_date_basis": "official_first_trading_day_plus_exchange_calendar"
       },
       {
+        "notice_date": "2013-12-09",
+        "effective_date": "2014-01-02",
+        "adds_count": 7,
+        "removes_count": 7,
+        "row_extraction": "codes_structured_verified",
+        "url": "https://www.cnindex.com.cn/zh_information/notices_news/2013/201312/P020191213350266428651.pdf",
+        "note": "Official CNI PDF page 2 lists all seven additions and removals; January 2014 first trading day.",
+        "adds_codes": [
+          "300056",
+          "300075",
+          "300148",
+          "300205",
+          "300244",
+          "300253",
+          "300336"
+        ],
+        "code_list_source_url": "https://www.cnindex.com.cn/zh_information/notices_news/2013/201312/P020191213350266428651.pdf",
+        "removes_codes": [
+          "300021",
+          "300102",
+          "300103",
+          "300136",
+          "300175",
+          "300181",
+          "300267"
+        ],
+        "effective_date_basis": "explicit_in_official_notice_or_verified_source"
+      },
+      {
         "notice_date": "2014-06-16",
         "effective_date": "2014-07-01",
         "adds_count": 6,
@@ -181541,9 +181572,28 @@
         "effective_date": "2016-07-01",
         "adds_count": 7,
         "removes_count": 7,
-        "row_extraction": "names_only",
-        "url": "https://www.szse.cn/aboutus/trends/news/t20160620_518745.html",
-        "note": "July 2016 first trading day.",
+        "row_extraction": "codes_structured_verified",
+        "url": "https://www.cnindex.com.cn/zh_information/notices_news/2016/201606/P020191213349483925332.pdf",
+        "note": "Official CNI PDF page 4 contains the full ChiNext additions and removals table.",
+        "adds_codes": [
+          "300009",
+          "300014",
+          "300098",
+          "300152",
+          "300205",
+          "300364",
+          "300496"
+        ],
+        "code_list_source_url": "https://www.cnindex.com.cn/zh_information/notices_news/2016/201606/P020191213349483925332.pdf",
+        "removes_codes": [
+          "300004",
+          "300012",
+          "300039",
+          "300266",
+          "300359",
+          "300276",
+          "300413"
+        ],
         "effective_date_basis": "official_first_trading_day_plus_exchange_calendar"
       },
       {
