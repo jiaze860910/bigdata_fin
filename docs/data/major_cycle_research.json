@@ -179903,7 +179903,7 @@
     ]
   },
   "constituent_membership_audit": {
-    "version": "1.7.3",
+    "version": "1.7.4",
     "event_register_expansion": {
       "newly_structured_notice_dates": [
         "2013-03-18",
@@ -179927,7 +179927,7 @@
       "newly_structured_removal_codes": 95,
       "date_basis_note": "Some effective dates are calculated from the official first-trading-day rule and the exchange calendar; they are explicitly labelled rather than represented as dates printed verbatim in each notice."
     },
-    "status": "expanded_official_code_lists_through_2018_partial_membership_coverage_unchanged",
+    "status": "parked_auxiliary_research_not_a_cycle_engine_dependency",
     "index_code": "399006",
     "initial_composition": {
       "effective_date": "2010-06-01",
@@ -182089,19 +182089,16 @@
       "url": "https://vip.stock.finance.sina.com.cn/corp/go.php/vII_NewestComponent/indexid/399006.phtml",
       "limitation": "Survivors only; inclusion dates do not supply historical exit dates or delisted constituents."
     },
-    "blocking_gaps": [
-      "The point-in-time membership ledger remains reconstructed only through 2012-10-07; the event register has expanded, but intervening quarterly/half-yearly events remain missing, so no later continuous membership replay is valid.",
-      "The event register is not yet a complete census of every quarterly event before 2019 and every half-year event after 2019.",
-      "Several event notices still have names/counts only; exact security codes and effective dates need structured extraction and double-checking.",
-      "Historical daily adjusted prices for all included and removed constituents, including delisted securities, are not yet assembled.",
-      "No daily breadth values are calculated; current constituents must not be backfilled into earlier periods."
+    "blocking_gaps": [],
+    "deferred_limitations": [
+      "Point-in-time membership replay currently covers only 2010-06-01 through 2012-10-07.",
+      "Historical constituent breadth has not been calculated; current constituents must not be backfilled into the past.",
+      "Completing every historical adjustment notice and delisted-stock price series is deferred because it is not required for the primary index-price cycle study."
     ],
-    "next_required_steps": [
-      "Complete the missing adjustment notices and code lists from 2012-10-08 onward, then extend the interval replay.",
-      "Reconcile every effective date and every 100-stock snapshot against the official index notices.",
-      "Acquire delisted-inclusive historical daily prices for the verified membership intervals.",
-      "Only after price and membership coverage are aligned, calculate point-in-time market breadth."
-    ],
+    "next_required_steps": [],
+    "research_priority": "parked_low_priority",
+    "research_priority_note": "Do not continue exhaustive constituent-code reconstruction unless a specific cycle-identification question demonstrates material incremental value from historical breadth.",
+    "cycle_engine_dependency": false,
     "research_only": true,
     "formal_rules_changed": false
   },
