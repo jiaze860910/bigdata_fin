@@ -1,7 +1,7 @@
 import unittest
 from cyb_constituent_membership import (
     INITIAL_COMPOSITION, RULE_HISTORY, VERIFIED_ADJUSTMENT_EVENTS,
-    build_constituent_membership_audit,
+    STRUCTURED_CODE_LISTS, build_constituent_membership_audit,
 )
 
 
@@ -35,6 +35,20 @@ class ConstituentMembershipAuditTests(unittest.TestCase):
         self.assertEqual(audit["membership_interval_count"], 0)
         self.assertEqual(audit["breadth_observations"], 0)
         self.assertEqual(audit["point_in_time_membership_coverage"], "not_established")
+
+    def test_v167_structured_official_code_lists_are_well_formed(self):
+        audit = build_constituent_membership_audit()
+        self.assertEqual(audit["version"], "1.6.7")
+        self.assertGreaterEqual(audit["events_with_structured_code_lists"], 8)
+        for notice_date, codes in STRUCTURED_CODE_LISTS.items():
+            self.assertEqual(len(codes["adds"]), len(set(codes["adds"])))
+            self.assertEqual(len(codes["removes"]), len(set(codes["removes"])))
+            self.assertTrue(all(len(code) == 6 and code.isdigit() for code in codes["adds"] + codes["removes"]))
+            self.assertFalse(set(codes["adds"]) & set(codes["removes"]))
+            event = next(x for x in audit["adjustment_events"] if x["notice_date"] == notice_date)
+            self.assertEqual(event["adds_count"], len(codes["adds"]))
+            self.assertEqual(event["removes_count"], len(codes["removes"]))
+            self.assertEqual(event["row_extraction"], "codes_structured_verified")
 
     def test_no_formal_strategy_changes(self):
         self.assertTrue(build_constituent_membership_audit()["formal_rules_changed"] is False)
