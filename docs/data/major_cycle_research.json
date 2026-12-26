@@ -179937,7 +179937,7 @@
     "rule_frequency_transition_date": "2019-03-01",
     "adjustment_event_count": 30,
     "events_with_verified_effective_date": 14,
-    "events_with_structured_code_rows": 12,
+    "events_with_code_lists_visible_in_source": 12,
     "events_with_partial_or_unextracted_rows": 18,
     "adjustment_events": [
       {
