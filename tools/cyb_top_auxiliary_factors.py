@@ -42,7 +42,7 @@ def _features(bars, i):
     range_pct = (b["high"]-b["low"])/b["close"]*100 if b["close"] else None
     range_med = median(prior_ranges) if prior_ranges else None
     trailing_volatility = [((x["high"]-x["low"])/x["close"]*100)
-                           for x in bars[max(0, i-3):i+1] if x["close"] > 0]
+                           for x in bars[max(0, i-2):i+1] if x["close"] > 0]
     vol3 = sum(trailing_volatility)/len(trailing_volatility) if trailing_volatility else None
     vol12 = sum(prior_ranges)/len(prior_ranges) if prior_ranges else None
     prior_high = max((x["high"] for x in bars[max(0, i-6):i]), default=None)
