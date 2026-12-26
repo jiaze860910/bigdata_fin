@@ -3000,6 +3000,93 @@ def bear_trigger_forward_performance_audit(weekly, daily_ohlc, episode_audit, ho
     }
 
 
+
+def bear_trigger_feature_association_audit(episode_audit, forward_audit, horizons=(13, 26)):
+    """描述触发周既有特征与未来收益的秩相关；不拟合阈值或生成信号。"""
+    episodes = {x["start_date"]: x for x in episode_audit.get("all_episodes", [])}
+    event_rows = forward_audit.get("event_rows", [])
+
+    def rank(values):
+        order = sorted(range(len(values)), key=lambda i: values[i])
+        ranks = [0.0] * len(values)
+        pos = 0
+        while pos < len(order):
+            end = pos + 1
+            while end < len(order) and values[order[end]] == values[order[pos]]:
+                end += 1
+            avg = (pos + 1 + end) / 2
+            for k in range(pos, end):
+                ranks[order[k]] = avg
+            pos = end
+        return ranks
+
+    def spearman(xs, ys):
+        if len(xs) < 3:
+            return None
+        rx, ry = rank(xs), rank(ys)
+        mx, my = sum(rx) / len(rx), sum(ry) / len(ry)
+        cov = sum((x - mx) * (y - my) for x, y in zip(rx, ry))
+        vx = sum((x - mx) ** 2 for x in rx)
+        vy = sum((y - my) ** 2 for y in ry)
+        if not vx or not vy:
+            return None
+        return round(cov / (vx * vy) ** 0.5, 3)
+
+    feature_fields = {
+        "low_break_pct": "13周低点跌破幅度",
+        "ma20_4w_change_pct": "MA20四周斜率",
+        "ma40_4w_change_pct": "MA40四周斜率"
+    }
+    correlations = []
+    detailed_rows = []
+    for horizon in horizons:
+        joined = []
+        for event in event_rows:
+            if event["horizon_weeks"] != horizon:
+                continue
+            episode = episodes.get(event["trigger_date"])
+            if not episode:
+                continue
+            trigger = episode.get("first_trigger", {})
+            row = {
+                "trigger_date": event["trigger_date"],
+                "episode_duration_weeks": event["episode_duration_weeks"],
+                "horizon_weeks": horizon,
+                "forward_return_pct": event["forward_return_pct"],
+                **{key: trigger.get(key) for key in feature_fields}
+            }
+            if all(row.get(k) is not None for k in feature_fields):
+                joined.append(row)
+        for key, label in feature_fields.items():
+            usable = [x for x in joined if x.get(key) is not None]
+            correlations.append({
+                "horizon_weeks": horizon,
+                "feature": key,
+                "feature_label": label,
+                "sample_count": len(usable),
+                "spearman_rho": spearman(
+                    [float(x[key]) for x in usable],
+                    [float(x["forward_return_pct"]) for x in usable])
+            })
+        detailed_rows.extend(joined)
+    return {
+        "method": "只使用触发周已知的13周低点跌破幅度、MA20/MA40四周斜率；与未来13/26周收益计算Spearman秩相关。不划分最优区间、不搜索阈值。",
+        "correlations": correlations,
+        "event_rows": detailed_rows,
+        "sample_is_small_and_dependent": True,
+        "no_threshold_optimization": True,
+        "causal_features_only": True,
+        "research_only": True,
+        "limitations": [
+            "相关性不代表因果关系；样本来自少数大周期，事件间可能重叠且不独立。",
+            "所有触发本身已要求MA20、MA40斜率为负，斜率范围受条件筛选限制，相关性可能被压缩。",
+            "样本量不足以据此制定分档阈值、概率或正式过滤条件。",
+            "仅用于判断已有变量是否值得继续观察，不改变策略A、正式六阶段、仓位阈值或cron。"
+        ]
+    }
+
+
+
 def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=None, daily_ohlcv=None):
     weekly = weekly_bars(rows)
     research = {}
@@ -3048,6 +3135,8 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         weekly, bear_risk_rule_comparison, rolling_full_cycle.get("phases", []))
     bear_trigger_forward_performance = bear_trigger_forward_performance_audit(
         weekly, daily_ohlc or [], bear_single_week_episode_stability)
+    bear_trigger_feature_association = bear_trigger_feature_association_audit(
+        bear_single_week_episode_stability, bear_trigger_forward_performance)
     lifecycle_audit = full_cycle_lifecycle_audit(
         full_cycle_state_machine, full_cycle_phase_signals, label_audit,
         bear_audit, as_of_date=rows[-1][0].isoformat())
@@ -3138,6 +3227,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         "direction_locked_confirmation_ablation_audit": direction_locked_confirmation_ablation,
         "bear_single_week_episode_stability_audit": bear_single_week_episode_stability,
         "bear_trigger_forward_performance_audit": bear_trigger_forward_performance,
+        "bear_trigger_feature_association_audit": bear_trigger_feature_association,
         "full_cycle_lifecycle_audit": lifecycle_audit,
         "monthly_ema_fan_audit": monthly_ema_fan,
         "monthly_fan_weekly_gate_audit": monthly_fan_gate,
