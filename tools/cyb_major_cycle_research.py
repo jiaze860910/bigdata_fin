@@ -30,6 +30,7 @@ from cyb_dual_recovery_paths import dual_recovery_path_audit
 from cyb_midcycle_reacceleration import midcycle_reacceleration_audit
 from cyb_top_bear_transition import top_bear_transition_audit
 from cyb_top_risk_causal import causal_top_risk_replay
+from cyb_top_auxiliary_factors import causal_auxiliary_top_risk_audit
 
 DEFAULT_CSV = Path("real_data/01_指数数据/cyb_index_daily.csv")
 DEFAULT_OUTPUT = Path("research/cyb_major_cycle_research.json")
@@ -79,6 +80,27 @@ def load_daily_ohlc(path: Path):
             if low <= 0 or high < low or not low <= close <= high:
                 raise ValueError(f"第{n}行OHLC价格关系无效")
             output.append((d, close, high, low))
+    return sorted(output, key=lambda x: x[0])
+
+
+def load_daily_ohlcv(path: Path):
+    """读取月度顶部辅助因子研究所需OHLCV；不改变主引擎数据输入。"""
+    output = []
+    with path.open("r", encoding="utf-8-sig", newline="") as f:
+        reader = csv.DictReader(f)
+        required = {"date", "open", "high", "low", "close", "volume"}
+        if not reader.fieldnames or not required.issubset(reader.fieldnames):
+            raise ValueError("OHLCV CSV必须包含date/open/high/low/close/volume字段")
+        for n, row in enumerate(reader, 2):
+            try:
+                d = date.fromisoformat(row["date"][:10])
+                values = [float(row[k].replace(",", "")) for k in ("open","high","low","close","volume")]
+            except Exception as exc:
+                raise ValueError(f"第{n}行OHLCV无效：{exc}") from exc
+            op, high, low, close, volume = values
+            if low <= 0 or high < low or not low <= close <= high or volume < 0:
+                raise ValueError(f"第{n}行OHLCV价格或成交量关系无效")
+            output.append((d, op, high, low, close, volume))
     return sorted(output, key=lambda x: x[0])
 
 
@@ -2682,7 +2704,7 @@ def full_cycle_state_machine_audit(weekly, rolling_audit, bear_rule_audit, revok
 
 
 
-def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=None):
+def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=None, daily_ohlcv=None):
     weekly = weekly_bars(rows)
     research = {}
     for threshold in thresholds:
@@ -2781,10 +2803,11 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
     midcycle_reacceleration_audit_result = midcycle_reacceleration_audit(monthly_ema_fan.get("monthly_states", []), monthly_fan_three_path.get("monthly_path_states", []), label_audit, analysis_start=START_DATE.isoformat())
     top_bear_transition_audit_result = top_bear_transition_audit(monthly_ema_fan.get("monthly_states", []), label_audit)
     top_risk_causal_replay_result = causal_top_risk_replay(monthly_ema_fan.get("monthly_states", []), label_audit)
+    top_auxiliary_factors_result = causal_auxiliary_top_risk_audit(daily_ohlcv or [], label_audit)
     trough_coverage = historical_trough_coverage_audit(bottom_formation["weekly_states"], daily_ohlc if daily_ohlc is not None else [(d, close, close, close) for d, close in rows], bear_audit)
     return {
         "model": "创业板完整大周期研究版",
-        "version": "1.6.1",
+        "version": "1.6.2",
         "data_start": rows[0][0].isoformat(),
         "analysis_start": START_DATE.isoformat(),
         "data_end": rows[-1][0].isoformat(),
@@ -2840,6 +2863,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         "midcycle_reacceleration_audit": midcycle_reacceleration_audit_result,
         "top_bear_transition_audit": top_bear_transition_audit_result,
         "top_risk_causal_replay": top_risk_causal_replay_result,
+        "top_auxiliary_factors": top_auxiliary_factors_result,
         "historical_trough_coverage_audit": trough_coverage,
         "walk_forward": {
             "method": "周MA20/40/60结构、MA20/40四周斜率；熊市预警需连续3周收盘低于MA20且MA20下行；牛市确认需连续3周收盘>MA20>MA40>MA60且MA20/40均上行。",
@@ -2871,7 +2895,7 @@ def main():
     parser.add_argument("--output", type=Path, default=DEFAULT_OUTPUT)
     args = parser.parse_args()
     rows = load_daily(args.csv)
-    report = build_report(rows, daily_ohlc=load_daily_ohlc(args.csv))
+    report = build_report(rows, daily_ohlc=load_daily_ohlc(args.csv), daily_ohlcv=load_daily_ohlcv(args.csv))
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({
