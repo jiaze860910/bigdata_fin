@@ -20,10 +20,12 @@ from pathlib import Path
 
 CSV_PATH = Path("real_data/01_指数数据/cyb_index_daily.csv")
 SYMBOL = "sz399006"
-SOURCE = "Tencent 399006 unadjusted daily index K-line"
-BACKUP_SOURCE = "Eastmoney 399006 unadjusted daily index K-line"
+SOURCE = "Tencent 399006 unadjusted daily index K-line (volume normalized to shares)"
+BACKUP_SOURCE = "Eastmoney 399006 unadjusted daily index K-line (volume normalized to shares)"
 OVERLAP_DAYS = 30
 CLOSE_TOLERANCE = 0.05
+VOLUME_RAW_TO_SHARES = 100
+VOLUME_UNIT = "shares"
 FIELDS = ["date", "open", "high", "low", "close", "volume"]
 CHINA_TZ = ZoneInfo("Asia/Shanghai")
 
@@ -43,6 +45,11 @@ def expected_data_cutoff_date(china_now: datetime) -> date:
     if china_now.hour < 18:
         return china_now.date() - timedelta(days=1)
     return china_now.date()
+
+
+def normalize_provider_volume_to_shares(raw_volume):
+    """Tencent/Eastmoney index K-line volume is returned in lots (100 shares)."""
+    return float(raw_volume) * VOLUME_RAW_TO_SHARES
 
 
 def fetch_tencent_bars():
@@ -86,7 +93,7 @@ def fetch_tencent_bars():
                     "close": float(row[2]),
                     "high": float(row[3]),
                     "low": float(row[4]),
-                    "volume": float(row[5]),
+                    "volume": normalize_provider_volume_to_shares(row[5]),
                 }
 
             if len(bars) < 250:
@@ -119,7 +126,7 @@ def parse_eastmoney_bars(payload):
             "close": float(fields[2]),
             "high": float(fields[3]),
             "low": float(fields[4]),
-            "volume": float(fields[5]),
+            "volume": normalize_provider_volume_to_shares(fields[5]),
         }
     if len(bars) < 250:
         raise RuntimeError(f"Unexpectedly short Eastmoney history: {len(bars)} rows")
@@ -343,6 +350,9 @@ def main():
         "symbol": "399006",
         "source": source_used,
         "price_basis": "unadjusted_index_daily",
+        "volume_unit": VOLUME_UNIT,
+        "raw_provider_volume_unit": "lots_of_100_shares",
+        "raw_volume_to_shares_multiplier": VOLUME_RAW_TO_SHARES,
         "old_latest_date": old_latest.isoformat(),
         "overlap_start": overlap_start.isoformat(),
         "overlap_sessions_checked": len(common_recent),
