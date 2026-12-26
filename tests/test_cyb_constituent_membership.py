@@ -94,9 +94,9 @@ class ConstituentMembershipAuditTests(unittest.TestCase):
             self.assertEqual(event["removes_count"], count)
             self.assertEqual(event["row_extraction"], "codes_structured_verified")
             self.assertTrue(event["code_list_source_url"].startswith("https://"))
-        self.assertEqual(audit["event_register_expansion"]["newly_structured_event_count"], 13)
-        self.assertEqual(audit["event_register_expansion"]["newly_structured_addition_codes"], 84)
-        self.assertEqual(audit["event_register_expansion"]["newly_structured_removal_codes"], 84)
+        self.assertEqual(audit["event_register_expansion"]["newly_structured_event_count"], 15)
+        self.assertEqual(audit["event_register_expansion"]["newly_structured_addition_codes"], 95)
+        self.assertEqual(audit["event_register_expansion"]["newly_structured_removal_codes"], 95)
 
     def test_v172_official_2013_and_2016_code_lists(self):
         audit = build_constituent_membership_audit()
@@ -119,9 +119,9 @@ class ConstituentMembershipAuditTests(unittest.TestCase):
             self.assertEqual(event["removes_count"], 7)
             self.assertEqual(event["code_list_source_url"].startswith("https://"), True)
         expansion = audit["event_register_expansion"]
-        self.assertEqual(expansion["newly_structured_event_count"], 2)
-        self.assertEqual(expansion["newly_structured_addition_codes"], 11)
-        self.assertEqual(expansion["newly_structured_removal_codes"], 11)
+        self.assertEqual(expansion["newly_structured_event_count"], 15)
+        self.assertEqual(expansion["newly_structured_addition_codes"], 95)
+        self.assertEqual(expansion["newly_structured_removal_codes"], 95)
         self.assertEqual(audit["membership_replay"]["coverage_end_inclusive"], "2012-10-07")
         self.assertEqual(audit["breadth_observations"], 0)
 
