@@ -3424,7 +3424,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         bear_single_week_episode_stability, bear_trigger_forward_performance)
     lifecycle_audit = full_cycle_lifecycle_audit(
         full_cycle_state_machine, full_cycle_phase_signals, label_audit,
-        bear_audit, as_of_date=rows[-1][0].isoformat())
+        bear_audit, as_of_date=rows[-1][0].isoformat(), daily_ohlc=daily_ohlc)
     monthly_ema_fan = monthly_ema_fan_audit(
         rows, label_audit, as_of_date=rows[-1][0].isoformat())
     monthly_fan_gate = monthly_fan_weekly_gate_audit(
