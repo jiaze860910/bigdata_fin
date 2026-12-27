@@ -169,6 +169,38 @@ def _deep_drawdown_event_audit(daily_ohlc, weekly_states, entry_threshold=0.20,
             event["days_to_bear_confirmed"] = (_date.fromisoformat(later_confirmed) -
                                                _date.fromisoformat(trigger)).days
 
+    sensitivity = []
+    for threshold in (0.20, 0.25, 0.30):
+        open_event = None
+        threshold_events = []
+        for i, row in enumerate(daily):
+            day = str(row[0])[:10]
+            if day < analysis_start:
+                continue
+            start = max(0, i - window + 1)
+            peak_row = max(daily[start:i + 1], key=lambda x: float(x[1]))
+            dd = float(row[1]) / float(peak_row[1]) - 1 if float(peak_row[1]) else 0.0
+            if open_event is None and dd <= -threshold:
+                open_event = {"trigger_date": day, "max_drawdown_pct": round(dd * 100, 2)}
+            elif open_event is not None:
+                if dd * 100 < open_event["max_drawdown_pct"]:
+                    open_event["max_drawdown_pct"] = round(dd * 100, 2)
+                    open_event["max_drawdown_date"] = day
+                if dd >= -exit_threshold:
+                    open_event["end_date"] = day
+                    threshold_events.append(open_event)
+                    open_event = None
+        if open_event is not None:
+            open_event["status"] = "open_at_data_end"
+            threshold_events.append(open_event)
+        sensitivity.append({
+            "entry_threshold_pct": -threshold * 100,
+            "exit_threshold_pct": -exit_threshold * 100,
+            "event_count": len(threshold_events),
+            "open_event_count": sum(x.get("status") == "open_at_data_end" for x in threshold_events),
+            "events": threshold_events,
+        })
+
     return {
         "method": (
             "独立风险事件定义：收盘价相对过去252个交易日滚动最高收盘价回撤达到20%触发；"
@@ -180,6 +212,7 @@ def _deep_drawdown_event_audit(daily_ohlc, weekly_states, entry_threshold=0.20,
         "rolling_window_trading_days": window,
         "event_count": len(events),
         "events": events,
+        "threshold_sensitivity": sensitivity,
         "retrospective_extrema_used_for_live_trigger": False,
         "changes_causal_cycle_identity": False,
         "research_only": True,
