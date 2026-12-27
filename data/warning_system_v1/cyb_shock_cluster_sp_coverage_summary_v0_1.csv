@@ -1,0 +1,19 @@
+metric,value,notes
+weekly_observations,849,2010-05-31至2026-12-21
+shock_weeks,75,周收盘跌幅≤-5%或周内最低价相对前收盘≤-10%
+merged_clusters_primary,58,连续命中或中间允许1个非命中周
+clusters_prior_S_warning,24,WATCH/ACTIVE/TEMP_GAP均视为有预警信息
+clusters_prior_P_warning,20,WATCH/ACTIVE/TEMP_GAP均视为有预警信息
+clusters_any_prior_warning,26,S或P至少一个非INACTIVE
+clusters_no_prior_warning,32,S与P在冲击前均INACTIVE
+no_prior_warning_later_S_activation_8w,9,冲击后8周内出现S ACTIVATE
+no_prior_warning_later_P_activation_8w,3,冲击后8周内出现P ACTIVATE
+no_prior_warning_later_any_activation_8w,9,S/P按冲击簇去重
+no_prior_warning_no_activation_8w,23,不等同误报
+mature_forward_13w,55,完整13周路径
+mature_forward_26w,54,完整26周路径
+all_clusters_forward13,"{""n"":55,""median_return"":2.69,""positive"":32,""negative"":23,""median_mdd"":-7.59}",收益中位数/正负数量/回撤中位数
+all_clusters_forward26,"{""n"":54,""median_return"":2.65,""positive"":34,""negative"":20,""median_mdd"":-8.32}",收益中位数/正负数量/回撤中位数
+prior_warning_forward13,"{""n"":23,""median_return"":2.69,""positive"":14,""negative"":9,""median_mdd"":-7.59}",非独立样本描述统计
+no_prior_warning_forward13,"{""n"":32,""median_return"":3.42,""positive"":18,""negative"":14,""median_mdd"":-6.97}",非独立样本描述统计
+no_prior_warning_forward26,"{""n"":31,""median_return"":9.95,""positive"":20,""negative"":11,""median_mdd"":-8.04}",非独立样本描述统计
