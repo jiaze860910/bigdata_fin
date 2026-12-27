@@ -161,8 +161,8 @@ class FullCycleLifecycleAuditTests(unittest.TestCase):
         self.assertEqual(event["trigger_date"], "2013-01-03")
         self.assertEqual(event["state_at_trigger"], "bull_confirmed")
         self.assertEqual(event["max_drawdown_date"], "2013-01-04")
-        self.assertEqual(event["first_bear_watch_on_or_after_trigger"], "2013-01-04")
-        self.assertEqual(event["first_bear_confirmed_on_or_after_trigger"], "2013-01-05")
+        self.assertEqual(event["first_bear_watch_within_event"], "2013-01-04")
+        self.assertEqual(event["first_bear_confirmed_within_event"], "2013-01-05")
         self.assertEqual(event["days_to_bear_confirmed"], 2)
         self.assertFalse(result["changes_causal_cycle_identity"])
 
