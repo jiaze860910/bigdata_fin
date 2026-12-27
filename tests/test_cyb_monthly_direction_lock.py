@@ -55,10 +55,10 @@ class MonthlyCandidateDirectionLockTests(unittest.TestCase):
         baseline = {"transitions": [
             {"date": self.days[0].isoformat(), "from": None, "to": "bull"},
         ]}
-        result = self.run_replay({0, 1, 2}, set(), months, baseline)
-        self.assertEqual(result["bull_confirmation_event_count"], 3)
+        result = self.run_replay({0, 4}, set(), months, baseline)
+        self.assertEqual(result["bull_confirmation_event_count"], 2)
         self.assertEqual(result["accepted_new_cycle_unlock_count"], 1)
-        self.assertEqual(result["bull_continuation_event_count"], 2)
+        self.assertEqual(result["bull_continuation_event_count"], 1)
         self.assertEqual(result["blocked_new_cycle_unlock_count"], 0)
 
     def test_bear_to_bull_unlock_waits_for_completed_month_candidate(self):
