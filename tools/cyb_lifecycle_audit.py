@@ -182,7 +182,7 @@ def _deep_drawdown_event_audit(daily_ohlc, weekly_states, entry_threshold=0.20,
 
 def full_cycle_lifecycle_audit(
     state_machine, phase_signal_audit, historical_cycle_labels,
-    bear_phase_audit, as_of_date=None
+    bear_phase_audit, as_of_date=None, daily_ohlc=None
 ):
     """Assemble causal state runs and retrospective phase attribution separately."""
     weekly = list((state_machine or {}).get("weekly_states", []))
@@ -190,6 +190,7 @@ def full_cycle_lifecycle_audit(
     episodes = _group_state_episodes(weekly)
 
     cycle_identity = _cycle_identity_audit(episodes)
+    deep_drawdown_events = _deep_drawdown_event_audit(daily_ohlc, weekly)
 
     stage_counts = {}
     for item in episodes:
@@ -269,6 +270,7 @@ def full_cycle_lifecycle_audit(
         "version": "1.2.4",
         "as_of_date": as_of_date or (_date_key(latest_week) if latest_week else None),
         "cycle_identity_audit": cycle_identity,
+        "deep_drawdown_event_audit": deep_drawdown_events,
         "causal_state_machine": {
             "weekly_observation_count": len(weekly),
             "state_episode_count": len(episodes),
