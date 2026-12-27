@@ -101367,6 +101367,287 @@
         ]
       }
     ],
+    "bull_persistence_sensitivity": [
+      {
+        "bull_strict_condition_consecutive_weeks": 1,
+        "direction_change_count": 6,
+        "latest_direction": "bear",
+        "transitions": [
+          {
+            "date": "2013-03-08",
+            "from": null,
+            "to": "bull",
+            "close": 864.699
+          },
+          {
+            "date": "2016-03-04",
+            "from": "bull",
+            "to": "bear",
+            "close": 1907.041
+          },
+          {
+            "date": "2019-09-20",
+            "from": "bear",
+            "to": "bull",
+            "close": 1705.047
+          },
+          {
+            "date": "2022-03-11",
+            "from": "bull",
+            "to": "bear",
+            "close": 2665.462
+          },
+          {
+            "date": "2024-12-06",
+            "from": "bear",
+            "to": "bull",
+            "close": 2267.064
+          },
+          {
+            "date": "2026-10-23",
+            "from": "bull",
+            "to": "bear",
+            "close": 2684.1
+          }
+        ],
+        "phase_attribution": [
+          {
+            "phase_type": "major_bull",
+            "start_date": "2012-11-30",
+            "end_date": "2015-06-12",
+            "first_aligned_confirmation_date": "2013-03-08",
+            "aligned_delay_weeks": 14.0,
+            "opposing_direction_changes": 0
+          },
+          {
+            "phase_type": "bear_market",
+            "start_date": "2015-06-12",
+            "end_date": "2019-01-04",
+            "first_aligned_confirmation_date": "2016-03-04",
+            "aligned_delay_weeks": 38.0,
+            "opposing_direction_changes": 0
+          },
+          {
+            "phase_type": "major_bull",
+            "start_date": "2019-01-04",
+            "end_date": "2021-08-06",
+            "first_aligned_confirmation_date": "2019-09-20",
+            "aligned_delay_weeks": 37.0,
+            "opposing_direction_changes": 0
+          },
+          {
+            "phase_type": "bear_market",
+            "start_date": "2021-08-06",
+            "end_date": "2024-09-13",
+            "first_aligned_confirmation_date": "2022-03-11",
+            "aligned_delay_weeks": 31.0,
+            "opposing_direction_changes": 0
+          },
+          {
+            "phase_type": "major_bull",
+            "start_date": "2024-09-13",
+            "end_date": "2026-06-18",
+            "first_aligned_confirmation_date": "2024-12-06",
+            "aligned_delay_weeks": 12.0,
+            "opposing_direction_changes": 0
+          },
+          {
+            "phase_type": "bear_market",
+            "start_date": "2026-06-18",
+            "end_date": null,
+            "first_aligned_confirmation_date": "2026-10-23",
+            "aligned_delay_weeks": 18.14,
+            "opposing_direction_changes": 0
+          }
+        ]
+      },
+      {
+        "bull_strict_condition_consecutive_weeks": 2,
+        "direction_change_count": 6,
+        "latest_direction": "bear",
+        "transitions": [
+          {
+            "date": "2013-03-15",
+            "from": null,
+            "to": "bull",
+            "close": 853.906
+          },
+          {
+            "date": "2016-03-04",
+            "from": "bull",
+            "to": "bear",
+            "close": 1907.041
+          },
+          {
+            "date": "2019-09-27",
+            "from": "bear",
+            "to": "bull",
+            "close": 1647.533
+          },
+          {
+            "date": "2022-03-11",
+            "from": "bull",
+            "to": "bear",
+            "close": 2665.462
+          },
+          {
+            "date": "2024-12-13",
+            "from": "bear",
+            "to": "bull",
+            "close": 2235.259
+          },
+          {
+            "date": "2026-10-23",
+            "from": "bull",
+            "to": "bear",
+            "close": 2684.1
+          }
+        ],
+        "phase_attribution": [
+          {
+            "phase_type": "major_bull",
+            "start_date": "2012-11-30",
+            "end_date": "2015-06-12",
+            "first_aligned_confirmation_date": "2013-03-15",
+            "aligned_delay_weeks": 15.0,
+            "opposing_direction_changes": 0
+          },
+          {
+            "phase_type": "bear_market",
+            "start_date": "2015-06-12",
+            "end_date": "2019-01-04",
+            "first_aligned_confirmation_date": "2016-03-04",
+            "aligned_delay_weeks": 38.0,
+            "opposing_direction_changes": 0
+          },
+          {
+            "phase_type": "major_bull",
+            "start_date": "2019-01-04",
+            "end_date": "2021-08-06",
+            "first_aligned_confirmation_date": "2019-09-27",
+            "aligned_delay_weeks": 38.0,
+            "opposing_direction_changes": 0
+          },
+          {
+            "phase_type": "bear_market",
+            "start_date": "2021-08-06",
+            "end_date": "2024-09-13",
+            "first_aligned_confirmation_date": "2022-03-11",
+            "aligned_delay_weeks": 31.0,
+            "opposing_direction_changes": 0
+          },
+          {
+            "phase_type": "major_bull",
+            "start_date": "2024-09-13",
+            "end_date": "2026-06-18",
+            "first_aligned_confirmation_date": "2024-12-13",
+            "aligned_delay_weeks": 13.0,
+            "opposing_direction_changes": 0
+          },
+          {
+            "phase_type": "bear_market",
+            "start_date": "2026-06-18",
+            "end_date": null,
+            "first_aligned_confirmation_date": "2026-10-23",
+            "aligned_delay_weeks": 18.14,
+            "opposing_direction_changes": 0
+          }
+        ]
+      },
+      {
+        "bull_strict_condition_consecutive_weeks": 3,
+        "direction_change_count": 6,
+        "latest_direction": "bear",
+        "transitions": [
+          {
+            "date": "2013-03-22",
+            "from": null,
+            "to": "bull",
+            "close": 882.001
+          },
+          {
+            "date": "2016-03-04",
+            "from": "bull",
+            "to": "bear",
+            "close": 1907.041
+          },
+          {
+            "date": "2019-09-30",
+            "from": "bear",
+            "to": "bull",
+            "close": 1627.545
+          },
+          {
+            "date": "2022-03-11",
+            "from": "bull",
+            "to": "bear",
+            "close": 2665.462
+          },
+          {
+            "date": "2024-12-20",
+            "from": "bear",
+            "to": "bull",
+            "close": 2209.662
+          },
+          {
+            "date": "2026-10-23",
+            "from": "bull",
+            "to": "bear",
+            "close": 2684.1
+          }
+        ],
+        "phase_attribution": [
+          {
+            "phase_type": "major_bull",
+            "start_date": "2012-11-30",
+            "end_date": "2015-06-12",
+            "first_aligned_confirmation_date": "2013-03-22",
+            "aligned_delay_weeks": 16.0,
+            "opposing_direction_changes": 0
+          },
+          {
+            "phase_type": "bear_market",
+            "start_date": "2015-06-12",
+            "end_date": "2019-01-04",
+            "first_aligned_confirmation_date": "2016-03-04",
+            "aligned_delay_weeks": 38.0,
+            "opposing_direction_changes": 0
+          },
+          {
+            "phase_type": "major_bull",
+            "start_date": "2019-01-04",
+            "end_date": "2021-08-06",
+            "first_aligned_confirmation_date": "2019-09-30",
+            "aligned_delay_weeks": 38.43,
+            "opposing_direction_changes": 0
+          },
+          {
+            "phase_type": "bear_market",
+            "start_date": "2021-08-06",
+            "end_date": "2024-09-13",
+            "first_aligned_confirmation_date": "2022-03-11",
+            "aligned_delay_weeks": 31.0,
+            "opposing_direction_changes": 0
+          },
+          {
+            "phase_type": "major_bull",
+            "start_date": "2024-09-13",
+            "end_date": "2026-06-18",
+            "first_aligned_confirmation_date": "2024-12-20",
+            "aligned_delay_weeks": 14.0,
+            "opposing_direction_changes": 0
+          },
+          {
+            "phase_type": "bear_market",
+            "start_date": "2026-06-18",
+            "end_date": null,
+            "first_aligned_confirmation_date": "2026-10-23",
+            "aligned_delay_weeks": 18.14,
+            "opposing_direction_changes": 0
+          }
+        ]
+      }
+    ],
     "transitions": [
       {
         "date": "2013-03-22",
