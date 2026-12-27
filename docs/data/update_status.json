@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-27T11:40:25.540198+00:00",
+  "checked_at": "2026-12-27T11:41:30.949020+00:00",
   "symbol": "399006",
   "source": "Tencent 399006 unadjusted daily index K-line (volume normalized to shares)",
   "status": "already_current",
@@ -11,9 +11,5 @@
   "calendar_status": "available",
   "freshness_status": "current",
   "expected_sessions_since_latest": 0,
-  "missing_expected_session_dates": [],
-  "freshness_gate": "passed",
-  "strategy_refresh": "allowed",
-  "gate_phase": "current",
-  "gate_checked_at": "2026-12-27T19:40:27.349418+08:00"
+  "missing_expected_session_dates": []
 }
