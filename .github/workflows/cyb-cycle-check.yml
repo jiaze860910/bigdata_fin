@@ -4,6 +4,8 @@ on:
     paths:
       - 'tools/cyb_cycle_monitor.py'
       - 'tools/cyb_major_cycle_research.py'
+      - 'tools/cyb_monthly_direction_lock.py'
+      - 'tests/test_cyb_monthly_direction_lock.py'
       - 'tools/cyb_trend_momentum_maturity.py'
       - 'tools/cyb_trend_momentum_divergence.py'
       - 'tools/cyb_dual_recovery_paths.py'
