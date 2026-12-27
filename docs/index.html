@@ -1051,7 +1051,13 @@ fetch('data/major_cycle_research.json').then(r=>{if(!r.ok)throw new Error('研�
 
  const crossLayer=report.weekly_monthly_cross_layer_audit||{};
  const crossCounts=crossLayer.bottom_path_coverage_counts||{};
- const crossCases=crossLayer.case_diagnostics||{};
+ const crossCases={...(crossLayer.case_diagnostics||{})};
+ if(!crossCases['2013_recovery_confirmation']){
+  const event2013=(crossLayer.events||[]).find(x=>x.confirmation_date==='2013-03-22');
+  crossCases['2013_recovery_confirmation']=event2013
+   ? {target_date:'2013-03-22',match_status:'matched',...event2013}
+   : {target_date:'2013-03-22',match_status:'not_found_as_first_confirmation_event',interpretation:'2013恢复案例未匹配到本轮严格周线首确认事件。'};
+ }
  const crossLabels={2013_recovery_confirmation:'2013恢复确认',2019_recovery_confirmation:'2019恢复确认',2021_false_confirmation:'2021历史假确认',2024_recovery_confirmation:'2024恢复确认'};
  const crossCaseRows=Object.entries(crossCases).map(([key,x])=>{
   if(x.match_status!=='matched')return '<div class="kv"><span>'+crossLabels[key]+'｜'+x.target_date+'</span><b>未匹配｜未完成验证</b></div>';
