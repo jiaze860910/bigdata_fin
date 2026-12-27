@@ -38,7 +38,7 @@ class DirectionLockStartSensitivityTests(unittest.TestCase):
         result = direction_lock_start_date_sensitivity(
             weekly, rolling, bear, start_dates=("2024-01-19",), warmup_weeks=2)
         row = result["start_date_scenarios"][0]
-        self.assertIsNone(row["baseline_direction_at_start"])
+        self.assertEqual(row["baseline_direction_at_start"], "bull")
         self.assertEqual(row["reset_at_start"]["latest_direction"], "bear")
         self.assertEqual(row["warmup_40_weeks"]["warmup_initial_direction_at_start"], "bull")
 
