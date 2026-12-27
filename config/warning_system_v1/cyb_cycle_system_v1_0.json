@@ -1,54 +1,182 @@
 {
   "system_id": "cyb_bull_bear_cycle_v1",
-  "instrument": {"name_zh":"创业板指","ticker":"399006","asset_class":"宽基股票指数"},
+  "instrument": {
+    "name_zh": "创业板指",
+    "ticker": "399006",
+    "asset_class": "宽基股票指数"
+  },
   "cycle_states": [
-    {"id":"M1","name":"顶部反转","family":"TOP","role":"大周期转弱转换"},
-    {"id":"M2","name":"下跌开始","family":"BEAR","role":"下行结构启动"},
-    {"id":"M3","name":"深跌","family":"BEAR","role":"下行扩展/恐慌"},
-    {"id":"M4","name":"底部震荡","family":"BOTTOM","role":"低位区间构筑候选"},
-    {"id":"M5","name":"下跌反弹","family":"BEAR_RALLY","role":"熊市中的修复反弹"},
-    {"id":"M6","name":"反弹失败","family":"BEAR","role":"反弹失效后重新走弱"},
-    {"id":"M7","name":"底部反转","family":"REVERSAL","role":"中期结构转强"},
-    {"id":"M8","name":"主升开始","family":"BULL","role":"上行趋势推进"},
-    {"id":"M9","name":"状态未明","family":"UNRESOLVED","role":"证据不足/过渡状态"}
+    {
+      "id": "M1",
+      "name": "顶部反转",
+      "family": "TOP",
+      "role": "大周期转弱转换"
+    },
+    {
+      "id": "M2",
+      "name": "下跌开始",
+      "family": "BEAR",
+      "role": "下行结构启动"
+    },
+    {
+      "id": "M3",
+      "name": "深跌",
+      "family": "BEAR",
+      "role": "下行扩展/恐慌"
+    },
+    {
+      "id": "M4",
+      "name": "底部震荡",
+      "family": "BOTTOM",
+      "role": "低位区间构筑候选"
+    },
+    {
+      "id": "M5",
+      "name": "下跌反弹",
+      "family": "BEAR_RALLY",
+      "role": "熊市中的修复反弹"
+    },
+    {
+      "id": "M6",
+      "name": "反弹失败",
+      "family": "BEAR",
+      "role": "反弹失效后重新走弱"
+    },
+    {
+      "id": "M7",
+      "name": "底部反转",
+      "family": "REVERSAL",
+      "role": "中期结构转强"
+    },
+    {
+      "id": "M8",
+      "name": "主升开始",
+      "family": "BULL",
+      "role": "上行趋势推进"
+    },
+    {
+      "id": "M9",
+      "name": "状态未明",
+      "family": "UNRESOLVED",
+      "role": "证据不足/过渡状态"
+    }
   ],
   "transitions": [
-    {"from":"M1","to":"M2","type":"primary"},
-    {"from":"M2","to":"M3","type":"primary"},
-    {"from":"M3","to":"M4","type":"branch","prior_user_hypothesis_pct":20,"hypothesis_status":"UNTESTED"},
-    {"from":"M3","to":"M5","type":"branch","prior_user_hypothesis_pct":50,"hypothesis_status":"UNTESTED"},
-    {"from":"M5","to":"M6","type":"branch"},
-    {"from":"M6","to":"M3","type":"reversion"},
-    {"from":"M4","to":"M7","type":"reversal_attempt"},
-    {"from":"M5","to":"M7","type":"reversal_attempt"},
-    {"from":"M4","to":"M3","type":"failed_base"},
-    {"from":"M7","to":"M8","type":"primary"},
-    {"from":"M8","to":"M1","type":"cycle_close"},
-    {"from":"M7","to":"M4","type":"failed_reversal"},
-    {"from":"M7","to":"M3","type":"failed_reversal"}
+    {
+      "from": "M1",
+      "to": "M2",
+      "type": "primary"
+    },
+    {
+      "from": "M2",
+      "to": "M3",
+      "type": "primary"
+    },
+    {
+      "from": "M5",
+      "to": "M6",
+      "type": "branch"
+    },
+    {
+      "from": "M6",
+      "to": "M3",
+      "type": "reversion"
+    },
+    {
+      "from": "M4",
+      "to": "M7",
+      "type": "reversal_attempt"
+    },
+    {
+      "from": "M5",
+      "to": "M7",
+      "type": "reversal_attempt"
+    },
+    {
+      "from": "M4",
+      "to": "M3",
+      "type": "failed_base"
+    },
+    {
+      "from": "M7",
+      "to": "M8",
+      "type": "primary"
+    },
+    {
+      "from": "M8",
+      "to": "M1",
+      "type": "cycle_close"
+    },
+    {
+      "from": "M7",
+      "to": "M4",
+      "type": "failed_reversal"
+    },
+    {
+      "from": "M7",
+      "to": "M3",
+      "type": "failed_reversal"
+    },
+    {
+      "from": "M3",
+      "to": "M4",
+      "type": "branch",
+      "probability_status": "TO_BE_ESTIMATED_FROM_HISTORY"
+    },
+    {
+      "from": "M3",
+      "to": "M5",
+      "type": "branch",
+      "probability_status": "TO_BE_ESTIMATED_FROM_HISTORY"
+    }
   ],
-  "parallel_alerts": ["B1","B2","B3","B4","T1","T2","T3","T4"],
+  "parallel_alerts": [
+    "B1",
+    "B2",
+    "B3",
+    "B4",
+    "T1",
+    "T2",
+    "T3",
+    "T4"
+  ],
   "probability_layers": {
-    "current_state": {"mutually_exclusive":true,"must_include_unresolved":true,"sum_to":1.0},
-    "conditional_transition": {"conditioned_on_parent_state":true,"show_independent_cycle_count":true},
-    "forward_path": {"horizons_weeks":[13,26,52],"show_sample_count":true,"show_uncertainty":true}
+    "current_state": {
+      "mutually_exclusive": true,
+      "must_include_unresolved": true,
+      "sum_to": 1
+    },
+    "conditional_transition": {
+      "conditioned_on_parent_state": true,
+      "show_independent_cycle_count": true
+    },
+    "forward_path": {
+      "horizons_weeks": [
+        13,
+        26,
+        52
+      ],
+      "show_sample_count": true,
+      "show_uncertainty": true
+    }
   },
   "visual_output": {
-    "required_each_run":true,
-    "single_latest_cycle_overview_image":true,
-    "show_current_date":true,
-    "show_current_state_probabilities":true,
-    "show_branch_probabilities":true,
-    "show_technical_evidence":true,
-    "show_data_audit":true,
-    "show_probability_reliability":true
+    "required_each_run": true,
+    "single_latest_cycle_overview_image": true,
+    "show_current_date": true,
+    "show_current_state_probabilities": true,
+    "show_branch_probabilities": true,
+    "show_technical_evidence": true,
+    "show_data_audit": true,
+    "show_probability_reliability": true
   },
   "probability_policy": {
-    "never_invent":true,
-    "do_not_use_retrospective_zigzag_as_live_trigger":true,
-    "insufficient_sample_display":"证据不足",
-    "user_hypotheses_are_not_priors":true
+    "never_invent": true,
+    "do_not_use_retrospective_zigzag_as_live_trigger": true,
+    "insufficient_sample_display": "证据不足",
+    "user_hypotheses_are_not_priors": true,
+    "ignore_handwritten_example_percentages": true
   },
-  "data_as_of":"2026-12-25",
-  "status":"HISTORICAL_SKELETON_AND_FEATURE_BASELINE_IN_PROGRESS"
+  "data_as_of": "2026-12-25",
+  "status": "HISTORICAL_SKELETON_AND_FEATURE_BASELINE_IN_PROGRESS"
 }
