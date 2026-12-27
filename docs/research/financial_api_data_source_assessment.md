@@ -149,3 +149,17 @@ Artifact：`financial-api-cyb-audit`，保留至 2027-01-26。
 3. 在根因确认前，成交量字段继续隔离；价格OHLC仅用于辅助交叉核验，不把成交量接入研究指标或正式信号。
 
 本次诊断运行：GitHub Actions run 52146404175。Artifact含完整逐日成交量比值，未包含API密钥。
+
+
+### 5.5 外部口径线索
+
+- 国证指数网创业板指详情页的公开说明写明：页面展示的指数成交量、成交金额为“指数样本数据的汇总结果”。这说明指数成交量本质上是样本证券汇总统计，不应简单等同于整个创业板市场成交量。
+- 同花顺指数历史接口文档的响应字段结构引用A股历史K线字段；A股历史字段说明将volume标为“股”。但文档未进一步给出指数样本聚合细节。
+- 公开新闻和券商复盘对2025-07-25创业板指的可检索数据主要披露成交额（例如4,358.73亿元），而不是可直接与本次API/local volume字段逐一比较的指数成交股数。因此，这些资料只能核验交易日和价格/成交额背景，不能裁定哪一方的volume正确。
+
+外部参考：
+- 国证指数网创业板指详情及数据口径说明：https://www.cnindex.com.cn/module/index-detail.html?indexCode=399006
+- 同花顺 Financial-API 指数历史K线文档：https://github.com/Hithink-Tech-Org/Financial-API/blob/main/docs/api/index/a-share-index.md
+- 2025-07-25 创业板指公开成交额数据（证券之星）：https://stock.stockstar.com/RB2025072500028525.shtml
+
+当前仍无充分证据将断点归因于某一方数据错误。必须保留“上游来源/计算口径变更待确认”的状态。
