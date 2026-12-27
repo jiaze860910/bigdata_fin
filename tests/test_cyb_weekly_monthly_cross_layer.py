@@ -83,4 +83,43 @@ class WeeklyMonthlyCrossLayerTests(unittest.TestCase):
         self.assertEqual(result["case_diagnostics"]["2013_recovery_confirmation"]["match_status"],
             "not_found_as_first_confirmation_event")
 
-if __name__=="__main__": unittest.main()
+
+    def test_inactive_or_watch_path_never_reuses_an_old_candidate_start(self):
+        weekly=self.make_weekly(40)
+        months=[
+          {"date":"2020-01-31","paths":{"v_shape_recovery":{"status":"candidate","candidate_start_date":"2020-01-31"},
+           "slow_base_formation":{"status":"candidate","candidate_start_date":"2020-01-31"},
+           "bull_continuation":{"status":"inactive"}}},
+          {"date":"2020-02-28","paths":{"v_shape_recovery":{"status":"watch","candidate_start_date":"2020-01-31"},
+           "slow_base_formation":{"status":"inactive","candidate_start_date":"2020-01-31"},
+           "bull_continuation":{"status":"watch"}}}
+        ]
+        day=weekly[9]["date"]
+        result=weekly_monthly_cross_layer_audit(weekly,months,
+            strict_confirmation_path_audit=[{"date":day}])
+        event=result["events"][0]
+        self.assertFalse(event["bottom_path_coverage_at_confirmation"])
+        self.assertFalse(event["paths"]["v_shape_recovery"]["candidate_active_at_confirmation"])
+        self.assertFalse(event["paths"]["slow_base_formation"]["candidate_active_at_confirmation"])
+        self.assertIsNone(event["paths"]["v_shape_recovery"]["candidate_start_date"])
+        self.assertIsNone(event["paths"]["slow_base_formation"]["candidate_start_date"])
+
+    def test_new_watch_window_restart_uses_new_candidate_start_date(self):
+        weekly=self.make_weekly(40)
+        months=[
+          {"date":"2020-01-31","paths":{"v_shape_recovery":{"status":"candidate","candidate_start_date":"2020-01-31"},
+           "slow_base_formation":{"status":"inactive"},"bull_continuation":{"status":"inactive"}}},
+          {"date":"2020-02-28","paths":{"v_shape_recovery":{"status":"inactive","candidate_start_date":"2020-01-31"},
+           "slow_base_formation":{"status":"inactive"},"bull_continuation":{"status":"inactive"}}},
+          {"date":"2020-03-31","paths":{"v_shape_recovery":{"status":"candidate","candidate_start_date":"2020-03-31"},
+           "slow_base_formation":{"status":"inactive"},"bull_continuation":{"status":"inactive"}}}
+        ]
+        day=weekly[13]["date"]
+        result=weekly_monthly_cross_layer_audit(weekly,months,
+            strict_confirmation_path_audit=[{"date":day}])
+        event=result["events"][0]
+        self.assertTrue(event["bottom_path_coverage_at_confirmation"])
+        self.assertEqual(event["paths"]["v_shape_recovery"]["candidate_start_date"],"2020-03-31")
+        self.assertEqual(event["paths"]["v_shape_recovery"]["candidate_lead_days"],
+            (date.fromisoformat(day)-date(2020,3,31)).days)
+\nif __name__=="__main__": unittest.main()
