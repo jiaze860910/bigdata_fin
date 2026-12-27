@@ -1,0 +1,53 @@
+{
+  "rule_version": "V0.3-R1",
+  "purpose": "Deterministic descriptive interpretation of price-path facts; not predictive probabilities.",
+  "input_grain": "event_id x horizon_weeks",
+  "shared": {
+    "terminal_window_weeks": 8,
+    "meaningful_end_move_pct": 10,
+    "terminal_return_confirmation_pct": 2,
+    "terminal_share_confirmation": 0.75,
+    "terminal_streak_confirmation_weeks": 4,
+    "meaningful_excursion_pct": 15,
+    "strong_repair_pct": 20,
+    "bounded_range_pct": 20,
+    "neutral_end_band_pct": 8,
+    "minimum_terminal_above_share": 0.5,
+    "minimum_terminal_above_streak_weeks": 3
+  },
+  "priority": {
+    "bottom": [
+      "B_REVERSAL",
+      "B_CONTINUED_DOWNTREND",
+      "B_VOLATILE_RECOVERY",
+      "B_BASE_BUILD",
+      "B_REBOUND",
+      "B_MIXED",
+      "B_UNRESOLVED"
+    ],
+    "top": [
+      "T_BEAR_TRANSITION",
+      "T_RISK_FADE_CONTINUATION",
+      "T_PULLBACK_CONTINUATION",
+      "T_VOLATILE_REPAIR",
+      "T_HIGH_RANGE",
+      "T_MIXED",
+      "T_UNRESOLVED"
+    ]
+  },
+  "definitions": {
+    "B_REVERSAL": "end_return >= +10%; terminal 8-week return >= +2%; terminal 8-week above-anchor share >= 0.50; terminal above-anchor streak >= 3 weeks.",
+    "B_CONTINUED_DOWNTREND": "end_return <= -10%; terminal 8-week return <= -2%; terminal 8-week below-anchor share >= 0.75; terminal below-anchor streak >= 4 weeks.",
+    "B_VOLATILE_RECOVERY": "max adverse excursion <= -15%; peak-to-trough path contains >=20% trough-to-peak rebound; end_return > -10%; reversal condition not met.",
+    "B_BASE_BUILD": "path range <=20%; absolute end_return <=8%; absolute max adverse excursion <=12%; end position in range between 0.20 and 0.80.",
+    "B_REBOUND": "max favorable excursion >=10%; reversal condition not met; no stronger volatile-recovery or base-build condition.",
+    "B_MIXED": "material favorable and adverse excursions coexist with conflicting terminal evidence; only used if no higher-priority path fits.",
+    "T_BEAR_TRANSITION": "end_return <= -10%; terminal 8-week return <= -2%; terminal 8-week below-anchor share >=0.75; terminal below-anchor streak >=4 weeks.",
+    "T_RISK_FADE_CONTINUATION": "end_return >=+10%; terminal 8-week return >=+2%; terminal above-anchor share >=0.50; terminal above-anchor streak >=3 weeks; max peak-to-trough drawdown <=-15%.",
+    "T_PULLBACK_CONTINUATION": "same terminal recovery confirmation; max peak-to-trough drawdown between -15% and -8%.",
+    "T_VOLATILE_REPAIR": "max peak-to-trough drawdown <=-15%; end_return >-10% and <+10%; not bear transition.",
+    "T_HIGH_RANGE": "path range <=20%; absolute end_return <=8%; end position in range between 0.20 and 0.80; drawdown >-15%.",
+    "T_MIXED": "large path range or meaningful positive/negative excursions coexist with conflicting terminal evidence; only used if no higher-priority path fits."
+  },
+  "sensitivity_note": "R1 is a first semantic baseline, not frozen. Threshold sensitivity and cycle-cluster stability remain mandatory."
+}
