@@ -80,7 +80,9 @@ def full_cycle_lifecycle_audit(
     transitions = list((state_machine or {}).get("transitions", []))
     episodes = _group_state_episodes(weekly)
 
-    cycle_identity = _cycle_identity_audit(episodes)\n\n    stage_counts = {}
+    cycle_identity = _cycle_identity_audit(episodes)
+
+    stage_counts = {}
     for item in episodes:
         stage = item["lifecycle_stage"]
         stage_counts[stage] = stage_counts.get(stage, 0) + 1
@@ -157,7 +159,8 @@ def full_cycle_lifecycle_audit(
     return {
         "version": "1.2.4",
         "as_of_date": as_of_date or (_date_key(latest_week) if latest_week else None),
-        "cycle_identity_audit": cycle_identity,\n        "causal_state_machine": {
+        "cycle_identity_audit": cycle_identity,
+        "causal_state_machine": {
             "weekly_observation_count": len(weekly),
             "state_episode_count": len(episodes),
             "state_episode_counts": counts,
