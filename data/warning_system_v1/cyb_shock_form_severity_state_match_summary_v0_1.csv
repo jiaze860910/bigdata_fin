@@ -1,0 +1,9 @@
+metric,value,detail
+all_clusters,32,16 single-day; 16 multi-day
+median_close_shock_abs_pct,single=8.44; multi=11.97,Multi-day stronger
+median_low_shock_abs_pct,single=10.06; multi=12.87,Multi-day stronger
+matched_pairs_distance_le_4,4,Same fold and exact pre-S/P state; severity distance <=4pp
+matched_MDD13_pairs,4,"Median multi-minus-single=3.6649999999999996pp; multi worse=2, better=2"
+matched_MDD26_pairs,3,Median multi-minus-single=-2.74pp
+matched_MDD52_pairs,3,Median multi-minus-single=0.755pp
+nonoverlap_matched_pairs,1,At least 27 weeks between events; insufficient for inference
