@@ -1,0 +1,5 @@
+single_id,multi_id,fold,pre_S_state,pre_P_state,severity_distance,single_close_drop_pct,multi_close_drop_pct,single_low_drop_pct,multi_low_drop_pct,single_MDD13_pct,multi_MDD13_pct,diff_multi_minus_single_MDD13_pct,single_MDD26_pct,multi_MDD26_pct,diff_multi_minus_single_MDD26_pct,single_MDD52_pct,multi_MDD52_pct,diff_multi_minus_single_MDD52_pct
+DCH001,DCH008,HIST_DEV_2010_2015,INACTIVE,INACTIVE,1.61,-10.86,-12.05,-11.5,-12.59,-16.76,-3.39,13.37,-16.76,-3.44,13.32,-19.89,-3.44,16.45
+DCH006,DCH005,HIST_DEV_2010_2015,ACTIVE,ACTIVE,2.79,-8.05,-8.58,-8.73,-11.47,-2.15,-8.19,-6.04,-2.71,-8.19,-5.48,-13.72,-12.21,1.51
+DCH028,DCH027,OPEN_2025_2026,INACTIVE,INACTIVE,3.55,-10.78,-12.5,-11.85,-14.95,-19.97,4.02,23.99,,4.02,,,4.02,
+DCH021,DCH022,HIST_TEST_2020_2024,INACTIVE,INACTIVE,3.55,-9.12,-11.3,-9.31,-12.11,1.37,-13.42,-14.79,1.37,-13.42,-14.79,1.37,-13.42,-14.79
