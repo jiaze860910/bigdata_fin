@@ -323,7 +323,8 @@ def bottom_candidate_precondition_audit(weekly_bars, monthly_path_states, weekly
 
 
 def bottom_candidate_lifecycle_audit(monthly_path_states, weekly_signals,
-                                      dedup_days=91, expiry_months=(3, 6, 9, 12, 18)):
+                                      dedup_days=91, expiry_months=(3, 6, 9, 12, 18),
+                                      as_of_date=None):
     """Research candidate expiry/invalidation using only completed monthly states."""
     if int(dedup_days) < 1:
         raise ValueError("dedup_days must be positive")
@@ -471,6 +472,73 @@ def bottom_candidate_lifecycle_audit(monthly_path_states, weekly_signals,
         episode["first_deterioration_3m_date"] = deterioration_at(len(months) - 1, start, 3) if months else None
         lifecycle.append(episode)
 
+    # Make candidate restarts explicit. Slow-base candidates may reactivate
+    # within the same 12-month compression-watch window; a fresh watch trigger
+    # starts a new window and therefore a new candidate-generation context.
+    restart_summary = {}
+    for key in path_names:
+        path_episodes = sorted(
+            [x for x in lifecycle if x["path"] == key],
+            key=lambda x: (x["first_active_month"], x["candidate_start_date"])
+        )
+        previous = None
+        same_window_reactivations = 0
+        new_window_restarts = 0
+        for sequence, episode in enumerate(path_episodes, 1):
+            episode["episode_sequence"] = sequence
+            episode["previous_candidate_start_date"] = previous["candidate_start_date"] if previous else None
+            episode["gap_months_from_previous_active"] = (
+                month_age(previous["last_active_month"], episode["first_active_month"])
+                if previous else None
+            )
+            last_index = next(i for i, row in enumerate(months)
+                              if row["date"] == episode["first_active_month"])
+            if key == "slow_base_formation":
+                watch_age, watch_start = 0, None
+                for j in range(last_index + 1):
+                    watch = ((months[j].get("paths") or {}).get(key) or {}).get("watch", False)
+                    if watch:
+                        watch_age, watch_start = 1, months[j]["date"]
+                    elif watch_age:
+                        watch_age += 1
+                        if watch_age > 12:
+                            watch_age, watch_start = 0, None
+                episode["watch_window_start_date"] = watch_start
+                episode["watch_window_age_months"] = watch_age
+                prior_watch_start = previous.get("watch_window_start_date") if previous else None
+                same_window = bool(previous and watch_start and watch_start == prior_watch_start)
+                episode["restart_type"] = (
+                    "first_candidate" if previous is None else
+                    "reactivation_within_same_watch_window" if same_window else
+                    "new_watch_window_restart"
+                )
+                if same_window:
+                    same_window_reactivations += 1
+                elif previous:
+                    new_window_restarts += 1
+            else:
+                episode["watch_window_start_date"] = None
+                episode["watch_window_age_months"] = None
+                episode["restart_type"] = "first_candidate" if previous is None else "new_candidate_after_prior_episode"
+
+            next_status = episode.get("next_month_status")
+            if next_status == "pending":
+                episode["termination_reason"] = "pending_at_data_end"
+            elif next_status == "watch":
+                episode["termination_reason"] = "candidate_condition_lost_watch_remains"
+            elif next_status == "inactive":
+                episode["termination_reason"] = "candidate_and_watch_inactive"
+            else:
+                episode["termination_reason"] = "candidate_state_changed"
+            previous = episode
+
+        restart_summary[key] = {
+            "candidate_episode_count": len(path_episodes),
+            "restart_count": max(0, len(path_episodes) - 1),
+            "same_watch_window_reactivations": same_window_reactivations,
+            "new_watch_window_restarts": new_window_restarts,
+        }
+
     summary = {}
     for ttl in expiry_months:
         rows = [e["latest_signal_snapshot"]["expiry"][str(ttl)] for e in events]
@@ -485,6 +553,12 @@ def bottom_candidate_lifecycle_audit(monthly_path_states, weekly_signals,
             "reject_3m_invalidation": sum(not x["pass_3m"] for x in rows)
         }
 
+    effective_as_of = as_of_date or (months[-1]["date"] if months else None)
+    current_snapshot = snapshot(effective_as_of) if effective_as_of else {
+        "signal_date": None, "monthly_context_date": None, "paths": {},
+        "latest_episodes": {}, "expiry": {}
+    }
+
     diagnostics = {}
     for target in ("2019-09-30", "2021-05-28", "2024-12-20", "2025-08-08"):
         found = next((e for e in events if e["event_start_date"] == target), None)
@@ -492,13 +566,16 @@ def bottom_candidate_lifecycle_audit(monthly_path_states, weekly_signals,
             diagnostics[target] = found
 
     return {
-        "version": "1.4.3", "research_only": True,
+        "version": "1.4.4", "research_only": True,
+        "as_of_date": effective_as_of,
         "dedup_days": int(dedup_days), "expiry_months": list(expiry_months),
         "deterioration_streaks": [2, 3],
         "event_count": len(events), "events": events,
         "expiry_sensitivity": summary, "candidate_lifecycle": lifecycle,
+        "candidate_restart_summary": restart_summary,
+        "current_snapshot": current_snapshot,
         "diagnostic_cases": diagnostics,
-        "method": "候选生命周期先追踪每条路径最近一次candidate/confirmed启动日期；只使用信号日前最近一个已完成自然月。有效条件要求该候选仍处于candidate/confirmed、年龄未超过3/6/9/12/18个月，并且没有连续2/3个完整月同时出现EMA负斜率数≥5、EMA20三月斜率<0、价格低于EMA50。另行记录路径状态机何时转为watch/inactive，以区分自然过期/阶段推进与结构性恶化。每个91天事件簇分别展示最早预警和最后信号时点。事后标签不参与信号生成。",
+        "method": "候选生命周期追踪每条路径的candidate/confirmed启动日期；只使用信号日前最近一个已完成自然月。有效条件要求候选仍处于candidate/confirmed、年龄未超过3/6/9/12/18个月，并且没有连续2/3个完整月同时出现EMA负斜率数≥5、EMA20三月斜率<0、价格低于EMA50。另行记录候选条件中断、慢底12个月观察窗口内再激活、观察窗口重启及最新完整月状态。每个91天事件簇展示最早预警和最后信号时点。事后标签不参与信号生成。",
         "limitations": [
             "有效期窗口和结构恶化组合均为敏感性实验，不是冻结门槛。",
             "候选状态机转为watch可能代表阶段推进或条件消失，不等同于熊市确认。",
