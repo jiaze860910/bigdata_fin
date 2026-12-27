@@ -22,6 +22,7 @@ from cyb_event_level_audit import event_level_recovery_audit, bottom_candidate_p
 from cyb_weekly_monthly_cross_layer import weekly_monthly_cross_layer_audit
 from cyb_cross_layer_oos import chronological_cross_layer_validation
 from cyb_leave_one_cycle_out import leave_one_cycle_out_validation
+from cyb_monthly_direction_lock import monthly_candidate_direction_lock_replay
 from cyb_targeted_confirmation_contrast import targeted_confirmation_contrast
 from cyb_trend_momentum_maturity import trend_momentum_maturity_audit
 from cyb_trend_momentum_divergence import trend_momentum_divergence_audit
@@ -3462,6 +3463,10 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         monthly_fan_three_path.get("strict_weekly_confirmation_path_audit", []),
         confirmation_quality, horizons=(13, 26, 52), dedup_windows=(13, 26, 39),
         analysis_start=START_DATE.isoformat())
+    monthly_candidate_direction_lock = monthly_candidate_direction_lock_replay(
+        weekly, rolling_full_cycle, bear_risk_rule_comparison,
+        monthly_fan_three_path.get("monthly_path_states", []),
+        direction_locked_confirmation_ablation)
     cross_layer_oos = chronological_cross_layer_validation(weekly_monthly_cross_layer, confirmation_quality)
     leave_one_cycle_out = leave_one_cycle_out_validation(cross_layer_oos, label_audit)
     targeted_confirmation_contrast_audit = targeted_confirmation_contrast(confirmation_quality, weekly_monthly_cross_layer)
@@ -3507,6 +3512,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         "bear_risk_rule_comparison_audit": bear_risk_rule_comparison,
         "full_cycle_state_machine_audit": full_cycle_state_machine,
         "direction_locked_confirmation_ablation_audit": direction_locked_confirmation_ablation,
+        "monthly_candidate_direction_lock_replay": monthly_candidate_direction_lock,
         "bear_single_week_episode_stability_audit": bear_single_week_episode_stability,
         "bear_trigger_forward_performance_audit": bear_trigger_forward_performance,
         "bear_trigger_feature_association_audit": bear_trigger_feature_association,
@@ -3553,6 +3559,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
             "历史起点为2013-01-01，计算均线时允许使用2013年前前置行情。",
             "本研究脚本不导入、不修改策略A、正式周期引擎、六阶段或定时任务。",
             "V1.4.6周线×月线跨层审计为研究对照，不改变任何正式状态、仓位或定时规则。",
+            "月线候选生命周期×周线方向锁定联合回放仅在熊转牛新周期解锁时要求有效月线候选；既有牛市延续与熊市确认保持原样，仅为研究对照。",
             "V1.4.7时间顺序样本外审计只使用确认日前已成熟的历史52周结果形成比较线；过度延伸阈值仅为研究探针。",
             "V1.4.8留一周期验证按事后大周期锚点整组留出；周期标签仅用于分组，不作为实时特征或正式规则。",
             "V1.4.9针对2020-11与2021-05周线确认事件作同周期特征对照；只读取确认日及此前特征，不拟合阈值或分类器。",
