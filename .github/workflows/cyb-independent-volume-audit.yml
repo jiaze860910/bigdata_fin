@@ -1,4 +1,4 @@
-name: 创业板指数独立成交量源核验
+name: 创业板指数四方成交量全区间核验
 on:
   workflow_dispatch:
 permissions:
@@ -13,109 +13,171 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Fetch independent Eastmoney and Tencent index daily bars
+      - name: Fetch four providers and align all common trading days
+        env:
+          FINANCIAL_API_KEY: ${{ secrets.FINANCIAL_API_KEY }}
         run: |
           python - <<'PY'
-          import csv, json, urllib.parse, urllib.request, re
+          import csv, json, os, urllib.parse, urllib.request
           from pathlib import Path
-          from statistics import median
-          from datetime import date
+          from datetime import datetime, time
+          from zoneinfo import ZoneInfo
+          from collections import defaultdict
 
           OUT = Path("independent_volume_audit")
           OUT.mkdir(exist_ok=True)
-          anchors = {"2025-07-24", "2025-07-25", "2025-07-28", "2026-12-25"}
-          headers = {
+          HEADERS = {
               "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36",
               "Referer": "https://quote.eastmoney.com/"
           }
-
-          def fetch(url, referer=None):
-              h = dict(headers)
+          def fetch(url, referer=None, headers=None):
+              h = dict(HEADERS)
               if referer: h["Referer"] = referer
+              if headers: h.update(headers)
               req = urllib.request.Request(url, headers=h)
-              with urllib.request.urlopen(req, timeout=40) as r:
+              with urllib.request.urlopen(req, timeout=60) as r:
                   return r.read().decode("utf-8", "replace")
+          def stats(values):
+              v = sorted(x for x in values if x is not None)
+              if not v: return {"n":0}
+              n=len(v)
+              return {"n":n,"median":v[n//2],"p10":v[int((n-1)*.1)],"p90":v[int((n-1)*.9)],
+                      "min":v[0],"max":v[-1],"within_0_1pct":sum(abs(x-1)<=.001 for x in v),
+                      "within_1pct":sum(abs(x-1)<=.01 for x in v)}
+          def grouped(rows, start, end):
+              out={}
+              for name in ("eastmoney_to_local","tencent_to_local","financial_api_to_local",
+                           "eastmoney_to_tencent","financial_api_to_tencent"):
+                  vals=[r[name] for r in rows if start<=r["date"]<=end and r.get(name) is not None]
+                  out[name]=stats(vals)
+              return out
 
-          # Eastmoney: index K-line, unadjusted, raw payload retained for unit diagnosis.
-          ep = {
-              "secid":"0.399006", "fields1":"f1,f2,f3,f4,f5,f6",
-              "fields2":"f51,f52,f53,f54,f55,f56,f57,f58",
-              "klt":"101", "fqt":"0", "beg":"20250701", "end":"20261228", "lmt":"500"
-          }
-          eurl = "https://push2his.eastmoney.com/api/qt/stock/kline/get?" + urllib.parse.urlencode(ep)
-          ej = json.loads(fetch(eurl))
-          if not ej.get("data") or not ej["data"].get("klines"):
-              raise RuntimeError("Eastmoney returned no index K-line data")
-          east = {}
+          # Eastmoney index daily K-line, 2024-05 through latest available.
+          ep={"secid":"0.399006","fields1":"f1,f2,f3,f4,f5,f6",
+              "fields2":"f51,f52,f53,f54,f55,f56,f57,f58","klt":"101","fqt":"0",
+              "beg":"20240501","end":"20261228","lmt":"1000"}
+          ej=json.loads(fetch("https://push2his.eastmoney.com/api/qt/stock/kline/get?"+urllib.parse.urlencode(ep)))
+          if not ej.get("data") or not ej["data"].get("klines"): raise RuntimeError("Eastmoney returned no bars")
+          east={}
           for line in ej["data"]["klines"]:
-              p = line.split(",")
-              east[p[0]] = {"open":float(p[1]),"close":float(p[2]),"high":float(p[3]),"low":float(p[4]),
-                            "volume_raw":float(p[5]),"amount_raw":float(p[6])}
+              q=line.split(",")
+              east[q[0]]={"open":float(q[1]),"close":float(q[2]),"high":float(q[3]),"low":float(q[4]),
+                          "volume_raw":float(q[5]),"amount_raw":float(q[6])}
 
-          # Tencent: independent provider endpoint used by AkShare index_zh_daily_tx.
-          tp = {"_var":"kline_dayqfq","param":"sz399006,day,2025-07-01,2026-12-31,640,qfq","r":"0.8205512681390605"}
-          turl = "https://proxy.finance.qq.com/ifzqgtimg/appstock/app/newfqkline/get?" + urllib.parse.urlencode(tp)
-          txt = fetch(turl, "https://gu.qq.com/sz399006/zs")
-          pos = txt.find("={")
-          if pos < 0: raise RuntimeError("Tencent response is not expected JS object")
-          tj = json.loads(txt[pos+1:].rstrip("; \n\r"))
-          td = tj.get("data",{}).get("sz399006",{})
-          trows = td.get("day") or td.get("qfqday") or td.get("hfqday") or []
-          if not trows: raise RuntimeError("Tencent returned no index daily bars")
-          tencent = {}
-          for p in trows:
-              d = str(p[0])[:10]
-              # Tencent daily row: date, open, close, high, low, raw volume, placeholder, turnover, amount(10k CNY)
-              tencent[d] = {"open":float(p[1]),"close":float(p[2]),"high":float(p[3]),"low":float(p[4]),
-                            "volume_raw":float(p[5]),"amount_raw_10k":float(p[8]) if len(p)>8 and p[8] not in ("",None) else None}
+          # Tencent index daily K-line; source convention documented by AkShare: volume in lots, amount in 10k CNY.
+          tp={"_var":"kline_dayqfq","param":"sz399006,day,2024-05-01,2026-12-31,1000,qfq","r":"0.8205512681390605"}
+          txt=fetch("https://proxy.finance.qq.com/ifzqgtimg/appstock/app/newfqkline/get?"+urllib.parse.urlencode(tp),
+                    "https://gu.qq.com/sz399006/zs")
+          pos=txt.find("={")
+          if pos<0: raise RuntimeError("Tencent response is not expected JS object")
+          tj=json.loads(txt[pos+1:].rstrip("; \n\r"))
+          td=tj.get("data",{}).get("sz399006",{})
+          trows=td.get("day") or td.get("qfqday") or td.get("hfqday") or []
+          if not trows: raise RuntimeError("Tencent returned no bars")
+          tencent={}
+          for q in trows:
+              d=str(q[0])[:10]
+              tencent[d]={"open":float(q[1]),"close":float(q[2]),"high":float(q[3]),"low":float(q[4]),
+                          "volume_raw":float(q[5]),
+                          "amount_raw_10k":float(q[8]) if len(q)>8 and q[8] not in ("",None) else None}
 
-          local = {}
-          with open("real_data/01_指数数据/cyb_index_daily.csv", encoding="utf-8-sig", newline="") as f:
-              for r in csv.DictReader(f):
-                  d = r["date"][:10]
-                  if d in anchors:
-                      local[d] = {"volume":float(r["volume"]), **{k:float(r[k]) for k in ("open","high","low","close") if r.get(k)}}
+          # Financial-API: discover ticker, then request rolling five-calendar-year daily history.
+          api={}
+          api_meta={"query_success":False,"history_success":False}
+          key=os.environ.get("FINANCIAL_API_KEY","")
+          if not key: raise RuntimeError("FINANCIAL_API_KEY secret unavailable")
+          base="https://fuyao.aicubes.cn"
+          def api_get(path, params):
+              url=base+path+"?"+urllib.parse.urlencode(params)
+              raw=fetch(url,headers={"X-api-key":key,"Accept":"application/json"})
+              obj=json.loads(raw)
+              if obj.get("code")!=0: raise RuntimeError("Financial-API rejected request: code="+str(obj.get("code"))+" message="+str(obj.get("message")))
+              return obj.get("data")
+          sd=api_get("/api/meta/tickers/search",{"q":"创业板指","asset_type":"a-share-index","limit":50})
+          cand=sd if isinstance(sd,list) else sd.get("item",[]) if isinstance(sd,dict) else []
+          match=[x for x in cand if isinstance(x,dict) and x.get("name")=="创业板指" and x.get("thscode")]
+          if not match: raise RuntimeError("Exact 创业板指 ticker not found in Financial-API directory")
+          code=match[0]["thscode"]
+          sh=ZoneInfo("Asia/Shanghai")
+          now=datetime.now(sh)
+          lower=now.date().replace(year=now.year-5)
+          start=datetime.combine(lower,time.min,tzinfo=sh)
+          hist=api_get("/api/a-share-index/prices/historical",{
+              "thscode":code,"interval":"1d","start":int(start.timestamp()*1000),"end":int(now.timestamp()*1000)})
+          bars=hist if isinstance(hist,list) else hist.get("item",[]) if isinstance(hist,dict) else []
+          if not bars: raise RuntimeError("Financial-API returned no historical bars")
+          for b in bars:
+              d=datetime.fromtimestamp(int(b["date_ms"])/1000,sh).date().isoformat()
+              api[d]={"open":float(b["open_price"]),"close":float(b["close_price"]),
+                      "high":float(b["high_price"]),"low":float(b["low_price"]),
+                      "volume":float(b["volume"]),"turnover":b.get("turnover")}
+          api_meta={"query_success":True,"history_success":True,"selected_ticker":code,
+                    "candidate_count":len(cand),"history_rows":len(api),
+                    "history_first_date":min(api),"history_last_date":max(api),
+                    "history_window_start_shanghai":start.isoformat()}
 
+          local={}
+          with open("real_data/01_指数数据/cyb_index_daily.csv",encoding="utf-8-sig",newline="") as f:
+              for q in csv.DictReader(f):
+                  d=q["date"][:10]
+                  local[d]={"open":float(q["open"]),"high":float(q["high"]),"low":float(q["low"]),
+                            "close":float(q["close"]),"volume":float(q["volume"])}
+
+          dates=sorted(set(local)&set(east)&set(tencent)&set(api))
+          if not dates: raise RuntimeError("No common dates across all four providers")
           rows=[]
-          for d in sorted(anchors):
-              e, t, l = east.get(d), tencent.get(d), local.get(d)
-              rows.append({
-                "date":d,
-                "eastmoney_volume_raw":e["volume_raw"] if e else None,
-                "eastmoney_amount_raw":e["amount_raw"] if e else None,
-                "tencent_volume_raw":t["volume_raw"] if t else None,
-                "tencent_amount_raw_10k_cny":t["amount_raw_10k"] if t else None,
-                "tencent_volume_x100_shares":t["volume_raw"]*100 if t else None,
-                "local_volume":l["volume"] if l else None,
-                "eastmoney_to_local":e["volume_raw"]/l["volume"] if e and l else None,
-                "tencent_raw_to_local":t["volume_raw"]/l["volume"] if t and l else None,
-                "tencent_x100_to_local":t["volume_raw"]*100/l["volume"] if t and l else None,
-                "eastmoney_to_tencent_raw":e["volume_raw"]/t["volume_raw"] if e and t else None,
-                "eastmoney_amount_per_volume":e["amount_raw"]/e["volume_raw"] if e and e["volume_raw"] else None,
-                "tencent_amount_cny_per_raw_volume":t["amount_raw_10k"]*10000/t["volume_raw"] if t and t["amount_raw_10k"] is not None and t["volume_raw"] else None,
-                "eastmoney_close":e["close"] if e else None,
-                "tencent_close":t["close"] if t else None,
-                "local_close":l["close"] if l else None
-              })
-          (OUT/"anchor_comparison.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2)+"\n")
-          (OUT/"provider_metadata.json").write_text(json.dumps({
-            "instrument":"创业板指 399006 / sz399006",
-            "eastmoney_endpoint":"push2his.eastmoney.com/api/qt/stock/kline/get",
-            "eastmoney_parameters":{"klt":"101","fqt":"0","secid":"0.399006"},
-            "tencent_endpoint":"proxy.finance.qq.com/ifzqgtimg/appstock/app/newfqkline/get",
-            "tencent_parameters":{"symbol":"sz399006","period":"day","adjustment":"qfqday or day fallback"},
-            "tencent_documented_conversion":"AkShare source treats index raw volume as 手 and multiplies by 100 to shares; amount is returned in 万元 and multiplied by 10000 to CNY.",
-            "coverage":{"eastmoney":[min(east),max(east),len(east)],"tencent":[min(tencent),max(tencent),len(tencent)]},
-            "anchors":sorted(anchors),
-            "caveat":"Eastmoney raw volume unit is not assumed. Use amount/volume plausibility and cross-provider ratios before any normalization."
-          },ensure_ascii=False,indent=2)+"\n")
-          print(json.dumps({"eastmoney_rows":len(east),"tencent_rows":len(tencent),"anchor_rows":rows},ensure_ascii=False,indent=2))
+          for d in dates:
+              l,e,t,a=local[d],east[d],tencent[d],api[d]
+              # Independent provider raw volume is retained; normalize Tencent lots and Eastmoney
+              # index volume to shares only as a testable hypothesis, not a presumed fact.
+              ev=e["volume_raw"]*100
+              tv=t["volume_raw"]*100
+              r={"date":d,"local_volume_shares":l["volume"],"eastmoney_volume_raw":e["volume_raw"],
+                 "eastmoney_volume_x100_hypothesis":ev,"tencent_volume_raw":t["volume_raw"],
+                 "tencent_volume_x100_shares":tv,"financial_api_volume_raw":a["volume"],
+                 "eastmoney_amount_raw":e["amount_raw"],"tencent_amount_raw_10k":t["amount_raw_10k"],
+                 "tencent_amount_cny":t["amount_raw_10k"]*10000 if t["amount_raw_10k"] is not None else None,
+                 "financial_api_turnover_raw":a["turnover"]}
+              pairs={"eastmoney_to_local":ev/l["volume"],"tencent_to_local":tv/l["volume"],
+                     "financial_api_to_local":a["volume"]/l["volume"],
+                     "eastmoney_to_tencent":ev/tv,"financial_api_to_tencent":a["volume"]/tv}
+              r.update(pairs)
+              for src,obj in (("eastmoney",e),("tencent",t),("financial_api",a)):
+                  r[src+"_close"]=obj["close"]
+              r["local_close"]=l["close"]
+              rows.append(r)
+
+          with open(OUT/"four_source_daily_comparison.csv","w",encoding="utf-8",newline="") as f:
+              w=csv.DictWriter(f,fieldnames=list(rows[0]));w.writeheader();w.writerows(rows)
+          all_start,all_end=dates[0],dates[-1]
+          summary={
+            "instrument":"创业板指 399006",
+            "providers":["Local project CSV","Eastmoney index daily K-line","Tencent index daily K-line","Tonghuashun Financial-API"],
+            "common_trading_days":len(rows),"common_first_date":all_start,"common_last_date":all_end,
+            "source_row_counts":{"local":len(local),"eastmoney":len(east),"tencent":len(tencent),"financial_api":len(api)},
+            "source_coverage":{"eastmoney":[min(east),max(east)],"tencent":[min(tencent),max(tencent)],
+                               "financial_api":[min(api),max(api)]},
+            "volume_ratio_stats":{
+              "full_period":grouped(rows,all_start,all_end),
+              "before_2025_07_25":grouped(rows,"1900-01-01","2025-07-24"),
+              "from_2025_07_25":grouped(rows,"2025-07-25","2999-12-31")},
+            "anchor_rows":[r for r in rows if r["date"] in {"2025-07-24","2025-07-25","2025-07-28","2026-12-25"}],
+            "unit_notes":{
+              "Tencent":"Raw volume interpreted as lots and multiplied by 100 to shares; Tencent amount raw interpreted as 10k CNY and multiplied by 10000.",
+              "Eastmoney":"Raw volume ×100 is tested against local/Tencent; this is a hypothesis inferred from pre-break equality, not assumed as documented fact.",
+              "Financial_API":"Raw volume compared directly to local shares based on prior audit field behavior; retained raw for verification."
+            },
+            "limitations":"This is source-to-source agreement analysis, not proof of the authoritative index aggregation methodology. Turnover units/semantics must be independently confirmed before treating amounts as comparable."
+          }
+          (OUT/"four_source_summary.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n")
+          (OUT/"source_metadata.json").write_text(json.dumps(api_meta,ensure_ascii=False,indent=2)+"\n")
+          print(json.dumps(summary,ensure_ascii=False,indent=2))
           PY
-      - name: Upload independent source audit
+      - name: Upload four-source audit
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: cyb-independent-volume-audit
+          name: cyb-four-source-volume-audit
           path: independent_volume_audit/
           if-no-files-found: warn
           retention-days: 30
