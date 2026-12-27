@@ -115685,7 +115685,9 @@
             "close": 2684.1
           }
         ],
+        "reset_extra_initialization_events": [],
         "reset_matches_baseline_future_dates": true,
+        "warmup_direction_matches_baseline_at_start": true,
         "warmup_matches_baseline_future_dates": true,
         "reset_latest_matches_full_history": true,
         "warmup_latest_matches_full_history": true
@@ -115807,7 +115809,16 @@
             "close": 2684.1
           }
         ],
+        "reset_extra_initialization_events": [
+          {
+            "date": "2014-01-10",
+            "from": null,
+            "to": "bull",
+            "close": 1353.302
+          }
+        ],
         "reset_matches_baseline_future_dates": false,
+        "warmup_direction_matches_baseline_at_start": true,
         "warmup_matches_baseline_future_dates": true,
         "reset_latest_matches_full_history": true,
         "warmup_latest_matches_full_history": true
@@ -115929,7 +115940,16 @@
             "close": 2684.1
           }
         ],
+        "reset_extra_initialization_events": [
+          {
+            "date": "2015-06-12",
+            "from": null,
+            "to": "bull",
+            "close": 3899.705
+          }
+        ],
         "reset_matches_baseline_future_dates": false,
+        "warmup_direction_matches_baseline_at_start": true,
         "warmup_matches_baseline_future_dates": true,
         "reset_latest_matches_full_history": true,
         "warmup_latest_matches_full_history": true
@@ -116045,7 +116065,9 @@
             "close": 2684.1
           }
         ],
+        "reset_extra_initialization_events": [],
         "reset_matches_baseline_future_dates": true,
+        "warmup_direction_matches_baseline_at_start": true,
         "warmup_matches_baseline_future_dates": true,
         "reset_latest_matches_full_history": true,
         "warmup_latest_matches_full_history": true
@@ -116149,7 +116171,16 @@
             "close": 2684.1
           }
         ],
+        "reset_extra_initialization_events": [
+          {
+            "date": "2018-06-15",
+            "from": null,
+            "to": "bear",
+            "close": 1641.663
+          }
+        ],
         "reset_matches_baseline_future_dates": false,
+        "warmup_direction_matches_baseline_at_start": true,
         "warmup_matches_baseline_future_dates": true,
         "reset_latest_matches_full_history": true,
         "warmup_latest_matches_full_history": true
@@ -116253,7 +116284,16 @@
             "close": 2684.1
           }
         ],
+        "reset_extra_initialization_events": [
+          {
+            "date": "2019-01-04",
+            "from": null,
+            "to": "bear",
+            "close": 1245.157
+          }
+        ],
         "reset_matches_baseline_future_dates": false,
+        "warmup_direction_matches_baseline_at_start": true,
         "warmup_matches_baseline_future_dates": true,
         "reset_latest_matches_full_history": true,
         "warmup_latest_matches_full_history": true
@@ -116339,7 +116379,16 @@
             "close": 2684.1
           }
         ],
+        "reset_extra_initialization_events": [
+          {
+            "date": "2020-01-03",
+            "from": null,
+            "to": "bull",
+            "close": 1836.012
+          }
+        ],
         "reset_matches_baseline_future_dates": false,
+        "warmup_direction_matches_baseline_at_start": true,
         "warmup_matches_baseline_future_dates": true,
         "reset_latest_matches_full_history": true,
         "warmup_latest_matches_full_history": true
@@ -116425,7 +116474,16 @@
             "close": 2684.1
           }
         ],
+        "reset_extra_initialization_events": [
+          {
+            "date": "2021-08-06",
+            "from": null,
+            "to": "bull",
+            "close": 3490.902
+          }
+        ],
         "reset_matches_baseline_future_dates": false,
+        "warmup_direction_matches_baseline_at_start": true,
         "warmup_matches_baseline_future_dates": true,
         "reset_latest_matches_full_history": true,
         "warmup_latest_matches_full_history": true
@@ -116505,7 +116563,9 @@
             "close": 2684.1
           }
         ],
+        "reset_extra_initialization_events": [],
         "reset_matches_baseline_future_dates": true,
+        "warmup_direction_matches_baseline_at_start": true,
         "warmup_matches_baseline_future_dates": true,
         "reset_latest_matches_full_history": true,
         "warmup_latest_matches_full_history": true
@@ -116573,7 +116633,16 @@
             "close": 2684.1
           }
         ],
+        "reset_extra_initialization_events": [
+          {
+            "date": "2023-05-05",
+            "from": null,
+            "to": "bear",
+            "close": 2267.632
+          }
+        ],
         "reset_matches_baseline_future_dates": false,
+        "warmup_direction_matches_baseline_at_start": true,
         "warmup_matches_baseline_future_dates": true,
         "reset_latest_matches_full_history": true,
         "warmup_latest_matches_full_history": true
@@ -116641,7 +116710,16 @@
             "close": 2684.1
           }
         ],
+        "reset_extra_initialization_events": [
+          {
+            "date": "2024-09-13",
+            "from": null,
+            "to": "bear",
+            "close": 1535.168
+          }
+        ],
         "reset_matches_baseline_future_dates": false,
+        "warmup_direction_matches_baseline_at_start": true,
         "warmup_matches_baseline_future_dates": true,
         "reset_latest_matches_full_history": true,
         "warmup_latest_matches_full_history": true
@@ -116691,7 +116769,16 @@
             "close": 2684.1
           }
         ],
+        "reset_extra_initialization_events": [
+          {
+            "date": "2025-02-21",
+            "from": null,
+            "to": "bull",
+            "close": 2281.512
+          }
+        ],
         "reset_matches_baseline_future_dates": false,
+        "warmup_direction_matches_baseline_at_start": true,
         "warmup_matches_baseline_future_dates": true,
         "reset_latest_matches_full_history": true,
         "warmup_latest_matches_full_history": true
@@ -116741,7 +116828,16 @@
             "close": 2684.1
           }
         ],
+        "reset_extra_initialization_events": [
+          {
+            "date": "2026-01-09",
+            "from": null,
+            "to": "bull",
+            "close": 3327.813
+          }
+        ],
         "reset_matches_baseline_future_dates": false,
+        "warmup_direction_matches_baseline_at_start": true,
         "warmup_matches_baseline_future_dates": true,
         "reset_latest_matches_full_history": true,
         "warmup_latest_matches_full_history": true
@@ -116785,7 +116881,9 @@
             "close": 2684.1
           }
         ],
+        "reset_extra_initialization_events": [],
         "reset_matches_baseline_future_dates": true,
+        "warmup_direction_matches_baseline_at_start": true,
         "warmup_matches_baseline_future_dates": true,
         "reset_latest_matches_full_history": true,
         "warmup_latest_matches_full_history": true
@@ -116815,7 +116913,16 @@
           "transitions": []
         },
         "baseline_future_transitions": [],
+        "reset_extra_initialization_events": [
+          {
+            "date": "2026-11-20",
+            "from": null,
+            "to": "bear",
+            "close": 2212.13
+          }
+        ],
         "reset_matches_baseline_future_dates": false,
+        "warmup_direction_matches_baseline_at_start": true,
         "warmup_matches_baseline_future_dates": true,
         "reset_latest_matches_full_history": true,
         "warmup_latest_matches_full_history": true
@@ -116845,7 +116952,16 @@
           "transitions": []
         },
         "baseline_future_transitions": [],
+        "reset_extra_initialization_events": [
+          {
+            "date": "2026-12-25",
+            "from": null,
+            "to": "bear",
+            "close": 2189.33
+          }
+        ],
         "reset_matches_baseline_future_dates": false,
+        "warmup_direction_matches_baseline_at_start": true,
         "warmup_matches_baseline_future_dates": true,
         "reset_latest_matches_full_history": true,
         "warmup_latest_matches_full_history": true
@@ -116853,6 +116969,10 @@
     ],
     "reset_latest_match_count": 16,
     "warmup_latest_match_count": 16,
+    "reset_scenarios_with_extra_initialization": 12,
+    "reset_extra_initialization_event_count": 12,
+    "warmup_initial_direction_match_count": 16,
+    "warmup_future_transition_match_count": 16,
     "scenario_count": 16,
     "state_persistence_requirement": "方向锁定是有记忆的状态机。短窗口重放若丢失此前方向状态，可能把首次信号误记为新切换；40周预热只能恢复窗口内出现过的方向确认，不能保证恢复更早建立且长期未被反向确认的状态。正式运行应持久保存方向状态，或从足够完整的历史因果数据重建。",
     "causal_signal_flags_reused": true,
