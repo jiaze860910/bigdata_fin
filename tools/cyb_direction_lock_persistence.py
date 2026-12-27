@@ -120,3 +120,43 @@ def recover_by_rebuild(weekly, bull_flags, bear_flags, *, source_id="primary",
     return {"status": "rebuilt", **result,
             "next_snapshot": create_snapshot(weekly, bull_flags, bear_flags,
                                              source_id=source_id, rule_version=rule_version)}
+
+
+def historical_checkpoint_audit(weekly, rolling_audit, bear_rule_audit,
+                                *, source_id="primary", rule_version=RULE_VERSION):
+    """Compare snapshot+incremental continuation with full causal replay at every cutoff."""
+    bull = {x["date"]: bool(x.get("bull_confirmed"))
+            for x in (rolling_audit or {}).get("weekly_states", [])}
+    bear = {x["date"]: bool(x.get("low_break_plus_strict"))
+            for x in (bear_rule_audit or {}).get("weekly_states", [])}
+    rows = list(weekly or [])
+    baseline = replay_full(rows, bull, bear)
+    failures = []
+    for cutoff in range(len(rows) + 1):
+        snap = create_snapshot(rows[:cutoff], bull, bear,
+                               source_id=source_id, rule_version=rule_version)
+        resumed = update_from_snapshot(snap, rows, bull, bear,
+                                       source_id=source_id, rule_version=rule_version)
+        if (resumed.get("status") != "incremental" or
+                resumed.get("direction") != baseline["direction"] or
+                resumed.get("transitions") != baseline["transitions"]):
+            failures.append({"cutoff_rows": cutoff,
+                             "status": resumed.get("status"),
+                             "reason": resumed.get("reason")})
+            if len(failures) >= 20:
+                break
+    return {
+        "method": "snapshot at every historical weekly cutoff, then process remaining rows",
+        "checkpoints_tested": len(rows) + 1,
+        "matching_checkpoints": len(rows) + 1 - len(failures),
+        "failed_checkpoints": len(failures),
+        "full_replay_direction": baseline["direction"],
+        "full_replay_transition_count": len(baseline["transitions"]),
+        "failure_examples": failures,
+        "research_only": True,
+        "limitations": [
+            "This verifies deterministic state continuation on the supplied historical signal stream.",
+            "It does not verify persistence storage durability, concurrent writers, or external provider operational guarantees.",
+            "Historical corrections and source/rule changes deliberately require full rebuild."
+        ]
+    }
