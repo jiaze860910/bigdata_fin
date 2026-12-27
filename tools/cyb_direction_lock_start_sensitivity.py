@@ -7,7 +7,7 @@ DEFAULT_START_DATES = (
     "2022-01-01", "2023-01-01", "2024-09-13", "2025-01-01",
     "2026-01-01", "2026-10-01", "2026-11-01", "2026-12-01",
 )
-DEFAULT_WARMUP_WINDOWS = (13, 26, 40, 52, 78, 104)
+DEFAULT_WARMUP_WINDOWS = tuple(range(13, 41)) + (52, 78, 104)
 
 
 def _replay(weekly, bull, bear, start_index, initial_direction=None, stop_index=None):
