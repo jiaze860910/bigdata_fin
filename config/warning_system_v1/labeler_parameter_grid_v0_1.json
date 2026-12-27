@@ -1,0 +1,78 @@
+{
+  "version": "0.1-research-grid",
+  "status": "候选研究参数，非正式阈值",
+  "index": "创业板指399006",
+  "input": "data/warning_system_v1/cyb_weekly_ohlcv.csv",
+  "anchor": {
+    "bottomDrawdown": [
+      0.2,
+      0.25,
+      0.3
+    ],
+    "topAdvance": [
+      0.2,
+      0.3,
+      0.4
+    ],
+    "lookbackWeeks": [
+      26,
+      52
+    ],
+    "cooldownWeeks": [
+      13,
+      26
+    ]
+  },
+  "horizonsWeeks": [
+    13,
+    26,
+    52
+  ],
+  "tiers": {
+    "loose": {
+      "bounce": 0.12,
+      "buildBand": 0.2,
+      "buildMin": 6,
+      "breakDown": 0.1,
+      "reverse": 0.25,
+      "reverseMin": 8,
+      "maxDD": 0.18,
+      "topRise": 0.12,
+      "topBand": 0.18,
+      "topMin": 6,
+      "bear": 0.2,
+      "bearMin": 8,
+      "topMaxDD": 0.18
+    },
+    "neutral": {
+      "bounce": 0.18,
+      "buildBand": 0.15,
+      "buildMin": 8,
+      "breakDown": 0.15,
+      "reverse": 0.35,
+      "reverseMin": 10,
+      "maxDD": 0.15,
+      "topRise": 0.18,
+      "topBand": 0.15,
+      "topMin": 8,
+      "bear": 0.25,
+      "bearMin": 10,
+      "topMaxDD": 0.15
+    },
+    "strict": {
+      "bounce": 0.25,
+      "buildBand": 0.12,
+      "buildMin": 10,
+      "breakDown": 0.2,
+      "reverse": 0.45,
+      "reverseMin": 13,
+      "maxDD": 0.12,
+      "topRise": 0.25,
+      "topBand": 0.12,
+      "topMin": 10,
+      "bear": 0.3,
+      "bearMin": 13,
+      "topMaxDD": 0.12
+    }
+  }
+}
