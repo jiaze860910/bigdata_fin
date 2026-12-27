@@ -41,6 +41,8 @@ class DirectionLockStartSensitivityTests(unittest.TestCase):
         self.assertEqual(row["baseline_direction_at_start"], "bull")
         self.assertEqual(row["reset_at_start"]["latest_direction"], "bear")
         self.assertEqual(row["warmup_40_weeks"]["warmup_initial_direction_at_start"], "bull")
+        self.assertEqual(row["reset_extra_initialization_events"][0]["date"], "2024-01-26")
+        self.assertTrue(row["warmup_direction_matches_baseline_at_start"])
 
 
 if __name__ == "__main__":
