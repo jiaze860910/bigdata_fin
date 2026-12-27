@@ -1,0 +1,121 @@
+name: 创业板指数独立成交量源核验
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Fetch independent Eastmoney and Tencent index daily bars
+        run: |
+          python - <<'PY'
+          import csv, json, urllib.parse, urllib.request, re
+          from pathlib import Path
+          from statistics import median
+          from datetime import date
+
+          OUT = Path("independent_volume_audit")
+          OUT.mkdir(exist_ok=True)
+          anchors = {"2025-07-24", "2025-07-25", "2025-07-28", "2026-12-25"}
+          headers = {
+              "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/131 Safari/537.36",
+              "Referer": "https://quote.eastmoney.com/"
+          }
+
+          def fetch(url, referer=None):
+              h = dict(headers)
+              if referer: h["Referer"] = referer
+              req = urllib.request.Request(url, headers=h)
+              with urllib.request.urlopen(req, timeout=40) as r:
+                  return r.read().decode("utf-8", "replace")
+
+          # Eastmoney: index K-line, unadjusted, raw payload retained for unit diagnosis.
+          ep = {
+              "secid":"0.399006", "fields1":"f1,f2,f3,f4,f5,f6",
+              "fields2":"f51,f52,f53,f54,f55,f56,f57,f58",
+              "klt":"101", "fqt":"0", "beg":"20250701", "end":"20261228", "lmt":"500"
+          }
+          eurl = "https://push2his.eastmoney.com/api/qt/stock/kline/get?" + urllib.parse.urlencode(ep)
+          ej = json.loads(fetch(eurl))
+          if not ej.get("data") or not ej["data"].get("klines"):
+              raise RuntimeError("Eastmoney returned no index K-line data")
+          east = {}
+          for line in ej["data"]["klines"]:
+              p = line.split(",")
+              east[p[0]] = {"open":float(p[1]),"close":float(p[2]),"high":float(p[3]),"low":float(p[4]),
+                            "volume_raw":float(p[5]),"amount_raw":float(p[6])}
+
+          # Tencent: independent provider endpoint used by AkShare index_zh_daily_tx.
+          tp = {"_var":"kline_dayqfq","param":"sz399006,day,2025-07-01,2026-12-31,640,qfq","r":"0.8205512681390605"}
+          turl = "https://proxy.finance.qq.com/ifzqgtimg/appstock/app/newfqkline/get?" + urllib.parse.urlencode(tp)
+          txt = fetch(turl, "https://gu.qq.com/sz399006/zs")
+          pos = txt.find("={")
+          if pos < 0: raise RuntimeError("Tencent response is not expected JS object")
+          tj = json.loads(txt[pos+1:].rstrip("; \n\r"))
+          td = tj.get("data",{}).get("sz399006",{})
+          trows = td.get("day") or td.get("qfqday") or td.get("hfqday") or []
+          if not trows: raise RuntimeError("Tencent returned no index daily bars")
+          tencent = {}
+          for p in trows:
+              d = str(p[0])[:10]
+              # Tencent daily row: date, open, close, high, low, raw volume, placeholder, turnover, amount(10k CNY)
+              tencent[d] = {"open":float(p[1]),"close":float(p[2]),"high":float(p[3]),"low":float(p[4]),
+                            "volume_raw":float(p[5]),"amount_raw_10k":float(p[8]) if len(p)>8 and p[8] not in ("",None) else None}
+
+          local = {}
+          with open("real_data/01_指数数据/cyb_index_daily.csv", encoding="utf-8-sig", newline="") as f:
+              for r in csv.DictReader(f):
+                  d = r["date"][:10]
+                  if d in anchors:
+                      local[d] = {"volume":float(r["volume"]), **{k:float(r[k]) for k in ("open","high","low","close") if r.get(k)}}
+
+          rows=[]
+          for d in sorted(anchors):
+              e, t, l = east.get(d), tencent.get(d), local.get(d)
+              rows.append({
+                "date":d,
+                "eastmoney_volume_raw":e["volume_raw"] if e else None,
+                "eastmoney_amount_raw":e["amount_raw"] if e else None,
+                "tencent_volume_raw":t["volume_raw"] if t else None,
+                "tencent_amount_raw_10k_cny":t["amount_raw_10k"] if t else None,
+                "tencent_volume_x100_shares":t["volume_raw"]*100 if t else None,
+                "local_volume":l["volume"] if l else None,
+                "eastmoney_to_local":e["volume_raw"]/l["volume"] if e and l else None,
+                "tencent_raw_to_local":t["volume_raw"]/l["volume"] if t and l else None,
+                "tencent_x100_to_local":t["volume_raw"]*100/l["volume"] if t and l else None,
+                "eastmoney_to_tencent_raw":e["volume_raw"]/t["volume_raw"] if e and t else None,
+                "eastmoney_amount_per_volume":e["amount_raw"]/e["volume_raw"] if e and e["volume_raw"] else None,
+                "tencent_amount_cny_per_raw_volume":t["amount_raw_10k"]*10000/t["volume_raw"] if t and t["amount_raw_10k"] is not None and t["volume_raw"] else None,
+                "eastmoney_close":e["close"] if e else None,
+                "tencent_close":t["close"] if t else None,
+                "local_close":l["close"] if l else None
+              })
+          (OUT/"anchor_comparison.json").write_text(json.dumps(rows,ensure_ascii=False,indent=2)+"\n")
+          (OUT/"provider_metadata.json").write_text(json.dumps({
+            "instrument":"创业板指 399006 / sz399006",
+            "eastmoney_endpoint":"push2his.eastmoney.com/api/qt/stock/kline/get",
+            "eastmoney_parameters":{"klt":"101","fqt":"0","secid":"0.399006"},
+            "tencent_endpoint":"proxy.finance.qq.com/ifzqgtimg/appstock/app/newfqkline/get",
+            "tencent_parameters":{"symbol":"sz399006","period":"day","adjustment":"qfqday or day fallback"},
+            "tencent_documented_conversion":"AkShare source treats index raw volume as 手 and multiplies by 100 to shares; amount is returned in 万元 and multiplied by 10000 to CNY.",
+            "coverage":{"eastmoney":[min(east),max(east),len(east)],"tencent":[min(tencent),max(tencent),len(tencent)]},
+            "anchors":sorted(anchors),
+            "caveat":"Eastmoney raw volume unit is not assumed. Use amount/volume plausibility and cross-provider ratios before any normalization."
+          },ensure_ascii=False,indent=2)+"\n")
+          print(json.dumps({"eastmoney_rows":len(east),"tencent_rows":len(tencent),"anchor_rows":rows},ensure_ascii=False,indent=2))
+          PY
+      - name: Upload independent source audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: cyb-independent-volume-audit
+          path: independent_volume_audit/
+          if-no-files-found: warn
+          retention-days: 30
