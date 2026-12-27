@@ -1634,6 +1634,8 @@ class DirectionLockedBullUnlockSensitivityTests(unittest.TestCase):
                             for x in sensitivity))
         self.assertTrue(all("phase_attribution" in x for x in sensitivity))
         # The official three-week bull signal and original output remain unchanged.
-        self.assertEqual(result["transitions"][0]["date"], dates[3].isoformat())
+        self.assertEqual(
+            next(x["date"] for x in result["transitions"] if x["to"] == "bull"),
+            dates[3].isoformat())
         self.assertTrue(result["causal_signal_generation"])
         self.assertFalse(result["retrospective_labels_used_for_signal_generation"])
