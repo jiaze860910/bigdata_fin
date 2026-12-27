@@ -67,6 +67,13 @@ def direction_lock_start_date_sensitivity(weekly, rolling_audit, bear_rule_audit
             else:
                 break
         baseline_future = [x for x in baseline_transitions if x["date"] >= actual_start]
+        baseline_future_keys = {(x["date"], x["to"]) for x in baseline_future}
+        reset_extra_initialization_events = [
+            x for x in reset_after if (x["date"], x["to"]) not in baseline_future_keys
+        ]
+        warmup_direction_matches_baseline_at_start = (
+            warmup_initial_direction == baseline_at_start
+        )
 
         results.append({
             "requested_start_date": raw_start,
@@ -86,8 +93,10 @@ def direction_lock_start_date_sensitivity(weekly, rolling_audit, bear_rule_audit
                 "transitions": warm_after_transitions,
             },
             "baseline_future_transitions": baseline_future,
+            "reset_extra_initialization_events": reset_extra_initialization_events,
             "reset_matches_baseline_future_dates": (
                 [x["date"] for x in reset_after] == [x["date"] for x in baseline_future]),
+            "warmup_direction_matches_baseline_at_start": warmup_direction_matches_baseline_at_start,
             "warmup_matches_baseline_future_dates": (
                 [x["date"] for x in warm_after_transitions] ==
                 [x["date"] for x in baseline_future]),
@@ -105,6 +114,14 @@ def direction_lock_start_date_sensitivity(weekly, rolling_audit, bear_rule_audit
         "start_date_scenarios": results,
         "reset_latest_match_count": sum(x["reset_latest_matches_full_history"] for x in results),
         "warmup_latest_match_count": sum(x["warmup_latest_matches_full_history"] for x in results),
+        "reset_scenarios_with_extra_initialization": sum(
+            bool(x["reset_extra_initialization_events"]) for x in results),
+        "reset_extra_initialization_event_count": sum(
+            len(x["reset_extra_initialization_events"]) for x in results),
+        "warmup_initial_direction_match_count": sum(
+            x["warmup_direction_matches_baseline_at_start"] for x in results),
+        "warmup_future_transition_match_count": sum(
+            x["warmup_matches_baseline_future_dates"] for x in results),
         "scenario_count": len(results),
         "state_persistence_requirement": (
             "方向锁定是有记忆的状态机。短窗口重放若丢失此前方向状态，可能把首次信号"
