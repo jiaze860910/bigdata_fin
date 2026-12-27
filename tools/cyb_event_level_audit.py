@@ -324,7 +324,7 @@ def bottom_candidate_precondition_audit(weekly_bars, monthly_path_states, weekly
 
 def bottom_candidate_lifecycle_audit(monthly_path_states, weekly_signals,
                                       dedup_days=91, expiry_months=(3, 6, 9, 12, 18),
-                                      as_of_date=None):
+                                      as_of_date=None, analysis_start="2013-01-01"):
     """Research candidate expiry/invalidation using only completed monthly states."""
     if int(dedup_days) < 1:
         raise ValueError("dedup_days must be positive")
@@ -398,7 +398,16 @@ def bottom_candidate_lifecycle_audit(monthly_path_states, weekly_signals,
         row = months[mi]
         active = {}
         latest = {}
+        current_path_states = {}
         for key in path_names:
+            current_path = (row.get("paths") or {}).get(key) or {}
+            current_path_states[key] = {
+                "status": current_path.get("status", "unavailable"),
+                "watch": bool(current_path.get("watch", False)),
+                "candidate": bool(current_path.get("candidate", False)),
+                "candidate_start_date": current_path.get("candidate_start_date"),
+                "streak_months": int(current_path.get("streak_months") or 0),
+            }
             episode = latest_episode(key, mi)
             if episode:
                 latest[key] = episode
@@ -419,8 +428,8 @@ def bottom_candidate_lifecycle_audit(monthly_path_states, weekly_signals,
                 "pass_2m": bool(pass2), "pass_3m": bool(pass3)
             }
         return {"signal_date": day, "monthly_context_date": row["date"],
-                "paths": active, "latest_episodes": latest,
-                "expiry": expiry}
+                "paths": active, "current_path_states": current_path_states,
+                "latest_episodes": latest, "expiry": expiry}
 
     signals = sorted([dict(x) for x in (weekly_signals or [])
                       if x.get("date")], key=lambda x: x["date"])
@@ -453,7 +462,8 @@ def bottom_candidate_lifecycle_audit(monthly_path_states, weekly_signals,
         for key in path_names:
             p = (row.get("paths") or {}).get(key) or {}
             start = p.get("candidate_start_date")
-            if p.get("status") not in ("candidate", "confirmed") or not start:
+            if (p.get("status") not in ("candidate", "confirmed") or not start
+                    or start < analysis_start):
                 continue
             episode = episodes.setdefault((key, start), {
                 "path": key, "candidate_start_date": start,
@@ -556,7 +566,7 @@ def bottom_candidate_lifecycle_audit(monthly_path_states, weekly_signals,
     effective_as_of = as_of_date or (months[-1]["date"] if months else None)
     current_snapshot = snapshot(effective_as_of) if effective_as_of else {
         "signal_date": None, "monthly_context_date": None, "paths": {},
-        "latest_episodes": {}, "expiry": {}
+        "current_path_states": {}, "latest_episodes": {}, "expiry": {}
     }
 
     diagnostics = {}
@@ -566,8 +576,8 @@ def bottom_candidate_lifecycle_audit(monthly_path_states, weekly_signals,
             diagnostics[target] = found
 
     return {
-        "version": "1.4.4", "research_only": True,
-        "as_of_date": effective_as_of,
+        "version": "1.4.5", "research_only": True,
+        "as_of_date": effective_as_of, "analysis_start": analysis_start,
         "dedup_days": int(dedup_days), "expiry_months": list(expiry_months),
         "deterioration_streaks": [2, 3],
         "event_count": len(events), "events": events,
@@ -575,7 +585,7 @@ def bottom_candidate_lifecycle_audit(monthly_path_states, weekly_signals,
         "candidate_restart_summary": restart_summary,
         "current_snapshot": current_snapshot,
         "diagnostic_cases": diagnostics,
-        "method": "候选生命周期追踪每条路径的candidate/confirmed启动日期；只使用信号日前最近一个已完成自然月。有效条件要求候选仍处于candidate/confirmed、年龄未超过3/6/9/12/18个月，并且没有连续2/3个完整月同时出现EMA负斜率数≥5、EMA20三月斜率<0、价格低于EMA50。另行记录候选条件中断、慢底12个月观察窗口内再激活、观察窗口重启及最新完整月状态。每个91天事件簇展示最早预警和最后信号时点。事后标签不参与信号生成。",
+        "method": "候选生命周期仅统计2013-01-01及之后启动的candidate/confirmed事件，较早月线仅作EMA预热与信号日前历史背景；只使用信号日前最近一个已完成自然月。有效条件要求候选仍处于candidate/confirmed、年龄未超过3/6/9/12/18个月，并且没有连续2/3个完整月同时出现EMA负斜率数≥5、EMA20三月斜率<0、价格低于EMA50。另行记录候选条件中断、慢底12个月观察窗口内再激活、观察窗口重启及最新完整月状态。每个91天事件簇展示最早预警和最后信号时点。事后标签不参与信号生成。",
         "limitations": [
             "有效期窗口和结构恶化组合均为敏感性实验，不是冻结门槛。",
             "候选状态机转为watch可能代表阶段推进或条件消失，不等同于熊市确认。",
