@@ -35,8 +35,8 @@ V0.3采用两层结构：
 ### 3.2 窗口整体路径
 以锚点周收盘价为基准：
 - end_return_pct：窗口末收益率
-- max_favorable_excursion_pct：有利方向最大幅度（底部事件为最大上涨，顶部事件为最大下跌）
-- max_adverse_excursion_pct：不利方向最大幅度（底部事件为最大下跌，顶部事件为最大上涨）
+- max_favorable_excursion_pct：锚点之后窗口内最高收盘价相对锚点的涨幅（B/T两类统一口径）
+- max_adverse_excursion_pct：锚点之后窗口内最低收盘价相对锚点的跌幅（B/T两类统一口径）
 - path_high_return_pct、path_low_return_pct：相对锚点的窗口最高/最低收盘收益
 - path_range_pct：窗口最高与最低收盘价形成的区间幅度
 - max_peak_to_trough_drawdown_pct：窗口内收盘价峰至谷最大回撤
