@@ -45,13 +45,21 @@ class MonthlyCandidateDirectionLockTests(unittest.TestCase):
                          "new_cycle_unlock_blocked")
 
     def test_existing_bull_continuation_is_not_blocked_by_missing_candidate(self):
+        months = [
+            {"date": "2019-12-31", "paths": {
+                "v_shape_recovery": {"status": "candidate", "candidate_start_date": "2019-12-31"},
+                "slow_base_formation": {"status": "inactive"},
+            }},
+            self.inactive_month(),
+        ]
         baseline = {"transitions": [
             {"date": self.days[0].isoformat(), "from": None, "to": "bull"},
         ]}
-        result = self.run_replay({1, 2}, set(), [self.inactive_month()], baseline)
-        self.assertEqual(result["bull_confirmation_event_count"], 2)
-        self.assertEqual(result["bull_continuation_event_count"], 1)
-        self.assertEqual(result["blocked_new_cycle_unlock_count"], 1)
+        result = self.run_replay({0, 1, 2}, set(), months, baseline)
+        self.assertEqual(result["bull_confirmation_event_count"], 3)
+        self.assertEqual(result["accepted_new_cycle_unlock_count"], 1)
+        self.assertEqual(result["bull_continuation_event_count"], 2)
+        self.assertEqual(result["blocked_new_cycle_unlock_count"], 0)
 
     def test_bear_to_bull_unlock_waits_for_completed_month_candidate(self):
         result = self.run_replay({2, 4}, {1}, [self.active_month()])
