@@ -101648,6 +101648,214 @@
         ]
       }
     ],
+    "bull_unlock_forward_path_audit": {
+      "available": true,
+      "method": "Common endpoint anchored to the one-week signal; each entry is measured from its own causal signal close to the same endpoint. MFE/MAE use daily highs/lows after entry.",
+      "sample_event_count": 2,
+      "horizons": [
+        13,
+        26
+      ],
+      "events": [
+        {
+          "event_index": 1,
+          "first_signal_date": "2019-09-20",
+          "horizon_weeks": 13,
+          "target_date": "2019-12-20",
+          "complete": true,
+          "entries": [
+            {
+              "bull_condition_consecutive_weeks": 1,
+              "signal_date": "2019-09-20",
+              "delay_weeks_from_first_signal": 0.0,
+              "entry_close": 1705.047,
+              "target_date": "2019-12-20",
+              "target_close": 1771.707,
+              "return_pct": 3.91,
+              "mfe_pct": 6.04,
+              "mae_pct": -6.05,
+              "return_delta_vs_1_week_pp": 0.0,
+              "mae_delta_vs_1_week_pp": 0.0
+            },
+            {
+              "bull_condition_consecutive_weeks": 2,
+              "signal_date": "2019-09-27",
+              "delay_weeks_from_first_signal": 1.0,
+              "entry_close": 1647.533,
+              "target_date": "2019-12-20",
+              "target_close": 1771.707,
+              "return_pct": 7.54,
+              "mfe_pct": 9.74,
+              "mae_pct": -2.78,
+              "return_delta_vs_1_week_pp": 3.63,
+              "mae_delta_vs_1_week_pp": 3.27
+            },
+            {
+              "bull_condition_consecutive_weeks": 3,
+              "signal_date": "2019-09-30",
+              "delay_weeks_from_first_signal": 1.43,
+              "entry_close": 1627.545,
+              "target_date": "2019-12-20",
+              "target_close": 1771.707,
+              "return_pct": 8.86,
+              "mfe_pct": 11.08,
+              "mae_pct": -1.58,
+              "return_delta_vs_1_week_pp": 4.95,
+              "mae_delta_vs_1_week_pp": 4.47
+            }
+          ]
+        },
+        {
+          "event_index": 1,
+          "first_signal_date": "2019-09-20",
+          "horizon_weeks": 26,
+          "target_date": "2020-03-27",
+          "complete": true,
+          "entries": [
+            {
+              "bull_condition_consecutive_weeks": 1,
+              "signal_date": "2019-09-20",
+              "delay_weeks_from_first_signal": 0.0,
+              "entry_close": 1705.047,
+              "target_date": "2020-03-27",
+              "target_close": 1903.881,
+              "return_pct": 11.66,
+              "mfe_pct": 34.51,
+              "mae_pct": -6.05,
+              "return_delta_vs_1_week_pp": 0.0,
+              "mae_delta_vs_1_week_pp": 0.0
+            },
+            {
+              "bull_condition_consecutive_weeks": 2,
+              "signal_date": "2019-09-27",
+              "delay_weeks_from_first_signal": 1.0,
+              "entry_close": 1647.533,
+              "target_date": "2020-03-27",
+              "target_close": 1903.881,
+              "return_pct": 15.56,
+              "mfe_pct": 39.21,
+              "mae_pct": -2.78,
+              "return_delta_vs_1_week_pp": 3.9,
+              "mae_delta_vs_1_week_pp": 3.27
+            },
+            {
+              "bull_condition_consecutive_weeks": 3,
+              "signal_date": "2019-09-30",
+              "delay_weeks_from_first_signal": 1.43,
+              "entry_close": 1627.545,
+              "target_date": "2020-03-27",
+              "target_close": 1903.881,
+              "return_pct": 16.98,
+              "mfe_pct": 40.92,
+              "mae_pct": -1.58,
+              "return_delta_vs_1_week_pp": 5.32,
+              "mae_delta_vs_1_week_pp": 4.47
+            }
+          ]
+        },
+        {
+          "event_index": 2,
+          "first_signal_date": "2024-12-06",
+          "horizon_weeks": 13,
+          "target_date": "2025-03-07",
+          "complete": true,
+          "entries": [
+            {
+              "bull_condition_consecutive_weeks": 1,
+              "signal_date": "2024-12-06",
+              "delay_weeks_from_first_signal": 0.0,
+              "entry_close": 2267.064,
+              "target_date": "2025-03-07",
+              "target_close": 2205.307,
+              "return_pct": -2.72,
+              "mfe_pct": 4.03,
+              "mae_pct": -13.82,
+              "return_delta_vs_1_week_pp": 0.0,
+              "mae_delta_vs_1_week_pp": 0.0
+            },
+            {
+              "bull_condition_consecutive_weeks": 2,
+              "signal_date": "2024-12-13",
+              "delay_weeks_from_first_signal": 1.0,
+              "entry_close": 2235.259,
+              "target_date": "2025-03-07",
+              "target_close": 2205.307,
+              "return_pct": -1.34,
+              "mfe_pct": 2.18,
+              "mae_pct": -12.59,
+              "return_delta_vs_1_week_pp": 1.38,
+              "mae_delta_vs_1_week_pp": 1.23
+            },
+            {
+              "bull_condition_consecutive_weeks": 3,
+              "signal_date": "2024-12-20",
+              "delay_weeks_from_first_signal": 2.0,
+              "entry_close": 2209.662,
+              "target_date": "2025-03-07",
+              "target_close": 2205.307,
+              "return_pct": -0.2,
+              "mfe_pct": 3.37,
+              "mae_pct": -11.58,
+              "return_delta_vs_1_week_pp": 2.52,
+              "mae_delta_vs_1_week_pp": 2.24
+            }
+          ]
+        },
+        {
+          "event_index": 2,
+          "first_signal_date": "2024-12-06",
+          "horizon_weeks": 26,
+          "target_date": "2025-06-06",
+          "complete": true,
+          "entries": [
+            {
+              "bull_condition_consecutive_weeks": 1,
+              "signal_date": "2024-12-06",
+              "delay_weeks_from_first_signal": 0.0,
+              "entry_close": 2267.064,
+              "target_date": "2025-06-06",
+              "target_close": 2039.435,
+              "return_pct": -10.04,
+              "mfe_pct": 4.03,
+              "mae_pct": -22.51,
+              "return_delta_vs_1_week_pp": 0.0,
+              "mae_delta_vs_1_week_pp": 0.0
+            },
+            {
+              "bull_condition_consecutive_weeks": 2,
+              "signal_date": "2024-12-13",
+              "delay_weeks_from_first_signal": 1.0,
+              "entry_close": 2235.259,
+              "target_date": "2025-06-06",
+              "target_close": 2039.435,
+              "return_pct": -8.76,
+              "mfe_pct": 2.18,
+              "mae_pct": -21.41,
+              "return_delta_vs_1_week_pp": 1.28,
+              "mae_delta_vs_1_week_pp": 1.1
+            },
+            {
+              "bull_condition_consecutive_weeks": 3,
+              "signal_date": "2024-12-20",
+              "delay_weeks_from_first_signal": 2.0,
+              "entry_close": 2209.662,
+              "target_date": "2025-06-06",
+              "target_close": 2039.435,
+              "return_pct": -7.7,
+              "mfe_pct": 3.37,
+              "mae_pct": -20.5,
+              "return_delta_vs_1_week_pp": 2.34,
+              "mae_delta_vs_1_week_pp": 2.01
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        "Only two historical bear-to-bull unlock episodes are currently mature; results are descriptive, not probabilities.",
+        "MFE/MAE are path excursions, not executable trade returns or stop-loss simulations.",
+        "No fees, slippage, position sizing, or ETF tracking differences are included."
+      ]
+    },
     "transitions": [
       {
         "date": "2013-03-22",
