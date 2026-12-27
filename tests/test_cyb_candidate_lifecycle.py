@@ -37,7 +37,7 @@ class BottomCandidateLifecycleAuditTests(unittest.TestCase):
     def test_expiry_and_structural_deterioration_are_separate(self):
         months, signals = self.fixture()
         result = bottom_candidate_lifecycle_audit(months, signals)
-        self.assertEqual(result["version"], "1.4.4")
+        self.assertEqual(result["version"], "1.4.5")
         self.assertEqual(result["event_count"], 3)
         first = result["events"][0]["latest_signal_snapshot"]["expiry"]
         self.assertTrue(first["3"]["pass_2m"])
@@ -97,6 +97,17 @@ class BottomCandidateLifecycleAuditTests(unittest.TestCase):
         self.assertEqual(result["candidate_restart_summary"]["slow_base_formation"]["new_watch_window_restarts"], 1)
         self.assertEqual(slow[0]["watch_window_start_date"], "2020-01-31")
         self.assertEqual(slow[2]["watch_window_start_date"], "2020-05-29")
+
+    def test_candidate_episode_inventory_starts_at_research_window(self):
+        months, signals = self.fixture()
+        months[0]["date"] = "2012-12-31"
+        months[0]["paths"]["v_shape_recovery"] = {
+            "status": "candidate", "candidate_start_date": "2012-12-31"
+        }
+        result = bottom_candidate_lifecycle_audit(months, signals, as_of_date="2020-08-31")
+        self.assertTrue(all(x["candidate_start_date"] >= "2013-01-01"
+                            for x in result["candidate_lifecycle"]))
+        self.assertEqual(result["analysis_start"], "2013-01-01")
 
     def test_invalid_expiry_window_rejected(self):
         with self.assertRaises(ValueError):
