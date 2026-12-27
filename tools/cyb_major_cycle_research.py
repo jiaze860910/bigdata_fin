@@ -3474,7 +3474,8 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         monthly_fan_three_path.get("monthly_path_states", []),
         direction_locked_confirmation_ablation, monthly_candidate_direction_lock)
     direction_lock_start_sensitivity_audit = direction_lock_start_date_sensitivity(
-        weekly, rolling_full_cycle, bear_risk_rule_comparison)
+        weekly, rolling_full_cycle, bear_risk_rule_comparison,
+        warmup_windows=(13, 26, 40, 52, 78, 104))
     cross_layer_oos = chronological_cross_layer_validation(weekly_monthly_cross_layer, confirmation_quality)
     leave_one_cycle_out = leave_one_cycle_out_validation(cross_layer_oos, label_audit)
     targeted_confirmation_contrast_audit = targeted_confirmation_contrast(confirmation_quality, weekly_monthly_cross_layer)
@@ -3568,6 +3569,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
             "周线均线规则为研究假设，尚未冻结、尚未完成误判/延迟验收。",
             "历史起点为2013-01-01，计算均线时允许使用2013年前前置行情。",
             "本研究脚本不导入、不修改策略A、正式周期引擎、六阶段或定时任务。",
+            "方向锁定状态机预热窗口长度敏感性测试仅比较13/26/40/52/78/104周在16个历史起点上的状态恢复，不构成正式预热标准；正式运行应优先持久化状态。",
             "V1.4.6周线×月线跨层审计为研究对照，不改变任何正式状态、仓位或定时规则。",
             "月线候选生命周期×周线方向锁定联合回放仅在熊转牛新周期解锁时要求有效月线候选；既有牛市延续与熊市确认保持原样，仅为研究对照。",
             "V1.4.7时间顺序样本外审计只使用确认日前已成熟的历史52周结果形成比较线；过度延伸阈值仅为研究探针。",
