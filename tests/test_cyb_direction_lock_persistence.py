@@ -1,8 +1,12 @@
 import json
 import unittest
+import tempfile
+from pathlib import Path
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
 from cyb_direction_lock_persistence import (
-    create_snapshot, update_from_snapshot, replay_full, recover_by_rebuild
+    create_snapshot, update_from_snapshot, replay_full, recover_by_rebuild,
+    save_snapshot_atomic, load_snapshot_file, SnapshotConflict, SnapshotLockTimeout
 )
 
 
@@ -67,6 +71,61 @@ class DirectionLockPersistenceTests(unittest.TestCase):
         result = historical_checkpoint_audit(weekly, rolling, bear_audit)
         self.assertEqual(result["checkpoints_tested"], len(weekly) + 1)
         self.assertEqual(result["failed_checkpoints"], 0)
+
+    def test_atomic_write_interruption_preserves_previous_snapshot(self):
+        weekly, bull, bear = self._fixture()
+        old = create_snapshot(weekly[:5], bull, bear)
+        new = create_snapshot(weekly, bull, bear)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "state.json"
+            save_snapshot_atomic(path, old, expected_digest=None)
+            with self.assertRaises(OSError):
+                save_snapshot_atomic(path, new, expected_digest=old["snapshot_digest"],
+                                     fail_after_temp_write=True)
+            self.assertEqual(load_snapshot_file(path)["snapshot_digest"], old["snapshot_digest"])
+            self.assertFalse(path.with_name(path.name + ".lock").exists())
+            self.assertEqual(list(Path(folder).glob("*.tmp")), [])
+
+    def test_duplicate_retry_is_idempotent(self):
+        weekly, bull, bear = self._fixture()
+        snap = create_snapshot(weekly, bull, bear)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "state.json"
+            first = save_snapshot_atomic(path, snap, expected_digest=None)
+            retry = save_snapshot_atomic(path, snap, expected_digest=None)
+            self.assertEqual(first["status"], "written")
+            self.assertEqual(retry["status"], "already_present")
+
+    def test_compare_and_swap_allows_only_one_concurrent_writer(self):
+        weekly, bull, bear = self._fixture()
+        base = create_snapshot(weekly[:5], bull, bear)
+        candidate_a = create_snapshot(weekly, bull, bear, rule_version="candidate-a")
+        candidate_b = create_snapshot(weekly, bull, bear, rule_version="candidate-b")
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "state.json"
+            save_snapshot_atomic(path, base, expected_digest=None)
+            def write(candidate):
+                try:
+                    return save_snapshot_atomic(path, candidate,
+                                                expected_digest=base["snapshot_digest"])
+                except SnapshotConflict:
+                    return {"status": "conflict"}
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                results = list(pool.map(write, [candidate_a, candidate_b]))
+            statuses = sorted(x["status"] for x in results)
+            self.assertEqual(statuses, ["conflict", "written"])
+            self.assertIn(load_snapshot_file(path)["snapshot_digest"],
+                          [candidate_a["snapshot_digest"], candidate_b["snapshot_digest"]])
+
+    def test_writer_lock_timeout_is_explicit(self):
+        weekly, bull, bear = self._fixture()
+        snap = create_snapshot(weekly, bull, bear)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "state.json"
+            lock = path.with_name(path.name + ".lock")
+            lock.write_text("simulated live writer", encoding="utf-8")
+            with self.assertRaises(SnapshotLockTimeout):
+                save_snapshot_atomic(path, snap, expected_digest=None, lock_timeout=0.02)
 
     def test_rebuild_restores_full_history_state(self):
         weekly, bull, bear = self._fixture()
