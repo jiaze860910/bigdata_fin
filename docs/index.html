@@ -1082,6 +1082,13 @@ fetch('data/major_cycle_research.json').then(r=>{if(!r.ok)throw new Error('研�
  if(exitEl){exitEl.innerHTML+='<h4>V1.4.7 周线严格确认 × 月线EMA跨层事件审计</h4><div class="muted">严格周线确认日作为锚点，只读取当时最近完整月线；确认后的收益与MAE仅作事后审计，不回写信号。</div><div class="kv"><span>严格确认事件数</span><b>'+(crossLayer.confirmation_event_count??'—')+'</b></div><div class="kv"><span>确认时有V形/慢底候选</span><b>'+(crossCounts.covered??'—')+'</b></div><div class="kv"><span>确认时无底部候选</span><b>'+(crossCounts.not_covered??'—')+'</b></div><div class="kv"><span>多头延续背景（非底部信号）</span><b>'+(crossCounts.bull_continuation_context??'—')+'</b></div>'+crossDedup+'<h4>26周去重后｜月线背景分组的前瞻结果</h4><div class="muted">同一组内事件按26周间隔去重；中位收益和MAE为事后结果，样本小且周期内可能相关，不代表准确率或预测概率。</div>'+cohortRows+'<h4>2013 / 2019 / 2021 / 2024重点事件</h4>'+crossCaseRows+'<div class="advice-note">2021-05-28若未匹配到首确认事件，明确保持未验证；跨层匹配不是预测概率，也不自动改变正式规则。</div>';}
 
 
+ const monthlyLock=report.monthly_candidate_direction_lock_replay||{};
+ const lockSide=v=>v==='bull'?'牛市方向':v==='bear'?'熊市方向':'初始未定';
+ const lockTransitionRows=(monthlyLock.transitions||[]).map(x=>'<div class="kv"><span><b>'+x.date+'｜'+lockSide(x.from)+' → '+lockSide(x.to)+'</b><br><small class="muted">月线 '+(x.monthly_context_date||'—')+'｜有效底部候选 '+(x.bottom_candidate_active?'有':'无')+'</small></span><b>'+Number(x.close).toFixed(2)+'</b></div>').join('');
+ const lockBlockedRows=(monthlyLock.blocked_new_cycle_unlocks||[]).map(x=>'<div class="kv"><span>'+x.date+'｜新周期牛市解锁被拦截<br><small class="muted">最近完整月 '+(x.monthly_context_date||'—')+'｜V形 '+(x.paths?.v_shape_recovery?.status||'—')+'｜慢底 '+(x.paths?.slow_base_formation?.status||'—')+'</small></span><b>保持'+lockSide(x.from)+'</b></div>').join('');
+ if(exitEl){exitEl.innerHTML+='<h4>V1.0.0 月线候选生命周期 × 周线方向锁定联合回放（研究版）</h4><div class="muted">月线候选只约束熊市/初始状态向牛市的新周期解锁；已处于牛市时，周线确认按延续事件记录，不要求重新出现底部候选。熊市确认条件完全不变。</div><div class="kv"><span>基准方向切换</span><b>'+(monthlyLock.baseline_transition_count??'—')+'</b></div><div class="kv"><span>联合回放方向切换</span><b>'+(monthlyLock.gated_transition_count??'—')+'</b></div><div class="kv"><span>新周期解锁拦截</span><b>'+(monthlyLock.blocked_new_cycle_unlock_count??'—')+'</b></div><div class="kv"><span>牛市延续确认事件</span><b>'+(monthlyLock.bull_continuation_event_count??'—')+'</b></div><div class="kv"><span>最新研究方向</span><b>'+lockSide(monthlyLock.latest_direction)+'</b></div><h4>联合回放方向切换</h4>'+lockTransitionRows+'<h4>被月线候选门槛拦截的新周期解锁</h4>'+(lockBlockedRows||'<div class="muted">本轮历史回放没有出现需要拦截的新周期解锁；这不证明门槛未来必然有效。</div>')+'<div class="advice-note">这是研究对照，不修改Strategy A、正式六阶段、仓位阈值或Cron。若基准状态机已通过方向锁定避免中期反弹重复切换，月线层的增量价值应以是否减少额外错误解锁、同时不延误真实恢复来评价。</div>';}
+
+
  const oos=report.cross_layer_chronological_oos_audit||{};
  const oosChron=oos.chronological_oos||{};
  const cand=oos.candidate_vs_no_candidate||{};
