@@ -77,4 +77,10 @@ class WeeklyMonthlyCrossLayerTests(unittest.TestCase):
         self.assertEqual(result["case_diagnostics"]["2021_false_confirmation"]["match_status"],
             "not_found_as_first_confirmation_event")
 
+    def test_2013_recovery_case_is_always_reported(self):
+        result=weekly_monthly_cross_layer_audit(self.make_weekly(),[],strict_confirmation_path_audit=[])
+        self.assertEqual(result["case_diagnostics"]["2013_recovery_confirmation"]["target_date"],"2013-03-22")
+        self.assertEqual(result["case_diagnostics"]["2013_recovery_confirmation"]["match_status"],
+            "not_found_as_first_confirmation_event")
+
 if __name__=="__main__": unittest.main()
