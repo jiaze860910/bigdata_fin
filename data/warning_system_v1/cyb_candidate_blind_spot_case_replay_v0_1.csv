@@ -1,0 +1,4 @@
+date,pivot_context,close,prior_close,weekly_close_return_pct,weekly_low,low_vs_prior_close_pct,close_vs_ema40_pct,close_vs_ema120_pct,close_vs_ema200_pct,ema20_slope_4w,ema40_slope_8w,ema60_slope_13w,rsi14,macd_hist,raw_S,raw_P,state_S,state_P,next_observation,finding
+2023-10-23,历史显著低点日期,1929.909,1896.946,1.738,1840.258,-2.988,-12.602338,-20.592202,-20.187521,-3.220436,-4.574682,-5.516067,33.685129,-14.193380,true,true,ACTIVE,ACTIVE,,非盲区：S/P状态在该周已ACTIVE，V0.2按26周内重新激活筛选造成假漏报
+2024-02-05,历史显著低点日期,1726.859,1550.374,11.383,1482.986,-4.347,-13.526140,-24.800493,-26.071557,-4.692564,-6.111437,-7.446508,38.350368,-14.017267,true,true,ACTIVE,ACTIVE,,非盲区：S/P状态在该周已ACTIVE，V0.2按26周内重新激活筛选造成假漏报
+2025-04-07,冲击周,1926.37,2065.403,-6.732,1756.64,-14.949,-6.117728,-8.078713,-11.094403,-1.112980,2.007718,2.823425,41.231157,-33.281487,false,false,INACTIVE,INACTIVE,S:2025-04-28,真实候选盲区：急跌冲击时均线斜率仍正，S/P未触发
