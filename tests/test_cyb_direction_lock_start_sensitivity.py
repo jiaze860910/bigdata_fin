@@ -28,7 +28,7 @@ class DirectionLockStartSensitivityTests(unittest.TestCase):
         rolling = {"weekly_states": [
             {"date": "2024-01-05", "bull_confirmed": True},
             {"date": "2024-01-12", "bull_confirmed": False},
-            {"date": "2024-01-19", "bull_confirmed": False},
+            {"date": "2024-01-19", "bull_confirmed": True},
             {"date": "2024-01-26", "bull_confirmed": False}]}
         bear = {"weekly_states": [
             {"date": "2024-01-05", "low_break_plus_strict": False},
@@ -41,7 +41,7 @@ class DirectionLockStartSensitivityTests(unittest.TestCase):
         self.assertEqual(row["baseline_direction_at_start"], "bull")
         self.assertEqual(row["reset_at_start"]["latest_direction"], "bear")
         self.assertEqual(row["warmup_40_weeks"]["warmup_initial_direction_at_start"], "bull")
-        self.assertEqual(row["reset_extra_initialization_events"][0]["date"], "2024-01-26")
+        self.assertEqual(row["reset_extra_initialization_events"][0]["date"], "2024-01-19")
         self.assertTrue(row["warmup_direction_matches_baseline_at_start"])
 
 
