@@ -1,0 +1,11 @@
+segment_id,start_trough_date,peak_date,end_trough_date,cycle_type,cycle_completion_status,threshold_support_count,threshold_total,thresholds_supporting,threshold_support_ratio_pct,retrospective_only,candidate_count
+"HCA_01","2012-11-30","2015-06-12","2015-09-02","major_bull_candidate","completed_boundary_consensus_among_supporting_thresholds","5","5","20pct;30pct;35pct;40pct;45pct","100","true","8"
+"HCA_02","2015-09-02","2015-12-18","2016-03-04","bear_market_rally","completed_boundary_disagreement_among_supporting_thresholds","5","5","20pct;30pct;35pct;40pct;45pct","100","true","0"
+"HCA_03","2016-03-04","2016-04-15","2019-01-04","unresolved","completed_boundary_consensus_among_supporting_thresholds","1","5","20pct","20","true","12"
+"HCA_04","2019-01-04","2019-04-04","2019-06-06","unresolved","completed_boundary_consensus_among_supporting_thresholds","1","5","20pct","20","true","1"
+"HCA_05","2019-01-04","2021-08-06","2024-09-13","major_bull_candidate","completed_boundary_consensus_among_supporting_thresholds","4","5","30pct;35pct;40pct;45pct","80","true","13"
+"HCA_06","2019-06-06","2021-02-10","2021-03-19","unresolved","completed_boundary_consensus_among_supporting_thresholds","1","5","20pct","20","true","3"
+"HCA_07","2021-03-19","2021-08-06","2022-05-06","unresolved","completed_boundary_consensus_among_supporting_thresholds","1","5","20pct","20","true","3"
+"HCA_08","2022-05-06","2022-06-24","2024-02-02","unresolved","completed_boundary_consensus_among_supporting_thresholds","1","5","20pct","20","true","1"
+"HCA_09","2024-02-02","2026-06-18","","unresolved","peak_confirmed_end_trough_pending","1","5","20pct","20","true","8"
+"HCA_10","2024-09-13","2026-06-18","","major_bull_candidate","peak_confirmed_end_trough_pending","4","5","30pct;35pct;40pct;45pct","80","true","3"
