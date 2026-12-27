@@ -1,0 +1,147 @@
+{
+  "version": "1.2",
+  "principle": "先识别父级市场环境，再识别子分支；同一周只允许一个主状态，其他命中仅作为证据/并行预警。当前为候选规则结构，不是已校准分类器。",
+  "evaluation_order": [
+    "DATA_QUALITY_GATE",
+    "REGIME_GATE",
+    "EVENT_GATE",
+    "SUBSTATE_GATE",
+    "UNRESOLVED_FALLBACK"
+  ],
+  "regime_gates": {
+    "BULL_REGIME": "周收盘高于EMA120，且EMA40/EMA60斜率至少一项为正；需连续性确认",
+    "BEAR_REGIME": "周收盘低于EMA120，EMA40与EMA60斜率均为负；或价格结构持续创低",
+    "TOP_TRANSITION": "此前处于BULL_REGIME，出现高位结构破坏/动能衰减；不允许仅凭低于EMA20判定顶部",
+    "DEEP_DRAWDOWN": "已处于BEAR_REGIME，且相对滚动高点回撤、趋势偏离或波动状态达到深跌条件",
+    "BOTTOM_CANDIDATE": "已处于BEAR_REGIME/DEEP_DRAWDOWN，出现下跌减速、低位区间或反复测试低点",
+    "REVERSAL_CANDIDATE": "已处于BOTTOM_CANDIDATE，出现结构突破；仅短期反弹不够"
+  },
+  "family_constraints": {
+    "TOP": [
+      "必须有此前上涨趋势或高位运行背景",
+      "必须存在顶部结构证据；普通熊市反弹不能进入TOP",
+      "TP06/TP08属于顶部风险消退/假跌破续涨的恢复分支"
+    ],
+    "BEAR_ONSET": [
+      "优先承接TOP破位或上涨结构转弱",
+      "不把熊市中段的普通下跌周重复标记为顶部转熊"
+    ],
+    "DEEP_DD": [
+      "必须先满足BEAR_REGIME",
+      "深跌标签描述熊市内部形态，不等同于熊市起点"
+    ],
+    "BEAR_RALLY": [
+      "必须存在有效BEAR_REGIME父级episode",
+      "反弹后仍受中长期下降结构约束；若中期结构转强，转入REVERSAL候选"
+    ],
+    "BOTTOM": [
+      "必须来自BEAR_REGIME/DEEP_DRAWDOWN父级episode",
+      "底部形态需要区间/低点测试的时间结构，不用单周RSI超卖代替"
+    ],
+    "REVERSAL": [
+      "必须先有BOTTOM候选或明确熊市末端结构",
+      "尝试、确认、回踩、失败必须按时间顺序状态迁移"
+    ],
+    "BULL_LAUNCH": [
+      "必须承接REVERSAL确认或熊市结构反转",
+      "EMA位置单独不能定义牛市启动"
+    ],
+    "BULL_ADVANCE": [
+      "必须先满足BULL_REGIME",
+      "健康回调/高位震荡是上涨趋势内部子状态，不可混入熊市底部标签"
+    ],
+    "TRANSITION": [
+      "数据质量失败、证据冲突或极端行情时使用；不是普通的低置信度垃圾桶"
+    ]
+  },
+  "state_order_within_family": {
+    "TOP": [
+      "TP06",
+      "TP08",
+      "TP01",
+      "TP03",
+      "TP02",
+      "TP04",
+      "TP05",
+      "TP07"
+    ],
+    "BEAR_ONSET": [
+      "BD03",
+      "BD02",
+      "BD01",
+      "BD04",
+      "BD05"
+    ],
+    "DEEP_DD": [
+      "DD03",
+      "DD01",
+      "DD02",
+      "DD05",
+      "DD04"
+    ],
+    "BEAR_RALLY": [
+      "BR04",
+      "BR03",
+      "BR02",
+      "BR01"
+    ],
+    "BOTTOM": [
+      "BT07",
+      "BT06",
+      "BT05",
+      "BT04",
+      "BT03",
+      "BT02",
+      "BT01"
+    ],
+    "REVERSAL": [
+      "RV04",
+      "RV03",
+      "RV02",
+      "RV01"
+    ],
+    "BULL_LAUNCH": [
+      "BU04",
+      "BU03",
+      "BU02",
+      "BU01"
+    ],
+    "BULL_ADVANCE": [
+      "UA05",
+      "UA04",
+      "UA03",
+      "UA02",
+      "UA01"
+    ]
+  },
+  "transition_temporal_rules": {
+    "RV01_to_RV02": "RV01之后需出现中期结构改善及持续确认；不能由同一周EMA状态直接跳级",
+    "RV02_to_RV03": "突破确认后出现回踩，且回踩未破坏关键结构",
+    "RV04": "反转尝试/确认后关键结构失守，返回BOTTOM或DEEP_DD",
+    "BT06": "必须先定义底部区间上沿并发生向上突破，随后在限定窗口内跌回区间；不得用任意负收益代理",
+    "BT07": "必须先定义底部区间下沿并发生有效跌破及延续；不得用滚动低点单周微幅穿越代理",
+    "TP04": "至少两次可分辨的上攻失败并伴随结构性低点下移",
+    "TP05": "在此前上涨/高位背景下，反弹高点和回撤低点逐步下移",
+    "TP06": "先发生短暂结构跌破，再在限定窗口内收复并创新高",
+    "TP07": "高位背景、关键支撑失守、反抽失败三者依次出现"
+  },
+  "probability_policy": {
+    "current_state": "互斥主状态后验分布，样本不足时显示未校准/证据不足",
+    "transition": "按父级episode和完整周期簇分组，不能把相邻周当独立样本",
+    "forward_paths": [
+      "13周",
+      "26周",
+      "52周"
+    ],
+    "validation": "整轮牛熊周期留出；禁止随机拆分周线",
+    "minimum_disclosure": [
+      "有效事件数",
+      "独立周期簇数",
+      "覆盖年份",
+      "未决比例",
+      "校准误差",
+      "置信区间"
+    ]
+  },
+  "status": "HIERARCHY_DRAFT_FOR_REPLAY_NOT_FROZEN"
+}
