@@ -111,16 +111,21 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          test "$(( $( [[ "$A_RESULT" == won ]] && echo 1 || echo 0 ) + $( [[ "$B_RESULT" == won ]] && echo 1 || echo 0 ) ))" -eq 1
+          a_won=0
+          b_won=0
+          if [[ "$A_RESULT" == won ]]; then a_won=1; fi
+          if [[ "$B_RESULT" == won ]]; then b_won=1; fi
+          test "$((a_won + b_won))" -eq 1
           test "$(git rev-parse HEAD^)" = "$BASE_SHA"
           count=0
           [[ -f .validation/race-a.txt ]] && count=$((count+1))
           [[ -f .validation/race-b.txt ]] && count=$((count+1))
           test "$count" -eq 1
           git cat-file -e "$BASE_SHA:README.md"
-          git show "$BASE_SHA:README.md" > /tmp/state-readme-backup.md
+          mkdir -p /tmp/state-backup-restore
+          git archive "$BASE_SHA" README.md | tar -x -C /tmp/state-backup-restore
           git show HEAD:README.md > /tmp/state-readme-current.md
-          cmp /tmp/state-readme-backup.md /tmp/state-readme-current.md
+          cmp /tmp/state-backup-restore/README.md /tmp/state-readme-current.md
           {
             echo "Cross-runner checkout: PASS"
             echo "Concurrent non-fast-forward race: PASS (A=$A_RESULT, B=$B_RESULT; exactly one winner)"
