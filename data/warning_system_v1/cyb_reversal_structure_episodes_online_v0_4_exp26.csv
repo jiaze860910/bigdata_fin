@@ -1,10 +1,10 @@
-episode_id,start,o1_date,c3_date,expiry_date,reweak_date,status,hl,hh,breakout_date,failure_date,below
-EP001,24,2010-11-15,2010-12-06,2011-05-09,,EXPIRED,,,,,true
-EP002,136,2013-01-28,2013-05-06,2013-07-29,,EXPIRED,,,,,false
-EP003,210,2014-07-07,,2014-12-29,,EXPIRED,[object Object],,,,false
-EP004,281,2015-11-16,2015-11-30,2016-05-16,,EXPIRED,,[object Object],,,true
-EP005,449,2019-03-11,,,2019-07-22,REWEAKENED,,[object Object],,,false
-EP006,469,2019-07-29,2019-12-23,2020-01-20,,EXPIRED,[object Object],,,,false
-EP007,562,2021-05-17,,2021-11-08,,EXPIRED,,,,,false
-EP008,736,2024-10-21,2024-12-02,2025-04-14,,EXPIRED,,,,,true
-EP009,774,2025-07-14,2025-07-28,2026-01-05,,EXPIRED,,,,,false
+episode_id,start_index,o1_date,c3_date,expiry_date,reweak_date,status,hl_pivot_id,hl_pivot_date,hl_known_date,hl_price,hh_pivot_id,hh_pivot_date,hh_known_date,hh_price,breakout_date,failure_date
+EP001,24,2010-11-15,2010-12-06,2011-05-09,,EXPIRED,,,,,,,,,,
+EP002,136,2013-01-28,2013-05-06,2013-07-29,,EXPIRED,,,,,,,,,,
+EP003,210,2014-07-07,,2014-12-29,,EXPIRED,,,,,,,,,,
+EP004,281,2015-11-16,2015-11-30,2016-05-16,,EXPIRED,,,,,,,,,,
+EP005,449,2019-03-11,,,2019-07-22,REWEAKENED,,,,,,,,,,
+EP006,469,2019-07-29,2019-12-23,2020-01-20,,EXPIRED,,,,,,,,,,
+EP007,562,2021-05-17,,2021-11-08,,EXPIRED,,,,,,,,,,
+EP008,736,2024-10-21,2024-12-02,2025-04-14,,EXPIRED,,,,,,,,,,
+EP009,774,2025-07-14,2025-07-28,2026-01-05,,EXPIRED,,,,,,,,,,
