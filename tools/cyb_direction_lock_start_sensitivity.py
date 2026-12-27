@@ -32,7 +32,7 @@ def _replay(weekly, bull, bear, start_index, initial_direction=None, stop_index=
 
 
 def dense_rolling_start_date_audit(weekly, rolling_audit, bear_rule_audit,
-                                   warmup_windows=tuple(range(13, 41))):
+                                   warmup_windows=tuple(range(13, 105))):
     """Stress every observed weekly start date; retain only aggregate and failure details."""
     weekly = sorted(list(weekly or []), key=lambda x: x[0])
     bull = {x["date"]: bool(x.get("bull_confirmed"))
@@ -162,7 +162,7 @@ def direction_lock_start_date_sensitivity(
         })
 
     dense_audit = dense_rolling_start_date_audit(weekly, rolling_audit, bear_rule_audit,
-                                               warmup_windows=tuple(range(13, 41)))
+                                               warmup_windows=tuple(range(13, 105)))
     summary = {}
     for window in windows:
         rows = [x["warmup_window_results"][str(window)] for x in results]
@@ -203,7 +203,7 @@ def direction_lock_start_date_sensitivity(
         "retrospective_labels_used_for_signal_generation": False, "research_only": True,
         "limitations": [
             "本测试改变状态机回放起点，不重新计算指标；不等同于完全没有历史数据的新市场初始化。",
-            "逐周起点压力测试及预热窗口敏感性仅为本轮历史样本比较，不构成正式预热长度标准。",
+            "逐周起点压力测试及13至104周预热窗口比较仅覆盖当前历史样本，不构成正式预热长度标准。",
             "即使某窗口在16个历史起点全部匹配，也不保证其他市场阶段或未来数据上普遍成立。",
             "事件数量和窗口匹配数不代表准确率、成功率或统计概率。",
             "正式运行优先持久化方向状态；历史重建方案仍需单独审查。",
