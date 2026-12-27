@@ -1,0 +1,59 @@
+{
+  "rule_version": "V0.3-R1.1",
+  "purpose": "Descriptive, deterministic interpretation of path facts; not predictive probabilities.",
+  "shared": {
+    "terminal_window_weeks": 8,
+    "end_move_confirmation_pct": 10,
+    "terminal_return_floor_pct": 0,
+    "terminal_return_soft_opposition_cap_pct": 3,
+    "terminal_above_anchor_share_min": 0.5,
+    "terminal_below_anchor_share_min": 0.75,
+    "terminal_streak_min_weeks": 3,
+    "terminal_below_streak_min_weeks": 4,
+    "meaningful_excursion_pct": 15,
+    "rebound_after_trough_min_pct": 20,
+    "bounded_range_max_pct": 20,
+    "neutral_end_band_pct": 8,
+    "range_position_min": 0.2,
+    "range_position_max": 0.8
+  },
+  "bottom_priority": [
+    "B_REVERSAL",
+    "B_CONTINUED_DOWNTREND",
+    "B_VOLATILE_RECOVERY",
+    "B_BASE_BUILD",
+    "B_REBOUND",
+    "B_MIXED",
+    "B_UNRESOLVED"
+  ],
+  "top_priority": [
+    "T_BEAR_TRANSITION",
+    "T_RISK_FADE_CONTINUATION",
+    "T_PULLBACK_CONTINUATION",
+    "T_UPTREND_CONTINUATION",
+    "T_VOLATILE_REPAIR",
+    "T_HIGH_RANGE",
+    "T_MIXED",
+    "T_UNRESOLVED"
+  ],
+  "rules": {
+    "B_REVERSAL": "end >= +10%; terminal 8-week return >=0%; terminal 8-week above-anchor share >=0.50; terminal above-anchor streak >=3.",
+    "B_CONTINUED_DOWNTREND": "end <= -10%; terminal 8-week return <=+3%; terminal below-anchor share >=0.75; terminal below-anchor streak >=4.",
+    "B_VOLATILE_RECOVERY": "lowest close <=-15% vs anchor; trough-to-peak rebound >=20%; end >-10%; reversal not confirmed.",
+    "B_BASE_BUILD": "full-window close range <=20%; end within +/-8%; lowest close >=-12%; end position within 0.20-0.80.",
+    "B_REBOUND": "highest close >=+10%; reversal, volatile recovery and base-build conditions not met.",
+    "T_BEAR_TRANSITION": "end <=-10%; terminal 8-week return <=+3%; terminal below-anchor share >=0.75; terminal below-anchor streak >=4.",
+    "T_RISK_FADE_CONTINUATION": "end >=+10%; terminal 8-week return >=0%; terminal above-anchor share >=0.50; terminal above-anchor streak >=3; max drawdown <=-15%.",
+    "T_PULLBACK_CONTINUATION": "same terminal continuation confirmation; max drawdown >-15% and <=-8%.",
+    "T_UPTREND_CONTINUATION": "same terminal continuation confirmation; max drawdown >-8%.",
+    "T_VOLATILE_REPAIR": "max drawdown <=-15%; end between -10% and +10%; bear-transition condition not met.",
+    "T_HIGH_RANGE": "full-window range <=20%; end within +/-8%; end position 0.20-0.80; max drawdown >-15%."
+  },
+  "interpretation_notes": [
+    "Terminal trend uses end state, terminal return, anchor-side share and terminal streak together.",
+    "A mild positive terminal return up to +3% does not negate a persistent below-anchor state if the close remains below anchor for at least 75% of the terminal window and at least four consecutive weeks.",
+    "Top-side continuation distinguishes no material drawdown, ordinary pullback, and deep risk/recovery drawdown.",
+    "Volatile repair is distinct from bounded base/range construction.",
+    "Evidence grade is rule evidence strength, not probability."
+  ]
+}
