@@ -227,3 +227,92 @@ def full_cycle_lifecycle_audit(
         ],
         "research_only": True,
     }
+
+
+def _cycle_identity_audit(episodes):
+    """Assign causal main-cycle IDs only when the opposite trend is confirmed."""
+    annotated = []
+    cycles = []
+    active = None
+    sequence = 0
+
+    def close_cycle(end_date, status):
+        if active is None:
+            return
+        active["end_date"] = end_date
+        active["status"] = status
+        active["episode_count"] = len(active["episodes"])
+        active["duration_weeks_observed"] = sum(
+            int(x.get("duration_weeks", 0) or 0) for x in active["episodes"]
+        )
+        active["episodes"] = [
+            {k: x.get(k) for k in (
+                "state", "start_date", "end_date", "duration_weeks",
+                "lifecycle_stage", "event_role", "price_change_pct"
+            )}
+            for x in active["episodes"]
+        ]
+        cycles.append(active)
+
+    for episode in episodes:
+        state = episode.get("state")
+        direction = "bull" if state == "bull_confirmed" else (
+            "bear" if state == "bear_confirmed" else None
+        )
+        if direction and (active is None or active["direction"] != direction):
+            if active is not None:
+                close_cycle(episode.get("start_date"), "confirmed_opposite_cycle")
+            sequence += 1
+            active = {
+                "cycle_id": f"C{sequence:02d}", "direction": direction,
+                "anchor_date": episode.get("start_date"), "anchor_state": state,
+                "end_date": None, "status": "open_at_data_end", "episodes": [],
+            }
+
+        if active is None:
+            item = dict(episode)
+            item["cycle_id"] = None
+            item["event_role"] = "pre_confirmation_observation"
+        else:
+            if state == "bull_confirmed" and active["direction"] == "bull":
+                role = "major_bull_confirmed"
+            elif state == "bear_confirmed" and active["direction"] == "bear":
+                role = "major_bear_confirmed"
+            elif state == "bear_watch" and active["direction"] == "bull":
+                role = "bear_risk_watch_within_bull_cycle"
+            elif state == "recovery_watch" and active["direction"] == "bear":
+                role = "bear_market_recovery_attempt"
+            elif state == "bull_watch" and active["direction"] == "bear":
+                role = "bull_recovery_watch_within_bear_cycle"
+            elif state == "neutral":
+                role = "unresolved_transition_within_cycle"
+            elif state == "bear_watch" and active["direction"] == "bear":
+                role = "bear_cycle_retest_or_continuation_watch"
+            elif state == "bull_watch" and active["direction"] == "bull":
+                role = "bull_cycle_pullback_or_recovery_watch"
+            else:
+                role = "same_cycle_intermediate_event"
+            item = dict(episode)
+            item["cycle_id"] = active["cycle_id"]
+            item["event_role"] = role
+            active["episodes"].append(item)
+        annotated.append(item)
+
+    if active is not None:
+        close_cycle(episodes[-1].get("end_date") if episodes else None, "open_at_data_end")
+
+    return {
+        "method": (
+            "主周期只在因果周线状态首次确认相反方向时切换：bull_confirmed启动牛周期，"
+            "bear_confirmed启动熊周期；同方向重复确认不新建周期。bear_watch、recovery_watch、"
+            "bull_watch和neutral均作为当前已确认主周期的子事件。首次确认前记录为周期外观察。"
+            "不使用事后峰谷标签或未来数据决定当周归属。"
+        ),
+        "cycle_count": len(cycles), "cycles": cycles,
+        "episode_count": len(annotated),
+        "pre_confirmation_episode_count": sum(x["cycle_id"] is None for x in annotated),
+        "episodes": annotated,
+        "current_cycle": next((x for x in cycles if x["status"] == "open_at_data_end"), None),
+        "retrospective_labels_used_for_cycle_identity": False,
+        "research_only": True,
+    }
