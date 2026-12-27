@@ -1,6 +1,9 @@
+import sys
 import unittest
 from datetime import date, timedelta
+from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 from cyb_direction_state_shadow import compute_shadow_result
 
 
