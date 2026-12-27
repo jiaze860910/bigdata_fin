@@ -188,32 +188,32 @@ def load_snapshot_file(path):
 
 def save_snapshot_atomic(path, snapshot, *, expected_digest,
                          lock_timeout=2.0, fail_after_temp_write=False):
-    """Atomic compare-and-swap write.
+    """Atomic compare-and-swap using an OS advisory lock.
 
-    expected_digest is the digest observed by the caller; use None only when
-    the caller expects the snapshot file not to exist. A retry that finds the
-    exact same snapshot already present is treated as idempotent success.
+    On POSIX, flock is released by the kernel when a process exits or is killed.
+    The small .lock file is intentionally retained: unlinking it can create an
+    inode race in which two writers believe they hold different locks.
     """
+    import fcntl
+
     if not _valid_snapshot(snapshot):
         raise ValueError("refusing to persist an invalid snapshot")
     target = Path(path)
     target.parent.mkdir(parents=True, exist_ok=True)
     lock_path = target.with_name(target.name + ".lock")
+    lock_fd = os.open(str(lock_path), os.O_CREAT | os.O_RDWR, 0o600)
     deadline = time.monotonic() + max(0.0, lock_timeout)
-    lock_fd = None
-    while lock_fd is None:
-        try:
-            lock_fd = os.open(str(lock_path), os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
-        except FileExistsError:
-            if time.monotonic() >= deadline:
-                raise SnapshotLockTimeout("snapshot writer lock timed out")
-            time.sleep(0.01)
-
+    acquired = False
     temp_path = None
     try:
-        os.write(lock_fd, str(os.getpid()).encode("ascii"))
-        os.close(lock_fd)
-        lock_fd = None
+        while not acquired:
+            try:
+                fcntl.flock(lock_fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                acquired = True
+            except BlockingIOError:
+                if time.monotonic() >= deadline:
+                    raise SnapshotLockTimeout("snapshot writer lock timed out")
+                time.sleep(0.01)
 
         current = None
         if target.exists():
@@ -244,19 +244,14 @@ def save_snapshot_atomic(path, snapshot, *, expected_digest,
             finally:
                 os.close(dir_fd)
         except OSError:
-            # Some filesystems do not support directory fsync; atomic replace
-            # still protects readers from partially written JSON.
             pass
         return {"status": "written", "snapshot_digest": snapshot["snapshot_digest"]}
     finally:
-        if lock_fd is not None:
-            os.close(lock_fd)
         if temp_path is not None:
             try:
                 temp_path.unlink(missing_ok=True)
             except OSError:
                 pass
-        try:
-            lock_path.unlink(missing_ok=True)
-        except OSError:
-            pass
+        if acquired:
+            fcntl.flock(lock_fd, fcntl.LOCK_UN)
+        os.close(lock_fd)
