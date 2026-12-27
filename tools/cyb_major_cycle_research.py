@@ -2661,6 +2661,8 @@ def full_cycle_state_machine_audit(weekly, rolling_audit, bear_rule_audit, revok
     for x in transitions:
         k = x["from"] + "->" + x["to"]
         transition_counts[k] = transition_counts.get(k, 0) + 1
+    bull_unlock_forward_path = bull_unlock_forward_path_audit(
+        bull_persistence_sensitivity, weekly, daily_ohlc or [], horizons=(13, 26))
     phase_attribution = []
     for phase in rolling_audit.get("phases", []):
         start = date.fromisoformat(phase["start"])
@@ -2705,7 +2707,96 @@ def full_cycle_state_machine_audit(weekly, rolling_audit, bear_rule_audit, revok
 
 
 
-def direction_locked_confirmation_ablation_audit(weekly, rolling_audit, bear_rule_audit, baseline_state_machine):
+
+def bull_unlock_forward_path_audit(bull_persistence_sensitivity, weekly, daily_ohlc, horizons=(13, 26)):
+    """Compare 1/2/3-week bull unlock entries at common forward endpoints.
+    Uses only observed daily OHLC after each causal signal; historical phase labels are not inputs.
+    """
+    if not daily_ohlc:
+        return {"available": False, "reason": "daily OHLC data unavailable",
+                "horizons": list(horizons), "events": []}
+    daily = {d.isoformat(): (float(close), float(high), float(low))
+             for d, close, high, low in daily_ohlc}
+    weekly_index = {d.isoformat(): i for i, (d, _) in enumerate(weekly)}
+    scenarios = {
+        int(x["bull_strict_condition_consecutive_weeks"]): [
+            t for t in x.get("transitions", [])
+            if t.get("from") == "bear" and t.get("to") == "bull"
+        ] for x in bull_persistence_sensitivity
+    }
+    required = (1, 2, 3)
+    event_count = min((len(scenarios.get(n, [])) for n in required), default=0)
+    events = []
+    for event_i in range(event_count):
+        first = scenarios[1][event_i]
+        first_date = first["date"]
+        first_idx = weekly_index.get(first_date)
+        if first_idx is None:
+            continue
+        for horizon in horizons:
+            target_idx = first_idx + int(horizon)
+            if target_idx >= len(weekly):
+                events.append({
+                    "event_index": event_i + 1, "first_signal_date": first_date,
+                    "horizon_weeks": int(horizon), "complete": False,
+                    "reason": "forward horizon not yet mature", "entries": []
+                })
+                continue
+            target_date, target_close = weekly[target_idx]
+            target_close = float(target_close)
+            entries = []
+            for n in required:
+                signal = scenarios[n][event_i]
+                entry_date = signal["date"]
+                entry = daily.get(entry_date)
+                if entry is None or entry_date >= target_date.isoformat():
+                    continue
+                entry_close = entry[0]
+                path = [(d, vals) for d, vals in daily.items()
+                        if entry_date < d <= target_date.isoformat()]
+                if not path:
+                    continue
+                max_high = max(vals[1] for _, vals in path)
+                min_low = min(vals[2] for _, vals in path)
+                entries.append({
+                    "bull_condition_consecutive_weeks": n,
+                    "signal_date": entry_date,
+                    "delay_weeks_from_first_signal": round(
+                        (date.fromisoformat(entry_date) - date.fromisoformat(first_date)).days / 7, 2),
+                    "entry_close": round(entry_close, 3),
+                    "target_date": target_date.isoformat(),
+                    "target_close": round(target_close, 3),
+                    "return_pct": round((target_close / entry_close - 1) * 100, 2),
+                    "mfe_pct": round((max_high / entry_close - 1) * 100, 2),
+                    "mae_pct": round((min_low / entry_close - 1) * 100, 2)
+                })
+            baseline = next((x for x in entries
+                             if x["bull_condition_consecutive_weeks"] == 1), None)
+            for item in entries:
+                item["return_delta_vs_1_week_pp"] = round(
+                    item["return_pct"] - baseline["return_pct"], 2) if baseline else None
+                item["mae_delta_vs_1_week_pp"] = round(
+                    item["mae_pct"] - baseline["mae_pct"], 2) if baseline else None
+            events.append({
+                "event_index": event_i + 1, "first_signal_date": first_date,
+                "horizon_weeks": int(horizon), "target_date": target_date.isoformat(),
+                "complete": len(entries) == 3, "entries": entries
+            })
+    return {
+        "available": True,
+        "method": "Common endpoint anchored to the one-week signal; each entry is measured from its own causal signal close to the same endpoint. MFE/MAE use daily highs/lows after entry.",
+        "sample_event_count": event_count,
+        "horizons": list(horizons),
+        "events": events,
+        "limitations": [
+            "Only two historical bear-to-bull unlock episodes are currently mature; results are descriptive, not probabilities.",
+            "MFE/MAE are path excursions, not executable trade returns or stop-loss simulations.",
+            "No fees, slippage, position sizing, or ETF tracking differences are included."
+        ]
+    }
+
+
+def direction_locked_confirmation_ablation_audit(weekly, rolling_audit, bear_rule_audit, baseline_state_machine, daily_ohlc=None):
     """独立对照：牛市沿用既有三周确认，熊市采用前13周低点破坏+严格MA40熊结构，方向确认后锁定。"""
     bull_by_date = {x["date"]: x for x in rolling_audit.get("weekly_states", [])}
     bear_by_date = {x["date"]: x for x in bear_rule_audit.get("weekly_states", [])}
@@ -2866,6 +2957,7 @@ def direction_locked_confirmation_ablation_audit(weekly, rolling_audit, bear_rul
         "conflicting_signal_weeks": conflicts,
         "bear_persistence_sensitivity": persistence_sensitivity,
         "bull_persistence_sensitivity": bull_persistence_sensitivity,
+        "bull_unlock_forward_path_audit": bull_unlock_forward_path,
         "transitions": transitions,
         "phase_attribution": phase_attribution,
         "weekly_states": rows,
@@ -3316,7 +3408,8 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
     full_cycle_state_machine = full_cycle_state_machine_audit(
         weekly, rolling_full_cycle, bear_risk_rule_comparison, revoke_grace_weeks=3)
     direction_locked_confirmation_ablation = direction_locked_confirmation_ablation_audit(
-        weekly, rolling_full_cycle, bear_risk_rule_comparison, full_cycle_state_machine)
+        weekly, rolling_full_cycle, bear_risk_rule_comparison, full_cycle_state_machine,
+        daily_ohlc=daily_ohlc)
     bear_single_week_episode_stability = bear_single_week_episode_stability_audit(
         weekly, bear_risk_rule_comparison, rolling_full_cycle.get("phases", []))
     bear_trigger_forward_performance = bear_trigger_forward_performance_audit(
