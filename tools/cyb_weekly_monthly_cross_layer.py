@@ -147,7 +147,8 @@ def weekly_monthly_cross_layer_audit(weekly_states, monthly_path_states,
             if last_index is None or idx-last_index >= int(window):
                 selected.append(event["confirmation_date"]); last_index=idx
         sensitivity[str(window)]={"deduplicated_event_count":len(selected),"dates":selected}
-    targets={"2019_recovery_confirmation":"2019-09-30",
+    targets={"2013_recovery_confirmation":"2013-03-22",
+        "2019_recovery_confirmation":"2019-09-30",
         "2021_false_confirmation":"2021-05-28","2024_recovery_confirmation":"2024-12-20"}
     by_date={x["confirmation_date"]:x for x in events}
     cases={}
