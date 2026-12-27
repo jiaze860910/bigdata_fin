@@ -175762,6 +175762,150 @@
       "bull_continuation_context": 11
     },
     "case_diagnostics": {
+      "2013_recovery_confirmation": {
+        "target_date": "2013-03-22",
+        "match_status": "matched",
+        "confirmation_date": "2013-03-22",
+        "confirmation_close": 882.001,
+        "monthly_context_date": "2013-02-28",
+        "monthly_state": "bull_fan_contraction",
+        "fan_width_pct": 6.175,
+        "ema_positive_slope_count": 7,
+        "ema_negative_slope_count": 0,
+        "ema20_slope_3m_pct": 1.04,
+        "price_vs_ema50_pct": null,
+        "paths": {
+          "v_shape_recovery": {
+            "status": "candidate",
+            "candidate_active_at_confirmation": true,
+            "candidate_start_date": "2013-02-28",
+            "candidate_lead_days": 22,
+            "active_months_in_prior_3m": 1,
+            "active_months_in_prior_6m": 1,
+            "active_months_in_prior_12m": 1
+          },
+          "slow_base_formation": {
+            "status": "candidate",
+            "candidate_active_at_confirmation": true,
+            "candidate_start_date": "2013-02-28",
+            "candidate_lead_days": 22,
+            "active_months_in_prior_3m": 1,
+            "active_months_in_prior_6m": 1,
+            "active_months_in_prior_12m": 1
+          },
+          "bull_continuation": {
+            "status": "inactive",
+            "candidate_active_at_confirmation": false,
+            "candidate_start_date": null,
+            "candidate_lead_days": null,
+            "active_months_in_prior_3m": 0,
+            "active_months_in_prior_6m": 0,
+            "active_months_in_prior_12m": 0
+          }
+        },
+        "bottom_path_coverage_at_confirmation": true,
+        "active_bottom_paths": [
+          "v_shape_recovery",
+          "slow_base_formation"
+        ],
+        "bull_continuation_context": false,
+        "source_flags": {
+          "source_monthly_path_audit": true,
+          "phase": "major_bull_candidate",
+          "reported_monthly_context_date": "2013-02-28",
+          "reported_paths": {
+            "v_shape_recovery": {
+              "status": "candidate",
+              "candidate_start_date": "2013-02-28",
+              "lead_days_to_weekly_confirmation": 22
+            },
+            "slow_base_formation": {
+              "status": "candidate",
+              "candidate_start_date": "2013-02-28",
+              "lead_days_to_weekly_confirmation": 22
+            },
+            "bull_continuation": {
+              "status": "inactive",
+              "candidate_start_date": null,
+              "lead_days_to_weekly_confirmation": null
+            }
+          },
+          "source_confirmation_quality_audit": true,
+          "as_of_features": {
+            "close": 882.001,
+            "drawdown_from_52w_high_pct": -0.33,
+            "close_to_ma60_pct": 21.42,
+            "ma40_to_ma60_spread_pct": 0.78,
+            "ma40_4w_slope_pct": null,
+            "ma60_4w_slope_pct": null,
+            "weeks_since_26w_low": 15,
+            "current_4w_return_pct": 5.15,
+            "previous_4w_return_pct": 6.53,
+            "volatility_ratio": 0.737,
+            "ma20_rising_4w": true,
+            "downside_decelerating": false,
+            "trend_reversal_watch": true,
+            "strict_bull_structure": true
+          },
+          "forward_outcomes_from_source": {
+            "13": {
+              "complete": true,
+              "observed_weeks": 13,
+              "return_pct": 16.27,
+              "mfe_pct": 21.74,
+              "mae_pct": -5.31,
+              "weeks_below_ma40": 0,
+              "longest_consecutive_weeks_below_ma40": 0,
+              "first_ma40_break_date": null
+            },
+            "26": {
+              "complete": true,
+              "observed_weeks": 26,
+              "return_pct": 46.22,
+              "mfe_pct": 46.22,
+              "mae_pct": -5.31,
+              "weeks_below_ma40": 0,
+              "longest_consecutive_weeks_below_ma40": 0,
+              "first_ma40_break_date": null
+            },
+            "52": {
+              "complete": true,
+              "observed_weeks": 52,
+              "return_pct": 60.98,
+              "mfe_pct": 73.77,
+              "mae_pct": -5.31,
+              "weeks_below_ma40": 0,
+              "longest_consecutive_weeks_below_ma40": 0,
+              "first_ma40_break_date": null
+            }
+          }
+        },
+        "as_of_features_cutoff": "2013-03-22",
+        "uses_future_data_for_features": false,
+        "forward_outcomes": {
+          "13": {
+            "complete": true,
+            "observed_weeks": 13,
+            "return_pct": 16.27,
+            "mfe_pct": 21.74,
+            "mae_pct": -5.31
+          },
+          "26": {
+            "complete": true,
+            "observed_weeks": 26,
+            "return_pct": 46.22,
+            "mfe_pct": 46.22,
+            "mae_pct": -5.31
+          },
+          "52": {
+            "complete": true,
+            "observed_weeks": 52,
+            "return_pct": 60.98,
+            "mfe_pct": 73.77,
+            "mae_pct": -5.31
+          }
+        }
+      },
       "2019_recovery_confirmation": {
         "target_date": "2019-09-30",
         "match_status": "matched",
