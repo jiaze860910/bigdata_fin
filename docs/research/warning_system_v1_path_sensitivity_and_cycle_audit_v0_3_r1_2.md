@@ -1,9 +1,10 @@
-# V0.3-R1.1 有限阈值扰动与周期簇审计
+# V0.3-R1.1 有限阈值扰动与周期簇审计（R1.2审计批次）
 
-## 审计范围
-- 成熟事件×观察窗口：323条；未成熟记录排除。
-- 固定事件入口、锚点日期和事实层，仅对解释阈值做单因素扰动（OFAT）。
-- 这属于规则敏感性与描述性周期簇审查，不是独立预测验证，不产生条件概率。
+## 数据与回放校验
+- 成熟事件×窗口：323条；未成熟记录排除。
+- R1.1规则按原始规则重新回放，与已保存R1.1标签不一致：0条（应为0）。
+- 固定事件入口、锚点和事实层；单因素扰动，每次只改变一个阈值。重要修正：终端收益确认阈值的扰动不改变“剧烈修复”固定±10%期末带，确保单因素口径成立。
+- 本审计是规则敏感性和描述性周期簇审查，不是独立预测验证，不产生概率。
 
 ## R1.1基线标签分布
 - B_CONTINUED_DOWNTREND: 39（12.1%）
@@ -20,39 +21,52 @@
 - B_VOLATILE_RECOVERY: 12（3.7%）
 - T_HIGH_RANGE: 9（2.8%）
 
-## 阈值扰动结果
+## 单因素阈值扰动
 | 参数 | 扰动 | 标签变化 | 变化率 | 未决数 | 未决率 | 从未决转出 | 新增未决 |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| end_confirm | -2 | 21/323 | 6.5% | 42 | 13% | 14 | 0 |
-| end_confirm | 2 | 20/323 | 6.2% | 68 | 21.1% | 1 | 13 |
-| terminal_floor | -1 | 0/323 | 0% | 56 | 17.3% | 0 | 0 |
-| terminal_floor | 1 | 89/323 | 27.6% | 114 | 35.3% | 0 | 58 |
-| terminal_soft_cap | -1 | 0/323 | 0% | 56 | 17.3% | 0 | 0 |
-| terminal_soft_cap | 1 | 0/323 | 0% | 56 | 17.3% | 0 | 0 |
-| above_share | -0.05 | 13/323 | 4% | 47 | 14.6% | 9 | 0 |
-| above_share | 0.05 | 34/323 | 10.5% | 73 | 22.6% | 0 | 17 |
-| below_share | -0.05 | 0/323 | 0% | 56 | 17.3% | 0 | 0 |
-| below_share | 0.05 | 1/323 | 0.3% | 57 | 17.6% | 0 | 1 |
-| excursion | -3 | 31/323 | 9.6% | 45 | 13.9% | 11 | 0 |
-| excursion | 3 | 17/323 | 5.3% | 64 | 19.8% | 0 | 8 |
+| end_confirmation | -2 | 21/323 | 6.5% | 42 | 13% | 14 | 0 |
+| end_confirmation | 2 | 19/323 | 5.9% | 74 | 22.9% | 0 | 18 |
+| terminal_return_floor | -1 | 0/323 | 0% | 56 | 17.3% | 0 | 0 |
+| terminal_return_floor | 1 | 89/323 | 27.6% | 114 | 35.3% | 0 | 58 |
+| terminal_soft_opposition_cap | -1 | 0/323 | 0% | 56 | 17.3% | 0 | 0 |
+| terminal_soft_opposition_cap | 1 | 0/323 | 0% | 56 | 17.3% | 0 | 0 |
+| terminal_above_share | -0.05 | 13/323 | 4% | 47 | 14.6% | 9 | 0 |
+| terminal_above_share | 0.05 | 34/323 | 10.5% | 73 | 22.6% | 0 | 17 |
+| terminal_below_share | -0.05 | 0/323 | 0% | 56 | 17.3% | 0 | 0 |
+| terminal_below_share | 0.05 | 1/323 | 0.3% | 57 | 17.6% | 0 | 1 |
+| meaningful_excursion | -3 | 20/323 | 6.2% | 50 | 15.5% | 6 | 0 |
+| meaningful_excursion | 3 | 11/323 | 3.4% | 60 | 18.6% | 0 | 4 |
 | bounded_range | -2 | 5/323 | 1.5% | 58 | 18% | 0 | 2 |
 | bounded_range | 2 | 0/323 | 0% | 56 | 17.3% | 0 | 0 |
-| neutral_band | -1 | 3/323 | 0.9% | 58 | 18% | 0 | 2 |
-| neutral_band | 1 | 3/323 | 0.9% | 54 | 16.7% | 2 | 0 |
+| neutral_end_band | -1 | 3/323 | 0.9% | 58 | 18% | 0 | 2 |
+| neutral_end_band | 1 | 3/323 | 0.9% | 54 | 16.7% | 2 | 0 |
 
-## 周期簇分布
-| 周期簇 | 独立事件数 | 成熟事件×窗口 | 底部窗口 | 顶部窗口 | 标签构成 |
-|---|---:|---:|---:|---:|---|
-| Z25_00 | 16 | 48 | 39 | 9 | T_VOLATILE_REPAIR:1; T_BEAR_TRANSITION:5; B_UNRESOLVED:9; B_CONTINUED_DOWNTREND:7; B_REVERSAL:10; B_REBOUND:4; B_VOLATILE_RECOVERY:4; B_BASE_BUILD:5; T_UNRESOLVED:2; T_RISK_FADE_CONTINUATION:1 |
-| Z25_01 | 20 | 60 | 9 | 51 | B_REVERSAL:3; T_UPTREND_CONTINUATION:11; T_PULLBACK_CONTINUATION:15; T_HIGH_RANGE:1; T_RISK_FADE_CONTINUATION:12; T_VOLATILE_REPAIR:7; T_UNRESOLVED:5; B_CONTINUED_DOWNTREND:4; B_VOLATILE_RECOVERY:2 |
-| Z25_02 | 19 | 57 | 42 | 15 | T_UPTREND_CONTINUATION:1; T_VOLATILE_REPAIR:2; T_UNRESOLVED:3; T_BEAR_TRANSITION:6; B_CONTINUED_DOWNTREND:13; B_VOLATILE_RECOVERY:3; B_BASE_BUILD:10; B_UNRESOLVED:7; B_REVERSAL:5; B_REBOUND:4; T_HIGH_RANGE:3 |
-| Z25_03 | 27 | 81 | 18 | 63 | T_VOLATILE_REPAIR:9; T_RISK_FADE_CONTINUATION:5; T_BEAR_TRANSITION:16; B_REVERSAL:9; T_UPTREND_CONTINUATION:6; T_PULLBACK_CONTINUATION:11; T_UNRESOLVED:13; T_HIGH_RANGE:3; B_REBOUND:3; B_CONTINUED_DOWNTREND:2; B_VOLATILE_RECOVERY:1; B_UNRESOLVED:3 |
-| Z25_04 | 15 | 45 | 39 | 6 | T_BEAR_TRANSITION:4; B_CONTINUED_DOWNTREND:12; B_BASE_BUILD:5; B_UNRESOLVED:7; B_REVERSAL:6; B_REBOUND:7; T_HIGH_RANGE:1; T_RISK_FADE_CONTINUATION:1; B_VOLATILE_RECOVERY:2 |
-| Z25_05 | 12 | 32 | 1 | 31 | T_UNRESOLVED:7; T_PULLBACK_CONTINUATION:10; T_RISK_FADE_CONTINUATION:4; T_HIGH_RANGE:1; T_VOLATILE_REPAIR:5; T_UPTREND_CONTINUATION:2; T_BEAR_TRANSITION:2; B_CONTINUED_DOWNTREND:1 |
+## 周期簇分布与逐簇排除对照
+周期簇记录为描述性分组，逐簇排除仅观察剩余样本标签构成，不是模型训练/测试，也不构成独立周期验证。
 
-## 结论与限制
-- 事件的13/26/52周结果彼此相关；周期簇内多个事件也高度相关，记录数不能当作独立样本数。
-- 周期簇是回顾性分组，不等同于严格独立牛熊周期真值；首尾簇可能不完整。
-- 阈值扰动出现标签翻转，代表解释结果对规则边界敏感；频数较高不代表标签稳健。
-- 本轮尚未完成完整周期逐簇留出复核与人工逐例错例审计，也未进行实时因果预警回放。
-- **冻结判断：R1.1暂不冻结为正式路径标签标准，保留为候选基线；不发布条件概率、不启动实时预警。**
+| 周期簇 | 事件数 | 成熟窗口记录 | 底部窗口 | 顶部窗口 | 标签类别数 |
+|---|---:|---:|---:|---:|---:|
+| Z25_00 | 16 | 48 | 39 | 9 | 10 |
+| Z25_01 | 20 | 60 | 9 | 51 | 9 |
+| Z25_02 | 19 | 57 | 42 | 15 | 11 |
+| Z25_03 | 27 | 81 | 18 | 63 | 12 |
+| Z25_04 | 15 | 45 | 39 | 6 | 9 |
+| Z25_05 | 12 | 32 | 1 | 31 | 8 |
+
+### 逐簇排除后剩余样本
+| 排除周期簇 | 剩余记录 | 被排除事件数 | 剩余标签类别数 |
+|---|---:|---:|---:|
+| Z25_00 | 275 | 16 | 13 |
+| Z25_01 | 263 | 20 | 13 |
+| Z25_02 | 266 | 19 | 13 |
+| Z25_03 | 242 | 27 | 13 |
+| Z25_04 | 278 | 15 | 13 |
+| Z25_05 | 291 | 12 | 13 |
+
+## 审计判断
+- 末8周收益下限由0%提高至+1%时，标签变化89条（27.6%）；这是一项明显敏感边界。
+- 期末涨跌幅确认阈值±2个百分点、终端上/下方占比、途中波动门槛也会造成不同程度标签翻转，敏感度并不均匀。
+- 13/26/52周结果来自同一事件路径，周期簇内部也有高度相关事件；323条不是323个独立样本。
+- 首尾周期簇不完整；逐簇排除后的标签构成仅为稳健性描述，不等于独立样本外预测。
+- **结论：R1.1不冻结为正式路径标签标准，继续保留为候选基线。暂不发布条件概率，不启动实时预警。**
+- 下一步应停止扩展解释规则，优先人工核对高敏感边界样本，并对完整周期逐一做留出复核；若无法获得足够独立周期，明确保留研究限制，不以增加规则复杂度补救。
