@@ -122,4 +122,5 @@ class WeeklyMonthlyCrossLayerTests(unittest.TestCase):
         self.assertEqual(event["paths"]["v_shape_recovery"]["candidate_start_date"],"2020-03-31")
         self.assertEqual(event["paths"]["v_shape_recovery"]["candidate_lead_days"],
             (date.fromisoformat(day)-date(2020,3,31)).days)
-\nif __name__=="__main__": unittest.main()
+
+if __name__=="__main__": unittest.main()
