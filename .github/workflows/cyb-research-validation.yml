@@ -3,6 +3,8 @@ on:
   push:
     paths:
       - 'tools/cyb_major_cycle_research.py'
+      - 'tools/cyb_lifecycle_audit.py'
+      - 'tests/test_cyb_lifecycle_audit.py'
       - 'tools/cyb_monthly_direction_lock.py'
       - 'tools/cyb_four_scheme_ablation.py'
       - 'tools/cyb_direction_lock_start_sensitivity.py'
