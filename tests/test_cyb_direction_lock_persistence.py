@@ -1,6 +1,12 @@
 import json
 import unittest
 import tempfile
+import os
+import signal
+import subprocess
+import sys
+import time
+import fcntl
 from pathlib import Path
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, timedelta
@@ -83,7 +89,7 @@ class DirectionLockPersistenceTests(unittest.TestCase):
                 save_snapshot_atomic(path, new, expected_digest=old["snapshot_digest"],
                                      fail_after_temp_write=True)
             self.assertEqual(load_snapshot_file(path)["snapshot_digest"], old["snapshot_digest"])
-            self.assertFalse(path.with_name(path.name + ".lock").exists())
+            self.assertTrue(path.with_name(path.name + ".lock").exists())
             self.assertEqual(list(Path(folder).glob("*.tmp")), [])
 
     def test_duplicate_retry_is_idempotent(self):
@@ -123,9 +129,41 @@ class DirectionLockPersistenceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             path = Path(folder) / "state.json"
             lock = path.with_name(path.name + ".lock")
-            lock.write_text("simulated live writer", encoding="utf-8")
-            with self.assertRaises(SnapshotLockTimeout):
-                save_snapshot_atomic(path, snap, expected_digest=None, lock_timeout=0.02)
+            fd = os.open(str(lock), os.O_CREAT | os.O_RDWR, 0o600)
+            try:
+                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                with self.assertRaises(SnapshotLockTimeout):
+                    save_snapshot_atomic(path, snap, expected_digest=None, lock_timeout=0.03)
+            finally:
+                fcntl.flock(fd, fcntl.LOCK_UN)
+                os.close(fd)
+
+    def test_forced_process_exit_releases_lock_and_next_writer_recovers(self):
+        weekly, bull, bear = self._fixture()
+        snap = create_snapshot(weekly, bull, bear)
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "state.json"
+            lock = path.with_name(path.name + ".lock")
+            script = (
+                "import fcntl,os,sys,time; "
+                "fd=os.open(sys.argv[1],os.O_CREAT|os.O_RDWR,0o600); "
+                "fcntl.flock(fd,fcntl.LOCK_EX); "
+                "print('LOCKED',flush=True); time.sleep(60)"
+            )
+            proc = subprocess.Popen([sys.executable, "-c", script, str(lock)],
+                                    stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True)
+            try:
+                self.assertEqual(proc.stdout.readline().strip(), "LOCKED")
+                proc.kill()
+                proc.wait(timeout=5)
+                result = save_snapshot_atomic(path, snap, expected_digest=None, lock_timeout=0.5)
+                self.assertEqual(result["status"], "written")
+                self.assertEqual(load_snapshot_file(path)["snapshot_digest"],
+                                 snap["snapshot_digest"])
+            finally:
+                if proc.poll() is None:
+                    proc.kill()
+                    proc.wait(timeout=5)
 
     def test_rebuild_restores_full_history_state(self):
         weekly, bull, bear = self._fixture()
