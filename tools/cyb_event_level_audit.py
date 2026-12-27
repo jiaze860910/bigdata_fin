@@ -394,7 +394,8 @@ def bottom_candidate_lifecycle_audit(monthly_path_states, weekly_signals,
         mi = max((i for i, md in enumerate(month_dates) if md <= d), default=None)
         if mi is None:
             return {"signal_date": day, "monthly_context_date": None,
-                    "paths": {}, "latest_episodes": {}, "expiry": {}}
+                    "paths": {}, "current_path_states": {},
+                    "latest_episodes": {}, "expiry": {}}
         row = months[mi]
         active = {}
         latest = {}
