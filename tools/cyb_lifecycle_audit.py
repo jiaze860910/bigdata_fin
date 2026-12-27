@@ -148,12 +148,18 @@ def _deep_drawdown_event_audit(daily_ohlc, weekly_states, entry_threshold=0.20,
 
     for event in events:
         trigger = event["trigger_date"]
-        later_watch = next((d for d, s in states_by_date
-                            if d >= trigger and s == "bear_watch"), None)
-        later_confirmed = next((d for d, s in states_by_date
-                                if d >= trigger and s == "bear_confirmed"), None)
-        event["first_bear_watch_on_or_after_trigger"] = later_watch
-        event["first_bear_confirmed_on_or_after_trigger"] = later_confirmed
+        event_end = event.get("end_date") or str(daily[-1][0])[:10]
+        state_now = event.get("state_at_trigger")
+        later_watch = trigger if state_now == "bear_watch" else next(
+            (d for d, s in states_by_date
+             if trigger <= d <= event_end and s == "bear_watch"), None
+        )
+        later_confirmed = trigger if state_now == "bear_confirmed" else next(
+            (d for d, s in states_by_date
+             if trigger <= d <= event_end and s == "bear_confirmed"), None
+        )
+        event["first_bear_watch_within_event"] = later_watch
+        event["first_bear_confirmed_within_event"] = later_confirmed
         if later_watch:
             from datetime import date as _date
             event["days_to_bear_watch"] = (_date.fromisoformat(later_watch) -
@@ -267,7 +273,7 @@ def full_cycle_lifecycle_audit(
         "neutral": sum(x["state"] == "neutral" for x in episodes),
     }
     return {
-        "version": "1.2.4",
+        "version": "1.2.5",
         "as_of_date": as_of_date or (_date_key(latest_week) if latest_week else None),
         "cycle_identity_audit": cycle_identity,
         "deep_drawdown_event_audit": deep_drawdown_events,
