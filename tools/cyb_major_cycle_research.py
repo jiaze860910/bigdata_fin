@@ -3475,7 +3475,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         direction_locked_confirmation_ablation, monthly_candidate_direction_lock)
     direction_lock_start_sensitivity_audit = direction_lock_start_date_sensitivity(
         weekly, rolling_full_cycle, bear_risk_rule_comparison,
-        warmup_windows=(13, 26, 40, 52, 78, 104))
+        warmup_windows=tuple(range(13, 41)) + (52, 78, 104))
     cross_layer_oos = chronological_cross_layer_validation(weekly_monthly_cross_layer, confirmation_quality)
     leave_one_cycle_out = leave_one_cycle_out_validation(cross_layer_oos, label_audit)
     targeted_confirmation_contrast_audit = targeted_confirmation_contrast(confirmation_quality, weekly_monthly_cross_layer)
