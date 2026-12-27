@@ -1,0 +1,110 @@
+{
+  "version": "0.2-research-grid",
+  "status": "待审计候选参数；不得用于实时信号或概率发布",
+  "index": "创业板指399006",
+  "input": "data/warning_system_v1/cyb_weekly_ohlcv.csv",
+  "anchor": {
+    "bottomDrawdown": [
+      0.2,
+      0.25,
+      0.3
+    ],
+    "topAdvance": [
+      0.2,
+      0.3,
+      0.4
+    ],
+    "lookbackWeeks": [
+      26,
+      52
+    ],
+    "cooldownWeeks": [
+      13,
+      26
+    ]
+  },
+  "horizonsWeeks": [
+    13,
+    26,
+    52
+  ],
+  "classification": {
+    "unit": "weekly close relative to anchor close",
+    "pathMetrics": [
+      "window_end_return",
+      "MFE",
+      "MAE",
+      "peak_to_trough_drawdown",
+      "trough_to_peak_rebound",
+      "range",
+      "final_4_week_return",
+      "terminal_streaks"
+    ],
+    "priority": "BO3 > BO4 > BO1 > BO2 > UNRESOLVED; TO3 > TO4 > TO1 > TO2 > UNRESOLVED",
+    "tiers": {
+      "loose": {
+        "bounce": 0.12,
+        "bounceEndMax": 0.08,
+        "buildBand": 0.2,
+        "buildEndBand": 0.1,
+        "buildMin": 6,
+        "breakDown": 0.1,
+        "breakMin": 4,
+        "reverse": 0.25,
+        "reverseMin": 8,
+        "maxDD": 0.18,
+        "topRise": 0.12,
+        "topBand": 0.18,
+        "topEndBand": 0.09,
+        "topMin": 6,
+        "bear": 0.2,
+        "bearMin": 8,
+        "topMaxDD": 0.18,
+        "pullbackMin": 0.08,
+        "nearHigh": 0.05
+      },
+      "neutral": {
+        "bounce": 0.18,
+        "bounceEndMax": 0.1,
+        "buildBand": 0.15,
+        "buildEndBand": 0.075,
+        "buildMin": 8,
+        "breakDown": 0.15,
+        "breakMin": 5,
+        "reverse": 0.35,
+        "reverseMin": 10,
+        "maxDD": 0.15,
+        "topRise": 0.18,
+        "topBand": 0.15,
+        "topEndBand": 0.075,
+        "topMin": 8,
+        "bear": 0.25,
+        "bearMin": 10,
+        "topMaxDD": 0.15,
+        "pullbackMin": 0.1,
+        "nearHigh": 0.04
+      },
+      "strict": {
+        "bounce": 0.25,
+        "bounceEndMax": 0.12,
+        "buildBand": 0.12,
+        "buildEndBand": 0.06,
+        "buildMin": 10,
+        "breakDown": 0.2,
+        "breakMin": 6,
+        "reverse": 0.45,
+        "reverseMin": 13,
+        "maxDD": 0.12,
+        "topRise": 0.25,
+        "topBand": 0.12,
+        "topEndBand": 0.06,
+        "topMin": 10,
+        "bear": 0.3,
+        "bearMin": 13,
+        "topMaxDD": 0.12,
+        "pullbackMin": 0.12,
+        "nearHigh": 0.03
+      }
+    }
+  }
+}
