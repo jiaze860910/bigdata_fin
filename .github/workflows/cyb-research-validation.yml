@@ -6,6 +6,8 @@ on:
       - 'tools/cyb_monthly_direction_lock.py'
       - 'tools/cyb_four_scheme_ablation.py'
       - 'tools/cyb_direction_lock_start_sensitivity.py'
+      - 'tools/cyb_direction_lock_persistence.py'
+      - 'tests/test_cyb_direction_lock_persistence.py'
       - 'tests/test_cyb_direction_lock_start_sensitivity.py'
       - 'tests/test_cyb_four_scheme_ablation.py'
       - 'tests/test_cyb_monthly_direction_lock.py'
