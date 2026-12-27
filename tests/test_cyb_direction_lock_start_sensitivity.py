@@ -49,5 +49,14 @@ class DirectionLockStartSensitivityTests(unittest.TestCase):
         self.assertEqual(result["tested_warmup_windows_weeks"], [1, 2])
 
 
+    def test_dense_audit_checks_every_weekly_start(self):
+        from cyb_direction_lock_start_sensitivity import dense_rolling_start_date_audit
+        weekly, rolling, bear = self._sample()
+        result = dense_rolling_start_date_audit(weekly, rolling, bear, warmup_windows=(1, 2))
+        self.assertEqual(result["start_dates_tested"], 4)
+        self.assertEqual(result["warmup_window_summary"]["1"]["start_dates_tested"], 4)
+        self.assertEqual(result["tested_warmup_windows_weeks"], [1, 2])
+
+
 if __name__ == "__main__":
     unittest.main()
