@@ -168887,6 +168887,21 @@
       "结果不修改Strategy A、正式六阶段、仓位阈值或Cron。"
     ]
   },
+  "direction_lock_persistence_audit": {
+    "method": "snapshot at every historical weekly cutoff, then process remaining rows",
+    "checkpoints_tested": 850,
+    "matching_checkpoints": 850,
+    "failed_checkpoints": 0,
+    "full_replay_direction": "bear",
+    "full_replay_transition_count": 6,
+    "failure_examples": [],
+    "research_only": true,
+    "limitations": [
+      "This verifies deterministic state continuation on the supplied historical signal stream.",
+      "It does not verify persistence storage durability, concurrent writers, or external provider operational guarantees.",
+      "Historical corrections and source/rule changes deliberately require full rebuild."
+    ]
+  },
   "bear_single_week_episode_stability_audit": {
     "method": "按连续周聚合 low_break_plus_strict 触发；触发生成仅使用当周及此前周线。历史阶段仅用于事后归因。",
     "episode_count": 33,
