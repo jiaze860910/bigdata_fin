@@ -1,0 +1,65 @@
+name: CYB Direction State Shadow Run
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cyb-direction-state-shadow
+  cancel-in-progress: false
+
+jobs:
+  shadow:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout research inputs from master
+        uses: actions/checkout@v4
+        with:
+          ref: master
+          fetch-depth: 0
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install research dependency
+        run: python -m pip install --disable-pip-version-check chinese-calendar==1.10.0
+      - name: Run isolated causal research report
+        run: |
+          python tools/cyb_major_cycle_research.py --csv real_data/01_指数数据/cyb_index_daily.csv --output /tmp/cyb_major_cycle_research.json
+      - name: Checkout isolated direction state branch
+        uses: actions/checkout@v4
+        with:
+          ref: cyb-direction-state
+          path: state
+          fetch-depth: 0
+      - name: Resume or rebuild shadow snapshot and verify against full replay
+        env:
+          RUN_ID: ${{ github.run_id }}
+          MASTER_SHA: ${{ github.sha }}
+        run: |
+          python tools/cyb_direction_state_shadow.py \
+            --csv real_data/01_指数数据/cyb_index_daily.csv \
+            --report /tmp/cyb_major_cycle_research.json \
+            --state-dir state \
+            --run-id "$RUN_ID" \
+            --commit-sha "$MASTER_SHA"
+      - name: Commit shadow snapshot to isolated state branch
+        working-directory: state
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add snapshots/direction-lock.json snapshots/manifest.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Update isolated direction state shadow snapshot"
+            git push origin HEAD:refs/heads/cyb-direction-state
+          fi
+      - name: Upload shadow run manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: cyb-direction-state-shadow-manifest
+          path: state/snapshots/manifest.json
+          if-no-files-found: error
+          retention-days: 90
