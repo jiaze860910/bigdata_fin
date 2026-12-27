@@ -345,8 +345,7 @@
         "total_cost_bps_per_side": 0
       },
       "tracking_gap_vs_index_strategy_pct": 4.55,
-      "data_note": "ETF qfq daily close; same-day index signal is known after close and takes effect on the next ETF session. ETF trading returns include market-price premium/discount and embedded fund operating expenses reflected in price/NAV; no separate fee subtraction. Brokerage commission and spread are represented by one-way cost sensitivity.",
-      "data_status": "fresh"
+      "data_note": "ETF qfq daily close; same-day index signal is known after close and takes effect on the next ETF session. ETF trading returns include market-price premium/discount and embedded fund operating expenses reflected in price/NAV; no separate fee subtraction. Brokerage commission and spread are represented by one-way cost sensitivity."
     },
     {
       "code": "159949",
@@ -362,7 +361,7 @@
       "matched_sessions": 2533,
       "unmatched_etf_sessions": 0,
       "latest_qfq_close": 0.956,
-      "average_amount_20_sessions_cny": 2106197027.42,
+      "average_amount_20_sessions_cny": 2104989154.16,
       "strategy_cost_sensitivity": [
         {
           "total_return_pct": 32.97,
@@ -674,17 +673,10 @@
         "total_cost_bps_per_side": 0
       },
       "tracking_gap_vs_index_strategy_pct": 6.67,
-      "data_note": "ETF qfq daily close; same-day index signal is known after close and takes effect on the next ETF session. ETF trading returns include market-price premium/discount and embedded fund operating expenses reflected in price/NAV; no separate fee subtraction. Brokerage commission and spread are represented by one-way cost sensitivity.",
-      "data_status": "stale_cached"
+      "data_note": "ETF qfq daily close; same-day index signal is known after close and takes effect on the next ETF session. ETF trading returns include market-price premium/discount and embedded fund operating expenses reflected in price/NAV; no separate fee subtraction. Brokerage commission and spread are represented by one-way cost sensitivity."
     }
   ],
-  "errors": [
-    {
-      "code": "159949",
-      "name": "华安创业板50ETF",
-      "error": "Remote end closed connection without response"
-    }
-  ],
+  "errors": [],
   "limitations": [
     "159915 follows the ChiNext Composite Index and is the primary execution proxy.",
     "159949 follows the ChiNext 50 Index; it is a style/constituent-concentration comparison, not a like-for-like tracker of 399006.",
