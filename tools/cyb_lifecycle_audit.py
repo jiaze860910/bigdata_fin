@@ -71,6 +71,115 @@ def _signal_for_date(phases, signal_date, stage=None):
     return None
 
 
+
+
+def _deep_drawdown_event_audit(daily_ohlc, weekly_states, entry_threshold=0.20,
+                               exit_threshold=0.10, window=252,
+                               analysis_start="2013-01-01"):
+    """Independent drawdown-risk events; never changes causal bull/bear states.
+
+    Entry is a close at least entry_threshold below the rolling window high.
+    Exit is a recovery to within exit_threshold of the rolling window high.
+    Peak-to-trough extrema are descriptive hindsight fields; trigger_date is
+    the first observable entry date and is the only event start used causally.
+    """
+    daily = sorted(daily_ohlc or [], key=lambda x: str(x[0]))
+    weekly = sorted(weekly_states or [], key=lambda x: _date_key(x))
+    if not daily:
+        return {
+            "method": "252交易日滚动高点回撤达到20%触发；回撤收窄至10%以内结束。仅为风险事件，不切换主周期。",
+            "event_count": 0, "events": [], "research_only": True,
+        }
+
+    states_by_date = [(_date_key(x), x.get("state") or x.get("primary_state") or "neutral")
+                      for x in weekly]
+
+    def state_at(day):
+        value = None
+        for state_day, state in states_by_date:
+            if state_day <= day:
+                value = state
+            else:
+                break
+        return value
+
+    events = []
+    active = None
+    for i, row in enumerate(daily):
+        day = str(row[0])[:10]
+        if day < analysis_start:
+            continue
+        close = float(row[1])
+        start = max(0, i - window + 1)
+        peak_row = max(daily[start:i + 1], key=lambda x: float(x[1]))
+        peak_day = str(peak_row[0])[:10]
+        peak_close = float(peak_row[1])
+        drawdown = close / peak_close - 1 if peak_close else 0.0
+
+        if active is None and drawdown <= -entry_threshold:
+            active = {
+                "peak_date_at_trigger": peak_day,
+                "peak_close_at_trigger": round(peak_close, 3),
+                "trigger_date": day,
+                "trigger_close": round(close, 3),
+                "trigger_drawdown_pct": round(drawdown * 100, 2),
+                "max_rolling_drawdown_pct": round(drawdown * 100, 2),
+                "max_drawdown_date": day,
+                "max_drawdown_peak_date": peak_day,
+                "observations": 1,
+            }
+            active["state_at_trigger"] = state_at(day)
+        elif active is not None:
+            active["observations"] += 1
+            if drawdown < active["max_rolling_drawdown_pct"] / 100:
+                active["max_rolling_drawdown_pct"] = round(drawdown * 100, 2)
+                active["max_drawdown_date"] = day
+                active["max_drawdown_peak_date"] = peak_day
+            if drawdown >= -exit_threshold:
+                active["end_date"] = day
+                active["end_drawdown_pct"] = round(drawdown * 100, 2)
+                active["status"] = "recovered_to_exit_band"
+                events.append(active)
+                active = None
+
+    if active is not None:
+        active["status"] = "open_at_data_end"
+        events.append(active)
+
+    for event in events:
+        trigger = event["trigger_date"]
+        later_watch = next((d for d, s in states_by_date
+                            if d >= trigger and s == "bear_watch"), None)
+        later_confirmed = next((d for d, s in states_by_date
+                                if d >= trigger and s == "bear_confirmed"), None)
+        event["first_bear_watch_on_or_after_trigger"] = later_watch
+        event["first_bear_confirmed_on_or_after_trigger"] = later_confirmed
+        if later_watch:
+            from datetime import date as _date
+            event["days_to_bear_watch"] = (_date.fromisoformat(later_watch) -
+                                           _date.fromisoformat(trigger)).days
+        if later_confirmed:
+            from datetime import date as _date
+            event["days_to_bear_confirmed"] = (_date.fromisoformat(later_confirmed) -
+                                               _date.fromisoformat(trigger)).days
+
+    return {
+        "method": (
+            "独立风险事件定义：收盘价相对过去252个交易日滚动最高收盘价回撤达到20%触发；"
+            "相对滚动高点回撤收窄至10%以内结束。trigger_date为当时可观察的触发日；"
+            "最大回撤日期/幅度为事后描述。此层不修改因果周线状态、不定义牛熊主周期。"
+        ),
+        "entry_threshold_pct": -entry_threshold * 100,
+        "exit_threshold_pct": -exit_threshold * 100,
+        "rolling_window_trading_days": window,
+        "event_count": len(events),
+        "events": events,
+        "retrospective_extrema_used_for_live_trigger": False,
+        "changes_causal_cycle_identity": False,
+        "research_only": True,
+    }
+
+
 def full_cycle_lifecycle_audit(
     state_machine, phase_signal_audit, historical_cycle_labels,
     bear_phase_audit, as_of_date=None
