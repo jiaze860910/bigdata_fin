@@ -5,6 +5,8 @@ on:
       - 'tools/cyb_cycle_monitor.py'
       - 'tools/cyb_major_cycle_research.py'
       - 'tools/cyb_monthly_direction_lock.py'
+      - 'tools/cyb_direction_lock_start_sensitivity.py'
+      - 'tests/test_cyb_direction_lock_start_sensitivity.py'
       - 'tests/test_cyb_monthly_direction_lock.py'
       - 'tools/cyb_trend_momentum_maturity.py'
       - 'tools/cyb_trend_momentum_divergence.py'
