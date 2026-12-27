@@ -113,36 +113,63 @@ jobs:
                           local[row["date"][:10]] = row
 
                   rows = []
-                  for b in bars:
-                      d = datetime.fromtimestamp(int(b["date_ms"]) / 1000, sh).date().isoformat()
+                  price_fields = {"open": "open_price", "high": "high_price", "low": "low_price", "close": "close_price"}
+                  for bar in bars:
+                      d = datetime.fromtimestamp(int(bar["date_ms"]) / 1000, sh).date().isoformat()
                       l = local.get(d)
-                      api_close = b.get("close_price")
-                      rows.append({
-                          "date": d, "api_open": b.get("open_price"), "api_high": b.get("high_price"),
-                          "api_low": b.get("low_price"), "api_close": api_close,
-                          "api_volume": b.get("volume"), "local_close": float(l["close"]) if l else None,
-                          "close_diff": float(api_close) - float(l["close"]) if l and api_close is not None else None,
-                          "local_row_found": bool(l)
-                      })
+                      rec = {"date": d, "local_row_found": bool(l)}
+                      for field, api_field in price_fields.items():
+                          av = bar.get(api_field)
+                          lv = float(l[field]) if l and l.get(field) else None
+                          rec["api_" + field] = av
+                          rec["local_" + field] = lv
+                          rec[field + "_diff"] = float(av) - lv if av is not None and lv is not None else None
+                          rec[field + "_rounded_2dp_equal"] = round(float(av), 2) == round(lv, 2) if av is not None and lv is not None else None
+                      av, lv = bar.get("volume"), (float(l["volume"]) if l and l.get("volume") else None)
+                      rec["api_volume"], rec["local_volume"] = av, lv
+                      rec["volume_diff"] = float(av) - lv if av is not None and lv is not None else None
+                      rec["api_turnover"] = bar.get("turnover")
+                      rows.append(rec)
                   with open(out / "overlap.csv", "w", encoding="utf-8", newline="") as f:
                       w = csv.DictWriter(f, fieldnames=list(rows[0]))
                       w.writeheader()
                       w.writerows(rows)
 
-                  matched = [r for r in rows if r["local_row_found"] and r["close_diff"] is not None]
-                  absdiff = [abs(r["close_diff"]) for r in matched]
+                  matched = [r for r in rows if r["local_row_found"]]
+                  field_stats = {}
+                  for field in ("open", "high", "low", "close"):
+                      vals = [r[field + "_diff"] for r in matched if r[field + "_diff"] is not None]
+                      rounded_equal = sum(r[field + "_rounded_2dp_equal"] is True for r in matched)
+                      field_stats[field] = {
+                          "compared_rows": len(vals),
+                          "exact_raw_match_rows": sum(x == 0 for x in vals),
+                          "equal_after_rounding_2dp_rows": rounded_equal,
+                          "non_equal_after_rounding_2dp_rows": len(vals) - rounded_equal,
+                          "max_abs_raw_diff": max((abs(x) for x in vals), default=None),
+                          "mean_abs_raw_diff": sum(abs(x) for x in vals) / len(vals) if vals else None
+                      }
+                  volume_vals = [r["volume_diff"] for r in matched if r["volume_diff"] is not None]
+                  ratios = [float(r["api_volume"]) / float(r["local_volume"]) for r in matched
+                            if r["api_volume"] is not None and r["local_volume"] not in (None, 0)]
+                  ratios.sort()
+                  volume_stats = {
+                      "compared_rows": len(volume_vals),
+                      "exact_match_rows": sum(x == 0 for x in volume_vals),
+                      "max_abs_diff": max((abs(x) for x in volume_vals), default=None),
+                      "mean_abs_diff": sum(abs(x) for x in volume_vals) / len(volume_vals) if volume_vals else None,
+                      "api_to_local_median_ratio": ratios[len(ratios) // 2] if ratios else None
+                  }
                   report = {
                       **lookup_report,
                       "history_success": True, "interval": "1d", "api_rows": len(rows),
                       "api_first_date": min(r["date"] for r in rows),
                       "api_last_date": max(r["date"] for r in rows),
                       "local_overlap_rows": len(matched),
-                      "exact_close_match_rows": sum(x == 0 for x in absdiff),
-                      "nonzero_close_diff_rows": sum(x != 0 for x in absdiff),
-                      "max_abs_close_diff": max(absdiff) if absdiff else None,
-                      "mean_abs_close_diff": sum(absdiff) / len(absdiff) if absdiff else None,
+                      "ohlc_comparison": field_stats,
+                      "volume_comparison": volume_stats,
+                      "turnover_available_in_api": any(r.get("api_turnover") is not None for r in rows),
                       "data_note": "No API key, authorization header, or raw credential is written to artifacts.",
-                      "caveat": "Review price scale, trading-date alignment and field semantics before acceptance; missing local rows are not counted as mismatches."
+                      "caveat": "OHLC price rounding and volume unit conventions must be reviewed separately; do not assume equal units."
                   }
                   (out / "report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
                   print(json.dumps(report, ensure_ascii=False, indent=2))
