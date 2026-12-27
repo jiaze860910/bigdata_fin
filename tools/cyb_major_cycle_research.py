@@ -2661,8 +2661,6 @@ def full_cycle_state_machine_audit(weekly, rolling_audit, bear_rule_audit, revok
     for x in transitions:
         k = x["from"] + "->" + x["to"]
         transition_counts[k] = transition_counts.get(k, 0) + 1
-    bull_unlock_forward_path = bull_unlock_forward_path_audit(
-        bull_persistence_sensitivity, weekly, daily_ohlc or [], horizons=(13, 26))
     phase_attribution = []
     for phase in rolling_audit.get("phases", []):
         start = date.fromisoformat(phase["start"])
@@ -2930,6 +2928,8 @@ def direction_locked_confirmation_ablation_audit(weekly, rolling_audit, bear_rul
             "transitions": sensitivity_transitions,
             "phase_attribution": phase_rows
         })
+    bull_unlock_forward_path = bull_unlock_forward_path_audit(
+        bull_persistence_sensitivity, weekly, daily_ohlc or [], horizons=(13, 26))
     baseline = [
         {"date": x["date"], "to": "bull" if x["to"] == "bull_confirmed" else "bear"}
         for x in baseline_state_machine.get("transitions", [])
