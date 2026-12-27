@@ -160,3 +160,103 @@ def historical_checkpoint_audit(weekly, rolling_audit, bear_rule_audit,
             "Historical corrections and source/rule changes deliberately require full rebuild."
         ]
     }
+
+
+# Filesystem persistence helpers: research-only, not wired to production.
+import os
+import tempfile
+import time
+from pathlib import Path
+
+
+class SnapshotConflict(RuntimeError):
+    """Another writer changed the snapshot after this caller read it."""
+
+
+class SnapshotLockTimeout(TimeoutError):
+    """Could not acquire the single-writer lock within the configured window."""
+
+
+def load_snapshot_file(path):
+    """Load and validate a persisted JSON snapshot."""
+    with Path(path).open("r", encoding="utf-8") as handle:
+        snapshot = json.load(handle)
+    if not _valid_snapshot(snapshot):
+        raise ValueError("persisted snapshot is invalid or corrupt")
+    return snapshot
+
+
+def save_snapshot_atomic(path, snapshot, *, expected_digest,
+                         lock_timeout=2.0, fail_after_temp_write=False):
+    """Atomic compare-and-swap write.
+
+    expected_digest is the digest observed by the caller; use None only when
+    the caller expects the snapshot file not to exist. A retry that finds the
+    exact same snapshot already present is treated as idempotent success.
+    """
+    if not _valid_snapshot(snapshot):
+        raise ValueError("refusing to persist an invalid snapshot")
+    target = Path(path)
+    target.parent.mkdir(parents=True, exist_ok=True)
+    lock_path = target.with_name(target.name + ".lock")
+    deadline = time.monotonic() + max(0.0, lock_timeout)
+    lock_fd = None
+    while lock_fd is None:
+        try:
+            lock_fd = os.open(str(lock_path), os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+        except FileExistsError:
+            if time.monotonic() >= deadline:
+                raise SnapshotLockTimeout("snapshot writer lock timed out")
+            time.sleep(0.01)
+
+    temp_path = None
+    try:
+        os.write(lock_fd, str(os.getpid()).encode("ascii"))
+        os.close(lock_fd)
+        lock_fd = None
+
+        current = None
+        if target.exists():
+            current = load_snapshot_file(target)
+            if current.get("snapshot_digest") == snapshot.get("snapshot_digest"):
+                return {"status": "already_present", "snapshot_digest": snapshot["snapshot_digest"]}
+        current_digest = current.get("snapshot_digest") if current else None
+        if current_digest != expected_digest:
+            raise SnapshotConflict("snapshot changed since it was read")
+
+        fd, temp_name = tempfile.mkstemp(prefix=target.name + ".", suffix=".tmp",
+                                         dir=str(target.parent))
+        temp_path = Path(temp_name)
+        with os.fdopen(fd, "w", encoding="utf-8") as handle:
+            json.dump(snapshot, handle, ensure_ascii=False, sort_keys=True)
+            handle.flush()
+            os.fsync(handle.fileno())
+
+        if fail_after_temp_write:
+            raise OSError("simulated interruption after temporary-file fsync")
+
+        os.replace(str(temp_path), str(target))
+        temp_path = None
+        try:
+            dir_fd = os.open(str(target.parent), os.O_RDONLY)
+            try:
+                os.fsync(dir_fd)
+            finally:
+                os.close(dir_fd)
+        except OSError:
+            # Some filesystems do not support directory fsync; atomic replace
+            # still protects readers from partially written JSON.
+            pass
+        return {"status": "written", "snapshot_digest": snapshot["snapshot_digest"]}
+    finally:
+        if lock_fd is not None:
+            os.close(lock_fd)
+        if temp_path is not None:
+            try:
+                temp_path.unlink(missing_ok=True)
+            except OSError:
+                pass
+        try:
+            lock_path.unlink(missing_ok=True)
+        except OSError:
+            pass
