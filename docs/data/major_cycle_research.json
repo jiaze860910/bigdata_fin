@@ -114332,6 +114332,1215 @@
       "本模块不修改Strategy A、正式六阶段、仓位阈值或cron。"
     ]
   },
+  "four_scheme_incremental_ablation": {
+    "version": "1.0.0",
+    "as_of_date": "2026-12-25",
+    "scenarios": {
+      "raw_weekly": {
+        "name": "原始周线确认（不锁方向）",
+        "event_count": 48,
+        "bull_event_count": 15,
+        "bear_event_count": 33,
+        "event_dates": [
+          "2013-03-22",
+          "2013-11-29",
+          "2014-01-10",
+          "2014-10-17",
+          "2014-12-19",
+          "2015-01-23",
+          "2016-03-04",
+          "2016-12-30",
+          "2017-01-13",
+          "2017-02-03",
+          "2017-04-21",
+          "2017-05-05",
+          "2017-05-26",
+          "2017-07-14",
+          "2018-06-15",
+          "2018-07-06",
+          "2018-08-03",
+          "2018-08-17",
+          "2018-09-07",
+          "2018-10-12",
+          "2019-01-04",
+          "2019-09-30",
+          "2020-11-13",
+          "2021-01-08",
+          "2021-05-28",
+          "2021-11-12",
+          "2022-03-11",
+          "2022-03-25",
+          "2022-04-08",
+          "2022-05-06",
+          "2022-10-28",
+          "2023-05-05",
+          "2023-05-26",
+          "2023-06-09",
+          "2023-08-18",
+          "2023-09-15",
+          "2023-10-13",
+          "2023-12-08",
+          "2024-01-05",
+          "2024-08-02",
+          "2024-09-06",
+          "2024-12-20",
+          "2025-02-21",
+          "2025-09-12",
+          "2026-04-24",
+          "2026-10-23",
+          "2026-11-20",
+          "2026-12-25"
+        ],
+        "events": [
+          {
+            "date": "2013-03-22",
+            "direction": "bull",
+            "close": 882.001
+          },
+          {
+            "date": "2013-11-29",
+            "direction": "bull",
+            "close": 1366.834
+          },
+          {
+            "date": "2014-01-10",
+            "direction": "bull",
+            "close": 1353.302
+          },
+          {
+            "date": "2014-10-17",
+            "direction": "bull",
+            "close": 1511.054
+          },
+          {
+            "date": "2014-12-19",
+            "direction": "bull",
+            "close": 1596.811
+          },
+          {
+            "date": "2015-01-23",
+            "direction": "bull",
+            "close": 1697.288
+          },
+          {
+            "date": "2016-03-04",
+            "direction": "bear",
+            "close": 1907.041
+          },
+          {
+            "date": "2016-12-30",
+            "direction": "bear",
+            "close": 1962.059
+          },
+          {
+            "date": "2017-01-13",
+            "direction": "bear",
+            "close": 1899.943
+          },
+          {
+            "date": "2017-02-03",
+            "direction": "bear",
+            "close": 1876.761
+          },
+          {
+            "date": "2017-04-21",
+            "direction": "bear",
+            "close": 1839.006
+          },
+          {
+            "date": "2017-05-05",
+            "direction": "bear",
+            "close": 1818.191
+          },
+          {
+            "date": "2017-05-26",
+            "direction": "bear",
+            "close": 1759.632
+          },
+          {
+            "date": "2017-07-14",
+            "direction": "bear",
+            "close": 1745.567
+          },
+          {
+            "date": "2018-06-15",
+            "direction": "bear",
+            "close": 1641.663
+          },
+          {
+            "date": "2018-07-06",
+            "direction": "bear",
+            "close": 1541.313
+          },
+          {
+            "date": "2018-08-03",
+            "direction": "bear",
+            "close": 1481.606
+          },
+          {
+            "date": "2018-08-17",
+            "direction": "bear",
+            "close": 1434.306
+          },
+          {
+            "date": "2018-09-07",
+            "direction": "bear",
+            "close": 1425.229
+          },
+          {
+            "date": "2018-10-12",
+            "direction": "bear",
+            "close": 1268.406
+          },
+          {
+            "date": "2019-01-04",
+            "direction": "bear",
+            "close": 1245.157
+          },
+          {
+            "date": "2019-09-30",
+            "direction": "bull",
+            "close": 1627.545
+          },
+          {
+            "date": "2020-11-13",
+            "direction": "bull",
+            "close": 2706.813
+          },
+          {
+            "date": "2021-01-08",
+            "direction": "bull",
+            "close": 3150.78
+          },
+          {
+            "date": "2021-05-28",
+            "direction": "bull",
+            "close": 3232.291
+          },
+          {
+            "date": "2021-11-12",
+            "direction": "bull",
+            "close": 3430.141
+          },
+          {
+            "date": "2022-03-11",
+            "direction": "bear",
+            "close": 2665.462
+          },
+          {
+            "date": "2022-03-25",
+            "direction": "bear",
+            "close": 2637.944
+          },
+          {
+            "date": "2022-04-08",
+            "direction": "bear",
+            "close": 2569.911
+          },
+          {
+            "date": "2022-05-06",
+            "direction": "bear",
+            "close": 2244.969
+          },
+          {
+            "date": "2022-10-28",
+            "direction": "bear",
+            "close": 2250.51
+          },
+          {
+            "date": "2023-05-05",
+            "direction": "bear",
+            "close": 2267.632
+          },
+          {
+            "date": "2023-05-26",
+            "direction": "bear",
+            "close": 2229.268
+          },
+          {
+            "date": "2023-06-09",
+            "direction": "bear",
+            "close": 2143.009
+          },
+          {
+            "date": "2023-08-18",
+            "direction": "bear",
+            "close": 2118.925
+          },
+          {
+            "date": "2023-09-15",
+            "direction": "bear",
+            "close": 2002.728
+          },
+          {
+            "date": "2023-10-13",
+            "direction": "bear",
+            "close": 1996.601
+          },
+          {
+            "date": "2023-12-08",
+            "direction": "bear",
+            "close": 1892.178
+          },
+          {
+            "date": "2024-01-05",
+            "direction": "bear",
+            "close": 1775.577
+          },
+          {
+            "date": "2024-08-02",
+            "direction": "bear",
+            "close": 1638.304
+          },
+          {
+            "date": "2024-09-06",
+            "direction": "bear",
+            "close": 1538.072
+          },
+          {
+            "date": "2024-12-20",
+            "direction": "bull",
+            "close": 2209.662
+          },
+          {
+            "date": "2025-02-21",
+            "direction": "bull",
+            "close": 2281.512
+          },
+          {
+            "date": "2025-09-12",
+            "direction": "bull",
+            "close": 3020.423
+          },
+          {
+            "date": "2026-04-24",
+            "direction": "bull",
+            "close": 3667.79
+          },
+          {
+            "date": "2026-10-23",
+            "direction": "bear",
+            "close": 2684.1
+          },
+          {
+            "date": "2026-11-20",
+            "direction": "bear",
+            "close": 2212.13
+          },
+          {
+            "date": "2026-12-25",
+            "direction": "bear",
+            "close": 2189.33
+          }
+        ],
+        "posthoc_phase_attribution": [
+          {
+            "phase_type": "major_bull",
+            "start_date": "2012-11-30",
+            "end_date": "2015-06-12",
+            "event_count": 6,
+            "opposing_event_count": 0
+          },
+          {
+            "phase_type": "bear_market",
+            "start_date": "2015-06-12",
+            "end_date": "2019-01-04",
+            "event_count": 15,
+            "opposing_event_count": 0
+          },
+          {
+            "phase_type": "major_bull",
+            "start_date": "2019-01-04",
+            "end_date": "2021-08-06",
+            "event_count": 5,
+            "opposing_event_count": 1
+          },
+          {
+            "phase_type": "bear_market",
+            "start_date": "2021-08-06",
+            "end_date": "2024-09-13",
+            "event_count": 16,
+            "opposing_event_count": 1
+          },
+          {
+            "phase_type": "major_bull",
+            "start_date": "2024-09-13",
+            "end_date": "2026-06-18",
+            "event_count": 4,
+            "opposing_event_count": 0
+          },
+          {
+            "phase_type": "bear_market",
+            "start_date": "2026-06-18",
+            "end_date": null,
+            "event_count": 3,
+            "opposing_event_count": 0
+          }
+        ],
+        "posthoc_aligned_event_count": 47,
+        "posthoc_opposing_event_count": 2
+      },
+      "direction_lock": {
+        "name": "仅周线方向锁定",
+        "event_count": 6,
+        "bull_event_count": 3,
+        "bear_event_count": 3,
+        "event_dates": [
+          "2013-03-22",
+          "2016-03-04",
+          "2019-09-30",
+          "2022-03-11",
+          "2024-12-20",
+          "2026-10-23"
+        ],
+        "events": [
+          {
+            "date": "2013-03-22",
+            "from": null,
+            "to": "bull",
+            "signal": "existing_3_week_bull_confirmation",
+            "close": 882.001
+          },
+          {
+            "date": "2016-03-04",
+            "from": "bull",
+            "to": "bear",
+            "signal": "prior_13w_low_break_plus_strict_MA40_bear",
+            "close": 1907.041
+          },
+          {
+            "date": "2019-09-30",
+            "from": "bear",
+            "to": "bull",
+            "signal": "existing_3_week_bull_confirmation",
+            "close": 1627.545
+          },
+          {
+            "date": "2022-03-11",
+            "from": "bull",
+            "to": "bear",
+            "signal": "prior_13w_low_break_plus_strict_MA40_bear",
+            "close": 2665.462
+          },
+          {
+            "date": "2024-12-20",
+            "from": "bear",
+            "to": "bull",
+            "signal": "existing_3_week_bull_confirmation",
+            "close": 2209.662
+          },
+          {
+            "date": "2026-10-23",
+            "from": "bull",
+            "to": "bear",
+            "signal": "prior_13w_low_break_plus_strict_MA40_bear",
+            "close": 2684.1
+          }
+        ],
+        "posthoc_phase_attribution": [
+          {
+            "phase_type": "major_bull",
+            "start_date": "2012-11-30",
+            "end_date": "2015-06-12",
+            "event_count": 1,
+            "opposing_event_count": 0
+          },
+          {
+            "phase_type": "bear_market",
+            "start_date": "2015-06-12",
+            "end_date": "2019-01-04",
+            "event_count": 1,
+            "opposing_event_count": 0
+          },
+          {
+            "phase_type": "major_bull",
+            "start_date": "2019-01-04",
+            "end_date": "2021-08-06",
+            "event_count": 1,
+            "opposing_event_count": 0
+          },
+          {
+            "phase_type": "bear_market",
+            "start_date": "2021-08-06",
+            "end_date": "2024-09-13",
+            "event_count": 1,
+            "opposing_event_count": 0
+          },
+          {
+            "phase_type": "major_bull",
+            "start_date": "2024-09-13",
+            "end_date": "2026-06-18",
+            "event_count": 1,
+            "opposing_event_count": 0
+          },
+          {
+            "phase_type": "bear_market",
+            "start_date": "2026-06-18",
+            "end_date": null,
+            "event_count": 1,
+            "opposing_event_count": 0
+          }
+        ],
+        "posthoc_aligned_event_count": 6,
+        "posthoc_opposing_event_count": 0
+      },
+      "monthly_gate_only": {
+        "name": "仅月线候选门槛（不锁方向）",
+        "event_count": 37,
+        "bull_event_count": 4,
+        "bear_event_count": 33,
+        "event_dates": [
+          "2013-03-22",
+          "2016-03-04",
+          "2016-12-30",
+          "2017-01-13",
+          "2017-02-03",
+          "2017-04-21",
+          "2017-05-05",
+          "2017-05-26",
+          "2017-07-14",
+          "2018-06-15",
+          "2018-07-06",
+          "2018-08-03",
+          "2018-08-17",
+          "2018-09-07",
+          "2018-10-12",
+          "2019-01-04",
+          "2019-09-30",
+          "2022-03-11",
+          "2022-03-25",
+          "2022-04-08",
+          "2022-05-06",
+          "2022-10-28",
+          "2023-05-05",
+          "2023-05-26",
+          "2023-06-09",
+          "2023-08-18",
+          "2023-09-15",
+          "2023-10-13",
+          "2023-12-08",
+          "2024-01-05",
+          "2024-08-02",
+          "2024-09-06",
+          "2024-12-20",
+          "2025-02-21",
+          "2026-10-23",
+          "2026-11-20",
+          "2026-12-25"
+        ],
+        "events": [
+          {
+            "date": "2013-03-22",
+            "direction": "bull",
+            "close": 882.001,
+            "reason": "monthly_candidate_admitted"
+          },
+          {
+            "date": "2016-03-04",
+            "direction": "bear",
+            "close": 1907.041,
+            "reason": "unchanged_bear_episode"
+          },
+          {
+            "date": "2016-12-30",
+            "direction": "bear",
+            "close": 1962.059,
+            "reason": "unchanged_bear_episode"
+          },
+          {
+            "date": "2017-01-13",
+            "direction": "bear",
+            "close": 1899.943,
+            "reason": "unchanged_bear_episode"
+          },
+          {
+            "date": "2017-02-03",
+            "direction": "bear",
+            "close": 1876.761,
+            "reason": "unchanged_bear_episode"
+          },
+          {
+            "date": "2017-04-21",
+            "direction": "bear",
+            "close": 1839.006,
+            "reason": "unchanged_bear_episode"
+          },
+          {
+            "date": "2017-05-05",
+            "direction": "bear",
+            "close": 1818.191,
+            "reason": "unchanged_bear_episode"
+          },
+          {
+            "date": "2017-05-26",
+            "direction": "bear",
+            "close": 1759.632,
+            "reason": "unchanged_bear_episode"
+          },
+          {
+            "date": "2017-07-14",
+            "direction": "bear",
+            "close": 1745.567,
+            "reason": "unchanged_bear_episode"
+          },
+          {
+            "date": "2018-06-15",
+            "direction": "bear",
+            "close": 1641.663,
+            "reason": "unchanged_bear_episode"
+          },
+          {
+            "date": "2018-07-06",
+            "direction": "bear",
+            "close": 1541.313,
+            "reason": "unchanged_bear_episode"
+          },
+          {
+            "date": "2018-08-03",
+            "direction": "bear",
+            "close": 1481.606,
+            "reason": "unchanged_bear_episode"
+          },
+          {
+            "date": "2018-08-17",
+            "direction": "bear",
+            "close": 1434.306,
+            "reason": "unchanged_bear_episode"
+          },
+          {
+            "date": "2018-09-07",
+            "direction": "bear",
+            "close": 1425.229,
+            "reason": "unchanged_bear_episode"
+          },
+          {
+            "date": "2018-10-12",
+            "direction": "bear",
+            "close": 1268.406,
+            "reason": "unchanged_bear_episode"
+          },
+          {
+            "date": "2019-01-04",
+            "direction": "bear",
+            "close": 1245.157,
+            "reason": "unchanged_bear_episode"
+          },
+          {
+            "date": "2019-09-30",
+            "direction": "bull",
+            "close": 1627.545,
+            "reason": "monthly_candidate_admitted"
+          },
+          {
+            "date": "2022-03-11",
+            "direction": "bear",
+            "close": 2665.462,
+            "reason": "unchanged_bear_episode"
+          },
+          {
+            "date": "2022-03-25",
+            "direction": "bear",
+            "close": 2637.944,
+            "reason": "unchanged_bear_episode"
+          },
+          {
+            "date": "2022-04-08",
+            "direction": "bear",
+            "close": 2569.911,
+            "reason": "unchanged_bear_episode"
+          },
+          {
+            "date": "2022-05-06",
+            "direction": "bear",
+            "close": 2244.969,
+            "reason": "unchanged_bear_episode"
+          },
+          {
+            "date": "2022-10-28",
+            "direction": "bear",
+            "close": 2250.51,
+            "reason": "unchanged_bear_episode"
+          },
+          {
+            "date": "2023-05-05",
+            "direction": "bear",
+            "close": 2267.632,
+            "reason": "unchanged_bear_episode"
+          },
+          {
+            "date": "2023-05-26",
+            "direction": "bear",
+            "close": 2229.268,
+            "reason": "unchanged_bear_episode"
+          },
+          {
+            "date": "2023-06-09",
+            "direction": "bear",
+            "close": 2143.009,
+            "reason": "unchanged_bear_episode"
+          },
+          {
+            "date": "2023-08-18",
+            "direction": "bear",
+            "close": 2118.925,
+            "reason": "unchanged_bear_episode"
+          },
+          {
+            "date": "2023-09-15",
+            "direction": "bear",
+            "close": 2002.728,
+            "reason": "unchanged_bear_episode"
+          },
+          {
+            "date": "2023-10-13",
+            "direction": "bear",
+            "close": 1996.601,
+            "reason": "unchanged_bear_episode"
+          },
+          {
+            "date": "2023-12-08",
+            "direction": "bear",
+            "close": 1892.178,
+            "reason": "unchanged_bear_episode"
+          },
+          {
+            "date": "2024-01-05",
+            "direction": "bear",
+            "close": 1775.577,
+            "reason": "unchanged_bear_episode"
+          },
+          {
+            "date": "2024-08-02",
+            "direction": "bear",
+            "close": 1638.304,
+            "reason": "unchanged_bear_episode"
+          },
+          {
+            "date": "2024-09-06",
+            "direction": "bear",
+            "close": 1538.072,
+            "reason": "unchanged_bear_episode"
+          },
+          {
+            "date": "2024-12-20",
+            "direction": "bull",
+            "close": 2209.662,
+            "reason": "monthly_candidate_admitted"
+          },
+          {
+            "date": "2025-02-21",
+            "direction": "bull",
+            "close": 2281.512,
+            "reason": "monthly_candidate_admitted"
+          },
+          {
+            "date": "2026-10-23",
+            "direction": "bear",
+            "close": 2684.1,
+            "reason": "unchanged_bear_episode"
+          },
+          {
+            "date": "2026-11-20",
+            "direction": "bear",
+            "close": 2212.13,
+            "reason": "unchanged_bear_episode"
+          },
+          {
+            "date": "2026-12-25",
+            "direction": "bear",
+            "close": 2189.33,
+            "reason": "unchanged_bear_episode"
+          }
+        ],
+        "posthoc_phase_attribution": [
+          {
+            "phase_type": "major_bull",
+            "start_date": "2012-11-30",
+            "end_date": "2015-06-12",
+            "event_count": 1,
+            "opposing_event_count": 0
+          },
+          {
+            "phase_type": "bear_market",
+            "start_date": "2015-06-12",
+            "end_date": "2019-01-04",
+            "event_count": 15,
+            "opposing_event_count": 0
+          },
+          {
+            "phase_type": "major_bull",
+            "start_date": "2019-01-04",
+            "end_date": "2021-08-06",
+            "event_count": 2,
+            "opposing_event_count": 1
+          },
+          {
+            "phase_type": "bear_market",
+            "start_date": "2021-08-06",
+            "end_date": "2024-09-13",
+            "event_count": 15,
+            "opposing_event_count": 0
+          },
+          {
+            "phase_type": "major_bull",
+            "start_date": "2024-09-13",
+            "end_date": "2026-06-18",
+            "event_count": 2,
+            "opposing_event_count": 0
+          },
+          {
+            "phase_type": "bear_market",
+            "start_date": "2026-06-18",
+            "end_date": null,
+            "event_count": 3,
+            "opposing_event_count": 0
+          }
+        ],
+        "posthoc_aligned_event_count": 37,
+        "posthoc_opposing_event_count": 1
+      },
+      "monthly_plus_lock": {
+        "name": "月线候选 + 周线方向锁定",
+        "event_count": 6,
+        "bull_event_count": 3,
+        "bear_event_count": 3,
+        "event_dates": [
+          "2013-03-22",
+          "2016-03-04",
+          "2019-09-30",
+          "2022-03-11",
+          "2024-12-20",
+          "2026-10-23"
+        ],
+        "events": [
+          {
+            "date": "2013-03-22",
+            "from": null,
+            "to": "bull",
+            "signal": "existing_3_week_bull_confirmation_with_active_monthly_bottom_candidate",
+            "close": 882.001,
+            "monthly_context_date": "2013-02-28",
+            "paths": {
+              "v_shape_recovery": {
+                "status": "candidate",
+                "candidate_active": true,
+                "candidate_start_date": "2013-02-28"
+              },
+              "slow_base_formation": {
+                "status": "candidate",
+                "candidate_active": true,
+                "candidate_start_date": "2013-02-28"
+              }
+            },
+            "bottom_candidate_active": true,
+            "active_bottom_paths": [
+              "v_shape_recovery",
+              "slow_base_formation"
+            ]
+          },
+          {
+            "date": "2016-03-04",
+            "from": "bull",
+            "to": "bear",
+            "signal": "unchanged_prior_13w_low_break_plus_strict_MA40_bear",
+            "close": 1907.041,
+            "monthly_context_date": "2016-02-29",
+            "paths": {
+              "v_shape_recovery": {
+                "status": "inactive",
+                "candidate_active": false,
+                "candidate_start_date": null
+              },
+              "slow_base_formation": {
+                "status": "watch",
+                "candidate_active": false,
+                "candidate_start_date": null
+              }
+            },
+            "bottom_candidate_active": false,
+            "active_bottom_paths": []
+          },
+          {
+            "date": "2019-09-30",
+            "from": "bear",
+            "to": "bull",
+            "signal": "existing_3_week_bull_confirmation_with_active_monthly_bottom_candidate",
+            "close": 1627.545,
+            "monthly_context_date": "2019-09-30",
+            "paths": {
+              "v_shape_recovery": {
+                "status": "candidate",
+                "candidate_active": true,
+                "candidate_start_date": "2019-09-30"
+              },
+              "slow_base_formation": {
+                "status": "candidate",
+                "candidate_active": true,
+                "candidate_start_date": "2019-09-30"
+              }
+            },
+            "bottom_candidate_active": true,
+            "active_bottom_paths": [
+              "v_shape_recovery",
+              "slow_base_formation"
+            ]
+          },
+          {
+            "date": "2022-03-11",
+            "from": "bull",
+            "to": "bear",
+            "signal": "unchanged_prior_13w_low_break_plus_strict_MA40_bear",
+            "close": 2665.462,
+            "monthly_context_date": "2022-02-28",
+            "paths": {
+              "v_shape_recovery": {
+                "status": "inactive",
+                "candidate_active": false,
+                "candidate_start_date": null
+              },
+              "slow_base_formation": {
+                "status": "watch",
+                "candidate_active": false,
+                "candidate_start_date": null
+              }
+            },
+            "bottom_candidate_active": false,
+            "active_bottom_paths": []
+          },
+          {
+            "date": "2024-12-20",
+            "from": "bear",
+            "to": "bull",
+            "signal": "existing_3_week_bull_confirmation_with_active_monthly_bottom_candidate",
+            "close": 2209.662,
+            "monthly_context_date": "2024-11-29",
+            "paths": {
+              "v_shape_recovery": {
+                "status": "candidate",
+                "candidate_active": true,
+                "candidate_start_date": "2024-11-29"
+              },
+              "slow_base_formation": {
+                "status": "candidate",
+                "candidate_active": true,
+                "candidate_start_date": "2024-11-29"
+              }
+            },
+            "bottom_candidate_active": true,
+            "active_bottom_paths": [
+              "v_shape_recovery",
+              "slow_base_formation"
+            ]
+          },
+          {
+            "date": "2026-10-23",
+            "from": "bull",
+            "to": "bear",
+            "signal": "unchanged_prior_13w_low_break_plus_strict_MA40_bear",
+            "close": 2684.1,
+            "monthly_context_date": "2026-09-30",
+            "paths": {
+              "v_shape_recovery": {
+                "status": "inactive",
+                "candidate_active": false,
+                "candidate_start_date": null
+              },
+              "slow_base_formation": {
+                "status": "watch",
+                "candidate_active": false,
+                "candidate_start_date": null
+              }
+            },
+            "bottom_candidate_active": false,
+            "active_bottom_paths": []
+          }
+        ],
+        "posthoc_phase_attribution": [
+          {
+            "phase_type": "major_bull",
+            "start_date": "2012-11-30",
+            "end_date": "2015-06-12",
+            "event_count": 1,
+            "opposing_event_count": 0
+          },
+          {
+            "phase_type": "bear_market",
+            "start_date": "2015-06-12",
+            "end_date": "2019-01-04",
+            "event_count": 1,
+            "opposing_event_count": 0
+          },
+          {
+            "phase_type": "major_bull",
+            "start_date": "2019-01-04",
+            "end_date": "2021-08-06",
+            "event_count": 1,
+            "opposing_event_count": 0
+          },
+          {
+            "phase_type": "bear_market",
+            "start_date": "2021-08-06",
+            "end_date": "2024-09-13",
+            "event_count": 1,
+            "opposing_event_count": 0
+          },
+          {
+            "phase_type": "major_bull",
+            "start_date": "2024-09-13",
+            "end_date": "2026-06-18",
+            "event_count": 1,
+            "opposing_event_count": 0
+          },
+          {
+            "phase_type": "bear_market",
+            "start_date": "2026-06-18",
+            "end_date": null,
+            "event_count": 1,
+            "opposing_event_count": 0
+          }
+        ],
+        "posthoc_aligned_event_count": 6,
+        "posthoc_opposing_event_count": 0
+      }
+    },
+    "key_event_comparison": {
+      "2013恢复": {
+        "reference_date": "2013-03-22",
+        "scenarios": {
+          "raw_weekly": [
+            {
+              "date": "2013-03-22",
+              "direction": "bull"
+            }
+          ],
+          "direction_lock": [
+            {
+              "date": "2013-03-22",
+              "direction": "bull"
+            }
+          ],
+          "monthly_gate_only": [
+            {
+              "date": "2013-03-22",
+              "direction": "bull"
+            }
+          ],
+          "monthly_plus_lock": [
+            {
+              "date": "2013-03-22",
+              "direction": "bull"
+            }
+          ]
+        }
+      },
+      "2016熊市确认": {
+        "reference_date": "2016-03-04",
+        "scenarios": {
+          "raw_weekly": [
+            {
+              "date": "2016-03-04",
+              "direction": "bear"
+            }
+          ],
+          "direction_lock": [
+            {
+              "date": "2016-03-04",
+              "direction": "bear"
+            }
+          ],
+          "monthly_gate_only": [
+            {
+              "date": "2016-03-04",
+              "direction": "bear"
+            }
+          ],
+          "monthly_plus_lock": [
+            {
+              "date": "2016-03-04",
+              "direction": "bear"
+            }
+          ]
+        }
+      },
+      "2019恢复": {
+        "reference_date": "2019-09-30",
+        "scenarios": {
+          "raw_weekly": [
+            {
+              "date": "2019-09-30",
+              "direction": "bull"
+            }
+          ],
+          "direction_lock": [
+            {
+              "date": "2019-09-30",
+              "direction": "bull"
+            }
+          ],
+          "monthly_gate_only": [
+            {
+              "date": "2019-09-30",
+              "direction": "bull"
+            }
+          ],
+          "monthly_plus_lock": [
+            {
+              "date": "2019-09-30",
+              "direction": "bull"
+            }
+          ]
+        }
+      },
+      "2021中期反弹": {
+        "reference_date": "2021-11-12",
+        "scenarios": {
+          "raw_weekly": [
+            {
+              "date": "2021-11-12",
+              "direction": "bull"
+            }
+          ],
+          "direction_lock": [],
+          "monthly_gate_only": [],
+          "monthly_plus_lock": []
+        }
+      },
+      "2022熊市确认": {
+        "reference_date": "2022-03-11",
+        "scenarios": {
+          "raw_weekly": [
+            {
+              "date": "2022-03-11",
+              "direction": "bear"
+            }
+          ],
+          "direction_lock": [
+            {
+              "date": "2022-03-11",
+              "direction": "bear"
+            }
+          ],
+          "monthly_gate_only": [
+            {
+              "date": "2022-03-11",
+              "direction": "bear"
+            }
+          ],
+          "monthly_plus_lock": [
+            {
+              "date": "2022-03-11",
+              "direction": "bear"
+            }
+          ]
+        }
+      },
+      "2024恢复": {
+        "reference_date": "2024-12-20",
+        "scenarios": {
+          "raw_weekly": [
+            {
+              "date": "2024-12-20",
+              "direction": "bull"
+            }
+          ],
+          "direction_lock": [
+            {
+              "date": "2024-12-20",
+              "direction": "bull"
+            }
+          ],
+          "monthly_gate_only": [
+            {
+              "date": "2024-12-20",
+              "direction": "bull"
+            }
+          ],
+          "monthly_plus_lock": [
+            {
+              "date": "2024-12-20",
+              "direction": "bull"
+            }
+          ]
+        }
+      },
+      "2025短暂候选后": {
+        "reference_date": "2025-09-12",
+        "scenarios": {
+          "raw_weekly": [
+            {
+              "date": "2025-09-12",
+              "direction": "bull"
+            }
+          ],
+          "direction_lock": [],
+          "monthly_gate_only": [],
+          "monthly_plus_lock": []
+        }
+      },
+      "2026年4月反弹": {
+        "reference_date": "2026-04-24",
+        "scenarios": {
+          "raw_weekly": [
+            {
+              "date": "2026-04-24",
+              "direction": "bull"
+            }
+          ],
+          "direction_lock": [],
+          "monthly_gate_only": [],
+          "monthly_plus_lock": []
+        }
+      },
+      "2026熊市确认": {
+        "reference_date": "2026-10-23",
+        "scenarios": {
+          "raw_weekly": [
+            {
+              "date": "2026-10-23",
+              "direction": "bear"
+            }
+          ],
+          "direction_lock": [
+            {
+              "date": "2026-10-23",
+              "direction": "bear"
+            }
+          ],
+          "monthly_gate_only": [
+            {
+              "date": "2026-10-23",
+              "direction": "bear"
+            }
+          ],
+          "monthly_plus_lock": [
+            {
+              "date": "2026-10-23",
+              "direction": "bear"
+            }
+          ]
+        }
+      }
+    },
+    "incremental_monthly_vs_lock": {
+      "direction_lock_transition_count": 6,
+      "monthly_plus_lock_transition_count": 6,
+      "same_transition_dates": true,
+      "additional_monthly_blocked_unlocks": 0,
+      "additional_delay_days": 0
+    },
+    "monthly_only_semantics": "不保存牛熊方向状态；熊市触发按连续触发段首周记录。每个连续周线牛市确认段，从该段开始至结束期间首次出现当时已完成月线有效底部候选时记录一次；若该段始终没有候选则不记录。候选只在该段内有效，不跨周线确认段延续。",
+    "causal_weekly_inputs": true,
+    "completed_month_only": true,
+    "retrospective_labels_used_for_signal_generation": false,
+    "event_clusters_not_independent_samples": true,
+    "research_only": true,
+    "limitations": [
+      "事件簇和方向切换次数不是准确率、成功率或概率。",
+      "月线门槛仅约束新牛市确认，不阻断已处于牛市的延续；本消融的月线单独方案不保留方向状态。",
+      "完整牛熊周期样本有限，历史阶段只用于事后归因。",
+      "本模块不修改Strategy A、正式六阶段、仓位阈值或Cron。"
+    ]
+  },
   "bear_single_week_episode_stability_audit": {
     "method": "按连续周聚合 low_break_plus_strict 触发；触发生成仅使用当周及此前周线。历史阶段仅用于事后归因。",
     "episode_count": 33,
