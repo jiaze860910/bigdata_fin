@@ -159,6 +159,45 @@ jobs:
                       "mean_abs_diff": sum(abs(x) for x in volume_vals) / len(volume_vals) if volume_vals else None,
                       "api_to_local_median_ratio": ratios[len(ratios) // 2] if ratios else None
                   }
+                  # Diagnose the volume divergence by year/month and preserve a compact
+                  # list of daily ratios for reproducible inspection.
+                  from collections import defaultdict
+                  monthly = defaultdict(list)
+                  yearly = defaultdict(list)
+                  for r in matched:
+                      if r["api_volume"] is not None and r["local_volume"] not in (None, 0):
+                          ratio = float(r["api_volume"]) / float(r["local_volume"])
+                          monthly[r["date"][:7]].append(ratio)
+                          yearly[r["date"][:4]].append(ratio)
+                  def summarize_groups(groups):
+                      result = {}
+                      for period, values in sorted(groups.items()):
+                          v = sorted(values)
+                          n = len(v)
+                          result[period] = {
+                              "rows": n,
+                              "median_ratio": v[n // 2],
+                              "p10_ratio": v[int((n - 1) * 0.10)],
+                              "p90_ratio": v[int((n - 1) * 0.90)],
+                              "min_ratio": v[0],
+                              "max_ratio": v[-1]
+                          }
+                      return result
+                  volume_rows = []
+                  for r in matched:
+                      if r["api_volume"] is not None and r["local_volume"] not in (None, 0):
+                          ratio = float(r["api_volume"]) / float(r["local_volume"])
+                          volume_rows.append({
+                              "date": r["date"], "api_volume": r["api_volume"],
+                              "local_volume": r["local_volume"], "api_local_ratio": ratio
+                          })
+                  volume_rows.sort(key=lambda x: x["date"])
+                  (out / "volume_diagnostics.json").write_text(json.dumps({
+                      "annual": summarize_groups(yearly),
+                      "monthly": summarize_groups(monthly),
+                      "daily_ratios": volume_rows,
+                      "interpretation": "Ratio trend only; not proof of which provider is correct."
+                  }, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8")
                   report = {
                       **lookup_report,
                       "history_success": True, "interval": "1d", "api_rows": len(rows),
@@ -167,6 +206,9 @@ jobs:
                       "local_overlap_rows": len(matched),
                       "ohlc_comparison": field_stats,
                       "volume_comparison": volume_stats,
+                      "volume_annual_median_ratios": summarize_groups(yearly),
+                      "volume_monthly_median_ratios": summarize_groups(monthly),
+                      "volume_ratio_diagnostic_file": "volume_diagnostics.json",
                       "turnover_available_in_api": any(r.get("api_turnover") is not None for r in rows),
                       "data_note": "No API key, authorization header, or raw credential is written to artifacts.",
                       "caveat": "OHLC price rounding and volume unit conventions must be reviewed separately; do not assume equal units."
