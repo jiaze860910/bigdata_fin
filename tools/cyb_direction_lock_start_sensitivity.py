@@ -30,6 +30,72 @@ def _replay(weekly, bull, bear, start_index, initial_direction=None, stop_index=
     return direction, transitions
 
 
+
+def dense_rolling_start_date_audit(weekly, rolling_audit, bear_rule_audit,
+                                   warmup_windows=tuple(range(13, 41))):
+    """Stress every observed weekly start date; retain only aggregate and failure details."""
+    weekly = sorted(list(weekly or []), key=lambda x: x[0])
+    bull = {x["date"]: bool(x.get("bull_confirmed"))
+            for x in (rolling_audit or {}).get("weekly_states", [])}
+    bear = {x["date"]: bool(x.get("low_break_plus_strict"))
+            for x in (bear_rule_audit or {}).get("weekly_states", [])}
+    _, baseline = _replay(weekly, bull, bear, 0)
+    windows = tuple(sorted({int(x) for x in warmup_windows if int(x) >= 0}))
+    baseline_keys = [(x["date"], x["to"]) for x in baseline]
+    rows = []
+    for index, (start_date, _) in enumerate(weekly):
+        start_key = start_date.isoformat()
+        baseline_direction = None
+        for event in baseline:
+            if event["date"] < start_key:
+                baseline_direction = event["to"]
+            else:
+                break
+        future_keys = [(x["date"], x["to"]) for x in baseline if x["date"] >= start_key]
+        for window in windows:
+            warm_index = max(0, index - window)
+            seeded, _ = _replay(weekly, bull, bear, warm_index, stop_index=index)
+            latest, after = _replay(weekly, bull, bear, index, initial_direction=seeded)
+            actual_keys = [(x["date"], x["to"]) for x in after]
+            direction_ok = seeded == baseline_direction
+            transitions_ok = actual_keys == future_keys
+            latest_ok = latest == (baseline[-1]["to"] if baseline else None)
+            if not (direction_ok and transitions_ok and latest_ok):
+                rows.append({
+                    "start_date": start_key, "warmup_weeks": window,
+                    "baseline_direction": baseline_direction,
+                    "recovered_direction": seeded,
+                    "direction_match": direction_ok,
+                    "transition_dates_match": transitions_ok,
+                    "extra_transitions": [x for x in actual_keys if x not in future_keys],
+                    "missing_transitions": [x for x in future_keys if x not in actual_keys],
+                    "latest_direction_match": latest_ok,
+                })
+    summary = {}
+    for window in windows:
+        failures = [x for x in rows if x["warmup_weeks"] == window]
+        summary[str(window)] = {
+            "warmup_weeks": window,
+            "start_dates_tested": len(weekly),
+            "fully_matching_start_dates": len(weekly) - len(failures),
+            "failed_start_dates": len(failures),
+            "direction_mismatch_count": sum(not x["direction_match"] for x in failures),
+            "transition_mismatch_count": sum(not x["transition_dates_match"] for x in failures),
+            "failure_examples": failures[:12],
+        }
+    shortest = next((w for w in windows
+                     if summary[str(w)]["fully_matching_start_dates"] == len(weekly)), None)
+    return {
+        "start_date_method": "every observed weekly bar",
+        "start_dates_tested": len(weekly),
+        "tested_warmup_windows_weeks": list(windows),
+        "warmup_window_summary": summary,\n        "dense_rolling_start_date_audit": dense_audit,
+        "shortest_fully_matching_window_weeks": shortest,
+        "failure_rows_retained": len(rows),
+        "failure_rows": rows,
+        "research_only": True,
+    }
+
 def direction_lock_start_date_sensitivity(
     weekly, rolling_audit, bear_rule_audit, start_dates=DEFAULT_START_DATES,
     warmup_weeks=40, warmup_windows=DEFAULT_WARMUP_WINDOWS,
@@ -114,7 +180,7 @@ def direction_lock_start_date_sensitivity(
         }
 
     return {
-        "version": "1.1.0",
+        "version": "1.2.0",
         "as_of_date": weekly[-1][0].isoformat() if weekly else None,
         "full_history_latest_direction": baseline_direction,
         "full_history_transition_dates": [x["date"] for x in baseline_transitions],
