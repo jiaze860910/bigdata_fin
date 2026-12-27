@@ -171529,7 +171529,7 @@
     ]
   },
   "full_cycle_lifecycle_audit": {
-    "version": "1.2.4",
+    "version": "1.2.5",
     "as_of_date": "2026-12-25",
     "cycle_identity_audit": {
       "method": "主周期只在因果周线状态首次确认相反方向时切换：bull_confirmed启动牛周期，bear_confirmed启动熊周期；同方向重复确认不新建周期。bear_watch、recovery_watch、bull_watch和neutral均作为当前已确认主周期的子事件。首次确认前记录为周期外观察。不使用事后峰谷标签或未来数据决定当周归属。",
@@ -173113,10 +173113,9 @@
           "end_date": "2014-06-30",
           "end_drawdown_pct": -9.87,
           "status": "recovered_to_exit_band",
-          "first_bear_watch_on_or_after_trigger": "2014-05-16",
-          "first_bear_confirmed_on_or_after_trigger": "2017-01-13",
-          "days_to_bear_watch": 0,
-          "days_to_bear_confirmed": 973
+          "first_bear_watch_within_event": "2014-05-16",
+          "first_bear_confirmed_within_event": null,
+          "days_to_bear_watch": 0
         },
         {
           "peak_date_at_trigger": "2015-06-03",
@@ -173132,8 +173131,8 @@
           "end_date": "2018-01-03",
           "end_drawdown_pct": -9.85,
           "status": "recovered_to_exit_band",
-          "first_bear_watch_on_or_after_trigger": "2015-08-21",
-          "first_bear_confirmed_on_or_after_trigger": "2017-01-13",
+          "first_bear_watch_within_event": "2015-08-21",
+          "first_bear_confirmed_within_event": "2017-01-13",
           "days_to_bear_watch": 56,
           "days_to_bear_confirmed": 567
         },
@@ -173151,9 +173150,9 @@
           "end_date": "2019-03-11",
           "end_drawdown_pct": -9.09,
           "status": "recovered_to_exit_band",
-          "first_bear_watch_on_or_after_trigger": "2019-05-24",
-          "first_bear_confirmed_on_or_after_trigger": "2018-06-22",
-          "days_to_bear_watch": 337,
+          "first_bear_watch_within_event": "2018-06-21",
+          "first_bear_confirmed_within_event": "2018-06-22",
+          "days_to_bear_watch": 0,
           "days_to_bear_confirmed": 1
         },
         {
@@ -173170,10 +173169,9 @@
           "end_date": "2019-08-19",
           "end_drawdown_pct": -8.69,
           "status": "recovered_to_exit_band",
-          "first_bear_watch_on_or_after_trigger": "2019-05-24",
-          "first_bear_confirmed_on_or_after_trigger": "2022-03-11",
-          "days_to_bear_watch": 18,
-          "days_to_bear_confirmed": 1040
+          "first_bear_watch_within_event": "2019-05-24",
+          "first_bear_confirmed_within_event": null,
+          "days_to_bear_watch": 18
         },
         {
           "peak_date_at_trigger": "2020-02-25",
@@ -173189,10 +173187,8 @@
           "end_date": "2020-04-30",
           "end_drawdown_pct": -9.53,
           "status": "recovered_to_exit_band",
-          "first_bear_watch_on_or_after_trigger": "2021-03-19",
-          "first_bear_confirmed_on_or_after_trigger": "2022-03-11",
-          "days_to_bear_watch": 361,
-          "days_to_bear_confirmed": 718
+          "first_bear_watch_within_event": null,
+          "first_bear_confirmed_within_event": null
         },
         {
           "peak_date_at_trigger": "2021-02-10",
@@ -173208,10 +173204,9 @@
           "end_date": "2021-04-30",
           "end_drawdown_pct": -9.44,
           "status": "recovered_to_exit_band",
-          "first_bear_watch_on_or_after_trigger": "2021-03-19",
-          "first_bear_confirmed_on_or_after_trigger": "2022-03-11",
-          "days_to_bear_watch": 11,
-          "days_to_bear_confirmed": 368
+          "first_bear_watch_within_event": "2021-03-19",
+          "first_bear_confirmed_within_event": null,
+          "days_to_bear_watch": 11
         },
         {
           "peak_date_at_trigger": "2021-08-04",
@@ -173227,9 +173222,9 @@
           "end_date": "2024-09-27",
           "end_drawdown_pct": -7.23,
           "status": "recovered_to_exit_band",
-          "first_bear_watch_on_or_after_trigger": "2022-02-11",
-          "first_bear_confirmed_on_or_after_trigger": "2022-03-11",
-          "days_to_bear_watch": 3,
+          "first_bear_watch_within_event": "2022-02-08",
+          "first_bear_confirmed_within_event": "2022-03-11",
+          "days_to_bear_watch": 0,
           "days_to_bear_confirmed": 31
         },
         {
@@ -173246,10 +173241,9 @@
           "end_date": "2024-11-07",
           "end_drawdown_pct": -7.82,
           "status": "recovered_to_exit_band",
-          "first_bear_watch_on_or_after_trigger": "2025-01-03",
-          "first_bear_confirmed_on_or_after_trigger": "2024-10-18",
-          "days_to_bear_watch": 79,
-          "days_to_bear_confirmed": 2
+          "first_bear_watch_within_event": null,
+          "first_bear_confirmed_within_event": "2024-10-16",
+          "days_to_bear_confirmed": 0
         },
         {
           "peak_date_at_trigger": "2024-10-08",
@@ -173265,10 +173259,9 @@
           "end_date": "2025-07-21",
           "end_drawdown_pct": -9.94,
           "status": "recovered_to_exit_band",
-          "first_bear_watch_on_or_after_trigger": "2025-01-03",
-          "first_bear_confirmed_on_or_after_trigger": "2026-11-20",
-          "days_to_bear_watch": 0,
-          "days_to_bear_confirmed": 686
+          "first_bear_watch_within_event": "2025-01-03",
+          "first_bear_confirmed_within_event": null,
+          "days_to_bear_watch": 0
         },
         {
           "peak_date_at_trigger": "2026-06-25",
@@ -173282,8 +173275,8 @@
           "observations": 110,
           "state_at_trigger": "bear_watch",
           "status": "open_at_data_end",
-          "first_bear_watch_on_or_after_trigger": "2026-07-17",
-          "first_bear_confirmed_on_or_after_trigger": "2026-11-20",
+          "first_bear_watch_within_event": "2026-07-17",
+          "first_bear_confirmed_within_event": "2026-11-20",
           "days_to_bear_watch": 0,
           "days_to_bear_confirmed": 126
         }
