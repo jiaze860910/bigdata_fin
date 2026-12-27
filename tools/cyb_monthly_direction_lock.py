@@ -155,7 +155,7 @@ def monthly_candidate_direction_lock_replay(weekly, rolling_audit, bear_rule_aud
     baseline_dates = [x["date"] for x in baseline_transitions]
     gated_dates = [x["date"] for x in transitions]
     return {
-        "version": "1.0.0",
+        "version": "1.0.1",
         "as_of_date": rows[-1]["date"] if rows else None,
         "method": (
             "周线原有三周牛市确认和熊市确认条件完全不变。只有方向为bear或neutral/unknown时，"
@@ -185,6 +185,7 @@ def monthly_candidate_direction_lock_replay(weekly, rolling_audit, bear_rule_aud
         "weekly_states": rows,
         "conflicts": conflicts,
         "causal_monthly_alignment": True,
+        "bull_continuation_requires_new_monthly_candidate": False,
         "future_data_used_for_features": False,
         "retrospective_labels_used_for_signal_generation": False,
         "research_only": True,
