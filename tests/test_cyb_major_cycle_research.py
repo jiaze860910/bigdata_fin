@@ -1599,3 +1599,41 @@ class DirectionLockedConfirmationAblationTests(unittest.TestCase):
                               "end": dates[-1].isoformat()}]
         second = direction_locked_confirmation_ablation_audit(weekly, rolling, bear_audit, baseline)
         self.assertEqual(first["transitions"], second["transitions"])
+
+
+class DirectionLockedBullUnlockSensitivityTests(unittest.TestCase):
+    def test_bull_persistence_sensitivity_is_independent_and_causal(self):
+        from cyb_major_cycle_research import direction_locked_confirmation_ablation_audit
+        dates = [date(2020, 1, 3) + timedelta(days=7*i) for i in range(7)]
+        weekly = [(d, 100.0 + i) for i, d in enumerate(dates)]
+        bull_runs = [0, 1, 2, 3, 0, 2, 3]
+        bear = [False, False, True, False, False, False, True]
+        rolling = {
+            "weekly_states": [
+                {"date": d.isoformat(), "bull_confirmed": bull_runs[i] >= 3,
+                 "bull_confirmed_run": bull_runs[i]}
+                for i, d in enumerate(dates)
+            ],
+            "phases": [
+                {"type": "major_bull", "start": dates[0].isoformat(),
+                 "end": dates[-1].isoformat()}
+            ],
+            "as_of_date": dates[-1].isoformat()
+        }
+        bear_audit = {"weekly_states": [
+            {"date": d.isoformat(), "low_break_plus_strict": bear[i]}
+            for i, d in enumerate(dates)
+        ]}
+        result = direction_locked_confirmation_ablation_audit(
+            weekly, rolling, bear_audit, {"transitions": []})
+        sensitivity = result["bull_persistence_sensitivity"]
+        self.assertEqual(
+            [x["bull_strict_condition_consecutive_weeks"] for x in sensitivity],
+            [1, 2, 3])
+        self.assertTrue(all(x["latest_direction"] in ("bull", "bear")
+                            for x in sensitivity))
+        self.assertTrue(all("phase_attribution" in x for x in sensitivity))
+        # The official three-week bull signal and original output remain unchanged.
+        self.assertEqual(result["transitions"][0]["date"], dates[3].isoformat())
+        self.assertTrue(result["causal_signal_generation"])
+        self.assertFalse(result["retrospective_labels_used_for_signal_generation"])
