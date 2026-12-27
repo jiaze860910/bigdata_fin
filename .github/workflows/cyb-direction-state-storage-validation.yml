@@ -1,0 +1,143 @@
+name: CYB Direction State Storage Validation
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: cyb-direction-state-validation
+  cancel-in-progress: false
+
+jobs:
+  base:
+    runs-on: ubuntu-latest
+    outputs:
+      base_sha: ${{ steps.base.outputs.base_sha }}
+      test_branch: ${{ steps.base.outputs.test_branch }}
+    steps:
+      - name: Checkout isolated state branch
+        uses: actions/checkout@v4
+        with:
+          ref: cyb-direction-state
+          fetch-depth: 0
+      - name: Capture immutable test base
+        id: base
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "base_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "test_branch=cyb-state-validation-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}" >> "$GITHUB_OUTPUT"
+
+  race_a:
+    needs: base
+    runs-on: ubuntu-latest
+    outputs:
+      result: ${{ steps.push.outputs.result }}
+    steps:
+      - name: Checkout identical base on independent runner
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.base.outputs.base_sha }}
+          fetch-depth: 0
+      - name: Prepare and race commit A
+        id: push
+        env:
+          TEST_BRANCH: ${{ needs.base.outputs.test_branch }}
+          BASE_SHA: ${{ needs.base.outputs.base_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p .validation
+          printf 'runner=A\nrun=%s\nbase=%s\n' "$GITHUB_RUN_ID" "$BASE_SHA" > .validation/race-a.txt
+          git add .validation/race-a.txt
+          git commit -m "test: isolated state race A"
+          if git push origin "HEAD:refs/heads/$TEST_BRANCH"; then
+            echo "result=won" >> "$GITHUB_OUTPUT"
+          else
+            echo "result=conflict" >> "$GITHUB_OUTPUT"
+          fi
+
+  race_b:
+    needs: base
+    runs-on: ubuntu-latest
+    outputs:
+      result: ${{ steps.push.outputs.result }}
+    steps:
+      - name: Checkout identical base on independent runner
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.base.outputs.base_sha }}
+          fetch-depth: 0
+      - name: Prepare and race commit B
+        id: push
+        env:
+          TEST_BRANCH: ${{ needs.base.outputs.test_branch }}
+          BASE_SHA: ${{ needs.base.outputs.base_sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          mkdir -p .validation
+          printf 'runner=B\nrun=%s\nbase=%s\n' "$GITHUB_RUN_ID" "$BASE_SHA" > .validation/race-b.txt
+          git add .validation/race-b.txt
+          git commit -m "test: isolated state race B"
+          if git push origin "HEAD:refs/heads/$TEST_BRANCH"; then
+            echo "result=won" >> "$GITHUB_OUTPUT"
+          else
+            echo "result=conflict" >> "$GITHUB_OUTPUT"
+          fi
+
+  readback_and_restore:
+    needs: [base, race_a, race_b]
+    if: always() && needs.base.result == 'success' && needs.race_a.result == 'success' && needs.race_b.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout winner branch on a third independent runner
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.base.outputs.test_branch }}
+          fetch-depth: 0
+      - name: Verify cross-runner persistence, single-winner CAS and backup restore
+        env:
+          BASE_SHA: ${{ needs.base.outputs.base_sha }}
+          TEST_BRANCH: ${{ needs.base.outputs.test_branch }}
+          A_RESULT: ${{ needs.race_a.outputs.result }}
+          B_RESULT: ${{ needs.race_b.outputs.result }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(( $( [[ "$A_RESULT" == won ]] && echo 1 || echo 0 ) + $( [[ "$B_RESULT" == won ]] && echo 1 || echo 0 ) ))" -eq 1
+          test "$(git rev-parse HEAD^)" = "$BASE_SHA"
+          count=0
+          [[ -f .validation/race-a.txt ]] && count=$((count+1))
+          [[ -f .validation/race-b.txt ]] && count=$((count+1))
+          test "$count" -eq 1
+          git cat-file -e "$BASE_SHA:README.md"
+          git show "$BASE_SHA:README.md" > /tmp/state-readme-backup.md
+          git show HEAD:README.md > /tmp/state-readme-current.md
+          cmp /tmp/state-readme-backup.md /tmp/state-readme-current.md
+          {
+            echo "Cross-runner checkout: PASS"
+            echo "Concurrent non-fast-forward race: PASS (A=$A_RESULT, B=$B_RESULT; exactly one winner)"
+            echo "Historical backup restore/read verification: PASS"
+            echo "Base snapshot: $BASE_SHA"
+            echo "Validation branch: $TEST_BRANCH"
+          } | tee validation-report.txt
+      - name: Upload validation report
+        uses: actions/upload-artifact@v4
+        with:
+          name: cyb-direction-state-storage-validation
+          path: validation-report.txt
+          if-no-files-found: error
+      - name: Remove ephemeral validation branch
+        env:
+          TEST_BRANCH: ${{ needs.base.outputs.test_branch }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git push origin --delete "$TEST_BRANCH"
