@@ -55,6 +55,19 @@ class DirectionLockPersistenceTests(unittest.TestCase):
         result = update_from_snapshot(snap, weekly, bull, bear)
         self.assertEqual(result["reason"], "snapshot_invalid_or_corrupt")
 
+    def test_every_historical_checkpoint_matches_full_replay(self):
+        from cyb_direction_lock_persistence import historical_checkpoint_audit
+        weekly, bull, bear = self._fixture()
+        rolling = {"weekly_states": [
+            {"date": d.isoformat(), "bull_confirmed": bull.get(d.isoformat(), False)}
+            for d, _ in weekly]}
+        bear_audit = {"weekly_states": [
+            {"date": d.isoformat(), "low_break_plus_strict": bear.get(d.isoformat(), False)}
+            for d, _ in weekly]}
+        result = historical_checkpoint_audit(weekly, rolling, bear_audit)
+        self.assertEqual(result["checkpoints_tested"], len(weekly) + 1)
+        self.assertEqual(result["failed_checkpoints"], 0)
+
     def test_rebuild_restores_full_history_state(self):
         weekly, bull, bear = self._fixture()
         rebuilt = recover_by_rebuild(weekly, bull, bear)
