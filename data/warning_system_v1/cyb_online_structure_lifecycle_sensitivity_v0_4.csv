@@ -1,0 +1,4 @@
+expiry_weeks,episode_count,expired,reweakened,structure_invalidated,open_right_censored,breakouts,hl_events,hh_events,causality_violations
+13,12,11,1,0,0,0,0,1,0
+26,9,8,1,0,0,0,2,2,0
+52,8,5,3,0,0,3,4,5,0
