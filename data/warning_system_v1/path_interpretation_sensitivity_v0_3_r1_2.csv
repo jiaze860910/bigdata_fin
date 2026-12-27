@@ -1,0 +1,17 @@
+scenario,delta,mature_records,changed_records,change_pct,unresolved_records,unresolved_pct,resolved_from_unresolved,new_unresolved
+end_confirm,-2,323,21,6.5,42,13,14,0
+end_confirm,2,323,20,6.2,68,21.1,1,13
+terminal_floor,-1,323,0,0,56,17.3,0,0
+terminal_floor,1,323,89,27.6,114,35.3,0,58
+terminal_soft_cap,-1,323,0,0,56,17.3,0,0
+terminal_soft_cap,1,323,0,0,56,17.3,0,0
+above_share,-0.05,323,13,4,47,14.6,9,0
+above_share,0.05,323,34,10.5,73,22.6,0,17
+below_share,-0.05,323,0,0,56,17.3,0,0
+below_share,0.05,323,1,0.3,57,17.6,0,1
+excursion,-3,323,31,9.6,45,13.9,11,0
+excursion,3,323,17,5.3,64,19.8,0,8
+bounded_range,-2,323,5,1.5,58,18,0,2
+bounded_range,2,323,0,0,56,17.3,0,0
+neutral_band,-1,323,3,0.9,58,18,0,2
+neutral_band,1,323,3,0.9,54,16.7,2,0
