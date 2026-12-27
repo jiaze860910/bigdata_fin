@@ -1,0 +1,125 @@
+{
+  "schema_version": "0.3",
+  "instrument": "399006",
+  "input": {
+    "primary_frequency": "weekly",
+    "primary_price_field": "close",
+    "event_anchor_source": "V0.2 event ledger; preserve existing entry and episode rules",
+    "horizons_weeks": [
+      13,
+      26,
+      52
+    ],
+    "volume_used": false,
+    "indicators_used": false
+  },
+  "record_grain": "one row per event_id x horizon_weeks",
+  "fact_layer": {
+    "identity_fields": [
+      "event_id",
+      "side",
+      "anchor_date",
+      "anchor_close",
+      "candidate_threshold",
+      "lookback_weeks",
+      "cooldown_weeks",
+      "cycle_id",
+      "horizon_weeks",
+      "window_end_date",
+      "maturity_status",
+      "observed_weeks",
+      "missing_weeks",
+      "data_quality_flag"
+    ],
+    "path_fields": [
+      "end_return_pct",
+      "max_favorable_excursion_pct",
+      "max_adverse_excursion_pct",
+      "path_high_return_pct",
+      "path_low_return_pct",
+      "path_range_pct",
+      "max_peak_to_trough_drawdown_pct",
+      "max_trough_to_peak_rebound_pct",
+      "end_position_in_range"
+    ],
+    "timing_fields": [
+      "favorable_excursion_week",
+      "adverse_excursion_week",
+      "first_touch_up_5_pct_week",
+      "first_touch_up_10_pct_week",
+      "first_touch_up_15_pct_week",
+      "first_touch_up_20_pct_week",
+      "first_touch_down_5_pct_week",
+      "first_touch_down_10_pct_week",
+      "first_touch_down_15_pct_week",
+      "first_touch_down_20_pct_week"
+    ],
+    "persistence_fields": [
+      "weeks_above_anchor_close",
+      "weeks_below_anchor_close",
+      "longest_consecutive_weeks_above_anchor",
+      "longest_consecutive_weeks_below_anchor",
+      "terminal_above_anchor_streak",
+      "terminal_below_anchor_streak",
+      "terminal_4w_return_pct",
+      "terminal_8w_return_pct",
+      "terminal_13w_return_pct",
+      "terminal_4w_positive_share",
+      "terminal_8w_positive_share",
+      "terminal_13w_positive_share",
+      "terminal_4w_above_anchor_share",
+      "terminal_8w_above_anchor_share",
+      "terminal_13w_above_anchor_share"
+    ],
+    "null_policy": "insufficient horizon or unavailable value => null with reason; never substitute zero or shorten a fixed window",
+    "rounding_policy": "retain full precision in stored outputs; format only in presentation"
+  },
+  "interpretation_layer": {
+    "output_fields": [
+      "primary_path",
+      "secondary_tags",
+      "evidence_grade",
+      "evidence_reasons",
+      "conflict_flags",
+      "rule_version"
+    ],
+    "evidence_grades": [
+      "STRONG",
+      "MODERATE",
+      "WEAK",
+      "INSUFFICIENT"
+    ],
+    "bottom_tags": [
+      "B_REBOUND",
+      "B_BASE_BUILD",
+      "B_REVERSAL",
+      "B_CONTINUED_DOWNTREND",
+      "B_VOLATILE_RECOVERY",
+      "B_MIXED",
+      "B_UNRESOLVED"
+    ],
+    "top_tags": [
+      "T_PULLBACK_CONTINUATION",
+      "T_HIGH_RANGE",
+      "T_BEAR_TRANSITION",
+      "T_RISK_FADE_CONTINUATION",
+      "T_VOLATILE_REPAIR",
+      "T_MIXED",
+      "T_UNRESOLVED"
+    ],
+    "rules": "multi-evidence; terminal state required for reversal/continued trend; range construction requires bounded full-path range; volatile repair kept distinct"
+  },
+  "audit": {
+    "known_cases": [
+      "2015-06-22_B",
+      "2015-09-07_T",
+      "2021-11-08_T",
+      "2013-02-04_T",
+      "2014-05-26_T",
+      "2024-09-30_T"
+    ],
+    "preserve_v02_baseline": true,
+    "no_probability_release": true,
+    "no_live_alert_engine": true
+  }
+}
