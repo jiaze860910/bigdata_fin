@@ -2785,6 +2785,60 @@ def direction_locked_confirmation_ablation_audit(weekly, rolling_audit, bear_rul
             "latest_direction": locked_direction,
             "transitions": sensitivity_transitions
         })
+    # Independent sensitivity: keep the selected one-week bear trigger fixed and
+    # vary only the consecutive-week requirement for the strict bull structure.
+    bull_persistence_sensitivity = []
+    for required_weeks in (1, 2, 3):
+        locked_direction = None
+        sensitivity_transitions = []
+        for d, close in weekly:
+            key = d.isoformat()
+            bull_row = bull_by_date.get(key)
+            bear_row = bear_by_date.get(key)
+            if bull_row is None or bear_row is None:
+                continue
+            strict_bull_run = int(bull_row.get(
+                "bull_confirmed_run", 1 if bull_row.get("bull_confirmed") else 0))
+            bull_signal = strict_bull_run >= required_weeks
+            bear_signal = bool(bear_row.get("low_break_plus_strict"))
+            if bull_signal and bear_signal:
+                continue
+            if bear_signal and locked_direction != "bear":
+                sensitivity_transitions.append({
+                    "date": key, "from": locked_direction, "to": "bear",
+                    "close": round(float(close), 3)})
+                locked_direction = "bear"
+            elif bull_signal and locked_direction != "bull":
+                sensitivity_transitions.append({
+                    "date": key, "from": locked_direction, "to": "bull",
+                    "close": round(float(close), 3)})
+                locked_direction = "bull"
+        phase_rows = []
+        for phase in rolling_audit.get("phases", []):
+            start = date.fromisoformat(phase["start"])
+            end = date.fromisoformat(phase["end"]) if phase.get("end") else date.fromisoformat(
+                weekly[-1][0].isoformat() if weekly else rolling_audit["as_of_date"])
+            expected = "bull" if phase["type"] == "major_bull" else "bear"
+            within = [x for x in sensitivity_transitions
+                      if start <= date.fromisoformat(x["date"]) <= end]
+            aligned = [x for x in within if x["to"] == expected]
+            opposing = [x for x in within if x["to"] != expected]
+            phase_rows.append({
+                "phase_type": phase["type"], "start_date": phase["start"],
+                "end_date": phase.get("end"),
+                "first_aligned_confirmation_date": aligned[0]["date"] if aligned else None,
+                "aligned_delay_weeks": round(
+                    (date.fromisoformat(aligned[0]["date"]) - start).days / 7, 2)
+                    if aligned else None,
+                "opposing_direction_changes": len(opposing)
+            })
+        bull_persistence_sensitivity.append({
+            "bull_strict_condition_consecutive_weeks": required_weeks,
+            "direction_change_count": len(sensitivity_transitions),
+            "latest_direction": locked_direction,
+            "transitions": sensitivity_transitions,
+            "phase_attribution": phase_rows
+        })
     baseline = [
         {"date": x["date"], "to": "bull" if x["to"] == "bull_confirmed" else "bear"}
         for x in baseline_state_machine.get("transitions", [])
@@ -2811,6 +2865,7 @@ def direction_locked_confirmation_ablation_audit(weekly, rolling_audit, bear_rul
         "transition_count_difference": len(transitions) - len(baseline),
         "conflicting_signal_weeks": conflicts,
         "bear_persistence_sensitivity": persistence_sensitivity,
+        "bull_persistence_sensitivity": bull_persistence_sensitivity,
         "transitions": transitions,
         "phase_attribution": phase_attribution,
         "weekly_states": rows,
