@@ -1092,6 +1092,14 @@ fetch('data/major_cycle_research.json').then(r=>{if(!r.ok)throw new Error('研�
  if(exitEl){exitEl.innerHTML+='<h4>V1.0.0 月线候选生命周期 × 周线方向锁定联合回放（研究版）</h4><div class="muted">月线候选只约束熊市/初始状态向牛市的新周期解锁；已处于牛市时，周线确认按延续事件记录，不要求重新出现底部候选。熊市确认条件完全不变。</div><div class="kv"><span>基准方向切换</span><b>'+(monthlyLock.baseline_transition_count??'—')+'</b></div><div class="kv"><span>联合回放方向切换</span><b>'+(monthlyLock.gated_transition_count??'—')+'</b></div><div class="kv"><span>新周期解锁拦截</span><b>'+(monthlyLock.blocked_new_cycle_unlock_count??'—')+'</b></div><div class="kv"><span>牛市延续确认事件</span><b>'+(monthlyLock.bull_continuation_event_count??'—')+'</b></div><div class="kv"><span>最新研究方向</span><b>'+lockSide(monthlyLock.latest_direction)+'</b></div><h4>联合回放方向切换</h4>'+lockTransitionRows+'<h4>重点边界案例</h4>'+lockCaseRows+'<h4>被月线候选门槛拦截的新周期解锁</h4>'+(lockBlockedRows||'<div class="muted">本轮历史回放没有出现需要拦截的新周期解锁；这不证明门槛未来必然有效。</div>')+'<div class="advice-note">这是研究对照，不修改Strategy A、正式六阶段、仓位阈值或Cron。若基准状态机已通过方向锁定避免中期反弹重复切换，月线层的增量价值应以是否减少额外错误解锁、同时不延误真实恢复来评价。</div>';}
 
 
+
+ const four=report.four_scheme_incremental_ablation||{};
+ const fourNames={raw_weekly:'原始周线确认',direction_lock:'仅周线方向锁定',monthly_gate_only:'仅月线候选门槛',monthly_plus_lock:'月线候选+方向锁定'};
+ const fourRows=Object.entries(four.scenarios||{}).map(([k,x])=>'<div class="kv"><span><b>'+fourNames[k]+'</b><br><small class="muted">牛市事件 '+(x.bull_event_count??'—')+'｜熊市事件 '+(x.bear_event_count??'—')+'</small></span><b>合计 '+(x.event_count??'—')+'</b></div>').join('');
+ const fourDelta=four.incremental_monthly_vs_lock||{};
+ const fourCases=Object.entries(four.key_event_comparison||{}).map(([k,v])=>'<div class="kv"><span>'+k+'｜'+v.reference_date+'</span><b>'+Object.entries(v.scenarios||{}).map(([sk,ev])=>fourNames[sk]+': '+(ev.length?ev.map(z=>z.date).join('、'):'无')).join('<br>')+'</b></div>').join('');
+ if(exitEl){exitEl.innerHTML+='<h4>V1.0.0 四方案增量价值消融（研究版）</h4><div class="muted">同一批周线输入、相同因果口径。原始方案按连续触发段首周计数；月线单独方案不锁方向，牛市确认段内候选首次出现时才放行；联合方案沿用已验证的方向锁定状态机。</div>'+fourRows+'<div class="kv"><span>方向锁定 vs 联合方案日期一致</span><b>'+(fourDelta.same_transition_dates?'是':'否')+'</b></div><div class="kv"><span>月线门槛额外拦截 / 额外延迟</span><b>'+(fourDelta.additional_monthly_blocked_unlocks??'—')+' / '+(fourDelta.additional_delay_days??'—')+'天</b></div><h4>关键历史事件并排</h4>'+fourCases+'<div class="advice-note">历史阶段仅用于事后归因；事件簇不等于独立样本、准确率或概率。该研究不修改Strategy A、正式六阶段、仓位阈值或Cron。</div>';}
+
  const oos=report.cross_layer_chronological_oos_audit||{};
  const oosChron=oos.chronological_oos||{};
  const cand=oos.candidate_vs_no_candidate||{};
