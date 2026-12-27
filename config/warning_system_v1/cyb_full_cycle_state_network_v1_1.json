@@ -1,0 +1,809 @@
+{
+  "system_id": "cyb_full_cycle_state_network_v1_1",
+  "instrument": "创业板指399006",
+  "state_count": 45,
+  "states": [
+    {
+      "id": "TP01",
+      "name": "上涨末段加速",
+      "family": "TOP",
+      "definition": "价格斜率与波动同步扩张，趋势仍上行但加速失衡"
+    },
+    {
+      "id": "TP02",
+      "name": "高位宽幅震荡",
+      "family": "TOP",
+      "definition": "高位大振幅双向波动，尚未形成持续下行"
+    },
+    {
+      "id": "TP03",
+      "name": "高位窄幅收敛",
+      "family": "TOP",
+      "definition": "高位振幅与波动率收缩，等待方向选择"
+    },
+    {
+      "id": "TP04",
+      "name": "反复冲顶失败",
+      "family": "TOP",
+      "definition": "多次上攻未能有效拓展高点，回落低点逐步下移"
+    },
+    {
+      "id": "TP05",
+      "name": "缓慢派发/阴跌筑顶",
+      "family": "TOP",
+      "definition": "高位重心缓慢下移，反弹力度逐步减弱"
+    },
+    {
+      "id": "TP06",
+      "name": "假跌破后再创新高",
+      "family": "TOP",
+      "definition": "短暂跌破关键结构后迅速收复并突破前高"
+    },
+    {
+      "id": "TP07",
+      "name": "顶部破位确认",
+      "family": "TOP",
+      "definition": "关键支撑失守且反抽无法收复，顶部转弱得到确认"
+    },
+    {
+      "id": "TP08",
+      "name": "顶部失败/趋势续涨",
+      "family": "TOP",
+      "definition": "顶部风险消退，重新恢复上升结构"
+    },
+    {
+      "id": "BD01",
+      "name": "高位转弱初期",
+      "family": "BEAR_ONSET",
+      "definition": "上涨结构受损但中长期下行尚未建立"
+    },
+    {
+      "id": "BD02",
+      "name": "破位下跌启动",
+      "family": "BEAR_ONSET",
+      "definition": "关键支撑失守并出现下行延续"
+    },
+    {
+      "id": "BD03",
+      "name": "急跌/恐慌释放",
+      "family": "BEAR_ONSET",
+      "definition": "短期跌幅和波动显著放大"
+    },
+    {
+      "id": "BD04",
+      "name": "缓慢熊市下行",
+      "family": "BEAR_ONSET",
+      "definition": "反弹弱、低点和高点逐步下移"
+    },
+    {
+      "id": "BD05",
+      "name": "熊市确认/下行趋势成熟",
+      "family": "BEAR_ONSET",
+      "definition": "多周期均线和价格结构共同指向下行"
+    },
+    {
+      "id": "DD01",
+      "name": "深跌加速",
+      "family": "DEEP_DD",
+      "definition": "跌势斜率继续恶化，价格远离中长期趋势基准"
+    },
+    {
+      "id": "DD02",
+      "name": "超跌钝化",
+      "family": "DEEP_DD",
+      "definition": "继续创新低但下行动能边际减弱"
+    },
+    {
+      "id": "DD03",
+      "name": "恐慌急挫后修复",
+      "family": "DEEP_DD",
+      "definition": "快速抛售后出现强修复，但趋势尚未扭转"
+    },
+    {
+      "id": "DD04",
+      "name": "阴跌式深度回撤",
+      "family": "DEEP_DD",
+      "definition": "较长时间持续走弱，缺少显著恐慌反弹"
+    },
+    {
+      "id": "DD05",
+      "name": "二次/多次探底",
+      "family": "DEEP_DD",
+      "definition": "反复回测前低或形成更低低点"
+    },
+    {
+      "id": "BR01",
+      "name": "熊市弱反弹",
+      "family": "BEAR_RALLY",
+      "definition": "反弹幅度有限，价格仍受下降趋势压制"
+    },
+    {
+      "id": "BR02",
+      "name": "熊市强反弹",
+      "family": "BEAR_RALLY",
+      "definition": "反弹幅度/速度较强，但尚缺趋势反转证据"
+    },
+    {
+      "id": "BR03",
+      "name": "反弹高位横盘",
+      "family": "BEAR_RALLY",
+      "definition": "反弹后横盘消化，等待突破或失败"
+    },
+    {
+      "id": "BR04",
+      "name": "反弹失败再下跌",
+      "family": "BEAR_RALLY",
+      "definition": "反弹结构破坏并重新转弱"
+    },
+    {
+      "id": "BT01",
+      "name": "底部初步止跌",
+      "family": "BOTTOM",
+      "definition": "下跌速度放缓，低位出现初步承接"
+    },
+    {
+      "id": "BT02",
+      "name": "底部宽幅震荡",
+      "family": "BOTTOM",
+      "definition": "低位宽幅往复，方向尚未确认"
+    },
+    {
+      "id": "BT03",
+      "name": "底部窄幅收敛",
+      "family": "BOTTOM",
+      "definition": "低位波动收缩，价格区间逐渐稳定"
+    },
+    {
+      "id": "BT04",
+      "name": "双底/多底构筑",
+      "family": "BOTTOM",
+      "definition": "多个低点在相近区域形成支撑"
+    },
+    {
+      "id": "BT05",
+      "name": "更低低点后的背离修复",
+      "family": "BOTTOM",
+      "definition": "价格再探低但动能/广度等出现改善"
+    },
+    {
+      "id": "BT06",
+      "name": "底部假突破/反转失败",
+      "family": "BOTTOM",
+      "definition": "向上突破后迅速回落，重新进入底部区间"
+    },
+    {
+      "id": "BT07",
+      "name": "底部向下破坏",
+      "family": "BOTTOM",
+      "definition": "底部区间下沿失守并出现下行延续"
+    },
+    {
+      "id": "RV01",
+      "name": "底部反转尝试",
+      "family": "REVERSAL",
+      "definition": "低位首次形成可观察的向上结构突破"
+    },
+    {
+      "id": "RV02",
+      "name": "底部反转确认",
+      "family": "REVERSAL",
+      "definition": "关键结构、趋势斜率和回撤表现共同转强"
+    },
+    {
+      "id": "RV03",
+      "name": "反转后回踩确认",
+      "family": "REVERSAL",
+      "definition": "突破后回踩关键区域并守住"
+    },
+    {
+      "id": "RV04",
+      "name": "反转失败回到底部",
+      "family": "REVERSAL",
+      "definition": "反转结构失守，重新回到筑底/下跌分支"
+    },
+    {
+      "id": "BU01",
+      "name": "牛市启动/趋势切换",
+      "family": "BULL_LAUNCH",
+      "definition": "中期趋势由弱转强，持续性开始建立"
+    },
+    {
+      "id": "BU02",
+      "name": "主升浪早期",
+      "family": "BULL_LAUNCH",
+      "definition": "趋势扩张、回撤受控、动能增强"
+    },
+    {
+      "id": "BU03",
+      "name": "主升浪中继整理",
+      "family": "BULL_LAUNCH",
+      "definition": "上升趋势中的时间或价格整理"
+    },
+    {
+      "id": "BU04",
+      "name": "主升浪再加速",
+      "family": "BULL_LAUNCH",
+      "definition": "整理后重新加速并拓展高点"
+    },
+    {
+      "id": "UA01",
+      "name": "成熟上涨趋势",
+      "family": "BULL_ADVANCE",
+      "definition": "多周期上行结构稳定"
+    },
+    {
+      "id": "UA02",
+      "name": "上涨斜率加速",
+      "family": "BULL_ADVANCE",
+      "definition": "上涨速度和趋势斜率显著上升"
+    },
+    {
+      "id": "UA03",
+      "name": "上涨高位震荡",
+      "family": "BULL_ADVANCE",
+      "definition": "上涨后高位整理，趋势尚未明确反转"
+    },
+    {
+      "id": "UA04",
+      "name": "上涨趋势健康回调",
+      "family": "BULL_ADVANCE",
+      "definition": "回撤受控并守住关键趋势结构"
+    },
+    {
+      "id": "UA05",
+      "name": "上涨趋势结构恶化",
+      "family": "BULL_ADVANCE",
+      "definition": "关键支撑/动能转弱，进入顶部风险观察"
+    },
+    {
+      "id": "TR01",
+      "name": "状态转换/证据冲突",
+      "family": "TRANSITION",
+      "definition": "多个状态证据冲突，暂不强制归类"
+    },
+    {
+      "id": "TR02",
+      "name": "数据不足/新状态未知",
+      "family": "TRANSITION",
+      "definition": "历史样本或实时数据不足以判断"
+    },
+    {
+      "id": "TR03",
+      "name": "极端跳空/制度冲击",
+      "family": "TRANSITION",
+      "definition": "异常冲击导致常规路径模型失配"
+    }
+  ],
+  "groups": {
+    "TOP": [
+      "TP01",
+      "TP02",
+      "TP03",
+      "TP04",
+      "TP05",
+      "TP06",
+      "TP07",
+      "TP08"
+    ],
+    "BEAR_ONSET": [
+      "BD01",
+      "BD02",
+      "BD03",
+      "BD04",
+      "BD05"
+    ],
+    "DEEP_DD": [
+      "DD01",
+      "DD02",
+      "DD03",
+      "DD04",
+      "DD05"
+    ],
+    "BEAR_RALLY": [
+      "BR01",
+      "BR02",
+      "BR03",
+      "BR04"
+    ],
+    "BOTTOM": [
+      "BT01",
+      "BT02",
+      "BT03",
+      "BT04",
+      "BT05",
+      "BT06",
+      "BT07"
+    ],
+    "REVERSAL": [
+      "RV01",
+      "RV02",
+      "RV03",
+      "RV04"
+    ],
+    "BULL_LAUNCH": [
+      "BU01",
+      "BU02",
+      "BU03",
+      "BU04"
+    ],
+    "BULL_ADVANCE": [
+      "UA01",
+      "UA02",
+      "UA03",
+      "UA04",
+      "UA05"
+    ],
+    "TRANSITION": [
+      "TR01",
+      "TR02",
+      "TR03"
+    ]
+  },
+  "transitions": [
+    {
+      "from": "TP01",
+      "to": "TP02",
+      "meaning": "加速后进入宽幅分歧"
+    },
+    {
+      "from": "TP01",
+      "to": "TP07",
+      "meaning": "加速失衡后快速破位"
+    },
+    {
+      "from": "TP02",
+      "to": "TP03",
+      "meaning": "波动收敛"
+    },
+    {
+      "from": "TP02",
+      "to": "TP04",
+      "meaning": "反复冲顶失败"
+    },
+    {
+      "from": "TP02",
+      "to": "TP05",
+      "meaning": "重心缓慢下移"
+    },
+    {
+      "from": "TP02",
+      "to": "TP06",
+      "meaning": "假跌破后续涨"
+    },
+    {
+      "from": "TP03",
+      "to": "TP04",
+      "meaning": "向下选择并冲顶失败"
+    },
+    {
+      "from": "TP03",
+      "to": "TP06",
+      "meaning": "向上突破"
+    },
+    {
+      "from": "TP03",
+      "to": "TP07",
+      "meaning": "向下破位"
+    },
+    {
+      "from": "TP04",
+      "to": "TP05",
+      "meaning": "失败后缓慢派发"
+    },
+    {
+      "from": "TP04",
+      "to": "TP07",
+      "meaning": "支撑破位"
+    },
+    {
+      "from": "TP05",
+      "to": "TP07",
+      "meaning": "破位确认"
+    },
+    {
+      "from": "TP06",
+      "to": "UA01",
+      "meaning": "趋势恢复"
+    },
+    {
+      "from": "TP07",
+      "to": "BD01",
+      "meaning": "顶部转弱进入下行初期"
+    },
+    {
+      "from": "BD01",
+      "to": "BD02",
+      "meaning": "结构破位"
+    },
+    {
+      "from": "BD01",
+      "to": "TP08",
+      "meaning": "转弱失败、趋势恢复"
+    },
+    {
+      "from": "BD02",
+      "to": "BD03",
+      "meaning": "急跌加速"
+    },
+    {
+      "from": "BD02",
+      "to": "BD04",
+      "meaning": "转为缓慢下行"
+    },
+    {
+      "from": "BD02",
+      "to": "BD05",
+      "meaning": "熊市趋势成熟"
+    },
+    {
+      "from": "BD03",
+      "to": "DD03",
+      "meaning": "急跌后修复"
+    },
+    {
+      "from": "BD03",
+      "to": "DD01",
+      "meaning": "恐慌继续扩散"
+    },
+    {
+      "from": "BD04",
+      "to": "BD05",
+      "meaning": "下行趋势成熟"
+    },
+    {
+      "from": "BD05",
+      "to": "DD01",
+      "meaning": "深跌加速"
+    },
+    {
+      "from": "BD05",
+      "to": "DD04",
+      "meaning": "阴跌式深回撤"
+    },
+    {
+      "from": "BD05",
+      "to": "BR01",
+      "meaning": "熊市弱反弹"
+    },
+    {
+      "from": "DD01",
+      "to": "DD02",
+      "meaning": "下行动能钝化"
+    },
+    {
+      "from": "DD01",
+      "to": "DD03",
+      "meaning": "急跌后修复"
+    },
+    {
+      "from": "DD01",
+      "to": "DD04",
+      "meaning": "转为阴跌"
+    },
+    {
+      "from": "DD02",
+      "to": "DD05",
+      "meaning": "再次探底"
+    },
+    {
+      "from": "DD02",
+      "to": "BT01",
+      "meaning": "初步止跌"
+    },
+    {
+      "from": "DD03",
+      "to": "BR02",
+      "meaning": "形成强熊市反弹"
+    },
+    {
+      "from": "DD03",
+      "to": "DD05",
+      "meaning": "修复失败再探底"
+    },
+    {
+      "from": "DD04",
+      "to": "DD05",
+      "meaning": "反复探底"
+    },
+    {
+      "from": "DD04",
+      "to": "BT01",
+      "meaning": "下跌耗竭后止跌"
+    },
+    {
+      "from": "BR01",
+      "to": "BR03",
+      "meaning": "反弹后横盘"
+    },
+    {
+      "from": "BR01",
+      "to": "BR04",
+      "meaning": "弱反弹失败"
+    },
+    {
+      "from": "BR02",
+      "to": "BR03",
+      "meaning": "强反弹后横盘"
+    },
+    {
+      "from": "BR02",
+      "to": "RV01",
+      "meaning": "反弹演变为反转尝试"
+    },
+    {
+      "from": "BR02",
+      "to": "BR04",
+      "meaning": "强反弹仍然失败"
+    },
+    {
+      "from": "BR03",
+      "to": "BR04",
+      "meaning": "横盘向下破坏"
+    },
+    {
+      "from": "BR03",
+      "to": "RV01",
+      "meaning": "横盘向上突破"
+    },
+    {
+      "from": "BR04",
+      "to": "BD05",
+      "meaning": "回归熊市下行"
+    },
+    {
+      "from": "BR04",
+      "to": "DD01",
+      "meaning": "重新深跌"
+    },
+    {
+      "from": "BT01",
+      "to": "BT02",
+      "meaning": "形成宽幅筑底"
+    },
+    {
+      "from": "BT01",
+      "to": "BT03",
+      "meaning": "形成窄幅筑底"
+    },
+    {
+      "from": "BT01",
+      "to": "BT05",
+      "meaning": "低点背离修复"
+    },
+    {
+      "from": "BT02",
+      "to": "BT04",
+      "meaning": "多次测试低点"
+    },
+    {
+      "from": "BT02",
+      "to": "BT06",
+      "meaning": "向上假突破"
+    },
+    {
+      "from": "BT02",
+      "to": "BT07",
+      "meaning": "向下破位"
+    },
+    {
+      "from": "BT03",
+      "to": "BT04",
+      "meaning": "形成多底结构"
+    },
+    {
+      "from": "BT03",
+      "to": "RV01",
+      "meaning": "向上突破"
+    },
+    {
+      "from": "BT03",
+      "to": "BT07",
+      "meaning": "向下破坏"
+    },
+    {
+      "from": "BT04",
+      "to": "BT05",
+      "meaning": "再探低但动能改善"
+    },
+    {
+      "from": "BT04",
+      "to": "RV01",
+      "meaning": "底部突破"
+    },
+    {
+      "from": "BT05",
+      "to": "RV01",
+      "meaning": "背离后反转尝试"
+    },
+    {
+      "from": "BT06",
+      "to": "BT02",
+      "meaning": "回到底部震荡"
+    },
+    {
+      "from": "BT06",
+      "to": "BT07",
+      "meaning": "失败后再破底"
+    },
+    {
+      "from": "BT07",
+      "to": "DD01",
+      "meaning": "重新深跌"
+    },
+    {
+      "from": "BT07",
+      "to": "DD05",
+      "meaning": "新一轮探底"
+    },
+    {
+      "from": "RV01",
+      "to": "RV02",
+      "meaning": "趋势反转得到确认"
+    },
+    {
+      "from": "RV01",
+      "to": "RV04",
+      "meaning": "反转失败"
+    },
+    {
+      "from": "RV02",
+      "to": "RV03",
+      "meaning": "突破后回踩"
+    },
+    {
+      "from": "RV03",
+      "to": "BU01",
+      "meaning": "回踩成功启动牛市"
+    },
+    {
+      "from": "RV03",
+      "to": "RV04",
+      "meaning": "回踩失守"
+    },
+    {
+      "from": "RV04",
+      "to": "BT02",
+      "meaning": "回到底部震荡"
+    },
+    {
+      "from": "RV04",
+      "to": "DD05",
+      "meaning": "再次探底"
+    },
+    {
+      "from": "BU01",
+      "to": "BU02",
+      "meaning": "趋势扩张"
+    },
+    {
+      "from": "BU01",
+      "to": "BU03",
+      "meaning": "启动后中继整理"
+    },
+    {
+      "from": "BU01",
+      "to": "RV04",
+      "meaning": "启动失败"
+    },
+    {
+      "from": "BU02",
+      "to": "BU03",
+      "meaning": "主升中继"
+    },
+    {
+      "from": "BU02",
+      "to": "UA01",
+      "meaning": "进入成熟上涨"
+    },
+    {
+      "from": "BU03",
+      "to": "BU04",
+      "meaning": "整理后再加速"
+    },
+    {
+      "from": "BU03",
+      "to": "UA04",
+      "meaning": "健康回调"
+    },
+    {
+      "from": "BU03",
+      "to": "RV04",
+      "meaning": "牛市启动失败/结构破坏"
+    },
+    {
+      "from": "BU04",
+      "to": "UA02",
+      "meaning": "上涨加速"
+    },
+    {
+      "from": "UA01",
+      "to": "UA03",
+      "meaning": "高位整理"
+    },
+    {
+      "from": "UA01",
+      "to": "UA04",
+      "meaning": "趋势回调"
+    },
+    {
+      "from": "UA01",
+      "to": "UA05",
+      "meaning": "趋势恶化"
+    },
+    {
+      "from": "UA02",
+      "to": "TP01",
+      "meaning": "末段加速筑顶"
+    },
+    {
+      "from": "UA02",
+      "to": "UA05",
+      "meaning": "加速后结构恶化"
+    },
+    {
+      "from": "UA03",
+      "to": "UA01",
+      "meaning": "整理后续涨"
+    },
+    {
+      "from": "UA03",
+      "to": "TP04",
+      "meaning": "冲顶失败"
+    },
+    {
+      "from": "UA03",
+      "to": "TP06",
+      "meaning": "假跌破后续涨"
+    },
+    {
+      "from": "UA03",
+      "to": "TP07",
+      "meaning": "向下破位"
+    },
+    {
+      "from": "UA04",
+      "to": "UA01",
+      "meaning": "回调结束续涨"
+    },
+    {
+      "from": "UA04",
+      "to": "UA05",
+      "meaning": "回调破坏结构"
+    },
+    {
+      "from": "UA05",
+      "to": "TP02",
+      "meaning": "进入高位分歧"
+    },
+    {
+      "from": "UA05",
+      "to": "TP05",
+      "meaning": "缓慢筑顶"
+    },
+    {
+      "from": "UA05",
+      "to": "TP07",
+      "meaning": "顶部破位"
+    }
+  ],
+  "parallel_alerts": [
+    "B1下跌压力",
+    "B2下跌耗竭",
+    "B3底部结构萌芽",
+    "B4反弹修复",
+    "T1上涨动能减弱",
+    "T2高位结构恶化",
+    "T3顶部风险升高",
+    "T4下跌压力扩散"
+  ],
+  "rules": {
+    "state_count_minimum": 20,
+    "allow_cycles": true,
+    "allow_reversion": true,
+    "allow_unresolved": true,
+    "merge_if_empirically_indistinguishable": true,
+    "split_only_if_distinct_path_or_feature_distribution": true,
+    "probability_requires_out_of_cycle_validation": true
+  },
+  "status": "CANDIDATE_TAXONOMY_NOT_YET_EMPIRICALLY_VALIDATED"
+}
