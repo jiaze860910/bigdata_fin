@@ -137,5 +137,50 @@ class FullCycleLifecycleAuditTests(unittest.TestCase):
         self.assertEqual(result["current_cycle"]["status"], "open_at_data_end")
 
 
+
+    def test_deep_drawdown_is_separate_from_bear_cycle_confirmation(self):
+        from cyb_lifecycle_audit import _deep_drawdown_event_audit
+        daily = [
+            ("2013-01-01", 100, 100, 100),
+            ("2013-01-02", 100, 100, 100),
+            ("2013-01-03", 80, 80, 80),
+            ("2013-01-04", 70, 70, 70),
+            ("2013-01-05", 95, 95, 95),
+        ]
+        weekly = [
+            {"date":"2013-01-01","close":100,"state":"bull_confirmed"},
+            {"date":"2013-01-04","close":70,"state":"bear_watch"},
+            {"date":"2013-01-05","close":95,"state":"bear_confirmed"},
+        ]
+        result = _deep_drawdown_event_audit(
+            daily, weekly, entry_threshold=0.20, exit_threshold=0.10,
+            window=5, analysis_start="2013-01-01"
+        )
+        self.assertEqual(result["event_count"], 1)
+        event = result["events"][0]
+        self.assertEqual(event["trigger_date"], "2013-01-03")
+        self.assertEqual(event["state_at_trigger"], "bull_confirmed")
+        self.assertEqual(event["max_drawdown_date"], "2013-01-04")
+        self.assertEqual(event["first_bear_watch_on_or_after_trigger"], "2013-01-04")
+        self.assertEqual(event["first_bear_confirmed_on_or_after_trigger"], "2013-01-05")
+        self.assertEqual(event["days_to_bear_confirmed"], 2)
+        self.assertFalse(result["changes_causal_cycle_identity"])
+
+    def test_open_deep_drawdown_event_is_not_marked_recovered(self):
+        from cyb_lifecycle_audit import _deep_drawdown_event_audit
+        daily = [
+            ("2013-01-01", 100, 100, 100),
+            ("2013-01-02", 100, 100, 100),
+            ("2013-01-03", 79, 79, 79),
+            ("2013-01-04", 70, 70, 70),
+        ]
+        result = _deep_drawdown_event_audit(
+            daily, [], entry_threshold=0.20, exit_threshold=0.10,
+            window=5, analysis_start="2013-01-01"
+        )
+        self.assertEqual(result["event_count"], 1)
+        self.assertEqual(result["events"][0]["status"], "open_at_data_end")
+        self.assertNotIn("end_date", result["events"][0])
+
 if __name__ == "__main__":
     unittest.main()
