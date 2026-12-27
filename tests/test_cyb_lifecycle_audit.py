@@ -102,5 +102,40 @@ class FullCycleLifecycleAuditTests(unittest.TestCase):
         self.assertEqual(audit["retrospective_phase_attribution"]["open_bear_phase_count"], 1)
 
 
+
+    def test_cycle_identity_deduplicates_same_direction_confirmations(self):
+        from cyb_lifecycle_audit import _cycle_identity_audit
+        episodes = [
+            {"state":"bull_confirmed","start_date":"2013-03-22","end_date":"2013-11-29","duration_weeks":37,"lifecycle_stage":"major_bull_trend","price_change_pct":55},
+            {"state":"bear_watch","start_date":"2013-12-06","end_date":"2013-12-20","duration_weeks":3,"lifecycle_stage":"top_stalling_or_bear_transition_watch","price_change_pct":4},
+            {"state":"neutral","start_date":"2013-12-27","end_date":"2014-01-03","duration_weeks":2,"lifecycle_stage":"unresolved_transition","price_change_pct":4},
+            {"state":"bull_confirmed","start_date":"2014-01-10","end_date":"2014-04-18","duration_weeks":15,"lifecycle_stage":"major_bull_trend","price_change_pct":2},
+            {"state":"bear_confirmed","start_date":"2017-01-13","end_date":"2017-09-29","duration_weeks":38,"lifecycle_stage":"bear_trend_continuation","price_change_pct":-2},
+            {"state":"recovery_watch","start_date":"2017-10-13","end_date":"2017-11-17","duration_weeks":6,"lifecycle_stage":"bottom_recovery_watch","price_change_pct":-5},
+            {"state":"bull_confirmed","start_date":"2019-09-30","end_date":"2021-03-12","duration_weeks":75,"lifecycle_stage":"major_bull_trend","price_change_pct":69},
+        ]
+        result = _cycle_identity_audit(episodes)
+        self.assertEqual(result["cycle_count"], 3)
+        self.assertEqual([x["direction"] for x in result["cycles"]], ["bull","bear","bull"])
+        self.assertEqual(result["episodes"][0]["cycle_id"], "C01")
+        self.assertEqual(result["episodes"][1]["event_role"], "bear_risk_watch_within_bull_cycle")
+        self.assertEqual(result["episodes"][3]["cycle_id"], "C01")
+        self.assertEqual(result["episodes"][5]["event_role"], "bear_market_recovery_attempt")
+        self.assertEqual(result["episodes"][6]["cycle_id"], "C03")
+        self.assertFalse(result["retrospective_labels_used_for_cycle_identity"])
+
+    def test_cycle_identity_keeps_preconfirmation_observations_outside_cycles(self):
+        from cyb_lifecycle_audit import _cycle_identity_audit
+        episodes = [
+            {"state":"neutral","start_date":"2013-01-04","end_date":"2013-01-25","duration_weeks":4},
+            {"state":"bull_confirmed","start_date":"2013-03-22","end_date":"2013-11-29","duration_weeks":37},
+        ]
+        result = _cycle_identity_audit(episodes)
+        self.assertIsNone(result["episodes"][0]["cycle_id"])
+        self.assertEqual(result["episodes"][0]["event_role"], "pre_confirmation_observation")
+        self.assertEqual(result["episodes"][1]["cycle_id"], "C01")
+        self.assertEqual(result["current_cycle"]["status"], "open_at_data_end")
+
+
 if __name__ == "__main__":
     unittest.main()
