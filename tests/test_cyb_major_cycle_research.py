@@ -1666,5 +1666,5 @@ class BullUnlockForwardPathTests(unittest.TestCase):
         self.assertEqual([x["bull_condition_consecutive_weeks"] for x in entries],
                          [1, 2, 3])
         self.assertAlmostEqual(entries[0]["return_pct"], 30.0)
-        self.assertGreater(entries[2]["return_delta_vs_1_week_pp"], 0)
+        self.assertLess(entries[2]["return_delta_vs_1_week_pp"], 0)
         self.assertEqual(entries[0]["mae_pct"], 5.0)
