@@ -3440,7 +3440,8 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
     bottom_candidate_lifecycle = bottom_candidate_lifecycle_audit(
         monthly_fan_three_path.get("monthly_path_states", []),
         monthly_fan_three_path.get("weekly_signal_path_audit", []),
-        dedup_days=91, expiry_months=(3, 6, 9, 12, 18))
+        dedup_days=91, expiry_months=(3, 6, 9, 12, 18),
+        as_of_date=rows[-1][0].isoformat())
     bottom_candidate_exit_classification = bottom_candidate_exit_classification_audit(
         monthly_fan_three_path.get("monthly_path_states", []), horizons=(3, 6, 12))
     bottom_candidate_exit_robustness = bottom_candidate_exit_robustness_audit(
