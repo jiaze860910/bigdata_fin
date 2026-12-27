@@ -150382,8 +150382,9 @@
     ]
   },
   "bottom_candidate_lifecycle_audit": {
-    "version": "1.4.3",
+    "version": "1.4.4",
     "research_only": true,
+    "as_of_date": "2026-12-25",
     "dedup_days": 91,
     "expiry_months": [
       3,
@@ -153003,7 +153004,14 @@
         "next_month_status": "watch",
         "ended_by_state_machine": true,
         "first_deterioration_2m_date": "2017-06-30",
-        "first_deterioration_3m_date": "2017-07-31"
+        "first_deterioration_3m_date": "2017-07-31",
+        "episode_sequence": 1,
+        "previous_candidate_start_date": null,
+        "gap_months_from_previous_active": null,
+        "watch_window_start_date": null,
+        "watch_window_age_months": null,
+        "restart_type": "first_candidate",
+        "termination_reason": "candidate_condition_lost_watch_remains"
       },
       {
         "path": "v_shape_recovery",
@@ -153014,7 +153022,14 @@
         "next_month_status": "inactive",
         "ended_by_state_machine": true,
         "first_deterioration_2m_date": "2017-06-30",
-        "first_deterioration_3m_date": "2017-07-31"
+        "first_deterioration_3m_date": "2017-07-31",
+        "episode_sequence": 2,
+        "previous_candidate_start_date": "2010-10-29",
+        "gap_months_from_previous_active": 3,
+        "watch_window_start_date": null,
+        "watch_window_age_months": null,
+        "restart_type": "new_candidate_after_prior_episode",
+        "termination_reason": "candidate_and_watch_inactive"
       },
       {
         "path": "slow_base_formation",
@@ -153025,7 +153040,14 @@
         "next_month_status": "inactive",
         "ended_by_state_machine": true,
         "first_deterioration_2m_date": "2017-06-30",
-        "first_deterioration_3m_date": "2017-07-31"
+        "first_deterioration_3m_date": "2017-07-31",
+        "episode_sequence": 1,
+        "previous_candidate_start_date": null,
+        "gap_months_from_previous_active": null,
+        "watch_window_start_date": "2013-01-31",
+        "watch_window_age_months": 2,
+        "restart_type": "first_candidate",
+        "termination_reason": "candidate_and_watch_inactive"
       },
       {
         "path": "v_shape_recovery",
@@ -153036,7 +153058,14 @@
         "next_month_status": "watch",
         "ended_by_state_machine": true,
         "first_deterioration_2m_date": "2017-06-30",
-        "first_deterioration_3m_date": "2017-07-31"
+        "first_deterioration_3m_date": "2017-07-31",
+        "episode_sequence": 3,
+        "previous_candidate_start_date": "2011-02-28",
+        "gap_months_from_previous_active": 24,
+        "watch_window_start_date": null,
+        "watch_window_age_months": null,
+        "restart_type": "new_candidate_after_prior_episode",
+        "termination_reason": "candidate_condition_lost_watch_remains"
       },
       {
         "path": "v_shape_recovery",
@@ -153047,7 +153076,14 @@
         "next_month_status": "watch",
         "ended_by_state_machine": true,
         "first_deterioration_2m_date": "2017-06-30",
-        "first_deterioration_3m_date": "2017-07-31"
+        "first_deterioration_3m_date": "2017-07-31",
+        "episode_sequence": 4,
+        "previous_candidate_start_date": "2013-02-28",
+        "gap_months_from_previous_active": 13,
+        "watch_window_start_date": null,
+        "watch_window_age_months": null,
+        "restart_type": "new_candidate_after_prior_episode",
+        "termination_reason": "candidate_condition_lost_watch_remains"
       },
       {
         "path": "slow_base_formation",
@@ -153058,7 +153094,14 @@
         "next_month_status": "inactive",
         "ended_by_state_machine": true,
         "first_deterioration_2m_date": "2022-05-31",
-        "first_deterioration_3m_date": "2022-11-30"
+        "first_deterioration_3m_date": "2022-11-30",
+        "episode_sequence": 2,
+        "previous_candidate_start_date": "2013-02-28",
+        "gap_months_from_previous_active": 72,
+        "watch_window_start_date": "2019-02-28",
+        "watch_window_age_months": 3,
+        "restart_type": "new_watch_window_restart",
+        "termination_reason": "candidate_and_watch_inactive"
       },
       {
         "path": "v_shape_recovery",
@@ -153069,7 +153112,14 @@
         "next_month_status": "watch",
         "ended_by_state_machine": true,
         "first_deterioration_2m_date": "2022-05-31",
-        "first_deterioration_3m_date": "2022-11-30"
+        "first_deterioration_3m_date": "2022-11-30",
+        "episode_sequence": 5,
+        "previous_candidate_start_date": "2014-05-30",
+        "gap_months_from_previous_active": 57,
+        "watch_window_start_date": null,
+        "watch_window_age_months": null,
+        "restart_type": "new_candidate_after_prior_episode",
+        "termination_reason": "candidate_condition_lost_watch_remains"
       },
       {
         "path": "slow_base_formation",
@@ -153080,7 +153130,14 @@
         "next_month_status": "inactive",
         "ended_by_state_machine": true,
         "first_deterioration_2m_date": "2022-05-31",
-        "first_deterioration_3m_date": "2022-11-30"
+        "first_deterioration_3m_date": "2022-11-30",
+        "episode_sequence": 3,
+        "previous_candidate_start_date": "2019-04-30",
+        "gap_months_from_previous_active": 4,
+        "watch_window_start_date": "2019-07-31",
+        "watch_window_age_months": 3,
+        "restart_type": "new_watch_window_restart",
+        "termination_reason": "candidate_and_watch_inactive"
       },
       {
         "path": "v_shape_recovery",
@@ -153091,7 +153148,14 @@
         "next_month_status": "watch",
         "ended_by_state_machine": true,
         "first_deterioration_2m_date": "2022-05-31",
-        "first_deterioration_3m_date": "2022-11-30"
+        "first_deterioration_3m_date": "2022-11-30",
+        "episode_sequence": 6,
+        "previous_candidate_start_date": "2019-04-30",
+        "gap_months_from_previous_active": 5,
+        "watch_window_start_date": null,
+        "watch_window_age_months": null,
+        "restart_type": "new_candidate_after_prior_episode",
+        "termination_reason": "candidate_condition_lost_watch_remains"
       },
       {
         "path": "slow_base_formation",
@@ -153102,7 +153166,14 @@
         "next_month_status": "watch",
         "ended_by_state_machine": true,
         "first_deterioration_2m_date": "2025-06-30",
-        "first_deterioration_3m_date": null
+        "first_deterioration_3m_date": null,
+        "episode_sequence": 4,
+        "previous_candidate_start_date": "2019-09-30",
+        "gap_months_from_previous_active": 58,
+        "watch_window_start_date": "2024-09-30",
+        "watch_window_age_months": 3,
+        "restart_type": "new_watch_window_restart",
+        "termination_reason": "candidate_condition_lost_watch_remains"
       },
       {
         "path": "v_shape_recovery",
@@ -153113,7 +153184,14 @@
         "next_month_status": "inactive",
         "ended_by_state_machine": true,
         "first_deterioration_2m_date": "2025-06-30",
-        "first_deterioration_3m_date": null
+        "first_deterioration_3m_date": null,
+        "episode_sequence": 7,
+        "previous_candidate_start_date": "2019-09-30",
+        "gap_months_from_previous_active": 58,
+        "watch_window_start_date": null,
+        "watch_window_age_months": null,
+        "restart_type": "new_candidate_after_prior_episode",
+        "termination_reason": "candidate_and_watch_inactive"
       },
       {
         "path": "slow_base_formation",
@@ -153124,7 +153202,14 @@
         "next_month_status": "inactive",
         "ended_by_state_machine": true,
         "first_deterioration_2m_date": "2026-11-30",
-        "first_deterioration_3m_date": null
+        "first_deterioration_3m_date": null,
+        "episode_sequence": 5,
+        "previous_candidate_start_date": "2024-11-29",
+        "gap_months_from_previous_active": 3,
+        "watch_window_start_date": "2025-06-30",
+        "watch_window_age_months": 2,
+        "restart_type": "new_watch_window_restart",
+        "termination_reason": "candidate_and_watch_inactive"
       },
       {
         "path": "v_shape_recovery",
@@ -153135,9 +153220,107 @@
         "next_month_status": "watch",
         "ended_by_state_machine": true,
         "first_deterioration_2m_date": "2026-11-30",
-        "first_deterioration_3m_date": null
+        "first_deterioration_3m_date": null,
+        "episode_sequence": 8,
+        "previous_candidate_start_date": "2024-11-29",
+        "gap_months_from_previous_active": 4,
+        "watch_window_start_date": null,
+        "watch_window_age_months": null,
+        "restart_type": "new_candidate_after_prior_episode",
+        "termination_reason": "candidate_condition_lost_watch_remains"
       }
     ],
+    "candidate_restart_summary": {
+      "v_shape_recovery": {
+        "candidate_episode_count": 8,
+        "restart_count": 7,
+        "same_watch_window_reactivations": 0,
+        "new_watch_window_restarts": 0
+      },
+      "slow_base_formation": {
+        "candidate_episode_count": 5,
+        "restart_count": 4,
+        "same_watch_window_reactivations": 0,
+        "new_watch_window_restarts": 4
+      }
+    },
+    "current_snapshot": {
+      "signal_date": "2026-12-25",
+      "monthly_context_date": "2026-11-30",
+      "paths": {},
+      "latest_episodes": {
+        "v_shape_recovery": {
+          "candidate_start_date": "2025-07-31",
+          "age_months": 16,
+          "current_status": "inactive",
+          "state_active": false,
+          "last_active_month": "2025-07-31",
+          "state_end_status": "watch",
+          "deterioration_2m_date": "2026-11-30",
+          "deterioration_3m_date": null
+        },
+        "slow_base_formation": {
+          "candidate_start_date": "2025-07-31",
+          "age_months": 16,
+          "current_status": "watch",
+          "state_active": false,
+          "last_active_month": "2025-07-31",
+          "state_end_status": "inactive",
+          "deterioration_2m_date": "2026-11-30",
+          "deterioration_3m_date": null
+        }
+      },
+      "expiry": {
+        "3": {
+          "active_path_count": 0,
+          "age_valid_paths": [],
+          "state_active_paths": [],
+          "pass_with_2m_invalidation": [],
+          "pass_with_3m_invalidation": [],
+          "pass_2m": false,
+          "pass_3m": false
+        },
+        "6": {
+          "active_path_count": 0,
+          "age_valid_paths": [],
+          "state_active_paths": [],
+          "pass_with_2m_invalidation": [],
+          "pass_with_3m_invalidation": [],
+          "pass_2m": false,
+          "pass_3m": false
+        },
+        "9": {
+          "active_path_count": 0,
+          "age_valid_paths": [],
+          "state_active_paths": [],
+          "pass_with_2m_invalidation": [],
+          "pass_with_3m_invalidation": [],
+          "pass_2m": false,
+          "pass_3m": false
+        },
+        "12": {
+          "active_path_count": 0,
+          "age_valid_paths": [],
+          "state_active_paths": [],
+          "pass_with_2m_invalidation": [],
+          "pass_with_3m_invalidation": [],
+          "pass_2m": false,
+          "pass_3m": false
+        },
+        "18": {
+          "active_path_count": 0,
+          "age_valid_paths": [
+            "slow_base_formation",
+            "v_shape_recovery"
+          ],
+          "state_active_paths": [],
+          "pass_with_2m_invalidation": [],
+          "pass_with_3m_invalidation": [],
+          "pass_2m": false,
+          "pass_3m": false
+        }
+      }
+    },
     "diagnostic_cases": {
       "2019-09-30": {
         "event_start_date": "2019-09-30",
@@ -154176,7 +154359,7 @@
         }
       }
     },
-    "method": "候选生命周期先追踪每条路径最近一次candidate/confirmed启动日期；只使用信号日前最近一个已完成自然月。有效条件要求该候选仍处于candidate/confirmed、年龄未超过3/6/9/12/18个月，并且没有连续2/3个完整月同时出现EMA负斜率数≥5、EMA20三月斜率<0、价格低于EMA50。另行记录路径状态机何时转为watch/inactive，以区分自然过期/阶段推进与结构性恶化。每个91天事件簇分别展示最早预警和最后信号时点。事后标签不参与信号生成。",
+    "method": "候选生命周期追踪每条路径的candidate/confirmed启动日期；只使用信号日前最近一个已完成自然月。有效条件要求候选仍处于candidate/confirmed、年龄未超过3/6/9/12/18个月，并且没有连续2/3个完整月同时出现EMA负斜率数≥5、EMA20三月斜率<0、价格低于EMA50。另行记录候选条件中断、慢底12个月观察窗口内再激活、观察窗口重启及最新完整月状态。每个91天事件簇展示最早预警和最后信号时点。事后标签不参与信号生成。",
     "limitations": [
       "有效期窗口和结构恶化组合均为敏感性实验，不是冻结门槛。",
       "候选状态机转为watch可能代表阶段推进或条件消失，不等同于熊市确认。",
