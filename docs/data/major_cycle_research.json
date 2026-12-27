@@ -115541,6 +115541,1331 @@
       "本模块不修改Strategy A、正式六阶段、仓位阈值或Cron。"
     ]
   },
+  "direction_lock_start_date_sensitivity": {
+    "version": "1.0.0",
+    "as_of_date": "2026-12-25",
+    "full_history_latest_direction": "bear",
+    "full_history_transition_dates": [
+      "2013-03-22",
+      "2016-03-04",
+      "2019-09-30",
+      "2022-03-11",
+      "2024-12-20",
+      "2026-10-23"
+    ],
+    "full_history_transition_count": 6,
+    "warmup_weeks": 40,
+    "start_date_scenarios": [
+      {
+        "requested_start_date": "2013-01-01",
+        "actual_start_date": "2013-01-04",
+        "baseline_direction_at_start": null,
+        "reset_at_start": {
+          "latest_direction": "bear",
+          "transition_count_after_start": 6,
+          "transitions": [
+            {
+              "date": "2013-03-22",
+              "from": null,
+              "to": "bull",
+              "close": 882.001
+            },
+            {
+              "date": "2016-03-04",
+              "from": "bull",
+              "to": "bear",
+              "close": 1907.041
+            },
+            {
+              "date": "2019-09-30",
+              "from": "bear",
+              "to": "bull",
+              "close": 1627.545
+            },
+            {
+              "date": "2022-03-11",
+              "from": "bull",
+              "to": "bear",
+              "close": 2665.462
+            },
+            {
+              "date": "2024-12-20",
+              "from": "bear",
+              "to": "bull",
+              "close": 2209.662
+            },
+            {
+              "date": "2026-10-23",
+              "from": "bull",
+              "to": "bear",
+              "close": 2684.1
+            }
+          ],
+          "initialization_only_first_transition": true
+        },
+        "warmup_40_weeks": {
+          "warmup_start_date": "2012-03-23",
+          "warmup_initial_direction_at_start": null,
+          "latest_direction": "bear",
+          "transition_count_after_start": 6,
+          "transitions": [
+            {
+              "date": "2013-03-22",
+              "from": null,
+              "to": "bull",
+              "close": 882.001
+            },
+            {
+              "date": "2016-03-04",
+              "from": "bull",
+              "to": "bear",
+              "close": 1907.041
+            },
+            {
+              "date": "2019-09-30",
+              "from": "bear",
+              "to": "bull",
+              "close": 1627.545
+            },
+            {
+              "date": "2022-03-11",
+              "from": "bull",
+              "to": "bear",
+              "close": 2665.462
+            },
+            {
+              "date": "2024-12-20",
+              "from": "bear",
+              "to": "bull",
+              "close": 2209.662
+            },
+            {
+              "date": "2026-10-23",
+              "from": "bull",
+              "to": "bear",
+              "close": 2684.1
+            }
+          ]
+        },
+        "baseline_future_transitions": [
+          {
+            "date": "2013-03-22",
+            "from": null,
+            "to": "bull",
+            "close": 882.001
+          },
+          {
+            "date": "2016-03-04",
+            "from": "bull",
+            "to": "bear",
+            "close": 1907.041
+          },
+          {
+            "date": "2019-09-30",
+            "from": "bear",
+            "to": "bull",
+            "close": 1627.545
+          },
+          {
+            "date": "2022-03-11",
+            "from": "bull",
+            "to": "bear",
+            "close": 2665.462
+          },
+          {
+            "date": "2024-12-20",
+            "from": "bear",
+            "to": "bull",
+            "close": 2209.662
+          },
+          {
+            "date": "2026-10-23",
+            "from": "bull",
+            "to": "bear",
+            "close": 2684.1
+          }
+        ],
+        "reset_matches_baseline_future_dates": true,
+        "warmup_matches_baseline_future_dates": true,
+        "reset_latest_matches_full_history": true,
+        "warmup_latest_matches_full_history": true
+      },
+      {
+        "requested_start_date": "2014-01-01",
+        "actual_start_date": "2014-01-03",
+        "baseline_direction_at_start": "bull",
+        "reset_at_start": {
+          "latest_direction": "bear",
+          "transition_count_after_start": 6,
+          "transitions": [
+            {
+              "date": "2014-01-10",
+              "from": null,
+              "to": "bull",
+              "close": 1353.302
+            },
+            {
+              "date": "2016-03-04",
+              "from": "bull",
+              "to": "bear",
+              "close": 1907.041
+            },
+            {
+              "date": "2019-09-30",
+              "from": "bear",
+              "to": "bull",
+              "close": 1627.545
+            },
+            {
+              "date": "2022-03-11",
+              "from": "bull",
+              "to": "bear",
+              "close": 2665.462
+            },
+            {
+              "date": "2024-12-20",
+              "from": "bear",
+              "to": "bull",
+              "close": 2209.662
+            },
+            {
+              "date": "2026-10-23",
+              "from": "bull",
+              "to": "bear",
+              "close": 2684.1
+            }
+          ],
+          "initialization_only_first_transition": true
+        },
+        "warmup_40_weeks": {
+          "warmup_start_date": "2013-03-29",
+          "warmup_initial_direction_at_start": "bull",
+          "latest_direction": "bear",
+          "transition_count_after_start": 5,
+          "transitions": [
+            {
+              "date": "2016-03-04",
+              "from": "bull",
+              "to": "bear",
+              "close": 1907.041
+            },
+            {
+              "date": "2019-09-30",
+              "from": "bear",
+              "to": "bull",
+              "close": 1627.545
+            },
+            {
+              "date": "2022-03-11",
+              "from": "bull",
+              "to": "bear",
+              "close": 2665.462
+            },
+            {
+              "date": "2024-12-20",
+              "from": "bear",
+              "to": "bull",
+              "close": 2209.662
+            },
+            {
+              "date": "2026-10-23",
+              "from": "bull",
+              "to": "bear",
+              "close": 2684.1
+            }
+          ]
+        },
+        "baseline_future_transitions": [
+          {
+            "date": "2016-03-04",
+            "from": "bull",
+            "to": "bear",
+            "close": 1907.041
+          },
+          {
+            "date": "2019-09-30",
+            "from": "bear",
+            "to": "bull",
+            "close": 1627.545
+          },
+          {
+            "date": "2022-03-11",
+            "from": "bull",
+            "to": "bear",
+            "close": 2665.462
+          },
+          {
+            "date": "2024-12-20",
+            "from": "bear",
+            "to": "bull",
+            "close": 2209.662
+          },
+          {
+            "date": "2026-10-23",
+            "from": "bull",
+            "to": "bear",
+            "close": 2684.1
+          }
+        ],
+        "reset_matches_baseline_future_dates": false,
+        "warmup_matches_baseline_future_dates": true,
+        "reset_latest_matches_full_history": true,
+        "warmup_latest_matches_full_history": true
+      },
+      {
+        "requested_start_date": "2015-06-12",
+        "actual_start_date": "2015-06-12",
+        "baseline_direction_at_start": "bull",
+        "reset_at_start": {
+          "latest_direction": "bear",
+          "transition_count_after_start": 6,
+          "transitions": [
+            {
+              "date": "2015-06-12",
+              "from": null,
+              "to": "bull",
+              "close": 3899.705
+            },
+            {
+              "date": "2016-03-04",
+              "from": "bull",
+              "to": "bear",
+              "close": 1907.041
+            },
+            {
+              "date": "2019-09-30",
+              "from": "bear",
+              "to": "bull",
+              "close": 1627.545
+            },
+            {
+              "date": "2022-03-11",
+              "from": "bull",
+              "to": "bear",
+              "close": 2665.462
+            },
+            {
+              "date": "2024-12-20",
+              "from": "bear",
+              "to": "bull",
+              "close": 2209.662
+            },
+            {
+              "date": "2026-10-23",
+              "from": "bull",
+              "to": "bear",
+              "close": 2684.1
+            }
+          ],
+          "initialization_only_first_transition": true
+        },
+        "warmup_40_weeks": {
+          "warmup_start_date": "2014-09-05",
+          "warmup_initial_direction_at_start": "bull",
+          "latest_direction": "bear",
+          "transition_count_after_start": 5,
+          "transitions": [
+            {
+              "date": "2016-03-04",
+              "from": "bull",
+              "to": "bear",
+              "close": 1907.041
+            },
+            {
+              "date": "2019-09-30",
+              "from": "bear",
+              "to": "bull",
+              "close": 1627.545
+            },
+            {
+              "date": "2022-03-11",
+              "from": "bull",
+              "to": "bear",
+              "close": 2665.462
+            },
+            {
+              "date": "2024-12-20",
+              "from": "bear",
+              "to": "bull",
+              "close": 2209.662
+            },
+            {
+              "date": "2026-10-23",
+              "from": "bull",
+              "to": "bear",
+              "close": 2684.1
+            }
+          ]
+        },
+        "baseline_future_transitions": [
+          {
+            "date": "2016-03-04",
+            "from": "bull",
+            "to": "bear",
+            "close": 1907.041
+          },
+          {
+            "date": "2019-09-30",
+            "from": "bear",
+            "to": "bull",
+            "close": 1627.545
+          },
+          {
+            "date": "2022-03-11",
+            "from": "bull",
+            "to": "bear",
+            "close": 2665.462
+          },
+          {
+            "date": "2024-12-20",
+            "from": "bear",
+            "to": "bull",
+            "close": 2209.662
+          },
+          {
+            "date": "2026-10-23",
+            "from": "bull",
+            "to": "bear",
+            "close": 2684.1
+          }
+        ],
+        "reset_matches_baseline_future_dates": false,
+        "warmup_matches_baseline_future_dates": true,
+        "reset_latest_matches_full_history": true,
+        "warmup_latest_matches_full_history": true
+      },
+      {
+        "requested_start_date": "2016-01-01",
+        "actual_start_date": "2016-01-08",
+        "baseline_direction_at_start": "bull",
+        "reset_at_start": {
+          "latest_direction": "bear",
+          "transition_count_after_start": 5,
+          "transitions": [
+            {
+              "date": "2016-03-04",
+              "from": null,
+              "to": "bear",
+              "close": 1907.041
+            },
+            {
+              "date": "2019-09-30",
+              "from": "bear",
+              "to": "bull",
+              "close": 1627.545
+            },
+            {
+              "date": "2022-03-11",
+              "from": "bull",
+              "to": "bear",
+              "close": 2665.462
+            },
+            {
+              "date": "2024-12-20",
+              "from": "bear",
+              "to": "bull",
+              "close": 2209.662
+            },
+            {
+              "date": "2026-10-23",
+              "from": "bull",
+              "to": "bear",
+              "close": 2684.1
+            }
+          ],
+          "initialization_only_first_transition": true
+        },
+        "warmup_40_weeks": {
+          "warmup_start_date": "2015-04-03",
+          "warmup_initial_direction_at_start": "bull",
+          "latest_direction": "bear",
+          "transition_count_after_start": 5,
+          "transitions": [
+            {
+              "date": "2016-03-04",
+              "from": "bull",
+              "to": "bear",
+              "close": 1907.041
+            },
+            {
+              "date": "2019-09-30",
+              "from": "bear",
+              "to": "bull",
+              "close": 1627.545
+            },
+            {
+              "date": "2022-03-11",
+              "from": "bull",
+              "to": "bear",
+              "close": 2665.462
+            },
+            {
+              "date": "2024-12-20",
+              "from": "bear",
+              "to": "bull",
+              "close": 2209.662
+            },
+            {
+              "date": "2026-10-23",
+              "from": "bull",
+              "to": "bear",
+              "close": 2684.1
+            }
+          ]
+        },
+        "baseline_future_transitions": [
+          {
+            "date": "2016-03-04",
+            "from": "bull",
+            "to": "bear",
+            "close": 1907.041
+          },
+          {
+            "date": "2019-09-30",
+            "from": "bear",
+            "to": "bull",
+            "close": 1627.545
+          },
+          {
+            "date": "2022-03-11",
+            "from": "bull",
+            "to": "bear",
+            "close": 2665.462
+          },
+          {
+            "date": "2024-12-20",
+            "from": "bear",
+            "to": "bull",
+            "close": 2209.662
+          },
+          {
+            "date": "2026-10-23",
+            "from": "bull",
+            "to": "bear",
+            "close": 2684.1
+          }
+        ],
+        "reset_matches_baseline_future_dates": true,
+        "warmup_matches_baseline_future_dates": true,
+        "reset_latest_matches_full_history": true,
+        "warmup_latest_matches_full_history": true
+      },
+      {
+        "requested_start_date": "2018-01-01",
+        "actual_start_date": "2018-01-05",
+        "baseline_direction_at_start": "bear",
+        "reset_at_start": {
+          "latest_direction": "bear",
+          "transition_count_after_start": 5,
+          "transitions": [
+            {
+              "date": "2018-06-15",
+              "from": null,
+              "to": "bear",
+              "close": 1641.663
+            },
+            {
+              "date": "2019-09-30",
+              "from": "bear",
+              "to": "bull",
+              "close": 1627.545
+            },
+            {
+              "date": "2022-03-11",
+              "from": "bull",
+              "to": "bear",
+              "close": 2665.462
+            },
+            {
+              "date": "2024-12-20",
+              "from": "bear",
+              "to": "bull",
+              "close": 2209.662
+            },
+            {
+              "date": "2026-10-23",
+              "from": "bull",
+              "to": "bear",
+              "close": 2684.1
+            }
+          ],
+          "initialization_only_first_transition": true
+        },
+        "warmup_40_weeks": {
+          "warmup_start_date": "2017-03-24",
+          "warmup_initial_direction_at_start": "bear",
+          "latest_direction": "bear",
+          "transition_count_after_start": 4,
+          "transitions": [
+            {
+              "date": "2019-09-30",
+              "from": "bear",
+              "to": "bull",
+              "close": 1627.545
+            },
+            {
+              "date": "2022-03-11",
+              "from": "bull",
+              "to": "bear",
+              "close": 2665.462
+            },
+            {
+              "date": "2024-12-20",
+              "from": "bear",
+              "to": "bull",
+              "close": 2209.662
+            },
+            {
+              "date": "2026-10-23",
+              "from": "bull",
+              "to": "bear",
+              "close": 2684.1
+            }
+          ]
+        },
+        "baseline_future_transitions": [
+          {
+            "date": "2019-09-30",
+            "from": "bear",
+            "to": "bull",
+            "close": 1627.545
+          },
+          {
+            "date": "2022-03-11",
+            "from": "bull",
+            "to": "bear",
+            "close": 2665.462
+          },
+          {
+            "date": "2024-12-20",
+            "from": "bear",
+            "to": "bull",
+            "close": 2209.662
+          },
+          {
+            "date": "2026-10-23",
+            "from": "bull",
+            "to": "bear",
+            "close": 2684.1
+          }
+        ],
+        "reset_matches_baseline_future_dates": false,
+        "warmup_matches_baseline_future_dates": true,
+        "reset_latest_matches_full_history": true,
+        "warmup_latest_matches_full_history": true
+      },
+      {
+        "requested_start_date": "2019-01-01",
+        "actual_start_date": "2019-01-04",
+        "baseline_direction_at_start": "bear",
+        "reset_at_start": {
+          "latest_direction": "bear",
+          "transition_count_after_start": 5,
+          "transitions": [
+            {
+              "date": "2019-01-04",
+              "from": null,
+              "to": "bear",
+              "close": 1245.157
+            },
+            {
+              "date": "2019-09-30",
+              "from": "bear",
+              "to": "bull",
+              "close": 1627.545
+            },
+            {
+              "date": "2022-03-11",
+              "from": "bull",
+              "to": "bear",
+              "close": 2665.462
+            },
+            {
+              "date": "2024-12-20",
+              "from": "bear",
+              "to": "bull",
+              "close": 2209.662
+            },
+            {
+              "date": "2026-10-23",
+              "from": "bull",
+              "to": "bear",
+              "close": 2684.1
+            }
+          ],
+          "initialization_only_first_transition": true
+        },
+        "warmup_40_weeks": {
+          "warmup_start_date": "2018-03-23",
+          "warmup_initial_direction_at_start": "bear",
+          "latest_direction": "bear",
+          "transition_count_after_start": 4,
+          "transitions": [
+            {
+              "date": "2019-09-30",
+              "from": "bear",
+              "to": "bull",
+              "close": 1627.545
+            },
+            {
+              "date": "2022-03-11",
+              "from": "bull",
+              "to": "bear",
+              "close": 2665.462
+            },
+            {
+              "date": "2024-12-20",
+              "from": "bear",
+              "to": "bull",
+              "close": 2209.662
+            },
+            {
+              "date": "2026-10-23",
+              "from": "bull",
+              "to": "bear",
+              "close": 2684.1
+            }
+          ]
+        },
+        "baseline_future_transitions": [
+          {
+            "date": "2019-09-30",
+            "from": "bear",
+            "to": "bull",
+            "close": 1627.545
+          },
+          {
+            "date": "2022-03-11",
+            "from": "bull",
+            "to": "bear",
+            "close": 2665.462
+          },
+          {
+            "date": "2024-12-20",
+            "from": "bear",
+            "to": "bull",
+            "close": 2209.662
+          },
+          {
+            "date": "2026-10-23",
+            "from": "bull",
+            "to": "bear",
+            "close": 2684.1
+          }
+        ],
+        "reset_matches_baseline_future_dates": false,
+        "warmup_matches_baseline_future_dates": true,
+        "reset_latest_matches_full_history": true,
+        "warmup_latest_matches_full_history": true
+      },
+      {
+        "requested_start_date": "2020-01-01",
+        "actual_start_date": "2020-01-03",
+        "baseline_direction_at_start": "bull",
+        "reset_at_start": {
+          "latest_direction": "bear",
+          "transition_count_after_start": 4,
+          "transitions": [
+            {
+              "date": "2020-01-03",
+              "from": null,
+              "to": "bull",
+              "close": 1836.012
+            },
+            {
+              "date": "2022-03-11",
+              "from": "bull",
+              "to": "bear",
+              "close": 2665.462
+            },
+            {
+              "date": "2024-12-20",
+              "from": "bear",
+              "to": "bull",
+              "close": 2209.662
+            },
+            {
+              "date": "2026-10-23",
+              "from": "bull",
+              "to": "bear",
+              "close": 2684.1
+            }
+          ],
+          "initialization_only_first_transition": true
+        },
+        "warmup_40_weeks": {
+          "warmup_start_date": "2019-03-29",
+          "warmup_initial_direction_at_start": "bull",
+          "latest_direction": "bear",
+          "transition_count_after_start": 3,
+          "transitions": [
+            {
+              "date": "2022-03-11",
+              "from": "bull",
+              "to": "bear",
+              "close": 2665.462
+            },
+            {
+              "date": "2024-12-20",
+              "from": "bear",
+              "to": "bull",
+              "close": 2209.662
+            },
+            {
+              "date": "2026-10-23",
+              "from": "bull",
+              "to": "bear",
+              "close": 2684.1
+            }
+          ]
+        },
+        "baseline_future_transitions": [
+          {
+            "date": "2022-03-11",
+            "from": "bull",
+            "to": "bear",
+            "close": 2665.462
+          },
+          {
+            "date": "2024-12-20",
+            "from": "bear",
+            "to": "bull",
+            "close": 2209.662
+          },
+          {
+            "date": "2026-10-23",
+            "from": "bull",
+            "to": "bear",
+            "close": 2684.1
+          }
+        ],
+        "reset_matches_baseline_future_dates": false,
+        "warmup_matches_baseline_future_dates": true,
+        "reset_latest_matches_full_history": true,
+        "warmup_latest_matches_full_history": true
+      },
+      {
+        "requested_start_date": "2021-08-06",
+        "actual_start_date": "2021-08-06",
+        "baseline_direction_at_start": "bull",
+        "reset_at_start": {
+          "latest_direction": "bear",
+          "transition_count_after_start": 4,
+          "transitions": [
+            {
+              "date": "2021-08-06",
+              "from": null,
+              "to": "bull",
+              "close": 3490.902
+            },
+            {
+              "date": "2022-03-11",
+              "from": "bull",
+              "to": "bear",
+              "close": 2665.462
+            },
+            {
+              "date": "2024-12-20",
+              "from": "bear",
+              "to": "bull",
+              "close": 2209.662
+            },
+            {
+              "date": "2026-10-23",
+              "from": "bull",
+              "to": "bear",
+              "close": 2684.1
+            }
+          ],
+          "initialization_only_first_transition": true
+        },
+        "warmup_40_weeks": {
+          "warmup_start_date": "2020-10-30",
+          "warmup_initial_direction_at_start": "bull",
+          "latest_direction": "bear",
+          "transition_count_after_start": 3,
+          "transitions": [
+            {
+              "date": "2022-03-11",
+              "from": "bull",
+              "to": "bear",
+              "close": 2665.462
+            },
+            {
+              "date": "2024-12-20",
+              "from": "bear",
+              "to": "bull",
+              "close": 2209.662
+            },
+            {
+              "date": "2026-10-23",
+              "from": "bull",
+              "to": "bear",
+              "close": 2684.1
+            }
+          ]
+        },
+        "baseline_future_transitions": [
+          {
+            "date": "2022-03-11",
+            "from": "bull",
+            "to": "bear",
+            "close": 2665.462
+          },
+          {
+            "date": "2024-12-20",
+            "from": "bear",
+            "to": "bull",
+            "close": 2209.662
+          },
+          {
+            "date": "2026-10-23",
+            "from": "bull",
+            "to": "bear",
+            "close": 2684.1
+          }
+        ],
+        "reset_matches_baseline_future_dates": false,
+        "warmup_matches_baseline_future_dates": true,
+        "reset_latest_matches_full_history": true,
+        "warmup_latest_matches_full_history": true
+      },
+      {
+        "requested_start_date": "2022-01-01",
+        "actual_start_date": "2022-01-07",
+        "baseline_direction_at_start": "bull",
+        "reset_at_start": {
+          "latest_direction": "bear",
+          "transition_count_after_start": 3,
+          "transitions": [
+            {
+              "date": "2022-03-11",
+              "from": null,
+              "to": "bear",
+              "close": 2665.462
+            },
+            {
+              "date": "2024-12-20",
+              "from": "bear",
+              "to": "bull",
+              "close": 2209.662
+            },
+            {
+              "date": "2026-10-23",
+              "from": "bull",
+              "to": "bear",
+              "close": 2684.1
+            }
+          ],
+          "initialization_only_first_transition": true
+        },
+        "warmup_40_weeks": {
+          "warmup_start_date": "2021-04-02",
+          "warmup_initial_direction_at_start": "bull",
+          "latest_direction": "bear",
+          "transition_count_after_start": 3,
+          "transitions": [
+            {
+              "date": "2022-03-11",
+              "from": "bull",
+              "to": "bear",
+              "close": 2665.462
+            },
+            {
+              "date": "2024-12-20",
+              "from": "bear",
+              "to": "bull",
+              "close": 2209.662
+            },
+            {
+              "date": "2026-10-23",
+              "from": "bull",
+              "to": "bear",
+              "close": 2684.1
+            }
+          ]
+        },
+        "baseline_future_transitions": [
+          {
+            "date": "2022-03-11",
+            "from": "bull",
+            "to": "bear",
+            "close": 2665.462
+          },
+          {
+            "date": "2024-12-20",
+            "from": "bear",
+            "to": "bull",
+            "close": 2209.662
+          },
+          {
+            "date": "2026-10-23",
+            "from": "bull",
+            "to": "bear",
+            "close": 2684.1
+          }
+        ],
+        "reset_matches_baseline_future_dates": true,
+        "warmup_matches_baseline_future_dates": true,
+        "reset_latest_matches_full_history": true,
+        "warmup_latest_matches_full_history": true
+      },
+      {
+        "requested_start_date": "2023-01-01",
+        "actual_start_date": "2023-01-06",
+        "baseline_direction_at_start": "bear",
+        "reset_at_start": {
+          "latest_direction": "bear",
+          "transition_count_after_start": 3,
+          "transitions": [
+            {
+              "date": "2023-05-05",
+              "from": null,
+              "to": "bear",
+              "close": 2267.632
+            },
+            {
+              "date": "2024-12-20",
+              "from": "bear",
+              "to": "bull",
+              "close": 2209.662
+            },
+            {
+              "date": "2026-10-23",
+              "from": "bull",
+              "to": "bear",
+              "close": 2684.1
+            }
+          ],
+          "initialization_only_first_transition": true
+        },
+        "warmup_40_weeks": {
+          "warmup_start_date": "2022-03-25",
+          "warmup_initial_direction_at_start": "bear",
+          "latest_direction": "bear",
+          "transition_count_after_start": 2,
+          "transitions": [
+            {
+              "date": "2024-12-20",
+              "from": "bear",
+              "to": "bull",
+              "close": 2209.662
+            },
+            {
+              "date": "2026-10-23",
+              "from": "bull",
+              "to": "bear",
+              "close": 2684.1
+            }
+          ]
+        },
+        "baseline_future_transitions": [
+          {
+            "date": "2024-12-20",
+            "from": "bear",
+            "to": "bull",
+            "close": 2209.662
+          },
+          {
+            "date": "2026-10-23",
+            "from": "bull",
+            "to": "bear",
+            "close": 2684.1
+          }
+        ],
+        "reset_matches_baseline_future_dates": false,
+        "warmup_matches_baseline_future_dates": true,
+        "reset_latest_matches_full_history": true,
+        "warmup_latest_matches_full_history": true
+      },
+      {
+        "requested_start_date": "2024-09-13",
+        "actual_start_date": "2024-09-13",
+        "baseline_direction_at_start": "bear",
+        "reset_at_start": {
+          "latest_direction": "bear",
+          "transition_count_after_start": 3,
+          "transitions": [
+            {
+              "date": "2024-09-13",
+              "from": null,
+              "to": "bear",
+              "close": 1535.168
+            },
+            {
+              "date": "2024-12-20",
+              "from": "bear",
+              "to": "bull",
+              "close": 2209.662
+            },
+            {
+              "date": "2026-10-23",
+              "from": "bull",
+              "to": "bear",
+              "close": 2684.1
+            }
+          ],
+          "initialization_only_first_transition": true
+        },
+        "warmup_40_weeks": {
+          "warmup_start_date": "2023-12-01",
+          "warmup_initial_direction_at_start": "bear",
+          "latest_direction": "bear",
+          "transition_count_after_start": 2,
+          "transitions": [
+            {
+              "date": "2024-12-20",
+              "from": "bear",
+              "to": "bull",
+              "close": 2209.662
+            },
+            {
+              "date": "2026-10-23",
+              "from": "bull",
+              "to": "bear",
+              "close": 2684.1
+            }
+          ]
+        },
+        "baseline_future_transitions": [
+          {
+            "date": "2024-12-20",
+            "from": "bear",
+            "to": "bull",
+            "close": 2209.662
+          },
+          {
+            "date": "2026-10-23",
+            "from": "bull",
+            "to": "bear",
+            "close": 2684.1
+          }
+        ],
+        "reset_matches_baseline_future_dates": false,
+        "warmup_matches_baseline_future_dates": true,
+        "reset_latest_matches_full_history": true,
+        "warmup_latest_matches_full_history": true
+      },
+      {
+        "requested_start_date": "2025-01-01",
+        "actual_start_date": "2025-01-03",
+        "baseline_direction_at_start": "bull",
+        "reset_at_start": {
+          "latest_direction": "bear",
+          "transition_count_after_start": 2,
+          "transitions": [
+            {
+              "date": "2025-02-21",
+              "from": null,
+              "to": "bull",
+              "close": 2281.512
+            },
+            {
+              "date": "2026-10-23",
+              "from": "bull",
+              "to": "bear",
+              "close": 2684.1
+            }
+          ],
+          "initialization_only_first_transition": true
+        },
+        "warmup_40_weeks": {
+          "warmup_start_date": "2024-03-29",
+          "warmup_initial_direction_at_start": "bull",
+          "latest_direction": "bear",
+          "transition_count_after_start": 1,
+          "transitions": [
+            {
+              "date": "2026-10-23",
+              "from": "bull",
+              "to": "bear",
+              "close": 2684.1
+            }
+          ]
+        },
+        "baseline_future_transitions": [
+          {
+            "date": "2026-10-23",
+            "from": "bull",
+            "to": "bear",
+            "close": 2684.1
+          }
+        ],
+        "reset_matches_baseline_future_dates": false,
+        "warmup_matches_baseline_future_dates": true,
+        "reset_latest_matches_full_history": true,
+        "warmup_latest_matches_full_history": true
+      },
+      {
+        "requested_start_date": "2026-01-01",
+        "actual_start_date": "2026-01-09",
+        "baseline_direction_at_start": "bull",
+        "reset_at_start": {
+          "latest_direction": "bear",
+          "transition_count_after_start": 2,
+          "transitions": [
+            {
+              "date": "2026-01-09",
+              "from": null,
+              "to": "bull",
+              "close": 3327.813
+            },
+            {
+              "date": "2026-10-23",
+              "from": "bull",
+              "to": "bear",
+              "close": 2684.1
+            }
+          ],
+          "initialization_only_first_transition": true
+        },
+        "warmup_40_weeks": {
+          "warmup_start_date": "2025-04-03",
+          "warmup_initial_direction_at_start": "bull",
+          "latest_direction": "bear",
+          "transition_count_after_start": 1,
+          "transitions": [
+            {
+              "date": "2026-10-23",
+              "from": "bull",
+              "to": "bear",
+              "close": 2684.1
+            }
+          ]
+        },
+        "baseline_future_transitions": [
+          {
+            "date": "2026-10-23",
+            "from": "bull",
+            "to": "bear",
+            "close": 2684.1
+          }
+        ],
+        "reset_matches_baseline_future_dates": false,
+        "warmup_matches_baseline_future_dates": true,
+        "reset_latest_matches_full_history": true,
+        "warmup_latest_matches_full_history": true
+      },
+      {
+        "requested_start_date": "2026-10-01",
+        "actual_start_date": "2026-10-09",
+        "baseline_direction_at_start": "bull",
+        "reset_at_start": {
+          "latest_direction": "bear",
+          "transition_count_after_start": 1,
+          "transitions": [
+            {
+              "date": "2026-10-23",
+              "from": null,
+              "to": "bear",
+              "close": 2684.1
+            }
+          ],
+          "initialization_only_first_transition": true
+        },
+        "warmup_40_weeks": {
+          "warmup_start_date": "2025-12-26",
+          "warmup_initial_direction_at_start": "bull",
+          "latest_direction": "bear",
+          "transition_count_after_start": 1,
+          "transitions": [
+            {
+              "date": "2026-10-23",
+              "from": "bull",
+              "to": "bear",
+              "close": 2684.1
+            }
+          ]
+        },
+        "baseline_future_transitions": [
+          {
+            "date": "2026-10-23",
+            "from": "bull",
+            "to": "bear",
+            "close": 2684.1
+          }
+        ],
+        "reset_matches_baseline_future_dates": true,
+        "warmup_matches_baseline_future_dates": true,
+        "reset_latest_matches_full_history": true,
+        "warmup_latest_matches_full_history": true
+      },
+      {
+        "requested_start_date": "2026-11-01",
+        "actual_start_date": "2026-11-06",
+        "baseline_direction_at_start": "bear",
+        "reset_at_start": {
+          "latest_direction": "bear",
+          "transition_count_after_start": 1,
+          "transitions": [
+            {
+              "date": "2026-11-20",
+              "from": null,
+              "to": "bear",
+              "close": 2212.13
+            }
+          ],
+          "initialization_only_first_transition": true
+        },
+        "warmup_40_weeks": {
+          "warmup_start_date": "2026-01-23",
+          "warmup_initial_direction_at_start": "bear",
+          "latest_direction": "bear",
+          "transition_count_after_start": 0,
+          "transitions": []
+        },
+        "baseline_future_transitions": [],
+        "reset_matches_baseline_future_dates": false,
+        "warmup_matches_baseline_future_dates": true,
+        "reset_latest_matches_full_history": true,
+        "warmup_latest_matches_full_history": true
+      },
+      {
+        "requested_start_date": "2026-12-01",
+        "actual_start_date": "2026-12-04",
+        "baseline_direction_at_start": "bear",
+        "reset_at_start": {
+          "latest_direction": "bear",
+          "transition_count_after_start": 1,
+          "transitions": [
+            {
+              "date": "2026-12-25",
+              "from": null,
+              "to": "bear",
+              "close": 2189.33
+            }
+          ],
+          "initialization_only_first_transition": true
+        },
+        "warmup_40_weeks": {
+          "warmup_start_date": "2026-02-27",
+          "warmup_initial_direction_at_start": "bear",
+          "latest_direction": "bear",
+          "transition_count_after_start": 0,
+          "transitions": []
+        },
+        "baseline_future_transitions": [],
+        "reset_matches_baseline_future_dates": false,
+        "warmup_matches_baseline_future_dates": true,
+        "reset_latest_matches_full_history": true,
+        "warmup_latest_matches_full_history": true
+      }
+    ],
+    "reset_latest_match_count": 16,
+    "warmup_latest_match_count": 16,
+    "scenario_count": 16,
+    "state_persistence_requirement": "方向锁定是有记忆的状态机。短窗口重放若丢失此前方向状态，可能把首次信号误记为新切换；40周预热只能恢复窗口内出现过的方向确认，不能保证恢复更早建立且长期未被反向确认的状态。正式运行应持久保存方向状态，或从足够完整的历史因果数据重建。",
+    "causal_signal_flags_reused": true,
+    "indicator_rules_changed": false,
+    "retrospective_labels_used_for_signal_generation": false,
+    "research_only": true,
+    "limitations": [
+      "本测试改变状态机回放起点，不重新计算指标；不等同于完全没有历史数据的新市场初始化。",
+      "40周预热用于检验有限历史窗口的状态恢复能力，不是推荐的正式预热长度。",
+      "历史方向状态的持久化/重建策略需与正式系统实现分开审查。",
+      "结果不构成准确率或概率，不修改Strategy A、正式六阶段、仓位阈值或Cron。"
+    ]
+  },
   "bear_single_week_episode_stability_audit": {
     "method": "按连续周聚合 low_break_plus_strict 触发；触发生成仅使用当周及此前周线。历史阶段仅用于事后归因。",
     "episode_count": 33,
