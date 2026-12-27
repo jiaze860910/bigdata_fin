@@ -37,7 +37,7 @@ class BottomCandidateLifecycleAuditTests(unittest.TestCase):
     def test_expiry_and_structural_deterioration_are_separate(self):
         months, signals = self.fixture()
         result = bottom_candidate_lifecycle_audit(months, signals)
-        self.assertEqual(result["version"], "1.4.3")
+        self.assertEqual(result["version"], "1.4.4")
         self.assertEqual(result["event_count"], 3)
         first = result["events"][0]["latest_signal_snapshot"]["expiry"]
         self.assertTrue(first["3"]["pass_2m"])
@@ -55,6 +55,48 @@ class BottomCandidateLifecycleAuditTests(unittest.TestCase):
         third = result["events"][2]["latest_signal_snapshot"]
         self.assertFalse(third["paths"])
         self.assertFalse(third["expiry"]["6"]["pass_2m"])
+
+    def test_current_snapshot_does_not_carry_inactive_candidate_as_active(self):
+        months, signals = self.fixture()
+        result = bottom_candidate_lifecycle_audit(months, signals, as_of_date="2020-08-31")
+        current = result["current_snapshot"]
+        self.assertEqual(current["monthly_context_date"], "2020-08-31")
+        self.assertFalse(current["paths"])
+        self.assertFalse(current["latest_episodes"]["v_shape_recovery"]["state_active"])
+        self.assertEqual(current["latest_episodes"]["v_shape_recovery"]["candidate_start_date"], "2020-01-31")
+
+    def test_slow_base_reactivation_is_distinguished_from_new_watch_window(self):
+        dates = ["2020-01-31", "2020-02-28", "2020-03-31",
+                 "2020-04-30", "2020-05-29", "2020-06-30", "2020-07-31"]
+        states = [
+            ("watch", None, True),
+            ("candidate", "2020-02-28", False),
+            ("inactive", None, False),
+            ("candidate", "2020-04-30", False),
+            ("watch", None, True),
+            ("candidate", "2020-06-30", False),
+            ("inactive", None, False),
+        ]
+        months = []
+        for day, (status, start, watch) in zip(dates, states):
+            months.append({
+                "date": day, "ema_negative_slope_count": 0,
+                "ema20_slope_3m_pct": 1.0, "price_vs_ema50_pct": 1.0,
+                "paths": {
+                    "v_shape_recovery": {"status": "inactive", "candidate_start_date": None, "watch": False},
+                    "slow_base_formation": {"status": status, "candidate_start_date": start,
+                                            "watch": watch},
+                },
+            })
+        result = bottom_candidate_lifecycle_audit(months, [], as_of_date="2020-07-31")
+        slow = [x for x in result["candidate_lifecycle"] if x["path"] == "slow_base_formation"]
+        self.assertEqual(len(slow), 3)
+        self.assertEqual(slow[1]["restart_type"], "reactivation_within_same_watch_window")
+        self.assertEqual(slow[2]["restart_type"], "new_watch_window_restart")
+        self.assertEqual(result["candidate_restart_summary"]["slow_base_formation"]["same_watch_window_reactivations"], 1)
+        self.assertEqual(result["candidate_restart_summary"]["slow_base_formation"]["new_watch_window_restarts"], 1)
+        self.assertEqual(slow[0]["watch_window_start_date"], "2020-01-31")
+        self.assertEqual(slow[2]["watch_window_start_date"], "2020-05-29")
 
     def test_invalid_expiry_window_rejected(self):
         with self.assertRaises(ValueError):
