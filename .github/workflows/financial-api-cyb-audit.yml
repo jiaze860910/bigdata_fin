@@ -1,0 +1,105 @@
+name: Financial-API 创业板行情连通与交叉核验
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: financial-api-cyb-audit
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: master
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Query official ticker directory and index history
+        env:
+          FINANCIAL_API_KEY: ${{ secrets.FINANCIAL_API_KEY }}
+        run: |
+          python - <<'PY'
+          import csv, json, os, sys, time, urllib.parse, urllib.request
+          from datetime import datetime, timedelta, timezone
+          from pathlib import Path
+
+          base = "https://fuyao.aicubes.cn"
+          key = os.environ.get("FINANCIAL_API_KEY", "")
+          if not key:
+              raise SystemExit("BLOCKED: FINANCIAL_API_KEY secret is unavailable")
+          def get(path, params):
+              url = base + path + "?" + urllib.parse.urlencode(params)
+              req = urllib.request.Request(url, headers={"X-api-key": key, "Accept":"application/json"})
+              try:
+                  with urllib.request.urlopen(req, timeout=45) as resp:
+                      status = resp.status
+                      body = json.loads(resp.read().decode("utf-8"))
+              except Exception as e:
+                  raise RuntimeError(f"HTTP request failed for {path}: {type(e).__name__}") from None
+              if status != 200 or body.get("code") != 0:
+                  raise RuntimeError(f"API rejected {path}: HTTP {status}, code={body.get('code')}, message={body.get('message')}")
+              return body.get("data")
+          
+          matches = get("/api/meta/tickers/search", {"q":"创业板指","asset_type":"a-share-index","limit":50})
+          items = matches if isinstance(matches,list) else matches.get("item",[]) if isinstance(matches,dict) else []
+          candidates = [x for x in items if "创业板指" in str(x.get("name","")) or "创业板指" in str(x.get("ticker",""))]
+          if not candidates:
+              raise SystemExit("BLOCKED: no unambiguous 创业板指 ticker result; see redacted directory response")
+          exact = [x for x in candidates if "创业板指" == x.get("name")]
+          chosen = exact[0] if exact else candidates[0]
+          code = chosen.get("thscode")
+          if not code:
+              raise SystemExit("BLOCKED: matched ticker lacks thscode")
+          
+          end = datetime.now(timezone.utc)
+          start = end - timedelta(days=5*366)
+          start_ms = int(start.timestamp()*1000)
+          end_ms = int(end.timestamp()*1000)
+          bars = get("/api/a-share-index/prices/historical", {"thscode":code,"interval":"1d","start":start_ms,"end":end_ms})
+          bars = bars if isinstance(bars,list) else bars.get("item",[]) if isinstance(bars,dict) else []
+          if not bars:
+              raise SystemExit("BLOCKED: historical index endpoint returned no bars")
+          
+          local = {}
+          with open("real_data/01_指数数据/cyb_index_daily.csv",encoding="utf-8-sig",newline="") as f:
+              for row in csv.DictReader(f):
+                  local[row["date"][:10]] = row
+          rows=[]
+          for b in bars:
+              d=datetime.fromtimestamp(int(b["date_ms"])/1000,timezone.utc).date().isoformat()
+              l=local.get(d)
+              rows.append({"date":d,"api_open":b.get("open_price"),"api_high":b.get("high_price"),
+                           "api_low":b.get("low_price"),"api_close":b.get("close_price"),
+                           "api_volume":b.get("volume"),"local_close":float(l["close"]) if l else None,
+                           "close_diff":float(b["close_price"])-float(l["close"]) if l and b.get("close_price") is not None else None,
+                           "local_row_found":bool(l)})
+          out=Path("financial_api_audit"); out.mkdir(exist_ok=True)
+          with open(out/"overlap.csv","w",encoding="utf-8",newline="") as f:
+              w=csv.DictWriter(f,fieldnames=list(rows[0])); w.writeheader(); w.writerows(rows)
+          matched=[r for r in rows if r["local_row_found"] and r["close_diff"] is not None]
+          absdiff=[abs(r["close_diff"]) for r in matched]
+          report={
+            "provider":"Tonghuashun Financial-API","symbol_name":chosen.get("name"),
+            "thscode":code,"asset_type":chosen.get("asset_type"),"query_success":True,
+            "history_success":True,"interval":"1d","api_rows":len(rows),
+            "api_first_date":min(r["date"] for r in rows),"api_last_date":max(r["date"] for r in rows),
+            "local_overlap_rows":len(matched),
+            "exact_close_match_rows":sum(x==0 for x in absdiff),
+            "nonzero_close_diff_rows":sum(x!=0 for x in absdiff),
+            "max_abs_close_diff":max(absdiff) if absdiff else None,
+            "mean_abs_close_diff":sum(absdiff)/len(absdiff) if absdiff else None,
+            "data_note":"No API key, authorization header, or raw credential is written to artifacts.",
+            "caveat":"Field scale/price unit and exact index code must be reviewed before acceptance; missing local rows are not counted as mismatches."
+          }
+          (out/"report.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(json.dumps(report,ensure_ascii=False,indent=2))
+          PY
+      - name: Upload redacted audit
+        uses: actions/upload-artifact@v4
+        with:
+          name: financial-api-cyb-audit
+          path: financial_api_audit/
+          if-no-files-found: error
+          retention-days: 30
