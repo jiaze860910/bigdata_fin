@@ -1,0 +1,5 @@
+fold,clusters,prior_warning_clusters,no_prior_warning_clusters,no_prior_warning_later_S_or_P_activation_8w,no_prior_warning_no_activation_8w,mature_13w_paths,mature_26w_paths
+HIST_DEV,13,5,8,2,6,13,13
+HIST_VAL,6,3,3,2,1,6,6
+HIST_TEST,6,2,4,0,4,6,6
+OPEN,7,4,3,1,2,3,2
