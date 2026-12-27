@@ -50,6 +50,7 @@ def monthly_candidate_direction_lock_replay(weekly, rolling_audit, bear_rule_aud
     bull_events = []
     conflicts = []
     rows = []
+    previous_bull_signal = False
 
     for d, close in weekly:
         day = d.isoformat()
@@ -58,6 +59,7 @@ def monthly_candidate_direction_lock_replay(weekly, rolling_audit, bear_rule_aud
         if bull_row is None or bear_row is None:
             continue
         bull_signal = bool(bull_row.get("bull_confirmed"))
+        bull_event = bull_signal and not previous_bull_signal
         bear_signal = bool(bear_row.get("low_break_plus_strict"))
         context = _monthly_context(months, day)
         before = direction
@@ -67,11 +69,12 @@ def monthly_candidate_direction_lock_replay(weekly, rolling_audit, bear_rule_aud
                               "reason": "simultaneous_bull_and_bear_confirmation"})
         elif bull_signal:
             if direction == "bull":
-                bull_events.append({
-                    "date": day, "classification": "bull_continuation",
-                    "direction_before": before, "direction_after": direction,
-                    **context,
-                })
+                if bull_event:
+                    bull_events.append({
+                        "date": day, "classification": "bull_continuation",
+                        "direction_before": before, "direction_after": direction,
+                        **context,
+                    })
             elif context["bottom_candidate_active"]:
                 transitions.append({
                     "date": day, "from": direction, "to": "bull",
@@ -86,17 +89,18 @@ def monthly_candidate_direction_lock_replay(weekly, rolling_audit, bear_rule_aud
                 })
                 direction = "bull"
             else:
-                blocked.append({
-                    "date": day, "from": direction, "to": "bull",
-                    "reason": "no_active_monthly_bottom_candidate_at_confirmation",
-                    "close": round(float(close), 3),
-                    **context,
-                })
-                bull_events.append({
-                    "date": day, "classification": "new_cycle_unlock_blocked",
-                    "direction_before": before, "direction_after": direction,
-                    **context,
-                })
+                if bull_event:
+                    blocked.append({
+                        "date": day, "from": direction, "to": "bull",
+                        "reason": "no_active_monthly_bottom_candidate_at_confirmation",
+                        "close": round(float(close), 3),
+                        **context,
+                    })
+                    bull_events.append({
+                        "date": day, "classification": "new_cycle_unlock_blocked",
+                        "direction_before": before, "direction_after": direction,
+                        **context,
+                    })
         elif bear_signal and direction != "bear":
             transitions.append({
                 "date": day, "from": direction, "to": "bear",
@@ -106,6 +110,7 @@ def monthly_candidate_direction_lock_replay(weekly, rolling_audit, bear_rule_aud
             })
             direction = "bear"
 
+        previous_bull_signal = bull_signal
         rows.append({
             "date": day, "close": round(float(close), 3),
             "bull_confirmation": bull_signal,
@@ -154,8 +159,25 @@ def monthly_candidate_direction_lock_replay(weekly, rolling_audit, bear_rule_aud
 
     baseline_dates = [x["date"] for x in baseline_transitions]
     gated_dates = [x["date"] for x in transitions]
+    event_by_date = {x["date"]: x for x in bull_events}
+    case_targets = {
+        "2013_initial_recovery": "2013-03-22",
+        "2019_recovery_after_candidate_restart": "2019-09-30",
+        "2021_mid_bull_false_confirmation": "2021-11-12",
+        "2024_recovery": "2024-12-20",
+        "2025_short_lived_candidate_followup": "2025-09-12",
+        "2026_april_rebound_confirmation": "2026-04-24",
+    }
+    case_diagnostics = {}
+    for label, target in case_targets.items():
+        match = event_by_date.get(target)
+        case_diagnostics[label] = (
+            {"target_date": target, "match_status": "matched", **match}
+            if match else {"target_date": target,
+                           "match_status": "not_found_as_distinct_bull_confirmation_event"}
+        )
     return {
-        "version": "1.0.1",
+        "version": "1.0.2",
         "as_of_date": rows[-1]["date"] if rows else None,
         "method": (
             "周线原有三周牛市确认和熊市确认条件完全不变。只有方向为bear或neutral/unknown时，"
@@ -170,6 +192,7 @@ def monthly_candidate_direction_lock_replay(weekly, rolling_audit, bear_rule_aud
         "blocked_new_cycle_unlocks": blocked,
         "bull_confirmation_events": bull_events,
         "bull_confirmation_event_count": len(bull_events),
+        "case_diagnostics": case_diagnostics,
         "bull_continuation_event_count": sum(x["classification"] == "bull_continuation" for x in bull_events),
         "accepted_new_cycle_unlock_count": sum(x["classification"] == "new_cycle_unlock_accepted" for x in bull_events),
         "blocked_new_cycle_unlock_count": len(blocked),
