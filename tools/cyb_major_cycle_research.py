@@ -24,6 +24,7 @@ from cyb_cross_layer_oos import chronological_cross_layer_validation
 from cyb_leave_one_cycle_out import leave_one_cycle_out_validation
 from cyb_monthly_direction_lock import monthly_candidate_direction_lock_replay
 from cyb_four_scheme_ablation import four_scheme_incremental_ablation
+from cyb_direction_lock_start_sensitivity import direction_lock_start_date_sensitivity
 from cyb_targeted_confirmation_contrast import targeted_confirmation_contrast
 from cyb_trend_momentum_maturity import trend_momentum_maturity_audit
 from cyb_trend_momentum_divergence import trend_momentum_divergence_audit
@@ -3472,6 +3473,8 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         weekly, rolling_full_cycle, bear_risk_rule_comparison,
         monthly_fan_three_path.get("monthly_path_states", []),
         direction_locked_confirmation_ablation, monthly_candidate_direction_lock)
+    direction_lock_start_sensitivity_audit = direction_lock_start_date_sensitivity(
+        weekly, rolling_full_cycle, bear_risk_rule_comparison)
     cross_layer_oos = chronological_cross_layer_validation(weekly_monthly_cross_layer, confirmation_quality)
     leave_one_cycle_out = leave_one_cycle_out_validation(cross_layer_oos, label_audit)
     targeted_confirmation_contrast_audit = targeted_confirmation_contrast(confirmation_quality, weekly_monthly_cross_layer)
@@ -3519,6 +3522,7 @@ def build_report(rows, thresholds=(0.20, 0.30, 0.35, 0.40, 0.45), daily_ohlc=Non
         "direction_locked_confirmation_ablation_audit": direction_locked_confirmation_ablation,
         "monthly_candidate_direction_lock_replay": monthly_candidate_direction_lock,
         "four_scheme_incremental_ablation": four_scheme_ablation,
+        "direction_lock_start_date_sensitivity": direction_lock_start_sensitivity_audit,
         "bear_single_week_episode_stability_audit": bear_single_week_episode_stability,
         "bear_trigger_forward_performance_audit": bear_trigger_forward_performance,
         "bear_trigger_feature_association_audit": bear_trigger_feature_association,
