@@ -1639,3 +1639,32 @@ class DirectionLockedBullUnlockSensitivityTests(unittest.TestCase):
             dates[3].isoformat())
         self.assertTrue(result["causal_signal_generation"])
         self.assertFalse(result["retrospective_labels_used_for_signal_generation"])
+
+
+class BullUnlockForwardPathTests(unittest.TestCase):
+    def test_common_endpoint_compares_early_and_late_entries(self):
+        from cyb_major_cycle_research import bull_unlock_forward_path_audit
+        dates = [date(2020, 1, 3) + timedelta(days=7*i) for i in range(4)]
+        weekly = [(d, 100.0 + 10*i) for i, d in enumerate(dates)]
+        daily = [
+            (dates[0], 100.0, 105.0, 95.0),
+            (dates[1], 110.0, 115.0, 105.0),
+            (dates[2], 120.0, 125.0, 115.0),
+            (dates[3], 130.0, 135.0, 125.0)
+        ]
+        sensitivity = [
+            {"bull_strict_condition_consecutive_weeks": n, "transitions": [
+                {"from": "bear", "to": "bull", "date": dates[n-1].isoformat()}
+            ]} for n in (1, 2, 3)
+        ]
+        result = bull_unlock_forward_path_audit(
+            sensitivity, weekly, daily, horizons=(3,))
+        self.assertTrue(result["available"])
+        event = result["events"][0]
+        self.assertEqual(event["target_date"], dates[3].isoformat())
+        entries = event["entries"]
+        self.assertEqual([x["bull_condition_consecutive_weeks"] for x in entries],
+                         [1, 2, 3])
+        self.assertAlmostEqual(entries[0]["return_pct"], 30.0)
+        self.assertGreater(entries[2]["return_delta_vs_1_week_pp"], 0)
+        self.assertEqual(entries[0]["mae_pct"], 5.0)
