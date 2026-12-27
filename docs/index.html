@@ -839,6 +839,18 @@ fetch('data/major_cycle_research.json').then(r=>{if(!r.ok)throw new Error('研�
   return '<div class="kv"><span><b>严格牛市条件连续'+esc(x.bull_strict_condition_consecutive_weeks)+'周</b><br><span class="muted">牛市切换：'+esc(bulls)+'<br>熊市切换：'+esc(bears)+'</span></span><b>'+esc(x.direction_change_count)+'次切换<br><span class="muted">历史反向切换 '+esc(errors)+' 次</span></b></div>';
  }).join('')||'新审计数据尚未生成';
  put('dirLockBullUnlockMethod','固定熊市确认条件，只改变牛市严格结构连续周数。历史阶段仅用于事后归因；不是概率或正式信号。');
+ const forward=a.bull_unlock_forward_path_audit||{};
+ const forwardEl=document.getElementById('dirLockBullForward');
+ if(forwardEl){
+  if(!forward.available){forwardEl.textContent=forward.reason||'前向数据暂不可用';}
+  else forwardEl.innerHTML=(forward.events||[]).map(ev=>{
+   if(!ev.complete)return '<div class="muted">第'+esc(ev.event_index)+'轮｜'+esc(ev.first_signal_date)+'｜'+esc(ev.horizon_weeks)+'周：样本尚未成熟</div>';
+   return '<div style="margin:8px 0;padding:8px;border:1px solid var(--line);border-radius:8px"><b>第'+esc(ev.event_index)+'轮｜'+esc(ev.first_signal_date)+'起算 '+esc(ev.horizon_weeks)+' 周，共同终点 '+esc(ev.target_date)+'</b>'+
+    (ev.entries||[]).map(x=>'<div class="kv"><span>严格牛市条件连续'+esc(x.bull_condition_consecutive_weeks)+'周｜入场 '+esc(x.signal_date)+'｜指数 '+esc(x.entry_close)+'<br><span class="muted">收益 '+esc(x.return_pct)+'%（相对1周 '+esc(x.return_delta_vs_1_week_pp)+'个百分点）｜MFE '+esc(x.mfe_pct)+'%｜MAE '+esc(x.mae_pct)+'%（回撤变化 '+esc(x.mae_delta_vs_1_week_pp)+'个百分点）</span></span><b>'+esc(x.delay_weeks_from_first_signal)+'周后</b></div>').join('')+'</div>';
+  }).join('')||'暂无成熟的牛市反向解锁事件';
+ }
+ put('dirLockBullForwardMethod',forward.method||'共同终点前向路径审计；不含费用、滑点、仓位与止损模拟。当前成熟历史样本仅用于描述，不代表概率。');
+
  put('dirLockMethod','因果审计：'+(a.causal_signal_generation?'通过（仅当周及此前数据）':'未确认')+'；事后历史标签未参与信号生成。原状态机方向确认 '+JSON.stringify(a.baseline_confirmation_dates)+'；方向锁定对照 '+JSON.stringify(a.alternative_confirmation_dates)+'。持续性敏感性显示：单周组合可较早确认，但2015-2016首次触发仅持续一周；要求连续两周会明显延迟，三周会漏掉部分熊市。该实验只作研究，不是正式信号。');
  const st=report.bear_single_week_episode_stability_audit||{};
  put('bearEpisodeCount',st.episode_count??'—');
