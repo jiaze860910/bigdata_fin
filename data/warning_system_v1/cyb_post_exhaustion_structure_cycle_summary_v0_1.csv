@@ -1,0 +1,4 @@
+cycle_id,cycle_name,retrospective_terminal_low_date,terminal_low_close,weekly_anchor_date,weeks_to_ema40_relief,ema40_relief_first_available,weeks_to_ema60_relief,ema60_relief_first_available,weeks_to_both_relief,both_relief_first_available,confirmed_pivot_events_in_cycle,higher_low_events_in_cycle
+C0,早期下行,2012-12-03,593.66,2012-12-03,10,2013-02-18,14,2013-03-18,14,2013-03-18,8,2
+C2,2015后主跌,2018-10-18,1205.03,2018-10-22,22,2019-04-01,26,2019-04-29,26,2019-04-29,14,3
+C4,2021后调整,2024-02-02,1550.37,2024-02-05,37,2024-10-28,41,2024-11-25,41,2024-11-25,10,2
