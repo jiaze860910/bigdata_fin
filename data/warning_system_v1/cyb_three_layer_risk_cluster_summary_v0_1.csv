@@ -1,0 +1,16 @@
+layer,layer_name,max_interruption_weeks,raw_episodes,risk_clusters,episodes_absorbed,clusters_with_multiple_episodes,largest_cluster_episode_count,largest_cluster_span_weeks
+E20,EMA20压力层,0,41,41,0,0,1,46
+E20,EMA20压力层,1,41,29,12,10,4,52
+E20,EMA20压力层,2,41,23,18,9,8,61
+E20,EMA20压力层,3,41,23,18,9,8,61
+E20,EMA20压力层,4,41,21,20,9,8,61
+E40,EMA40中期环境层,0,22,22,0,0,1,82
+E40,EMA40中期环境层,1,22,15,7,6,3,88
+E40,EMA40中期环境层,2,22,12,10,7,3,88
+E40,EMA40中期环境层,3,22,10,12,7,4,134
+E40,EMA40中期环境层,4,22,10,12,7,4,134
+E60,EMA60慢速趋势层,0,12,12,0,0,1,129
+E60,EMA60慢速趋势层,1,12,9,3,2,3,131
+E60,EMA60慢速趋势层,2,12,9,3,2,3,131
+E60,EMA60慢速趋势层,3,12,7,5,2,5,151
+E60,EMA60慢速趋势层,4,12,7,5,2,5,151
