@@ -1,0 +1,1 @@
+outcome_record_id,event_id,recorded_at,source_asof,anchor_trade_date,anchor_close,horizon_weeks,horizon_end_week,horizon_end_close,forward_return_pct,window_low,window_high,mdd_pct,mfe_pct,maturity_status,path_label,path_label_version,independent_cycle_group_id,data_gap_note,schema_version,supersedes_record_id,correction_reason,notes
