@@ -1,0 +1,54 @@
+{
+  "system": "cyb_forward_shadow_ledger",
+  "version": "0.1",
+  "status": "SHADOW_RESEARCH_ONLY",
+  "instrument": "399006",
+  "observation_start_week": "2026-12-28",
+  "latest_verified_data_through": "2026-12-25",
+  "candidate_trigger": {
+    "baseline": "most_recent_completed_week_close_before_trigger_trade_date",
+    "close_shock_pct_lte": -8,
+    "low_shock_pct_lte": -10,
+    "logic": "OR",
+    "status": "PROVISIONAL_RESEARCH_CANDIDATE_NOT_FROZEN",
+    "intraday_claim": false
+  },
+  "cluster": {
+    "connect_trigger_trade_day_index_gap_lte": 3,
+    "close_after_consecutive_nontrigger_trading_days": 3,
+    "form_confirmed_only_after_close": true,
+    "form_mapping": {
+      "1": "SINGLE_DAY",
+      "2_or_more": "MULTI_DAY"
+    },
+    "before_close": "OPEN_CLUSTER_UNCONFIRMED"
+  },
+  "sp_snapshot": {
+    "asof": "latest_completed_week_before_trigger_date",
+    "allowed_states": [
+      "INACTIVE",
+      "WATCH",
+      "ACTIVE",
+      "TEMP_GAP"
+    ],
+    "require_known_at_timestamp": true
+  },
+  "outcome_horizons_weeks": [
+    4,
+    8,
+    13,
+    26,
+    52
+  ],
+  "outcome_features": [
+    "forward_return_pct",
+    "mdd_pct",
+    "mfe_pct",
+    "path_label"
+  ],
+  "future_outcomes_allowed_as_live_features": false,
+  "append_only": true,
+  "corrections_require_new_record": true,
+  "formal_sp_rules_modified": false,
+  "trading_actions": false
+}
