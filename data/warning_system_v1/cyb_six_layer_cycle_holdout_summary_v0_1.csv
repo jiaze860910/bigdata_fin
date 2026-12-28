@@ -1,0 +1,8 @@
+cycle_id,cycle_name,cycle_type,observed_weeks,L6_episode_count,L6_active_weeks,L6_total_episode_weeks,L6_longest_episode_weeks,L6_episodes_with_reference_age_ge13w,L6_worst_adverse_low_pct,L6_reference_low_later_broken_count,L3_invalidations,interpretation
+C0,早期下行,熊市,100,1,9,5,5,0,-3.52,1,6,熊市留出审计：L6是否过早出现且不能代表终点
+C1,第一轮主升,牛市,130,3,106,116,57,2,-7.33,2,0,牛市对照：检查L6作为修复状态是否出现
+C2,2015后主跌,熊市,172,1,16,6,6,0,-5.37,1,11,熊市留出审计：L6是否过早出现且不能代表终点
+C3,第二轮修复,牛市,144,3,96,117,77,2,-6.05,1,0,牛市对照：检查L6作为修复状态是否出现
+C4,2021后调整,熊市,126,0,21,0,0,0,,0,9,熊市留出审计：L6是否过早出现且不能代表终点
+C5,第三轮修复,牛市,123,3,64,66,50,2,-9.35,1,2,牛市对照：检查L6作为修复状态是否出现
+C6,当前回撤,进行中回撤,22,1,3,1,1,0,-2.54,1,1,进行中回撤，不作完整周期结论
