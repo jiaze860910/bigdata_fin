@@ -1,0 +1,11 @@
+rule,definition,events_with_prebreach_trigger,events_with_breach_within_4w_and_triggered_before_breach,events_with_breach_within_13w_and_triggered_before_breach,triggered_but_no_breach_within_13w,covered_4w_ids,covered_13w_ids
+near_low,周低点缓冲≤3%,17,3,11,6,P08;P23;P39,P02;P05;P07;P08;P12;P18;P23;P34;P37;P39;P43
+falling_lows,连续两周周低点逐周降低,22,0,7,15,,P02;P04;P05;P34;P37;P41;P43
+buffer_compression,周低点缓冲较前周收缩超过0.5个百分点,32,2,12,20,P08;P30,P02;P04;P05;P07;P08;P12;P18;P30;P34;P37;P41;P43
+rsi_two_week_fade,RSI连续两周下降,24,1,8,16,P23,P02;P04;P05;P07;P23;P37;P41;P43
+macd_two_week_fade,MACD柱连续两周下降,21,0,6,15,,P02;P04;P05;P37;P41;P43
+ema40_weak,EMA40八周斜率<0,28,5,13,15,P08;P14;P23;P30;P39,P02;P04;P05;P07;P08;P14;P18;P23;P30;P34;P37;P39;P43
+ema60_weak,EMA60十三周斜率<0,25,4,10,15,P08;P23;P30;P39,P04;P05;P07;P08;P18;P23;P30;P34;P37;P39
+near_low_plus_falling_lows,周低点缓冲≤3%且连续两周周低点降低,8,0,5,3,,P02;P05;P34;P37;P43
+rsi_plus_macd_fade,RSI与MACD柱均连续两周下降,19,0,6,13,,P02;P04;P05;P37;P41;P43
+ema40_plus_ema60_weak,EMA40与EMA60斜率均为负,24,4,10,14,P08;P23;P30;P39,P04;P05;P07;P08;P18;P23;P30;P34;P37;P39
