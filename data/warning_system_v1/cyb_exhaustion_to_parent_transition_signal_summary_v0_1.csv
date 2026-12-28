@@ -1,0 +1,6 @@
+rule,episodes,episodes_with_observed_lower_low,lower_low_within_13w,lower_low_within_26w,lower_low_within_52w,full_13w,full_26w,full_52w,median_ret13,median_ret26,median_ret52
+DECEL,55,48,37,42,47,53,52,52,1.15,-6.25,-10.61
+MOMENTUM,24,21,14,17,20,23,22,22,1.96,-2.11,-5.7
+NO_NEW_LOW,83,77,61,68,74,81,80,80,-0.31,-5.38,-9.02
+VOL_CONTRACT,34,30,26,28,30,32,32,32,0.93,-2.99,-7.27
+DIV_PROXY,40,32,27,29,30,38,38,38,-0.38,-5.54,-6.45
