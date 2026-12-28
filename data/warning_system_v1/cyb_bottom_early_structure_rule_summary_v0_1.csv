@@ -1,0 +1,8 @@
+rule,episode_count,trigger_weeks,unmatched_episodes,major_hit,major_total,intermediate_hit,intermediate_total,unconfirmed_hit
+DECEL,55,137,37,3,3,7,13,1
+MOMENTUM,24,56,20,2,3,1,13,1
+NO_NEW_LOW,83,284,52,3,3,8,13,1
+VOL_CONTRACT,34,82,28,2,3,3,13,1
+DIV_PROXY,40,48,26,2,3,6,13,0
+DECEL_NO_LOW,62,148,43,3,3,8,13,1
+MOMENTUM_NO_LOW,30,69,21,2,3,3,13,1
