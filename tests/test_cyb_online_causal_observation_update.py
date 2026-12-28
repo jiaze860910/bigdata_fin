@@ -125,9 +125,9 @@ class WeeklyUpdaterRuntimeTests(unittest.TestCase):
 
     def test_older_source_week_is_rejected_without_writing(self):
         for name in ("tech", "trend", "six"):
-            rows = read_csv(self.paths[name])
-            rows[-1] = dict(rows[-1])
-            rows[-1]["date" if name == "tech" else "week_date"] = "2026-12-14"
+            rows = read_csv(self.paths[name])[:1]
+            rows[0] = dict(rows[0])
+            rows[0]["date" if name == "tech" else "week_date"] = "2026-12-14"
             write_csv(self.paths[name], list(rows[0].keys()), rows)
         before = self.paths["panel"].read_bytes()
         with self.assertRaisesRegex(SystemExit, "older than the panel"):
