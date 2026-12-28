@@ -1,9 +1,9 @@
 {
   "version": "V1.0",
   "data_start": "2010-06-01",
-  "data_end": "2026-12-25",
-  "trading_days": 4025,
-  "latest_close": 2189.33,
+  "data_end": "2026-12-28",
+  "trading_days": 4026,
+  "latest_close": 2194.4,
   "state": "深跌跟踪",
   "cycle_no": 6,
   "rebound_no": 13,
@@ -238,8 +238,8 @@
   "six_stage": {
     "version": "V1.0",
     "model": "创业板六阶段周期定位",
-    "data_end": "2026-12-25",
-    "latest_close": 2189.33,
+    "data_end": "2026-12-28",
+    "latest_close": 2194.4,
     "stage_no": 2,
     "stage_name": "底部候选区",
     "stage_description": "出现候选低点，底部尚未确认",
@@ -250,21 +250,21 @@
       "底部构筑条件未全部满足：需至少20个交易日不创新低、波动区间收敛且20日均线走平或上行"
     ],
     "evidence": {
-      "close": 2189.33,
-      "sma20": 2346.619,
-      "sma50": 2416.389,
+      "close": 2194.4,
+      "sma20": 2329.23,
+      "sma50": 2405.351,
       "sma20_flat_or_rising": false,
       "daily_trend_up": false,
-      "weekly_close": 2189.33,
-      "weekly_sma10": 2384.39,
-      "weekly_sma20": 2833.07,
+      "weekly_close": 2194.4,
+      "weekly_sma10": 2335.42,
+      "weekly_sma20": 2761.474,
       "weekly_trend_up": false,
-      "prior_26_week_high": 4194.21,
+      "prior_26_week_high": 4019.93,
       "weekly_breakout_26w": false,
-      "weekly_observations": 849,
+      "weekly_observations": 850,
       "candidate_trough_date": "2026-11-25",
       "candidate_trough_close": 2183.58,
-      "sessions_since_candidate_trough": 22,
+      "sessions_since_candidate_trough": 23,
       "last_20_sessions_no_new_low": true,
       "last_20_range_not_wider_than_prior_20": true
     },
@@ -303,5 +303,5 @@
     "method": "日线/周线收盘价识别；周线取每周最后一个实际交易日。阶段3需候选谷底后至少20个交易日未创新低、近20日区间不扩大且20日均线走平或上行；阶段6需周线多头结构并突破此前26周最高收盘。",
     "caveat": "六阶段仅作市场状态识别，不改变正式仓位策略A；新增阶段规则需历史回放验收后再冻结。"
   },
-  "generated_at": "2026-12-27T18:08:12.452613+00:00"
+  "generated_at": "2026-12-28T20:57:57.239517+00:00"
 }

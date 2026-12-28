@@ -3,9 +3,9 @@
   "version": "1.7.0",
   "data_start": "2010-06-01",
   "analysis_start": "2013-01-01",
-  "data_end": "2026-12-25",
-  "daily_observations": 4025,
-  "weekly_observations": 849,
+  "data_end": "2026-12-28",
+  "daily_observations": 4026,
+  "weekly_observations": 850,
   "weekly_method": "ISO周内最后一个实际交易日收盘价",
   "retrospective_threshold_sensitivity": {
     "20pct": {
@@ -2621,8 +2621,8 @@
         "end_trough_date": null,
         "end_trough_price": null,
         "drawdown_pct": null,
-        "duration_days": 190,
-        "duration_weeks": 27.14,
+        "duration_days": 193,
+        "duration_weeks": 27.57,
         "start_peak_threshold_support_count": 5,
         "end_trough_threshold_support_count": 0,
         "peak_confirmation_dates": [
@@ -2636,9 +2636,9 @@
         "intermediate_peak_count": 0,
         "intermediate_peak_dates": [],
         "status": "open_bear_phase_trough_unconfirmed",
-        "as_of_date": "2026-12-25",
-        "latest_close": 2189.33,
-        "latest_drawdown_from_peak_pct": -48.52,
+        "as_of_date": "2026-12-28",
+        "latest_close": 2194.4,
+        "latest_drawdown_from_peak_pct": -48.4,
         "lowest_close_since_peak": 2189.33,
         "lowest_close_date_since_peak": "2026-12-25",
         "drawdown_to_lowest_close_pct": -48.52,
@@ -4911,9 +4911,9 @@
           },
           {
             "requested_weeks": 52,
-            "observed_weeks": 27,
+            "observed_weeks": 28,
             "complete": false,
-            "end_date": "2026-12-25",
+            "end_date": "2026-12-28",
             "max_close_date": "2026-06-18",
             "max_close": 4252.39,
             "max_return_from_pivot_pct": 0.0,
@@ -4925,9 +4925,9 @@
           },
           {
             "requested_weeks": 104,
-            "observed_weeks": 27,
+            "observed_weeks": 28,
             "complete": false,
-            "end_date": "2026-12-25",
+            "end_date": "2026-12-28",
             "max_close_date": "2026-06-18",
             "max_close": 4252.39,
             "max_return_from_pivot_pct": 0.0,
@@ -5234,8 +5234,8 @@
           "direction": "bear",
           "stage": "candidate",
           "start_date": "2026-09-11",
-          "end_date": "2026-12-25",
-          "weeks": 16,
+          "end_date": "2026-12-28",
+          "weeks": 17,
           "first_trigger_date": "2026-09-24",
           "status": "triggered",
           "confirmation_episode_start": "2026-10-23",
@@ -5782,8 +5782,8 @@
           "direction": "bear",
           "stage": "confirmed",
           "start_date": "2026-10-23",
-          "end_date": "2026-12-25",
-          "weeks": 10,
+          "end_date": "2026-12-28",
+          "weeks": 11,
           "first_trigger_date": "2026-11-06",
           "status": "triggered"
         },
@@ -6047,7 +6047,7 @@
           "anchor_date": "2026-06-18",
           "expected_direction": "bear",
           "matched_episode_start": "2026-09-11",
-          "matched_episode_end": "2026-12-25",
+          "matched_episode_end": "2026-12-28",
           "signal_date": "2026-09-24",
           "delay_days": 98,
           "delay_weeks": 14.0,
@@ -6115,7 +6115,7 @@
           "anchor_date": "2026-06-18",
           "expected_direction": "bear",
           "matched_episode_start": "2026-10-23",
-          "matched_episode_end": "2026-12-25",
+          "matched_episode_end": "2026-12-28",
           "signal_date": "2026-11-06",
           "delay_days": 141,
           "delay_weeks": 20.14,
@@ -6190,7 +6190,7 @@
         "anchor_date": "2026-06-18",
         "expected_direction": "bear",
         "matched_episode_start": "2026-09-11",
-        "matched_episode_end": "2026-12-25",
+        "matched_episode_end": "2026-12-28",
         "signal_date": "2026-09-24",
         "delay_days": 98,
         "delay_weeks": 14.0,
@@ -6565,7 +6565,7 @@
         "close": 2465.23
       }
     ],
-    "latest_week": "2026-12-25",
+    "latest_week": "2026-12-28",
     "latest_confirmed_direction": "bear",
     "latest_confirmation_date": "2026-11-06",
     "limitations": [
@@ -6617,7 +6617,7 @@
       {
         "phase": "bear_market",
         "start_date": "2026-06-18",
-        "end_date": "2026-12-25",
+        "end_date": "2026-12-28",
         "source_cycle_start": "2024-09-13",
         "status": "open_unconfirmed"
       }
@@ -6832,7 +6832,7 @@
         "stage": "candidate",
         "direction": "bear",
         "episode_start": "2026-09-11",
-        "episode_end": "2026-12-25",
+        "episode_end": "2026-12-28",
         "signal_date": "2026-09-24",
         "phase": "bear_market",
         "phase_detail": "open_unconfirmed",
@@ -7184,7 +7184,7 @@
         "stage": "confirmed",
         "direction": "bear",
         "episode_start": "2026-10-23",
-        "episode_end": "2026-12-25",
+        "episode_end": "2026-12-28",
         "signal_date": "2026-11-06",
         "phase": "bear_market",
         "phase_detail": "open_unconfirmed",
@@ -7419,7 +7419,7 @@
           "anchor_date": "2026-06-18",
           "expected_direction": "bear",
           "matched_episode_start": "2026-09-11",
-          "matched_episode_end": "2026-12-25",
+          "matched_episode_end": "2026-12-28",
           "signal_date": "2026-09-24",
           "delay_days": 98,
           "delay_weeks": 14.0,
@@ -7487,7 +7487,7 @@
           "anchor_date": "2026-06-18",
           "expected_direction": "bear",
           "matched_episode_start": "2026-10-23",
-          "matched_episode_end": "2026-12-25",
+          "matched_episode_end": "2026-12-28",
           "signal_date": "2026-11-06",
           "delay_days": 141,
           "delay_weeks": 20.14,
@@ -10127,7 +10127,7 @@
                 {
                   "weeks": 26,
                   "complete": false,
-                  "observed_weeks": 15,
+                  "observed_weeks": 16,
                   "return_pct": null,
                   "mfe_pct": 1.52,
                   "mae_pct": -34.1,
@@ -10136,7 +10136,7 @@
                 {
                   "weeks": 52,
                   "complete": false,
-                  "observed_weeks": 15,
+                  "observed_weeks": 16,
                   "return_pct": null,
                   "mfe_pct": 1.52,
                   "mae_pct": -34.1,
@@ -10153,7 +10153,7 @@
                 {
                   "weeks": 13,
                   "complete": false,
-                  "observed_weeks": 6,
+                  "observed_weeks": 7,
                   "return_pct": null,
                   "mfe_pct": 0.74,
                   "mae_pct": -9.76,
@@ -10162,7 +10162,7 @@
                 {
                   "weeks": 26,
                   "complete": false,
-                  "observed_weeks": 6,
+                  "observed_weeks": 7,
                   "return_pct": null,
                   "mfe_pct": 0.74,
                   "mae_pct": -9.76,
@@ -10171,7 +10171,7 @@
                 {
                   "weeks": 52,
                   "complete": false,
-                  "observed_weeks": 6,
+                  "observed_weeks": 7,
                   "return_pct": null,
                   "mfe_pct": 0.74,
                   "mae_pct": -9.76,
@@ -10686,7 +10686,7 @@
                 {
                   "weeks": 26,
                   "complete": false,
-                  "observed_weeks": 21,
+                  "observed_weeks": 22,
                   "return_pct": null,
                   "mfe_pct": 8.44,
                   "mae_pct": -34.53,
@@ -10695,7 +10695,7 @@
                 {
                   "weeks": 52,
                   "complete": false,
-                  "observed_weeks": 21,
+                  "observed_weeks": 22,
                   "return_pct": null,
                   "mfe_pct": 8.44,
                   "mae_pct": -34.53,
@@ -10721,7 +10721,7 @@
                 {
                   "weeks": 26,
                   "complete": false,
-                  "observed_weeks": 15,
+                  "observed_weeks": 16,
                   "return_pct": null,
                   "mfe_pct": 1.52,
                   "mae_pct": -34.1,
@@ -10730,7 +10730,7 @@
                 {
                   "weeks": 52,
                   "complete": false,
-                  "observed_weeks": 15,
+                  "observed_weeks": 16,
                   "return_pct": null,
                   "mfe_pct": 1.52,
                   "mae_pct": -34.1,
@@ -29427,6 +29427,32 @@
         "bull_confirmation_run_weeks": 0,
         "bull_trend_confirmed": false,
         "research_stage": "bear_trend_continuation"
+      },
+      {
+        "date": "2026-12-28",
+        "close": 2194.4,
+        "drawdown_from_52w_high_pct": -48.4,
+        "weeks_since_26w_low": 1,
+        "rolling_26w_low_close": 2189.33,
+        "current_4w_return_pct": -6.78,
+        "previous_4w_return_pct": -4.51,
+        "downside_decelerating": false,
+        "recent_8w_volatility_pct": 5.41,
+        "prior_8w_volatility_pct": 4.07,
+        "volatility_ratio": 1.331,
+        "volatility_compressed": false,
+        "deep_drawdown_context": true,
+        "downside_exhaustion_candidate": false,
+        "bottom_base_candidate": false,
+        "ma20": 2761.474,
+        "ma40": 3252.329,
+        "ma60": 3244.225,
+        "ma20_rising_4w": false,
+        "trend_reversal_watch": false,
+        "strict_bull_structure": false,
+        "bull_confirmation_run_weeks": 0,
+        "bull_trend_confirmed": false,
+        "research_stage": "bear_trend_continuation"
       }
     ],
     "stage_transition_events": [
@@ -30497,29 +30523,29 @@
       "transition_unresolved": 126,
       "trend_reversal_watch": 114,
       "bull_trend_confirmed": 198,
-      "bear_trend_continuation": 106,
+      "bear_trend_continuation": 107,
       "bottom_base_candidate": 75,
       "downside_exhaustion_candidate": 98
     },
     "latest_state": {
-      "date": "2026-12-25",
-      "close": 2189.33,
-      "drawdown_from_52w_high_pct": -48.52,
-      "weeks_since_26w_low": 0,
+      "date": "2026-12-28",
+      "close": 2194.4,
+      "drawdown_from_52w_high_pct": -48.4,
+      "weeks_since_26w_low": 1,
       "rolling_26w_low_close": 2189.33,
-      "current_4w_return_pct": -10.42,
-      "previous_4w_return_pct": 1.26,
+      "current_4w_return_pct": -6.78,
+      "previous_4w_return_pct": -4.51,
       "downside_decelerating": false,
-      "recent_8w_volatility_pct": 5.51,
-      "prior_8w_volatility_pct": 3.89,
-      "volatility_ratio": 1.417,
+      "recent_8w_volatility_pct": 5.41,
+      "prior_8w_volatility_pct": 4.07,
+      "volatility_ratio": 1.331,
       "volatility_compressed": false,
       "deep_drawdown_context": true,
       "downside_exhaustion_candidate": false,
       "bottom_base_candidate": false,
-      "ma20": 2833.07,
-      "ma40": 3279.867,
-      "ma60": 3260.777,
+      "ma20": 2761.474,
+      "ma40": 3252.329,
+      "ma60": 3244.225,
       "ma20_rising_4w": false,
       "trend_reversal_watch": false,
       "strict_bull_structure": false,
@@ -31694,7 +31720,7 @@
               {
                 "weeks": 26,
                 "complete": false,
-                "observed_weeks": 15,
+                "observed_weeks": 16,
                 "return_pct": null,
                 "mfe_pct": 1.52,
                 "mae_pct": -34.1,
@@ -31703,7 +31729,7 @@
               {
                 "weeks": 52,
                 "complete": false,
-                "observed_weeks": 15,
+                "observed_weeks": 16,
                 "return_pct": null,
                 "mfe_pct": 1.52,
                 "mae_pct": -34.1,
@@ -31724,7 +31750,7 @@
                 {
                   "weeks": 26,
                   "complete": false,
-                  "observed_weeks": 15,
+                  "observed_weeks": 16,
                   "return_pct": null,
                   "mfe_pct": 1.52,
                   "mae_pct": -34.1,
@@ -31733,7 +31759,7 @@
                 {
                   "weeks": 52,
                   "complete": false,
-                  "observed_weeks": 15,
+                  "observed_weeks": 16,
                   "return_pct": null,
                   "mfe_pct": 1.52,
                   "mae_pct": -34.1,
@@ -32920,7 +32946,7 @@
               {
                 "weeks": 26,
                 "complete": false,
-                "observed_weeks": 15,
+                "observed_weeks": 16,
                 "return_pct": null,
                 "mfe_pct": 1.52,
                 "mae_pct": -34.1,
@@ -32929,7 +32955,7 @@
               {
                 "weeks": 52,
                 "complete": false,
-                "observed_weeks": 15,
+                "observed_weeks": 16,
                 "return_pct": null,
                 "mfe_pct": 1.52,
                 "mae_pct": -34.1,
@@ -32950,7 +32976,7 @@
                 {
                   "weeks": 26,
                   "complete": false,
-                  "observed_weeks": 15,
+                  "observed_weeks": 16,
                   "return_pct": null,
                   "mfe_pct": 1.52,
                   "mae_pct": -34.1,
@@ -32959,7 +32985,7 @@
                 {
                   "weeks": 52,
                   "complete": false,
-                  "observed_weeks": 15,
+                  "observed_weeks": 16,
                   "return_pct": null,
                   "mfe_pct": 1.52,
                   "mae_pct": -34.1,
@@ -34146,7 +34172,7 @@
               {
                 "weeks": 26,
                 "complete": false,
-                "observed_weeks": 15,
+                "observed_weeks": 16,
                 "return_pct": null,
                 "mfe_pct": 1.52,
                 "mae_pct": -34.1,
@@ -34155,7 +34181,7 @@
               {
                 "weeks": 52,
                 "complete": false,
-                "observed_weeks": 15,
+                "observed_weeks": 16,
                 "return_pct": null,
                 "mfe_pct": 1.52,
                 "mae_pct": -34.1,
@@ -34176,7 +34202,7 @@
                 {
                   "weeks": 26,
                   "complete": false,
-                  "observed_weeks": 15,
+                  "observed_weeks": 16,
                   "return_pct": null,
                   "mfe_pct": 1.52,
                   "mae_pct": -34.1,
@@ -34185,7 +34211,7 @@
                 {
                   "weeks": 52,
                   "complete": false,
-                  "observed_weeks": 15,
+                  "observed_weeks": 16,
                   "return_pct": null,
                   "mfe_pct": 1.52,
                   "mae_pct": -34.1,
@@ -45052,6 +45078,20 @@
         "ma60": 3260.777,
         "ma20_slope_4w_up": false,
         "ma40_slope_4w_up": false
+      },
+      {
+        "date": "2026-12-28",
+        "close": 2194.4,
+        "regime": "confirmed_bear_market",
+        "confirmed_bear_run_weeks": 17,
+        "drawdown_from_trailing_52w_high_pct": -48.4,
+        "return_26w_pct": -45.41,
+        "return_52w_pct": -32.35,
+        "ma20": 2761.474,
+        "ma40": 3252.329,
+        "ma60": 3244.225,
+        "ma20_slope_4w_up": false,
+        "ma40_slope_4w_up": false
       }
     ],
     "parameters": {
@@ -46909,7 +46949,7 @@
               },
               "52": {
                 "complete": false,
-                "observed_weeks": 35,
+                "observed_weeks": 36,
                 "return_pct": null,
                 "mfe_pct": 15.94,
                 "mae_pct": -40.31
@@ -50688,14 +50728,14 @@
           },
           "52": {
             "complete": false,
-            "observed_weeks": 33,
+            "observed_weeks": 34,
             "return_pct": null,
             "mfe_pct": 12.02,
             "mae_pct": -42.33,
             "peak_to_trough_drawdown_pct": -48.52,
-            "below_ma20_weeks": 24,
-            "below_ma40_weeks": 20,
-            "max_consecutive_below_ma40": 18,
+            "below_ma20_weeks": 25,
+            "below_ma40_weeks": 21,
+            "max_consecutive_below_ma40": 19,
             "ma40_break_date": "2026-10-16",
             "ma40_recovered_within_window": false,
             "broke_preconfirmation_13w_low": true,
@@ -51198,7 +51238,7 @@
           },
           "52": {
             "complete": false,
-            "observed_weeks": 33,
+            "observed_weeks": 34,
             "triggered": {
               "ma40_below_2w": true,
               "ma40_below_3w": true,
@@ -58502,7 +58542,7 @@
           },
           "52": {
             "complete": false,
-            "observed_weeks": 37,
+            "observed_weeks": 38,
             "return_pct": null,
             "close_mfe_pct": null,
             "close_mae_pct": null,
@@ -63664,9 +63704,9 @@
         "identity": "2026-06-18__open",
         "start_date": "2026-06-18",
         "end_date": null,
-        "as_of_date": "2026-12-25",
+        "as_of_date": "2026-12-28",
         "status": "open_bear_phase_trough_unconfirmed",
-        "duration_weeks": 27.14,
+        "duration_weeks": 27.57,
         "transition_buffer_weeks_each_side": 13,
         "structural_risk_trigger_dates": {
           "prior_13w_low_break": "2026-07-17",
@@ -63747,7 +63787,7 @@
           "direction": "bear",
           "signal_date": "2026-09-24",
           "episode_start": "2026-09-11",
-          "episode_end": "2026-12-25",
+          "episode_end": "2026-12-28",
           "location": "phase_interior",
           "directional_alignment": "with_phase",
           "weeks_from_phase_start": 14.0,
@@ -63761,7 +63801,7 @@
             "direction": "bear",
             "signal_date": "2026-09-24",
             "episode_start": "2026-09-11",
-            "episode_end": "2026-12-25",
+            "episode_end": "2026-12-28",
             "location": "phase_interior",
             "directional_alignment": "with_phase",
             "weeks_from_phase_start": 14.0,
@@ -63772,7 +63812,7 @@
             "direction": "bear",
             "signal_date": "2026-11-06",
             "episode_start": "2026-10-23",
-            "episode_end": "2026-12-25",
+            "episode_end": "2026-12-28",
             "location": "turning_transition_window",
             "directional_alignment": "with_phase",
             "weeks_from_phase_start": 20.14,
@@ -63794,8 +63834,8 @@
   },
   "rolling_walk_forward_full_cycle_audit": {
     "method": "每周仅使用当周及此前数据重算MA20/40/60和四周斜率；连续达到门槛后才触发，条件失效则撤销。历史标签仅用于归因。",
-    "as_of_date": "2026-12-25",
-    "weekly_state_count": 717,
+    "as_of_date": "2026-12-28",
+    "weekly_state_count": 718,
     "consecutive_weeks_required": 3,
     "transition_windows_weeks_each_side": [
       8,
@@ -75791,13 +75831,31 @@
           "bear_confirmed"
         ],
         "primary_state": "bear_confirmed"
+      },
+      {
+        "date": "2026-12-28",
+        "close": 2194.4,
+        "ready": true,
+        "bull_candidate": false,
+        "bull_candidate_run": 0,
+        "bear_candidate": true,
+        "bear_candidate_run": 17,
+        "bull_confirmed": false,
+        "bull_confirmed_run": 0,
+        "bear_confirmed": true,
+        "bear_confirmed_run": 11,
+        "active_states": [
+          "bear_candidate",
+          "bear_confirmed"
+        ],
+        "primary_state": "bear_confirmed"
       }
     ],
     "state_counts": {
       "bull_candidate": 250,
-      "bear_candidate": 191,
+      "bear_candidate": 192,
       "bull_confirmed": 198,
-      "bear_confirmed": 152
+      "bear_confirmed": 153
     },
     "episode_counts": {
       "bull_candidate": 22,
@@ -76847,8 +76905,8 @@
         "stage": "candidate",
         "start_date": "2026-09-24",
         "trigger_date": "2026-09-24",
-        "end_date": "2026-12-25",
-        "weeks": 14,
+        "end_date": "2026-12-28",
+        "weeks": 15,
         "status": "advanced_to_confirmation",
         "linked_confirmation_start": "2026-11-06"
       },
@@ -77122,8 +77180,8 @@
         "stage": "confirmed",
         "start_date": "2026-11-06",
         "trigger_date": "2026-11-06",
-        "end_date": "2026-12-25",
-        "weeks": 8,
+        "end_date": "2026-12-28",
+        "weeks": 9,
         "status": "open_at_as_of"
       }
     ],
@@ -78325,17 +78383,17 @@
         "start": "2026-06-18",
         "end": null,
         "status": "open_bear_phase_trough_unconfirmed",
-        "as_of_date": "2026-12-25",
+        "as_of_date": "2026-12-28",
         "complete": false,
-        "duration_observed_weeks": 27.14,
+        "duration_observed_weeks": 27.57,
         "first_aligned_candidate": {
           "signal": "bear_candidate",
           "direction": "bear",
           "stage": "candidate",
           "start_date": "2026-09-24",
           "trigger_date": "2026-09-24",
-          "end_date": "2026-12-25",
-          "weeks": 14,
+          "end_date": "2026-12-28",
+          "weeks": 15,
           "status": "advanced_to_confirmation",
           "linked_confirmation_start": "2026-11-06",
           "alignment": "with_phase",
@@ -78347,8 +78405,8 @@
           "stage": "confirmed",
           "start_date": "2026-11-06",
           "trigger_date": "2026-11-06",
-          "end_date": "2026-12-25",
-          "weeks": 8,
+          "end_date": "2026-12-28",
+          "weeks": 9,
           "status": "open_at_as_of",
           "alignment": "with_phase",
           "weeks_from_start": 20.14
@@ -78366,8 +78424,8 @@
             "stage": "candidate",
             "start_date": "2026-09-24",
             "trigger_date": "2026-09-24",
-            "end_date": "2026-12-25",
-            "weeks": 14,
+            "end_date": "2026-12-28",
+            "weeks": 15,
             "status": "advanced_to_confirmation",
             "linked_confirmation_start": "2026-11-06",
             "alignment": "with_phase",
@@ -78379,8 +78437,8 @@
             "stage": "confirmed",
             "start_date": "2026-11-06",
             "trigger_date": "2026-11-06",
-            "end_date": "2026-12-25",
-            "weeks": 8,
+            "end_date": "2026-12-28",
+            "weeks": 9,
             "status": "open_at_as_of",
             "alignment": "with_phase",
             "weeks_from_start": 20.14
@@ -78429,7 +78487,7 @@
   },
   "bear_risk_rule_comparison_audit": {
     "method": "MA20候选、MA40连续两周失守、前13周最低收盘突破、严格MA40熊市结构及其OR/AND组合；所有条件仅用当周及此前周线数据。触发按连续激活episode计数，历史牛熊区间只用于归因。",
-    "as_of_date": "2026-12-25",
+    "as_of_date": "2026-12-28",
     "transition_windows_weeks_each_side": [
       8,
       13,
@@ -81758,12 +81816,12 @@
             "first_trigger_date": "2026-09-24",
             "delay_weeks_from_phase_start": 14.0,
             "trigger_episode_count": 1,
-            "active_weeks": 14,
+            "active_weeks": 15,
             "episodes": [
               {
                 "start_date": "2026-09-24",
-                "end_date": "2026-12-25",
-                "weeks": 14,
+                "end_date": "2026-12-28",
+                "weeks": 15,
                 "preexisting_at_phase_start": false
               }
             ],
@@ -81772,13 +81830,13 @@
                 "transition_buffer_weeks_each_side": 8,
                 "first_interior_trigger_date": "2026-09-24",
                 "interior_trigger_episode_count": 1,
-                "interior_trigger_weeks": 14
+                "interior_trigger_weeks": 15
               },
               "13": {
                 "transition_buffer_weeks_each_side": 13,
                 "first_interior_trigger_date": "2026-09-24",
                 "interior_trigger_episode_count": 1,
-                "interior_trigger_weeks": 14
+                "interior_trigger_weeks": 15
               },
               "20": {
                 "transition_buffer_weeks_each_side": 20,
@@ -81792,12 +81850,12 @@
             "first_trigger_date": "2026-09-04",
             "delay_weeks_from_phase_start": 11.14,
             "trigger_episode_count": 1,
-            "active_weeks": 17,
+            "active_weeks": 18,
             "episodes": [
               {
                 "start_date": "2026-09-04",
-                "end_date": "2026-12-25",
-                "weeks": 17,
+                "end_date": "2026-12-28",
+                "weeks": 18,
                 "preexisting_at_phase_start": false
               }
             ],
@@ -81806,7 +81864,7 @@
                 "transition_buffer_weeks_each_side": 8,
                 "first_interior_trigger_date": "2026-09-04",
                 "interior_trigger_episode_count": 1,
-                "interior_trigger_weeks": 17
+                "interior_trigger_weeks": 18
               },
               "13": {
                 "transition_buffer_weeks_each_side": 13,
@@ -81890,12 +81948,12 @@
             "first_trigger_date": "2026-10-23",
             "delay_weeks_from_phase_start": 18.14,
             "trigger_episode_count": 1,
-            "active_weeks": 10,
+            "active_weeks": 11,
             "episodes": [
               {
                 "start_date": "2026-10-23",
-                "end_date": "2026-12-25",
-                "weeks": 10,
+                "end_date": "2026-12-28",
+                "weeks": 11,
                 "preexisting_at_phase_start": false
               }
             ],
@@ -81904,7 +81962,7 @@
                 "transition_buffer_weeks_each_side": 8,
                 "first_interior_trigger_date": "2026-10-23",
                 "interior_trigger_episode_count": 1,
-                "interior_trigger_weeks": 10
+                "interior_trigger_weeks": 11
               },
               "13": {
                 "transition_buffer_weeks_each_side": 13,
@@ -81924,7 +81982,7 @@
             "first_trigger_date": "2026-07-17",
             "delay_weeks_from_phase_start": 4.14,
             "trigger_episode_count": 3,
-            "active_weeks": 19,
+            "active_weeks": 20,
             "episodes": [
               {
                 "start_date": "2026-07-17",
@@ -81940,8 +81998,8 @@
               },
               {
                 "start_date": "2026-09-04",
-                "end_date": "2026-12-25",
-                "weeks": 17,
+                "end_date": "2026-12-28",
+                "weeks": 18,
                 "preexisting_at_phase_start": false
               }
             ],
@@ -81950,7 +82008,7 @@
                 "transition_buffer_weeks_each_side": 8,
                 "first_interior_trigger_date": "2026-09-04",
                 "interior_trigger_episode_count": 1,
-                "interior_trigger_weeks": 17
+                "interior_trigger_weeks": 18
               },
               "13": {
                 "transition_buffer_weeks_each_side": 13,
@@ -82022,12 +82080,12 @@
             "first_trigger_date": "2026-09-24",
             "delay_weeks_from_phase_start": 14.0,
             "trigger_episode_count": 1,
-            "active_weeks": 14,
+            "active_weeks": 15,
             "episodes": [
               {
                 "start_date": "2026-09-24",
-                "end_date": "2026-12-25",
-                "weeks": 14,
+                "end_date": "2026-12-28",
+                "weeks": 15,
                 "preexisting_at_phase_start": false
               }
             ],
@@ -82036,13 +82094,13 @@
                 "transition_buffer_weeks_each_side": 8,
                 "first_interior_trigger_date": "2026-09-24",
                 "interior_trigger_episode_count": 1,
-                "interior_trigger_weeks": 14
+                "interior_trigger_weeks": 15
               },
               "13": {
                 "transition_buffer_weeks_each_side": 13,
                 "first_interior_trigger_date": "2026-09-24",
                 "interior_trigger_episode_count": 1,
-                "interior_trigger_weeks": 14
+                "interior_trigger_weeks": 15
               },
               "20": {
                 "transition_buffer_weeks_each_side": 20,
@@ -82102,12 +82160,12 @@
             "first_trigger_date": "2026-09-24",
             "delay_weeks_from_phase_start": 14.0,
             "trigger_episode_count": 1,
-            "active_weeks": 14,
+            "active_weeks": 15,
             "episodes": [
               {
                 "start_date": "2026-09-24",
-                "end_date": "2026-12-25",
-                "weeks": 14,
+                "end_date": "2026-12-28",
+                "weeks": 15,
                 "preexisting_at_phase_start": false
               }
             ],
@@ -82116,13 +82174,13 @@
                 "transition_buffer_weeks_each_side": 8,
                 "first_interior_trigger_date": "2026-09-24",
                 "interior_trigger_episode_count": 1,
-                "interior_trigger_weeks": 14
+                "interior_trigger_weeks": 15
               },
               "13": {
                 "transition_buffer_weeks_each_side": 13,
                 "first_interior_trigger_date": "2026-09-24",
                 "interior_trigger_episode_count": 1,
-                "interior_trigger_weeks": 14
+                "interior_trigger_weeks": 15
               },
               "20": {
                 "transition_buffer_weeks_each_side": 20,
@@ -92982,6 +93040,21 @@
         "base_and_ma40": true,
         "base_and_both": true,
         "low_break_plus_strict": true
+      },
+      {
+        "date": "2026-12-28",
+        "close": 2194.4,
+        "ma20_bear_candidate": true,
+        "ma40_below_2w": true,
+        "prior_13w_low_break": false,
+        "strict_ma40_bear": true,
+        "fast_or": true,
+        "selective_and": false,
+        "base_plus_structure": true,
+        "base_and_low_break": false,
+        "base_and_ma40": true,
+        "base_and_both": false,
+        "low_break_plus_strict": false
       }
     ],
     "limitations": [
@@ -92995,14 +93068,14 @@
   },
   "full_cycle_state_machine_audit": {
     "method": "每周基于因果周线候选/确认信号和前13周低点破坏运行状态机；候选失去触发条件后保留宽限周数，随后撤销。无历史牛熊标签参与信号生成。",
-    "as_of_date": "2026-12-25",
+    "as_of_date": "2026-12-28",
     "revoke_grace_weeks": 3,
     "causal_signal_generation": true,
     "retrospective_labels_used_for_signal_generation": false,
     "state_counts": {
       "neutral": 96,
       "bear_watch": 145,
-      "bear_confirmed": 176,
+      "bear_confirmed": 177,
       "recovery_watch": 27,
       "bull_watch": 31,
       "bull_confirmed": 242
@@ -93102,10 +93175,10 @@
         "expected_direction": "bear",
         "first_aligned_state_date": "2026-07-17",
         "aligned_delay_weeks": 4.14,
-        "aligned_weeks": 22,
+        "aligned_weeks": 23,
         "opposing_weeks": 4,
         "neutral_weeks": 2,
-        "observed_weeks": 28,
+        "observed_weeks": 29,
         "recognized": true
       }
     ],
@@ -94039,8 +94112,8 @@
       {
         "state": "bear_confirmed",
         "start_date": "2026-11-20",
-        "end_date": "2026-12-25",
-        "duration_weeks": 6,
+        "end_date": "2026-12-28",
+        "duration_weeks": 7,
         "status": "open_at_as_of"
       }
     ],
@@ -101214,6 +101287,16 @@
         "bull_candidate": false,
         "bull_confirmed": false,
         "prior_13w_low_break": true
+      },
+      {
+        "date": "2026-12-28",
+        "close": 2194.4,
+        "state": "bear_confirmed",
+        "bear_candidate": true,
+        "bear_confirmed": false,
+        "bull_candidate": false,
+        "bull_confirmed": false,
+        "prior_13w_low_break": false
       }
     ],
     "latest_state": "bear_confirmed",
@@ -107041,6 +107124,13 @@
         "bull_confirmation": false,
         "bear_confirmation_candidate": true,
         "direction": "bear"
+      },
+      {
+        "date": "2026-12-28",
+        "close": 2194.4,
+        "bull_confirmation": false,
+        "bear_confirmation_candidate": false,
+        "direction": "bear"
       }
     ],
     "latest_direction": "bear",
@@ -107054,7 +107144,7 @@
   },
   "monthly_candidate_direction_lock_replay": {
     "version": "1.0.2",
-    "as_of_date": "2026-12-25",
+    "as_of_date": "2026-12-28",
     "method": "周线原有三周牛市确认和熊市确认条件完全不变。只有方向为bear或neutral/unknown时，周线牛市确认才要求当周可获得的最近完整月线存在有效V形或慢底候选；方向已为bull时，牛市确认作为延续事件记录，不要求新底部候选。熊市确认不受月线过滤。",
     "baseline_transition_count": 6,
     "gated_transition_count": 6,
@@ -107856,13 +107946,13 @@
     ],
     "latest_direction": "bear",
     "latest_state": {
-      "date": "2026-12-25",
-      "close": 2189.33,
+      "date": "2026-12-28",
+      "close": 2194.4,
       "bull_confirmation": false,
-      "bear_confirmation_candidate": true,
+      "bear_confirmation_candidate": false,
       "direction": "bear",
       "monthly_bottom_candidate_active": false,
-      "monthly_context_date": "2026-11-30"
+      "monthly_context_date": "2026-12-28"
     },
     "weekly_states": [
       {
@@ -114317,6 +114407,15 @@
         "direction": "bear",
         "monthly_bottom_candidate_active": false,
         "monthly_context_date": "2026-11-30"
+      },
+      {
+        "date": "2026-12-28",
+        "close": 2194.4,
+        "bull_confirmation": false,
+        "bear_confirmation_candidate": false,
+        "direction": "bear",
+        "monthly_bottom_candidate_active": false,
+        "monthly_context_date": "2026-12-28"
       }
     ],
     "conflicts": [],
@@ -114334,7 +114433,7 @@
   },
   "four_scheme_incremental_ablation": {
     "version": "1.0.0",
-    "as_of_date": "2026-12-25",
+    "as_of_date": "2026-12-28",
     "scenarios": {
       "raw_weekly": {
         "name": "原始周线确认（不锁方向）",
@@ -115543,7 +115642,7 @@
   },
   "direction_lock_start_date_sensitivity": {
     "version": "1.2.0",
-    "as_of_date": "2026-12-25",
+    "as_of_date": "2026-12-28",
     "full_history_latest_direction": "bear",
     "full_history_transition_dates": [
       "2013-03-22",
@@ -115963,7 +116062,7 @@
     },
     "dense_rolling_start_date_audit": {
       "start_date_method": "every observed weekly bar",
-      "start_dates_tested": 849,
+      "start_dates_tested": 850,
       "tested_warmup_windows_weeks": [
         13,
         14,
@@ -116061,8 +116160,8 @@
       "warmup_window_summary": {
         "13": {
           "warmup_weeks": 13,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 668,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 669,
           "failed_start_dates": 181,
           "direction_mismatch_count": 181,
           "transition_mismatch_count": 131,
@@ -116263,8 +116362,8 @@
         },
         "14": {
           "warmup_weeks": 14,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 679,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 680,
           "failed_start_dates": 170,
           "direction_mismatch_count": 170,
           "transition_mismatch_count": 124,
@@ -116465,8 +116564,8 @@
         },
         "15": {
           "warmup_weeks": 15,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 689,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 690,
           "failed_start_dates": 160,
           "direction_mismatch_count": 160,
           "transition_mismatch_count": 117,
@@ -116667,8 +116766,8 @@
         },
         "16": {
           "warmup_weeks": 16,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 698,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 699,
           "failed_start_dates": 151,
           "direction_mismatch_count": 151,
           "transition_mismatch_count": 110,
@@ -116869,8 +116968,8 @@
         },
         "17": {
           "warmup_weeks": 17,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 707,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 708,
           "failed_start_dates": 142,
           "direction_mismatch_count": 142,
           "transition_mismatch_count": 103,
@@ -117071,8 +117170,8 @@
         },
         "18": {
           "warmup_weeks": 18,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 716,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 717,
           "failed_start_dates": 133,
           "direction_mismatch_count": 133,
           "transition_mismatch_count": 96,
@@ -117273,8 +117372,8 @@
         },
         "19": {
           "warmup_weeks": 19,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 725,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 726,
           "failed_start_dates": 124,
           "direction_mismatch_count": 124,
           "transition_mismatch_count": 89,
@@ -117470,8 +117569,8 @@
         },
         "20": {
           "warmup_weeks": 20,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 734,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 735,
           "failed_start_dates": 115,
           "direction_mismatch_count": 115,
           "transition_mismatch_count": 82,
@@ -117662,8 +117761,8 @@
         },
         "21": {
           "warmup_weeks": 21,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 743,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 744,
           "failed_start_dates": 106,
           "direction_mismatch_count": 106,
           "transition_mismatch_count": 75,
@@ -117849,8 +117948,8 @@
         },
         "22": {
           "warmup_weeks": 22,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 752,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 753,
           "failed_start_dates": 97,
           "direction_mismatch_count": 97,
           "transition_mismatch_count": 68,
@@ -118031,8 +118130,8 @@
         },
         "23": {
           "warmup_weeks": 23,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 761,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 762,
           "failed_start_dates": 88,
           "direction_mismatch_count": 88,
           "transition_mismatch_count": 61,
@@ -118208,8 +118307,8 @@
         },
         "24": {
           "warmup_weeks": 24,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 770,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 771,
           "failed_start_dates": 79,
           "direction_mismatch_count": 79,
           "transition_mismatch_count": 54,
@@ -118380,8 +118479,8 @@
         },
         "25": {
           "warmup_weeks": 25,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 778,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 779,
           "failed_start_dates": 71,
           "direction_mismatch_count": 71,
           "transition_mismatch_count": 48,
@@ -118547,8 +118646,8 @@
         },
         "26": {
           "warmup_weeks": 26,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 785,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 786,
           "failed_start_dates": 64,
           "direction_mismatch_count": 64,
           "transition_mismatch_count": 43,
@@ -118709,8 +118808,8 @@
         },
         "27": {
           "warmup_weeks": 27,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 791,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 792,
           "failed_start_dates": 58,
           "direction_mismatch_count": 58,
           "transition_mismatch_count": 39,
@@ -118871,8 +118970,8 @@
         },
         "28": {
           "warmup_weeks": 28,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 797,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 798,
           "failed_start_dates": 52,
           "direction_mismatch_count": 52,
           "transition_mismatch_count": 35,
@@ -119038,8 +119137,8 @@
         },
         "29": {
           "warmup_weeks": 29,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 803,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 804,
           "failed_start_dates": 46,
           "direction_mismatch_count": 46,
           "transition_mismatch_count": 31,
@@ -119210,8 +119309,8 @@
         },
         "30": {
           "warmup_weeks": 30,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 808,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 809,
           "failed_start_dates": 41,
           "direction_mismatch_count": 41,
           "transition_mismatch_count": 28,
@@ -119387,8 +119486,8 @@
         },
         "31": {
           "warmup_weeks": 31,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 812,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 813,
           "failed_start_dates": 37,
           "direction_mismatch_count": 37,
           "transition_mismatch_count": 26,
@@ -119569,8 +119668,8 @@
         },
         "32": {
           "warmup_weeks": 32,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 816,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 817,
           "failed_start_dates": 33,
           "direction_mismatch_count": 33,
           "transition_mismatch_count": 24,
@@ -119756,8 +119855,8 @@
         },
         "33": {
           "warmup_weeks": 33,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 820,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 821,
           "failed_start_dates": 29,
           "direction_mismatch_count": 29,
           "transition_mismatch_count": 22,
@@ -119948,8 +120047,8 @@
         },
         "34": {
           "warmup_weeks": 34,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 824,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 825,
           "failed_start_dates": 25,
           "direction_mismatch_count": 25,
           "transition_mismatch_count": 20,
@@ -120145,8 +120244,8 @@
         },
         "35": {
           "warmup_weeks": 35,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 828,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 829,
           "failed_start_dates": 21,
           "direction_mismatch_count": 21,
           "transition_mismatch_count": 18,
@@ -120347,8 +120446,8 @@
         },
         "36": {
           "warmup_weeks": 36,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 831,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 832,
           "failed_start_dates": 18,
           "direction_mismatch_count": 18,
           "transition_mismatch_count": 16,
@@ -120549,8 +120648,8 @@
         },
         "37": {
           "warmup_weeks": 37,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 834,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 835,
           "failed_start_dates": 15,
           "direction_mismatch_count": 15,
           "transition_mismatch_count": 14,
@@ -120751,8 +120850,8 @@
         },
         "38": {
           "warmup_weeks": 38,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 837,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 838,
           "failed_start_dates": 12,
           "direction_mismatch_count": 12,
           "transition_mismatch_count": 12,
@@ -120953,8 +121052,8 @@
         },
         "39": {
           "warmup_weeks": 39,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 839,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 840,
           "failed_start_dates": 10,
           "direction_mismatch_count": 10,
           "transition_mismatch_count": 10,
@@ -121123,8 +121222,8 @@
         },
         "40": {
           "warmup_weeks": 40,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 841,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 842,
           "failed_start_dates": 8,
           "direction_mismatch_count": 8,
           "transition_mismatch_count": 8,
@@ -121261,8 +121360,8 @@
         },
         "41": {
           "warmup_weeks": 41,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 843,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 844,
           "failed_start_dates": 6,
           "direction_mismatch_count": 6,
           "transition_mismatch_count": 6,
@@ -121367,8 +121466,8 @@
         },
         "42": {
           "warmup_weeks": 42,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 845,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 846,
           "failed_start_dates": 4,
           "direction_mismatch_count": 4,
           "transition_mismatch_count": 4,
@@ -121441,8 +121540,8 @@
         },
         "43": {
           "warmup_weeks": 43,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 846,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 847,
           "failed_start_dates": 3,
           "direction_mismatch_count": 3,
           "transition_mismatch_count": 3,
@@ -121499,8 +121598,8 @@
         },
         "44": {
           "warmup_weeks": 44,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 847,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 848,
           "failed_start_dates": 2,
           "direction_mismatch_count": 2,
           "transition_mismatch_count": 2,
@@ -121541,8 +121640,8 @@
         },
         "45": {
           "warmup_weeks": 45,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 848,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 849,
           "failed_start_dates": 1,
           "direction_mismatch_count": 1,
           "transition_mismatch_count": 1,
@@ -121567,8 +121666,8 @@
         },
         "46": {
           "warmup_weeks": 46,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121576,8 +121675,8 @@
         },
         "47": {
           "warmup_weeks": 47,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121585,8 +121684,8 @@
         },
         "48": {
           "warmup_weeks": 48,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121594,8 +121693,8 @@
         },
         "49": {
           "warmup_weeks": 49,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121603,8 +121702,8 @@
         },
         "50": {
           "warmup_weeks": 50,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121612,8 +121711,8 @@
         },
         "51": {
           "warmup_weeks": 51,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121621,8 +121720,8 @@
         },
         "52": {
           "warmup_weeks": 52,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121630,8 +121729,8 @@
         },
         "53": {
           "warmup_weeks": 53,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121639,8 +121738,8 @@
         },
         "54": {
           "warmup_weeks": 54,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121648,8 +121747,8 @@
         },
         "55": {
           "warmup_weeks": 55,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121657,8 +121756,8 @@
         },
         "56": {
           "warmup_weeks": 56,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121666,8 +121765,8 @@
         },
         "57": {
           "warmup_weeks": 57,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121675,8 +121774,8 @@
         },
         "58": {
           "warmup_weeks": 58,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121684,8 +121783,8 @@
         },
         "59": {
           "warmup_weeks": 59,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121693,8 +121792,8 @@
         },
         "60": {
           "warmup_weeks": 60,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121702,8 +121801,8 @@
         },
         "61": {
           "warmup_weeks": 61,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121711,8 +121810,8 @@
         },
         "62": {
           "warmup_weeks": 62,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121720,8 +121819,8 @@
         },
         "63": {
           "warmup_weeks": 63,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121729,8 +121828,8 @@
         },
         "64": {
           "warmup_weeks": 64,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121738,8 +121837,8 @@
         },
         "65": {
           "warmup_weeks": 65,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121747,8 +121846,8 @@
         },
         "66": {
           "warmup_weeks": 66,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121756,8 +121855,8 @@
         },
         "67": {
           "warmup_weeks": 67,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121765,8 +121864,8 @@
         },
         "68": {
           "warmup_weeks": 68,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121774,8 +121873,8 @@
         },
         "69": {
           "warmup_weeks": 69,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121783,8 +121882,8 @@
         },
         "70": {
           "warmup_weeks": 70,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121792,8 +121891,8 @@
         },
         "71": {
           "warmup_weeks": 71,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121801,8 +121900,8 @@
         },
         "72": {
           "warmup_weeks": 72,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121810,8 +121909,8 @@
         },
         "73": {
           "warmup_weeks": 73,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121819,8 +121918,8 @@
         },
         "74": {
           "warmup_weeks": 74,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121828,8 +121927,8 @@
         },
         "75": {
           "warmup_weeks": 75,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121837,8 +121936,8 @@
         },
         "76": {
           "warmup_weeks": 76,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121846,8 +121945,8 @@
         },
         "77": {
           "warmup_weeks": 77,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121855,8 +121954,8 @@
         },
         "78": {
           "warmup_weeks": 78,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121864,8 +121963,8 @@
         },
         "79": {
           "warmup_weeks": 79,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121873,8 +121972,8 @@
         },
         "80": {
           "warmup_weeks": 80,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121882,8 +121981,8 @@
         },
         "81": {
           "warmup_weeks": 81,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121891,8 +121990,8 @@
         },
         "82": {
           "warmup_weeks": 82,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121900,8 +121999,8 @@
         },
         "83": {
           "warmup_weeks": 83,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121909,8 +122008,8 @@
         },
         "84": {
           "warmup_weeks": 84,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121918,8 +122017,8 @@
         },
         "85": {
           "warmup_weeks": 85,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121927,8 +122026,8 @@
         },
         "86": {
           "warmup_weeks": 86,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121936,8 +122035,8 @@
         },
         "87": {
           "warmup_weeks": 87,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121945,8 +122044,8 @@
         },
         "88": {
           "warmup_weeks": 88,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121954,8 +122053,8 @@
         },
         "89": {
           "warmup_weeks": 89,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121963,8 +122062,8 @@
         },
         "90": {
           "warmup_weeks": 90,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121972,8 +122071,8 @@
         },
         "91": {
           "warmup_weeks": 91,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121981,8 +122080,8 @@
         },
         "92": {
           "warmup_weeks": 92,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121990,8 +122089,8 @@
         },
         "93": {
           "warmup_weeks": 93,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -121999,8 +122098,8 @@
         },
         "94": {
           "warmup_weeks": 94,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -122008,8 +122107,8 @@
         },
         "95": {
           "warmup_weeks": 95,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -122017,8 +122116,8 @@
         },
         "96": {
           "warmup_weeks": 96,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -122026,8 +122125,8 @@
         },
         "97": {
           "warmup_weeks": 97,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -122035,8 +122134,8 @@
         },
         "98": {
           "warmup_weeks": 98,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -122044,8 +122143,8 @@
         },
         "99": {
           "warmup_weeks": 99,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -122053,8 +122152,8 @@
         },
         "100": {
           "warmup_weeks": 100,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -122062,8 +122161,8 @@
         },
         "101": {
           "warmup_weeks": 101,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -122071,8 +122170,8 @@
         },
         "102": {
           "warmup_weeks": 102,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -122080,8 +122179,8 @@
         },
         "103": {
           "warmup_weeks": 103,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -122089,8 +122188,8 @@
         },
         "104": {
           "warmup_weeks": 104,
-          "start_dates_tested": 849,
-          "fully_matching_start_dates": 849,
+          "start_dates_tested": 850,
+          "fully_matching_start_dates": 850,
           "failed_start_dates": 0,
           "direction_mismatch_count": 0,
           "transition_mismatch_count": 0,
@@ -168889,8 +168988,8 @@
   },
   "direction_lock_persistence_audit": {
     "method": "snapshot at every historical weekly cutoff, then process remaining rows",
-    "checkpoints_tested": 850,
-    "matching_checkpoints": 850,
+    "checkpoints_tested": 851,
+    "matching_checkpoints": 851,
     "failed_checkpoints": 0,
     "full_replay_direction": "bear",
     "full_replay_transition_count": 6,
@@ -171530,7 +171629,7 @@
   },
   "full_cycle_lifecycle_audit": {
     "version": "1.2.5",
-    "as_of_date": "2026-12-25",
+    "as_of_date": "2026-12-28",
     "cycle_identity_audit": {
       "method": "主周期只在因果周线状态首次确认相反方向时切换：bull_confirmed启动牛周期，bear_confirmed启动熊周期；同方向重复确认不新建周期。bear_watch、recovery_watch、bull_watch和neutral均作为当前已确认主周期的子事件。首次确认前记录为周期外观察。不使用事后峰谷标签或未来数据决定当周归属。",
       "cycle_count": 6,
@@ -172176,21 +172275,21 @@
           "direction": "bear",
           "anchor_date": "2026-11-20",
           "anchor_state": "bear_confirmed",
-          "end_date": "2026-12-25",
+          "end_date": "2026-12-28",
           "status": "open_at_data_end",
           "episodes": [
             {
               "state": "bear_confirmed",
               "start_date": "2026-11-20",
-              "end_date": "2026-12-25",
-              "duration_weeks": 6,
+              "end_date": "2026-12-28",
+              "duration_weeks": 7,
               "lifecycle_stage": "bear_trend_continuation",
               "event_role": "major_bear_confirmed",
-              "price_change_pct": -1.03
+              "price_change_pct": -0.8
             }
           ],
           "episode_count": 1,
-          "duration_weeks_observed": 6
+          "duration_weeks_observed": 7
         }
       ],
       "episode_count": 67,
@@ -173058,12 +173157,12 @@
           "state": "bear_confirmed",
           "start_date": "2026-11-20",
           "start_close": 2212.13,
-          "end_date": "2026-12-25",
-          "end_close": 2189.33,
-          "duration_weeks": 6,
+          "end_date": "2026-12-28",
+          "end_close": 2194.4,
+          "duration_weeks": 7,
           "status": "open_at_data_end",
           "lifecycle_stage": "bear_trend_continuation",
-          "price_change_pct": -1.03,
+          "price_change_pct": -0.8,
           "cycle_id": "C06",
           "event_role": "major_bear_confirmed"
         }
@@ -173073,21 +173172,21 @@
         "direction": "bear",
         "anchor_date": "2026-11-20",
         "anchor_state": "bear_confirmed",
-        "end_date": "2026-12-25",
+        "end_date": "2026-12-28",
         "status": "open_at_data_end",
         "episodes": [
           {
             "state": "bear_confirmed",
             "start_date": "2026-11-20",
-            "end_date": "2026-12-25",
-            "duration_weeks": 6,
+            "end_date": "2026-12-28",
+            "duration_weeks": 7,
             "lifecycle_stage": "bear_trend_continuation",
             "event_role": "major_bear_confirmed",
-            "price_change_pct": -1.03
+            "price_change_pct": -0.8
           }
         ],
         "episode_count": 1,
-        "duration_weeks_observed": 6
+        "duration_weeks_observed": 7
       },
       "retrospective_labels_used_for_cycle_identity": false,
       "research_only": true
@@ -173272,7 +173371,7 @@
           "max_rolling_drawdown_pct": -50.06,
           "max_drawdown_date": "2026-11-25",
           "max_drawdown_peak_date": "2026-06-25",
-          "observations": 110,
+          "observations": 111,
           "state_at_trigger": "bear_watch",
           "status": "open_at_data_end",
           "first_bear_watch_within_event": "2026-07-17",
@@ -173423,7 +173522,7 @@
       "research_only": true
     },
     "causal_state_machine": {
-      "weekly_observation_count": 717,
+      "weekly_observation_count": 718,
       "state_episode_count": 67,
       "state_episode_counts": {
         "bull_watch": 7,
@@ -174190,12 +174289,12 @@
           "state": "bear_confirmed",
           "start_date": "2026-11-20",
           "start_close": 2212.13,
-          "end_date": "2026-12-25",
-          "end_close": 2189.33,
-          "duration_weeks": 6,
+          "end_date": "2026-12-28",
+          "end_close": 2194.4,
+          "duration_weeks": 7,
           "status": "open_at_data_end",
           "lifecycle_stage": "bear_trend_continuation",
-          "price_change_pct": -1.03
+          "price_change_pct": -0.8
         }
       ],
       "transitions": [
@@ -175005,13 +175104,13 @@
           "end_date": null,
           "status": "open_bear_phase_trough_unconfirmed",
           "complete": false,
-          "duration_weeks": 27.14,
+          "duration_weeks": 27.57,
           "first_aligned_candidate": {
             "stage": "candidate",
             "direction": "bear",
             "signal_date": "2026-09-24",
             "episode_start": "2026-09-11",
-            "episode_end": "2026-12-25",
+            "episode_end": "2026-12-28",
             "location": "phase_interior",
             "directional_alignment": "with_phase",
             "weeks_from_phase_start": 14.0,
@@ -175022,7 +175121,7 @@
             "direction": "bear",
             "signal_date": "2026-11-06",
             "episode_start": "2026-10-23",
-            "episode_end": "2026-12-25",
+            "episode_end": "2026-12-28",
             "location": "turning_transition_window",
             "directional_alignment": "with_phase",
             "weeks_from_phase_start": 20.14,
@@ -175068,7 +175167,7 @@
             "direction": "bear",
             "signal_date": "2026-09-24",
             "episode_start": "2026-09-11",
-            "episode_end": "2026-12-25",
+            "episode_end": "2026-12-28",
             "location": "phase_interior",
             "directional_alignment": "with_phase",
             "weeks_from_phase_start": 14.0,
@@ -175123,9 +175222,9 @@
           "start_peak_date": "2026-06-18",
           "end_trough_date": null,
           "drawdown_pct": null,
-          "duration_weeks": 27.14,
+          "duration_weeks": 27.57,
           "status": "open_bear_phase_trough_unconfirmed",
-          "as_of_date": "2026-12-25",
+          "as_of_date": "2026-12-28",
           "retrospective_only": true
         }
       ]
@@ -175182,8 +175281,8 @@
         "end_trough_date": null,
         "end_trough_price": null,
         "drawdown_pct": null,
-        "duration_days": 190,
-        "duration_weeks": 27.14,
+        "duration_days": 193,
+        "duration_weeks": 27.57,
         "start_peak_threshold_support_count": 5,
         "end_trough_threshold_support_count": 0,
         "peak_confirmation_dates": [
@@ -175197,9 +175296,9 @@
         "intermediate_peak_count": 0,
         "intermediate_peak_dates": [],
         "status": "open_bear_phase_trough_unconfirmed",
-        "as_of_date": "2026-12-25",
-        "latest_close": 2189.33,
-        "latest_drawdown_from_peak_pct": -48.52,
+        "as_of_date": "2026-12-28",
+        "latest_close": 2194.4,
+        "latest_drawdown_from_peak_pct": -48.4,
         "lowest_close_since_peak": 2189.33,
         "lowest_close_date_since_peak": "2026-12-25",
         "drawdown_to_lowest_close_pct": -48.52,
@@ -175220,59 +175319,59 @@
   "monthly_ema_fan_audit": {
     "version": "1.3.4",
     "method": "日线收盘价聚合为完整自然月最后交易日收盘；EMA3/5/8/10/12/15/20构成主均线扇，EMA50作长期背景；用扇形排序、3个月EMA10斜率和3个月扇形间距变化识别发散/收敛。最后一个自然月若最后数据日早于28日则排除。所有月度状态仅使用该月及以前数据；增加收敛幅度/持续时间联合敏感性和信号后扇宽重新扩张审计。",
-    "as_of_date": "2026-12-25",
-    "latest_completed_month": "2026-11-30",
-    "monthly_observation_count": 198,
-    "state_episode_count": 83,
+    "as_of_date": "2026-12-28",
+    "latest_completed_month": "2026-12-28",
+    "monthly_observation_count": 199,
+    "state_episode_count": 84,
     "state_episode_counts": {
       "insufficient_history": 1,
       "bull_fan_divergence": 10,
       "bull_fan_contraction": 16,
       "bear_fan_contraction": 15,
       "bear_fan_flat": 7,
-      "bear_fan_divergence": 10,
+      "bear_fan_divergence": 11,
       "mixed_or_transition": 12,
       "bull_fan_flat": 12
     },
     "latest_state": {
-      "date": "2026-11-30",
-      "close": 2542.18,
+      "date": "2026-12-28",
+      "close": 2194.4,
       "ema": {
-        "3": 2712.202,
-        "5": 2912.873,
-        "8": 3059.965,
-        "10": 3091.297,
-        "12": 3093.265,
-        "15": 3067.03,
-        "20": 2995.289,
-        "50": 2683.551
+        "3": 2453.301,
+        "5": 2673.382,
+        "8": 2867.617,
+        "10": 2928.225,
+        "12": 2954.978,
+        "15": 2957.952,
+        "20": 2919.014,
+        "50": 2664.369
       },
       "bear_order": false,
       "bull_order": false,
-      "bear_fan_spread_pct": 11.136,
-      "fan_width_pct": 14.99,
-      "fan_width_vs_6m_high_pct": -34.99,
+      "bear_fan_spread_pct": 21.223,
+      "fan_width_pct": 22.997,
+      "fan_width_vs_6m_high_pct": 23.53,
       "fan_contraction_streak_months": 0,
-      "fan_expansion_streak_months": 2,
+      "fan_expansion_streak_months": 3,
       "ema_slopes_3m_pct": {
-        "3": -23.95,
-        "5": -18.932,
-        "8": -13.08,
-        "10": -10.342,
-        "12": -8.256,
-        "15": -5.974,
-        "20": -3.58
+        "3": -26.785,
+        "5": -22.297,
+        "8": -16.514,
+        "10": -13.648,
+        "12": -11.402,
+        "15": -8.876,
+        "20": -6.118
       },
       "ema_positive_slope_count": 0,
       "ema_negative_slope_count": 7,
-      "fan_width_change_3m_pct_point": 0.838,
-      "fan_convergence_1m_pct": 9.27,
+      "fan_width_change_3m_pct_point": 12.431,
+      "fan_convergence_1m_pct": 53.42,
       "fan_convergence_event": false,
-      "fan_spread_change_3m_pct_point": 24.509,
-      "ema10_slope_3m_pct": -10.342,
-      "price_vs_ema50_pct": -5.268,
-      "ema50_slope_3m_pct": 0.027,
-      "state": "bear_fan_flat"
+      "fan_spread_change_3m_pct_point": 28.928,
+      "ema10_slope_3m_pct": -13.648,
+      "price_vs_ema50_pct": -17.639,
+      "ema50_slope_3m_pct": -1.341,
+      "state": "bear_fan_divergence"
     },
     "episodes": [
       {
@@ -176019,6 +176118,15 @@
         "start_close": 2542.18,
         "end_close": 2542.18,
         "end_date": "2026-11-30",
+        "duration_months": 1,
+        "price_change_pct": 0.0
+      },
+      {
+        "state": "bear_fan_divergence",
+        "start_date": "2026-12-28",
+        "start_close": 2194.4,
+        "end_close": 2194.4,
+        "end_date": "2026-12-28",
         "duration_months": 1,
         "price_change_pct": 0.0
       }
@@ -183943,6 +184051,46 @@
         "price_vs_ema50_pct": -5.268,
         "ema50_slope_3m_pct": 0.027,
         "state": "bear_fan_flat"
+      },
+      {
+        "date": "2026-12-28",
+        "close": 2194.4,
+        "ema": {
+          "3": 2453.301,
+          "5": 2673.382,
+          "8": 2867.617,
+          "10": 2928.225,
+          "12": 2954.978,
+          "15": 2957.952,
+          "20": 2919.014,
+          "50": 2664.369
+        },
+        "bear_order": false,
+        "bull_order": false,
+        "bear_fan_spread_pct": 21.223,
+        "fan_width_pct": 22.997,
+        "fan_width_vs_6m_high_pct": 23.53,
+        "fan_contraction_streak_months": 0,
+        "fan_expansion_streak_months": 3,
+        "ema_slopes_3m_pct": {
+          "3": -26.785,
+          "5": -22.297,
+          "8": -16.514,
+          "10": -13.648,
+          "12": -11.402,
+          "15": -8.876,
+          "20": -6.118
+        },
+        "ema_positive_slope_count": 0,
+        "ema_negative_slope_count": 7,
+        "fan_width_change_3m_pct_point": 12.431,
+        "fan_convergence_1m_pct": 53.42,
+        "fan_convergence_event": false,
+        "fan_spread_change_3m_pct_point": 28.928,
+        "ema10_slope_3m_pct": -13.648,
+        "price_vs_ema50_pct": -17.639,
+        "ema50_slope_3m_pct": -1.341,
+        "state": "bear_fan_divergence"
       }
     ],
     "lifecycle_audit": {
@@ -186122,6 +186270,17 @@
           "fan_width_36m_percentile": 47.2,
           "ema10_slope_3m_pct": -10.342,
           "fan_width_change_3m_pct_point": 0.838,
+          "bear_order": false,
+          "bull_order": false
+        },
+        {
+          "date": "2026-12-28",
+          "close": 2194.4,
+          "state": "mixed_transition",
+          "fan_width_pct": 22.997,
+          "fan_width_36m_percentile": 94.4,
+          "ema10_slope_3m_pct": -13.648,
+          "fan_width_change_3m_pct_point": 12.431,
           "bear_order": false,
           "bull_order": false
         }
@@ -189328,9 +189487,9 @@
               "max_drawdown_pct": -0.57
             },
             "12": {
-              "status": "pending",
-              "return_pct": null,
-              "max_drawdown_pct": null
+              "status": "complete",
+              "return_pct": -31.49,
+              "max_drawdown_pct": -31.49
             }
           }
         },
@@ -189474,12 +189633,12 @@
         {
           "state": "mixed_transition",
           "start_date": "2026-08-31",
-          "last_date": "2026-11-30",
+          "last_date": "2026-12-28",
           "start_close": 3438.68,
-          "end_close": 2542.18,
-          "count": 4,
-          "end_date": "2026-11-30",
-          "duration_months": 4,
+          "end_close": 2194.4,
+          "count": 5,
+          "end_date": "2026-12-28",
+          "duration_months": 5,
           "pre_context": {
             "prior_6m_bear_expansion_months": 0,
             "prior_12m_bear_expansion_months": 0,
@@ -189498,7 +189657,7 @@
             "start_bear_order": false,
             "start_bull_order": false
           },
-          "price_change_pct": -26.07,
+          "price_change_pct": -36.18,
           "forward_outcomes": {
             "3": {
               "status": "complete",
@@ -190283,6 +190442,12 @@
             "price_cross_below_ema20",
             "price_cross_below_ema50"
           ]
+        },
+        {
+          "date": "2026-12-28",
+          "events": [
+            "ema50_slope_down"
+          ]
         }
       ],
       "compression_transition_sequences": [
@@ -190757,7 +190922,7 @@
         "bull_fan_flat": 11,
         "bull_top_transition": 3,
         "fan_compression": 32,
-        "mixed_transition": 40
+        "mixed_transition": 41
       },
       "method": "每月仅使用当月及之前数据；扇宽分位数采用截至当月的滚动36个月窗口。未来3/6/12个月收益与最大回撤仅为事后结果审计。"
     },
@@ -196644,7 +196809,7 @@
   "monthly_fan_three_path_audit": {
     "version": "1.4.0",
     "research_only": true,
-    "latest_completed_month": "2026-11-30",
+    "latest_completed_month": "2026-12-28",
     "latest_paths": {
       "v_shape_recovery": {
         "status": "inactive",
@@ -196655,8 +196820,8 @@
         "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
       },
       "slow_base_formation": {
-        "status": "watch",
-        "watch": true,
+        "status": "inactive",
+        "watch": false,
         "candidate": false,
         "candidate_start_date": null,
         "streak_months": 0,
@@ -204196,6 +204361,44 @@
             "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
           }
         }
+      },
+      {
+        "date": "2026-12-28",
+        "close": 2194.4,
+        "monthly_state": "bear_fan_divergence",
+        "fan_width_pct": 22.997,
+        "ema_positive_slope_count": 0,
+        "ema_negative_slope_count": 7,
+        "ema20_slope_3m_pct": -6.118,
+        "price_vs_ema50_pct": -17.639,
+        "ema50_slope_3m_pct": -1.341,
+        "paths": {
+          "v_shape_recovery": {
+            "status": "inactive",
+            "watch": false,
+            "candidate": false,
+            "candidate_start_date": null,
+            "streak_months": 0,
+            "reason": "短快线转正并观察EMA10/20改善；不要求先压缩；EMA20三月斜率超过5%视为后段反弹暂缓"
+          },
+          "slow_base_formation": {
+            "status": "inactive",
+            "watch": false,
+            "candidate": false,
+            "candidate_start_date": null,
+            "streak_months": 0,
+            "reason": "空头背景+扇收敛/压缩后保留12个月观察窗口；EMA20三月斜率0—5%；EMA50非门槛"
+          },
+          "bull_continuation": {
+            "status": "inactive",
+            "watch": false,
+            "candidate": false,
+            "candidate_start_date": null,
+            "overextended": false,
+            "streak_months": 0,
+            "reason": "既有多头排列与扇扩张，EMA50三月斜率为正且价格距EMA50不超过30%；超出则标记过度延伸；不归类为新底部"
+          }
+        }
       }
     ],
     "weekly_signal_count": 17,
@@ -204868,7 +205071,7 @@
         }
       },
       "monthly_concurrency": {
-        "0": 173,
+        "0": 174,
         "1": 10,
         "2": 14,
         "3": 1
@@ -205337,7 +205540,7 @@
         "slow_base_formation": 7,
         "bull_continuation": 12
       },
-      "as_of_date": "2026-12-25",
+      "as_of_date": "2026-12-28",
       "method": "路径候选/连续确认的连续月区间构成路径事件；区间相交计为路径重叠；三路径任一激活构成联合事件；V形/慢底匹配严格周线确认，多头延续不作为底部路径，不参与确认链接；未满52周观察期的底部路径事件保留pending。"
     },
     "path_attribution_audit": {
@@ -207521,6 +207724,17 @@
           "prior_11m_bear_expansion_months": 0,
           "raw_v_status": "inactive",
           "raw_slow_status": "watch",
+          "raw_continuation_status": "inactive"
+        },
+        {
+          "date": "2026-12-28",
+          "v_active": false,
+          "slow_active": false,
+          "continuation_context": false,
+          "attribution": "unclassified_transition",
+          "prior_11m_bear_expansion_months": 0,
+          "raw_v_status": "inactive",
+          "raw_slow_status": "inactive",
           "raw_continuation_status": "inactive"
         }
       ],
@@ -214125,7 +214339,7 @@
   "bottom_candidate_lifecycle_audit": {
     "version": "1.4.5",
     "research_only": true,
-    "as_of_date": "2026-12-25",
+    "as_of_date": "2026-12-28",
     "analysis_start": "2013-01-01",
     "dedup_days": 91,
     "expiry_months": [
@@ -217288,7 +217502,7 @@
         "next_month_status": "watch",
         "ended_by_state_machine": true,
         "first_deterioration_2m_date": "2025-06-30",
-        "first_deterioration_3m_date": null,
+        "first_deterioration_3m_date": "2026-12-28",
         "episode_sequence": 4,
         "previous_candidate_start_date": "2019-09-30",
         "gap_months_from_previous_active": 58,
@@ -217306,7 +217520,7 @@
         "next_month_status": "inactive",
         "ended_by_state_machine": true,
         "first_deterioration_2m_date": "2025-06-30",
-        "first_deterioration_3m_date": null,
+        "first_deterioration_3m_date": "2026-12-28",
         "episode_sequence": 5,
         "previous_candidate_start_date": "2019-09-30",
         "gap_months_from_previous_active": 58,
@@ -217324,7 +217538,7 @@
         "next_month_status": "inactive",
         "ended_by_state_machine": true,
         "first_deterioration_2m_date": "2026-11-30",
-        "first_deterioration_3m_date": null,
+        "first_deterioration_3m_date": "2026-12-28",
         "episode_sequence": 5,
         "previous_candidate_start_date": "2024-11-29",
         "gap_months_from_previous_active": 3,
@@ -217342,7 +217556,7 @@
         "next_month_status": "watch",
         "ended_by_state_machine": true,
         "first_deterioration_2m_date": "2026-11-30",
-        "first_deterioration_3m_date": null,
+        "first_deterioration_3m_date": "2026-12-28",
         "episode_sequence": 6,
         "previous_candidate_start_date": "2024-11-29",
         "gap_months_from_previous_active": 4,
@@ -217367,8 +217581,8 @@
       }
     },
     "current_snapshot": {
-      "signal_date": "2026-12-25",
-      "monthly_context_date": "2026-11-30",
+      "signal_date": "2026-12-28",
+      "monthly_context_date": "2026-12-28",
       "paths": {},
       "current_path_states": {
         "v_shape_recovery": {
@@ -217379,8 +217593,8 @@
           "streak_months": 0
         },
         "slow_base_formation": {
-          "status": "watch",
-          "watch": true,
+          "status": "inactive",
+          "watch": false,
           "candidate": false,
           "candidate_start_date": null,
           "streak_months": 0
@@ -217389,23 +217603,23 @@
       "latest_episodes": {
         "v_shape_recovery": {
           "candidate_start_date": "2025-07-31",
-          "age_months": 16,
+          "age_months": 17,
           "current_status": "inactive",
           "state_active": false,
           "last_active_month": "2025-07-31",
           "state_end_status": "watch",
           "deterioration_2m_date": "2026-11-30",
-          "deterioration_3m_date": null
+          "deterioration_3m_date": "2026-12-28"
         },
         "slow_base_formation": {
           "candidate_start_date": "2025-07-31",
-          "age_months": 16,
-          "current_status": "watch",
+          "age_months": 17,
+          "current_status": "inactive",
           "state_active": false,
           "last_active_month": "2025-07-31",
           "state_end_status": "inactive",
           "deterioration_2m_date": "2026-11-30",
-          "deterioration_3m_date": null
+          "deterioration_3m_date": "2026-12-28"
         }
       },
       "expiry": {
@@ -219422,7 +219636,7 @@
   },
   "bottom_reversal_state_machine_audit": {
     "method": "逐周因果状态机：下跌衰竭→底部构筑候选→反弹→回踩→守住前低→趋势修复→严格周线牛市确认。每周最多发生一次状态转移；历史牛熊背景只用于事后归因。前瞻收益仅用于事后验收。",
-    "as_of_date": "2026-12-25",
+    "as_of_date": "2026-12-28",
     "parameters": {
       "rebound_pct": 8.0,
       "pullback_pct": 5.0,
@@ -219446,7 +219660,7 @@
       "retest_watch": 8,
       "retest_defended": 41,
       "reversal_watch": 92,
-      "exhaustion_watch": 103,
+      "exhaustion_watch": 104,
       "bull_confirmed": 61
     },
     "transition_counts": {
@@ -220599,14 +220813,14 @@
             },
             "26": {
               "complete": false,
-              "observed_weeks": 21,
+              "observed_weeks": 22,
               "return_pct": null,
               "mfe_pct": 8.44,
               "mae_pct": -34.53
             },
             "52": {
               "complete": false,
-              "observed_weeks": 21,
+              "observed_weeks": 22,
               "return_pct": null,
               "mfe_pct": 8.44,
               "mae_pct": -34.53
@@ -220622,14 +220836,14 @@
             },
             "26": {
               "complete": false,
-              "observed_weeks": 15,
+              "observed_weeks": 16,
               "return_pct": null,
               "mfe_pct": 1.52,
               "mae_pct": -34.1
             },
             "52": {
               "complete": false,
-              "observed_weeks": 15,
+              "observed_weeks": 16,
               "return_pct": null,
               "mfe_pct": 1.52,
               "mae_pct": -34.1
@@ -228598,6 +228812,17 @@
         "trend_reversal_watch": false,
         "bull_trend_confirmed": false,
         "regime_at_date_for_attribution_only": "confirmed_bear_market"
+      },
+      {
+        "date": "2026-12-28",
+        "close": 2194.4,
+        "state": "exhaustion_watch",
+        "transition_reason": null,
+        "bottom_base_candidate": false,
+        "downside_exhaustion_candidate": false,
+        "trend_reversal_watch": false,
+        "bull_trend_confirmed": false,
+        "regime_at_date_for_attribution_only": "confirmed_bear_market"
       }
     ],
     "research_only": true,
@@ -228612,7 +228837,7 @@
   },
   "dual_path_cycle_audit": {
     "version": "1.2.0",
-    "as_of_date": "2026-12-25",
+    "as_of_date": "2026-12-28",
     "method": "先将连续周候选信号压缩为episode，再将早期衰竭与底部构筑候选按时间窗口合并为同一轮恢复事件；V形直接恢复与底部回踩路径共享同一个严格周线牛市确认终点。历史背景仅用于事后归因，未来数据仅用于确认后持续性审计。",
     "merge_window_sensitivity_episode_counts": {
       "13": 10,
@@ -229245,7 +229470,7 @@
   },
   "causal_dual_path_replay": {
     "version": "1.2.1",
-    "as_of_date": "2026-12-25",
+    "as_of_date": "2026-12-28",
     "weekly_snapshots": [
       {
         "date": "2013-01-04",
@@ -237133,6 +237358,17 @@
         "strict_bull_signal": false,
         "information_cutoff": "2026-12-25",
         "uses_future_data": false
+      },
+      {
+        "date": "2026-12-28",
+        "close": 2194.4,
+        "path_a_state": "bear_trend",
+        "path_b_state": "exhaustion_watch",
+        "exhaustion_signal": false,
+        "trend_repair_signal": false,
+        "strict_bull_signal": false,
+        "information_cutoff": "2026-12-28",
+        "uses_future_data": false
       }
     ],
     "transition_count": 212,
@@ -238762,7 +238998,7 @@
   },
   "confirmation_quality_audit": {
     "version": "1.2.2",
-    "as_of_date": "2026-12-25",
+    "as_of_date": "2026-12-28",
     "confirmation_event_count": 15,
     "dedup_sensitivity": {
       "13": 11,
@@ -239082,12 +239318,12 @@
           },
           "52": {
             "complete": false,
-            "observed_weeks": 35,
+            "observed_weeks": 36,
             "return_pct": null,
             "mfe_pct": 15.94,
             "mae_pct": -40.31,
-            "weeks_below_ma40": 20,
-            "longest_consecutive_weeks_below_ma40": 18,
+            "weeks_below_ma40": 21,
+            "longest_consecutive_weeks_below_ma40": 19,
             "first_ma40_break_date": "2026-07-17"
           }
         },
@@ -239879,12 +240115,12 @@
           },
           "52": {
             "complete": false,
-            "observed_weeks": 35,
+            "observed_weeks": 36,
             "return_pct": null,
             "mfe_pct": 15.94,
             "mae_pct": -40.31,
-            "weeks_below_ma40": 20,
-            "longest_consecutive_weeks_below_ma40": 18,
+            "weeks_below_ma40": 21,
+            "longest_consecutive_weeks_below_ma40": 19,
             "first_ma40_break_date": "2026-07-17"
           }
         },
@@ -239907,7 +240143,7 @@
   },
   "weekly_monthly_cross_layer_audit": {
     "version": "1.4.7",
-    "as_of_date": "2026-12-25",
+    "as_of_date": "2026-12-28",
     "confirmation_event_count": 15,
     "dedup_sensitivity": {
       "13": {
@@ -242747,12 +242983,12 @@
             },
             "52": {
               "complete": false,
-              "observed_weeks": 35,
+              "observed_weeks": 36,
               "return_pct": null,
               "mfe_pct": 15.94,
               "mae_pct": -40.31,
-              "weeks_below_ma40": 20,
-              "longest_consecutive_weeks_below_ma40": 18,
+              "weeks_below_ma40": 21,
+              "longest_consecutive_weeks_below_ma40": 19,
               "first_ma40_break_date": "2026-07-17"
             }
           }
@@ -242776,7 +243012,7 @@
           },
           "52": {
             "complete": false,
-            "observed_weeks": 35,
+            "observed_weeks": 36,
             "return_pct": null,
             "mfe_pct": 15.94,
             "mae_pct": -40.31
@@ -247545,7 +247781,7 @@
       "early_restart": "此前6个月至少3个月处于多头排列且EMA20/EMA50三月斜率为正；前一个月多头排列且扇收敛连续至少2个月；当前月多头排列、收盘高于EMA20、EMA20/EMA50三月斜率均为正、扇宽较前月扩大；当前月V形/慢底候选未激活。",
       "confirmed_reexpansion": "此前6个月至少出现过连续2个月扇收敛，且至少3个月处于成熟多头；当前月多头排列、收盘高于EMA20、EMA20/EMA50斜率均为正，月线状态已进入bull_fan_divergence且扇扩张连续至少2个月；当前月V形/慢底候选未激活。该口径要求真正的多月扇扩张，不把第一个月的微弱反弹当成再启动。"
     },
-    "monthly_state_observations": 167,
+    "monthly_state_observations": 168,
     "early_restart": {
       "signal_months": 6,
       "candidate_events": [
@@ -247774,10 +248010,10 @@
             },
             "12": {
               "complete": false,
-              "observed_months": 10,
+              "observed_months": 11,
               "return_pct": null,
               "mfe_pct": 29.77,
-              "mae_pct": -27.87,
+              "mae_pct": -34.42,
               "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
             }
           },
@@ -247821,10 +248057,10 @@
             },
             "12": {
               "complete": false,
-              "observed_months": 7,
+              "observed_months": 8,
               "return_pct": null,
               "mfe_pct": 18.1,
-              "mae_pct": -34.36,
+              "mae_pct": -40.32,
               "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
             }
           },
@@ -248271,10 +248507,10 @@
             },
             "12": {
               "complete": false,
-              "observed_months": 6,
+              "observed_months": 7,
               "return_pct": null,
               "mfe_pct": 7.55,
-              "mae_pct": -40.23,
+              "mae_pct": -45.66,
               "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
             }
           },
@@ -248309,19 +248545,19 @@
               "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
             },
             "6": {
-              "complete": false,
-              "observed_months": 5,
-              "return_pct": null,
+              "complete": true,
+              "observed_months": 6,
+              "return_pct": -49.47,
               "mfe_pct": 0.0,
-              "mae_pct": -44.42,
+              "mae_pct": -49.47,
               "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
             },
             "12": {
               "complete": false,
-              "observed_months": 5,
+              "observed_months": 6,
               "return_pct": null,
               "mfe_pct": 0.0,
-              "mae_pct": -44.42,
+              "mae_pct": -49.47,
               "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
             }
           },
@@ -248519,10 +248755,10 @@
           },
           "forward_6m": {
             "events": 1,
-            "complete": 0,
+            "complete": 1,
             "positive_return_events": 0,
-            "median_return_pct": null,
-            "median_monthly_close_mae_pct": null
+            "median_return_pct": -49.47,
+            "median_monthly_close_mae_pct": -49.47
           },
           "forward_12m": {
             "events": 1,
@@ -248688,16 +248924,16 @@
             },
             "12": {
               "complete": false,
-              "observed_months": 6,
+              "observed_months": 7,
               "bull_order_months": 2,
               "ema50_positive_slope_months": 6,
               "price_above_ema50_months": 4,
               "joint_healthy_months": 2,
               "return_pct": null,
-              "monthly_close_mae_pct": -40.23,
+              "monthly_close_mae_pct": -45.66,
               "first_break_dates": {
                 "bull_order": "2026-08-31",
-                "ema50_slope": null,
+                "ema50_slope": "2026-12-28",
                 "price_below_ema50": "2026-10-30"
               }
             }
@@ -248994,7 +249230,7 @@
           "medium_close_below_ema10_and_slope_nonpositive": "2026-09-30",
           "slow_close_below_ema20_and_slope_nonpositive": "2026-10-30",
           "price_below_ema50": "2026-10-30",
-          "ema50_slope_nonpositive": null,
+          "ema50_slope_nonpositive": "2026-12-28",
           "bear_ema_fan_order": null
         },
         "forward_outcomes": {
@@ -249006,17 +249242,17 @@
             "mae_measure": "未来月末收盘价最大不利偏离，不含月内盘中极值"
           },
           "6": {
-            "complete": false,
-            "observed_months": 5,
-            "return_pct": null,
-            "monthly_close_mae_pct": -44.42,
+            "complete": true,
+            "observed_months": 6,
+            "return_pct": -49.47,
+            "monthly_close_mae_pct": -49.47,
             "mae_measure": "未来月末收盘价最大不利偏离，不含月内盘中极值"
           },
           "12": {
             "complete": false,
-            "observed_months": 5,
+            "observed_months": 6,
             "return_pct": null,
-            "monthly_close_mae_pct": -44.42,
+            "monthly_close_mae_pct": -49.47,
             "mae_measure": "未来月末收盘价最大不利偏离，不含月内盘中极值"
           }
         }
@@ -249069,7 +249305,7 @@
       "price_below_ema10_with_nonpositive_slope": "月收盘低于EMA10且EMA10三月斜率<=0",
       "structural_confirmation": "收盘低于EMA20且EMA20斜率<=0，或收盘低于EMA50且EMA50斜率<=0"
     },
-    "monthly_observations": 198,
+    "monthly_observations": 199,
     "episode_count": 8,
     "episodes": [
       {
@@ -250442,7 +250678,7 @@
         "peak_score_date": "2026-09-30",
         "first_high_risk_date": "2026-09-30",
         "first_structural_confirmation_date": "2026-10-30",
-        "months": 3,
+        "months": 4,
         "monthly_trace": [
           {
             "date": "2026-09-30",
@@ -250476,10 +250712,21 @@
               "price_below_ema10_with_nonpositive_slope": true
             },
             "structural_confirmation": true
+          },
+          {
+            "date": "2026-12-28",
+            "score": 3,
+            "components": {
+              "fast_momentum_deterioration": true,
+              "negative_slope_breadth": true,
+              "fan_contraction_streak": false,
+              "price_below_ema10_with_nonpositive_slope": true
+            },
+            "structural_confirmation": true
           }
         ],
         "revoked_date": null,
-        "end_date": "2026-11-30",
+        "end_date": "2026-12-28",
         "revocation_reason": "截至数据末端仍未撤销"
       }
     ],
@@ -250690,9 +250937,9 @@
     "version": "1.6.2",
     "research_only": true,
     "method": "OHLCV聚合至完整月线；价格动量、量能和月内高低振幅独立计算；只使用顶部日期之前可用月份。",
-    "data_months": 198,
+    "data_months": 199,
     "data_start": "2010-06-30",
-    "data_end": "2026-11-30",
+    "data_end": "2026-12-28",
     "feature_definitions": {
       "price_momentum_negative": "1个月和3个月收益均为负",
       "price_momentum_decelerating": "1个月收益较前一个月下降至少5个百分点",
@@ -251176,8 +251423,8 @@
   },
   "top_data_quality_audit": {
     "version": "1.6.4",
-    "as_of_date": "2026-12-25",
-    "daily_rows": 4025,
+    "as_of_date": "2026-12-28",
+    "daily_rows": 4026,
     "volume": {
       "status": "normalized_no_10x_break_detected",
       "unit": "shares",
@@ -261400,6 +261647,20 @@
         "ma60": 3260.777,
         "ma20_4w_change_pct": -7.54,
         "ma40_4w_change_pct": -2.96,
+        "bull_structure": false,
+        "bear_structure": true,
+        "bear_warning_3w": true,
+        "bull_confirmation_3w": false,
+        "state": "熊市确认"
+      },
+      {
+        "week_end": "2026-12-28",
+        "close": 2194.4,
+        "ma20": 2761.474,
+        "ma40": 3252.329,
+        "ma60": 3244.225,
+        "ma20_4w_change_pct": -8.26,
+        "ma40_4w_change_pct": -3.09,
         "bull_structure": false,
         "bear_structure": true,
         "bear_warning_3w": true,
