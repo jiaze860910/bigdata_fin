@@ -1,0 +1,43 @@
+name: CYB causal observation QA
+on:
+  push:
+    branches:
+      - warning-system-v1
+    paths:
+      - "tools/cyb_online_causal_observation_update.py"
+      - "tests/test_cyb_online_causal_observation_update.py"
+      - "data/warning_system_v1/cyb_online_causal_observation_*.csv"
+      - ".github/workflows/cyb-online-observation-qa.yml"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  static-and-contract-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: warning-system-v1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile updater
+        run: python -m py_compile tools/cyb_online_causal_observation_update.py
+      - name: Run contract tests
+        run: python -m unittest discover -s tests -p "test_cyb_online_causal_observation_update.py" -v
+      - name: Check historical panel integrity
+        run: |
+          python - <<'PY'
+          import csv
+          from pathlib import Path
+          p=Path("data/warning_system_v1/cyb_online_causal_observation_panel_v0_1.csv")
+          with p.open(encoding="utf-8-sig", newline="") as f:
+              rows=list(csv.DictReader(f))
+          assert len(rows)==849, f"expected 849 historical rows, got {len(rows)}"
+          dates=[r["week_date"] for r in rows]
+          assert dates==sorted(dates), "panel dates are not ordered"
+          assert len(dates)==len(set(dates)), "duplicate weekly dates"
+          assert rows[-1]["week_date"]=="2026-12-21", rows[-1]["week_date"]
+          assert all(r["rule_status"]=="DESCRIPTIVE_CAUSAL_OBSERVATION_NOT_A_TRADING_SIGNAL" for r in rows)
+          print(f"PASS: {len(rows)} ordered unique weekly observations; {dates[0]} to {dates[-1]}")
+          PY
