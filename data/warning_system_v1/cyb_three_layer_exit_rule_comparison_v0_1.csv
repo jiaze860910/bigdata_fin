@@ -1,0 +1,16 @@
+layer,layer_name,exit_mode,exit_rule,episodes,closed_episodes,open_episodes,median_span_weeks,mean_span_weeks,max_span_weeks,median_first_interruption_to_exit_weeks,reactivated_within_1w,reactivated_within_2w,reactivated_within_3w
+E20,EMA20压力层,OR_BASE,任一条件失效即退出,41,40,1,5,9.2,46,1,0,12,18
+E20,EMA20压力层,TWO_WEEK_CLEAR,连续2周联合触发失效才退出,29,28,1,10,14.3,53,2,0,6,6
+E20,EMA20压力层,PRICE_RECLAIM,价格站回均线即退出,40,39,1,5,9.4,46,1,0,12,17
+E20,EMA20压力层,SLOPE_TURN,均线斜率转平/上即退出,27,26,1,11,15.7,53,3,0,2,4
+E20,EMA20压力层,BOTH_CLEAR,价格站回且斜率转平/上才退出,25,24,1,15,17.2,53,3,0,1,2
+E40,EMA40中期环境层,OR_BASE,任一条件失效即退出,22,21,1,5,17.6,82,1,0,7,10
+E40,EMA40中期环境层,TWO_WEEK_CLEAR,连续2周联合触发失效才退出,15,14,1,16,27.3,89,2,0,3,5
+E40,EMA40中期环境层,PRICE_RECLAIM,价格站回均线即退出,22,21,1,5,17.6,82,1,0,7,10
+E40,EMA40中期环境层,SLOPE_TURN,均线斜率转平/上即退出,10,9,1,16,43.3,137,7,0,0,0
+E40,EMA40中期环境层,BOTH_CLEAR,价格站回且斜率转平/上才退出,10,9,1,16,43.5,137,9,0,0,0
+E60,EMA60慢速趋势层,OR_BASE,任一条件失效即退出,12,11,1,5,31.6,129,1,0,3,3
+E60,EMA60慢速趋势层,TWO_WEEK_CLEAR,连续2周联合触发失效才退出,9,8,1,10,43.3,132,2,0,0,2
+E60,EMA60慢速趋势层,PRICE_RECLAIM,价格站回均线即退出,12,11,1,5,31.6,129,1,0,3,3
+E60,EMA60慢速趋势层,SLOPE_TURN,均线斜率转平/上即退出,7,6,1,10,59.6,158,7,0,0,0
+E60,EMA60慢速趋势层,BOTH_CLEAR,价格站回且斜率转平/上才退出,7,6,1,10,59.6,158,7,0,0,0
