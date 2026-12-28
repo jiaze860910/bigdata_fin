@@ -123,6 +123,14 @@ class WeeklyUpdaterRuntimeTests(unittest.TestCase):
         self.assertEqual(result["status"], "IDEMPOTENT_NOOP")
         self.assertEqual(before, after)
 
+    def test_dry_run_does_not_write_any_file(self):
+        before = {k: v.read_bytes() for k, v in self.paths.items() if v.exists()}
+        result = json.loads(self.run_main("--dry-run"))
+        after = {k: v.read_bytes() for k, v in self.paths.items() if v.exists()}
+        self.assertEqual(result["status"], "DRY_RUN_VALIDATED")
+        self.assertEqual(before, after)
+        self.assertFalse(self.paths["current"].exists())
+
     def test_older_source_week_is_rejected_without_writing(self):
         for name in ("tech", "trend", "six"):
             rows = read_csv(self.paths[name])[:1]
