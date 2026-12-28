@@ -1,0 +1,4 @@
+outcome_group,event_count,with_observations,with_four_weeks,median_window_observations,median_low_buffer_pct_end,median_low_buffer_pct_change,median_close_buffer_pct_end,median_close_buffer_pct_change,median_rsi14_end,median_rsi14_change,median_macd_hist_end,median_macd_hist_change,median_ema40_slope_8w_end,median_ema60_slope_13w_end,median_near3_weeks,median_falling_low_weeks,median_rsi_down_weeks,median_macd_down_weeks,median_close_rebound_spread_change
+BREACHED,37,37,25,4,-1.846582,-6.1007750000000005,-0.510837,-5.7131739999999995,33.749895,-4.8441370000000035,-16.517477,-4.943894999999998,-3.207559,-3.72102,2,3,2,2,0
+REPLACED_NO_BREACH,6,6,6,4,37.621671,-1.0168670000000013,40.317398,3.3885359999999984,49.213209,4.05106,-27.832403,-17.998277,0.288397,5.060979,0,2,2,3,3.8528340000000014
+RIGHT_CENSORED,1,1,0,2,1.592568,-4.626429,1.592568,-6.916905,28.740217,-2.764350999999998,-51.413903,5.947560000000003,-9.581975,-8.441413,1,1,1,0,-2.290476
