@@ -1,17 +1,166 @@
+import contextlib
+import csv
+import io
+import json
+import sys
+import tempfile
 import unittest
 from pathlib import Path
-import sys
-sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
+from unittest.mock import patch
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import cyb_online_causal_observation_update as updater
-class WeeklyUpdaterContractTests(unittest.TestCase):
- def test_no_future_outcome_fields(self):
-  self.assertFalse({"future_return","future_low","breach_date","parent_cycle_outcome"}.intersection(updater.PANEL_FIELDS))
- def test_idempotency_guard_present(self):
-  self.assertIn("IDEMPOTENT_NOOP",Path(updater.__file__).read_text(encoding="utf-8"))
- def test_old_week_guard_present(self):
-  self.assertIn("source week is older than the panel",Path(updater.__file__).read_text(encoding="utf-8"))
- def test_missing_data_guard_present(self):
-  self.assertIn("DATA_PENDING",Path(updater.__file__).read_text(encoding="utf-8"))
- def test_no_schedule_side_effects(self):
-  self.assertNotIn("schedule",Path(updater.__file__).read_text(encoding="utf-8").lower())
-if __name__=="__main__":unittest.main()
+
+
+def write_csv(path, fields, rows):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("w", encoding="utf-8", newline="") as f:
+        writer = csv.DictWriter(f, fieldnames=fields)
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+def read_csv(path):
+    with path.open(encoding="utf-8", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+class WeeklyUpdaterRuntimeTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        root = Path(self.tmp.name)
+        self.paths = {name: root / (name + ".csv") for name in
+                      ("tech", "trend", "six", "events", "panel", "transitions", "current")}
+        self.previous_week = "2026-12-21"
+        self.new_week = "2026-12-28"
+        previous = {k: "" for k in updater.PANEL_FIELDS}
+        previous.update({
+            "week_date": self.previous_week, "week_end": "2026-12-25",
+            "weekly_close": "100", "week_low": "94",
+            "reference_candidate_week": "2026-12-07",
+            "reference_available_week": "2026-12-14", "reference_low": "95",
+            "reference_type": "LOW_CONFIRMED", "reference_age_weeks": "1",
+            "reference_status": "ACTIVE", "low_buffer_pct": str((94/95-1)*100),
+            "close_buffer_pct": str((100/95-1)*100), "within_2pct_band": "0",
+            "rsi14": "30", "rsi_change_1w": "-1", "macd_hist": "-5",
+            "macd_hist_change_1w": "1", "momentum_state": "MIXED",
+            "ema20_pressure_active": "1", "ema40_environment_active": "1",
+            "ema60_trend_active": "0", "trend_pressure_layer_count": "2",
+            "ema40_repair_sustained3": "0", "ema60_repair_sustained3": "0",
+            "parent_reversal_candidate": "0",
+            "rule_status": "DESCRIPTIVE_CAUSAL_OBSERVATION_NOT_A_TRADING_SIGNAL",
+            "data_known_at": "UNKNOWN_NOT_RECORDED", "data_asof": self.previous_week,
+        })
+        write_csv(self.paths["panel"], updater.PANEL_FIELDS, [previous])
+        write_csv(self.paths["transitions"], updater.TRANS_FIELDS, [])
+        write_csv(self.paths["tech"], ["date", "close", "rsi14", "macd_hist"], [
+            {"date": self.previous_week, "close": "100", "rsi14": "30", "macd_hist": "-5"},
+            {"date": self.new_week, "close": "96", "rsi14": "29", "macd_hist": "-6"},
+        ])
+        write_csv(self.paths["trend"], ["week_date", "ema20_pressure_active",
+                  "ema40_environment_active", "ema60_trend_active"], [
+            {"week_date": self.previous_week, "ema20_pressure_active": "1",
+             "ema40_environment_active": "1", "ema60_trend_active": "0"},
+            {"week_date": self.new_week, "ema20_pressure_active": "1",
+             "ema40_environment_active": "1", "ema60_trend_active": "1"},
+        ])
+        write_csv(self.paths["six"], ["week_date", "week_end", "low",
+                  "ema40_repair_sustained3", "ema60_repair_sustained3",
+                  "parent_reversal_candidate", "low_hold_invalidated_this_week"], [
+            {"week_date": self.previous_week, "week_end": "2026-12-25", "low": "94",
+             "ema40_repair_sustained3": "0", "ema60_repair_sustained3": "0",
+             "parent_reversal_candidate": "0", "low_hold_invalidated_this_week": "0"},
+            {"week_date": self.new_week, "week_end": "2027-01-01", "low": "96",
+             "ema40_repair_sustained3": "0", "ema60_repair_sustained3": "0",
+             "parent_reversal_candidate": "0", "low_hold_invalidated_this_week": "0"},
+        ])
+        write_csv(self.paths["events"], ["event_type", "candidate_week", "candidate_low",
+                  "first_available_week"], [
+            {"event_type": "LOW_CONFIRMED", "candidate_week": "2026-12-07",
+             "candidate_low": "95", "first_available_week": "2026-12-14"},
+        ])
+        self.patchers = [
+            patch.object(updater, "TECH", self.paths["tech"]),
+            patch.object(updater, "TREND", self.paths["trend"]),
+            patch.object(updater, "SIX", self.paths["six"]),
+            patch.object(updater, "EVENTS", self.paths["events"]),
+            patch.object(updater, "PANEL", self.paths["panel"]),
+            patch.object(updater, "TRANSITIONS", self.paths["transitions"]),
+            patch.object(updater, "CURRENT", self.paths["current"]),
+        ]
+        for p in self.patchers:
+            p.start()
+
+    def tearDown(self):
+        for p in reversed(self.patchers):
+            p.stop()
+        self.tmp.cleanup()
+
+    def run_main(self, *args):
+        output = io.StringIO()
+        with patch.object(sys, "argv", ["updater"] + list(args)), contextlib.redirect_stdout(output):
+            updater.main()
+        return output.getvalue()
+
+    def test_new_week_appends_only_to_temporary_copy(self):
+        result = json.loads(self.run_main())
+        self.assertEqual(result["status"], "APPENDED")
+        rows = read_csv(self.paths["panel"])
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[-1]["week_date"], self.new_week)
+        self.assertEqual(rows[-1]["reference_status"], "ACTIVE")
+        self.assertEqual(rows[-1]["within_2pct_band"], "1")
+        self.assertEqual(rows[-1]["trend_pressure_layer_count"], "3")
+        self.assertEqual(rows[-1]["trend_pressure_breadth_change"], "EXPANSION")
+        self.assertTrue(self.paths["current"].exists())
+        self.assertEqual(read_csv(self.paths["current"])[0]["week_date"], self.new_week)
+
+    def test_second_run_is_idempotent_and_does_not_change_files(self):
+        self.run_main()
+        before = {k: v.read_bytes() for k, v in self.paths.items() if v.exists()}
+        result = json.loads(self.run_main())
+        after = {k: v.read_bytes() for k, v in self.paths.items() if v.exists()}
+        self.assertEqual(result["status"], "IDEMPOTENT_NOOP")
+        self.assertEqual(before, after)
+
+    def test_older_source_week_is_rejected_without_writing(self):
+        for name in ("tech", "trend", "six"):
+            rows = read_csv(self.paths[name])
+            rows[-1] = dict(rows[-1])
+            rows[-1]["date" if name == "tech" else "week_date"] = "2026-12-14"
+            write_csv(self.paths[name], list(rows[0].keys()), rows)
+        before = self.paths["panel"].read_bytes()
+        with self.assertRaisesRegex(SystemExit, "older than the panel"):
+            self.run_main()
+        self.assertEqual(before, self.paths["panel"].read_bytes())
+
+    def test_missing_latest_week_alignment_is_data_pending(self):
+        rows = read_csv(self.paths["six"])
+        rows.pop()
+        write_csv(self.paths["six"], list(rows[0].keys()), rows)
+        before = self.paths["panel"].read_bytes()
+        with self.assertRaisesRegex(SystemExit, "DATA_PENDING"):
+            self.run_main()
+        self.assertEqual(before, self.paths["panel"].read_bytes())
+
+    def test_reference_replacement_resets_buffer_change_and_break_is_detected(self):
+        events = read_csv(self.paths["events"])
+        events.append({"event_type": "HIGHER_LOW_CONFIRMED",
+                       "candidate_week": self.previous_week, "candidate_low": "97",
+                       "first_available_week": self.new_week})
+        write_csv(self.paths["events"], list(events[0].keys()), events)
+        self.run_main()
+        row = read_csv(self.paths["panel"])[-1]
+        self.assertEqual(row["reference_candidate_week"], self.previous_week)
+        self.assertEqual(row["low_buffer_change_1w_pp"], "")
+        self.assertEqual(row["reference_status"], "INVALIDATED")
+
+    def test_data_known_at_remains_unknown_without_evidence(self):
+        self.run_main()
+        row = read_csv(self.paths["panel"])[-1]
+        self.assertEqual(row["data_known_at"], "UNKNOWN_NOT_RECORDED")
+        self.assertEqual(row["data_asof"], self.new_week)
+
+
+if __name__ == "__main__":
+    unittest.main()
