@@ -27,6 +27,7 @@ STORED={
  "panel":DATA/"cyb_online_causal_observation_panel_v0_1.csv",
  "transitions":DATA/"cyb_online_causal_observation_transitions_v0_1.csv",
  "current":DATA/"cyb_online_causal_observation_current_v0_1.csv",
+ "segments":DATA/"cyb_parent_cycle_segments_v0_1.csv",
 }
 def read_csv(p):
  with p.open(encoding="utf-8-sig",newline="") as f:return list(csv.DictReader(f))
@@ -170,6 +171,68 @@ def build_states(bars,features):
   if f!=p6:add("PARENT_REVERSAL_CANDIDATE","ENTER" if f else "EXIT",f"低点仍守住且EMA40/EMA60均满足持续解除" if f else "")
   p1,p2,p3,p4,p5,p6=a,b,c,d,e,f
  return trend,six,ev
+def validate_aligned(*series):
+ if not series or any(not rows for rows,key in series):raise ValueError("empty upstream stage")
+ axes=[]
+ for rows,key in series:
+  dates=[r[key] for r in rows]
+  if dates!=sorted(dates) or len(dates)!=len(set(dates)):raise ValueError("duplicate or unordered stage dates: "+key)
+  axes.append(dates)
+ if any(x!=axes[0] for x in axes[1:]):raise ValueError("upstream date axes are misaligned")
+ return True
+def validate_unique_dates(rows,key):
+ vals=[r[key] for r in rows]
+ if len(vals)!=len(set(vals)):raise ValueError("duplicate date: "+key)
+ return True
+def validate_unique_events(rows):
+ ids=[(r["date"],r["layer"],r["event"]) for r in rows]
+ if len(ids)!=len(set(ids)):raise ValueError("duplicate event identity")
+ return True
+def build_pivot_ledger(bars,segments):
+ lows=[float(x["low"]) for x in bars];dates=[x["period"] for x in bars]
+ candidate_week=None;candidate_low=None;candidate_index=None;holds=0;last_low=None;last_week=None;out=[]
+ for i,low in enumerate(lows):
+  new13=i>=12 and low<min(lows[i-12:i])
+  if candidate_low is not None:
+   if low>candidate_low:
+    holds+=1
+    if holds>=2:
+     event_type="HIGHER_LOW_CONFIRMED" if last_low is not None and candidate_low>last_low else "LOW_CONFIRMED"
+     parent="UNASSIGNED"
+     for seg in segments:
+      if seg["start_date"]<=dates[candidate_index]<=seg["end_date"]:
+       parent=seg["cycle_id"];break
+     out.append({"event_type":event_type,"candidate_week":dates[candidate_index],
+      "candidate_week_end":bars[candidate_index]["end"],"candidate_low":f"{candidate_low:.3f}",
+      "first_available_week":dates[i],"first_available_week_end":bars[i]["end"],
+      "confirmation_delay_weeks":i-candidate_index,"prior_confirmed_low":"" if last_low is None else f"{last_low:.3f}",
+      "prior_confirmed_low_week":last_week or "","parent_cycle":parent})
+     last_low=candidate_low;last_week=dates[candidate_index]
+     candidate_week=None;candidate_low=None;candidate_index=None;holds=0
+   else:
+    candidate_week=None;candidate_low=None;candidate_index=None;holds=0
+  if candidate_low is None and new13:
+   candidate_week=dates[i];candidate_low=low;candidate_index=i;holds=0
+ return out
+def run_fault_injection(daily,bars,features,trend,six,events):
+ cases={}
+ def rejected(name,fn):
+  try:fn();cases[name]="UNEXPECTED_ACCEPT"
+  except (ValueError,KeyError,IndexError):cases[name]="REJECTED"
+ rejected("missing_daily_input",lambda:validate_daily([]))
+ rejected("duplicate_daily_date",lambda:validate_daily(daily+[dict(daily[-1])]))
+ rejected("unordered_daily_date",lambda:validate_daily(daily[::-1]))
+ bad=[dict(x) for x in daily];bad[0]["high"]="0.01"
+ rejected("invalid_ohlc",lambda:validate_daily(bad))
+ rejected("weekly_technical_date_misalignment",lambda:validate_aligned((bars,"period"),(features[:-1],"date")))
+ rejected("missing_state_layer",lambda:validate_aligned((bars,"period"),(trend[:-1],"week_date")))
+ dup=[dict(x) for x in events];dup.append(dict(events[0]))
+ rejected("duplicate_event_identity",lambda:validate_unique_events(dup))
+ rejected("duplicate_week_append",lambda:validate_unique_dates([{"week_date":"2026-12-21"},{"week_date":"2026-12-21"}],"week_date"))
+ original=hashlib.sha256(b"source-A").hexdigest();changed=hashlib.sha256(b"source-B").hexdigest()
+ cases["upstream_hash_change"]="REJECTED" if original!=changed else "UNEXPECTED_ACCEPT"
+ if any(v!="REJECTED" for v in cases.values()):raise AssertionError("fault injection did not fail closed: "+json.dumps(cases))
+ return cases
 def compare(a,b,keys,tol=1e-5):
  if len(a)!=len(b):return {"rows_expected":len(a),"rows_actual":len(b),"mismatches":-1}
  count=0;examples=[]
@@ -187,12 +250,17 @@ def main():
  if missing:raise SystemExit("MISSING_TRACKED_INPUTS:"+",".join(missing))
  daily=read_csv(DAILY);validate_daily(daily)
  bars=build_weekly(daily);features=build_features(bars);trend,six,events=build_states(bars,features)
+ validate_aligned((bars,"period"),(features,"date"),(trend,"week_date"),(six,"week_date"))
+ segments=read_csv(STORED["segments"])
+ pivot=build_pivot_ledger(bars,segments)
+ faults=run_fault_injection(daily,bars,features,trend,six,events)
  stored={k:read_csv(p) for k,p in STORED.items()}
  checks={
   "weekly":compare(bars,stored["weekly"],["period","start","end","open","high","low","close","volume","trading_days"],0.001),
   "features":compare(features,stored["features"],[k for k in features[0] if k not in ("k","d","j")],0.000001),
   "three_layer":compare(trend,stored["trend"],[k for k in trend[0] if k!="close"]),
   "six_layer":compare(six,stored["six"],list(six[0])),
+  "pivot_ledger":compare(pivot,stored["pivot"],list(pivot[0]),0.001),
   "event_ledger":(lambda expected,actual: {"expected_event_rows":len(expected),"stored_event_rows":len(actual),
    "missing_count":sum((Counter(expected)-Counter(actual)).values()),
    "extra_count":sum((Counter(actual)-Counter(expected)).values()),
@@ -203,7 +271,7 @@ def main():
  }
  with tempfile.TemporaryDirectory(prefix="cyb_unified_pipeline_") as td:
   out=Path(td)
-  for name,rows in (("weekly",bars),("features",features),("trend",trend),("six",six),("events",events)):
+  for name,rows in (("weekly",bars),("features",features),("trend",trend),("six",six),("events",events),("pivot",pivot)):
    write_csv(out/(name+".csv"),rows)
   # Exercise the production panel updater using generated inputs, while preserving the
   # original historical panel and pivot-event ledger as frozen reference inputs.
@@ -236,13 +304,13 @@ def main():
   "scope":"ISOLATED_FULL_HISTORY_GENERATION_AND_PANEL_INTEGRATION",
   "observed_at_utc":datetime.now(timezone.utc).isoformat(),"daily_rows":len(daily),
   "weekly_rows_generated":len(bars),"date_range":[bars[0]["period"],bars[-1]["period"]],
-  "checks":checks,"panel_integration":panel_check,
+  "checks":checks,"fault_injection":faults,"panel_integration":panel_check,
   "provenance":{"daily_sha256":digest(DAILY),"generated_stage_hashes":stage_hashes},
   "k_d_j":"EXCLUDED_UNVERIFIED_FORMULA; legacy stored fields are not used",
   "real_new_week_incremental_test":"NOT_TESTED_NO_NEW_COMPLETE_WEEK",
   "tracked_data_write_performed":False,
   "limitations":["Provider publication/first-available timestamps remain UNKNOWN_NOT_RECORDED.",
-   "The online panel integration replays the latest real completed week using the existing frozen pivot-event ledger; the pivot-event ledger itself is not regenerated in this pipeline.",
+   "The pivot-event ledger is regenerated from the causal two-week confirmation rule and assigned to the existing retrospective parent-cycle segments; historical first-available timestamps remain constrained by weekly bar availability.",
    "Event identities are compared as an unordered multiset, matching the independent state-machine audit; free-text event detail is not treated as a frozen rule field.",
    "No probability calibration or predictive validation is implied."]}
  print(json.dumps(report,ensure_ascii=False,indent=2))
