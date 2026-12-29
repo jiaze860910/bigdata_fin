@@ -55,6 +55,19 @@ def decorate_records(rows, date_key, computed_at_utc, source_hash="",
         out.append(item)
     return out
 
+def _canonical_row(row):
+    out={}
+    for key,value in row.items():
+        if isinstance(value,str):
+            try:
+                number=float(value)
+                out[key]=number
+            except ValueError:
+                out[key]=value
+        else:
+            out[key]=value
+    return out
+
 def compare_snapshots(previous, current, date_key):
     """Classify overlap revisions, append-only growth, and gaps without guessing holidays."""
     old_dates=date_axis(previous,date_key)
@@ -62,7 +75,7 @@ def compare_snapshots(previous, current, date_key):
     old={r[date_key]:r for r in previous}
     new={r[date_key]:r for r in current}
     overlap=sorted(set(old)&set(new))
-    revised=[d for d in overlap if old[d]!=new[d]]
+    revised=[d for d in overlap if _canonical_row(old[d])!=_canonical_row(new[d])]
     appended=sorted(set(new)-set(old))
     removed=sorted(set(old)-set(new))
     if revised or removed:
