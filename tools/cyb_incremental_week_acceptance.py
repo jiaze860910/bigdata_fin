@@ -132,6 +132,10 @@ def run(expected_week_end):
         panel=read_csv(out/"panel.csv")
         if panel[-1]["data_known_at"]!=observed_at:
             raise RuntimeError("first observed timestamp was not persisted in shadow panel")
+        transitions=read_csv(out/"transitions.csv")
+        latest_transitions=[r for r in transitions if r.get("week_date")==bars[-1]["period"]]
+        if any(r.get("known_at")!=observed_at for r in latest_transitions):
+            raise RuntimeError("transition ledger known_at does not match actual observation time")
         # Repeat against the same isolated files: duplicate execution must be a no-op.
         buf=io.StringIO()
         with contextlib.ExitStack() as stack:
