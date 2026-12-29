@@ -25,7 +25,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Compile scripts
-        run: python -m py_compile tools/cyb_online_causal_observation_update.py tools/cyb_online_causal_observation_replay_audit.py
+        run: python -m py_compile tools/cyb_online_causal_observation_update.py tools/cyb_online_causal_observation_replay_audit.py tools/cyb_online_causal_observation_lineage_audit.py tools/cyb_weekly_ohlcv_rebuild_audit.py tools/cyb_weekly_technical_features_rebuild_audit.py
       - name: Run contract tests
         run: python -m unittest discover -s tests -p "test_cyb_online_causal_observation_update.py" -v
       - name: Independently audit all historical panel rows
@@ -33,7 +33,7 @@ jobs:
       - name: Audit upstream source lineage and freshness boundaries
         run: python tools/cyb_online_causal_observation_lineage_audit.py
       - name: Rebuild weekly OHLCV from daily source without writing
-        run: python tools/cyb_weekly_ohlcv_rebuild_audit.py tools/cyb_weekly_technical_features_rebuild_audit.py
+        run: python tools/cyb_weekly_ohlcv_rebuild_audit.py
       - name: Check historical panel integrity
         run: |
           python - <<'PY'
