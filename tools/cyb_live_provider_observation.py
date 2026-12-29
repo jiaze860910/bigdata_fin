@@ -100,7 +100,8 @@ def main():
         "probe_observed_at_china":datetime.now(CHINA).isoformat(),
         "instrument":"创业板指数 399006",
         "mode":"READ_ONLY_NO_LOCAL_FILE_WRITE",
-        "providers":results,"errors":errors,\n        
+        "providers":results,"errors":errors,
+        
         "timestamp_semantics":{
           "response_received_at_utc":"This probe's observation time only.",
           "http_date":"Provider/server response header; not a confirmed market-data publication time.",
