@@ -78,8 +78,9 @@ def main():
  result={}
  for f in fields:
   diffs=[]
+  stored_field=f.replace("_close_range","") if f.endswith("_close_range") else f
   for i,row in enumerate(stored):
-   a=calc[f][i];raw=row.get(f,"")
+   a=calc[f][i];raw=row.get(stored_field,"")
    b=float(raw) if raw not in ("",None) else None
    if a is None and b is None:continue
    if a is None or b is None:diffs.append((i,row["date"],a,b,None if a is None or b is None else a-b));continue
