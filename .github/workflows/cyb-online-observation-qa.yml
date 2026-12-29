@@ -8,6 +8,7 @@ on:
       - "tools/cyb_online_causal_observation_lineage_audit.py"
       - "tools/cyb_weekly_ohlcv_rebuild_audit.py"
       - "tools/cyb_weekly_technical_features_rebuild_audit.py"
+      - "tools/cyb_state_machine_rebuild_audit.py"
       - "tests/test_cyb_online_causal_observation_update.py"
       - "data/warning_system_v1/cyb_online_causal_observation_*.csv"
       - ".github/workflows/cyb-online-observation-qa.yml"
@@ -25,7 +26,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Compile scripts
-        run: python -m py_compile tools/cyb_online_causal_observation_update.py tools/cyb_online_causal_observation_replay_audit.py tools/cyb_online_causal_observation_lineage_audit.py tools/cyb_weekly_ohlcv_rebuild_audit.py tools/cyb_weekly_technical_features_rebuild_audit.py
+        run: python -m py_compile tools/cyb_online_causal_observation_update.py tools/cyb_online_causal_observation_replay_audit.py tools/cyb_online_causal_observation_lineage_audit.py tools/cyb_weekly_ohlcv_rebuild_audit.py tools/cyb_weekly_technical_features_rebuild_audit.py tools/cyb_state_machine_rebuild_audit.py
       - name: Run contract tests
         run: python -m unittest discover -s tests -p "test_cyb_online_causal_observation_update.py" -v
       - name: Independently audit all historical panel rows
@@ -36,6 +37,8 @@ jobs:
         run: python tools/cyb_weekly_ohlcv_rebuild_audit.py
       - name: Reconstruct candidate weekly technical indicators without writing
         run: python tools/cyb_weekly_technical_features_rebuild_audit.py
+      - name: Independently rebuild three and six layer states without writing
+        run: python tools/cyb_state_machine_rebuild_audit.py
       - name: Check historical panel integrity
         run: |
           python - <<'PY'
