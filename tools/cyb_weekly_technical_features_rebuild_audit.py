@@ -62,7 +62,7 @@ def main():
  kc=[];dc=[];jc=[]
  for i in range(n):
   hh=max(c[max(0,i-8):i+1]);ll=min(c[max(0,i-8):i+1])
-  rsv=50.0 if hh==ll else (c[i]-ll)/(hh-ll)*100
+  rsv=100.0 if hh==ll else (c[i]-ll)/(hh-ll)*100
   kv=rsv if not kc else (2*kc[-1]+rsv)/3
   dv=kv if not dc else (2*dc[-1]+kv)/3
   kc.append(kv);dc.append(dv);jc.append(3*kv-2*dv)
