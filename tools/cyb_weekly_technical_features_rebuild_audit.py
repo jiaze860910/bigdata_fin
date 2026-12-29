@@ -94,7 +94,7 @@ def main():
  result={}
  for f in fields:
   diffs=[]
-  stored_field=f.replace("_close_range","") if f.endswith("_close_range") else f
+  stored_field=f.replace("_close_range","").replace("_daily9","") if (f.endswith("_close_range") or f.endswith("_daily9")) else f
   for i,row in enumerate(stored):
    a=calc[f][i];raw=row.get(stored_field,"")
    b=float(raw) if raw not in ("",None) else None
