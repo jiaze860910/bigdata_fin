@@ -12,7 +12,7 @@ class IncrementalWeekAcceptanceTests(unittest.TestCase):
         previous=[row("2010-06-01"),row("2024-05-13"),row("2026-12-25")]
         provider=[row("2024-05-14"),row("2026-12-25"),row("2026-12-28")]
         merged=inc.merge_provider_with_baseline(previous,provider)
-        self.assertEqual(len(merged),4)
+        self.assertEqual(len(merged),5)
         self.assertEqual(merged[0]["date"],"2010-06-01")
         self.assertEqual(merged[-1]["date"],"2026-12-28")
 
