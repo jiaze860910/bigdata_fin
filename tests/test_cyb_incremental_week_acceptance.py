@@ -16,6 +16,19 @@ class IncrementalWeekAcceptanceTests(unittest.TestCase):
         self.assertEqual(merged[0]["date"],"2010-06-01")
         self.assertEqual(merged[-1]["date"],"2026-12-28")
 
+    def test_provider_history_deletion_inside_returned_window_rejected(self):
+        previous=[row("2010-06-01"),row("2024-05-14"),row("2024-05-15"),row("2026-12-25")]
+        provider=[row("2024-05-14"),row("2026-12-25"),row("2026-12-28")]
+        with self.assertRaisesRegex(ValueError,"omitted historical dates"):
+            inc.validate_provider_window(previous,provider)
+
+    def test_provider_bounded_window_does_not_flag_older_baseline(self):
+        previous=[row("2010-06-01"),row("2024-05-13"),row("2024-05-14"),row("2026-12-25")]
+        provider=[row("2024-05-14"),row("2026-12-25"),row("2026-12-28")]
+        result=inc.validate_provider_window(previous,provider)
+        self.assertEqual(result["provider_window_start"],"2024-05-14")
+        self.assertEqual(result["missing_baseline_sessions"],[])
+
     def test_complete_2027_week_passes(self):
         previous=[row("2026-12-31")]
         current=previous+[row(d) for d in
