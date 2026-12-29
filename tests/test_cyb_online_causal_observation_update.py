@@ -247,6 +247,19 @@ class WeeklyUpdaterRuntimeTests(unittest.TestCase):
         self.assertIn("ema20", report["results"])
         self.assertIn("rsi14", report["results"])
 
+    def test_independent_three_and_six_layer_state_rebuild(self):
+        root = Path(__file__).resolve().parents[1]
+        result = subprocess.run(
+            [sys.executable, str(root / "tools/cyb_state_machine_rebuild_audit.py")],
+            cwd=root, capture_output=True, text=True
+        )
+        report = json.loads(result.stdout)
+        self.assertEqual(report["weekly_rows"], 849)
+        self.assertFalse(report["write_performed"])
+        self.assertIn(report["status"], ("PASS", "DIAGNOSTIC_MISMATCH"))
+        if report["status"] != "PASS":
+            self.fail("Independent state reconstruction mismatches: " + json.dumps(report, ensure_ascii=False))
+
 
 if __name__ == "__main__":
     unittest.main()
