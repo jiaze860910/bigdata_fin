@@ -48,7 +48,7 @@ class UnifiedGenerationPipelineTests(unittest.TestCase):
         bars=[]
         for i in range(40):
             close=100-i*0.5
-            bars.append({"period":f"2026-{(i//28)+1:02d}-{(i%28)+1:02d}","close":close,"low":close-1,"high":close+1})
+            bars.append({"period":f"2026-{(i//28)+1:02d}-{(i%28)+1:02d}","start":f"2026-{(i//28)+1:02d}-{(i%28)+1:02d}","end":f"2026-{(i//28)+1:02d}-{(i%28)+1:02d}","close":close,"low":close-1,"high":close+1})
         features=p.build_features(bars)
         trend,six,events=p.build_states(bars,features)
         self.assertEqual(len(trend),len(bars))
