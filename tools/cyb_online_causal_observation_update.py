@@ -89,7 +89,7 @@ def main():
     def add(kind,comp,a,b,meaning):
         if str(a)!=str(b):new.append({"week_date":latest,"event_type":kind,"component":comp,"from_state":a,"to_state":b,
           "reference_candidate_week":refweek,"reference_available_week":avail,"reference_low":refl or "",
-          "observed_week_low":low,"known_at":"UNKNOWN_NOT_RECORDED","interpretation":meaning})
+          "observed_week_low":low,"known_at":args.known_at,"interpretation":meaning})
     if prev:
         add("MOMENTUM_STATE_CHANGE","momentum",prev.get("momentum_state"),mom,"RSI与MACD柱方向状态变化，仅作描述。")
         add("TREND_PRESSURE_BREADTH_CHANGE","trend_environment",prev.get("trend_pressure_layer_count"),breadth,"E20/E40/E60活跃层数变化，保留各层独立状态。")
