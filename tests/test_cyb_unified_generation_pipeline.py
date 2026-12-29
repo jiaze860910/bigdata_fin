@@ -61,6 +61,10 @@ class UnifiedGenerationPipelineTests(unittest.TestCase):
             p.validate_aligned(([{"period":"2026-01-05"}],"period"),
                                ([{"date":"2026-01-05"},{"date":"2026-01-12"}],"date"))
 
+    def test_snapshot_hash_change_is_rejected(self):
+        with self.assertRaises(ValueError):
+            p.validate_snapshot_hash("changed-hash", "original-hash")
+
     def test_unique_event_guard_rejects_duplicate(self):
         row={"date":"2026-01-05","layer":"L1","event":"ENTER"}
         with self.assertRaises(ValueError):
