@@ -95,10 +95,11 @@ def run(expected_week_end):
             shutil.copy2(gen.STORED[name],out/(name+".csv"))
         mapping={"TECH":"features","TREND":"trend","SIX":"six","EVENTS":"pivot",
                  "PANEL":"panel","TRANSITIONS":"transitions","CURRENT":"current"}
-        patches=[patch.object(updater,k,out/(v+".csv")) for k,v in mapping.items()]
+        def fresh_patches():
+            return [patch.object(updater,k,out/(v+".csv")) for k,v in mapping.items()]
         buf=io.StringIO()
         with contextlib.ExitStack() as stack:
-            for item in patches:stack.enter_context(item)
+            for item in fresh_patches():stack.enter_context(item)
             stack.enter_context(patch.object(sys,"argv",["updater","--known-at",observed_at]))
             stack.enter_context(contextlib.redirect_stdout(buf))
             updater.main()
@@ -111,7 +112,7 @@ def run(expected_week_end):
         # Repeat against the same isolated files: duplicate execution must be a no-op.
         buf=io.StringIO()
         with contextlib.ExitStack() as stack:
-            for item in patches:stack.enter_context(item)
+            for item in fresh_patches():stack.enter_context(item)
             stack.enter_context(patch.object(sys,"argv",["updater","--known-at",observed_at]))
             stack.enter_context(contextlib.redirect_stdout(buf))
             updater.main()
