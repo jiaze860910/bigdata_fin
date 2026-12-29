@@ -12,7 +12,7 @@ import csv, hashlib, json, math, tempfile, shutil, sys, io, contextlib
 from pathlib import Path
 from datetime import date, timedelta, datetime, timezone
 from collections import defaultdict, Counter
-from unittest.mock import patch
+from unittest.mock import patch\nimport cyb_data_availability_audit as availability
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data/warning_system_v1"
@@ -259,6 +259,12 @@ def main():
  pivot=build_pivot_ledger(bars,segments)
  faults=run_fault_injection(daily,bars,features,trend,six,events)
  stored={k:read_csv(p) for k,p in STORED.items()}
+ computed_at=datetime.now(timezone.utc).isoformat()
+ availability_bundle=availability.audit_bundle(daily,[
+  ("weekly",bars,"period"),("features",features,"date"),("three_layer",trend,"week_date"),
+  ("six_layer",six,"week_date"),("six_layer_events",events,"date"),("pivot_events",pivot,"candidate_week")],
+  digest(DAILY),computed_at)
+ snapshot_diff=availability.compare_snapshots(stored["weekly"],bars,"period")
  checks={
   "weekly":compare(bars,stored["weekly"],["period","start","end","open","high","low","close","volume","trading_days"],0.001),
   "features":compare(features,stored["features"],[k for k in features[0] if k not in ("k","d","j")],0.000001),
@@ -308,12 +314,12 @@ def main():
   "scope":"ISOLATED_FULL_HISTORY_GENERATION_AND_PANEL_INTEGRATION",
   "observed_at_utc":datetime.now(timezone.utc).isoformat(),"daily_rows":len(daily),
   "weekly_rows_generated":len(bars),"date_range":[bars[0]["period"],bars[-1]["period"]],
-  "checks":checks,"fault_injection":faults,"panel_integration":panel_check,
+  "checks":checks,"fault_injection":faults,"panel_integration":panel_check,\n  "availability_audit":availability_bundle,"snapshot_comparison":snapshot_diff,
   "provenance":{"daily_sha256":digest(DAILY),"generated_stage_hashes":stage_hashes},
   "k_d_j":"EXCLUDED_UNVERIFIED_FORMULA; legacy stored fields are not used",
   "real_new_week_incremental_test":"NOT_TESTED_NO_NEW_COMPLETE_WEEK",
   "tracked_data_write_performed":False,
-  "limitations":["Provider publication/first-available timestamps remain UNKNOWN_NOT_RECORDED.",
+  "limitations":["Provider publication/first-available timestamps remain UNKNOWN_NOT_RECORDED; computed_at is recorded separately.",
    "The pivot-event ledger is regenerated from the causal two-week confirmation rule and assigned to the existing retrospective parent-cycle segments; historical first-available timestamps remain constrained by weekly bar availability.",
    "Event identities are compared as an unordered multiset, matching the independent state-machine audit; free-text event detail is not treated as a frozen rule field.",
    "No probability calibration or predictive validation is implied."]}
