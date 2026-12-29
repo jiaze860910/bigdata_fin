@@ -25,7 +25,8 @@ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def date_key(name,rows):
  keys={"daily_raw":"date","weekly_ohlcv":"period","weekly_features":"date",
        "three_layer_states":"week_date","six_layer_states":"week_date",
-       "six_layer_events":"date","pivot_events":"first_available_week",\n       "observation_panel":"week_date","observation_transitions":"week_date","observation_current":"week_date"}
+       "six_layer_events":"date","pivot_events":"first_available_week",
+       "observation_panel":"week_date","observation_transitions":"week_date","observation_current":"week_date"}
  k=keys.get(name)
  return [r[k] for r in rows] if k and rows else []
 def check_unique_order(name,dates):
