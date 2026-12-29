@@ -4,9 +4,9 @@ on:
   push:
     branches: [warning-system-v1]
     paths:
-      - "tools/cyb_unified_generation_pipeline.py"
+      - "tools/cyb_unified_generation_pipeline.py"\n      - "tools/cyb_data_availability_audit.py"
       - "tools/cyb_online_causal_observation_update.py"
-      - "tests/test_cyb_unified_generation_pipeline.py"
+      - "tests/test_cyb_unified_generation_pipeline.py"\n      - "tests/test_cyb_data_availability_audit.py"
       - "real_data/01_指数数据/cyb_index_daily.csv"
       - "data/warning_system_v1/cyb_weekly_ohlcv.csv"
       - "data/warning_system_v1/cyb_weekly_technical_features_v1_0.csv"
@@ -33,8 +33,8 @@ jobs:
         with:
           python-version: "3.12"
       - name: Compile pipeline
-        run: python -m py_compile tools/cyb_unified_generation_pipeline.py tools/cyb_online_causal_observation_update.py
+        run: python -m py_compile tools/cyb_unified_generation_pipeline.py tools/cyb_data_availability_audit.py tools/cyb_online_causal_observation_update.py
       - name: Run generator unit tests
-        run: python -m unittest tests/test_cyb_unified_generation_pipeline.py
+        run: python -m unittest tests/test_cyb_unified_generation_pipeline.py tests/test_cyb_data_availability_audit.py
       - name: Rebuild full history in temporary directory and verify
         run: python tools/cyb_unified_generation_pipeline.py
