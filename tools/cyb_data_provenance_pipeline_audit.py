@@ -25,7 +25,7 @@ def sha(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 def date_key(name,rows):
  keys={"daily_raw":"date","weekly_ohlcv":"period","weekly_features":"date",
        "three_layer_states":"week_date","six_layer_states":"week_date",
-       "observation_panel":"week_date","observation_current":"week_date"}
+       "six_layer_events":"date","pivot_events":"first_available_week",\n       "observation_panel":"week_date","observation_transitions":"week_date","observation_current":"week_date"}
  k=keys.get(name)
  return [r[k] for r in rows] if k and rows else []
 def check_unique_order(name,dates):
@@ -112,7 +112,7 @@ def main():
   replay={"status":"PASS","replayed_week":latest,"dry_run":dry["status"],
           "isolated_append":appended["status"],"panel_rows_before":len(panel)-1,
           "panel_rows_after":len(panel_after),"idempotent_repeat":noop["status"],
-          "source_files_unchanged":True}
+          "tracked_source_files_unchanged":True}
   # Fault injection: a misaligned upstream date must stop without changing any isolated files.
   fault=td/"fault_six.csv";shutil.copy2(isolated["six_layer_states"],fault)
   fault_rows=read_csv(fault);last=fault_rows[-1]
