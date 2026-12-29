@@ -31,14 +31,15 @@ V0.4已完成真实数据源接口读取和官方交易日历审计。V0.5准备
 
 `tools/cyb_online_causal_observation_update.py`新增显式`--known-at`参数，默认仍为`UNKNOWN_NOT_RECORDED`。只有V0.5真实探测程序在确认完整新周后才传入本次响应观察时间；历史行不回填。
 
-### 手动验收工作流
+### 受控验收工作流
 
 `.github/workflows/cyb-incremental-week-acceptance-v0-5.yml`
 
-- push触发：只编译和运行合成边界测试；
-- 手动触发：用户/维护者提供官方核实的`expected_week_end`，才执行实时双源和真实完整周影子追加；
-- 结果保存为Actions artifact；
-- 未设置定时触发。
+- 普通push：只编译和运行合成边界测试；
+- 只有提交说明包含`[run-real-week]`时，才执行实时双源和真实完整周影子追加；
+- 当前受控push路径固定验收周结束日为`2026-12-31`；
+- 真实运行结果保存为Actions artifact；
+- 不提供依赖默认分支的`workflow_dispatch`入口；未设置定时触发。
 
 ## 3. 边界测试
 
@@ -102,3 +103,12 @@ GitHub Actions：`https://github.com/jiaze860910/bigdata_fin/actions/runs/524192
 最新V0.5自动测试运行：`https://github.com/jiaze860910/bigdata_fin/actions/runs/52420229759`。Python 3.12编译通过，10/10项边界测试通过；真实行情步骤按普通push规则跳过。该结果只证明测试与代码准备通过，不代表真实完整周已验收。
 
 最新时间戳传播修正提交后，V0.5及相关质量工作流已触发新一轮CI，待全部结束后再记录结果。
+
+
+## 9. 受控入口最终复核（2026-12-29）
+
+复核发现工作流文件虽然位于 `warning-system-v1`，但仍保留了 `workflow_dispatch` 输入分支；由于该文件不在默认分支，该入口不能作为可靠触发方式。现已删除该入口，只保留带 `[run-real-week]` 提交说明的受控push路径，且周结束日固定为官方核实的 `2026-12-31`。工作流文件已从目标分支fetch回读确认。
+
+最新CI：`https://github.com/jiaze860910/bigdata_fin/actions/runs/52422543392`。Python 3.12编译通过，10/10合成边界测试通过；真实行情步骤按普通push规则跳过。此前时间戳一致性检查运行 `https://github.com/jiaze860910/bigdata_fin/actions/runs/52420440491` 同样通过10/10测试。两次运行均不是实际完整周增量验收。
+
+当前状态仍为：`HARNESS_READY_UNIT_TESTS_PASS_REAL_WEEK_PENDING`。真实双源完整周数据未到齐前，不触发真实运行，不更新正式观察账本，不启用cron。
