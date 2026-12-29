@@ -43,6 +43,20 @@ def merge_provider_with_baseline(previous,provider_rows):
     for row in provider_rows:merged[row["date"]]=dict(row)
     return [merged[d] for d in sorted(merged)]
 
+def validate_provider_window(previous,provider_rows):
+    """Detect missing baseline dates inside the provider's actually returned date window."""
+    if not provider_rows:
+        raise ValueError("provider returned no daily bars")
+    provider_dates={r["date"] for r in provider_rows}
+    window_start=min(provider_dates);window_end=max(provider_dates)
+    missing=sorted(r["date"] for r in previous
+                   if window_start<=r["date"]<=window_end and r["date"] not in provider_dates)
+    if missing:
+        raise ValueError("provider omitted historical dates inside its returned window: "+json.dumps(missing))
+    return {"provider_window_start":window_start,"provider_window_end":window_end,
+            "baseline_sessions_checked":sum(window_start<=r["date"]<=window_end for r in previous),
+            "missing_baseline_sessions":[]}
+
 def validate_complete_increment(previous,current,expected_week_end,cal=None):
     gen.validate_daily(current)
     expected_end=date.fromisoformat(expected_week_end)
@@ -82,8 +96,10 @@ def run(expected_week_end):
     if not cross["recent_close_match"]:
         raise ValueError("primary and backup provider close mismatch")
     provider_rows=normalize_provider_bars(t_bars)
+    provider_window_audit=validate_provider_window(previous,provider_rows)
     current=merge_provider_with_baseline(previous,provider_rows)
     delta=validate_complete_increment(previous,current,expected_week_end)
+    delta["provider_window_audit"]=provider_window_audit
     # For every prior date, all OHLC fields must remain identical. Volume is excluded
     # from historical-revision comparison because its provider units are not harmonized.
     daily_hash=hashlib.sha256(json.dumps(current,separators=(",",":"),sort_keys=True).encode()).hexdigest()
