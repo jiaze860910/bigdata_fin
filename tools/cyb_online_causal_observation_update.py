@@ -24,7 +24,7 @@ def write(p,fields,rows):
     with p.open("w",encoding="utf-8",newline="") as f:
         w=csv.DictWriter(f,fieldnames=fields,extrasaction="ignore");w.writeheader();w.writerows(rows)
 def main():
-    ap=argparse.ArgumentParser();ap.add_argument("--dry-run",action="store_true");args=ap.parse_args()
+    ap=argparse.ArgumentParser();ap.add_argument("--dry-run",action="store_true");ap.add_argument("--known-at",default="UNKNOWN_NOT_RECORDED");args=ap.parse_args()
     tech,trend,six,events,panel,trans=map(read,[TECH,TREND,SIX,EVENTS,PANEL,TRANSITIONS])
     maps=[{r[k]:r for r in rows} for rows,k in [(tech,"date"),(trend,"week_date"),(six,"week_date")]]
     common=set(maps[0])&set(maps[1])&set(maps[2])
@@ -84,7 +84,7 @@ def main():
       "trend_pressure_layer_count":breadth,"trend_pressure_breadth_change":bchange,
       "ema40_repair_sustained3":flag(s.get("ema40_repair_sustained3")),"ema60_repair_sustained3":flag(s.get("ema60_repair_sustained3")),
       "parent_reversal_candidate":flag(s.get("parent_reversal_candidate")),"observation_tags":"|".join(tags),
-      "data_known_at":"UNKNOWN_NOT_RECORDED","data_asof":latest,"rule_status":"DESCRIPTIVE_CAUSAL_OBSERVATION_NOT_A_TRADING_SIGNAL"}
+      "data_known_at":args.known_at,"data_asof":latest,"rule_status":"DESCRIPTIVE_CAUSAL_OBSERVATION_NOT_A_TRADING_SIGNAL"}
     new=[]
     def add(kind,comp,a,b,meaning):
         if str(a)!=str(b):new.append({"week_date":latest,"event_type":kind,"component":comp,"from_state":a,"to_state":b,
