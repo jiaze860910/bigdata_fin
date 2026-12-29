@@ -260,6 +260,21 @@ class WeeklyUpdaterRuntimeTests(unittest.TestCase):
         if report["status"] != "PASS":
             self.fail("Independent state reconstruction mismatches: " + json.dumps(report, ensure_ascii=False))
 
+    def test_provenance_and_isolated_pipeline_replay(self):
+        root = Path(__file__).resolve().parents[1]
+        result = subprocess.run(
+            [sys.executable, str(root / "tools/cyb_data_provenance_pipeline_audit.py")],
+            cwd=root, capture_output=True, text=True, check=True
+        )
+        report = json.loads(result.stdout)
+        self.assertEqual(report["status"], "PASS")
+        self.assertEqual(report["weekly_rows"], 849)
+        self.assertTrue(report["repository_inputs_unchanged"])
+        self.assertEqual(report["isolated_pipeline"]["dry_run"], "DRY_RUN_VALIDATED")
+        self.assertEqual(report["isolated_pipeline"]["isolated_append"], "APPENDED")
+        self.assertEqual(report["isolated_pipeline"]["idempotent_repeat"], "IDEMPOTENT_NOOP")
+        self.assertEqual(report["isolated_pipeline"]["misaligned_date_fault"], "REJECTED_BEFORE_UPDATE")
+
 
 if __name__ == "__main__":
     unittest.main()
