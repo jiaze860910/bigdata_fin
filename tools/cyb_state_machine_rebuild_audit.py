@@ -96,7 +96,7 @@ def main():
     confirmed=[];candidate_week=None;candidate_low=None;hold_count=0
     last_confirmed_low=None;last_confirmed_week=None
     ref_low=None;ref_week=None;ref_active=False
-    l2=[];l3=[];invalidated=[];low_values=[];candidate_values=[];candidate_low_values=[]
+    l2_flags=[];l3=[];invalidated=[];low_values=[];candidate_values=[];candidate_low_values=[]
     low_event_types=[]
     for i in range(n):
         low=lows[i]
@@ -128,7 +128,7 @@ def main():
         else:
             confirmed_low=ref_low if ref_active else None
             confirmed_candidate_week=ref_week if ref_active else None
-        l2.append(bool(confirm_type));l3.append(bool(ref_active));invalidated.append(bool(inv))
+        l2_flags.append(bool(confirm_type));l3.append(bool(ref_active));invalidated.append(bool(inv))
         low_values.append(confirmed_low);candidate_values.append(confirmed_candidate_week)
         candidate_low_values.append(candidate_low)
         low_event_types.append(confirm_type)
@@ -148,10 +148,10 @@ def main():
       "000001":"父级反转候选",
     }
     for i in range(n):
-        l1=decel[i] or momentum[i];l2=l2[i];l3=l3[i];l4=repair40[i];l5=repair60[i];l6=l3 and l4 and l5
+        l1=decel[i] or momentum[i];l2=l2_flags[i];l3_state=l3[i];l4=repair40[i];l5=repair60[i];l6=l3_state and l4 and l5
         mask="".join("1" if x else "0" for x in (l1,l2,l3,l4,l5,l6))
         out={"week_date":dates[i],"exhaustion_watch":"1" if l1 else "0",
-             "low_confirmed_event":"1" if l2 else "0","low_hold_watch":"1" if l3 else "0",
+             "low_confirmed_event":"1" if l2 else "0","low_hold_watch":"1" if l3_state else "0",
              "confirmed_low":"" if low_values[i] is None else str(low_values[i]),
              "confirmed_low_candidate_week":low_values[i] and candidate_values[i] or "",
              "low_hold_invalidated_this_week":"1" if invalidated[i] else "0",
@@ -170,12 +170,12 @@ def main():
         if invalidated[i]:
             expected_events.append((dates[i],"LOW_HOLD_WATCH","INVALIDATED"))
             expected_events.append((dates[i],"LOW_HOLD_WATCH","EXIT"))
-        elif l3 and not prev_l3:
+        elif l3_state and not prev_l3:
             expected_events.append((dates[i],"LOW_HOLD_WATCH","ENTER"))
         if l4!=prev_l4:expected_events.append((dates[i],"EMA40_REPAIR","ENTER" if l4 else "EXIT"))
         if l5!=prev_l5:expected_events.append((dates[i],"EMA60_REPAIR","ENTER" if l5 else "EXIT"))
         if l6!=prev_l6:expected_events.append((dates[i],"PARENT_REVERSAL_CANDIDATE","ENTER" if l6 else "EXIT"))
-        prev_l1=l1;prev_l2=l2;prev_l3=l3;prev_l4=l4;prev_l5=l5;prev_l6=l6
+        prev_l1=l1;prev_l2=l2;prev_l3=l3_state;prev_l4=l4;prev_l5=l5;prev_l6=l6
     six_fields=["exhaustion_watch","low_confirmed_event","low_hold_watch","confirmed_low",
       "confirmed_low_candidate_week","low_hold_invalidated_this_week","ema40_repair_sustained3",
       "ema60_repair_sustained3","parent_reversal_candidate","state_mask"]
