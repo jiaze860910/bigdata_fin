@@ -3,6 +3,7 @@ import csv
 import io
 import json
 import sys
+import subprocess
 import tempfile
 import unittest
 from pathlib import Path
@@ -210,6 +211,18 @@ class WeeklyUpdaterRuntimeTests(unittest.TestCase):
         with self.assertRaisesRegex(SystemExit, "intermediate complete weeks are missing"):
             self.run_main()
         self.assertEqual(before, self.paths["panel"].read_bytes())
+
+    def test_read_only_upstream_lineage_audit(self):
+        root = Path(__file__).resolve().parents[1]
+        result = subprocess.run(
+            [sys.executable, str(root / "tools/cyb_online_causal_observation_lineage_audit.py")],
+            cwd=root, capture_output=True, text=True, check=True
+        )
+        report = json.loads(result.stdout)
+        self.assertEqual(report["status"], "PASS")
+        self.assertFalse(report["pipeline_boundary"]["weekly_technical_and_state_rebuild_in_legacy_workflow"])
+        self.assertFalse(report["pipeline_boundary"]["new_observation_panel_update_in_legacy_workflow"])
+        self.assertFalse(report["pipeline_boundary"]["new_observation_qa_is_scheduled"])
 
 
 if __name__ == "__main__":
