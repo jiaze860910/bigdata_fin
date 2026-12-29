@@ -64,7 +64,7 @@ def main():
                 life="RELIEVED"
                 price=c>=e if e is not None else False
                 slope=s>=0 if s is not None else False
-                if price and slope:reason="价格与斜率均改善"
+                if price and slope:reason="价格站回均线且斜率转平/上"
                 elif price:reason="价格站回均线"
                 elif slope:reason="均线斜率转平/上"
                 else:reason="条件不再成立"
@@ -149,7 +149,7 @@ def main():
     }
     for i in range(n):
         l1=decel[i] or momentum[i];l2=l2_flags[i];l3_state=l3[i];l4=repair40[i];l5=repair60[i];l6=l3_state and l4 and l5
-        mask="".join("1" if x else "0" for x in (l1,l2,l3,l4,l5,l6))
+        mask="".join("1" if x else "0" for x in (l1,l2,l3_state,l4,l5,l6))
         out={"week_date":dates[i],"exhaustion_watch":"1" if l1 else "0",
              "low_confirmed_event":"1" if l2 else "0","low_hold_watch":"1" if l3_state else "0",
              "confirmed_low":"" if low_values[i] is None else str(low_values[i]),
