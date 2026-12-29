@@ -8,6 +8,14 @@ def row(d,close="100"):
             "low":str(float(close)-1),"close":close,"volume":"1000"}
 
 class IncrementalWeekAcceptanceTests(unittest.TestCase):
+    def test_bounded_provider_history_merges_with_local_baseline(self):
+        previous=[row("2010-06-01"),row("2024-05-13"),row("2026-12-25")]
+        provider=[row("2024-05-14"),row("2026-12-25"),row("2026-12-28")]
+        merged=inc.merge_provider_with_baseline(previous,provider)
+        self.assertEqual(len(merged),4)
+        self.assertEqual(merged[0]["date"],"2010-06-01")
+        self.assertEqual(merged[-1]["date"],"2026-12-28")
+
     def test_complete_2027_week_passes(self):
         previous=[row("2026-12-31")]
         current=previous+[row(d) for d in
