@@ -1,9 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only, timestamped observation of Tencent and Eastmoney 399006 daily bars.
-
-The local historical CSV is never opened for writing. Provider HTTP Date headers are
-server response metadata, NOT publisher release timestamps or historical first-seen time.
-"""
+"""Read-only, timestamped observation of Tencent and Eastmoney 399006 daily bars."""
 from __future__ import annotations
 import hashlib, json, random, time, urllib.parse, urllib.request
 from datetime import datetime, timezone
@@ -27,12 +23,14 @@ def request(url, headers):
                 metadata={k:response.headers.get(k) for k in ("Date","Last-Modified","ETag","Age","Cache-Control")}
                 status=response.status
             received=now()
-            return body,{"attempt":attempt+1,"request_started_at_utc":started,"response_received_at_utc":received,
-                         "http_status":status,"response_headers":metadata,
-                         "body_sha256":hashlib.sha256(body).hexdigest(),"body_bytes":len(body)}
+            return body,{"attempt":attempt+1,"request_started_at_utc":started,
+                "response_received_at_utc":received,"http_status":status,
+                "response_headers":metadata,"body_sha256":hashlib.sha256(body).hexdigest(),
+                "body_bytes":len(body)}
         except Exception as exc:
             last_error=exc
-            if attempt<2:time.sleep(2**attempt)
+            if attempt<2:
+                time.sleep(2**attempt)
     raise RuntimeError(f"request failed after 3 attempts: {type(last_error).__name__}: {last_error}")
 
 def tencent():
@@ -47,17 +45,18 @@ def tencent():
     for row in rows:
         if len(row)>=6:
             bars[row[0]]={"date":row[0],"open":float(row[1]),"close":float(row[2]),
-                          "high":float(row[3]),"low":float(row[4]),"volume_raw":float(row[5])}
-    if len(bars)<250:raise RuntimeError("Tencent returned unexpectedly short history")
+                "high":float(row[3]),"low":float(row[4]),"volume_raw":float(row[5])}
+    if len(bars)<250:
+        raise RuntimeError("Tencent returned unexpectedly short history")
     return bars,meta
 
 def eastmoney():
     params={"secid":"0.399006","fields1":"f1,f2,f3,f4,f5,f6",
-            "fields2":"f51,f52,f53,f54,f55,f56,f57","klt":"101","fqt":"0",
-            "beg":"20100101","end":"20271231"}
+        "fields2":"f51,f52,f53,f54,f55,f56,f57","klt":"101","fqt":"0",
+        "beg":"20100101","end":"20271231"}
     url="https://push2his.eastmoney.com/api/qt/stock/kline/get?"+urllib.parse.urlencode(params)
     body,meta=request(url,{"User-Agent":UA,"Referer":"https://quote.eastmoney.com/",
-                           "Accept":"application/json,text/plain,*/*"})
+        "Accept":"application/json,text/plain,*/*"})
     payload=json.loads(body.decode("utf-8"))
     rows=(payload.get("data") or {}).get("klines") or []
     bars={}
@@ -65,34 +64,36 @@ def eastmoney():
         f=row.split(",")
         if len(f)>=6:
             bars[f[0]]={"date":f[0],"open":float(f[1]),"close":float(f[2]),
-                        "high":float(f[3]),"low":float(f[4]),"volume_raw":float(f[5])}
-    if len(bars)<250:raise RuntimeError("Eastmoney returned unexpectedly short history")
+                "high":float(f[3]),"low":float(f[4]),"volume_raw":float(f[5])}
+    if len(bars)<250:
+        raise RuntimeError("Eastmoney returned unexpectedly short history")
     return bars,meta
 
 def compare(a,b):
     common=sorted(set(a)&set(b))
     recent=common[-30:]
-    if not recent:raise RuntimeError("No overlapping dates for provider comparison")
+    if not recent:
+        raise RuntimeError("No overlapping dates for provider comparison")
     diffs=[abs(a[d]["close"]-b[d]["close"]) for d in recent]
     return {"overlap_total":len(common),"recent_overlap_sessions":len(recent),
-            "recent_overlap_start":recent[0],"recent_overlap_end":recent[-1],
-            "recent_close_max_abs_diff":max(diffs),
-            "recent_close_tolerance":0.05,
-            "recent_close_match":max(diffs)<=0.05}
+        "recent_overlap_start":recent[0],"recent_overlap_end":recent[-1],
+        "recent_close_max_abs_diff":max(diffs),"recent_close_tolerance":0.05,
+        "recent_close_match":max(diffs)<=0.05}
 
 def main():
     observed_at=now()
     results={}
     errors={}
+    bars_by_source={}
     for name,fn in (("tencent",tencent),("eastmoney",eastmoney)):
         try:
             bars,meta=fn()
+            bars_by_source[name]=bars
+            latest=max(bars)
             results[name]={"request":meta,"row_count":len(bars),
-                "first_bar_date":min(bars),"latest_bar_date":max(bars),
-                "latest_close":bars[max(bars)]["close"],
-                "latest_bar_volume_raw":bars[max(bars)]["volume_raw"]}
-            if name=="tencent":t_bars=bars
-            else:e_bars=bars
+                "first_bar_date":min(bars),"latest_bar_date":latest,
+                "latest_close":bars[latest]["close"],
+                "latest_bar_volume_raw":bars[latest]["volume_raw"]}
         except Exception as exc:
             errors[name]=f"{type(exc).__name__}: {exc}"
     output={"probe_version":"cyb-live-provider-observation-v0.4",
@@ -100,16 +101,16 @@ def main():
         "probe_observed_at_china":datetime.now(CHINA).isoformat(),
         "instrument":"创业板指数 399006",
         "mode":"READ_ONLY_NO_LOCAL_FILE_WRITE",
-        "providers":results,"errors":errors,
-        
+        "providers":results,
+        "errors":errors,
         "timestamp_semantics":{
-          "response_received_at_utc":"This probe's observation time only.",
-          "http_date":"Provider/server response header; not a confirmed market-data publication time.",
-          "last_modified":"Recorded only if supplied; not interpreted as bar-level first availability.",
-          "first_available_at_utc":"UNKNOWN_NOT_RECORDED unless the provider supplies verifiable item-level evidence."
+            "response_received_at_utc":"This probe's observation time only.",
+            "http_date":"Provider/server response header; not a confirmed market-data publication time.",
+            "last_modified":"Recorded only if supplied; not interpreted as bar-level first availability.",
+            "first_available_at_utc":"UNKNOWN_NOT_RECORDED unless provider supplies verifiable item-level evidence."
         }}
-    if "tencent" in results and "eastmoney" in results:
-        output["cross_source_close_check"]=compare(t_bars,e_bars)
+    if len(bars_by_source)==2:
+        output["cross_source_close_check"]=compare(bars_by_source["tencent"],bars_by_source["eastmoney"])
     if errors:
         output["audit_status"]="PARTIAL_PROVIDER_UNAVAILABLE"
     elif not output.get("cross_source_close_check",{}).get("recent_close_match",False):
@@ -117,6 +118,8 @@ def main():
     else:
         output["audit_status"]="PASS"
     print(json.dumps(output,ensure_ascii=False,indent=2))
-    if output["audit_status"]=="FAILED_CROSS_SOURCE_CLOSE_MISMATCH":raise SystemExit(3)
+    if output["audit_status"]=="FAILED_CROSS_SOURCE_CLOSE_MISMATCH":
+        raise SystemExit(3)
 
-if __name__=="__main__":main()
+if __name__=="__main__":
+    main()
