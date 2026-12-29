@@ -254,6 +254,7 @@ def main():
  missing=[k for k,p in STORED.items() if not p.exists()]
  if missing:raise SystemExit("MISSING_TRACKED_INPUTS:"+",".join(missing))
  daily=read_csv(DAILY);validate_daily(daily)
+ availability.assert_no_unverified_partial_week(daily)
  bars=build_weekly(daily);features=build_features(bars);trend,six,events=build_states(bars,features)
  validate_aligned((bars,"period"),(features,"date"),(trend,"week_date"),(six,"week_date"))
  segments=read_csv(STORED["segments"])
@@ -284,6 +285,10 @@ def main():
   out=Path(td)
   for name,rows in (("weekly",bars),("features",features),("trend",trend),("six",six),("events",events),("pivot",pivot)):
    write_csv(out/(name+".csv"),rows)
+  for name,rows,key in (("weekly",bars,"period"),("features",features,"date"),("trend",trend,"week_date"),
+                        ("six",six,"week_date"),("events",events,"date"),("pivot",pivot,"candidate_week")):
+   enriched=availability.decorate_records(rows,key,computed_at,digest(DAILY))
+   write_csv(out/(name+"_availability.csv"),enriched)
   # Exercise the production panel updater using generated inputs, while preserving the
   # original historical panel and pivot-event ledger as frozen reference inputs.
   for name in ("pivot","panel","transitions","current"):shutil.copy2(STORED[name],out/(name+".csv"))
