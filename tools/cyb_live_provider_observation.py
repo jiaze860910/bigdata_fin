@@ -17,16 +17,23 @@ def now():
     return datetime.now(timezone.utc).isoformat()
 
 def request(url, headers):
-    started=now()
-    req=urllib.request.Request(url,headers=headers)
-    with urllib.request.urlopen(req,timeout=45) as response:
-        body=response.read()
-        metadata={k:response.headers.get(k) for k in ("Date","Last-Modified","ETag","Age","Cache-Control")}
-        status=response.status
-    received=now()
-    return body,{"request_started_at_utc":started,"response_received_at_utc":received,
-                 "http_status":status,"response_headers":metadata,
-                 "body_sha256":hashlib.sha256(body).hexdigest(),"body_bytes":len(body)}
+    last_error=None
+    for attempt in range(3):
+        started=now()
+        req=urllib.request.Request(url,headers=headers)
+        try:
+            with urllib.request.urlopen(req,timeout=45) as response:
+                body=response.read()
+                metadata={k:response.headers.get(k) for k in ("Date","Last-Modified","ETag","Age","Cache-Control")}
+                status=response.status
+            received=now()
+            return body,{"attempt":attempt+1,"request_started_at_utc":started,"response_received_at_utc":received,
+                         "http_status":status,"response_headers":metadata,
+                         "body_sha256":hashlib.sha256(body).hexdigest(),"body_bytes":len(body)}
+        except Exception as exc:
+            last_error=exc
+            if attempt<2:time.sleep(2**attempt)
+    raise RuntimeError(f"request failed after 3 attempts: {type(last_error).__name__}: {last_error}")
 
 def tencent():
     params={"_var":"kline_day","param":f"{SYMBOL},day,2010-01-01,2027-12-31,640,day","r":str(random.random())}
@@ -93,7 +100,7 @@ def main():
         "probe_observed_at_china":datetime.now(CHINA).isoformat(),
         "instrument":"创业板指数 399006",
         "mode":"READ_ONLY_NO_LOCAL_FILE_WRITE",
-        "providers":results,"errors":errors,
+        "providers":results,"errors":errors,\n        
         "timestamp_semantics":{
           "response_received_at_utc":"This probe's observation time only.",
           "http_date":"Provider/server response header; not a confirmed market-data publication time.",
@@ -102,9 +109,13 @@ def main():
         }}
     if "tencent" in results and "eastmoney" in results:
         output["cross_source_close_check"]=compare(t_bars,e_bars)
+    if errors:
+        output["audit_status"]="PARTIAL_PROVIDER_UNAVAILABLE"
+    elif not output.get("cross_source_close_check",{}).get("recent_close_match",False):
+        output["audit_status"]="FAILED_CROSS_SOURCE_CLOSE_MISMATCH"
+    else:
+        output["audit_status"]="PASS"
     print(json.dumps(output,ensure_ascii=False,indent=2))
-    if errors:raise SystemExit(2)
-    if not output.get("cross_source_close_check",{}).get("recent_close_match",False):
-        raise SystemExit(3)
+    if output["audit_status"]=="FAILED_CROSS_SOURCE_CLOSE_MISMATCH":raise SystemExit(3)
 
 if __name__=="__main__":main()
