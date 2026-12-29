@@ -8,12 +8,6 @@ on:
       - "tools/cyb_online_causal_observation_update.py"
       - "tests/test_cyb_incremental_week_acceptance.py"
       - ".github/workflows/cyb-incremental-week-acceptance-v0-5.yml"
-  workflow_dispatch:
-    inputs:
-      expected_week_end:
-        description: "Official final trading session of the completed week (YYYY-MM-DD)"
-        required: true
-        type: string
 
 permissions:
   contents: read
@@ -33,21 +27,11 @@ jobs:
       - name: Run synthetic boundary tests
         run: python -m unittest tests/test_cyb_incremental_week_acceptance.py -v
       - name: Run real provider complete-week shadow acceptance
-        if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-real-week]')
-        env:
-          DISPATCH_WEEK_END: ${{ inputs.expected_week_end }}
+        if: contains(github.event.head_commit.message, '[run-real-week]')
         run: |
-          WEEK_END="$DISPATCH_WEEK_END"
-          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
-            WEEK_END="2026-12-31"
-          fi
-          if [ -z "$WEEK_END" ]; then
-            echo "expected_week_end is required"
-            exit 2
-          fi
-          python tools/cyb_incremental_week_acceptance.py --expected-week-end "$WEEK_END" | tee cyb_v0_5_real_week_acceptance.json
+          python tools/cyb_incremental_week_acceptance.py --expected-week-end "2026-12-31" | tee cyb_v0_5_real_week_acceptance.json
       - uses: actions/upload-artifact@v4
-        if: (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-real-week]')) && always()
+        if: contains(github.event.head_commit.message, '[run-real-week]') && always()
         with:
           name: cyb-v0-5-real-week-acceptance
           path: cyb_v0_5_real_week_acceptance.json
