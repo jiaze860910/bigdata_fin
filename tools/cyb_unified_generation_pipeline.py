@@ -193,7 +193,13 @@ def main():
   "features":compare(features,stored["features"],[k for k in features[0] if k not in ("k","d","j")],0.000001),
   "three_layer":compare(trend,stored["trend"],[k for k in trend[0] if k!="close"]),
   "six_layer":compare(six,stored["six"],list(six[0])),
-  "event_ledger":compare(events,stored["events"],["date","layer","event"],0.00001),
+  "event_ledger":(lambda expected,actual: {"expected_event_rows":len(expected),"stored_event_rows":len(actual),
+   "missing_count":sum((Counter(expected)-Counter(actual)).values()),
+   "extra_count":sum((Counter(actual)-Counter(expected)).values()),
+   "missing_examples":list((Counter(expected)-Counter(actual)).elements())[:12],
+   "extra_examples":list((Counter(actual)-Counter(expected)).elements())[:12]})(
+    [(x["date"],x["layer"],x["event"]) for x in events],
+    [(x["date"],x["layer"],x["event"]) for x in stored["events"]]),
  }
  with tempfile.TemporaryDirectory(prefix="cyb_unified_pipeline_") as td:
   out=Path(td)
@@ -226,7 +232,7 @@ def main():
   if panel_check["dry_run"]!="DRY_RUN_VALIDATED" or panel_check["append"]!="APPENDED" or panel_check["repeat"]!="IDEMPOTENT_NOOP":
    raise SystemExit("PANEL_UPDATER_INTEGRATION_FAILED:"+json.dumps(panel_check,ensure_ascii=False))
  # Ensure this generator did not mutate any tracked source.
- report={"status":"PASS" if all(x.get("mismatches")==0 for x in checks.values()) else "MISMATCH",
+ report={"status":"PASS" if all((x.get("mismatches")==0 if "mismatches" in x else x.get("missing_count")==0 and x.get("extra_count")==0) for x in checks.values()) else "MISMATCH",
   "scope":"ISOLATED_FULL_HISTORY_GENERATION_AND_PANEL_INTEGRATION",
   "observed_at_utc":datetime.now(timezone.utc).isoformat(),"daily_rows":len(daily),
   "weekly_rows_generated":len(bars),"date_range":[bars[0]["period"],bars[-1]["period"]],
@@ -237,6 +243,7 @@ def main():
   "tracked_data_write_performed":False,
   "limitations":["Provider publication/first-available timestamps remain UNKNOWN_NOT_RECORDED.",
    "The online panel integration replays the latest real completed week using the existing frozen pivot-event ledger; the pivot-event ledger itself is not regenerated in this pipeline.",
+   "Event identities are compared as an unordered multiset, matching the independent state-machine audit; free-text event detail is not treated as a frozen rule field.",
    "No probability calibration or predictive validation is implied."]}
  print(json.dumps(report,ensure_ascii=False,indent=2))
  if report["status"]!="PASS":raise SystemExit(1)
