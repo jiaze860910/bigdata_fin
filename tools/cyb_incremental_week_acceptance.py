@@ -37,6 +37,12 @@ def normalize_provider_bars(bars):
                     "volume":str(x["volume_raw"])})
     return out
 
+def merge_provider_with_baseline(previous,provider_rows):
+    """Retain pre-provider history while overlaying every date the live source exposes."""
+    merged={r["date"]:dict(r) for r in previous}
+    for row in provider_rows:merged[row["date"]]=dict(row)
+    return [merged[d] for d in sorted(merged)]
+
 def validate_complete_increment(previous,current,expected_week_end,cal=None):
     gen.validate_daily(current)
     expected_end=date.fromisoformat(expected_week_end)
@@ -75,7 +81,8 @@ def run(expected_week_end):
     cross=providers.compare(t_bars,e_bars)
     if not cross["recent_close_match"]:
         raise ValueError("primary and backup provider close mismatch")
-    current=normalize_provider_bars(t_bars)
+    provider_rows=normalize_provider_bars(t_bars)
+    current=merge_provider_with_baseline(previous,provider_rows)
     delta=validate_complete_increment(previous,current,expected_week_end)
     # For every prior date, all OHLC fields must remain identical. Volume is excluded
     # from historical-revision comparison because its provider units are not harmonized.
@@ -126,7 +133,7 @@ def run(expected_week_end):
                        "response":t_meta},
             "eastmoney":{"rows":len(e_bars),"latest_date":max(e_bars),"latest_close":e_bars[max(e_bars)]["close"],
                          "response":e_meta},
-            "daily_snapshot_sha256":daily_hash,"generated_weekly_rows":len(bars),
+            "daily_snapshot_sha256":daily_hash,"provider_snapshot_rows":len(provider_rows),\n            "merged_daily_rows":len(current),"generated_weekly_rows":len(bars),
             "generated_latest_week":bars[-1]["period"],
             "panel":{"append":panel_result,"repeat":repeat,"rows_after":len(panel),
                      "last_data_known_at":panel[-1]["data_known_at"]},
