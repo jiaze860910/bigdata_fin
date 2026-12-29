@@ -12,7 +12,8 @@ import csv, hashlib, json, math, tempfile, shutil, sys, io, contextlib
 from pathlib import Path
 from datetime import date, timedelta, datetime, timezone
 from collections import defaultdict, Counter
-from unittest.mock import patch\nimport cyb_data_availability_audit as availability
+from unittest.mock import patch
+import cyb_data_availability_audit as availability
 
 ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"data/warning_system_v1"
@@ -314,7 +315,8 @@ def main():
   "scope":"ISOLATED_FULL_HISTORY_GENERATION_AND_PANEL_INTEGRATION",
   "observed_at_utc":datetime.now(timezone.utc).isoformat(),"daily_rows":len(daily),
   "weekly_rows_generated":len(bars),"date_range":[bars[0]["period"],bars[-1]["period"]],
-  "checks":checks,"fault_injection":faults,"panel_integration":panel_check,\n  "availability_audit":availability_bundle,"snapshot_comparison":snapshot_diff,
+  "checks":checks,"fault_injection":faults,"panel_integration":panel_check,
+  "availability_audit":availability_bundle,"snapshot_comparison":snapshot_diff,
   "provenance":{"daily_sha256":digest(DAILY),"generated_stage_hashes":stage_hashes},
   "k_d_j":"EXCLUDED_UNVERIFIED_FORMULA; legacy stored fields are not used",
   "real_new_week_incremental_test":"NOT_TESTED_NO_NEW_COMPLETE_WEEK",
