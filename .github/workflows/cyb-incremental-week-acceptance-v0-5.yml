@@ -33,10 +33,21 @@ jobs:
       - name: Run synthetic boundary tests
         run: python -m unittest tests/test_cyb_incremental_week_acceptance.py -v
       - name: Run real provider complete-week shadow acceptance
-        if: github.event_name == 'workflow_dispatch'
-        run: python tools/cyb_incremental_week_acceptance.py --expected-week-end "${{ inputs.expected_week_end }}" | tee cyb_v0_5_real_week_acceptance.json
+        if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-real-week]')
+        env:
+          DISPATCH_WEEK_END: ${{ inputs.expected_week_end }}
+        run: |
+          WEEK_END="$DISPATCH_WEEK_END"
+          if [ "$GITHUB_EVENT_NAME" = "push" ]; then
+            WEEK_END="2026-12-31"
+          fi
+          if [ -z "$WEEK_END" ]; then
+            echo "expected_week_end is required"
+            exit 2
+          fi
+          python tools/cyb_incremental_week_acceptance.py --expected-week-end "$WEEK_END" | tee cyb_v0_5_real_week_acceptance.json
       - uses: actions/upload-artifact@v4
-        if: github.event_name == 'workflow_dispatch' && always()
+        if: (github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[run-real-week]')) && always()
         with:
           name: cyb-v0-5-real-week-acceptance
           path: cyb_v0_5_real_week_acceptance.json
