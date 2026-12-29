@@ -262,7 +262,7 @@ def main():
  computed_at=datetime.now(timezone.utc).isoformat()
  availability_bundle=availability.audit_bundle(daily,[
   ("weekly",bars,"period"),("features",features,"date"),("three_layer",trend,"week_date"),
-  ("six_layer",six,"week_date"),("six_layer_events",events,"date"),("pivot_events",pivot,"candidate_week")],
+  ("six_layer",six,"week_date"),("pivot_events",pivot,"candidate_week")],
   digest(DAILY),computed_at)
  snapshot_diff=availability.compare_snapshots(stored["weekly"],bars,"period")
  checks={
