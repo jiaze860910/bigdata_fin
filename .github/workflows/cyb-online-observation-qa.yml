@@ -7,6 +7,7 @@ on:
       - "tools/cyb_online_causal_observation_replay_audit.py"
       - "tools/cyb_online_causal_observation_lineage_audit.py"
       - "tools/cyb_weekly_ohlcv_rebuild_audit.py"
+      - "tools/cyb_weekly_technical_features_rebuild_audit.py"
       - "tests/test_cyb_online_causal_observation_update.py"
       - "data/warning_system_v1/cyb_online_causal_observation_*.csv"
       - ".github/workflows/cyb-online-observation-qa.yml"
@@ -32,7 +33,7 @@ jobs:
       - name: Audit upstream source lineage and freshness boundaries
         run: python tools/cyb_online_causal_observation_lineage_audit.py
       - name: Rebuild weekly OHLCV from daily source without writing
-        run: python tools/cyb_weekly_ohlcv_rebuild_audit.py
+        run: python tools/cyb_weekly_ohlcv_rebuild_audit.py tools/cyb_weekly_technical_features_rebuild_audit.py
       - name: Check historical panel integrity
         run: |
           python - <<'PY'
