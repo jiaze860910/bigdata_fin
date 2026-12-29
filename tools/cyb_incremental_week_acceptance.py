@@ -1,0 +1,152 @@
+#!/usr/bin/env python3
+"""V0.5 real-week incremental acceptance; all writes stay in a temporary directory."""
+from __future__ import annotations
+import argparse,csv,hashlib,json,sys,tempfile,shutil,io,contextlib
+from pathlib import Path
+from datetime import date,datetime,timezone,timedelta
+from unittest.mock import patch
+
+ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/"tools"))
+import cyb_live_provider_observation as providers
+import cyb_trading_calendar as calendar
+import cyb_unified_generation_pipeline as gen
+import cyb_online_causal_observation_update as updater
+import cyb_data_availability_audit as availability
+
+DAILY=ROOT/"real_data/01_指数数据/cyb_index_daily.csv"
+DATA=ROOT/"data/warning_system_v1"
+
+def read_csv(path):
+    with Path(path).open(encoding="utf-8-sig",newline="") as f:return list(csv.DictReader(f))
+
+def write_csv(path,rows,fields=None):
+    path=Path(path);path.parent.mkdir(parents=True,exist_ok=True)
+    if fields is None:fields=list(rows[0]) if rows else []
+    with path.open("w",encoding="utf-8",newline="") as f:
+        w=csv.DictWriter(f,fieldnames=fields,extrasaction="ignore");w.writeheader();w.writerows(rows)
+
+def sha256(path):return hashlib.sha256(Path(path).read_bytes()).hexdigest()
+
+def normalize_provider_bars(bars):
+    out=[]
+    for d in sorted(bars):
+        x=bars[d]
+        out.append({"date":d,"open":str(x["open"]),"high":str(x["high"]),
+                    "low":str(x["low"]),"close":str(x["close"]),
+                    "volume":str(x["volume_raw"])})
+    return out
+
+def validate_complete_increment(previous,current,expected_week_end,cal=None):
+    gen.validate_daily(current)
+    expected_end=date.fromisoformat(expected_week_end)
+    if not calendar.is_session(expected_end,cal):
+        raise ValueError("declared week end is not an official exchange session")
+    if not current or current[-1]["date"]!=expected_week_end:
+        raise ValueError("provider data has not reached the declared final session")
+    old={r["date"]:r for r in previous};new={r["date"]:r for r in current}
+    revised=[]
+    for d in sorted(set(old)&set(new)):
+        for k in ("open","high","low","close"):
+            if abs(float(old[d][k])-float(new[d][k]))>1e-6:
+                revised.append(d);break
+    removed=sorted(set(old)-set(new))
+    appended=sorted(set(new)-set(old))
+    if revised or removed:
+        raise ValueError("historical provider snapshot revised/removed dates: "+json.dumps({"revised":revised,"removed":removed}))
+    if not appended:
+        raise ValueError("no new daily sessions since stored baseline")
+    monday=expected_end-timedelta(days=expected_end.weekday())
+    prior=monday-timedelta(days=1)
+    expected_sessions=calendar.sessions_between(prior,expected_end,cal)
+    observed=[d for d in appended if monday.isoformat()<=d<=expected_week_end]
+    if observed!=expected_sessions:
+        raise ValueError("new week is incomplete or has unexpected sessions: "+json.dumps({"expected":expected_sessions,"observed":observed}))
+    return {"status":"APPENDED_COMPLETE_WEEK","appended_dates":appended,
+            "week_sessions":expected_sessions,"week_start":monday.isoformat(),
+            "week_end":expected_week_end,"revised_dates":[],"removed_dates":[]}
+
+def run(expected_week_end):
+    observed_at=datetime.now(timezone.utc).isoformat()
+    previous=read_csv(DAILY)
+    gen.validate_daily(previous)
+    t_bars,t_meta=providers.tencent()
+    e_bars,e_meta=providers.eastmoney()
+    cross=providers.compare(t_bars,e_bars)
+    if not cross["recent_close_match"]:
+        raise ValueError("primary and backup provider close mismatch")
+    current=normalize_provider_bars(t_bars)
+    delta=validate_complete_increment(previous,current,expected_week_end)
+    # For every prior date, all OHLC fields must remain identical. Volume is excluded
+    # from historical-revision comparison because its provider units are not harmonized.
+    daily_hash=hashlib.sha256(json.dumps(current,separators=(",",":"),sort_keys=True).encode()).hexdigest()
+    bars=gen.build_weekly(current)
+    features=gen.build_features(bars)
+    trend,six,events=gen.build_states(bars,features)
+    segments=read_csv(gen.STORED["segments"])
+    pivot=gen.build_pivot_ledger(bars,segments)
+    gen.validate_aligned((bars,"period"),(features,"date"),(trend,"week_date"),(six,"week_date"))
+    with tempfile.TemporaryDirectory(prefix="cyb_v05_real_increment_") as td:
+        out=Path(td)
+        for name,rows in (("weekly",bars),("features",features),("trend",trend),("six",six),("events",events),("pivot",pivot)):
+            write_csv(out/(name+".csv"),rows)
+        # Copy historical observation state to temp; never touch tracked files.
+        for name in ("panel","transitions","current"):
+            shutil.copy2(gen.STORED[name],out/(name+".csv"))
+        mapping={"TECH":"features","TREND":"trend","SIX":"six","EVENTS":"pivot",
+                 "PANEL":"panel","TRANSITIONS":"transitions","CURRENT":"current"}
+        patches=[patch.object(updater,k,out/(v+".csv")) for k,v in mapping.items()]
+        buf=io.StringIO()
+        with contextlib.ExitStack() as stack:
+            for item in patches:stack.enter_context(item)
+            stack.enter_context(patch.object(sys,"argv",["updater","--known-at",observed_at]))
+            stack.enter_context(contextlib.redirect_stdout(buf))
+            updater.main()
+        panel_result=json.loads(buf.getvalue())
+        if panel_result.get("status")!="APPENDED":
+            raise RuntimeError("shadow panel did not append exactly one new week: "+json.dumps(panel_result))
+        panel=read_csv(out/"panel.csv")
+        if panel[-1]["data_known_at"]!=observed_at:
+            raise RuntimeError("first observed timestamp was not persisted in shadow panel")
+        # Repeat against the same isolated files: duplicate execution must be a no-op.
+        buf=io.StringIO()
+        with contextlib.ExitStack() as stack:
+            for item in patches:stack.enter_context(item)
+            stack.enter_context(patch.object(sys,"argv",["updater","--known-at",observed_at]))
+            stack.enter_context(contextlib.redirect_stdout(buf))
+            updater.main()
+        repeat=json.loads(buf.getvalue())
+        if repeat.get("status")!="IDEMPOTENT_NOOP":
+            raise RuntimeError("repeat append was not idempotent")
+        result={"status":"PASS","scope":"REAL_PROVIDER_COMPLETE_WEEK_SHADOW_ONLY",
+            "observed_at_utc":observed_at,"expected_week_end":expected_week_end,
+            "increment":delta,"provider_cross_check":cross,
+            "tencent":{"rows":len(t_bars),"latest_date":max(t_bars),"latest_close":t_bars[max(t_bars)]["close"],
+                       "response":t_meta},
+            "eastmoney":{"rows":len(e_bars),"latest_date":max(e_bars),"latest_close":e_bars[max(e_bars)]["close"],
+                         "response":e_meta},
+            "daily_snapshot_sha256":daily_hash,"generated_weekly_rows":len(bars),
+            "generated_latest_week":bars[-1]["period"],
+            "panel":{"append":panel_result,"repeat":repeat,"rows_after":len(panel),
+                     "last_data_known_at":panel[-1]["data_known_at"]},
+            "tracked_data_write_performed":False,
+            "limitations":["Provider publication time is not inferred from response time.",
+              "No tracked CSV, old dashboard, master branch, scheduled job or trading rule is changed.",
+              "Volume fields are not compared across providers or used as a cycle signal."]}
+    return result
+
+def main():
+    ap=argparse.ArgumentParser()
+    ap.add_argument("--expected-week-end",required=True,help="Official final trading session of the week; must be independently verified.")
+    args=ap.parse_args()
+    try:
+        result=run(args.expected_week_end)
+    except ValueError as exc:
+        # Incomplete week is a deliberate fail-closed state, not a successful acceptance.
+        print(json.dumps({"status":"DATA_PENDING_OR_REJECTED","reason":str(exc),
+                          "expected_week_end":args.expected_week_end,
+                          "tracked_data_write_performed":False},ensure_ascii=False,indent=2))
+        raise SystemExit(4)
+    print(json.dumps(result,ensure_ascii=False,indent=2))
+
+if __name__=="__main__":main()
