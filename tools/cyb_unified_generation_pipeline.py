@@ -184,6 +184,9 @@ def validate_unique_dates(rows,key):
  vals=[r[key] for r in rows]
  if len(vals)!=len(set(vals)):raise ValueError("duplicate date: "+key)
  return True
+def validate_snapshot_hash(actual,expected):
+ if actual!=expected:raise ValueError("upstream snapshot hash changed")
+ return True
 def validate_unique_events(rows):
  ids=[(r["date"],r["layer"],r["event"]) for r in rows]
  if len(ids)!=len(set(ids)):raise ValueError("duplicate event identity")
@@ -230,7 +233,8 @@ def run_fault_injection(daily,bars,features,trend,six,events):
  rejected("duplicate_event_identity",lambda:validate_unique_events(dup))
  rejected("duplicate_week_append",lambda:validate_unique_dates([{"week_date":"2026-12-21"},{"week_date":"2026-12-21"}],"week_date"))
  original=hashlib.sha256(b"source-A").hexdigest();changed=hashlib.sha256(b"source-B").hexdigest()
- cases["upstream_hash_change"]="REJECTED" if original!=changed else "UNEXPECTED_ACCEPT"
+ try:validate_snapshot_hash(changed,original);cases["upstream_hash_change"]="UNEXPECTED_ACCEPT"
+ except ValueError:cases["upstream_hash_change"]="REJECTED"
  if any(v!="REJECTED" for v in cases.values()):raise AssertionError("fault injection did not fail closed: "+json.dumps(cases))
  return cases
 def compare(a,b,keys,tol=1e-5):
