@@ -220,6 +220,7 @@ def main():
   dry=invoke(["--dry-run"]);append=invoke([]);noop=invoke([])
   panel_check={"dry_run":dry.get("status"),"append":append.get("status"),"repeat":noop.get("status"),
    "rows_after":len(read_csv(out/"panel.csv")),"replayed_week":latest}
+  stage_hashes={p.name:digest(p) for p in out.glob("*.csv")}
   if panel_check["dry_run"]!="DRY_RUN_VALIDATED" or panel_check["append"]!="APPENDED" or panel_check["repeat"]!="IDEMPOTENT_NOOP":
    raise SystemExit("PANEL_UPDATER_INTEGRATION_FAILED:"+json.dumps(panel_check,ensure_ascii=False))
  # Ensure this generator did not mutate any tracked source.
@@ -228,7 +229,7 @@ def main():
   "observed_at_utc":datetime.now(timezone.utc).isoformat(),"daily_rows":len(daily),
   "weekly_rows_generated":len(bars),"date_range":[bars[0]["period"],bars[-1]["period"]],
   "checks":checks,"panel_integration":panel_check,
-  "provenance":{"daily_sha256":digest(DAILY),"generated_stage_hashes":{p.name:digest(p) for p in out.glob("*.csv")}},
+  "provenance":{"daily_sha256":digest(DAILY),"generated_stage_hashes":stage_hashes},
   "k_d_j":"EXCLUDED_UNVERIFIED_FORMULA; legacy stored fields are not used",
   "real_new_week_incremental_test":"NOT_TESTED_NO_NEW_COMPLETE_WEEK",
   "tracked_data_write_performed":False,
