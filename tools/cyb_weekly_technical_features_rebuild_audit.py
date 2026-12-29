@@ -67,6 +67,22 @@ def main():
   dv=kv if not dc else (2*dc[-1]+kv)/3
   kc.append(kv);dc.append(dv);jc.append(3*kv-2*dv)
  calc["k_close_range"]=kc;calc["d_close_range"]=dc;calc["j_close_range"]=jc
+ # Alternate hypothesis: calculate 9-trading-day KDJ on daily bars, then sample each week's final trading day.
+ daily_k=[];daily_d=[];daily_j=[]
+ dh=[];dl=[];dc_daily=[];daily_week_last={}
+ for row in daily:
+  dh.append(float(row["high"]));dl.append(float(row["low"]));dc_daily.append(float(row["close"]))
+  q=len(dc_daily)-1
+  hh=max(dh[max(0,q-8):q+1]);ll=min(dl[max(0,q-8):q+1])
+  rsv=100.0 if hh==ll else (dc_daily[q]-ll)/(hh-ll)*100
+  kv=rsv if not daily_k else (2*daily_k[-1]+rsv)/3
+  dv=kv if not daily_d else (2*daily_d[-1]+kv)/3
+  daily_k.append(kv);daily_d.append(dv);daily_j.append(3*kv-2*dv)
+  dd=date.fromisoformat(row["date"]);wk=(dd-timedelta(days=dd.weekday())).isoformat()
+  daily_week_last[wk]=(kv,dv,3*kv-2*dv)
+ calc["k_daily9"]=[daily_week_last[x["date"]][0] for x in bars]
+ calc["d_daily9"]=[daily_week_last[x["date"]][1] for x in bars]
+ calc["j_daily9"]=[daily_week_last[x["date"]][2] for x in bars]
  # Slopes and relative distance derived from candidate EMA.
  for name,span in (("ema20_slope_4w",4),("ema40_slope_8w",8),("ema60_slope_13w",13)):
   key={"ema20_slope_4w":"ema20","ema40_slope_8w":"ema40","ema60_slope_13w":"ema60"}[name]
