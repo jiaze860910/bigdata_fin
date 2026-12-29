@@ -6,6 +6,7 @@ on:
     paths:
       - "tools/cyb_unified_generation_pipeline.py"
       - "tools/cyb_online_causal_observation_update.py"
+      - "tests/test_cyb_unified_generation_pipeline.py"
       - "real_data/01_指数数据/cyb_index_daily.csv"
       - "data/warning_system_v1/cyb_weekly_ohlcv.csv"
       - "data/warning_system_v1/cyb_weekly_technical_features_v1_0.csv"
