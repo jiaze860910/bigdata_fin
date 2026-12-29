@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Rebuild ChiNext weekly OHLCV, technical features and causal state ledgers in isolation.
 
+This revision also runs the focused generator regression suite in CI.
+
 No tracked research data is modified. KDJ is intentionally excluded because its source
 formula has not been verified. The online observation updater is exercised in a temporary
 directory against generated weekly features and states.
