@@ -58,6 +58,15 @@ def main():
   dv=kv if not d else (2*d[-1]+kv)/3
   k.append(kv);d.append(dv);j.append(3*kv-2*dv)
  calc["k"]=k;calc["d"]=d;calc["j"]=j
+ # Alternate KDJ hypothesis: use rolling weekly closes as the high/low range.
+ kc=[];dc=[];jc=[]
+ for i in range(n):
+  hh=max(c[max(0,i-8):i+1]);ll=min(c[max(0,i-8):i+1])
+  rsv=50.0 if hh==ll else (c[i]-ll)/(hh-ll)*100
+  kv=rsv if not kc else (2*kc[-1]+rsv)/3
+  dv=kv if not dc else (2*dc[-1]+kv)/3
+  kc.append(kv);dc.append(dv);jc.append(3*kv-2*dv)
+ calc["k_close_range"]=kc;calc["d_close_range"]=dc;calc["j_close_range"]=jc
  # Slopes and relative distance derived from candidate EMA.
  for name,span in (("ema20_slope_4w",4),("ema40_slope_8w",8),("ema60_slope_13w",13)):
   key={"ema20_slope_4w":"ema20","ema40_slope_8w":"ema40","ema60_slope_13w":"ema60"}[name]
