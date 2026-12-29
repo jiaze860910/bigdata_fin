@@ -4,9 +4,11 @@ on:
   push:
     branches: [warning-system-v1]
     paths:
-      - "tools/cyb_unified_generation_pipeline.py"\n      - "tools/cyb_data_availability_audit.py"
+      - "tools/cyb_unified_generation_pipeline.py"
+      - "tools/cyb_data_availability_audit.py"
       - "tools/cyb_online_causal_observation_update.py"
-      - "tests/test_cyb_unified_generation_pipeline.py"\n      - "tests/test_cyb_data_availability_audit.py"
+      - "tests/test_cyb_unified_generation_pipeline.py"
+      - "tests/test_cyb_data_availability_audit.py"
       - "real_data/01_指数数据/cyb_index_daily.csv"
       - "data/warning_system_v1/cyb_weekly_ohlcv.csv"
       - "data/warning_system_v1/cyb_weekly_technical_features_v1_0.csv"
