@@ -56,6 +56,20 @@ class UnifiedGenerationPipelineTests(unittest.TestCase):
         self.assertEqual([x["week_date"] for x in trend],[x["week_date"] for x in six])
         self.assertTrue(all(len(x["state_mask"])==6 for x in six))
 
+    def test_alignment_rejects_missing_stage_week(self):
+        with self.assertRaises(ValueError):
+            p.validate_aligned(([{"period":"2026-01-05"}],"period"),
+                               ([{"date":"2026-01-05"},{"date":"2026-01-12"}],"date"))
+
+    def test_unique_event_guard_rejects_duplicate(self):
+        row={"date":"2026-01-05","layer":"L1","event":"ENTER"}
+        with self.assertRaises(ValueError):
+            p.validate_unique_events([row,dict(row)])
+
+    def test_unique_week_guard_rejects_duplicate(self):
+        with self.assertRaises(ValueError):
+            p.validate_unique_dates([{"week_date":"2026-01-05"},{"week_date":"2026-01-05"}],"week_date")
+
     def test_compare_detects_value_mismatch(self):
         result=p.compare([{"close":"10"}],[{"close":"11"}],["close"])
         self.assertEqual(result["mismatches"],1)
