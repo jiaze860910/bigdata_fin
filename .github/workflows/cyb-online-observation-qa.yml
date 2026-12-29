@@ -5,6 +5,7 @@ on:
     paths:
       - "tools/cyb_online_causal_observation_update.py"
       - "tools/cyb_online_causal_observation_replay_audit.py"
+      - "tools/cyb_online_causal_observation_lineage_audit.py"
       - "tests/test_cyb_online_causal_observation_update.py"
       - "data/warning_system_v1/cyb_online_causal_observation_*.csv"
       - ".github/workflows/cyb-online-observation-qa.yml"
@@ -27,6 +28,8 @@ jobs:
         run: python -m unittest discover -s tests -p "test_cyb_online_causal_observation_update.py" -v
       - name: Independently audit all historical panel rows
         run: python tools/cyb_online_causal_observation_replay_audit.py
+      - name: Audit upstream source lineage and freshness boundaries
+        run: python tools/cyb_online_causal_observation_lineage_audit.py
       - name: Check historical panel integrity
         run: |
           python - <<'PY'
