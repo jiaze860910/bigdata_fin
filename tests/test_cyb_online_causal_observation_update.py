@@ -169,6 +169,48 @@ class WeeklyUpdaterRuntimeTests(unittest.TestCase):
         self.assertEqual(row["data_known_at"], "UNKNOWN_NOT_RECORDED")
         self.assertEqual(row["data_asof"], self.new_week)
 
+    def test_two_consecutive_new_weeks_append_in_order(self):
+        self.run_main()
+        next_week = "2027-01-04"
+        for name, key, row in [
+            ("tech", "date", {"date": next_week, "close": "98", "rsi14": "31", "macd_hist": "-4"}),
+            ("trend", "week_date", {"week_date": next_week, "ema20_pressure_active": "1",
+             "ema40_environment_active": "0", "ema60_trend_active": "1"}),
+            ("six", "week_date", {"week_date": next_week, "week_end": "2027-01-08", "low": "96",
+             "ema40_repair_sustained3": "0", "ema60_repair_sustained3": "0",
+             "parent_reversal_candidate": "0", "low_hold_invalidated_this_week": "0"}),
+        ]:
+            rows = read_csv(self.paths[name])
+            rows.append(row)
+            write_csv(self.paths[name], list(rows[0].keys()), rows)
+        result = json.loads(self.run_main())
+        self.assertEqual(result["status"], "APPENDED")
+        dates = [r["week_date"] for r in read_csv(self.paths["panel"])]
+        self.assertEqual(dates, [self.previous_week, self.new_week, next_week])
+        self.assertEqual(read_csv(self.paths["current"])[0]["week_date"], next_week)
+
+    def test_upstream_latest_date_mismatch_is_data_pending(self):
+        rows = read_csv(self.paths["tech"])
+        rows.append({"date": "2027-01-04", "close": "98", "rsi14": "31", "macd_hist": "-4"})
+        write_csv(self.paths["tech"], list(rows[0].keys()), rows)
+        before = self.paths["panel"].read_bytes()
+        with self.assertRaisesRegex(SystemExit, "DATA_PENDING"):
+            self.run_main()
+        self.assertEqual(before, self.paths["panel"].read_bytes())
+
+    def test_missing_intermediate_week_is_rejected(self):
+        for name in ("tech", "trend", "six"):
+            rows = read_csv(self.paths[name])
+            key = "date" if name == "tech" else "week_date"
+            rows[-1][key] = "2027-01-11"
+            if name == "six":
+                rows[-1]["week_end"] = "2027-01-15"
+            write_csv(self.paths[name], list(rows[0].keys()), rows)
+        before = self.paths["panel"].read_bytes()
+        with self.assertRaisesRegex(SystemExit, "intermediate complete weeks are missing"):
+            self.run_main()
+        self.assertEqual(before, self.paths["panel"].read_bytes())
+
 
 if __name__ == "__main__":
     unittest.main()
