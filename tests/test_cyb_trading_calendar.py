@@ -4,6 +4,7 @@ from datetime import date
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
 import cyb_trading_calendar as cal
 
+# Official calendar regression suite for the ChiNext index pipeline.
 class SZSECalendarTests(unittest.TestCase):
     def test_2026_holiday_closures(self):
         self.assertFalse(cal.is_session("2026-01-01"))
