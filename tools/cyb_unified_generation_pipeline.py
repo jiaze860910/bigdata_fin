@@ -316,7 +316,7 @@ def main():
   if panel_check["dry_run"]!="DRY_RUN_VALIDATED" or panel_check["append"]!="APPENDED" or panel_check["repeat"]!="IDEMPOTENT_NOOP":
    raise SystemExit("PANEL_UPDATER_INTEGRATION_FAILED:"+json.dumps(panel_check,ensure_ascii=False))
  # Ensure this generator did not mutate any tracked source.
- report={"status":"PASS" if all((x.get("mismatches")==0 if "mismatches" in x else x.get("missing_count")==0 and x.get("extra_count")==0) for x in checks.values()) else "MISMATCH",
+ report={"status":"PASS" if all((x.get("mismatches")==0 if "mismatches" in x else x.get("missing_count")==0 and x.get("extra_count")==0) for x in checks.values()) and snapshot_diff["status"]=="UNCHANGED" else "MISMATCH",
   "scope":"ISOLATED_FULL_HISTORY_GENERATION_AND_PANEL_INTEGRATION",
   "observed_at_utc":datetime.now(timezone.utc).isoformat(),"daily_rows":len(daily),
   "weekly_rows_generated":len(bars),"date_range":[bars[0]["period"],bars[-1]["period"]],
