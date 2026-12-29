@@ -23,6 +23,11 @@ class AvailabilityAuditTests(unittest.TestCase):
         rows=[{"period":"2026-12-14","close":"10"}]
         self.assertEqual(a.compare_snapshots(rows,rows,"period")["status"],"UNCHANGED")
 
+    def test_snapshot_numeric_string_and_float_are_equivalent(self):
+        old=[{"period":"2026-12-14","close":"10.000"}]
+        new=[{"period":"2026-12-14","close":10.0}]
+        self.assertEqual(a.compare_snapshots(old,new,"period")["status"],"UNCHANGED")
+
     def test_snapshot_append_only(self):
         old=[{"period":"2026-12-14","close":"10"}]
         new=old+[{"period":"2026-12-21","close":"11"}]
