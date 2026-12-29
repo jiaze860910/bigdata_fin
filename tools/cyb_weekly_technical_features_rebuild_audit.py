@@ -58,6 +58,17 @@ def main():
   dv=kv if not d else (2*d[-1]+kv)/3
   k.append(kv);d.append(dv);j.append(3*kv-2*dv)
  calc["k"]=k;calc["d"]=d;calc["j"]=j
+ # Sensitivity: keep the same RSV and smoothing convention, vary lookback length.
+ for period in (10,11,12,14):
+  pk=[];pd=[];pj=[]
+  for i in range(n):
+   hh=max(x["high"] for x in bars[max(0,i-period+1):i+1])
+   ll=min(x["low"] for x in bars[max(0,i-period+1):i+1])
+   rsv=100.0 if hh==ll else (c[i]-ll)/(hh-ll)*100
+   kv=rsv if not pk else (2*pk[-1]+rsv)/3
+   dv=kv if not pd else (2*pd[-1]+kv)/3
+   pk.append(kv);pd.append(dv);pj.append(3*kv-2*dv)
+  calc["k_period"+str(period)]=pk;calc["d_period"+str(period)]=pd;calc["j_period"+str(period)]=pj
  # Alternate KDJ hypothesis: use rolling weekly closes as the high/low range.
  kc=[];dc=[];jc=[]
  for i in range(n):
@@ -94,7 +105,8 @@ def main():
  result={}
  for f in fields:
   diffs=[]
-  stored_field=f.replace("_close_range","").replace("_daily9","") if (f.endswith("_close_range") or f.endswith("_daily9")) else f
+  stored_field=f.replace("_close_range","").replace("_daily9","")
+  if "_period" in f: stored_field=f[0]
   for i,row in enumerate(stored):
    a=calc[f][i];raw=row.get(stored_field,"")
    b=float(raw) if raw not in ("",None) else None
