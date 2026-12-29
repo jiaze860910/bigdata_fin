@@ -42,5 +42,7 @@ jobs:
         run: python -m py_compile tools/cyb_unified_generation_pipeline.py tools/cyb_data_availability_audit.py tools/cyb_online_causal_observation_update.py tools/cyb_live_provider_observation.py tools/cyb_trading_calendar.py
       - name: Run generator unit tests
         run: python -m unittest tests/test_cyb_unified_generation_pipeline.py tests/test_cyb_data_availability_audit.py tests/test_cyb_trading_calendar.py
-      - name: Read-only live provider observation\n        run: python tools/cyb_live_provider_observation.py\n      - name: Rebuild full history in temporary directory and verify
+      - name: Read-only live provider observation
+        run: python tools/cyb_live_provider_observation.py
+      - name: Rebuild full history in temporary directory and verify
         run: python tools/cyb_unified_generation_pipeline.py
