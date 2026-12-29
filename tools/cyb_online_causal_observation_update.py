@@ -32,6 +32,9 @@ def main():
     latest=max(common)
     if any(latest!=max(m) for m in maps):raise SystemExit("DATA_PENDING: upstream latest weeks are not aligned")
     if panel and latest<panel[-1]["week_date"]:raise SystemExit("REJECTED: source week is older than the panel")
+    if panel and latest>panel[-1]["week_date"]:
+        gap=(date.fromisoformat(latest)-date.fromisoformat(panel[-1]["week_date"])).days
+        if gap>7:raise SystemExit("DATA_PENDING: one or more intermediate complete weeks are missing")
     if panel and latest==panel[-1]["week_date"]:
         print(json.dumps({"status":"IDEMPOTENT_NOOP","week_date":latest,"panel_rows":len(panel),"transition_rows":len(trans)},ensure_ascii=False));return
     t,tr,s=maps[0][latest],maps[1][latest],maps[2][latest]
