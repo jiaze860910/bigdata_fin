@@ -235,6 +235,18 @@ class WeeklyUpdaterRuntimeTests(unittest.TestCase):
         self.assertEqual(report["mismatch_count"], 0)
         self.assertFalse(report["write_performed"])
 
+    def test_weekly_technical_feature_reconstruction_audit_runs_read_only(self):
+        root = Path(__file__).resolve().parents[1]
+        result = subprocess.run(
+            [sys.executable, str(root / "tools/cyb_weekly_technical_features_rebuild_audit.py")],
+            cwd=root, capture_output=True, text=True, check=True
+        )
+        report = json.loads(result.stdout)
+        self.assertEqual(report["weekly_rows"], 849)
+        self.assertEqual(report["feature_rows"], 849)
+        self.assertIn("ema20", report["results"])
+        self.assertIn("rsi14", report["results"])
+
 
 if __name__ == "__main__":
     unittest.main()
