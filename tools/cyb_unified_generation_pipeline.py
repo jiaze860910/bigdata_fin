@@ -151,7 +151,7 @@ def build_states(bars,features):
  for i in range(n):
   a=decel[i] or momentum[i];b=l2[i];c=l3[i];d=repair40[i];e=repair60[i];f=c and d and e
   mask="".join("1" if x else "0" for x in (a,b,c,d,e,f))
-  six.append({"week_date":dates[i],"exhaustion_watch":"1" if a else "0","low_confirmed_event":"1" if b else "0","low_hold_watch":"1" if c else "0",
+  six.append({"week_date":dates[i],"week_end":bars[i]["end"],"low":bars[i]["low"],"exhaustion_watch":"1" if a else "0","low_confirmed_event":"1" if b else "0","low_hold_watch":"1" if c else "0",
    "confirmed_low":"" if lowvals[i] is None else str(lowvals[i]),"confirmed_low_candidate_week":weekvals[i] or "",
    "low_hold_invalidated_this_week":"1" if invalid[i] else "0","ema40_repair_sustained3":"1" if d else "0",
    "ema60_repair_sustained3":"1" if e else "0","parent_reversal_candidate":"1" if f else "0","state_mask":mask})
