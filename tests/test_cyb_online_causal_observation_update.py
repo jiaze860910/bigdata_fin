@@ -224,6 +224,17 @@ class WeeklyUpdaterRuntimeTests(unittest.TestCase):
         self.assertFalse(report["pipeline_boundary"]["new_observation_panel_update_in_legacy_workflow"])
         self.assertFalse(report["pipeline_boundary"]["new_observation_qa_is_scheduled"])
 
+    def test_weekly_ohlcv_rebuild_matches_stored_file(self):
+        root = Path(__file__).resolve().parents[1]
+        result = subprocess.run(
+            [sys.executable, str(root / "tools/cyb_weekly_ohlcv_rebuild_audit.py")],
+            cwd=root, capture_output=True, text=True, check=True
+        )
+        report = json.loads(result.stdout)
+        self.assertEqual(report["status"], "PASS")
+        self.assertEqual(report["mismatch_count"], 0)
+        self.assertFalse(report["write_performed"])
+
 
 if __name__ == "__main__":
     unittest.main()
