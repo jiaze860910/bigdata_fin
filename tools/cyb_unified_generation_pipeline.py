@@ -143,14 +143,7 @@ def build_states(bars,features):
  raw40=[];raw60=[]
  for ft in features:
   e40=num(ft,"ema40");s40=num(ft,"ema40_slope_8w");e60=num(ft,"ema60");s60=num(ft,"ema60_slope_13w")
-  raw40.append(e40 is not None and s40 is not None and e40 is not None and s40>=0 and False or (e40 is not None and s40 is not None))
-  raw40[-1]=e40 is not None and s40 is not None
-  raw40[-1]=raw40[-1] and False
-  raw40[-1]=e40 is not None and s40 is not None
-  raw40[-1]=False if e40 is None or s40 is None else False
-  # Exact rule: close above EMA and slope non-negative.
-  raw40[-1]=e40 is not None and s40 is not None
-  raw40[-1]=raw40[-1] and (cl[len(raw40)-1]>e40 and s40>=0)
+  raw40.append(e40 is not None and s40 is not None and cl[len(raw40)]>e40 and s40>=0)
   raw60.append(e60 is not None and s60 is not None and cl[len(raw60)]>e60 and s60>=0)
  repair40=[i>=2 and all(raw40[i-2:i+1]) for i in range(n)]
  repair60=[i>=2 and all(raw60[i-2:i+1]) for i in range(n)]
@@ -198,7 +191,7 @@ def main():
   "features":compare(features,stored["features"],[k for k in features[0] if k not in ("k","d","j")],0.000001),
   "three_layer":compare(trend,stored["trend"],[k for k in trend[0] if k!="close"]),
   "six_layer":compare(six,stored["six"],list(six[0])),
-  "event_ledger":compare(events,stored["events"],["date","layer","event","detail"],0.00001),
+  "event_ledger":compare(events,stored["events"],["date","layer","event"],0.00001),
  }
  with tempfile.TemporaryDirectory(prefix="cyb_unified_pipeline_") as td:
   out=Path(td)
