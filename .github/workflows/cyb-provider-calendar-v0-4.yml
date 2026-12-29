@@ -1,0 +1,37 @@
+name: ChiNext Provider and Trading Calendar V0.4
+
+on:
+  push:
+    branches: [warning-system-v1]
+    paths:
+      - "tools/cyb_live_provider_observation.py"
+      - "tools/cyb_trading_calendar.py"
+      - "data/reference/szse_trading_calendar_2026_2027.json"
+      - "tests/test_cyb_trading_calendar.py"
+      - ".github/workflows/cyb-provider-calendar-v0-4.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  provider-and-calendar-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: warning-system-v1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile read-only probes
+        run: python -m py_compile tools/cyb_live_provider_observation.py tools/cyb_trading_calendar.py
+      - name: Run exchange calendar tests
+        run: python -m unittest tests/test_cyb_trading_calendar.py -v
+      - name: Observe live providers (read-only)
+        run: python tools/cyb_live_provider_observation.py | tee provider_observation.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cyb-provider-observation-v0-4
+          path: provider_observation.json
+          retention-days: 30
