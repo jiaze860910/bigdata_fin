@@ -3,8 +3,8 @@
   "version": "1.7.0",
   "data_start": "2010-06-01",
   "analysis_start": "2013-01-01",
-  "data_end": "2026-12-30",
-  "daily_observations": 4028,
+  "data_end": "2026-12-31",
+  "daily_observations": 4029,
   "weekly_observations": 850,
   "weekly_method": "ISO周内最后一个实际交易日收盘价",
   "retrospective_threshold_sensitivity": {
@@ -2621,8 +2621,8 @@
         "end_trough_date": null,
         "end_trough_price": null,
         "drawdown_pct": null,
-        "duration_days": 195,
-        "duration_weeks": 27.86,
+        "duration_days": 196,
+        "duration_weeks": 28.0,
         "start_peak_threshold_support_count": 5,
         "end_trough_threshold_support_count": 0,
         "peak_confirmation_dates": [
@@ -2636,9 +2636,9 @@
         "intermediate_peak_count": 0,
         "intermediate_peak_dates": [],
         "status": "open_bear_phase_trough_unconfirmed",
-        "as_of_date": "2026-12-30",
-        "latest_close": 2195.34,
-        "latest_drawdown_from_peak_pct": -48.37,
+        "as_of_date": "2026-12-31",
+        "latest_close": 2227.2,
+        "latest_drawdown_from_peak_pct": -47.62,
         "lowest_close_since_peak": 2189.33,
         "lowest_close_date_since_peak": "2026-12-25",
         "drawdown_to_lowest_close_pct": -48.52,
@@ -4913,7 +4913,7 @@
             "requested_weeks": 52,
             "observed_weeks": 28,
             "complete": false,
-            "end_date": "2026-12-30",
+            "end_date": "2026-12-31",
             "max_close_date": "2026-06-18",
             "max_close": 4252.39,
             "max_return_from_pivot_pct": 0.0,
@@ -4927,7 +4927,7 @@
             "requested_weeks": 104,
             "observed_weeks": 28,
             "complete": false,
-            "end_date": "2026-12-30",
+            "end_date": "2026-12-31",
             "max_close_date": "2026-06-18",
             "max_close": 4252.39,
             "max_return_from_pivot_pct": 0.0,
@@ -5234,7 +5234,7 @@
           "direction": "bear",
           "stage": "candidate",
           "start_date": "2026-09-11",
-          "end_date": "2026-12-30",
+          "end_date": "2026-12-31",
           "weeks": 17,
           "first_trigger_date": "2026-09-24",
           "status": "triggered",
@@ -5782,7 +5782,7 @@
           "direction": "bear",
           "stage": "confirmed",
           "start_date": "2026-10-23",
-          "end_date": "2026-12-30",
+          "end_date": "2026-12-31",
           "weeks": 11,
           "first_trigger_date": "2026-11-06",
           "status": "triggered"
@@ -6047,7 +6047,7 @@
           "anchor_date": "2026-06-18",
           "expected_direction": "bear",
           "matched_episode_start": "2026-09-11",
-          "matched_episode_end": "2026-12-30",
+          "matched_episode_end": "2026-12-31",
           "signal_date": "2026-09-24",
           "delay_days": 98,
           "delay_weeks": 14.0,
@@ -6115,7 +6115,7 @@
           "anchor_date": "2026-06-18",
           "expected_direction": "bear",
           "matched_episode_start": "2026-10-23",
-          "matched_episode_end": "2026-12-30",
+          "matched_episode_end": "2026-12-31",
           "signal_date": "2026-11-06",
           "delay_days": 141,
           "delay_weeks": 20.14,
@@ -6190,7 +6190,7 @@
         "anchor_date": "2026-06-18",
         "expected_direction": "bear",
         "matched_episode_start": "2026-09-11",
-        "matched_episode_end": "2026-12-30",
+        "matched_episode_end": "2026-12-31",
         "signal_date": "2026-09-24",
         "delay_days": 98,
         "delay_weeks": 14.0,
@@ -6565,7 +6565,7 @@
         "close": 2465.23
       }
     ],
-    "latest_week": "2026-12-30",
+    "latest_week": "2026-12-31",
     "latest_confirmed_direction": "bear",
     "latest_confirmation_date": "2026-11-06",
     "limitations": [
@@ -6617,7 +6617,7 @@
       {
         "phase": "bear_market",
         "start_date": "2026-06-18",
-        "end_date": "2026-12-30",
+        "end_date": "2026-12-31",
         "source_cycle_start": "2024-09-13",
         "status": "open_unconfirmed"
       }
@@ -6832,7 +6832,7 @@
         "stage": "candidate",
         "direction": "bear",
         "episode_start": "2026-09-11",
-        "episode_end": "2026-12-30",
+        "episode_end": "2026-12-31",
         "signal_date": "2026-09-24",
         "phase": "bear_market",
         "phase_detail": "open_unconfirmed",
@@ -7184,7 +7184,7 @@
         "stage": "confirmed",
         "direction": "bear",
         "episode_start": "2026-10-23",
-        "episode_end": "2026-12-30",
+        "episode_end": "2026-12-31",
         "signal_date": "2026-11-06",
         "phase": "bear_market",
         "phase_detail": "open_unconfirmed",
@@ -7419,7 +7419,7 @@
           "anchor_date": "2026-06-18",
           "expected_direction": "bear",
           "matched_episode_start": "2026-09-11",
-          "matched_episode_end": "2026-12-30",
+          "matched_episode_end": "2026-12-31",
           "signal_date": "2026-09-24",
           "delay_days": 98,
           "delay_weeks": 14.0,
@@ -7487,7 +7487,7 @@
           "anchor_date": "2026-06-18",
           "expected_direction": "bear",
           "matched_episode_start": "2026-10-23",
-          "matched_episode_end": "2026-12-30",
+          "matched_episode_end": "2026-12-31",
           "signal_date": "2026-11-06",
           "delay_days": 141,
           "delay_weeks": 20.14,
@@ -29429,24 +29429,24 @@
         "research_stage": "bear_trend_continuation"
       },
       {
-        "date": "2026-12-30",
-        "close": 2195.34,
-        "drawdown_from_52w_high_pct": -48.37,
+        "date": "2026-12-31",
+        "close": 2227.2,
+        "drawdown_from_52w_high_pct": -47.62,
         "weeks_since_26w_low": 1,
         "rolling_26w_low_close": 2189.33,
-        "current_4w_return_pct": -6.74,
+        "current_4w_return_pct": -5.39,
         "previous_4w_return_pct": -4.51,
         "downside_decelerating": false,
-        "recent_8w_volatility_pct": 5.41,
+        "recent_8w_volatility_pct": 5.49,
         "prior_8w_volatility_pct": 4.07,
-        "volatility_ratio": 1.331,
+        "volatility_ratio": 1.349,
         "volatility_compressed": false,
         "deep_drawdown_context": true,
         "downside_exhaustion_candidate": false,
         "bottom_base_candidate": false,
-        "ma20": 2761.521,
-        "ma40": 3252.353,
-        "ma60": 3244.24,
+        "ma20": 2763.115,
+        "ma40": 3253.149,
+        "ma60": 3244.771,
         "ma20_rising_4w": false,
         "trend_reversal_watch": false,
         "strict_bull_structure": false,
@@ -30528,24 +30528,24 @@
       "downside_exhaustion_candidate": 98
     },
     "latest_state": {
-      "date": "2026-12-30",
-      "close": 2195.34,
-      "drawdown_from_52w_high_pct": -48.37,
+      "date": "2026-12-31",
+      "close": 2227.2,
+      "drawdown_from_52w_high_pct": -47.62,
       "weeks_since_26w_low": 1,
       "rolling_26w_low_close": 2189.33,
-      "current_4w_return_pct": -6.74,
+      "current_4w_return_pct": -5.39,
       "previous_4w_return_pct": -4.51,
       "downside_decelerating": false,
-      "recent_8w_volatility_pct": 5.41,
+      "recent_8w_volatility_pct": 5.49,
       "prior_8w_volatility_pct": 4.07,
-      "volatility_ratio": 1.331,
+      "volatility_ratio": 1.349,
       "volatility_compressed": false,
       "deep_drawdown_context": true,
       "downside_exhaustion_candidate": false,
       "bottom_base_candidate": false,
-      "ma20": 2761.521,
-      "ma40": 3252.353,
-      "ma60": 3244.24,
+      "ma20": 2763.115,
+      "ma40": 3253.149,
+      "ma60": 3244.771,
       "ma20_rising_4w": false,
       "trend_reversal_watch": false,
       "strict_bull_structure": false,
@@ -45080,16 +45080,16 @@
         "ma40_slope_4w_up": false
       },
       {
-        "date": "2026-12-30",
-        "close": 2195.34,
+        "date": "2026-12-31",
+        "close": 2227.2,
         "regime": "confirmed_bear_market",
         "confirmed_bear_run_weeks": 17,
-        "drawdown_from_trailing_52w_high_pct": -48.37,
-        "return_26w_pct": -45.39,
-        "return_52w_pct": -32.32,
-        "ma20": 2761.521,
-        "ma40": 3252.353,
-        "ma60": 3244.24,
+        "drawdown_from_trailing_52w_high_pct": -47.62,
+        "return_26w_pct": -44.6,
+        "return_52w_pct": -31.34,
+        "ma20": 2763.115,
+        "ma40": 3253.149,
+        "ma60": 3244.771,
         "ma20_slope_4w_up": false,
         "ma40_slope_4w_up": false
       }
@@ -63704,9 +63704,9 @@
         "identity": "2026-06-18__open",
         "start_date": "2026-06-18",
         "end_date": null,
-        "as_of_date": "2026-12-30",
+        "as_of_date": "2026-12-31",
         "status": "open_bear_phase_trough_unconfirmed",
-        "duration_weeks": 27.86,
+        "duration_weeks": 28.0,
         "transition_buffer_weeks_each_side": 13,
         "structural_risk_trigger_dates": {
           "prior_13w_low_break": "2026-07-17",
@@ -63787,7 +63787,7 @@
           "direction": "bear",
           "signal_date": "2026-09-24",
           "episode_start": "2026-09-11",
-          "episode_end": "2026-12-30",
+          "episode_end": "2026-12-31",
           "location": "phase_interior",
           "directional_alignment": "with_phase",
           "weeks_from_phase_start": 14.0,
@@ -63801,7 +63801,7 @@
             "direction": "bear",
             "signal_date": "2026-09-24",
             "episode_start": "2026-09-11",
-            "episode_end": "2026-12-30",
+            "episode_end": "2026-12-31",
             "location": "phase_interior",
             "directional_alignment": "with_phase",
             "weeks_from_phase_start": 14.0,
@@ -63812,7 +63812,7 @@
             "direction": "bear",
             "signal_date": "2026-11-06",
             "episode_start": "2026-10-23",
-            "episode_end": "2026-12-30",
+            "episode_end": "2026-12-31",
             "location": "turning_transition_window",
             "directional_alignment": "with_phase",
             "weeks_from_phase_start": 20.14,
@@ -63834,7 +63834,7 @@
   },
   "rolling_walk_forward_full_cycle_audit": {
     "method": "每周仅使用当周及此前数据重算MA20/40/60和四周斜率；连续达到门槛后才触发，条件失效则撤销。历史标签仅用于归因。",
-    "as_of_date": "2026-12-30",
+    "as_of_date": "2026-12-31",
     "weekly_state_count": 718,
     "consecutive_weeks_required": 3,
     "transition_windows_weeks_each_side": [
@@ -75833,8 +75833,8 @@
         "primary_state": "bear_confirmed"
       },
       {
-        "date": "2026-12-30",
-        "close": 2195.34,
+        "date": "2026-12-31",
+        "close": 2227.2,
         "ready": true,
         "bull_candidate": false,
         "bull_candidate_run": 0,
@@ -76905,7 +76905,7 @@
         "stage": "candidate",
         "start_date": "2026-09-24",
         "trigger_date": "2026-09-24",
-        "end_date": "2026-12-30",
+        "end_date": "2026-12-31",
         "weeks": 15,
         "status": "advanced_to_confirmation",
         "linked_confirmation_start": "2026-11-06"
@@ -77180,7 +77180,7 @@
         "stage": "confirmed",
         "start_date": "2026-11-06",
         "trigger_date": "2026-11-06",
-        "end_date": "2026-12-30",
+        "end_date": "2026-12-31",
         "weeks": 9,
         "status": "open_at_as_of"
       }
@@ -78383,16 +78383,16 @@
         "start": "2026-06-18",
         "end": null,
         "status": "open_bear_phase_trough_unconfirmed",
-        "as_of_date": "2026-12-30",
+        "as_of_date": "2026-12-31",
         "complete": false,
-        "duration_observed_weeks": 27.86,
+        "duration_observed_weeks": 28.0,
         "first_aligned_candidate": {
           "signal": "bear_candidate",
           "direction": "bear",
           "stage": "candidate",
           "start_date": "2026-09-24",
           "trigger_date": "2026-09-24",
-          "end_date": "2026-12-30",
+          "end_date": "2026-12-31",
           "weeks": 15,
           "status": "advanced_to_confirmation",
           "linked_confirmation_start": "2026-11-06",
@@ -78405,7 +78405,7 @@
           "stage": "confirmed",
           "start_date": "2026-11-06",
           "trigger_date": "2026-11-06",
-          "end_date": "2026-12-30",
+          "end_date": "2026-12-31",
           "weeks": 9,
           "status": "open_at_as_of",
           "alignment": "with_phase",
@@ -78424,7 +78424,7 @@
             "stage": "candidate",
             "start_date": "2026-09-24",
             "trigger_date": "2026-09-24",
-            "end_date": "2026-12-30",
+            "end_date": "2026-12-31",
             "weeks": 15,
             "status": "advanced_to_confirmation",
             "linked_confirmation_start": "2026-11-06",
@@ -78437,7 +78437,7 @@
             "stage": "confirmed",
             "start_date": "2026-11-06",
             "trigger_date": "2026-11-06",
-            "end_date": "2026-12-30",
+            "end_date": "2026-12-31",
             "weeks": 9,
             "status": "open_at_as_of",
             "alignment": "with_phase",
@@ -78487,7 +78487,7 @@
   },
   "bear_risk_rule_comparison_audit": {
     "method": "MA20候选、MA40连续两周失守、前13周最低收盘突破、严格MA40熊市结构及其OR/AND组合；所有条件仅用当周及此前周线数据。触发按连续激活episode计数，历史牛熊区间只用于归因。",
-    "as_of_date": "2026-12-30",
+    "as_of_date": "2026-12-31",
     "transition_windows_weeks_each_side": [
       8,
       13,
@@ -81820,7 +81820,7 @@
             "episodes": [
               {
                 "start_date": "2026-09-24",
-                "end_date": "2026-12-30",
+                "end_date": "2026-12-31",
                 "weeks": 15,
                 "preexisting_at_phase_start": false
               }
@@ -81854,7 +81854,7 @@
             "episodes": [
               {
                 "start_date": "2026-09-04",
-                "end_date": "2026-12-30",
+                "end_date": "2026-12-31",
                 "weeks": 18,
                 "preexisting_at_phase_start": false
               }
@@ -81952,7 +81952,7 @@
             "episodes": [
               {
                 "start_date": "2026-10-23",
-                "end_date": "2026-12-30",
+                "end_date": "2026-12-31",
                 "weeks": 11,
                 "preexisting_at_phase_start": false
               }
@@ -81998,7 +81998,7 @@
               },
               {
                 "start_date": "2026-09-04",
-                "end_date": "2026-12-30",
+                "end_date": "2026-12-31",
                 "weeks": 18,
                 "preexisting_at_phase_start": false
               }
@@ -82084,7 +82084,7 @@
             "episodes": [
               {
                 "start_date": "2026-09-24",
-                "end_date": "2026-12-30",
+                "end_date": "2026-12-31",
                 "weeks": 15,
                 "preexisting_at_phase_start": false
               }
@@ -82164,7 +82164,7 @@
             "episodes": [
               {
                 "start_date": "2026-09-24",
-                "end_date": "2026-12-30",
+                "end_date": "2026-12-31",
                 "weeks": 15,
                 "preexisting_at_phase_start": false
               }
@@ -93042,8 +93042,8 @@
         "low_break_plus_strict": true
       },
       {
-        "date": "2026-12-30",
-        "close": 2195.34,
+        "date": "2026-12-31",
+        "close": 2227.2,
         "ma20_bear_candidate": true,
         "ma40_below_2w": true,
         "prior_13w_low_break": false,
@@ -93068,7 +93068,7 @@
   },
   "full_cycle_state_machine_audit": {
     "method": "每周基于因果周线候选/确认信号和前13周低点破坏运行状态机；候选失去触发条件后保留宽限周数，随后撤销。无历史牛熊标签参与信号生成。",
-    "as_of_date": "2026-12-30",
+    "as_of_date": "2026-12-31",
     "revoke_grace_weeks": 3,
     "causal_signal_generation": true,
     "retrospective_labels_used_for_signal_generation": false,
@@ -94112,7 +94112,7 @@
       {
         "state": "bear_confirmed",
         "start_date": "2026-11-20",
-        "end_date": "2026-12-30",
+        "end_date": "2026-12-31",
         "duration_weeks": 7,
         "status": "open_at_as_of"
       }
@@ -101289,8 +101289,8 @@
         "prior_13w_low_break": true
       },
       {
-        "date": "2026-12-30",
-        "close": 2195.34,
+        "date": "2026-12-31",
+        "close": 2227.2,
         "state": "bear_confirmed",
         "bear_candidate": true,
         "bear_confirmed": false,
@@ -107126,8 +107126,8 @@
         "direction": "bear"
       },
       {
-        "date": "2026-12-30",
-        "close": 2195.34,
+        "date": "2026-12-31",
+        "close": 2227.2,
         "bull_confirmation": false,
         "bear_confirmation_candidate": false,
         "direction": "bear"
@@ -107144,7 +107144,7 @@
   },
   "monthly_candidate_direction_lock_replay": {
     "version": "1.0.2",
-    "as_of_date": "2026-12-30",
+    "as_of_date": "2026-12-31",
     "method": "周线原有三周牛市确认和熊市确认条件完全不变。只有方向为bear或neutral/unknown时，周线牛市确认才要求当周可获得的最近完整月线存在有效V形或慢底候选；方向已为bull时，牛市确认作为延续事件记录，不要求新底部候选。熊市确认不受月线过滤。",
     "baseline_transition_count": 6,
     "gated_transition_count": 6,
@@ -107946,13 +107946,13 @@
     ],
     "latest_direction": "bear",
     "latest_state": {
-      "date": "2026-12-30",
-      "close": 2195.34,
+      "date": "2026-12-31",
+      "close": 2227.2,
       "bull_confirmation": false,
       "bear_confirmation_candidate": false,
       "direction": "bear",
       "monthly_bottom_candidate_active": false,
-      "monthly_context_date": "2026-12-30"
+      "monthly_context_date": "2026-12-31"
     },
     "weekly_states": [
       {
@@ -114409,13 +114409,13 @@
         "monthly_context_date": "2026-11-30"
       },
       {
-        "date": "2026-12-30",
-        "close": 2195.34,
+        "date": "2026-12-31",
+        "close": 2227.2,
         "bull_confirmation": false,
         "bear_confirmation_candidate": false,
         "direction": "bear",
         "monthly_bottom_candidate_active": false,
-        "monthly_context_date": "2026-12-30"
+        "monthly_context_date": "2026-12-31"
       }
     ],
     "conflicts": [],
@@ -114433,7 +114433,7 @@
   },
   "four_scheme_incremental_ablation": {
     "version": "1.0.0",
-    "as_of_date": "2026-12-30",
+    "as_of_date": "2026-12-31",
     "scenarios": {
       "raw_weekly": {
         "name": "原始周线确认（不锁方向）",
@@ -115642,7 +115642,7 @@
   },
   "direction_lock_start_date_sensitivity": {
     "version": "1.2.0",
-    "as_of_date": "2026-12-30",
+    "as_of_date": "2026-12-31",
     "full_history_latest_direction": "bear",
     "full_history_transition_dates": [
       "2013-03-22",
@@ -171629,7 +171629,7 @@
   },
   "full_cycle_lifecycle_audit": {
     "version": "1.2.5",
-    "as_of_date": "2026-12-30",
+    "as_of_date": "2026-12-31",
     "cycle_identity_audit": {
       "method": "主周期只在因果周线状态首次确认相反方向时切换：bull_confirmed启动牛周期，bear_confirmed启动熊周期；同方向重复确认不新建周期。bear_watch、recovery_watch、bull_watch和neutral均作为当前已确认主周期的子事件。首次确认前记录为周期外观察。不使用事后峰谷标签或未来数据决定当周归属。",
       "cycle_count": 6,
@@ -172275,17 +172275,17 @@
           "direction": "bear",
           "anchor_date": "2026-11-20",
           "anchor_state": "bear_confirmed",
-          "end_date": "2026-12-30",
+          "end_date": "2026-12-31",
           "status": "open_at_data_end",
           "episodes": [
             {
               "state": "bear_confirmed",
               "start_date": "2026-11-20",
-              "end_date": "2026-12-30",
+              "end_date": "2026-12-31",
               "duration_weeks": 7,
               "lifecycle_stage": "bear_trend_continuation",
               "event_role": "major_bear_confirmed",
-              "price_change_pct": -0.76
+              "price_change_pct": 0.68
             }
           ],
           "episode_count": 1,
@@ -173157,12 +173157,12 @@
           "state": "bear_confirmed",
           "start_date": "2026-11-20",
           "start_close": 2212.13,
-          "end_date": "2026-12-30",
-          "end_close": 2195.34,
+          "end_date": "2026-12-31",
+          "end_close": 2227.2,
           "duration_weeks": 7,
           "status": "open_at_data_end",
           "lifecycle_stage": "bear_trend_continuation",
-          "price_change_pct": -0.76,
+          "price_change_pct": 0.68,
           "cycle_id": "C06",
           "event_role": "major_bear_confirmed"
         }
@@ -173172,17 +173172,17 @@
         "direction": "bear",
         "anchor_date": "2026-11-20",
         "anchor_state": "bear_confirmed",
-        "end_date": "2026-12-30",
+        "end_date": "2026-12-31",
         "status": "open_at_data_end",
         "episodes": [
           {
             "state": "bear_confirmed",
             "start_date": "2026-11-20",
-            "end_date": "2026-12-30",
+            "end_date": "2026-12-31",
             "duration_weeks": 7,
             "lifecycle_stage": "bear_trend_continuation",
             "event_role": "major_bear_confirmed",
-            "price_change_pct": -0.76
+            "price_change_pct": 0.68
           }
         ],
         "episode_count": 1,
@@ -173371,7 +173371,7 @@
           "max_rolling_drawdown_pct": -50.06,
           "max_drawdown_date": "2026-11-25",
           "max_drawdown_peak_date": "2026-06-25",
-          "observations": 113,
+          "observations": 114,
           "state_at_trigger": "bear_watch",
           "status": "open_at_data_end",
           "first_bear_watch_within_event": "2026-07-17",
@@ -174289,12 +174289,12 @@
           "state": "bear_confirmed",
           "start_date": "2026-11-20",
           "start_close": 2212.13,
-          "end_date": "2026-12-30",
-          "end_close": 2195.34,
+          "end_date": "2026-12-31",
+          "end_close": 2227.2,
           "duration_weeks": 7,
           "status": "open_at_data_end",
           "lifecycle_stage": "bear_trend_continuation",
-          "price_change_pct": -0.76
+          "price_change_pct": 0.68
         }
       ],
       "transitions": [
@@ -175104,13 +175104,13 @@
           "end_date": null,
           "status": "open_bear_phase_trough_unconfirmed",
           "complete": false,
-          "duration_weeks": 27.86,
+          "duration_weeks": 28.0,
           "first_aligned_candidate": {
             "stage": "candidate",
             "direction": "bear",
             "signal_date": "2026-09-24",
             "episode_start": "2026-09-11",
-            "episode_end": "2026-12-30",
+            "episode_end": "2026-12-31",
             "location": "phase_interior",
             "directional_alignment": "with_phase",
             "weeks_from_phase_start": 14.0,
@@ -175121,7 +175121,7 @@
             "direction": "bear",
             "signal_date": "2026-11-06",
             "episode_start": "2026-10-23",
-            "episode_end": "2026-12-30",
+            "episode_end": "2026-12-31",
             "location": "turning_transition_window",
             "directional_alignment": "with_phase",
             "weeks_from_phase_start": 20.14,
@@ -175167,7 +175167,7 @@
             "direction": "bear",
             "signal_date": "2026-09-24",
             "episode_start": "2026-09-11",
-            "episode_end": "2026-12-30",
+            "episode_end": "2026-12-31",
             "location": "phase_interior",
             "directional_alignment": "with_phase",
             "weeks_from_phase_start": 14.0,
@@ -175222,9 +175222,9 @@
           "start_peak_date": "2026-06-18",
           "end_trough_date": null,
           "drawdown_pct": null,
-          "duration_weeks": 27.86,
+          "duration_weeks": 28.0,
           "status": "open_bear_phase_trough_unconfirmed",
-          "as_of_date": "2026-12-30",
+          "as_of_date": "2026-12-31",
           "retrospective_only": true
         }
       ]
@@ -175281,8 +175281,8 @@
         "end_trough_date": null,
         "end_trough_price": null,
         "drawdown_pct": null,
-        "duration_days": 195,
-        "duration_weeks": 27.86,
+        "duration_days": 196,
+        "duration_weeks": 28.0,
         "start_peak_threshold_support_count": 5,
         "end_trough_threshold_support_count": 0,
         "peak_confirmation_dates": [
@@ -175296,9 +175296,9 @@
         "intermediate_peak_count": 0,
         "intermediate_peak_dates": [],
         "status": "open_bear_phase_trough_unconfirmed",
-        "as_of_date": "2026-12-30",
-        "latest_close": 2195.34,
-        "latest_drawdown_from_peak_pct": -48.37,
+        "as_of_date": "2026-12-31",
+        "latest_close": 2227.2,
+        "latest_drawdown_from_peak_pct": -47.62,
         "lowest_close_since_peak": 2189.33,
         "lowest_close_date_since_peak": "2026-12-25",
         "drawdown_to_lowest_close_pct": -48.52,
@@ -175319,8 +175319,8 @@
   "monthly_ema_fan_audit": {
     "version": "1.3.4",
     "method": "日线收盘价聚合为完整自然月最后交易日收盘；EMA3/5/8/10/12/15/20构成主均线扇，EMA50作长期背景；用扇形排序、3个月EMA10斜率和3个月扇形间距变化识别发散/收敛。最后一个自然月若最后数据日早于28日则排除。所有月度状态仅使用该月及以前数据；增加收敛幅度/持续时间联合敏感性和信号后扇宽重新扩张审计。",
-    "as_of_date": "2026-12-30",
-    "latest_completed_month": "2026-12-30",
+    "as_of_date": "2026-12-31",
+    "latest_completed_month": "2026-12-31",
     "monthly_observation_count": 199,
     "state_episode_count": 84,
     "state_episode_counts": {
@@ -175334,43 +175334,43 @@
       "bull_fan_flat": 12
     },
     "latest_state": {
-      "date": "2026-12-30",
-      "close": 2195.34,
+      "date": "2026-12-31",
+      "close": 2227.2,
       "ema": {
-        "3": 2453.771,
-        "5": 2673.695,
-        "8": 2867.826,
-        "10": 2928.396,
-        "12": 2955.123,
-        "15": 2958.069,
-        "20": 2919.104,
-        "50": 2664.406
+        "3": 2469.701,
+        "5": 2684.315,
+        "8": 2874.906,
+        "10": 2934.189,
+        "12": 2960.024,
+        "15": 2962.052,
+        "20": 2922.138,
+        "50": 2665.655
       },
       "bear_order": false,
       "bull_order": false,
-      "bear_fan_spread_pct": 21.196,
-      "fan_width_pct": 22.971,
-      "fan_width_vs_6m_high_pct": 23.4,
+      "bear_fan_spread_pct": 20.314,
+      "fan_width_pct": 22.106,
+      "fan_width_vs_6m_high_pct": 18.75,
       "fan_contraction_streak_months": 0,
       "fan_expansion_streak_months": 3,
       "ema_slopes_3m_pct": {
-        "3": -26.771,
-        "5": -22.288,
-        "8": -16.508,
-        "10": -13.643,
-        "12": -11.397,
-        "15": -8.872,
-        "20": -6.115
+        "3": -26.296,
+        "5": -21.979,
+        "8": -16.302,
+        "10": -13.472,
+        "12": -11.25,
+        "15": -8.749,
+        "20": -6.017
       },
       "ema_positive_slope_count": 0,
       "ema_negative_slope_count": 7,
-      "fan_width_change_3m_pct_point": 12.405,
-      "fan_convergence_1m_pct": 53.24,
+      "fan_width_change_3m_pct_point": 11.54,
+      "fan_convergence_1m_pct": 47.47,
       "fan_convergence_event": false,
-      "fan_spread_change_3m_pct_point": 28.901,
-      "ema10_slope_3m_pct": -13.643,
-      "price_vs_ema50_pct": -17.605,
-      "ema50_slope_3m_pct": -1.339,
+      "fan_spread_change_3m_pct_point": 28.019,
+      "ema10_slope_3m_pct": -13.472,
+      "price_vs_ema50_pct": -16.448,
+      "ema50_slope_3m_pct": -1.293,
       "state": "bear_fan_divergence"
     },
     "episodes": [
@@ -176123,10 +176123,10 @@
       },
       {
         "state": "bear_fan_divergence",
-        "start_date": "2026-12-30",
-        "start_close": 2195.34,
-        "end_close": 2195.34,
-        "end_date": "2026-12-30",
+        "start_date": "2026-12-31",
+        "start_close": 2227.2,
+        "end_close": 2227.2,
+        "end_date": "2026-12-31",
         "duration_months": 1,
         "price_change_pct": 0.0
       }
@@ -184053,43 +184053,43 @@
         "state": "bear_fan_flat"
       },
       {
-        "date": "2026-12-30",
-        "close": 2195.34,
+        "date": "2026-12-31",
+        "close": 2227.2,
         "ema": {
-          "3": 2453.771,
-          "5": 2673.695,
-          "8": 2867.826,
-          "10": 2928.396,
-          "12": 2955.123,
-          "15": 2958.069,
-          "20": 2919.104,
-          "50": 2664.406
+          "3": 2469.701,
+          "5": 2684.315,
+          "8": 2874.906,
+          "10": 2934.189,
+          "12": 2960.024,
+          "15": 2962.052,
+          "20": 2922.138,
+          "50": 2665.655
         },
         "bear_order": false,
         "bull_order": false,
-        "bear_fan_spread_pct": 21.196,
-        "fan_width_pct": 22.971,
-        "fan_width_vs_6m_high_pct": 23.4,
+        "bear_fan_spread_pct": 20.314,
+        "fan_width_pct": 22.106,
+        "fan_width_vs_6m_high_pct": 18.75,
         "fan_contraction_streak_months": 0,
         "fan_expansion_streak_months": 3,
         "ema_slopes_3m_pct": {
-          "3": -26.771,
-          "5": -22.288,
-          "8": -16.508,
-          "10": -13.643,
-          "12": -11.397,
-          "15": -8.872,
-          "20": -6.115
+          "3": -26.296,
+          "5": -21.979,
+          "8": -16.302,
+          "10": -13.472,
+          "12": -11.25,
+          "15": -8.749,
+          "20": -6.017
         },
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
-        "fan_width_change_3m_pct_point": 12.405,
-        "fan_convergence_1m_pct": 53.24,
+        "fan_width_change_3m_pct_point": 11.54,
+        "fan_convergence_1m_pct": 47.47,
         "fan_convergence_event": false,
-        "fan_spread_change_3m_pct_point": 28.901,
-        "ema10_slope_3m_pct": -13.643,
-        "price_vs_ema50_pct": -17.605,
-        "ema50_slope_3m_pct": -1.339,
+        "fan_spread_change_3m_pct_point": 28.019,
+        "ema10_slope_3m_pct": -13.472,
+        "price_vs_ema50_pct": -16.448,
+        "ema50_slope_3m_pct": -1.293,
         "state": "bear_fan_divergence"
       }
     ],
@@ -186274,13 +186274,13 @@
           "bull_order": false
         },
         {
-          "date": "2026-12-30",
-          "close": 2195.34,
+          "date": "2026-12-31",
+          "close": 2227.2,
           "state": "mixed_transition",
-          "fan_width_pct": 22.971,
+          "fan_width_pct": 22.106,
           "fan_width_36m_percentile": 94.4,
-          "ema10_slope_3m_pct": -13.643,
-          "fan_width_change_3m_pct_point": 12.405,
+          "ema10_slope_3m_pct": -13.472,
+          "fan_width_change_3m_pct_point": 11.54,
           "bear_order": false,
           "bull_order": false
         }
@@ -189488,8 +189488,8 @@
             },
             "12": {
               "status": "complete",
-              "return_pct": -31.46,
-              "max_drawdown_pct": -31.46
+              "return_pct": -30.47,
+              "max_drawdown_pct": -30.47
             }
           }
         },
@@ -189633,11 +189633,11 @@
         {
           "state": "mixed_transition",
           "start_date": "2026-08-31",
-          "last_date": "2026-12-30",
+          "last_date": "2026-12-31",
           "start_close": 3438.68,
-          "end_close": 2195.34,
+          "end_close": 2227.2,
           "count": 5,
-          "end_date": "2026-12-30",
+          "end_date": "2026-12-31",
           "duration_months": 5,
           "pre_context": {
             "prior_6m_bear_expansion_months": 0,
@@ -189657,7 +189657,7 @@
             "start_bear_order": false,
             "start_bull_order": false
           },
-          "price_change_pct": -36.16,
+          "price_change_pct": -35.23,
           "forward_outcomes": {
             "3": {
               "status": "complete",
@@ -190444,7 +190444,7 @@
           ]
         },
         {
-          "date": "2026-12-30",
+          "date": "2026-12-31",
           "events": [
             "ema50_slope_down"
           ]
@@ -196809,7 +196809,7 @@
   "monthly_fan_three_path_audit": {
     "version": "1.4.0",
     "research_only": true,
-    "latest_completed_month": "2026-12-30",
+    "latest_completed_month": "2026-12-31",
     "latest_paths": {
       "v_shape_recovery": {
         "status": "inactive",
@@ -204363,15 +204363,15 @@
         }
       },
       {
-        "date": "2026-12-30",
-        "close": 2195.34,
+        "date": "2026-12-31",
+        "close": 2227.2,
         "monthly_state": "bear_fan_divergence",
-        "fan_width_pct": 22.971,
+        "fan_width_pct": 22.106,
         "ema_positive_slope_count": 0,
         "ema_negative_slope_count": 7,
-        "ema20_slope_3m_pct": -6.115,
-        "price_vs_ema50_pct": -17.605,
-        "ema50_slope_3m_pct": -1.339,
+        "ema20_slope_3m_pct": -6.017,
+        "price_vs_ema50_pct": -16.448,
+        "ema50_slope_3m_pct": -1.293,
         "paths": {
           "v_shape_recovery": {
             "status": "inactive",
@@ -205540,7 +205540,7 @@
         "slow_base_formation": 7,
         "bull_continuation": 12
       },
-      "as_of_date": "2026-12-30",
+      "as_of_date": "2026-12-31",
       "method": "路径候选/连续确认的连续月区间构成路径事件；区间相交计为路径重叠；三路径任一激活构成联合事件；V形/慢底匹配严格周线确认，多头延续不作为底部路径，不参与确认链接；未满52周观察期的底部路径事件保留pending。"
     },
     "path_attribution_audit": {
@@ -207727,7 +207727,7 @@
           "raw_continuation_status": "inactive"
         },
         {
-          "date": "2026-12-30",
+          "date": "2026-12-31",
           "v_active": false,
           "slow_active": false,
           "continuation_context": false,
@@ -214339,7 +214339,7 @@
   "bottom_candidate_lifecycle_audit": {
     "version": "1.4.5",
     "research_only": true,
-    "as_of_date": "2026-12-30",
+    "as_of_date": "2026-12-31",
     "analysis_start": "2013-01-01",
     "dedup_days": 91,
     "expiry_months": [
@@ -217502,7 +217502,7 @@
         "next_month_status": "watch",
         "ended_by_state_machine": true,
         "first_deterioration_2m_date": "2025-06-30",
-        "first_deterioration_3m_date": "2026-12-30",
+        "first_deterioration_3m_date": "2026-12-31",
         "episode_sequence": 4,
         "previous_candidate_start_date": "2019-09-30",
         "gap_months_from_previous_active": 58,
@@ -217520,7 +217520,7 @@
         "next_month_status": "inactive",
         "ended_by_state_machine": true,
         "first_deterioration_2m_date": "2025-06-30",
-        "first_deterioration_3m_date": "2026-12-30",
+        "first_deterioration_3m_date": "2026-12-31",
         "episode_sequence": 5,
         "previous_candidate_start_date": "2019-09-30",
         "gap_months_from_previous_active": 58,
@@ -217538,7 +217538,7 @@
         "next_month_status": "inactive",
         "ended_by_state_machine": true,
         "first_deterioration_2m_date": "2026-11-30",
-        "first_deterioration_3m_date": "2026-12-30",
+        "first_deterioration_3m_date": "2026-12-31",
         "episode_sequence": 5,
         "previous_candidate_start_date": "2024-11-29",
         "gap_months_from_previous_active": 3,
@@ -217556,7 +217556,7 @@
         "next_month_status": "watch",
         "ended_by_state_machine": true,
         "first_deterioration_2m_date": "2026-11-30",
-        "first_deterioration_3m_date": "2026-12-30",
+        "first_deterioration_3m_date": "2026-12-31",
         "episode_sequence": 6,
         "previous_candidate_start_date": "2024-11-29",
         "gap_months_from_previous_active": 4,
@@ -217581,8 +217581,8 @@
       }
     },
     "current_snapshot": {
-      "signal_date": "2026-12-30",
-      "monthly_context_date": "2026-12-30",
+      "signal_date": "2026-12-31",
+      "monthly_context_date": "2026-12-31",
       "paths": {},
       "current_path_states": {
         "v_shape_recovery": {
@@ -217609,7 +217609,7 @@
           "last_active_month": "2025-07-31",
           "state_end_status": "watch",
           "deterioration_2m_date": "2026-11-30",
-          "deterioration_3m_date": "2026-12-30"
+          "deterioration_3m_date": "2026-12-31"
         },
         "slow_base_formation": {
           "candidate_start_date": "2025-07-31",
@@ -217619,7 +217619,7 @@
           "last_active_month": "2025-07-31",
           "state_end_status": "inactive",
           "deterioration_2m_date": "2026-11-30",
-          "deterioration_3m_date": "2026-12-30"
+          "deterioration_3m_date": "2026-12-31"
         }
       },
       "expiry": {
@@ -219636,7 +219636,7 @@
   },
   "bottom_reversal_state_machine_audit": {
     "method": "逐周因果状态机：下跌衰竭→底部构筑候选→反弹→回踩→守住前低→趋势修复→严格周线牛市确认。每周最多发生一次状态转移；历史牛熊背景只用于事后归因。前瞻收益仅用于事后验收。",
-    "as_of_date": "2026-12-30",
+    "as_of_date": "2026-12-31",
     "parameters": {
       "rebound_pct": 8.0,
       "pullback_pct": 5.0,
@@ -228814,8 +228814,8 @@
         "regime_at_date_for_attribution_only": "confirmed_bear_market"
       },
       {
-        "date": "2026-12-30",
-        "close": 2195.34,
+        "date": "2026-12-31",
+        "close": 2227.2,
         "state": "exhaustion_watch",
         "transition_reason": null,
         "bottom_base_candidate": false,
@@ -228837,7 +228837,7 @@
   },
   "dual_path_cycle_audit": {
     "version": "1.2.0",
-    "as_of_date": "2026-12-30",
+    "as_of_date": "2026-12-31",
     "method": "先将连续周候选信号压缩为episode，再将早期衰竭与底部构筑候选按时间窗口合并为同一轮恢复事件；V形直接恢复与底部回踩路径共享同一个严格周线牛市确认终点。历史背景仅用于事后归因，未来数据仅用于确认后持续性审计。",
     "merge_window_sensitivity_episode_counts": {
       "13": 10,
@@ -229470,7 +229470,7 @@
   },
   "causal_dual_path_replay": {
     "version": "1.2.1",
-    "as_of_date": "2026-12-30",
+    "as_of_date": "2026-12-31",
     "weekly_snapshots": [
       {
         "date": "2013-01-04",
@@ -237360,14 +237360,14 @@
         "uses_future_data": false
       },
       {
-        "date": "2026-12-30",
-        "close": 2195.34,
+        "date": "2026-12-31",
+        "close": 2227.2,
         "path_a_state": "bear_trend",
         "path_b_state": "exhaustion_watch",
         "exhaustion_signal": false,
         "trend_repair_signal": false,
         "strict_bull_signal": false,
-        "information_cutoff": "2026-12-30",
+        "information_cutoff": "2026-12-31",
         "uses_future_data": false
       }
     ],
@@ -238998,7 +238998,7 @@
   },
   "confirmation_quality_audit": {
     "version": "1.2.2",
-    "as_of_date": "2026-12-30",
+    "as_of_date": "2026-12-31",
     "confirmation_event_count": 15,
     "dedup_sensitivity": {
       "13": 11,
@@ -240143,7 +240143,7 @@
   },
   "weekly_monthly_cross_layer_audit": {
     "version": "1.4.7",
-    "as_of_date": "2026-12-30",
+    "as_of_date": "2026-12-31",
     "confirmation_event_count": 15,
     "dedup_sensitivity": {
       "13": {
@@ -248013,7 +248013,7 @@
               "observed_months": 11,
               "return_pct": null,
               "mfe_pct": 29.77,
-              "mae_pct": -34.4,
+              "mae_pct": -33.44,
               "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
             }
           },
@@ -248060,7 +248060,7 @@
               "observed_months": 8,
               "return_pct": null,
               "mfe_pct": 18.1,
-              "mae_pct": -40.3,
+              "mae_pct": -39.43,
               "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
             }
           },
@@ -248510,7 +248510,7 @@
               "observed_months": 7,
               "return_pct": null,
               "mfe_pct": 7.55,
-              "mae_pct": -45.63,
+              "mae_pct": -44.84,
               "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
             }
           },
@@ -248547,9 +248547,9 @@
             "6": {
               "complete": true,
               "observed_months": 6,
-              "return_pct": -49.45,
+              "return_pct": -48.71,
               "mfe_pct": 0.0,
-              "mae_pct": -49.45,
+              "mae_pct": -48.71,
               "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
             },
             "12": {
@@ -248557,7 +248557,7 @@
               "observed_months": 6,
               "return_pct": null,
               "mfe_pct": 0.0,
-              "mae_pct": -49.45,
+              "mae_pct": -48.71,
               "mae_measure": "未来月末收盘价最大不利偏离；不含月内盘中极值"
             }
           },
@@ -248757,8 +248757,8 @@
             "events": 1,
             "complete": 1,
             "positive_return_events": 0,
-            "median_return_pct": -49.45,
-            "median_monthly_close_mae_pct": -49.45
+            "median_return_pct": -48.71,
+            "median_monthly_close_mae_pct": -48.71
           },
           "forward_12m": {
             "events": 1,
@@ -248930,10 +248930,10 @@
               "price_above_ema50_months": 4,
               "joint_healthy_months": 2,
               "return_pct": null,
-              "monthly_close_mae_pct": -45.63,
+              "monthly_close_mae_pct": -44.84,
               "first_break_dates": {
                 "bull_order": "2026-08-31",
-                "ema50_slope": "2026-12-30",
+                "ema50_slope": "2026-12-31",
                 "price_below_ema50": "2026-10-30"
               }
             }
@@ -249230,7 +249230,7 @@
           "medium_close_below_ema10_and_slope_nonpositive": "2026-09-30",
           "slow_close_below_ema20_and_slope_nonpositive": "2026-10-30",
           "price_below_ema50": "2026-10-30",
-          "ema50_slope_nonpositive": "2026-12-30",
+          "ema50_slope_nonpositive": "2026-12-31",
           "bear_ema_fan_order": null
         },
         "forward_outcomes": {
@@ -249244,15 +249244,15 @@
           "6": {
             "complete": true,
             "observed_months": 6,
-            "return_pct": -49.45,
-            "monthly_close_mae_pct": -49.45,
+            "return_pct": -48.71,
+            "monthly_close_mae_pct": -48.71,
             "mae_measure": "未来月末收盘价最大不利偏离，不含月内盘中极值"
           },
           "12": {
             "complete": false,
             "observed_months": 6,
             "return_pct": null,
-            "monthly_close_mae_pct": -49.45,
+            "monthly_close_mae_pct": -48.71,
             "mae_measure": "未来月末收盘价最大不利偏离，不含月内盘中极值"
           }
         }
@@ -250714,7 +250714,7 @@
             "structural_confirmation": true
           },
           {
-            "date": "2026-12-30",
+            "date": "2026-12-31",
             "score": 3,
             "components": {
               "fast_momentum_deterioration": true,
@@ -250726,7 +250726,7 @@
           }
         ],
         "revoked_date": null,
-        "end_date": "2026-12-30",
+        "end_date": "2026-12-31",
         "revocation_reason": "截至数据末端仍未撤销"
       }
     ],
@@ -250939,7 +250939,7 @@
     "method": "OHLCV聚合至完整月线；价格动量、量能和月内高低振幅独立计算；只使用顶部日期之前可用月份。",
     "data_months": 199,
     "data_start": "2010-06-30",
-    "data_end": "2026-12-30",
+    "data_end": "2026-12-31",
     "feature_definitions": {
       "price_momentum_negative": "1个月和3个月收益均为负",
       "price_momentum_decelerating": "1个月收益较前一个月下降至少5个百分点",
@@ -251423,8 +251423,8 @@
   },
   "top_data_quality_audit": {
     "version": "1.6.4",
-    "as_of_date": "2026-12-30",
-    "daily_rows": 4028,
+    "as_of_date": "2026-12-31",
+    "daily_rows": 4029,
     "volume": {
       "status": "normalized_no_10x_break_detected",
       "unit": "shares",
@@ -261654,13 +261654,13 @@
         "state": "熊市确认"
       },
       {
-        "week_end": "2026-12-30",
-        "close": 2195.34,
-        "ma20": 2761.521,
-        "ma40": 3252.353,
-        "ma60": 3244.24,
-        "ma20_4w_change_pct": -8.26,
-        "ma40_4w_change_pct": -3.09,
+        "week_end": "2026-12-31",
+        "close": 2227.2,
+        "ma20": 2763.115,
+        "ma40": 3253.149,
+        "ma60": 3244.771,
+        "ma20_4w_change_pct": -8.21,
+        "ma40_4w_change_pct": -3.07,
         "bull_structure": false,
         "bear_structure": true,
         "bear_warning_3w": true,
