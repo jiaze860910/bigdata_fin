@@ -80,3 +80,5 @@ class IncrementalWeekAcceptanceTests(unittest.TestCase):
                          ["2026-12-28","2026-12-29","2026-12-30","2026-12-31"])
 
 if __name__=="__main__":unittest.main()
+
+# Controlled real-week acceptance trigger: provider preflight verified 2026-12-31 data.
