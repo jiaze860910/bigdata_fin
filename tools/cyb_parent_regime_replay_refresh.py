@@ -68,6 +68,32 @@ def validate_prior_acceptance(acceptance,expected_week_end,tencent_bars):
             "max_current_tencent_vs_prior_tencent_close_diff":max(live_diffs),
             "max_prior_tencent_vs_eastmoney_close_diff":float(cross["recent_close_max_abs_diff"])}
 
+def compare_prior_parent_replay(refreshed):
+    prior_path=ROOT/"data/warning_system_v1/cyb_hierarchical_state_replay_v1_3.csv"
+    prior=inc.read_csv(prior_path)
+    old={r["date"]:r for r in prior}
+    current={r["week_date"]:r for r in refreshed}
+    common=sorted(set(old)&set(current))
+    mismatches=[{"date":d,"prior_regime":old[d]["regime"],
+                 "refreshed_regime":current[d]["confirmed_parent_regime"],
+                 "prior_main_state":old[d]["main_state_id"]}
+                for d in common
+                if old[d]["regime"]!=current[d]["confirmed_parent_regime"]]
+    old_eps=len({r["parent_episode_id"] for r in prior if r.get("parent_episode_id")})
+    new_eps=len({r["parent_episode_id"] for r in refreshed if r.get("parent_episode_id")})
+    return {
+        "prior_rows":len(prior),"refreshed_rows":len(refreshed),
+        "overlap_weeks":len(common),"first_overlap":common[0] if common else None,
+        "last_overlap":common[-1] if common else None,
+        "prior_parent_episode_ids":old_eps,"refreshed_parent_episode_ids":new_eps,
+        "regime_mismatch_weeks":len(mismatches),
+        "regime_mismatch_rate":len(mismatches)/len(common) if common else None,
+        "mismatch_examples":mismatches[:20],
+        "prior_regime_counts":dict(__import__("collections").Counter(old[d]["regime"] for d in common)),
+        "refreshed_regime_counts_on_overlap":dict(__import__("collections").Counter(current[d]["confirmed_parent_regime"] for d in common)),
+        "note":"The V1.4 replay is a documented parent-regime-only reconstruction; differences are diagnostic and do not imply one version is validated."
+    }
+
 def run(acceptance_path,out_dir,expected_week_end):
     observed=datetime.now(timezone.utc).isoformat()
     previous=inc.read_csv(DAILY)
@@ -87,6 +113,7 @@ def run(acceptance_path,out_dir,expected_week_end):
     matrix=replay.build_candidate_matrix(read_json(NETWORK),inc.read_csv(PROBE))
     parent=replay.replay_parent_regime(weekly,features)
     summary=replay.summarize(parent,matrix)
+    prior_comparison=compare_prior_parent_replay(parent)
     out=Path(out_dir);out.mkdir(parents=True,exist_ok=True)
     write_csv(out/"merged_daily.csv",current)
     write_csv(out/"weekly.csv",weekly)
@@ -105,6 +132,7 @@ def run(acceptance_path,out_dir,expected_week_end):
         "increment":delta,
         "daily_snapshot_sha256":hashlib.sha256(json.dumps(current,separators=(",",":"),sort_keys=True).encode()).hexdigest(),
         "parent_regime_summary":summary,
+        "comparison_with_prior_v1_3":prior_comparison,
         "candidate_coverage_source":"Prior 849-week exploratory rule-probe aggregate; not recalculated on the refreshed 850-week axis.",
         "tracked_data_write_performed":False,
         "probabilities_released":False,
