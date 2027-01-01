@@ -14,7 +14,7 @@ def now():
 
 def request(url, headers):
     last_error=None
-    for attempt in range(3):
+    for attempt in range(5):
         started=now()
         req=urllib.request.Request(url,headers=headers)
         try:
@@ -29,8 +29,8 @@ def request(url, headers):
                 "body_bytes":len(body)}
         except Exception as exc:
             last_error=exc
-            if attempt<2:
-                time.sleep(2**attempt)
+            if attempt<4:
+                time.sleep(min(2**attempt,16))
     raise RuntimeError(f"request failed after 3 attempts: {type(last_error).__name__}: {last_error}")
 
 def tencent():
