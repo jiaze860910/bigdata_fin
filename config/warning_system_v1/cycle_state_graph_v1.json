@@ -1,32 +1,150 @@
 {
   "system": "创业板牛熊周期循环大系统",
   "version": "1.0-draft",
-  "instrument": {"name":"创业板指","ticker":"399006","universe":"指数本身，不研究成分股"},
+  "instrument": {
+    "name": "创业板指",
+    "ticker": "399006",
+    "universe": "指数本身，不研究成分股"
+  },
   "macro_states": [
-    {"id":"M1","name":"顶部反转","next":["M2","M8"],"note":"顶部风险成立转下跌；预警失败可恢复主升"},
-    {"id":"M2","name":"下跌开始","next":["M3","M6"],"note":"下跌扩展进入深跌；短暂反弹进入下跌反弹"},
-    {"id":"M3","name":"深跌","next":["M4","M5","M3"],"note":"底部震荡、下跌反弹或继续深跌"},
-    {"id":"M4","name":"底部震荡","next":["M7","M3","M5"],"note":"构筑后反转；再破底或反弹失败回落"},
-    {"id":"M5","name":"下跌反弹","next":["M6","M7","M3"],"note":"反弹失败、直接形成反转、或再度下跌"},
-    {"id":"M6","name":"反弹失败","next":["M2","M3","M4"],"note":"回到下跌压力/深跌，也可能转入底部震荡"},
-    {"id":"M7","name":"底部反转","next":["M8","M4"],"note":"修复确认后进入主升；失败则回到震荡"},
-    {"id":"M8","name":"主升开始/主升","next":["M1","M8"],"note":"顶部风险升级后进入顶部反转，也可能继续主升"},
-    {"id":"M9","name":"状态不明/过渡","next":["M1","M2","M3","M4","M5","M6","M7","M8"],"note":"不确定状态容器"}
-  ],
-  "user_prior_hypotheses": [
-    {"from":"M3","to":"M4","probability":0.20,"status":"待历史数据验证"},
-    {"from":"M3","to":"M5_then_M6","probability":0.50,"status":"待历史数据验证"}
+    {
+      "id": "M1",
+      "name": "顶部反转",
+      "next": [
+        "M2",
+        "M8"
+      ],
+      "note": "顶部风险成立转下跌；预警失败可恢复主升"
+    },
+    {
+      "id": "M2",
+      "name": "下跌开始",
+      "next": [
+        "M3",
+        "M6"
+      ],
+      "note": "下跌扩展进入深跌；短暂反弹进入下跌反弹"
+    },
+    {
+      "id": "M3",
+      "name": "深跌",
+      "next": [
+        "M4",
+        "M5",
+        "M3"
+      ],
+      "note": "底部震荡、下跌反弹或继续深跌"
+    },
+    {
+      "id": "M4",
+      "name": "底部震荡",
+      "next": [
+        "M7",
+        "M3",
+        "M5"
+      ],
+      "note": "构筑后反转；再破底或反弹失败回落"
+    },
+    {
+      "id": "M5",
+      "name": "下跌反弹",
+      "next": [
+        "M6",
+        "M7",
+        "M3"
+      ],
+      "note": "反弹失败、直接形成反转、或再度下跌"
+    },
+    {
+      "id": "M6",
+      "name": "反弹失败",
+      "next": [
+        "M2",
+        "M3",
+        "M4"
+      ],
+      "note": "回到下跌压力/深跌，也可能转入底部震荡"
+    },
+    {
+      "id": "M7",
+      "name": "底部反转",
+      "next": [
+        "M8",
+        "M4"
+      ],
+      "note": "修复确认后进入主升；失败则回到震荡"
+    },
+    {
+      "id": "M8",
+      "name": "主升开始/主升",
+      "next": [
+        "M1",
+        "M8"
+      ],
+      "note": "顶部风险升级后进入顶部反转，也可能继续主升"
+    },
+    {
+      "id": "M9",
+      "name": "状态不明/过渡",
+      "next": [
+        "M1",
+        "M2",
+        "M3",
+        "M4",
+        "M5",
+        "M6",
+        "M7",
+        "M8"
+      ],
+      "note": "不确定状态容器"
+    }
   ],
   "parallel_alerts": {
-    "bottom":["B1 下跌压力预警","B2 下跌耗竭观察","B3 底部结构萌芽","B4 反弹修复预警"],
-    "top":["T1 上涨动能减弱","T2 高位结构恶化","T3 顶部风险升高","T4 下跌压力扩散"]
+    "bottom": [
+      "B1 下跌压力预警",
+      "B2 下跌耗竭观察",
+      "B3 底部结构萌芽",
+      "B4 反弹修复预警"
+    ],
+    "top": [
+      "T1 上涨动能减弱",
+      "T2 高位结构恶化",
+      "T3 顶部风险升高",
+      "T4 下跌压力扩散"
+    ]
   },
   "path_outcomes": {
-    "bottom":["BO1 超跌反弹","BO2 底部构筑","BO3 底部反转","BO4 继续下跌","B_VOLATILE_RECOVERY","B_MIXED","B_UNRESOLVED"],
-    "top":["TO1 普通回调后继续上涨","TO2 高位震荡/顶部构筑","TO3 熊市转换","TO4 风险消退、继续上涨","T_VOLATILE_REPAIR","T_MIXED","T_UNRESOLVED"]
+    "bottom": [
+      "BO1 超跌反弹",
+      "BO2 底部构筑",
+      "BO3 底部反转",
+      "BO4 继续下跌",
+      "B_VOLATILE_RECOVERY",
+      "B_MIXED",
+      "B_UNRESOLVED"
+    ],
+    "top": [
+      "TO1 普通回调后继续上涨",
+      "TO2 高位震荡/顶部构筑",
+      "TO3 熊市转换",
+      "TO4 风险消退、继续上涨",
+      "T_VOLATILE_REPAIR",
+      "T_MIXED",
+      "T_UNRESOLVED"
+    ]
   },
-  "probability_outputs":["current_macro_state","conditional_branch","future_path_13w","future_path_26w","future_path_52w"],
-  "run_image":"latest_cycle_dashboard.png",
+  "probability_outputs": [
+    "current_macro_state",
+    "conditional_branch",
+    "future_path_13w",
+    "future_path_26w",
+    "future_path_52w"
+  ],
+  "run_image": "latest_cycle_dashboard.png",
   "probabilities_allowed": false,
-  "status":"architecture_draft"
+  "status": "architecture_draft",
+  "user_prior_hypotheses_ignored": {
+    "status": "EXCLUDED_NOT_A_PRIOR",
+    "note": "用户已明确要求忽略手绘示意中的20%和50%；不得作为先验、阈值、目标概率、待验证假设或模型输入。所有概率只能由历史数据独立估计并经过整周期留出校准。"
+  }
 }
