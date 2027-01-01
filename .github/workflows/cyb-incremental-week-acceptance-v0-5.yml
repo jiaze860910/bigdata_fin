@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 jobs:
   validate-and-replay:
@@ -26,13 +27,22 @@ jobs:
         run: python -m py_compile tools/cyb_incremental_week_acceptance.py tools/cyb_online_causal_observation_update.py
       - name: Run synthetic boundary tests
         run: python -m unittest tests/test_cyb_incremental_week_acceptance.py -v
+      - name: Download fresh independent provider audit artifact
+        if: contains(github.event.head_commit.message, '[run-real-week]')
+        uses: actions/download-artifact@v4
+        with:
+          name: cyb-provider-observation-v0-4
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
+          run-id: 53167057198
+          path: provider-audit
       # Controlled real-week retry after current live provider audit passed.
       - name: Run real provider complete-week shadow acceptance
         if: contains(github.event.head_commit.message, '[run-real-week]')
         shell: bash
         run: |
           set -euo pipefail
-          python tools/cyb_incremental_week_acceptance.py --expected-week-end "2026-12-31" > cyb_v0_5_real_week_acceptance.json
+          python tools/cyb_incremental_week_acceptance.py --expected-week-end "2026-12-31" --provider-audit-json provider-audit/provider_observation.json > cyb_v0_5_real_week_acceptance.json
           cat cyb_v0_5_real_week_acceptance.json
       - uses: actions/upload-artifact@v4
         if: contains(github.event.head_commit.message, '[run-real-week]') && always()
