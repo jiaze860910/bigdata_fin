@@ -1,4 +1,5 @@
 import sys,unittest
+from datetime import datetime,timezone,timedelta
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"tools"))
 import cyb_incremental_week_acceptance as inc
@@ -8,6 +9,47 @@ def row(d,close="100"):
             "low":str(float(close)-1),"close":close,"volume":"1000"}
 
 class IncrementalWeekAcceptanceTests(unittest.TestCase):
+    def provider_audit_fixture(self):
+        pairs=[]
+        bars={}
+        for day in range(2,32):
+            d=f"2026-12-{day:02d}"
+            close=100.0+day
+            pairs.append({"date":d,"tencent_close":close,"eastmoney_close":close})
+            bars[d]={"close":close}
+        audit={
+            "probe_observed_at_utc":datetime.now(timezone.utc).isoformat(),
+            "audit_status":"PASS",
+            "providers":{
+                "tencent":{"latest_bar_date":"2026-12-31"},
+                "eastmoney":{"latest_bar_date":"2026-12-31"}
+            },
+            "cross_source_close_check":{
+                "recent_close_match":True,"recent_close_sessions":30,
+                "recent_close_max_abs_diff":0.0,"recent_close_pairs":pairs
+            }
+        }
+        return audit,bars
+
+    def test_fresh_provider_audit_artifact_passes(self):
+        audit,bars=self.provider_audit_fixture()
+        result=inc.validate_provider_audit(audit,bars,"2026-12-31")
+        self.assertEqual(result["status"],"PASS")
+        self.assertEqual(result["recent_close_sessions"],30)
+        self.assertEqual(result["recent_close_end"],"2026-12-31")
+
+    def test_stale_provider_audit_artifact_rejected(self):
+        audit,bars=self.provider_audit_fixture()
+        audit["probe_observed_at_utc"]=(datetime.now(timezone.utc)-timedelta(hours=1)).isoformat()
+        with self.assertRaisesRegex(ValueError,"freshness"):
+            inc.validate_provider_audit(audit,bars,"2026-12-31")
+
+    def test_provider_audit_must_match_current_tencent_snapshot(self):
+        audit,bars=self.provider_audit_fixture()
+        bars["2026-12-31"]["close"]+=1.0
+        with self.assertRaisesRegex(ValueError,"agree with current Tencent"):
+            inc.validate_provider_audit(audit,bars,"2026-12-31")
+
     def test_bounded_provider_history_merges_with_local_baseline(self):
         previous=[row("2010-06-01"),row("2024-05-13"),row("2026-12-25")]
         provider=[row("2024-05-14"),row("2026-12-25"),row("2026-12-28")]
