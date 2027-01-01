@@ -32,8 +32,8 @@ jobs:
         uses: actions/download-artifact@v4
         with:
           name: cyb-v0-5-real-week-acceptance
-          github-token: \${{ secrets.GITHUB_TOKEN }}
-          repository: \${{ github.repository }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          repository: ${{ github.repository }}
           run-id: 53167260204
           path: v05-acceptance
       - name: Re-fetch Tencent and refresh parent-regime replay
