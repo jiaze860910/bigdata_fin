@@ -40,6 +40,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          mkdir -p replay-output
           python tools/cyb_parent_regime_replay_refresh.py \
             --acceptance-json v05-acceptance/cyb_v0_5_real_week_acceptance.json \
             --out-dir replay-output \
