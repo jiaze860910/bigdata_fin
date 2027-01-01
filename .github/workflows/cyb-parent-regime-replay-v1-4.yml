@@ -1,0 +1,52 @@
+name: ChiNext Parent Regime Replay V1.4 Research Refresh
+
+on:
+  push:
+    branches: [warning-system-v1]
+    paths:
+      - "tools/cyb_parent_regime_replay_v1_4.py"
+      - "tools/cyb_parent_regime_replay_refresh.py"
+      - "tests/test_cyb_parent_regime_replay_v1_4.py"
+      - "tests/test_cyb_parent_regime_replay_refresh.py"
+      - ".github/workflows/cyb-parent-regime-replay-v1-4.yml"
+
+permissions:
+  contents: read
+  actions: read
+
+jobs:
+  replay-refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: warning-system-v1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile replay tools
+        run: python -m py_compile tools/cyb_parent_regime_replay_v1_4.py tools/cyb_parent_regime_replay_refresh.py
+      - name: Run replay and refresh unit tests
+        run: python -m unittest tests/test_cyb_parent_regime_replay_v1_4.py tests/test_cyb_parent_regime_replay_refresh.py -v
+      - name: Download prior V0.5 real complete-week acceptance artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: cyb-v0-5-real-week-acceptance
+          github-token: \${{ secrets.GITHUB_TOKEN }}
+          repository: \${{ github.repository }}
+          run-id: 53167260204
+          path: v05-acceptance
+      - name: Re-fetch Tencent and refresh parent-regime replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/cyb_parent_regime_replay_refresh.py \
+            --acceptance-json v05-acceptance/cyb_v0_5_real_week_acceptance.json \
+            --out-dir replay-output \
+            --expected-week-end "2026-12-31" > replay-output/refresh_stdout.json
+          cat replay-output/refresh_stdout.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cyb-parent-regime-replay-v1-4-refresh
+          path: replay-output/**
+          retention-days: 30
