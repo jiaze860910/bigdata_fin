@@ -5,8 +5,11 @@ on:
     branches: [warning-system-v1]
     paths:
       - "tools/cyb_incremental_week_acceptance.py"
+      - "tools/cyb_parent_regime_replay_v1_4.py"
+      - "tools/cyb_live_provider_observation.py"
       - "tools/cyb_online_causal_observation_update.py"
       - "tests/test_cyb_incremental_week_acceptance.py"
+      - "tests/test_cyb_parent_regime_replay_v1_4.py"
       - ".github/workflows/cyb-incremental-week-acceptance-v0-5.yml"
 
 permissions:
@@ -27,26 +30,40 @@ jobs:
         run: python -m py_compile tools/cyb_incremental_week_acceptance.py tools/cyb_online_causal_observation_update.py
       - name: Run synthetic boundary tests
         run: python -m unittest tests/test_cyb_incremental_week_acceptance.py -v
-      - name: Download fresh independent provider audit artifact
+      - name: Run fresh independent two-source provider audit
         if: contains(github.event.head_commit.message, '[run-real-week]')
-        uses: actions/download-artifact@v4
-        with:
-          name: cyb-provider-observation-v0-4
-          github-token: ${{ secrets.GITHUB_TOKEN }}
-          repository: ${{ github.repository }}
-          run-id: 53167057198
-          path: provider-audit
-      # Controlled real-week retry after current live provider audit passed.
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p provider-audit
+          python tools/cyb_live_provider_observation.py > provider-audit/provider_observation.json
+          cat provider-audit/provider_observation.json
       - name: Run real provider complete-week shadow acceptance
         if: contains(github.event.head_commit.message, '[run-real-week]')
         shell: bash
         run: |
           set -euo pipefail
-          python tools/cyb_incremental_week_acceptance.py --expected-week-end "2026-12-31" --provider-audit-json provider-audit/provider_observation.json > cyb_v0_5_real_week_acceptance.json
+          python tools/cyb_incremental_week_acceptance.py --expected-week-end "2026-12-31" --provider-audit-json provider-audit/provider_observation.json --export-dir v05-generated > cyb_v0_5_real_week_acceptance.json
           cat cyb_v0_5_real_week_acceptance.json
+      - name: Refresh causal parent-regime replay and 45-state coverage matrix
+        if: contains(github.event.head_commit.message, '[run-real-week]')
+        shell: bash
+        run: |
+          set -euo pipefail
+          python tools/cyb_parent_regime_replay_v1_4.py \
+            --weekly v05-generated/weekly.csv \
+            --features v05-generated/features.csv \
+            --network config/warning_system_v1/cyb_full_cycle_state_network_v1_1.json \
+            --probe data/warning_system_v1/state_candidate_rule_probe_v1_1.csv \
+            --out-dir v05-generated/replay \
+            --expected-latest "2026-12-28" > v05-generated/replay/summary_stdout.json
+          cat v05-generated/replay/summary_stdout.json
       - uses: actions/upload-artifact@v4
         if: contains(github.event.head_commit.message, '[run-real-week]') && always()
         with:
           name: cyb-v0-5-real-week-acceptance
-          path: cyb_v0_5_real_week_acceptance.json
+          path: |
+            cyb_v0_5_real_week_acceptance.json
+            provider-audit/provider_observation.json
+            v05-generated/**
           retention-days: 30
