@@ -81,7 +81,9 @@ def compare(a,b):
     return {"overlap_total":len(common),"recent_overlap_sessions":len(recent),
         "recent_overlap_start":recent[0],"recent_overlap_end":recent[-1],
         "recent_close_max_abs_diff":max(diffs),"recent_close_tolerance":0.05,
-        "recent_close_match":max(diffs)<=0.05}
+        "recent_close_match":max(diffs)<=0.05,
+        "recent_close_pairs":[{"date":d,"tencent_close":a[d]["close"],
+                               "eastmoney_close":b[d]["close"]} for d in recent]}
 
 def main():
     observed_at=now()
