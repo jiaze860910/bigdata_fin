@@ -40,7 +40,7 @@ class ParentReplayTests(unittest.TestCase):
         weekly,features=fixtures()
         out=replay.replay_parent_regime(weekly,features)
         c=float(weekly[-1]["close"])
-        features[-1].update({"ema40":str(c+10),"ema120":str(c+20),
+        features[-1].update({"ema40":str(c-10),"ema120":str(c+20),
                              "ema40_slope_8w":"-1.0","ema60_slope_13w":"1.0"})
         out2=replay.replay_parent_regime(weekly,features)
         self.assertEqual(out2[-1]["candidate_environment"],"NEUTRAL")
