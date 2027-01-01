@@ -134,7 +134,7 @@ def validate_provider_audit(audit,tencent_bars,expected_week_end,max_age_seconds
             "current_tencent_vs_audit_max_abs_diff":max(live_diffs),
             "freshness_limit_seconds":max_age_seconds}
 
-def run(expected_week_end,provider_audit_path=None):
+def run(expected_week_end,provider_audit_path=None,export_dir=None):
     observed_at=datetime.now(timezone.utc).isoformat()
     previous=read_csv(DAILY)
     gen.validate_daily(previous)
@@ -203,6 +203,11 @@ def run(expected_week_end,provider_audit_path=None):
         repeat=json.loads(buf.getvalue())
         if repeat.get("status")!="IDEMPOTENT_NOOP":
             raise RuntimeError("repeat append was not idempotent")
+        if export_dir:
+            export=Path(export_dir);export.mkdir(parents=True,exist_ok=True)
+            for name in ("weekly","features","trend","six","events","pivot","panel","transitions"):
+                shutil.copy2(out/(name+".csv"),export/(name+".csv"))
+            write_csv(export/"merged_daily.csv",current)
         result={"status":"PASS","scope":"REAL_PROVIDER_COMPLETE_WEEK_SHADOW_ONLY",
             "observed_at_utc":observed_at,"expected_week_end":expected_week_end,
             "increment":delta,"provider_cross_check":cross,
@@ -225,9 +230,10 @@ def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--expected-week-end",required=True,help="Official final trading session of the week; must be independently verified.")
     ap.add_argument("--provider-audit-json",help="Fresh V0.4 provider-audit artifact containing 30 recent close pairs.")
+    ap.add_argument("--export-dir",help="Optional isolated output directory for research replay inputs.")
     args=ap.parse_args()
     try:
-        result=run(args.expected_week_end,args.provider_audit_json)
+        result=run(args.expected_week_end,args.provider_audit_json,args.export_dir)
     except ValueError as exc:
         # Incomplete week is a deliberate fail-closed state, not a successful acceptance.
         print(json.dumps({"status":"DATA_PENDING_OR_REJECTED","reason":str(exc),
