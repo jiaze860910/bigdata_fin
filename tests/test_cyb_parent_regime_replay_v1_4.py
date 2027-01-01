@@ -20,21 +20,28 @@ def fixtures(n=210):
 class ParentReplayTests(unittest.TestCase):
     def test_three_week_confirmation_and_episode(self):
         weekly,features=fixtures()
+        for i in range(len(features)-6,len(features)-3):
+            c=float(weekly[i]["close"])
+            features[i].update({"ema40":str(c+10),"ema120":str(c+20),
+                                "ema40_slope_8w":"-1.0","ema60_slope_13w":"-1.0"})
+        out=replay.replay_parent_regime(weekly,features)
         for i in range(len(features)-3,len(features)):
             c=float(weekly[i]["close"])
             features[i].update({"ema40":str(c+10),"ema120":str(c+20),
                                 "ema40_slope_8w":"-1.0","ema60_slope_13w":"-1.0"})
         out=replay.replay_parent_regime(weekly,features)
-        self.assertEqual(out[-4]["confirmed_parent_regime"],"BULL_REGIME")
-        self.assertEqual(out[-3]["confirmed_parent_regime"],"BULL_REGIME")
-        self.assertEqual(out[-2]["confirmed_parent_regime"],"BULL_REGIME")
+        self.assertEqual(out[-4]["confirmed_parent_regime"],"TOP_TRANSITION")
+        self.assertEqual(out[-3]["confirmed_parent_regime"],"TOP_TRANSITION")
+        self.assertEqual(out[-2]["confirmed_parent_regime"],"TOP_TRANSITION")
         self.assertEqual(out[-1]["confirmed_parent_regime"],"BEAR_REGIME")
         self.assertNotEqual(out[-1]["parent_episode_id"],out[-4]["parent_episode_id"])
 
     def test_neutral_week_does_not_flip_confirmed_regime(self):
         weekly,features=fixtures()
         out=replay.replay_parent_regime(weekly,features)
-        features[-1].update({"ema40_slope_8w":"-1.0","ema60_slope_13w":"1.0"})
+        c=float(weekly[-1]["close"])
+        features[-1].update({"ema40":str(c+10),"ema120":str(c+20),
+                             "ema40_slope_8w":"-1.0","ema60_slope_13w":"1.0"})
         out2=replay.replay_parent_regime(weekly,features)
         self.assertEqual(out2[-1]["candidate_environment"],"NEUTRAL")
         self.assertEqual(out2[-1]["confirmed_parent_regime"],"BULL_REGIME")
