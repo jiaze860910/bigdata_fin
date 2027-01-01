@@ -176,6 +176,14 @@ def main():
                           "expected_week_end":args.expected_week_end,
                           "tracked_data_write_performed":False},ensure_ascii=False,indent=2))
         raise SystemExit(4)
+    except Exception as exc:
+        # Provider/network/runtime failures must be machine-readable and non-zero.
+        print(json.dumps({"status":"PROVIDER_UNAVAILABLE_OR_RUNTIME_ERROR",
+                          "reason":f"{type(exc).__name__}: {exc}",
+                          "expected_week_end":args.expected_week_end,
+                          "tracked_data_write_performed":False},
+                         ensure_ascii=False,indent=2))
+        raise SystemExit(5)
     print(json.dumps(result,ensure_ascii=False,indent=2))
 
 if __name__=="__main__":main()
