@@ -66,9 +66,12 @@ def validate_complete_increment(previous,current,expected_week_end,cal=None):
         raise ValueError("provider data has not reached the declared final session")
     old={r["date"]:r for r in previous};new={r["date"]:r for r in current}
     revised=[]
+    # Stored baseline retains 3 decimal places; Tencent daily bars expose 2.
+    # A 0.01-point tolerance covers only source precision/rounding, not material revisions.
+    ohlc_tolerance=0.01
     for d in sorted(set(old)&set(new)):
         for k in ("open","high","low","close"):
-            if abs(float(old[d][k])-float(new[d][k]))>1e-6:
+            if abs(float(old[d][k])-float(new[d][k]))>ohlc_tolerance+1e-9:
                 revised.append(d);break
     removed=sorted(set(old)-set(new))
     appended=sorted(set(new)-set(old))
@@ -84,7 +87,8 @@ def validate_complete_increment(previous,current,expected_week_end,cal=None):
         raise ValueError("new week is incomplete or has unexpected sessions: "+json.dumps({"expected":expected_sessions,"observed":observed}))
     return {"status":"APPENDED_COMPLETE_WEEK","appended_dates":appended,
             "week_sessions":expected_sessions,"week_start":monday.isoformat(),
-            "week_end":expected_week_end,"revised_dates":[],"removed_dates":[]}
+            "week_end":expected_week_end,"ohlc_revision_tolerance_points":ohlc_tolerance,
+            "revised_dates":[],"removed_dates":[]}
 
 def run(expected_week_end):
     observed_at=datetime.now(timezone.utc).isoformat()
