@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Refresh 399006 parent-regime replay from the V0.5 accepted week, read-only."""
+# Cross-run artifact access is read-only; all generated outputs remain in CI artifacts.
 from __future__ import annotations
 import argparse,csv,hashlib,json,sys
 from pathlib import Path
