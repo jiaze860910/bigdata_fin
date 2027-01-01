@@ -7,7 +7,7 @@ from zoneinfo import ZoneInfo
 
 SYMBOL="sz399006"
 CHINA=ZoneInfo("Asia/Shanghai")
-UA="Mozilla/5.0 (compatible; ChiNextCycleMonitor/1.0)"
+UA="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 
 def now():
     return datetime.now(timezone.utc).isoformat()
@@ -31,7 +31,8 @@ def request(url, headers):
             last_error=exc
             if attempt<4:
                 time.sleep(min(2**attempt,16))
-    raise RuntimeError(f"request failed after 3 attempts: {type(last_error).__name__}: {last_error}")
+    host=urllib.parse.urlsplit(url).netloc
+    raise RuntimeError(f"request to {host} failed after 5 attempts: {type(last_error).__name__}: {last_error}")
 
 def tencent():
     params={"_var":"kline_day","param":f"{SYMBOL},day,2010-01-01,2027-12-31,640,day","r":str(random.random())}
@@ -56,7 +57,9 @@ def eastmoney():
         "beg":"20100101","end":"20271231"}
     url="https://push2his.eastmoney.com/api/qt/stock/kline/get?"+urllib.parse.urlencode(params)
     body,meta=request(url,{"User-Agent":UA,"Referer":"https://quote.eastmoney.com/",
-        "Accept":"application/json,text/plain,*/*"})
+        "Origin":"https://quote.eastmoney.com","Accept":"application/json,text/plain,*/*",
+        "Accept-Language":"zh-CN,zh;q=0.9,en;q=0.8","Accept-Encoding":"identity",
+        "Connection":"close"})
     payload=json.loads(body.decode("utf-8"))
     rows=(payload.get("data") or {}).get("klines") or []
     bars={}
