@@ -27,9 +27,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Compile V0.5 acceptance harness
-        run: python -m py_compile tools/cyb_incremental_week_acceptance.py tools/cyb_online_causal_observation_update.py
+        run: python -m py_compile tools/cyb_incremental_week_acceptance.py tools/cyb_online_causal_observation_update.py tools/cyb_parent_regime_replay_v1_4.py
       - name: Run synthetic boundary tests
-        run: python -m unittest tests/test_cyb_incremental_week_acceptance.py -v
+        run: python -m unittest tests/test_cyb_incremental_week_acceptance.py tests/test_cyb_parent_regime_replay_v1_4.py -v
       - name: Run fresh independent two-source provider audit
         if: contains(github.event.head_commit.message, '[run-real-week]')
         shell: bash
