@@ -28,8 +28,11 @@ jobs:
         run: python -m unittest tests/test_cyb_incremental_week_acceptance.py -v
       - name: Run real provider complete-week shadow acceptance
         if: contains(github.event.head_commit.message, '[run-real-week]')
+        shell: bash
         run: |
-          python tools/cyb_incremental_week_acceptance.py --expected-week-end "2026-12-31" | tee cyb_v0_5_real_week_acceptance.json
+          set -euo pipefail
+          python tools/cyb_incremental_week_acceptance.py --expected-week-end "2026-12-31" > cyb_v0_5_real_week_acceptance.json
+          cat cyb_v0_5_real_week_acceptance.json
       - uses: actions/upload-artifact@v4
         if: contains(github.event.head_commit.message, '[run-real-week]') && always()
         with:
