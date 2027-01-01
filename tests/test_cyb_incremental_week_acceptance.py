@@ -58,6 +58,28 @@ class IncrementalWeekAcceptanceTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,"revised"):
             inc.validate_complete_increment(previous,current,"2027-01-08")
 
+    def test_two_decimal_provider_rounding_is_not_a_revision(self):
+        previous=[{
+            "date":"2026-12-31","open":"100.005","high":"101.005",
+            "low":"99.005","close":"100.005","volume":"1000"
+        }]
+        rounded=[{
+            "date":"2026-12-31","open":"100.01","high":"101.01",
+            "low":"99.01","close":"100.01","volume":"1000"
+        }]
+        current=rounded+[row(d) for d in
+            ["2027-01-04","2027-01-05","2027-01-06","2027-01-07","2027-01-08"]]
+        result=inc.validate_complete_increment(previous,current,"2027-01-08")
+        self.assertEqual(result["revised_dates"],[])
+        self.assertEqual(result["ohlc_revision_tolerance_points"],0.01)
+
+    def test_historical_revision_above_precision_tolerance_rejected(self):
+        previous=[row("2026-12-31","100")]
+        current=[row("2026-12-31","100.02")]+[row(d) for d in
+            ["2027-01-04","2027-01-05","2027-01-06","2027-01-07","2027-01-08"]]
+        with self.assertRaisesRegex(ValueError,"revised"):
+            inc.validate_complete_increment(previous,current,"2027-01-08")
+
     def test_removed_history_rejected(self):
         previous=[row("2026-12-30"),row("2026-12-31")]
         current=[row("2026-12-31")]+[row(d) for d in
