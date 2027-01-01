@@ -90,15 +90,68 @@ def validate_complete_increment(previous,current,expected_week_end,cal=None):
             "week_end":expected_week_end,"ohlc_revision_tolerance_points":ohlc_tolerance,
             "revised_dates":[],"removed_dates":[]}
 
-def run(expected_week_end):
+def validate_provider_audit(audit,tencent_bars,expected_week_end,max_age_seconds=1800):
+    """Validate a fresh independent V0.4 two-source audit against the current Tencent bars."""
+    if audit.get("audit_status")!="PASS":
+        raise ValueError("independent provider audit is not PASS")
+    providers_map=audit.get("providers") or {}
+    for name in ("tencent","eastmoney"):
+        if (providers_map.get(name) or {}).get("latest_bar_date")!=expected_week_end:
+            raise ValueError(f"{name} provider audit does not reach expected final session")
+    cross=audit.get("cross_source_close_check") or {}
+    pairs=cross.get("recent_close_pairs") or []
+    if cross.get("recent_close_match") is not True or len(pairs)!=30:
+        raise ValueError("provider audit lacks a passing 30-session close cross-check")
+    dates=[p.get("date") for p in pairs]
+    if dates!=sorted(set(dates)) or dates[-1]!=expected_week_end:
+        raise ValueError("provider audit close pairs are not unique, ordered, and current")
+    if float(cross.get("recent_close_max_abs_diff",float("inf")))>0.05:
+        raise ValueError("provider audit 30-session close difference exceeds tolerance")
+    live_diffs=[]
+    for pair in pairs:
+        d=pair["date"]
+        if d not in tencent_bars:
+            raise ValueError(f"current Tencent response lacks audited common date {d}")
+        td=float(tencent_bars[d]["close"])
+        ad=float(pair["tencent_close"])
+        ed=float(pair["eastmoney_close"])
+        if abs(td-ad)>0.05 or abs(ad-ed)>0.05:
+            raise ValueError(f"provider audit does not agree with current Tencent on {d}")
+        live_diffs.append(abs(td-ad))
+    observed_raw=audit.get("probe_observed_at_utc")
+    if not observed_raw:
+        raise ValueError("provider audit observation timestamp is missing")
+    observed=datetime.fromisoformat(observed_raw.replace("Z","+00:00"))
+    if observed.tzinfo is None:
+        raise ValueError("provider audit observation timestamp is not timezone-aware")
+    age=(datetime.now(timezone.utc)-observed.astimezone(timezone.utc)).total_seconds()
+    if age<0 or age>max_age_seconds:
+        raise ValueError("provider audit is outside the permitted freshness window")
+    return {"status":"PASS","probe_observed_at_utc":observed_raw,
+            "audit_age_seconds":round(age,3),"recent_close_sessions":len(pairs),
+            "recent_close_start":dates[0],"recent_close_end":dates[-1],
+            "audit_max_abs_close_diff":float(cross["recent_close_max_abs_diff"]),
+            "current_tencent_vs_audit_max_abs_diff":max(live_diffs),
+            "freshness_limit_seconds":max_age_seconds}
+
+def run(expected_week_end,provider_audit_path=None):
     observed_at=datetime.now(timezone.utc).isoformat()
     previous=read_csv(DAILY)
     gen.validate_daily(previous)
     t_bars,t_meta=providers.tencent()
-    e_bars,e_meta=providers.eastmoney()
-    cross=providers.compare(t_bars,e_bars)
-    if not cross["recent_close_match"]:
-        raise ValueError("primary and backup provider close mismatch")
+    if provider_audit_path:
+        audit=json.loads(Path(provider_audit_path).read_text(encoding="utf-8"))
+        provider_audit_summary=validate_provider_audit(audit,t_bars,expected_week_end)
+        cross=audit["cross_source_close_check"]
+        eastmoney_info=audit["providers"]["eastmoney"]
+    else:
+        e_bars,e_meta=providers.eastmoney()
+        cross=providers.compare(t_bars,e_bars)
+        if not cross["recent_close_match"]:
+            raise ValueError("primary and backup provider close mismatch")
+        provider_audit_summary=None
+        eastmoney_info={"rows":len(e_bars),"latest_date":max(e_bars),
+                        "latest_close":e_bars[max(e_bars)]["close"],"response":e_meta}
     provider_rows=normalize_provider_bars(t_bars)
     provider_window_audit=validate_provider_window(previous,provider_rows)
     current=merge_provider_with_baseline(previous,provider_rows)
@@ -155,8 +208,8 @@ def run(expected_week_end):
             "increment":delta,"provider_cross_check":cross,
             "tencent":{"rows":len(t_bars),"latest_date":max(t_bars),"latest_close":t_bars[max(t_bars)]["close"],
                        "response":t_meta},
-            "eastmoney":{"rows":len(e_bars),"latest_date":max(e_bars),"latest_close":e_bars[max(e_bars)]["close"],
-                         "response":e_meta},
+            "eastmoney":eastmoney_info,
+            "provider_audit_snapshot":provider_audit_summary,
             "daily_snapshot_sha256":daily_hash,"provider_snapshot_rows":len(provider_rows),
             "merged_daily_rows":len(current),"generated_weekly_rows":len(bars),
             "generated_latest_week":bars[-1]["period"],
@@ -171,9 +224,10 @@ def run(expected_week_end):
 def main():
     ap=argparse.ArgumentParser()
     ap.add_argument("--expected-week-end",required=True,help="Official final trading session of the week; must be independently verified.")
+    ap.add_argument("--provider-audit-json",help="Fresh V0.4 provider-audit artifact containing 30 recent close pairs.")
     args=ap.parse_args()
     try:
-        result=run(args.expected_week_end)
+        result=run(args.expected_week_end,args.provider_audit_json)
     except ValueError as exc:
         # Incomplete week is a deliberate fail-closed state, not a successful acceptance.
         print(json.dumps({"status":"DATA_PENDING_OR_REJECTED","reason":str(exc),
