@@ -26,7 +26,7 @@ jobs:
         run: python -m py_compile tools/cyb_incremental_week_acceptance.py tools/cyb_online_causal_observation_update.py
       - name: Run synthetic boundary tests
         run: python -m unittest tests/test_cyb_incremental_week_acceptance.py -v
-      # Final controlled retry after a successful independent V0.4 live-provider probe.
+      # Controlled real-week retry after current live provider audit passed.
       - name: Run real provider complete-week shadow acceptance
         if: contains(github.event.head_commit.message, '[run-real-week]')
         shell: bash
