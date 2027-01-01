@@ -80,12 +80,21 @@ def compare_prior_parent_replay(refreshed):
                 for d in common
                 if old[d]["regime"]!=current[d]["confirmed_parent_regime"]]
     old_eps=len({r["parent_episode_id"] for r in prior if r.get("parent_episode_id")})
+    old_confirmed_eps=len({r["parent_episode_id"] for r in prior
+                           if r.get("parent_episode_id") and r.get("regime") in
+                           ("BULL_REGIME","BEAR_REGIME","TOP_TRANSITION")})
     new_eps=len({r["parent_episode_id"] for r in refreshed if r.get("parent_episode_id")})
+    bootstrap_only=[x for x in mismatches
+                    if x["prior_regime"]=="TRANSITION" and x["refreshed_regime"]=="UNCONFIRMED"]
     return {
         "prior_rows":len(prior),"refreshed_rows":len(refreshed),
         "overlap_weeks":len(common),"first_overlap":common[0] if common else None,
         "last_overlap":common[-1] if common else None,
-        "prior_parent_episode_ids":old_eps,"refreshed_parent_episode_ids":new_eps,
+        "prior_parent_episode_ids_including_bootstrap":old_eps,
+        "prior_confirmed_parent_episode_ids":old_confirmed_eps,
+        "refreshed_confirmed_parent_episode_ids":new_eps,
+        "bootstrap_only_mismatch_weeks":len(bootstrap_only),
+        "post_bootstrap_mismatch_weeks":len(mismatches)-len(bootstrap_only),
         "regime_mismatch_weeks":len(mismatches),
         "regime_mismatch_rate":len(mismatches)/len(common) if common else None,
         "mismatch_examples":mismatches[:20],
