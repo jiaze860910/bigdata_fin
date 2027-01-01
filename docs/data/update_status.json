@@ -11,5 +11,9 @@
   "calendar_status": "unsupported_date_range",
   "freshness_status": "calendar_unavailable",
   "expected_sessions_since_latest": null,
-  "missing_expected_session_dates": []
+  "missing_expected_session_dates": [],
+  "freshness_gate": "blocked",
+  "strategy_refresh": "skipped_preserve_last_valid",
+  "gate_phase": "awaiting_close",
+  "gate_checked_at": "2027-01-02T02:22:35.879400+08:00"
 }
