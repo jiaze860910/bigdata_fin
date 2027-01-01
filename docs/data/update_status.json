@@ -1,19 +1,15 @@
 {
-  "checked_at": "2026-12-31T17:59:15.185361+00:00",
+  "checked_at": "2027-01-01T18:22:33.835817+00:00",
   "symbol": "399006",
   "source": "Tencent 399006 unadjusted daily index K-line (volume normalized to shares)",
-  "status": "updated",
+  "status": "calendar_unavailable",
   "latest_source_date": "2026-12-31",
-  "new_rows": 1,
+  "new_rows": 0,
   "overlap_sessions_checked": 23,
   "max_overlap_close_difference": 0.0,
   "close_tolerance": 0.05,
-  "calendar_status": "available",
-  "freshness_status": "current",
-  "expected_sessions_since_latest": 0,
-  "missing_expected_session_dates": [],
-  "freshness_gate": "passed",
-  "strategy_refresh": "allowed",
-  "gate_phase": "current",
-  "gate_checked_at": "2027-01-01T01:59:17.567330+08:00"
+  "calendar_status": "unsupported_date_range",
+  "freshness_status": "calendar_unavailable",
+  "expected_sessions_since_latest": null,
+  "missing_expected_session_dates": []
 }
