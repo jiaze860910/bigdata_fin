@@ -33,7 +33,7 @@ class CycleHoldoutTests(unittest.TestCase):
               "open":str(close),"high":str(close+25),"low":str(close-25),"close":str(close)})
         result,_=run(rows)
         self.assertEqual(len(result),4)
-        self.assertTrue(all("selected_lookback" in x for x in result))
-        self.assertTrue(all("heldout_coverage" in x for x in result))
+        self.assertTrue(all("tied_best_parameter_sets" in x for x in result))
+        self.assertTrue(all("heldout_coverage_min" in x and "heldout_coverage_max" in x for x in result))
 
 if __name__=="__main__":unittest.main()
