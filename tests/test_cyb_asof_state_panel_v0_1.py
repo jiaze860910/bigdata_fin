@@ -26,6 +26,8 @@ class AsOfPanelTests(unittest.TestCase):
         panel,outcomes,quarantine=build_panel(w,f,p,causal,retro)
         row=panel[30]
         self.assertEqual(row["causal_event_types"],"SWING_LOW_CONFIRMED")
+        self.assertEqual(row["asof_data_cutoff"],row["week_end"])
+        self.assertEqual(row["asof_timestamp_basis"],"WEEK_END_CLOSE")
         self.assertEqual(row["retrospective_label_count_excluded"],1)
         self.assertFalse(row["retrospective_labels_used_as_features"])
         self.assertFalse(row["future_data_used_for_state"])
