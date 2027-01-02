@@ -11,6 +11,8 @@ from statistics import median
 from datetime import date
 
 ANCHORS=[
+ {"date":"2010-12-20","side":"H","label":"2010顶部"},
+ {"date":"2012-12-03","side":"L","label":"2012底部"},
  {"date":"2015-06-01","side":"H","label":"2015顶部"},
  {"date":"2018-10-15","side":"L","label":"2018底部"},
  {"date":"2021-08-02","side":"H","label":"2021顶部"},
@@ -18,6 +20,7 @@ ANCHORS=[
  {"date":"2026-06-22","side":"H","label":"2026顶部"},
 ]
 CYCLES=[
+ {"id":"R0","start":"2010-12-20","end":"2015-06-01","kind":"顶部→底部→顶部"},
  {"id":"R1","start":"2015-06-01","end":"2021-08-02","kind":"顶部→底部→顶部"},
  {"id":"R2","start":"2021-08-02","end":"2026-06-22","kind":"顶部→底部→顶部"},
 ]
@@ -118,7 +121,7 @@ def main():
  payload={"status":"EXPLORATORY_LOCO_COMPLETE_NO_HELDOUT_METRIC_LEAKAGE",
   "weekly_rows":len(rows),"first_week":rows[0]["period"],"last_week":rows[-1]["period"],
   "parameter_grid":[{"lookback":l,"confirm":c} for l,c in GRID],
-  "anchor_tolerance_days":28,"anchors_are_retrospective":True,
+  "anchor_tolerance_days":28,"anchors_are_retrospective":True,"cycle_sample_independence":"ADJACENT_PEAK_TO_PEAK_CYCLES_SHARE_BOUNDARY_PEAKS",
   "training_selection_uses_only_training_anchor_coverage_and_timing_error":True,
   "tied_best_parameters_all_retained":True,"confirmation_delay_and_event_density_are_tradeoffs_not_selection_targets":True,"probabilities_calibrated":False,"results":results}
  Path(args.out_json).write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
