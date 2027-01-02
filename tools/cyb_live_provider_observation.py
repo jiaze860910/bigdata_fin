@@ -60,16 +60,46 @@ def eastmoney():
         "Origin":"https://quote.eastmoney.com","Accept":"application/json,text/plain,*/*",
         "Accept-Language":"zh-CN,zh;q=0.9,en;q=0.8","Accept-Encoding":"identity",
         "Connection":"close"})
-    payload=json.loads(body.decode("utf-8"))
-    rows=(payload.get("data") or {}).get("klines") or []
+    try:
+        payload=json.loads(body.decode("utf-8"))
+    except Exception as exc:
+        sample=body[:500].decode("utf-8",errors="replace")
+        raise RuntimeError("Eastmoney response is not valid JSON: "
+            +json.dumps({"body_bytes":len(body),"body_sample":sample},ensure_ascii=False)) from exc
+    data=payload.get("data")
+    rows=(data or {}).get("klines") or []
     bars={}
+    malformed_rows=0
     for row in rows:
         f=row.split(",")
         if len(f)>=6:
-            bars[f[0]]={"date":f[0],"open":float(f[1]),"close":float(f[2]),
-                "high":float(f[3]),"low":float(f[4]),"volume_raw":float(f[5])}
+            try:
+                bars[f[0]]={"date":f[0],"open":float(f[1]),"close":float(f[2]),
+                    "high":float(f[3]),"low":float(f[4]),"volume_raw":float(f[5])}
+            except (TypeError,ValueError):
+                malformed_rows+=1
+        else:
+            malformed_rows+=1
     if len(bars)<250:
-        raise RuntimeError("Eastmoney returned unexpectedly short history")
+        diagnostic={
+            "http_status":meta.get("http_status"),
+            "response_bytes":meta.get("body_bytes"),
+            "top_level_keys":sorted(payload.keys()) if isinstance(payload,dict) else None,
+            "provider_rc":payload.get("rc") if isinstance(payload,dict) else None,
+            "provider_msg":payload.get("msg") if isinstance(payload,dict) else None,
+            "data_type":type(data).__name__ if data is not None else None,
+            "data_keys":sorted(data.keys()) if isinstance(data,dict) else None,
+            "klines_count":len(rows),
+            "valid_bar_count":len(bars),
+            "malformed_row_count":malformed_rows,
+            "first_raw_row":rows[0][:180] if rows else None,
+            "last_raw_row":rows[-1][:180] if rows else None,
+            "first_bar_date":min(bars) if bars else None,
+            "last_bar_date":max(bars) if bars else None,
+            "requested_range":{"beg":"20100101","end":"20271231","lmt":"10000"}
+        }
+        raise RuntimeError("Eastmoney returned unexpectedly short history: "
+            +json.dumps(diagnostic,ensure_ascii=False))
     return bars,meta
 
 def compare(a,b):
