@@ -2,7 +2,7 @@
 """Daily read-only live refresh for ChiNext historical statistics; never forecasts."""
 from __future__ import annotations
 import argparse,csv,hashlib,json,sys
-from datetime import datetime,timezone\nfrom zoneinfo import ZoneInfo
+from datetime import datetime,timezone,timedelta\nfrom zoneinfo import ZoneInfo
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"tools"))
@@ -49,13 +49,22 @@ def run(out_dir):
     gaps=calendar.audit_missing_sessions([r["date"] for r in merged],previous[-1]["date"],latest,cal)
     if gaps["missing_sessions"] or gaps["unexpected_weekday_rows"]:
         raise ValueError("exchange-calendar session audit failed: "+json.dumps(gaps,ensure_ascii=False))
-    weekly=gen.build_weekly(merged)
+    weekly_all=gen.build_weekly(merged)
+    latest_day=__import__("datetime").date.fromisoformat(latest)
+    monday=latest_day-timedelta(days=latest_day.weekday())
+    friday=monday+timedelta(days=4)
+    expected_week_sessions=calendar.sessions_between(monday-timedelta(days=1),friday,cal)
+    observed_dates={r["date"] for r in merged}
+    week_complete=bool(expected_week_sessions) and all(d in observed_dates for d in expected_week_sessions)
+    weekly=weekly_all if week_complete else weekly_all[:-1]
+    if not weekly: raise ValueError("no completed weekly bar available for historical statistics")
     features=gen.build_features(weekly)
     gen.validate_aligned((weekly,"period"),(features,"date"))
     phase_rows=hist.build_phase_rows(weekly)
     statistics=hist.summarize(phase_rows)
     latest_bar=weekly[-1];latest_feature=features[-1]
     closes=[float(x["close"]) for x in weekly]
+    current_week_bar=weekly_all[-1]
     peak=max(closes[-104:])
     current={
       "instrument":"创业板指数399006","latest_daily_date":latest,
@@ -86,12 +95,13 @@ def run(out_dir):
       "cross_source_recent_30_sessions":cross,"increment_audit":delta,
       "exchange_calendar_audit":gaps,
       "daily_rows":len(merged),"daily_range":[merged[0]["date"],merged[-1]["date"]],
-      "weekly_rows":len(weekly),"weekly_range":[weekly[0]["period"],weekly[-1]["period"]],
+      "weekly_rows":len(weekly_all),"weekly_range":[weekly_all[0]["period"],weekly_all[-1]["period"]],
+      "completed_week_rows":len(weekly),"latest_week_complete":week_complete,
       "historical_phase_rows":len(phase_rows),"historical_statistics_status":statistics["status"],
       "tracked_data_write_performed":False,"forecasting_performed":False
     })
     write_csv(out/"merged_daily.csv",merged)
-    write_csv(out/"weekly.csv",weekly)
+    write_csv(out/"weekly.csv",weekly_all)
     write_csv(out/"weekly_features.csv",features)
     write_csv(out/"historical_phase_statistics.csv",phase_rows)
     write_json(out/"current_market_snapshot.json",current)
