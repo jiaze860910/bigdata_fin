@@ -1,0 +1,7 @@
+phase_id,direction,weeks,event_count,control_count,event_return_26w_median_pct,event_positive_26w_pct,control_return_26w_median_pct,control_positive_26w_pct
+R0_BEAR,BEAR,99,10,2,2.34,50,-9.37,0
+R0_BULL,BULL,129,17,5,51.13,94,1.79,60
+R1_BEAR,BEAR,172,23,4,-7.39,17,-6.60,50
+R1_BULL,BULL,144,11,5,16.94,91,8.68,100
+R2_BEAR,BEAR,126,16,4,-9.55,0,-12.48,25
+R2_BULL,BULL,123,10,6,12.46,70,16.24,67
