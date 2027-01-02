@@ -87,7 +87,7 @@ def summarize(phase_rows):
       "limitations":[
         "Only three mapped bear phases and three mapped bull phases are available.",
         "Adjacent peak-to-peak cycles share turning-point boundaries and are not independent.",
-        "Empirical frequencies are descriptive small-sample proportions, not calibrated probabilities or guarantees.",
+        "Historical frequencies are sample descriptions only; they are not future probabilities or forecasts.",
         "The historical phase boundaries are retrospective anchors; they are not live signals.",
         "No single indicator set is assumed to explain every cycle."
       ],
@@ -124,7 +124,7 @@ def make_report(summary, phase_rows, output_path):
     lines=["# 创业板399006：完整牛熊周期历史描述统计 V0.2","",
       "## 口径","",
       "只统计已标定的三轮完整熊段与三轮完整牛段；不训练统一指标模型，不要求不同周期由同一组指标解释。",
-      "平均值、中位数、区间和经验频率均为小样本描述统计，不代表未来概率或预测。相邻周期共享顶部边界，样本并非独立。","",
+      "平均值、中位数、区间和历史频率均为小样本描述统计，不代表未来概率或预测。相邻周期共享顶部边界，样本并非独立。","",
       "## 历史阶段明细","",
       "| 周期 | 阶段 | 起止 | 周数 | 收盘涨跌幅 | 阶段极值幅度 | 阶段内最大回撤 |",
       "|---|---|---|---:|---:|---:|---:|"]
@@ -137,14 +137,14 @@ def make_report(summary, phase_rows, output_path):
           f"- 持续时间：平均 {s['duration_weeks']['mean']} 周，中位数 {s['duration_weeks']['median']} 周，范围 {s['duration_weeks']['min']}–{s['duration_weeks']['max']} 周",
           f"- 收盘涨跌幅：平均 {s['close_return_pct']['mean']}%，中位数 {s['close_return_pct']['median']}%",
           f"- 阶段极值幅度：平均 {s['phase_extreme_pct']['mean']}%，中位数 {s['phase_extreme_pct']['median']}%",
-          "", "### 历史持续时间经验频率","",
+          "", "### 历史持续时间频率（仅描述已完成样本）","",
           "| 持续至少 | 历史次数 | 经验频率 |","|---:|---:|---:|"]
         for t,v in summary["historical_duration_frequencies"][phase].items():
             lines.append(f"| {t}周 | {v['count']}/{v['n']} | {v['frequency_pct']}% |")
-        lines += ["","### 行情幅度经验频率","","| 阈值 | 历史次数 | 经验频率 |","|---:|---:|---:|"]
+        lines += ["","### 历史幅度频率（仅描述已完成样本）","","| 阈值 | 历史次数 | 经验频率 |","|---:|---:|---:|"]
         for t,v in summary["historical_extreme_frequencies"][phase].items():
             lines.append(f"| {t}% | {v['count']}/{v['n']} | {v['frequency_pct']}% |")
-    lines += ["","## 限制",""]+["- "+x for x in summary["limitations"]]
+    lines += ["","## 系统边界\n- 只做历史统计与行情更新，不预测未来走势或持续时间。\n- 历史频率只表示样本内发生次数/样本数。\n\n## 限制",""]+["- "+x for x in summary["limitations"]]
     Path(output_path).parent.mkdir(parents=True,exist_ok=True)
     Path(output_path).write_text("\n".join(lines)+"\n",encoding="utf-8")
 
@@ -160,6 +160,6 @@ def main():
     Path(a.out_json).write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     make_report(summary,rows,a.out_report)
     print(json.dumps({"status":summary["status"],"phase_sample_counts":summary["phase_sample_counts"],
-      "phase_statistics":summary["phase_statistics"],"empirical_duration_frequencies":summary["empirical_duration_frequencies"],
-      "probabilities_calibrated":False},ensure_ascii=False))
+      "phase_statistics":summary["phase_statistics"],"historical_duration_frequencies":summary["historical_duration_frequencies"],
+      "forecasting_performed":False},ensure_ascii=False))
 if __name__=="__main__":main()
