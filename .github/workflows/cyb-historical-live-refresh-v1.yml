@@ -1,0 +1,38 @@
+name: ChiNext Historical-Only Live Refresh V1
+
+on:
+  schedule:
+    - cron: "30 9 * * 1-5"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  live-historical-refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout validated research branch
+        uses: actions/checkout@v4
+        with:
+          ref: warning-system-v1
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Compile historical-only refresh
+        run: |
+          python -m py_compile tools/cyb_live_historical_refresh_v1.py tools/cyb_cycle_empirical_statistics_v0_1.py
+      - name: Run focused historical-only tests
+        run: |
+          python -m unittest tests/test_cyb_cycle_empirical_statistics_v0_1.py tests/test_cyb_live_historical_refresh_v1.py -v
+      - name: Fetch live market data and rebuild historical views
+        run: |
+          python tools/cyb_live_historical_refresh_v1.py --out-dir live-output
+      - name: Upload refresh output and audit
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chinnext-historical-live-refresh-${{ github.run_id }}
+          path: live-output/**
+          if-no-files-found: warn
+          retention-days: 30
