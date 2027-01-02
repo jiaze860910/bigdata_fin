@@ -85,7 +85,7 @@ def run(weekly,labels):
         occupied={ix[e["first_available_week"]] for e in inside}
         for e in inside:
             k=ix[e["first_available_week"]]
-            m=path_metrics(bars,k,b)
+            m=path_metrics(bars,k,len(bars)-1)
             event_rows.append({"cycle_id":ph["cycle_id"],"phase_id":ph["phase_id"],
               "phase_direction":ph["direction"],"phase_start":ph["start"],"phase_end":ph["end"],
               "event_type":e["event_type"],"candidate_week":e.get("candidate_week",""),
@@ -99,7 +99,7 @@ def run(weekly,labels):
             if any(abs(k-x)<=4 for x in occupied):continue
             candidates.append(k)
         for k in candidates:
-            m=path_metrics(bars,k,b)
+            m=path_metrics(bars,k,len(bars)-1)
             control_rows.append({"cycle_id":ph["cycle_id"],"phase_id":ph["phase_id"],
               "phase_direction":ph["direction"],"control_week":bars[k]["date"],
               "weeks_to_phase_end":b-k,"path_class_26w":classify(ph["direction"],m),**m})
@@ -129,7 +129,7 @@ def main():
       "weekly_rows":len(weekly),"deduplicated_labels":len(dedupe_events(payload["events"])),
       "event_rows_in_phases":len(ev),"control_rows":len(ctrl),"phase_rows":len(ph),
       "cycles_are_independent":False,"phase_membership_is_retrospective":True,
-      "events_use_first_available_week_not_candidate_week":True,
+      "events_use_first_available_week_not_candidate_week":True,\n      "forward_outcomes_continue_across_phase_boundary":True,
       "controls":"deterministic 13-week-spaced within-phase starts, excluding +/-4 weeks around event-known dates",
       "horizons_weeks":list(HORIZONS),"probabilities_calibrated":False,
       "event_type_counts":{},"phase_summary":ph}
