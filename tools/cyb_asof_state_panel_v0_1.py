@@ -79,7 +79,7 @@ def build_panel(weekly,features,parent,causal_events,retrospective_labels):
         types=sorted({e["event_type"] for e in evs})
         panel.append({
           "week_date":d,"week_end":b.get("end",""),"weekly_close":f"{close:.6f}",
-          "asof_data_cutoff":d,"parent_candidate_environment":pr.get("candidate_environment",""),
+          "asof_data_cutoff":b.get("end",d),"asof_timestamp_basis":"WEEK_END_CLOSE","parent_candidate_environment":pr.get("candidate_environment",""),
           "parent_candidate_streak_weeks":pr.get("candidate_streak_weeks",""),
           "confirmed_parent_regime":regime,"parent_episode_id":pr.get("parent_episode_id",""),
           "parent_episode_start":pr.get("parent_episode_start",""),
