@@ -1,6 +1,10 @@
 name: ChiNext Historical-Only Live Refresh V1
 
 on:
+  push:
+    branches: [master]
+    paths:
+      - ".github/workflows/cyb-historical-live-refresh-v1.yml"
   schedule:
     - cron: "30 9 * * 1-5"
   workflow_dispatch:
