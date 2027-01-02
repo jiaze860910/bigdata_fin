@@ -14,9 +14,9 @@ def pivots(rows, lows, highs):
  return out
 class PatternLabelTests(unittest.TestCase):
  def test_double_bottom_and_confirmation_are_separate(self):
-  lows=[10,11,12,13,14,15,14,13,12,11,10.1,11,12,13,14,16,18,20,21,22]
-  highs=[x+3 for x in lows];closes=[x+1 for x in lows];r=weekly(lows,highs,closes)
-  ev=pivots(r,[(5,15),(10,10.1)],[(8,15)])
+  lows=[15,14,13,12,11,10,12,14,16,13,10.1,12,14,16,18,20,22,24,25,26]
+  highs=[x+4 for x in lows];closes=[x+2 for x in lows];r=weekly(lows,highs,closes)
+  ev=pivots(r,[(5,10),(10,10.1)],[(8,20)])
   out=detect_repeated_pivots(r,ev,.03,4,52)
   self.assertTrue(out);self.assertEqual(out[0]["event_type"],"DOUBLE_BOTTOM_FORMED")
   self.assertGreaterEqual(out[0]["first_available_week"],out[0]["candidate_week"])
