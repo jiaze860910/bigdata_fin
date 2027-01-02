@@ -79,11 +79,11 @@ def _stats(values):
             "median":round(statistics.median(vals),4),
             "min":round(min(vals),4),"max":round(max(vals),4)}
 
-def summarize(phase_rows, current_phase=None, elapsed_weeks=None):
-    result={"status":"EXPLORATORY_HISTORICAL_CYCLE_FREQUENCIES",
+def summarize(phase_rows):
+    result={"status":"HISTORICAL_DESCRIPTIVE_STATISTICS_ONLY",
       "method":"Descriptive statistics of completed full bull/bear phases; no universal indicator fitting.",
-      "phase_sample_counts":{},"phase_statistics":{},"empirical_duration_frequencies":{},
-      "conditional_duration_frequencies":{},"empirical_extreme_frequencies":{},
+      "phase_sample_counts":{},"phase_statistics":{},"historical_duration_frequencies":{},
+      "historical_extreme_frequencies":{},
       "limitations":[
         "Only three mapped bear phases and three mapped bull phases are available.",
         "Adjacent peak-to-peak cycles share turning-point boundaries and are not independent.",
@@ -91,7 +91,7 @@ def summarize(phase_rows, current_phase=None, elapsed_weeks=None):
         "The historical phase boundaries are retrospective anchors; they are not live signals.",
         "No single indicator set is assumed to explain every cycle."
       ],
-      "probabilities_calibrated":False,"universal_indicator_model_fitted":False}
+      "historical_frequencies_are_future_probabilities":False,"forecasting_performed":False,"universal_indicator_model_fitted":False}
     for phase in ("BEAR","BULL"):
         rows=[r for r in phase_rows if r["phase"]==phase]
         durations=[int(r["duration_weeks"]) for r in rows]
@@ -101,41 +101,30 @@ def summarize(phase_rows, current_phase=None, elapsed_weeks=None):
         if not rows:
             result["phase_statistics"][phase]={"duration_weeks":None,"close_return_pct":None,
               "phase_extreme_pct":None,"average_duration_months":None}
-            result["empirical_duration_frequencies"][phase]={}
-            result["empirical_extreme_frequencies"][phase]={}
+            result["historical_duration_frequencies"][phase]={}
+            result["historical_extreme_frequencies"][phase]={}
             continue
         result["phase_statistics"][phase]={
           "duration_weeks":_stats(durations),"close_return_pct":_stats(returns),
           "phase_extreme_pct":_stats(extremes),
           "average_duration_months":round(statistics.mean(durations)*7/30.4375,2)}
-        result["empirical_duration_frequencies"][phase]={
+        result["historical_duration_frequencies"][phase]={
           str(t):{"count":sum(d>=t for d in durations),"n":len(durations),
                   "frequency_pct":round(sum(d>=t for d in durations)/len(durations)*100,1)}
           for t in DURATION_THRESHOLDS}
         # For bear phases, extreme is a negative drawdown; for bull phases, positive rise.
-        result["empirical_extreme_frequencies"][phase]={
+        result["historical_extreme_frequencies"][phase]={
           str(t):{"count":sum((abs(x)>=t if phase=="BEAR" else x>=t) for x in extremes),
                   "n":len(extremes),
                   "frequency_pct":round(sum((abs(x)>=t if phase=="BEAR" else x>=t) for x in extremes)/len(extremes)*100,1)}
           for t in RETURN_THRESHOLDS}
-        if current_phase==phase and elapsed_weeks is not None:
-            surviving=[d for d in durations if d>=elapsed_weeks]
-            result["conditional_duration_frequencies"][phase]={
-              "elapsed_weeks":elapsed_weeks,"historical_phases_reaching_elapsed":len(surviving),
-              "n_total":len(durations),
-              "additional_weeks":{
-                str(h):{"count":sum(d>=elapsed_weeks+h for d in surviving),
-                        "n":len(surviving),
-                        "frequency_pct":round(sum(d>=elapsed_weeks+h for d in surviving)/len(surviving)*100,1) if surviving else None}
-                for h in (4,13,26,52)},
-              "interpretation":"Among historical phases that had already lasted this long, fraction lasting at least another horizon; tiny descriptive sample only."}
     return result
 
 def make_report(summary, phase_rows, output_path):
-    lines=["# 创业板399006：完整牛熊周期统计与经验频率 V0.1","",
+    lines=["# 创业板399006：完整牛熊周期历史描述统计 V0.2","",
       "## 口径","",
       "只统计已标定的三轮完整熊段与三轮完整牛段；不训练统一指标模型，不要求不同周期由同一组指标解释。",
-      "平均值、中位数、区间和经验频率均为小样本描述统计，不等于可靠的未来预测概率。相邻周期共享顶部边界，样本并非独立。","",
+      "平均值、中位数、区间和经验频率均为小样本描述统计，不代表未来概率或预测。相邻周期共享顶部边界，样本并非独立。","",
       "## 历史阶段明细","",
       "| 周期 | 阶段 | 起止 | 周数 | 收盘涨跌幅 | 阶段极值幅度 | 阶段内最大回撤 |",
       "|---|---|---|---:|---:|---:|---:|"]
@@ -150,10 +139,10 @@ def make_report(summary, phase_rows, output_path):
           f"- 阶段极值幅度：平均 {s['phase_extreme_pct']['mean']}%，中位数 {s['phase_extreme_pct']['median']}%",
           "", "### 历史持续时间经验频率","",
           "| 持续至少 | 历史次数 | 经验频率 |","|---:|---:|---:|"]
-        for t,v in summary["empirical_duration_frequencies"][phase].items():
+        for t,v in summary["historical_duration_frequencies"][phase].items():
             lines.append(f"| {t}周 | {v['count']}/{v['n']} | {v['frequency_pct']}% |")
         lines += ["","### 行情幅度经验频率","","| 阈值 | 历史次数 | 经验频率 |","|---:|---:|---:|"]
-        for t,v in summary["empirical_extreme_frequencies"][phase].items():
+        for t,v in summary["historical_extreme_frequencies"][phase].items():
             lines.append(f"| {t}% | {v['count']}/{v['n']} | {v['frequency_pct']}% |")
     lines += ["","## 限制",""]+["- "+x for x in summary["limitations"]]
     Path(output_path).parent.mkdir(parents=True,exist_ok=True)
@@ -163,10 +152,9 @@ def main():
     p=argparse.ArgumentParser()
     p.add_argument("--weekly",required=True);p.add_argument("--out-csv",required=True)
     p.add_argument("--out-json",required=True);p.add_argument("--out-report",required=True)
-    p.add_argument("--current-phase",choices=("BEAR","BULL"));p.add_argument("--elapsed-weeks",type=int)
     a=p.parse_args()
     rows=build_phase_rows(read_csv(a.weekly))
-    summary=summarize(rows,a.current_phase,a.elapsed_weeks)
+    summary=summarize(rows)
     write_csv(a.out_csv,rows)
     Path(a.out_json).parent.mkdir(parents=True,exist_ok=True)
     Path(a.out_json).write_text(json.dumps(summary,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
