@@ -53,7 +53,7 @@ def detect_repeated_pivots(weekly,events,tolerance=0.03,min_gap=4,max_gap=52):
             first=candidates[0][2]
             # Count same-side pivots in the same price band and time window.
             band=[e for e in ps if i2-max_gap<=ix[e["candidate_week"]]<=i2 and
-                  abs(float(e["level"])-float(second["level"]))/min(float(e["level"]),float(second["level"]))<=max(tolerance,0.05)]
+                  abs(float(e["level"])-float(second["level"]))/min(float(e["level"]),float(second["level"]))<=tolerance]
             band=sorted({e["candidate_week"]:e for e in band}.values(),key=lambda e:e["candidate_week"])
             selected=band[-3:] if len(band)>=3 else [first,second]
             formation=selected[0]["candidate_week"]
