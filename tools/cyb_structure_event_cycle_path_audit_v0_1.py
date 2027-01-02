@@ -129,7 +129,8 @@ def main():
       "weekly_rows":len(weekly),"deduplicated_labels":len(dedupe_events(payload["events"])),
       "event_rows_in_phases":len(ev),"control_rows":len(ctrl),"phase_rows":len(ph),
       "cycles_are_independent":False,"phase_membership_is_retrospective":True,
-      "events_use_first_available_week_not_candidate_week":True,\n      "forward_outcomes_continue_across_phase_boundary":True,
+      "events_use_first_available_week_not_candidate_week":True,
+      "forward_outcomes_continue_across_phase_boundary":True,
       "controls":"deterministic 13-week-spaced within-phase starts, excluding +/-4 weeks around event-known dates",
       "horizons_weeks":list(HORIZONS),"probabilities_calibrated":False,
       "event_type_counts":{},"phase_summary":ph}
