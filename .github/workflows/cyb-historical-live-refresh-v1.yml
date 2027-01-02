@@ -1,5 +1,5 @@
 name: ChiNext Historical-Only Live Refresh V1
-# Validation rerun after fixing the live refresh import on warning-system-v1.
+# Validation rerun after switching Eastmoney historical endpoint to the standard quote host.
 
 on:
   push:
