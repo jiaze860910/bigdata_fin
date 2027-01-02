@@ -2,7 +2,7 @@
 """Daily read-only live refresh for ChiNext historical statistics; never forecasts."""
 from __future__ import annotations
 import argparse,csv,hashlib,json,sys
-from datetime import datetime,timezone,timedelta\nfrom zoneinfo import ZoneInfo
+from datetime import datetime,timezone,timedelta,date\nfrom zoneinfo import ZoneInfo
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"tools"))
@@ -43,12 +43,28 @@ def run(out_dir):
     if not cross["recent_close_match"]:
         raise ValueError("dual-provider recent 30-session close comparison failed")
     provider_rows=inc.normalize_provider_bars(tencent)
+    window_audit=inc.validate_provider_window(previous,provider_rows)
     merged=inc.merge_provider_with_baseline(previous,provider_rows)
-    delta=inc.validate_complete_increment(previous,merged,latest)
+    # Verify every overlapping OHLC value before accepting a refreshed snapshot.
+    old_by_date={r["date"]:r for r in previous}
+    new_by_date={r["date"]:r for r in merged}
+    revised=[]
+    for d in sorted(set(old_by_date)&set(new_by_date)):
+        for key in ("open","high","low","close"):
+            if abs(float(old_by_date[d][key])-float(new_by_date[d][key]))>0.011:
+                revised.append({"date":d,"field":key,"baseline":old_by_date[d][key],"provider":new_by_date[d][key]})
+                break
+    if revised:
+        raise ValueError("historical OHLC revisions exceed 0.01-point tolerance: "+json.dumps(revised[:20],ensure_ascii=False))
     cal=calendar.load_calendar()
     gaps=calendar.audit_missing_sessions([r["date"] for r in merged],previous[-1]["date"],latest,cal)
     if gaps["missing_sessions"] or gaps["unexpected_weekday_rows"]:
         raise ValueError("exchange-calendar session audit failed: "+json.dumps(gaps,ensure_ascii=False))
+    appended=sorted(set(new_by_date)-set(old_by_date))
+    delta={"status":"UPDATED" if appended else "NO_NEW_SESSION_IDEMPOTENT_REFRESH",
+           "appended_dates":appended,"baseline_latest_date":previous[-1]["date"],
+           "latest_provider_date":latest,"historical_ohlc_revision_count":0,
+           "provider_window_audit":window_audit}
     weekly_all=gen.build_weekly(merged)
     latest_day=__import__("datetime").date.fromisoformat(latest)
     monday=latest_day-timedelta(days=latest_day.weekday())
