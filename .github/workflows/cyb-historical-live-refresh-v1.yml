@@ -1,5 +1,5 @@
 name: ChiNext Historical-Only Live Refresh V1
-# Validation rerun after switching Eastmoney historical endpoint to the standard quote host.
+# Validation rerun after requesting the complete Eastmoney historical kline window.
 
 on:
   push:
