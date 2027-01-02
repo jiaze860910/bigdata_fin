@@ -119,9 +119,24 @@ def detect_break_outcome_labels(payload):
     return out
 
 def summarize(rows):
-    counts=Counter(x["event_type"] for x in rows)
-    return [{"event_type":k,"event_count":v,"retrospective_only":True,
-             "probability_calibrated":False} for k,v in sorted(counts.items())]
+    grouped={}
+    for row in rows:
+        typ=row["event_type"]
+        grouped.setdefault(typ,[]).append(row)
+    out=[]
+    for typ,items in sorted(grouped.items()):
+        keys=set()
+        for row in items:
+            if typ in ("FAILED_BREAKOUT","FAILED_BREAKDOWN","RETEST_HELD"):
+                key=(row.get("source_event_type"),row.get("candidate_week"),row.get("price_level"))
+            elif typ=="FAILED_REBOUND":
+                key=(row.get("breakdown_week"),row.get("rebound_pivot_week"),row.get("failure_week"))
+            else:
+                key=(row.get("formation_start_week"),row.get("candidate_week"),row.get("pivot_weeks"))
+            keys.add(key)
+        out.append({"event_type":typ,"label_rows_parameter_grid":len(items),
+          "unique_event_keys":len(keys),"retrospective_only":True,"probability_calibrated":False})
+    return out
 
 def run(weekly,events,outcomes=None):
     rows=[]
