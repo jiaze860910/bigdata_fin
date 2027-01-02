@@ -1,5 +1,5 @@
 name: ChiNext Historical-Only Live Refresh V1
-# Validation rerun after requesting the complete Eastmoney historical kline window.
+# Validation rerun with structured Eastmoney response diagnostics; historical-only and fail-closed.
 
 on:
   push:
