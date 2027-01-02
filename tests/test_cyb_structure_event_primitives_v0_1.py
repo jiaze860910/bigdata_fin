@@ -13,8 +13,8 @@ class StructuralPrimitiveTests(unittest.TestCase):
         ev=build_events(bars(highs,lows,closes))
         low=[x for x in ev if x["event_type"]=="SWING_LOW_CONFIRMED"]
         self.assertTrue(low)
-        self.assertEqual(low[0]["candidate_week"],"2021-01-01")
-        self.assertEqual(low[0]["first_available_week"],"2021-03-01")
+        self.assertEqual(low[0]["candidate_week"],"2020-03-30")
+        self.assertEqual(low[0]["first_available_week"],"2020-04-13")
         self.assertEqual(low[0]["confirmation_delay_weeks"],2)
 
     def test_no_future_leakage_in_confirmation_timestamp(self):
