@@ -72,7 +72,8 @@ def fit_score(events,anchors):
 def run(rows):
  all_events={(l,c):pivots(rows,l,c) for l,c in GRID};output=[]
  for cycle in CYCLES:
-  held=[a for a in ANCHORS if a["date"] in (cycle["start"],cycle["end"])]
+  # All turning points inside the held-out full cycle are excluded from training.
+  held=[a for a in ANCHORS if cycle["start"]<=a["date"]<=cycle["end"]]
   train=[a for a in ANCHORS if a not in held]
   ranked=[]
   for params,events in all_events.items():
