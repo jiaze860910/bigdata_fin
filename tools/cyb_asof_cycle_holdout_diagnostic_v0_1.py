@@ -55,7 +55,10 @@ def evaluate(panel,window_before=26,top_after=13,bottom_after=26):
                     for e in parse_events(r):
                         if e.get("event_type")!="SWING_LOW_CONFIRMED":continue
                         cand=e.get("candidate_week","")
-                        if cand and abs(week_distance(cand,anchor))<=window_before:
+                        known_week=r.get("week_date","")
+                        if (cand and known_week and
+                            -window_before<=week_distance(cand,anchor)<=0 and
+                            -window_before<=week_distance(known_week,anchor)<=bottom_after):
                             event_candidates.append((abs(week_distance(cand,anchor)),r,e))
                 nearest=sorted(event_candidates,key=lambda x:(x[0],x[1]["week_date"]))[0] if event_candidates else None
                 bull=first_true([r for r in eligible if week_distance(r["week_date"],anchor)>=0],
