@@ -84,7 +84,7 @@ def detect_repeated_pivots(weekly,events,tolerance=0.03,min_gap=4,max_gap=52):
 
 def detect_failed_rebounds(weekly,events,max_weeks=12):
     ix=_validate(weekly);bars=[(float(r["high"]),float(r["low"]),float(r["close"])) for r in weekly];out=[]
-    lows=_pivots(events,"LOW");highs=_pivots(events,"HIGH")
+    highs=_pivots(events,"HIGH")
     for br in [e for e in events if e["event_type"]=="BREAKDOWN_DOWN"]:
         bi=ix[br["candidate_week"]];level=float(br["level"])
         candidates=[h for h in highs if bi<ix[h["candidate_week"]]<=min(len(bars)-1,bi+max_weeks)
@@ -92,46 +92,31 @@ def detect_failed_rebounds(weekly,events,max_weeks=12):
         if not candidates:continue
         rebound=min(candidates,key=lambda h:ix[h["candidate_week"]])
         ri=ix[rebound["candidate_week"]]
-        later=[l for l in lows if ix[l["candidate_week"]]>ri and ix[l["candidate_week"]]<=min(len(bars)-1,ri+max_weeks)]
-        failed=None
-        for low in later:
-            li=ix[low["candidate_week"]]
-            if bars[li][2]<float(low["level"]):
-                failed=low;break
-        if failed:
+        known_i=ix[rebound["first_available_week"]]
+        prior_floor=min(x[1] for x in bars[bi:ri+1])
+        failed_week=""
+        for k in range(known_i+1,min(len(bars),known_i+max_weeks+1)):
+            if bars[k][2]<prior_floor:
+                failed_week=weekly[k]["period"];break
+        if failed_week:
             out.append({"event_type":"FAILED_REBOUND","candidate_week":rebound["candidate_week"],
-              "first_available_week":failed["first_available_week"],"breakdown_week":br["candidate_week"],
-              "rebound_pivot_week":rebound["candidate_week"],"failure_week":failed["candidate_week"],
-              "reference_level":br["level"],"rebound_high":rebound["level"],
-              "failure_low":failed["level"],"max_rebound_to_failure_weeks":max_weeks,
+              "first_available_week":failed_week,"breakdown_week":br["candidate_week"],
+              "rebound_pivot_week":rebound["candidate_week"],"failure_week":failed_week,
+              "reference_level":f"{prior_floor:.6f}","rebound_high":rebound["level"],
+              "failure_close":f"{bars[ix[failed_week]][2]:.6f}","max_rebound_to_failure_weeks":max_weeks,
               "retrospective_only":1})
     return out
 
-def summarize(rows):
-    c=Counter(x["event_type"] for x in rows)
-    return [{"event_type":k,"event_count":v,"retrospective_only":True,"probability_calibrated":False} for k,v in sorted(c.items())]
+def detect_break_outcome_labels(outcome_payload):
+    out=[]
+    for row in outcome_payload.get("event_outcomes",[]):
+        if row["outcome"] not in ("FAILED_BREAKOUT","FAILED_BREAKDOWN","RETEST_HELD"):continue
+        out.append({"event_type":row["outcome"],"candidate_week":row["candidate_week"],
+          "first_available_week":row["outcome_week"],"formation_start_week":row["candidate_week"],
+          "confirmation_week":row["outcome_week"],"pivot_count":0,"pivot_weeks":"",
+          "price_level":row["level"],"relative_tolerance_pct":row["buffer_pct"],
+          "intervening_neckline":"","post_formation_breakout_confirmed":0,
+          "confirmation_horizon_weeks":row["horizon_weeks"],"retrospective_only":1,
+          "source_event_type":row["event_type"]})
+    return out
 
-def run(weekly,events):
-    rows=[]
-    for tol in BOTTOM_TOLERANCE:
-        rows.extend(detect_repeated_pivots(weekly,events,tolerance=tol))
-    rows.extend(detect_failed_rebounds(weekly,events))
-    rows.sort(key=lambda x:(x["first_available_week"],x["event_type"],x["candidate_week"]))
-    return rows
-
-def main():
-    p=argparse.ArgumentParser();p.add_argument("--weekly",required=True);p.add_argument("--events",required=True);p.add_argument("--out-json",required=True);p.add_argument("--out-csv",required=True);a=p.parse_args()
-    weekly=read_csv(a.weekly);events=read_csv(a.events);rows=run(weekly,events);summary=summarize(rows)
-    payload={"status":"RETROSPECTIVE_STRUCTURE_LABELS_EXPLORATORY","weekly_rows":len(weekly),
-      "input_pivot_and_break_events":len(events),"output_labels":len(rows),
-      "definitions":{"pivot_gap_weeks":[4,52],"price_tolerance_grid_pct":[3,5],
-       "minimum_intervening_excursion_pct":8,"confirmation_horizon_weeks":26,
-       "failed_rebound_window_weeks":12},
-      "labels_are_retrospective_only":True,"real_time_signals":False,"probabilities_calibrated":False,
-      "summary":summary,"events":rows}
-    Path(a.out_json).write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-    fields=list(rows[0]) if rows else ["event_type","candidate_week","first_available_week","retrospective_only"]
-    with Path(a.out_csv).open("w",encoding="utf-8",newline="") as f:
-        w=csv.DictWriter(f,fieldnames=fields);w.writeheader();w.writerows(rows)
-    print(json.dumps({"status":payload["status"],"weekly_rows":len(weekly),"output_labels":len(rows),"summary":summary,"probabilities_calibrated":False},ensure_ascii=False))
-if __name__=="__main__":main()
