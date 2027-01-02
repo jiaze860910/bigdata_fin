@@ -1,0 +1,9 @@
+event_type,label_rows_parameter_grid,unique_event_keys,unique_post_formation_confirmed,probability_calibrated,interpretation
+DOUBLE_BOTTOM_FORMED,18,14,5,false,Retrospective formation; 5 unique structures broke neckline within 26 weeks
+MULTI_BOTTOM_FORMED,7,5,0,false,Retrospective formation; none broke neckline within 26 weeks
+DOUBLE_TOP_FORMED,14,7,3,false,Retrospective formation; 3 unique structures broke neckline within 26 weeks
+MULTI_TOP_FORMED,15,8,3,false,Retrospective formation; 3 unique structures broke neckline within 26 weeks
+FAILED_BREAKOUT,49,9,,false,Unique original upward-break events that failed under at least one horizon/buffer combination
+FAILED_BREAKDOWN,103,18,,false,Unique original downward-break events that were reclaimed under at least one horizon/buffer combination
+RETEST_HELD,110,26,,false,Unique original break events with a held retest under at least one horizon/buffer combination
+FAILED_REBOUND,0,0,,false,No event matched the strict retrospective rule in this sample
