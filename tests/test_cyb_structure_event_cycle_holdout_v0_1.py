@@ -22,7 +22,7 @@ class CycleHoldoutTests(unittest.TestCase):
         self.assertEqual(m["matched"],0)
         self.assertNotIn("unmatched_pivots_not_labelled_false",m)
         self.assertIsNone(m["median_confirmation_delay_weeks"])
-    def test_four_non_overlapping_holdout_cycles(self):
+    def test_three_adjacent_holdout_cycles_with_shared_boundary_peaks(self):
         # Replicate realistic length while preserving OHLC structure.
         rows=[]
         import math,datetime
@@ -33,8 +33,8 @@ class CycleHoldoutTests(unittest.TestCase):
             rows.append({"period":(start+datetime.timedelta(days=7*i)).isoformat(),
               "open":str(close),"high":str(close+25),"low":str(close-25),"close":str(close)})
         result=run(rows)
-        self.assertEqual(len(result),2)
+        self.assertEqual(len(result),3)
         self.assertTrue(all("tied_best_parameter_sets" in x for x in result))
-        self.assertTrue(all("heldout_coverage_min" in x and "heldout_coverage_max" in x for x in result))
+        self.assertTrue(all("heldout_coverage_min" in x and "heldout_coverage_max" in x for x in result))\n        self.assertEqual([x["cycle_id"] for x in result],["R0","R1","R2"])
 
 if __name__=="__main__":unittest.main()
