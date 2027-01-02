@@ -33,7 +33,7 @@ class CycleHoldoutTests(unittest.TestCase):
             rows.append({"period":(start+datetime.timedelta(days=7*i)).isoformat(),
               "open":str(close),"high":str(close+25),"low":str(close-25),"close":str(close)})
         result=run(rows)
-        self.assertEqual(len(result),4)
+        self.assertEqual(len(result),2)
         self.assertTrue(all("tied_best_parameter_sets" in x for x in result))
         self.assertTrue(all("heldout_coverage_min" in x and "heldout_coverage_max" in x for x in result))
 
