@@ -55,7 +55,7 @@ def eastmoney():
     params={"secid":"0.399006","fields1":"f1,f2,f3,f4,f5,f6",
         "fields2":"f51,f52,f53,f54,f55,f56,f57","klt":"101","fqt":"0",
         "beg":"20100101","end":"20271231"}
-    url="https://push2his.eastmoney.com/api/qt/stock/kline/get?"+urllib.parse.urlencode(params)
+    url="https://push2.eastmoney.com/api/qt/stock/kline/get?"+urllib.parse.urlencode(params)
     body,meta=request(url,{"User-Agent":UA,"Referer":"https://quote.eastmoney.com/",
         "Origin":"https://quote.eastmoney.com","Accept":"application/json,text/plain,*/*",
         "Accept-Language":"zh-CN,zh;q=0.9,en;q=0.8","Accept-Encoding":"identity",
