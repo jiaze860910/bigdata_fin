@@ -20,7 +20,8 @@ class CycleHoldoutTests(unittest.TestCase):
     def test_fit_score_does_not_call_unmatched_false(self):
         _,m=fit_score([],ANCHORS)
         self.assertEqual(m["matched"],0)
-        self.assertNotIn("unmatched_pivots_not_labelled_false",m)\n        self.assertIsNone(m["median_confirmation_delay_weeks"])
+        self.assertNotIn("unmatched_pivots_not_labelled_false",m)
+        self.assertIsNone(m["median_confirmation_delay_weeks"])
     def test_four_non_overlapping_holdout_cycles(self):
         # Replicate realistic length while preserving OHLC structure.
         rows=[]
