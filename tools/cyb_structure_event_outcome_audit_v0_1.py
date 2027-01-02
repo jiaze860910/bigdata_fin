@@ -25,14 +25,17 @@ def audit_break_outcomes(weekly,events,horizons=HORIZONS,buffers=BUFFERS):
         for horizon in horizons:
             end=min(len(bars)-1,start+horizon);observed=end-start;censored=observed<horizon
             for buffer in buffers:
-                outcome="NO_TRIGGER_WITHIN_HORIZON";when=""
+                outcome="NO_TRIGGER_WITHIN_HORIZON";when="";retest_week=""
                 for j in range(start+1,end+1):
                     hi,lo,cl=bars[j]
                     failed=(cl<level*(1-buffer)) if up else (cl>level*(1+buffer))
                     retest=((lo<=level*(1+buffer) and cl>=level) if up else (hi>=level*(1-buffer) and cl<=level))
                     if failed:
                         outcome="FAILED_BREAKOUT" if up else "FAILED_BREAKDOWN";when=dates[j];break
-                    if retest:outcome="RETEST_HELD";when=dates[j];break
+                    if retest and not retest_week:
+                        retest_week=dates[j]
+                if outcome=="NO_TRIGGER_WITHIN_HORIZON" and retest_week:
+                    outcome="RETEST_HELD";when=retest_week
                 if censored and outcome=="NO_TRIGGER_WITHIN_HORIZON":outcome="RIGHT_CENSORED"
                 out.append({"event_type":typ,"candidate_week":ev["candidate_week"],
                  "first_available_week":ev["first_available_week"],"reference_week":ev.get("reference_week",""),
