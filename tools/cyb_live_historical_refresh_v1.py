@@ -2,7 +2,7 @@
 """Daily read-only live refresh for ChiNext historical statistics; never forecasts."""
 from __future__ import annotations
 import argparse,csv,hashlib,json,sys
-from datetime import datetime,timezone
+from datetime import datetime,timezone\nfrom zoneinfo import ZoneInfo
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"tools"))
