@@ -1,6 +1,6 @@
 import unittest
 from datetime import date,timedelta
-from tools.cyb_structure_event_pattern_labels_v0_1 import detect_repeated_pivots,detect_failed_rebounds
+from tools.cyb_structure_event_pattern_labels_v0_1 import detect_repeated_pivots,detect_failed_rebounds,detect_break_outcome_labels
 def weekly(lows,highs=None,closes=None):
  out=[];d=date(2020,1,6)
  for i,l in enumerate(lows):
@@ -20,7 +20,7 @@ class PatternLabelTests(unittest.TestCase):
   out=detect_repeated_pivots(r,ev,.03,4,52)
   self.assertTrue(out);self.assertEqual(out[0]["event_type"],"DOUBLE_BOTTOM_FORMED")
   self.assertGreaterEqual(out[0]["first_available_week"],out[0]["candidate_week"])
- def test_reject_duplicate_dates(self):
+ def test_break_outcomes_become_retrospective_labels(self):\n  payload={"event_outcomes":[{"outcome":"FAILED_BREAKOUT","candidate_week":"2020-01-06","outcome_week":"2020-01-20","first_available_week":"2020-01-06","level":"10","buffer_pct":"1.00","horizon_weeks":2,"event_type":"BREAKOUT_UP"}]}\n  out=detect_break_outcome_labels(payload)\n  self.assertEqual(out[0]["event_type"],"FAILED_BREAKOUT")\n  self.assertEqual(out[0]["first_available_week"],"2020-01-20")\n def test_reject_duplicate_dates(self):
   r=weekly([10]*20);r[-1]["period"]=r[-2]["period"]
   with self.assertRaises(ValueError):detect_repeated_pivots(r,[],.03,4,52)
  def test_invalid_ohlc_rejected(self):
