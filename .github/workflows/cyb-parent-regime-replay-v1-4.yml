@@ -19,6 +19,8 @@ on:
       - "tools/cyb_structure_event_cycle_path_audit_v0_1.py"
       - "tools/cyb_asof_state_panel_v0_1.py"
       - "tools/cyb_asof_cycle_holdout_diagnostic_v0_1.py"
+      - "tools/cyb_cycle_empirical_statistics_v0_1.py"
+      - "tests/test_cyb_cycle_empirical_statistics_v0_1.py"
       - "tests/test_cyb_asof_cycle_holdout_diagnostic_v0_1.py"
       - "tests/test_cyb_asof_state_panel_v0_1.py"
       - "tests/test_cyb_structure_event_cycle_path_audit_v0_1.py"
@@ -39,9 +41,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Compile replay tools
-        run: python -m py_compile tools/cyb_parent_regime_replay_v1_4.py tools/cyb_parent_regime_replay_refresh.py tools/cyb_structure_event_primitives_v0_1.py tools/cyb_structure_event_cycle_holdout_v0_1.py tools/cyb_structure_event_outcome_audit_v0_1.py tools/cyb_structure_event_pattern_labels_v0_1.py tools/cyb_structure_event_cycle_path_audit_v0_1.py tools/cyb_asof_state_panel_v0_1.py tools/cyb_asof_cycle_holdout_diagnostic_v0_1.py
+        run: python -m py_compile tools/cyb_parent_regime_replay_v1_4.py tools/cyb_parent_regime_replay_refresh.py tools/cyb_structure_event_primitives_v0_1.py tools/cyb_structure_event_cycle_holdout_v0_1.py tools/cyb_structure_event_outcome_audit_v0_1.py tools/cyb_structure_event_pattern_labels_v0_1.py tools/cyb_structure_event_cycle_path_audit_v0_1.py tools/cyb_asof_state_panel_v0_1.py tools/cyb_asof_cycle_holdout_diagnostic_v0_1.py tools/cyb_cycle_empirical_statistics_v0_1.py
       - name: Run replay and refresh unit tests
-        run: python -m unittest tests/test_cyb_parent_regime_replay_v1_4.py tests/test_cyb_parent_regime_replay_refresh.py tests/test_cyb_structure_event_primitives_v0_1.py tests/test_cyb_structure_event_cycle_holdout_v0_1.py tests/test_cyb_structure_event_outcome_audit_v0_1.py tests/test_cyb_structure_event_pattern_labels_v0_1.py tests/test_cyb_structure_event_cycle_path_audit_v0_1.py tests/test_cyb_asof_state_panel_v0_1.py tests/test_cyb_asof_cycle_holdout_diagnostic_v0_1.py -v
+        run: python -m unittest tests/test_cyb_parent_regime_replay_v1_4.py tests/test_cyb_parent_regime_replay_refresh.py tests/test_cyb_structure_event_primitives_v0_1.py tests/test_cyb_structure_event_cycle_holdout_v0_1.py tests/test_cyb_structure_event_outcome_audit_v0_1.py tests/test_cyb_structure_event_pattern_labels_v0_1.py tests/test_cyb_structure_event_cycle_path_audit_v0_1.py tests/test_cyb_asof_state_panel_v0_1.py tests/test_cyb_asof_cycle_holdout_diagnostic_v0_1.py tests/test_cyb_cycle_empirical_statistics_v0_1.py -v
       - name: Download prior V0.5 real complete-week acceptance artifact
         uses: actions/download-artifact@v4
         with:
