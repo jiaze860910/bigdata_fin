@@ -67,8 +67,8 @@ def fit_score(events,anchors):
   "coverage":len(hit)/len(anchors) if anchors else None,
   "median_abs_anchor_error_days":median(errors) if errors else None,
   "median_confirmation_delay_weeks":median(delays) if delays else None}
- # Critically, no event count or metric from the held-out interval enters selection.
- score=(-len(hit),median(errors) if errors else 9999,median(delays) if delays else 9999)
+ # Selection uses only anchor coverage and timing error. Confirmation delay and event density are reported as trade-offs, not optimized away.
+ score=(-len(hit),median(errors) if errors else 9999)
  return score,metrics
 
 def run(rows):
@@ -104,7 +104,7 @@ def run(rows):
   errs=[x["heldout_median_error_days"] for x in per_param if x["heldout_median_error_days"] is not None]
   output.append({"cycle_id":cycle["id"],"cycle_type":cycle["kind"],
    "held_out_start":cycle["start"],"held_out_end":cycle["end"],
-   "train_anchor_count":len(train),"training_best_score":{"matched":-best[0],"median_error_days":best[1],"median_delay_weeks":best[2]},
+   "train_anchor_count":len(train),"training_best_score":{"matched":-best[0],"median_error_days":best[1]},
    "tied_best_parameter_sets":[[x["lookback"],x["confirm"]] for x in per_param],
    "tied_best_count":len(per_param),"heldout_anchor_count":len(held),
    "heldout_coverage_min":min(cover),"heldout_coverage_max":max(cover),
@@ -120,14 +120,14 @@ def main():
   "weekly_rows":len(rows),"first_week":rows[0]["period"],"last_week":rows[-1]["period"],
   "parameter_grid":[{"lookback":l,"confirm":c} for l,c in GRID],
   "anchor_tolerance_days":28,"anchors_are_retrospective":True,
-  "training_selection_uses_only_training_anchor_matches":True,
-  "tied_best_parameters_all_retained":True,"probabilities_calibrated":False,"results":results}
+  "training_selection_uses_only_training_anchor_coverage_and_timing_error":True,
+  "tied_best_parameters_all_retained":True,"confirmation_delay_and_event_density_are_tradeoffs_not_selection_targets":True,"probabilities_calibrated":False,"results":results}
  Path(args.out_json).write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
  fields=["cycle_id","cycle_type","held_out_start","held_out_end","train_anchor_count","training_best_matched","training_median_error_days","training_median_delay_weeks","tied_best_parameters","tied_best_count","heldout_anchor_count","heldout_coverage_min","heldout_coverage_max","heldout_median_error_min_days","heldout_median_error_max_days"]
  with Path(args.out_csv).open("w",encoding="utf-8",newline="") as f:
   w=csv.DictWriter(f,fieldnames=fields);w.writeheader()
   for x in results:
-   w.writerow({"cycle_id":x["cycle_id"],"cycle_type":x["cycle_type"],"held_out_start":x["held_out_start"],"held_out_end":x["held_out_end"],"train_anchor_count":x["train_anchor_count"],"training_best_matched":x["training_best_score"]["matched"],"training_median_error_days":x["training_best_score"]["median_error_days"],"training_median_delay_weeks":x["training_best_score"]["median_delay_weeks"],"tied_best_parameters":json.dumps(x["tied_best_parameter_sets"]), "tied_best_count":x["tied_best_count"],"heldout_anchor_count":x["heldout_anchor_count"],"heldout_coverage_min":x["heldout_coverage_min"],"heldout_coverage_max":x["heldout_coverage_max"],"heldout_median_error_min_days":x["heldout_median_error_min_days"],"heldout_median_error_max_days":x["heldout_median_error_max_days"]})
+   w.writerow({"cycle_id":x["cycle_id"],"cycle_type":x["cycle_type"],"held_out_start":x["held_out_start"],"held_out_end":x["held_out_end"],"train_anchor_count":x["train_anchor_count"],"training_best_matched":x["training_best_score"]["matched"],"training_median_error_days":x["training_best_score"]["median_error_days"],"training_median_delay_weeks":"not_used_for_selection","tied_best_parameters":json.dumps(x["tied_best_parameter_sets"]), "tied_best_count":x["tied_best_count"],"heldout_anchor_count":x["heldout_anchor_count"],"heldout_coverage_min":x["heldout_coverage_min"],"heldout_coverage_max":x["heldout_coverage_max"],"heldout_median_error_min_days":x["heldout_median_error_min_days"],"heldout_median_error_max_days":x["heldout_median_error_max_days"]})
  print(json.dumps({"status":payload["status"],"weekly_rows":len(rows),"cycles":len(results),
   "tied_best_parameter_counts":[x["tied_best_count"] for x in results],
   "heldout_coverage_ranges":[[x["heldout_coverage_min"],x["heldout_coverage_max"]] for x in results],
