@@ -86,6 +86,12 @@ jobs:
             --out-csv replay-output/asof_cycle_holdout_diagnostic_v0_1.csv \
             --out-json replay-output/asof_cycle_holdout_diagnostic_v0_1.json > replay-output/asof_cycle_holdout_diagnostic_stdout.json
           cat replay-output/asof_cycle_holdout_diagnostic_stdout.json
+          python tools/cyb_cycle_empirical_statistics_v0_1.py \\
+            --weekly replay-output/weekly.csv \\
+            --out-csv replay-output/cycle_empirical_phase_statistics_v0_1.csv \\
+            --out-json replay-output/cycle_empirical_statistics_v0_1.json \\
+            --out-report replay-output/cycle_empirical_statistics_v0_1.md > replay-output/cycle_empirical_statistics_stdout.json
+          cat replay-output/cycle_empirical_statistics_stdout.json
       - uses: actions/upload-artifact@v4
         with:
           name: cyb-parent-regime-replay-v1-4-refresh
