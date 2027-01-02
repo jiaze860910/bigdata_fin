@@ -98,6 +98,12 @@ def summarize(phase_rows, current_phase=None, elapsed_weeks=None):
         extremes=[float(r["phase_extreme_pct"]) for r in rows]
         returns=[float(r["phase_close_return_pct"]) for r in rows]
         result["phase_sample_counts"][phase]=len(rows)
+        if not rows:
+            result["phase_statistics"][phase]={"duration_weeks":None,"close_return_pct":None,
+              "phase_extreme_pct":None,"average_duration_months":None}
+            result["empirical_duration_frequencies"][phase]={}
+            result["empirical_extreme_frequencies"][phase]={}
+            continue
         result["phase_statistics"][phase]={
           "duration_weeks":_stats(durations),"close_return_pct":_stats(returns),
           "phase_extreme_pct":_stats(extremes),
