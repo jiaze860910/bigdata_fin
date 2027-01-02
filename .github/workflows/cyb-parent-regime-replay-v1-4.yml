@@ -16,6 +16,8 @@ on:
       - "tests/test_cyb_structure_event_outcome_audit_v0_1.py"
       - "tools/cyb_structure_event_pattern_labels_v0_1.py"
       - "tests/test_cyb_structure_event_pattern_labels_v0_1.py"
+      - "tools/cyb_structure_event_cycle_path_audit_v0_1.py"
+      - "tests/test_cyb_structure_event_cycle_path_audit_v0_1.py"
       - ".github/workflows/cyb-parent-regime-replay-v1-4.yml"
 
 permissions:
@@ -33,9 +35,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Compile replay tools
-        run: python -m py_compile tools/cyb_parent_regime_replay_v1_4.py tools/cyb_parent_regime_replay_refresh.py tools/cyb_structure_event_primitives_v0_1.py tools/cyb_structure_event_cycle_holdout_v0_1.py tools/cyb_structure_event_outcome_audit_v0_1.py tools/cyb_structure_event_pattern_labels_v0_1.py
+        run: python -m py_compile tools/cyb_parent_regime_replay_v1_4.py tools/cyb_parent_regime_replay_refresh.py tools/cyb_structure_event_primitives_v0_1.py tools/cyb_structure_event_cycle_holdout_v0_1.py tools/cyb_structure_event_outcome_audit_v0_1.py tools/cyb_structure_event_pattern_labels_v0_1.py tools/cyb_structure_event_cycle_path_audit_v0_1.py
       - name: Run replay and refresh unit tests
-        run: python -m unittest tests/test_cyb_parent_regime_replay_v1_4.py tests/test_cyb_parent_regime_replay_refresh.py tests/test_cyb_structure_event_primitives_v0_1.py tests/test_cyb_structure_event_cycle_holdout_v0_1.py tests/test_cyb_structure_event_outcome_audit_v0_1.py tests/test_cyb_structure_event_pattern_labels_v0_1.py -v
+        run: python -m unittest tests/test_cyb_parent_regime_replay_v1_4.py tests/test_cyb_parent_regime_replay_refresh.py tests/test_cyb_structure_event_primitives_v0_1.py tests/test_cyb_structure_event_cycle_holdout_v0_1.py tests/test_cyb_structure_event_outcome_audit_v0_1.py tests/test_cyb_structure_event_pattern_labels_v0_1.py tests/test_cyb_structure_event_cycle_path_audit_v0_1.py -v
       - name: Download prior V0.5 real complete-week acceptance artifact
         uses: actions/download-artifact@v4
         with:
@@ -61,6 +63,8 @@ jobs:
           cat replay-output/break_outcome_stdout.json
           python tools/cyb_structure_event_pattern_labels_v0_1.py --weekly replay-output/weekly.csv --events replay-output/structure_events_v0_1.csv --outcomes replay-output/break_outcome_audit_v0_1.json --out-json replay-output/structure_pattern_labels_v0_1.json --out-csv replay-output/structure_pattern_labels_v0_1.csv > replay-output/structure_pattern_stdout.json
           cat replay-output/structure_pattern_stdout.json
+          python tools/cyb_structure_event_cycle_path_audit_v0_1.py --weekly replay-output/weekly.csv --labels replay-output/structure_pattern_labels_v0_1.json --out-json replay-output/cycle_path_audit_v0_1.json --out-events replay-output/cycle_path_event_study_v0_1.csv --out-controls replay-output/cycle_path_controls_v0_1.csv --out-phases replay-output/cycle_path_phase_summary_v0_1.csv > replay-output/cycle_path_audit_stdout.json
+          cat replay-output/cycle_path_audit_stdout.json
       - uses: actions/upload-artifact@v4
         with:
           name: cyb-parent-regime-replay-v1-4-refresh
