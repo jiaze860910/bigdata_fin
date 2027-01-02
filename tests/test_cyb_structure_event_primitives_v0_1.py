@@ -1,8 +1,9 @@
 import unittest
+from datetime import date, timedelta
 from tools.cyb_structure_event_primitives_v0_1 import build_events
 
 def bars(highs,lows,closes):
-    return [{"period":f"2020-{i+1:02d}-01","open":c,"high":h,"low":l,"close":c}
+    return [{"period":(date(2020,1,6)+timedelta(days=7*i)).isoformat(),"open":c,"high":h,"low":l,"close":c}
             for i,(h,l,c) in enumerate(zip(highs,lows,closes))]
 
 class StructuralPrimitiveTests(unittest.TestCase):
