@@ -18,6 +18,8 @@ on:
       - "tests/test_cyb_structure_event_pattern_labels_v0_1.py"
       - "tools/cyb_structure_event_cycle_path_audit_v0_1.py"
       - "tools/cyb_asof_state_panel_v0_1.py"
+      - "tools/cyb_asof_cycle_holdout_diagnostic_v0_1.py"
+      - "tests/test_cyb_asof_cycle_holdout_diagnostic_v0_1.py"
       - "tests/test_cyb_asof_state_panel_v0_1.py"
       - "tests/test_cyb_structure_event_cycle_path_audit_v0_1.py"
       - ".github/workflows/cyb-parent-regime-replay-v1-4.yml"
@@ -37,9 +39,9 @@ jobs:
         with:
           python-version: "3.12"
       - name: Compile replay tools
-        run: python -m py_compile tools/cyb_parent_regime_replay_v1_4.py tools/cyb_parent_regime_replay_refresh.py tools/cyb_structure_event_primitives_v0_1.py tools/cyb_structure_event_cycle_holdout_v0_1.py tools/cyb_structure_event_outcome_audit_v0_1.py tools/cyb_structure_event_pattern_labels_v0_1.py tools/cyb_structure_event_cycle_path_audit_v0_1.py tools/cyb_asof_state_panel_v0_1.py
+        run: python -m py_compile tools/cyb_parent_regime_replay_v1_4.py tools/cyb_parent_regime_replay_refresh.py tools/cyb_structure_event_primitives_v0_1.py tools/cyb_structure_event_cycle_holdout_v0_1.py tools/cyb_structure_event_outcome_audit_v0_1.py tools/cyb_structure_event_pattern_labels_v0_1.py tools/cyb_structure_event_cycle_path_audit_v0_1.py tools/cyb_asof_state_panel_v0_1.py tools/cyb_asof_cycle_holdout_diagnostic_v0_1.py
       - name: Run replay and refresh unit tests
-        run: python -m unittest tests/test_cyb_parent_regime_replay_v1_4.py tests/test_cyb_parent_regime_replay_refresh.py tests/test_cyb_structure_event_primitives_v0_1.py tests/test_cyb_structure_event_cycle_holdout_v0_1.py tests/test_cyb_structure_event_outcome_audit_v0_1.py tests/test_cyb_structure_event_pattern_labels_v0_1.py tests/test_cyb_structure_event_cycle_path_audit_v0_1.py tests/test_cyb_asof_state_panel_v0_1.py -v
+        run: python -m unittest tests/test_cyb_parent_regime_replay_v1_4.py tests/test_cyb_parent_regime_replay_refresh.py tests/test_cyb_structure_event_primitives_v0_1.py tests/test_cyb_structure_event_cycle_holdout_v0_1.py tests/test_cyb_structure_event_outcome_audit_v0_1.py tests/test_cyb_structure_event_pattern_labels_v0_1.py tests/test_cyb_structure_event_cycle_path_audit_v0_1.py tests/test_cyb_asof_state_panel_v0_1.py tests/test_cyb_asof_cycle_holdout_diagnostic_v0_1.py -v
       - name: Download prior V0.5 real complete-week acceptance artifact
         uses: actions/download-artifact@v4
         with:
@@ -77,6 +79,11 @@ jobs:
             --outcomes replay-output/asof_forward_outcomes_v0_1.csv \
             --out-retrospective replay-output/retrospective_labels_quarantined_v0_1.csv > replay-output/asof_state_panel_stdout.json
           cat replay-output/asof_state_panel_stdout.json
+          python tools/cyb_asof_cycle_holdout_diagnostic_v0_1.py \
+            --panel replay-output/asof_state_panel_v0_1.csv \
+            --out-csv replay-output/asof_cycle_holdout_diagnostic_v0_1.csv \
+            --out-json replay-output/asof_cycle_holdout_diagnostic_v0_1.json > replay-output/asof_cycle_holdout_diagnostic_stdout.json
+          cat replay-output/asof_cycle_holdout_diagnostic_stdout.json
       - uses: actions/upload-artifact@v4
         with:
           name: cyb-parent-regime-replay-v1-4-refresh
