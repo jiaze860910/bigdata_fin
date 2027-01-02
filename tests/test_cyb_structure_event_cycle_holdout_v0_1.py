@@ -35,6 +35,7 @@ class CycleHoldoutTests(unittest.TestCase):
         result=run(rows)
         self.assertEqual(len(result),3)
         self.assertTrue(all("tied_best_parameter_sets" in x for x in result))
-        self.assertTrue(all("heldout_coverage_min" in x and "heldout_coverage_max" in x for x in result))\n        self.assertEqual([x["cycle_id"] for x in result],["R0","R1","R2"])
+        self.assertTrue(all("heldout_coverage_min" in x and "heldout_coverage_max" in x for x in result))
+        self.assertEqual([x["cycle_id"] for x in result],["R0","R1","R2"])
 
 if __name__=="__main__":unittest.main()
