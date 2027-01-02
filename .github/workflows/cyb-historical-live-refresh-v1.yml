@@ -1,4 +1,5 @@
 name: ChiNext Historical-Only Live Refresh V1
+# Validation rerun after fixing the live refresh import on warning-system-v1.
 
 on:
   push:
